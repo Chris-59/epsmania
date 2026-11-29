@@ -138,6 +138,13 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .cnt button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 20px var(--body);color:var(--ink);cursor:pointer}
 .places{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .places i{width:34px;height:34px;border-radius:50%;border:3px solid var(--gold);display:block}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font:700 12px var(--body);border:2px solid var(--ink);margin:2px 4px 2px 0}
+.chip.bonus{background:#DCE8F8}.chip.malus{background:#F7D9D2}.chip.joker{background:#F6E3A6}.chip.done{opacity:.45;text-decoration:line-through}
+.turn{border-radius:14px;padding:12px 14px;background:var(--sunk)}
+.turn h3{margin:2px 0 8px}
+.cone{display:block;border-radius:12px;padding:10px 12px;font-weight:700;color:#fff;margin:8px 0}
+.cone.bl{background:#2F5A9E}.cone.rg{background:#B9472F}
+.tsep{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
 .podium{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .pod{border-radius:14px;padding:12px 14px;background:var(--sunk)}
 .pod b{display:block;font:700 22px/1.1 var(--display)}
@@ -204,7 +211,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 28</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 13 h 51</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -336,7 +343,7 @@ details[open] summary{margin-bottom:8px}
 <section id="p-refuge" class="grid" hidden>
   <div>
     <h1>Le jeu du refuge</h1>
-    <p class="lead">Par équipes de quatre, tout le monde court pendant 9 minutes. À la fin d'un tour, on peut entrer se reposer dans la zone refuge, mais elle n'accueille que deux personnes à la fois : tant qu'elle est pleine, les autres continuent de courir. On additionne les tours de toute l'équipe.</p>
+    <p class="lead">Par équipes de quatre, tout le monde court pendant 9 minutes. À la fin d'un tour, on peut entrer se reposer dans la zone refuge, mais elle n'accueille que deux personnes à la fois : tant qu'elle est pleine, les autres continuent de courir. On additionne les tours de toute l'équipe. Avant le départ, chaque équipe annonce son contrat : le nombre de tours qu'elle pense réaliser.</p>
   </div>
   <div class="grid g2">
     <div class="card">
@@ -355,20 +362,28 @@ details[open] summary{margin-bottom:8px}
     <div class="card">
       <div class="clock" id="rfClock" style="font-size:clamp(56px,14vw,110px)">9:00</div>
       <div class="places" id="rfPlaces" aria-label="Places au refuge"></div>
-      <div class="row" style="justify-content:center"><button class="btn gold" id="rfStart">Départ</button><button class="btn" id="rfStop" disabled>Arrêter</button><button class="btn ghost" id="rfMin">Minuteur carte : 1 min</button></div>
-      <p class="note" style="text-align:center" id="rfMinOut">Un bip à chaque minute, un long bip à la fin.</p>
+      <div class="row" style="justify-content:center"><button class="btn gold" id="rfStart">Départ</button><button class="btn" id="rfStop" disabled>Arrêter</button></div>
+      <p class="note" style="text-align:center" id="rfMinOut">Un bip à chaque minute, un long bip à la fin. Le bip de la minute donne la main à l'équipe suivante pour les cartes.</p>
+    </div>
+  </div>
+  <div class="card" id="rfCardsBox">
+    <div class="row" style="justify-content:space-between"><h2>Les cartes de la manche</h2><label class="row note" style="gap:6px"><input type="checkbox" id="rfNoCards" style="width:22px;min-height:22px"> manche de référence, sans cartes</label></div>
+    <p class="note" style="margin-top:0">Un contrat tenu en course rapporte une carte à l'équipe, deux au plus. On tire avant le départ, dans les blocs ci-dessous, et on pose les cartes face visible. Au bip de chaque minute, une seule équipe joue une carte, à tour de rôle ; la dernière minute, aucune. L'effet dure une minute : plot bleu sur le refuge pour un bonus, plot rouge sur le refuge de l'équipe visée pour un malus.</p>
+    <div class="grid g2">
+      <div class="turn" id="rfTurn"></div>
+      <div><div class="drawn" id="rfDrawn"><div class="kard back"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div></div><p class="note" style="text-align:center;margin-top:8px" id="rfDrawnWho">La carte tirée ou jouée apparaît ici.</p></div>
     </div>
   </div>
   <div class="card">
-    <div class="row" style="justify-content:space-between"><h2>Les équipes : tours et passages au refuge</h2><button class="btn ghost sm" id="rfZero">Remettre les compteurs à zéro</button></div>
+    <div class="row" style="justify-content:space-between"><h2>Les équipes : tours et passages au refuge</h2><button class="btn ghost sm" id="rfZero">Nouvelle manche (remise à zéro)</button></div>
     <p class="note">Comptez pendant le jeu avec les boutons, ou à la fin avec des jetons : un jeton par tour, une pince à linge par passage au refuge.</p>
     <div class="teams" id="rfTeams"></div>
     <div class="row" style="margin-top:12px"><button class="btn navy" id="rfSaveSess">Enregistrer la manche</button><span class="note" id="rfSaveMsg"></span></div>
   </div>
   <div class="card">
-    <h2>Trois façons de gagner</h2>
+    <h2>Quatre façons de gagner</h2>
     <div class="podium" id="rfPod"></div>
-    <div class="info" style="margin-top:12px"><b>À débattre :</b> comment utiliser moins le refuge sans perdre de distance ? Partir moins vite, courir plus régulièrement, se relayer au refuge plutôt que s'y précipiter, se mettre d'accord sur qui s'arrête et quand.</div>
+    <div class="info" style="margin-top:12px"><b>À débattre :</b> comment utiliser moins le refuge sans perdre de distance ? Partir moins vite, courir plus régulièrement, se relayer au refuge plutôt que s'y précipiter, se mettre d'accord sur qui s'arrête et quand. Et pour tenir le contrat d'équipe : partir trop vite, c'est risquer de s'arrêter au refuge et de manquer son nombre de tours.</div>
   </div>
   <div class="card">
     <h2>Historique des manches</h2>
@@ -380,20 +395,24 @@ details[open] summary{margin-bottom:8px}
 <section id="p-cartes" class="grid" hidden>
   <div>
     <h1>Cartes bonus et malus</h1>
-    <p class="lead">Chaque coureur gagne des pièces dans ses courses : une pièce par tranche de 50 m, plus 20 pièces si le contrat est tenu (moins de 50 m d'écart). Avec 50 pièces, on achète une carte, que l'on joue pendant le jeu du refuge. Principe repris des cartes de Lucie Dal (TAP &amp; EPS), cartes inventées pour ce TD.</p>
+    <p class="lead">Les cartes récompensent la régularité : chaque contrat tenu en course (moins de 50 m d'écart) rapporte une carte à l'équipe du coureur, deux cartes au plus par équipe. Principe repris des cartes de Lucie Dal (TAP &amp; EPS), cartes inventées pour ce TD.</p>
   </div>
   <div class="grid g2">
     <div class="card">
-      <h2>Acheter une carte</h2>
-      <div class="field"><label class="lbl" for="kdWho">Coureur</label><select id="kdWho"></select></div>
-      <div class="kv" id="kdPurse"></div>
-      <div class="row"><button class="btn gold" id="kdBuy">Acheter une carte (50 pièces)</button><button class="btn ghost" id="kdFree">Tirer sans payer</button></div>
-      <p class="note">Une carte se joue en l'annonçant au maître des cartes, une par équipe et par minute au plus. Les cartes visent une équipe, jamais une personne.</p>
+      <h2>La règle sur la piste</h2>
+      <ol style="margin:0 0 12px;padding-left:20px;line-height:1.5">
+        <li>Les cartes se tirent avant la manche, dans l'onglet Refuge, et se posent face visible près du refuge de l'équipe.</li>
+        <li>Au bip de chaque minute, une seule équipe, à tour de rôle, peut jouer une carte. La dernière minute, aucune carte.</li>
+        <li>L'effet dure une minute au plus : plot bleu sur le refuge pour un bonus, plot rouge sur le refuge de l'équipe visée pour un malus.</li>
+        <li>Bouclier et Miroir se gardent en main : ils répondent à un malus.</li>
+        <li>Une carte vise une équipe, jamais une personne. Un maître des cartes veille à l'application de la règle.</li>
+      </ol>
+      <button class="btn ghost" id="kdFree">Essayer une carte au hasard</button>
     </div>
     <div class="card"><div class="drawn" id="kdDrawn"><div class="kard back"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div></div><p class="note" style="text-align:center;margin-top:10px">La carte tirée se retourne ici.</p></div>
   </div>
   <div class="card">
-    <h2>Les douze cartes</h2>
+    <h2>Les huit cartes</h2>
     <div class="cards" id="kdAll"></div>
   </div>
 </section>
@@ -505,18 +524,14 @@ const ASPECTS = [
 ];
 const LVL = ["Très facile", "Facile", "Moyen", "Difficile", "Très difficile"];
 const CARDS = [
-  { id: "B1", type: "bonus", t: "Raccourci", e: "Pendant une minute, vos coureurs peuvent prendre le raccourci balisé : le tour est plus court mais compte en entier." },
+  { id: "B1", type: "bonus", t: "Raccourci", e: "Pendant une minute, vos coureurs prennent le raccourci balisé : le tour est plus court mais compte en entier." },
   { id: "B2", type: "bonus", t: "Duo", e: "Deux coureurs de votre équipe font un tour côte à côte : s'ils arrivent ensemble, ce tour compte double." },
-  { id: "B3", type: "bonus", t: "Bouclier", e: "Gardez-la en main : elle annule une carte malus jouée contre votre équipe." },
-  { id: "B4", type: "bonus", t: "Lièvre", e: "Un coach qui ne court pas dans le jeu fait un tour devant l'un de vos coureurs pour lui donner l'allure." },
+  { id: "B3", type: "bonus", t: "Bouclier", e: "Gardez-la en main : elle annule un malus joué contre votre équipe." },
   { id: "B5", type: "bonus", t: "Jeton doré", e: "Le prochain tour d'un de vos coureurs compte double : à l'arrivée, il prend deux jetons." },
-  { id: "B6", type: "bonus", t: "Pronostic", e: "Annoncez combien de tours votre équipe fera dans la minute qui suit. Juste à un tour près : un tour de plus." },
   { id: "M1", type: "malus", t: "Feu rouge", e: "Un coureur de l'équipe ciblée s'arrête 15 secondes au plot où il se trouve, puis repart." },
   { id: "M2", type: "malus", t: "Pause forcée", e: "À la fin de son tour, un coureur de l'équipe ciblée reste 20 secondes au refuge (à côté s'il est plein)." },
   { id: "M3", type: "malus", t: "Détour", e: "Le prochain tour d'un coureur de l'équipe ciblée passe par le plot extérieur. Le tour compte normalement." },
-  { id: "M4", type: "malus", t: "Ballon voyageur", e: "Un coureur de l'équipe ciblée court un tour en portant un ballon en mousse." },
-  { id: "J1", type: "joker", t: "Joker", e: "Choisissez la carte bonus que vous voulez dans la liste." },
-  { id: "J2", type: "joker", t: "Miroir", e: "Renvoyez à son expéditeur la dernière carte malus que votre équipe a reçue." }
+  { id: "J2", type: "joker", t: "Miroir", e: "Gardez-la en main : elle renvoie à son expéditeur un malus joué contre votre équipe." }
 ];
 const INK = 'stroke="#16213B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
 const HOUSE = (door) => `<polygon points="16,50 50,20 84,50" fill="#E3A21A" ${INK}/><rect x="24" y="48" width="52" height="36" rx="3" fill="#fff" ${INK}/>${door}`;
@@ -559,7 +574,7 @@ const store = {
 function blankCarnet() { return { nom: "", g: "", age: null, leger: null, vmaM: null, fcMode: 10, fc: { repos: null, echauf: null, leger: null }, chosen: [], co: {}, spent: 0, kards: [], t: 0 }; }
 const S = Object.assign({
   settings: { plot: 50, tour: 250, pct: { 3: 120, 6: 100, 9: 85 }, url: PAGE_URL_DEFAULT, v: 2 },
-  roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}
+  roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}, tk: {}, noCards: false
 }, store.get() || {});
 S.me = Object.assign(blankCarnet(), S.me || {});
 if (S.settings.v !== 2) { S.settings.tour = 250; if (![25, 50].includes(S.settings.plot)) S.settings.plot = 50; S.settings.v = 2; }
@@ -577,7 +592,7 @@ function result(c, d) {
   return { dist, kmh, pctReal: v ? kmh / v * 100 : null, ecart, pts: ecart == null ? null : points(ecart), contract: ecart != null && Math.abs(ecart) <= 50, vmaAdj: kmh / (co.pct / 100) };
 }
 function points(e) { const a = Math.abs(e); const steps = [[50, 3], [100, 2.5], [150, 2], [200, 1.5], [250, 1], [300, 0.5]]; for (const [m, p] of steps) if (a <= m + 1e-9) return p; return 0; }
-function coins(c) { let n = 0; c.chosen.forEach(d => { const r = result(c, d); if (r) { n += Math.floor(r.dist / 50); if (r.contract) n += 20; } }); return n; }
+function contrats(c) { let n = 0; c.chosen.forEach(d => { const r = result(c, d); if (r && r.contract) n++; }); return n; }
 function bpm(count, mode) { const x = num(count); return x ? Math.round(x * (mode === 15 ? 4 : 6)) : null; }
 function fcmax(c) { const meas = c.fc.leger; const th = c.age ? 220 - c.age : null; return meas && (!th || meas > th * 0.85) ? Math.max(meas, 0) : th; }
 
@@ -754,8 +769,8 @@ function renderBilan() {
   const c = cur(); const rs = c.chosen.map(d => [d, result(c, d)]).filter(x => x[1]);
   if (!rs.length) { $("#bilan").innerHTML = '<p class="note" style="margin:0">Saisissez les plots franchis pour obtenir votre bilan.</p>'; return; }
   const pts = rs.reduce((s, [, r]) => s + (r.pts || 0), 0), adj = rs.map(([, r]) => r.vmaAdj), mean = adj.reduce((a, b) => a + b, 0) / adj.length;
-  const wallet = coins(c) - (c.spent || 0);
-  $("#bilan").innerHTML = `<div class="kv"><div><b>${nf(pts, 1)} / ${rs.length * 3}</b><span>points de contrat</span></div><div><b>${nf(mean, 1)}</b><span>VMA à essayer la prochaine fois (km/h)</span></div><div><b>${wallet}</b><span>pièces disponibles</span></div></div>
+  const wallet = contrats(c);
+  $("#bilan").innerHTML = `<div class="kv"><div><b>${nf(pts, 1)} / ${rs.length * 3}</b><span>points de contrat</span></div><div><b>${nf(mean, 1)}</b><span>VMA à essayer la prochaine fois (km/h)</span></div><div><b>${wallet}</b><span>contrat${wallet > 1 ? "s" : ""} tenu${wallet > 1 ? "s" : ""} : cartes pour l'équipe</span></div></div>
     <ul class="note" style="padding-left:18px;margin:6px 0 0">${rs.map(([d, r]) => `<li>${d} min : ${r.ecart > 50 ? "plus vite que prévu, projet trop prudent" : r.ecart < -50 ? "moins loin que prévu, projet trop ambitieux ou départ trop rapide" : "projet tenu, contrat rempli"}.</li>`).join("")}</ul>
     <p class="note">La « VMA à essayer » divise votre vitesse réelle par le pourcentage visé : c'est une piste pour régler le projet suivant, pas un test.</p>`;
 }
@@ -861,6 +876,69 @@ function lgTick() {
 
 /* ---------- REFUGE ---------- */
 let rf = null;
+/* ---------- équipes : contrats et cartes ---------- */
+const CAP = 2;
+function tk(t) { return S.tk[t.n] || (S.tk[t.n] = { adj: 0, hand: [], played: [], ct: null }); }
+function teamContrats(t) { const base = t.m.reduce((a, id) => a + (S.students[id] ? contrats(S.students[id]) : 0), 0); return Math.max(0, base + tk(t).adj); }
+function teamEntitled(t) { return Math.min(CAP, teamContrats(t)); }
+function teamDrawn(t) { const k = tk(t); return k.hand.length + k.played.length; }
+function teamSuggest(t) {
+  const st = rfSet(); let m = 0, n = 0; const pct = S.settings.pct[9] || 85;
+  t.m.forEach(id => { const c = S.students[id], v = c && vma(c); if (v) { m += v * pct / 100 / 3.6 * st.dur * 60; n++; } });
+  return n ? Math.round(m * (t.m.length / n) / st.tour) : null;
+}
+function teamExtra(t, i) {
+  const k = tk(t), ent = teamEntitled(t), dr = teamDrawn(t), sug = teamSuggest(t), tc = teamContrats(t);
+  const chips = [...k.hand.map(id => [id, 0]), ...k.played.map(id => [id, 1])].map(([id, d]) => { const c = CARDS.find(x => x.id === id); return c ? `<span class="chip ${c.type}${d ? " done" : ""}">${esc(c.t)}</span>` : ""; }).join("");
+  return `<div class="tsep"><label class="lbl" for="ct${i}">Contrat d'équipe (tours)</label>
+    <div class="row" style="gap:8px"><input id="ct${i}" class="ct" data-t="${i}" type="number" min="0" max="99" inputmode="numeric" value="${k.ct == null ? "" : k.ct}" style="max-width:90px"><span class="note">${sug != null ? "repère : " + sug + " tours si personne ne s'arrête" : ""}</span></div></div>
+    ${S.noCards ? "" : `<div class="cnt"><button class="adjb" data-t="${i}" data-s="-1" aria-label="Retirer un contrat">−</button><b>${tc}</b><button class="adjb" data-t="${i}" data-s="1" aria-label="Ajouter un contrat">+</button></div><div class="note" style="text-align:center">contrats tenus · cartes ${dr} / ${ent}</div>
+    <button class="btn gold sm draw" data-t="${i}" ${dr >= ent ? "disabled" : ""} style="width:100%;margin-top:8px">Tirer une carte</button><div style="margin-top:6px">${chips}</div>`}`;
+}
+function playCard(id) {
+  const t = S.teams[(rf.min - 1) % S.teams.length], k = tk(t), i = k.hand.indexOf(id); if (i < 0) return;
+  k.hand.splice(i, 1); k.played.push(id); rf.cur = { id, by: t.n, target: null, off: null };
+  save(); const c = CARDS.find(x => x.id === id); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " joue :"; beep(1320, 0.12); renderRefuge();
+}
+function reactCard(id) {
+  const cur = rf.cur, tg = S.teams.find(x => x.n === cur.target), k = tk(tg), i = k.hand.indexOf(id); if (i < 0) return;
+  k.hand.splice(i, 1); k.played.push(id); cur.off = id; save();
+  reveal(CARDS.find(x => x.id === id), $("#rfDrawn")); $("#rfDrawnWho").textContent = tg.n + " répond :"; beep(990, 0.15); renderRefuge();
+}
+function renderTurn() {
+  const box = $("#rfTurn"); if (!box) return; const st = rfSet(), nT = S.teams.length;
+  if (S.noCards) { box.innerHTML = "<b>Manche de référence : pas de cartes.</b><p class=\"note\">Cette manche sert de point de comparaison pour la suivante.</p>"; return; }
+  if (!nT) { box.innerHTML = '<span class="note">Formez les équipes pour jouer avec les cartes.</span>'; return; }
+  const order = Array.from({ length: Math.max(0, st.dur - 1) }, (_, i) => "min " + (i + 1) + " : " + S.teams[i % nT].n).join(" · ");
+  let h = `<p class="note" style="margin:0 0 8px">${esc(order)}. Dernière minute : aucune carte.</p>`;
+  if (!rf) h += "<b>La manche n'a pas commencé.</b>";
+  else if (!rf.run) h += "<b>Manche terminée.</b>";
+  else if (rf.min >= st.dur) h += "<b>Dernière minute : plus de carte.</b>";
+  else {
+    const t = S.teams[(rf.min - 1) % nT], k = tk(t), cur = rf.cur;
+    h += `<div class="lbl">Minute ${rf.min}</div><h3>${esc(t.n)} peut jouer une carte</h3>`;
+    if (!cur) {
+      const own = k.hand.filter(id => id !== "B3" && id !== "J2");
+      h += own.length ? own.map(id => `<button class="btn gold sm play" data-id="${id}" style="margin:0 6px 6px 0">Jouer : ${esc(CARDS.find(c => c.id === id).t)}</button>`).join("") : '<p class="note">Aucune carte à jouer cette minute : on passe.</p>';
+      if (k.hand.some(id => id === "B3" || id === "J2")) h += '<p class="note">Bouclier et Miroir se gardent pour répondre à un malus.</p>';
+    } else {
+      const c = CARDS.find(x => x.id === cur.id);
+      if (c.type === "bonus") h += `<div class="cone bl">Plot bleu sur le refuge de ${esc(cur.by)} : ${esc(c.t)}</div><p class="note">${esc(c.e)}</p>`;
+      else if (!cur.target) h += `<p class="note">${esc(c.t)} : contre quelle équipe ?</p>` + S.teams.filter(x => x.n !== cur.by).map(x => `<button class="btn red sm tgt" data-n="${esc(x.n)}" style="margin:0 6px 6px 0">${esc(x.n)}</button>`).join("");
+      else {
+        const dest = cur.off === "J2" ? cur.by : cur.target;
+        h += cur.off === "B3" ? '<div class="cone bl">Malus annulé par le Bouclier : pas de plot rouge.</div>' : `<div class="cone rg">Plot rouge sur le refuge de ${esc(dest)} : ${esc(c.t)}</div><p class="note">${esc(c.e)}</p>`;
+        if (!cur.off) { const th = tk(S.teams.find(x => x.n === cur.target)).hand; if (th.includes("B3")) h += `<button class="btn navy sm react" data-id="B3" style="margin:0 6px 6px 0">Bouclier de ${esc(cur.target)} : annuler</button>`; if (th.includes("J2")) h += `<button class="btn navy sm react" data-id="J2" style="margin:0 6px 6px 0">Miroir de ${esc(cur.target)} : renvoyer à ${esc(cur.by)}</button>`; }
+      }
+    }
+  }
+  box.innerHTML = h;
+  $$("#rfTurn .play").forEach(b => b.addEventListener("click", () => playCard(b.dataset.id)));
+  $$("#rfTurn .react").forEach(b => b.addEventListener("click", () => reactCard(b.dataset.id)));
+  $$("#rfTurn .tgt").forEach(b => b.addEventListener("click", () => { rf.cur.target = b.dataset.n; renderTurn(); }));
+}
+
+
 function rfSet() { return { dur: num($("#rfDur").value) || 9, pl: num($("#rfPl").value) || 2, size: num($("#rfSize").value) || 4, tour: num($("#rfTour").value) || S.settings.tour }; }
 function renderRefuge() {
   if (!rf || !rf.run) $("#rfClock").textContent = mmss(rfSet().dur * 60);
@@ -869,15 +947,21 @@ function renderRefuge() {
     const k = S.counts[t.n] || { tours: 0, ref: 0 };
     const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
     const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
+    const extra = teamExtra(t, i);
     return `<div class="team"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : mem.length + " coureurs"}</span></h3>
       <p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ") || "Équipe sans nom"}</p>
       <div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>
-      <div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div><div class="note" style="text-align:center">passages au refuge</div></div>`;
+      <div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div><div class="note" style="text-align:center">passages au refuge</div>${extra}</div>`;
   }).join("") : '<p class="note">Formez les équipes à partir de la liste importée dans l\'espace formateur, ou ajoutez des équipes anonymes.</p><button class="btn" id="rfAnon">Créer 6 équipes anonymes</button>';
-  $$("#rfTeams .cnt button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
+  $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
   const an = $("#rfAnon"); if (an) an.addEventListener("click", () => { S.teams = Array.from({ length: 6 }, (_, i) => ({ n: "Équipe " + (i + 1), m: [] })); save(); renderRefuge(); });
-  renderPodium(); renderHist();
+  $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
+  $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
+  $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); audio(); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " tire :"; beep(1320, 0.12); beep(1760, 0.18, 0.12); renderRefuge(); }));
+  $("#rfNoCards").checked = !!S.noCards;
+  renderPodium(); renderHist(); renderTurn();
 }
+$("#rfNoCards").addEventListener("change", e => { S.noCards = e.target.checked; save(); renderRefuge(); });
 $("#rfPl").addEventListener("input", renderRefuge); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge);
 $("#rfMake").addEventListener("click", () => {
   const size = rfSet().size; const people = S.roster.map(r => ({ id: r.id, v: S.students[r.id] ? vma(S.students[r.id]) : null }));
@@ -885,31 +969,31 @@ $("#rfMake").addEventListener("click", () => {
   const withV = people.filter(p => p.v).sort((a, b) => b.v - a.v), noV = people.filter(p => !p.v).sort(() => Math.random() - 0.5);
   const nT = Math.max(1, Math.round(people.length / size)); const teams = Array.from({ length: nT }, (_, i) => ({ n: "Équipe " + (i + 1), m: [] }));
   let i = 0, dir = 1; [...withV, ...noV].forEach(p => { teams[i].m.push(p.id); i += dir; if (i === nT) { i = nT - 1; dir = -1; } else if (i < 0) { i = 0; dir = 1; } });
-  S.teams = teams; S.counts = {}; save(); renderRefuge(); toast(nT + " équipes formées.");
+  S.teams = teams; S.counts = {}; S.tk = {}; save(); renderRefuge(); toast(nT + " équipes formées.");
 });
-$("#rfStart").addEventListener("click", () => { audio(); keepAwake(true); rf = { t0: performance.now(), dur: rfSet().dur * 60, nextMin: 60, run: true }; beep(1320, 0.4); $("#rfStart").disabled = true; $("#rfStop").disabled = false; rfTick(); });
+$("#rfStart").addEventListener("click", () => { audio(); keepAwake(true); rf = { t0: performance.now(), dur: rfSet().dur * 60, nextMin: 60, run: true, min: 1, cur: null }; beep(1320, 0.4); $("#rfStart").disabled = true; $("#rfStop").disabled = false; renderTurn(); rfTick(); });
 $("#rfStop").addEventListener("click", () => rfEnd(false));
-function rfTick() { if (!rf || !rf.run) return; const e = (performance.now() - rf.t0) / 1000; while (e >= rf.nextMin && rf.nextMin < rf.dur) { beep(660, 0.25); rf.nextMin += 60; } $("#rfClock").textContent = mmss(rf.dur - e); if (e >= rf.dur) { rfEnd(true); return; } rf.raf = requestAnimationFrame(rfTick); }
-function rfEnd(nat) { if (!rf) return; rf.run = false; cancelAnimationFrame(rf.raf); keepAwake(false); if (nat) { beep(1320, 0.8); $("#rfClock").textContent = "Fini"; } $("#rfStart").disabled = false; $("#rfStop").disabled = true; }
-let mt = null;
-$("#rfMin").addEventListener("click", () => { audio(); clearInterval(mt); let r = 60; $("#rfMinOut").textContent = "Carte en cours : 60 s"; beep(990, 0.15); mt = setInterval(() => { r--; $("#rfMinOut").textContent = r > 0 ? "Carte en cours : " + r + " s" : "Fin de l'effet de la carte"; if (r <= 0) { clearInterval(mt); beep(990, 0.15); beep(990, 0.15, 0.25); } }, 1000); });
-$("#rfZero").addEventListener("click", () => { S.counts = {}; save(); renderRefuge(); });
+function rfTick() { if (!rf || !rf.run) return; const e = (performance.now() - rf.t0) / 1000; while (e >= rf.nextMin && rf.nextMin < rf.dur) { beep(660, 0.25); rf.nextMin += 60; rf.min++; rf.cur = null; renderTurn(); } $("#rfClock").textContent = mmss(rf.dur - e); if (e >= rf.dur) { rfEnd(true); return; } rf.raf = requestAnimationFrame(rfTick); }
+function rfEnd(nat) { if (!rf) return; rf.run = false; cancelAnimationFrame(rf.raf); keepAwake(false); if (nat) { beep(1320, 0.8); $("#rfClock").textContent = "Fini"; } $("#rfStart").disabled = false; $("#rfStop").disabled = true; renderTurn(); }
+$("#rfZero").addEventListener("click", () => { S.counts = {}; const old = S.tk; S.tk = {}; Object.keys(old).forEach(n => { S.tk[n] = { adj: old[n].adj || 0, hand: [], played: [], ct: null }; }); if (rf) rf.cur = null; save(); renderRefuge(); });
 $("#rfSaveSess").addEventListener("click", () => {
   if (!S.teams.length) return; const st = rfSet();
-  const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, tours: k.tours, ref: k.ref, dist: k.tours * st.tour }; });
+  const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, tours: k.tours, ref: k.ref, dist: k.tours * st.tour, ct: (S.tk[t.n] || {}).ct ?? null }; });
   if (!res.some(r => r.tours)) { $("#rfSaveMsg").textContent = "Aucun tour compté."; return; }
   S.sessions.push({ d: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }), pl: st.pl, dur: st.dur, res }); save(); $("#rfSaveMsg").textContent = "Manche enregistrée."; renderRefuge();
 });
 function renderPodium() {
-  const st = rfSet(); const now = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, dist: k.tours * st.tour, ref: k.ref, tours: k.tours }; }).filter(r => r.tours);
+  const st = rfSet(); const now = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, dist: k.tours * st.tour, ref: k.ref, tours: k.tours, ct: (S.tk[t.n] || {}).ct ?? null }; }).filter(r => r.tours);
   if (!now.length) { $("#rfPod").innerHTML = '<p class="note" style="margin:0">Les vainqueurs apparaissent dès que des tours sont comptés.</p>'; return; }
   const best = [...now].sort((a, b) => b.dist - a.dist)[0];
   const last = S.sessions.length ? S.sessions[S.sessions.length - 1].res : [];
   const prog = now.map(r => { const p = last.find(x => x.n === r.n); return { ...r, g: p ? r.dist - p.dist : null }; }).filter(r => r.g != null).sort((a, b) => b.g - a.g)[0];
   const eco = [...now].sort((a, b) => a.ref - b.ref || b.dist - a.dist)[0];
+  const ctr = now.filter(r => r.ct != null).map(r => ({ ...r, e: Math.abs(r.tours - r.ct) })).sort((a, b) => a.e - b.e || b.dist - a.dist)[0];
   $("#rfPod").innerHTML = `<div class="pod"><span class="lbl">Plus grande distance</span><b>${esc(best.n)}</b><span class="note">${nf(best.dist, 0)} m cumulés</span></div>
     <div class="pod"><span class="lbl">Mieux que la dernière fois</span><b>${prog ? esc(prog.n) : "—"}</b><span class="note">${prog ? (prog.g >= 0 ? "+" : "") + nf(prog.g, 0) + " m par rapport à la manche précédente" : "Enregistrez une première manche pour comparer."}</span></div>
-    <div class="pod"><span class="lbl">Moins de refuge</span><b>${esc(eco.n)}</b><span class="note">${eco.ref} passage${eco.ref > 1 ? "s" : ""} · ${nf(eco.dist, 0)} m</span></div>`;
+    <div class="pod"><span class="lbl">Moins de refuge</span><b>${esc(eco.n)}</b><span class="note">${eco.ref} passage${eco.ref > 1 ? "s" : ""} · ${nf(eco.dist, 0)} m</span></div>
+    <div class="pod"><span class="lbl">Contrat d'équipe</span><b>${ctr ? esc(ctr.n) : "—"}</b><span class="note">${ctr ? (ctr.e <= 1 ? "Contrat tenu à un tour près" : "Écart de " + ctr.e + " tours") + " : " + ctr.tours + " tours faits pour " + ctr.ct + " annoncés" : "Les équipes annoncent leur nombre de tours avant le départ."}</span></div>`;
 }
 function renderHist() {
   if (!S.sessions.length) { $("#rfHist").innerHTML = '<p class="note">Aucune manche enregistrée.</p>'; return; }
@@ -920,8 +1004,8 @@ function renderHist() {
 /* ---------- CARTES ---------- */
 function cardHTML(k, cls = "") { const L = TYPE_LBL[k.type]; return `<div class="kard ${k.type} ${cls}" data-id="${k.id}"><div class="face"><div class="top"><span class="tag">${TAG_ICON[k.type]}${L[0]}</span><span class="code">${k.id}</span></div><div class="art"><svg viewBox="0 0 100 100" role="img" aria-label="${esc(k.t)}">${CARD_ART[k.id]}</svg></div><div class="name">${esc(k.t)}</div><p class="eff">${esc(k.e)}</p><div class="foot">${L[1]}</div></div></div>`; }
 function backHTML(cls = "") { return `<div class="kard back ${cls}"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div>`; }
-function reveal(k) {
-  const box = $("#kdDrawn"); const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function reveal(k, box = $("#kdDrawn")) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (still) { box.innerHTML = cardHTML(k); return; }
   box.innerHTML = backHTML("flipOut");
   setTimeout(() => {
@@ -929,19 +1013,9 @@ function reveal(k) {
     setTimeout(() => $$(".spark", box).forEach(x => x.remove()), 900);
   }, 230);
 }
-function people() { const list = S.roster.map(r => ({ id: r.id, nom: r.nom, c: S.students[r.id] })); if (S.me.nom && !findKey(S.me.nom)) list.unshift({ id: "_me", nom: S.me.nom + " (ce téléphone)", c: S.me }); return list; }
-function renderCartes() {
-  const ps = people(); const sel = $("#kdWho"); const prev = sel.value;
-  sel.innerHTML = ps.length ? ps.map(p => `<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join("") : '<option value="">Renseignez votre nom dans le carnet</option>';
-  if (ps.some(p => p.id === prev)) sel.value = prev;
-  renderPurse(); $("#kdAll").innerHTML = CARDS.map(cardHTML).join("");
-}
-function who() { const id = $("#kdWho").value; if (id === "_me") return S.me; return S.students[id] || null; }
-function renderPurse() { const c = who(); $("#kdPurse").innerHTML = c ? `<div><b>${coins(c)}</b><span>pièces gagnées</span></div><div><b>${coins(c) - (c.spent || 0)}</b><span>pièces disponibles</span></div><div><b>${(c.kards || []).length}</b><span>cartes achetées</span></div>` : `<div style="grid-column:1/-1"><span>Aucun carnet pour ce coureur.</span></div>`; $("#kdBuy").disabled = !c || coins(c) - (c.spent || 0) < 50; }
-$("#kdWho").addEventListener("change", renderPurse);
-function draw() { const r = Math.random(); const pool = CARDS.filter(k => r < 0.5 ? k.type === "bonus" : r < 0.85 ? k.type === "malus" : k.type === "joker"); return pool[Math.floor(Math.random() * pool.length)]; }
-$("#kdBuy").addEventListener("click", () => { const c = who(); if (!c || coins(c) - (c.spent || 0) < 50) return; const k = draw(); c.spent = (c.spent || 0) + 50; c.kards = [...(c.kards || []), k.id]; c.t = Date.now(); save(); reveal(k); beep(1320, 0.12); beep(1760, 0.18, 0.12); renderPurse(); });
-$("#kdFree").addEventListener("click", () => { const k = draw(); reveal(k); beep(1320, 0.12); });
+function renderCartes() { $("#kdAll").innerHTML = CARDS.map(cardHTML).join(""); }
+function draw(taken = []) { const pool = CARDS.filter(k => !taken.includes(k.id)); const p = pool.length ? pool : CARDS; return p[Math.floor(Math.random() * p.length)]; }
+$("#kdFree").addEventListener("click", () => { reveal(draw(), $("#kdDrawn")); beep(1320, 0.12); });
 
 /* ---------- FORMATEUR ---------- */
 function parseRoster(text) {
@@ -986,11 +1060,11 @@ function renderFormateur() {
   const allRes = got.flatMap(x => x.c.chosen.map(d => result(x.c, d)).filter(Boolean));
   $("#kpis").innerHTML = `<div><b>${S.roster.length}</b><span>étudiants</span></div><div><b>${got.length}</b><span>carnets reçus</span></div><div><b>${vmas.length ? nf(vmas.reduce((a, b) => a + b, 0) / vmas.length, 1) : "—"}</b><span>VMA moyenne (km/h)</span></div><div><b>${allRes.length ? nf(allRes.filter(r => r.contract).length / allRes.length * 100, 0) + " %" : "—"}</b><span>contrats tenus</span></div>`;
   const cell = (c, d) => { const r = c && result(c, d); return r ? `${d}′ · ${sgn(r.ecart)} m` : c && c.chosen.includes(d) ? `${d}′ · —` : ""; };
-  $("#classTable").innerHTML = `<thead><tr><th>Étudiant</th><th>Gr.</th><th class="n">VMA</th><th>Course 1</th><th>Course 2</th><th class="n">Points</th><th class="n">FC max</th><th>Rossi moyen</th><th class="n">Pièces</th></tr></thead><tbody>${rows.map(({ r, c }) => {
+  $("#classTable").innerHTML = `<thead><tr><th>Étudiant</th><th>Gr.</th><th class="n">VMA</th><th>Course 1</th><th>Course 2</th><th class="n">Points</th><th class="n">FC max</th><th>Rossi moyen</th><th class="n">Contrats</th></tr></thead><tbody>${rows.map(({ r, c }) => {
     if (!c) return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(r.g)}</td><td class="n">—</td><td></td><td></td><td class="n"></td><td class="n"></td><td></td><td class="n"></td></tr>`;
     const rs = c.chosen.map(d => result(c, d)).filter(Boolean); const pts = rs.reduce((s, x) => s + (x.pts || 0), 0);
     const ro = c.chosen.map(d => courseOf(c, d)).filter(x => x.c && x.m && x.p); const rm = ro.length ? ro.reduce((s, x) => s + (x.c + x.m + x.p) / 3, 0) / ro.length : null;
-    return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(c.g || r.g)}</td><td class="n">${vma(c) ? nf(vma(c), 1) : "—"}</td><td>${cell(c, c.chosen[0])}</td><td>${cell(c, c.chosen[1])}</td><td class="n">${rs.length ? nf(pts, 1) + " / " + rs.length * 3 : ""}</td><td class="n">${fcmax(c) || ""}</td><td>${rm ? `<span class="sq" style="background:var(--r${Math.round(rm)});color:${rm >= 3.5 ? "#fff" : "#1d1400"}">${nf(rm, 1)}</span>` : ""}</td><td class="n">${coins(c) - (c.spent || 0)}</td></tr>`;
+    return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(c.g || r.g)}</td><td class="n">${vma(c) ? nf(vma(c), 1) : "—"}</td><td>${cell(c, c.chosen[0])}</td><td>${cell(c, c.chosen[1])}</td><td class="n">${rs.length ? nf(pts, 1) + " / " + rs.length * 3 : ""}</td><td class="n">${fcmax(c) || ""}</td><td>${rm ? `<span class="sq" style="background:var(--r${Math.round(rm)});color:${rm >= 3.5 ? "#fff" : "#1d1400"}">${nf(rm, 1)}</span>` : ""}</td><td class="n">${contrats(c)}</td></tr>`;
   }).join("") || '<tr><td colspan="9" class="note">Importez la liste ou chargez l\'exemple fictif.</td></tr>'}</tbody>`;
   $("#classCards").innerHTML = rows.map(({ r, c }) => {
     if (!c) return `<button class="ccard" data-id="${esc(r.id)}"><span class="l1"><b>${esc(r.nom)}</b><span class="note">${r.g ? "Gr. " + esc(r.g) : ""}</span></span><span class="meta">Carnet non reçu</span></button>`;
@@ -999,7 +1073,7 @@ function renderFormateur() {
     const chip = d => { if (!d) return ""; const x = result(c, d); return `<span class="pill ${x ? (x.contract ? "gold" : "track") : ""}">${d} min · ${x ? sgn(x.ecart) + " m" : "à saisir"}</span>`; };
     return `<button class="ccard" data-id="${esc(r.id)}"><span class="l1"><b>${esc(c.nom || r.nom)}</b><span class="note">${c.g || r.g ? "Gr. " + esc(c.g || r.g) + " · " : ""}VMA ${vma(c) ? nf(vma(c), 1) : "—"}</span></span>
       <span class="cs">${chip(c.chosen[0])}${chip(c.chosen[1])}</span>
-      <span class="meta">${rs.length ? `<span>Points <strong>${nf(pts, 1)} / ${rs.length * 3}</strong></span>` : ""}${fcmax(c) ? `<span>FC max <strong>${fcmax(c)}</strong></span>` : ""}${rm ? `<span>Rossi <strong>${nf(rm, 1)}</strong></span>` : ""}<span>Pièces <strong>${coins(c) - (c.spent || 0)}</strong></span></span></button>`;
+      <span class="meta">${rs.length ? `<span>Points <strong>${nf(pts, 1)} / ${rs.length * 3}</strong></span>` : ""}${fcmax(c) ? `<span>FC max <strong>${fcmax(c)}</strong></span>` : ""}${rm ? `<span>Rossi <strong>${nf(rm, 1)}</strong></span>` : ""}<span>Contrats <strong>${contrats(c)}</strong></span></span></button>`;
   }).join("") || '<p class="note">Importez la liste ou chargez l\'exemple fictif.</p>';
   $$("#classTable tr.click, #classCards .ccard").forEach(tr => tr.addEventListener("click", () => { const id = tr.dataset.id; if (!S.students[id]) { const r = S.roster.find(x => x.id === id); const c = blankCarnet(); c.nom = r.nom; c.g = r.g; S.students[id] = c; } editing = id; show("carnet"); }));
   const byD = DURS.map((d, i) => { const cs = got.filter(x => x.c.chosen.includes(d)).map(x => courseOf(x.c, d)).filter(x => x.c && x.m && x.p); const mean = k => cs.length ? cs.reduce((s, x) => s + x[k], 0) / cs.length : 0; return { name: `${d} min (${cs.length})`, col: COL[i], dash: i === 1, v: { c: mean("c"), m: mean("m"), p: mean("p") } }; });
@@ -1009,14 +1083,14 @@ function renderFormateur() {
     return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>${d} min</b><span class="note">${rs.length} course${rs.length > 1 ? "s" : ""} · ${ok} contrat${ok > 1 ? "s" : ""} tenu${ok > 1 ? "s" : ""} · écart moyen ${sgn(m)} m</span></div><div style="position:relative;height:16px;background:var(--sunk);border-radius:8px;margin-top:4px"><div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--muted)"></div><div style="position:absolute;top:2px;bottom:2px;border-radius:6px;background:${m >= 0 ? "var(--track)" : "var(--blue)"};${m >= 0 ? "left:50%" : "right:50%"};width:${w}%"></div></div></div>`; }).join("");
 }
 $("#csvBtn").addEventListener("click", async () => {
-  const head = ["Nom", "Groupe", "Age", "Palier Leger", "VMA saisie", "VMA retenue", "FC repos", "FC echauffement", "FC fin Leger", "Course 1 (min)", "Projet 1 (%)", "Distance visee 1 (m)", "Distance 1 (m)", "Ecart 1 (m)", "Points 1", "FC 1", "Rossi C1", "Rossi M1", "Rossi P1", "Course 2 (min)", "Projet 2 (%)", "Distance visee 2 (m)", "Distance 2 (m)", "Ecart 2 (m)", "Points 2", "FC 2", "Rossi C2", "Rossi M2", "Rossi P2", "Pieces disponibles", "Cartes"];
+  const head = ["Nom", "Groupe", "Age", "Palier Leger", "VMA saisie", "VMA retenue", "FC repos", "FC echauffement", "FC fin Leger", "Course 1 (min)", "Projet 1 (%)", "Distance visee 1 (m)", "Distance 1 (m)", "Ecart 1 (m)", "Points 1", "FC 1", "Rossi C1", "Rossi M1", "Rossi P1", "Course 2 (min)", "Projet 2 (%)", "Distance visee 2 (m)", "Distance 2 (m)", "Ecart 2 (m)", "Points 2", "FC 2", "Rossi C2", "Rossi M2", "Rossi P2", "Contrats tenus"];
   const q = v => { v = v == null ? "" : String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const dec = v => v == null || !isFinite(v) ? "" : String(Math.round(v * 10) / 10).replace(".", ",");
   const lines = [head.join(";")];
   S.roster.forEach(r => { const c = S.students[r.id]; if (!c) { lines.push([r.nom, r.g].map(q).join(";")); return; }
     const row = [c.nom || r.nom, c.g || r.g, c.age, dec(c.leger), dec(c.vmaM), dec(vma(c)), c.fc.repos, c.fc.echauf, c.fc.leger];
     [0, 1].forEach(i => { const d = c.chosen[i]; if (!d) { row.push("", "", "", "", "", "", "", "", "", ""); return; } const co = courseOf(c, d), tg = target(c, d), rs = result(c, d); row.push(d, co.pct, dec(tg && tg.dist), dec(rs && rs.dist), dec(rs && rs.ecart), dec(rs && rs.pts), co.fc, co.c || "", co.m || "", co.p || ""); });
-    row.push(coins(c) - (c.spent || 0), (c.kards || []).map(id => CARDS.find(k => k.id === id).t).join(" + "));
+    row.push(contrats(c));
     lines.push(row.map(q).join(";")); });
   const csv = "﻿" + lines.join("\r\n");
   let saved = false;
