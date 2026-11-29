@@ -177,7 +177,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 10 h 55</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 10</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -217,6 +217,7 @@ details[open] summary{margin-bottom:8px}
 
   <div class="card">
     <h2>4 · Mes deux courses</h2>
+    <div class="row" style="margin-bottom:8px"><span class="pill gold" id="parcoursInfo"></span><span class="lbl">Plots tous les</span><div class="seg plotSeg" id="plotSegC"><button data-v="25">25 m</button><button data-v="50">50 m</button></div></div>
     <p class="note" style="margin-top:0">Choisissez deux durées. Pour chacune, réglez votre projet en pourcentage de VMA : l'application calcule la distance à parcourir et le nombre de plots.</p>
     <div class="durs" id="durs"></div>
     <p class="note" id="dursMsg"></p>
@@ -317,7 +318,7 @@ details[open] summary{margin-bottom:8px}
         <div class="field"><label class="lbl" for="rfDur">Durée (min)</label><input id="rfDur" type="number" min="3" max="20" value="9"></div>
         <div class="field"><label class="lbl" for="rfPl">Places au refuge</label><input id="rfPl" type="number" min="1" max="3" value="2"></div>
         <div class="field"><label class="lbl" for="rfSize">Coureurs par équipe</label><input id="rfSize" type="number" min="3" max="6" value="4"></div>
-        <div class="field"><label class="lbl" for="rfTour">Longueur du tour (m)</label><input id="rfTour" type="number" min="20" max="400" value="200"></div>
+        <div class="field"><label class="lbl" for="rfTour">Longueur du tour (m)</label><input id="rfTour" type="number" min="20" max="400" value="250"></div>
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn navy" id="rfMake">Former les équipes</button>
@@ -370,10 +371,20 @@ details[open] summary{margin-bottom:8px}
   </div>
 </section>
 
+<!-- ============ VERROU ============ -->
+<section id="p-lock" class="grid" hidden>
+  <div class="card" style="max-width:440px">
+    <h2>Espace formateur</h2>
+    <p class="note">Accès réservé au formateur : saisissez le code.</p>
+    <div class="field"><label class="lbl" for="lockIn">Code</label><input id="lockIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+    <div class="row" style="margin-top:10px"><button class="btn navy" id="lockGo">Entrer</button><span class="note" id="lockMsg"></span></div>
+  </div>
+</section>
+
 <!-- ============ FORMATEUR ============ -->
 <section id="p-formateur" class="grid" hidden>
   <div>
-    <h1>Espace formateur</h1>
+    <div class="row" style="justify-content:space-between"><h1>Espace formateur</h1><button class="btn ghost sm" id="relock">Verrouiller</button></div>
     <p class="lead">Importez la liste des étudiants, recevez leurs carnets par QR code, suivez la classe et exportez les résultats. Les données restent dans ce navigateur.</p>
   </div>
   <div class="grid g2">
@@ -410,19 +421,19 @@ details[open] summary{margin-bottom:8px}
       <h2>Accès des étudiants</h2>
       <div class="field"><label class="lbl" for="pageUrl">Lien public de cette page</label><input id="pageUrl" type="url" placeholder="https://www.epsmania.com/appli/demi-fond-l3.html"></div>
       <p class="note">Ce lien sert au QR d'accès ci-dessous (à projeter) et aux QR codes des carnets. Gardez l'adresse proposée, sans les menus du site.</p>
+      <p class="note" id="accessTxt" style="word-break:break-all"></p>
       <div class="qr" id="qrAccess"></div>
     </div>
     <div class="card">
       <h2>Réglages du parcours</h2>
-      <div class="row" style="margin-bottom:10px"><div class="seg" id="presets"><button data-p="piste">Piste 400 m</button><button data-p="cour">Cour 200 m</button><button data-p="gym">Gymnase 100 m</button></div></div>
+      <div class="row" style="margin-bottom:10px"><span class="lbl">Plots tous les</span><div class="seg plotSeg" id="plotSegF"><button data-v="25">25 m</button><button data-v="50">50 m</button></div></div>
       <div class="fields">
-        <div class="field"><label class="lbl" for="sPlot">Écart entre plots (m)</label><input id="sPlot" type="number" min="5" max="100"></div>
         <div class="field"><label class="lbl" for="sTour">Longueur du tour (m)</label><input id="sTour" type="number" min="20" max="400"></div>
         <div class="field"><label class="lbl" for="sP3">Projet 3 min (% VMA)</label><input id="sP3" type="number" min="70" max="130"></div>
         <div class="field"><label class="lbl" for="sP6">Projet 6 min (% VMA)</label><input id="sP6" type="number" min="70" max="130"></div>
         <div class="field"><label class="lbl" for="sP9">Projet 9 min (% VMA)</label><input id="sP9" type="number" min="60" max="120"></div>
       </div>
-      <p class="note">Valeurs proposées par défaut, reprises du tableur de suivi : 120 % en 3 min, 100 % en 6 min, 85 % en 9 min. Chaque étudiant peut ajuster son projet. Les réglages valent pour ce navigateur.</p>
+      <p class="note">Valeurs proposées par défaut, reprises du tableur de suivi : 120 % en 3 min, 100 % en 6 min, 85 % en 9 min. Chaque étudiant peut ajuster son projet. Le QR d'accès transmet aux téléphones des étudiants la longueur du tour et l'écart entre les plots.</p>
     </div>
   </div>
   <div class="card">
@@ -499,10 +510,11 @@ const store = {
 };
 function blankCarnet() { return { nom: "", g: "", age: null, leger: null, vmaM: null, fcMode: 10, fc: { repos: null, echauf: null, leger: null }, chosen: [], co: {}, spent: 0, kards: [], t: 0 }; }
 const S = Object.assign({
-  settings: { plot: 50, tour: 200, pct: { 3: 120, 6: 100, 9: 85 }, url: PAGE_URL_DEFAULT },
+  settings: { plot: 50, tour: 250, pct: { 3: 120, 6: 100, 9: 85 }, url: PAGE_URL_DEFAULT, v: 2 },
   roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}
 }, store.get() || {});
 S.me = Object.assign(blankCarnet(), S.me || {});
+if (S.settings.v !== 2) { S.settings.tour = 250; if (![25, 50].includes(S.settings.plot)) S.settings.plot = 50; S.settings.v = 2; }
 function save() { if (!store.set(S)) toast("Enregistrement impossible dans ce navigateur : envoyez votre code avant de fermer."); }
 
 /* ---------- calculs ---------- */
@@ -593,8 +605,11 @@ const COL = ["var(--ink)", "var(--track)", "var(--gold)"];
 let editing = null; // id de l'étudiant édité par le formateur
 function cur() { return editing ? S.students[editing] : S.me; }
 function show(tab) {
+  if (tab === "formateur" && !unlocked()) { showLock(); return; }
+  $("#p-lock").hidden = true;
   $$("nav [role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
   ["carnet", "chrono", "refuge", "cartes", "formateur"].forEach(n => $("#p-" + n).hidden = n !== tab);
+  renderPlotSeg();
   if (tab === "carnet") renderCarnet();
   if (tab === "chrono") renderChrono();
   if (tab === "refuge") renderRefuge();
@@ -878,10 +893,9 @@ function addRoster(list) { let n = 0; list.forEach(r => { if (findKey(r.nom)) re
 $("#rosterAdd").addEventListener("click", () => { const n = addRoster(parseRoster($("#rosterIn").value)); $("#rosterMsg").textContent = n + " étudiant" + (n > 1 ? "s" : "") + " ajouté" + (n > 1 ? "s" : "") + "."; $("#rosterIn").value = ""; renderFormateur(); });
 $("#rosterFile").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const n = addRoster(parseRoster(t)); $("#rosterMsg").textContent = n + " ajouté(s) depuis le fichier."; renderFormateur(); }); e.target.value = ""; });
 $("#pageUrl").addEventListener("input", e => { S.settings.url = e.target.value.trim(); save(); renderAccess(); qrLast = ""; });
-function renderAccess() { const box = $("#qrAccess"); box.innerHTML = ""; const u = pageUrl(); if (!u || !window.QRious) { box.innerHTML = '<p class="note" style="margin:0;text-align:center">Le QR d\'accès apparaît quand le lien est renseigné.</p>'; return; } const cv = document.createElement("canvas"); box.appendChild(cv); new QRious({ element: cv, value: u.replace(/#.*$/, ""), size: 640, level: "M" }); }
-const PRESETS = { piste: { plot: 50, tour: 400 }, cour: { plot: 25, tour: 200 }, gym: { plot: 20, tour: 100 } };
-$$("#presets button").forEach(b => b.addEventListener("click", () => { Object.assign(S.settings, PRESETS[b.dataset.p]); save(); renderFormateur(); toast("Parcours : tour de " + S.settings.tour + " m, plots tous les " + S.settings.plot + " m."); }));
-[["#sPlot", v => S.settings.plot = v], ["#sTour", v => S.settings.tour = v], ["#sP3", v => S.settings.pct[3] = v], ["#sP6", v => S.settings.pct[6] = v], ["#sP9", v => S.settings.pct[9] = v]].forEach(([id, set]) => $(id).addEventListener("change", e => { const v = num(e.target.value); if (v) { set(v); save(); renderFormateur(); } }));
+function renderAccess() { const box = $("#qrAccess"); box.innerHTML = ""; const u = pageUrl(); if (!u || !window.QRious) { box.innerHTML = '<p class="note" style="margin:0;text-align:center">Le QR d\'accès apparaît quand le lien est renseigné.</p>'; return; } const cv = document.createElement("canvas"); box.appendChild(cv); const acc = u.replace(/#.*$/, "") + "#parcours-" + S.settings.tour + "-" + S.settings.plot; new QRious({ element: cv, value: acc, size: 640, level: "M" }); $("#accessTxt").textContent = "Lien à donner aux étudiants : " + acc; }
+
+[["#sTour", v => S.settings.tour = v], ["#sP3", v => S.settings.pct[3] = v], ["#sP6", v => S.settings.pct[6] = v], ["#sP9", v => S.settings.pct[9] = v]].forEach(([id, set]) => $(id).addEventListener("change", e => { const v = num(e.target.value); if (v) { set(v); save(); renderFormateur(); } }));
 function addCodes(text) { const l = decodeAll(text); if (!l.length) return null; const r = merge(l); return r; }
 $("#pasteAdd").addEventListener("click", () => { const r = addCodes($("#pasteIn").value); $("#scanMsg").textContent = r ? `${r.added} carnet(s) ajouté(s), ${r.upd} mis à jour${r.old ? ", " + r.old + " ignoré(s) car plus ancien(s) que la version déjà reçue" : ""}.` : "Aucun code DF506 reconnu."; if (r) { $("#pasteIn").value = ""; renderFormateur(); } });
 $("#copyAll").addEventListener("click", async () => { const t = S.roster.filter(r => S.students[r.id]).map(r => encode(S.students[r.id])).join("\n"); try { await navigator.clipboard.writeText(t); toast("Carnets copiés."); } catch (e) { $("#pasteIn").value = t; toast("Les codes sont dans la zone de texte : copiez-les."); } });
@@ -903,7 +917,7 @@ $("#demo").addEventListener("click", () => {
 });
 function renderFormateur() {
   $("#pageUrl").value = S.settings.url || ""; renderAccess();
-  $("#sPlot").value = S.settings.plot; $("#sTour").value = S.settings.tour; $("#sP3").value = S.settings.pct[3]; $("#sP6").value = S.settings.pct[6]; $("#sP9").value = S.settings.pct[9];
+  $("#sTour").value = S.settings.tour; renderPlotSeg(); $("#sP3").value = S.settings.pct[3]; $("#sP6").value = S.settings.pct[6]; $("#sP9").value = S.settings.pct[9];
   const rows = S.roster.map(r => ({ r, c: S.students[r.id] }));
   const got = rows.filter(x => x.c), vmas = got.map(x => vma(x.c)).filter(Boolean);
   const allRes = got.flatMap(x => x.c.chosen.map(d => result(x.c, d)).filter(Boolean));
@@ -938,10 +952,47 @@ $("#csvBtn").addEventListener("click", async () => {
   if (!saved) { const ta = $("#csvOut"); ta.hidden = false; ta.value = csv.slice(1); ta.select(); try { await navigator.clipboard.writeText(csv.slice(1)); toast("CSV copié : collez-le dans un tableur."); } catch (e) { toast("Copiez le texte CSV affiché sous le tableau."); } }
 });
 
+/* ---------- parcours ---------- */
+function setPlot(v) {
+  v = +v; const old = S.settings.plot; if (!v || v === old) return;
+  const conv = c => Object.values(c.co || {}).forEach(x => { if (x.plots != null) x.plots = Math.round(x.plots * old / v * 2) / 2; });
+  conv(S.me); Object.values(S.students).forEach(conv);
+  S.settings.plot = v; save(); qrLast = "";
+  toast("Plots tous les " + v + " m : les plots déjà saisis sont convertis.");
+}
+function renderPlotSeg() {
+  $$(".plotSeg button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === S.settings.plot)));
+  const pi = $("#parcoursInfo"); if (pi) pi.textContent = "Tour de " + S.settings.tour + " m · " + Math.round(S.settings.tour / S.settings.plot * 10) / 10 + " plots par tour";
+}
+$$(".plotSeg button").forEach(b => b.addEventListener("click", () => { setPlot(b.dataset.v); renderPlotSeg(); if (!$("#p-formateur").hidden) renderFormateur(); else renderCarnet(); }));
+
+/* ---------- verrou formateur ---------- */
+const CODE = "0205";
+let pending = null;
+function unlocked() { try { return localStorage.getItem("df506.prof") === "1"; } catch (e) { return !!window.__prof; } }
+function setUnlocked(on) { try { on ? localStorage.setItem("df506.prof", "1") : localStorage.removeItem("df506.prof"); } catch (e) {} window.__prof = on; }
+function showLock() {
+  $$("nav [role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === "formateur")));
+  ["carnet", "chrono", "refuge", "cartes", "formateur"].forEach(n => $("#p-" + n).hidden = true);
+  $("#p-lock").hidden = false; $("#lockIn").value = ""; $("#lockMsg").textContent = pending ? "Un carnet attend d'être ajouté : saisissez le code." : "";
+  setTimeout(() => $("#lockIn").focus(), 50);
+}
+function tryUnlock() {
+  if ($("#lockIn").value.trim() !== CODE) { $("#lockMsg").textContent = "Code incorrect."; return; }
+  setUnlocked(true); $("#p-lock").hidden = true;
+  if (pending) { const r = addCodes(pending); pending = null; show("formateur"); if (r) toast(`Carnet reçu : ${r.added ? "nouvel étudiant" : "mise à jour"}.`); }
+  else show("formateur");
+}
+$("#lockGo").addEventListener("click", tryUnlock);
+$("#lockIn").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+$("#relock").addEventListener("click", () => { setUnlocked(false); editing = null; show("carnet"); toast("Espace formateur verrouillé."); });
+
 /* ---------- démarrage ---------- */
 function fromHash() {
   const h = decodeURIComponent(location.hash || "");
-  if (h.includes("DF506.")) { const r = addCodes(h); try { history.replaceState(null, "", location.pathname + location.search + "#formateur"); } catch (e) {} show("formateur"); if (r) toast(`Carnet reçu : ${r.added ? "nouvel étudiant" : "mise à jour"}.`); return true; }
+  if (h.includes("DF506.")) { try { history.replaceState(null, "", location.pathname + location.search + "#formateur"); } catch (e) {} if (!unlocked()) { pending = h; showLock(); return true; } const r = addCodes(h); show("formateur"); if (r) toast(`Carnet reçu : ${r.added ? "nouvel étudiant" : "mise à jour"}.`); return true; }
+  const pm = h.match(/^#parcours-(\d{2,3})-(25|50)$/);
+  if (pm) { const t = +pm[1]; if (t >= 20 && t <= 400) S.settings.tour = t; setPlot(+pm[2]); save(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} show("carnet"); toast("Parcours : tour de " + S.settings.tour + " m, plots tous les " + S.settings.plot + " m."); return true; }
   if (h === "#formateur") { show("formateur"); return true; }
   return false;
 }
