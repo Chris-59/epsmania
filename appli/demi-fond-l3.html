@@ -63,6 +63,16 @@ input[type=range]{accent-color:var(--gold);min-height:36px}
 input,select,textarea{font:600 16px var(--body);color:var(--ink);background:var(--sunk);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:80px;resize:vertical;font-weight:400}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rgrow{display:grid;grid-template-columns:54px 1fr 60px;align-items:center;gap:8px;margin:7px 0}
+.rgrow .mn{font:700 14px var(--body);color:var(--ink)}
+.rgrow .tr{position:relative;height:34px;border-radius:8px;background:var(--sunk);overflow:hidden}
+.rgrow .ok{position:absolute;top:0;bottom:0;left:41.7%;width:16.6%;background:rgba(62,124,89,.28)}
+.rgrow .zero{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--ink);opacity:.55}
+.rgrow .bar{position:absolute;top:5px;bottom:5px;border-radius:5px}
+.rgrow .vl{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:800 14px var(--body);padding:0 8px;white-space:nowrap}
+.rgrow .ec{font:700 14px var(--body);text-align:right;color:var(--ink)}
+.rghead{display:grid;grid-template-columns:54px 1fr 60px;gap:8px;font:700 12px var(--body);color:var(--muted)}
+.rghead span:nth-child(2){display:flex;justify-content:space-between}
 .btn{text-decoration:none;display:inline-flex;align-items:center;font:700 15px var(--body);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1400}
 .btn.navy{background:var(--ink);border-color:var(--ink);color:var(--surface)}
@@ -211,7 +221,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 32</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 48</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -810,6 +820,19 @@ function regulData(c, d) {
   const mean = avg(iv), sdev = Math.sqrt(avg(iv.map(x => (x - mean) ** 2))), n3 = Math.max(1, Math.floor(iv.length / 3));
   return { sd, sp, iv, kmh, ecart, pct, cv: sdev / mean * 100, first: avg(kmh.slice(0, n3)), last: avg(kmh.slice(-n3)), tgKmh: tg.kmh, inBand: pct.filter(x => Math.abs(x) <= 10).length };
 }
+function regulHTML(R, d) {
+  const sd = R.sd, ms = R.tgKmh / 3.6, last = R.sp[R.sp.length - 1];
+  const distAt = t => { if (t <= 0) return 0; if (t >= last) return R.sp.length * sd; let i = R.sp.findIndex(x => x >= t); const t0 = i ? R.sp[i - 1] : 0, d0 = i * sd; return d0 + (t - t0) / (R.sp[i] - t0) * sd; };
+  const sg = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v));
+  let h = '<div class="rghead"><span>Minute</span><span><span>trop lent</span><span>juste</span><span>trop vite</span></span><span style="text-align:right">écart</span></div>';
+  for (let m = 1; m <= d; m++) {
+    const dm = distAt(m * 60) - distAt((m - 1) * 60), pct = (dm / (ms * 60) - 1) * 100, ec = distAt(m * 60) - ms * m * 60;
+    const cl = Math.max(-30, Math.min(30, pct)), w = Math.abs(cl) / 30 * 50, col = Math.abs(pct) <= 10 ? "#3E7C59" : pct > 0 ? "#C75A3F" : "#5B82C8";
+    const bar = cl >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`;
+    h += `<div class="rgrow"><span class="mn">${m} min</span><div class="tr"><div class="ok"></div><div class="zero"></div><div class="bar" style="${bar};background:${col}"></div><span class="vl" style="${w > 30 ? "color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);" : "color:var(--ink);text-shadow:none;"}${cl >= 0 ? "left:calc(50% + " + (w > 30 ? 0 : w) + "%)" : "right:calc(50% + " + (w > 30 ? 0 : w) + "%)"}">${sg(pct)} %</span></div><span class="ec">${sg(ec)} m</span></div>`;
+  }
+  return h;
+}
 function regulSVG(R, d) {
   const W = 480, L = 44, Rr = 10, T = 26, B = 30, tot = d * 60;
   const lim = Math.max(100, Math.ceil(Math.max(...R.ecart.map(Math.abs)) * 1.15 / 50) * 50), H1 = 200, ph = H1 - T - B;
@@ -848,9 +871,9 @@ function renderRegul(d) {
   }
   const cvTxt = R.cv < 5 ? "très régulier" : R.cv < 10 ? "régulier" : R.cv < 18 ? "assez irrégulier" : "irrégulier";
   const dv = (R.last / R.first - 1) * 100, trend = dv < -5 ? "Départ trop rapide : " + nf(Math.abs(dv), 0) + " % de vitesse perdue entre le début et la fin." : dv > 5 ? "Fin plus rapide que le début : projet un peu prudent au départ." : "Allure stable du début à la fin.";
-  box.innerHTML = `<h3 style="margin:14px 0 4px">Ma régularité${demo ? " · exemple fictif" : ""}</h3>${demo ? '<p class="note" style="margin:0 0 6px">Exemple avec des données inventées : départ trop rapide puis fatigue. Vos propres courbes remplaceront celui-ci.</p><button class="btn sm" id="rgx-' + d + '">Masquer l\'exemple</button>' : ""}${regulSVG(R, d)}
+  box.innerHTML = `<h3 style="margin:14px 0 4px">Ma régularité${demo ? " · exemple fictif" : ""}</h3>${demo ? '<p class="note" style="margin:0 0 6px">Exemple avec des données inventées : départ trop rapide puis fatigue. Vos propres courbes remplaceront celui-ci.</p><button class="btn sm" id="rgx-' + d + '">Masquer l\'exemple</button>' : ""}${regulHTML(R, d)}
     <div class="kv" style="margin-top:8px"><div><b>${nf(R.cv, 0)} %</b><span>variation entre les plots : ${cvTxt}</span></div><div><b>${R.inBand} / ${R.pct.length}</b><span>plots à ± 10 % du projet</span></div><div><b>${nf(R.first, 1)} → ${nf(R.last, 1)}</b><span>km/h, premier tiers puis dernier tiers</span></div></div>
-    <p class="note" style="margin:6px 0 0">${trend} Courbe : plus elle reste dans la bande jaune, mieux le contrat est tenu. Barres : plus elles sont courtes, plus la course est régulière (vert : à ± 10 % ; rouge : trop vite ; bleu : trop lent).</p>`;
+    <p class="note" style="margin:6px 0 0">${trend} Une ligne par minute : la barre part vers la droite si vous êtes allé trop vite (rouge), vers la gauche si trop lentement (bleu) ; la zone verte au centre, c\u2019est ± 10 % du projet. Tout à droite : vos mètres d\u2019avance (+) ou de retard (−) sur le projet à la fin de la minute. Le contrat est tenu si l\u2019écart final reste entre −50 m et +50 m.</p>`;
   if (demo) $("#rgx-" + d).addEventListener("click", () => { demoOn[d] = false; renderRegul(d); });
 }
 function renderCarnetOut() {
