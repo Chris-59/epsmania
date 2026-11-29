@@ -186,7 +186,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 06</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 10</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -680,6 +680,8 @@ function renderCourses() {
         <div class="lv5" role="group" aria-label="${a.t}">${[1, 2, 3, 4, 5].map(v => `<button class="lv" data-a="${a.k}" data-v="${v}" aria-pressed="${co[a.k] === v}" aria-label="${a.t} ${v} : ${LVL[v - 1]}">${v}</button>`).join("")}</div>
         <div class="desc">${co[a.k] ? `<b>${LVL[co[a.k] - 1]}</b> · ${a.d[co[a.k] - 1]}` : "De 1 (très facile) à 5 (très difficile)."}</div></div>`).join("")}</div>
       <div class="field" style="margin-top:8px"><label class="lbl" for="x-${d}">Ce que j'ai ressenti, ce qui m'a aidé</label><textarea id="x-${d}" maxlength="100" placeholder="ex. Parti trop vite, j'ai dû ralentir au 3e tour.">${esc(co.x)}</textarea></div>
+      <div class="row" style="margin-top:10px"><button class="btn red sm" id="rz-${d}">Remettre à zéro la course de ${d} min</button></div>
+      <div class="row" id="rzc-${d}" hidden style="margin-top:8px"><span class="note">Effacer les plots, le pouls, le triangle et le commentaire de cette course ?</span><button class="btn red sm" id="rzy-${d}">Oui, remettre à zéro</button><button class="btn ghost sm" id="rzn-${d}">Annuler</button></div>
     </div>`;
   }).join("") || `<div class="card"><p class="note" style="margin:0">Vos deux courses apparaîtront ici.</p></div>`;
   c.chosen.forEach(d => {
@@ -688,6 +690,9 @@ function renderCourses() {
     $("#pl-" + d).addEventListener("input", e => { co.plots = num(e.target.value); touch(); renderCourseOut(d); renderCarnetOut(); });
     $("#fcc-" + d).addEventListener("input", e => { co.fc = bpm(e.target.value, c.fcMode); touch(); renderCourseOut(d); });
     $("#x-" + d).addEventListener("input", e => { co.x = e.target.value.slice(0, 100); touch(); });
+    $("#rz-" + d).addEventListener("click", () => { $("#rzc-" + d).hidden = false; });
+    $("#rzn-" + d).addEventListener("click", () => { $("#rzc-" + d).hidden = true; });
+    $("#rzy-" + d).addEventListener("click", () => { c.co[d] = { pct: S.settings.pct[d], plots: null, fc: null, c: 0, m: 0, p: 0, x: "" }; touch(); renderCourses(); renderCarnetOut(); toast("Course de " + d + " min remise à zéro."); });
     $$("#ro-" + d + " .lv").forEach(b => b.addEventListener("click", () => { const a = b.dataset.a, v = +b.dataset.v; co[a] = co[a] === v ? 0 : v; touch(); renderCourses(); renderCarnetOut(); }));
     renderCourseOut(d);
   });
