@@ -211,7 +211,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 13 h 51</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 13 h 58</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -224,7 +224,8 @@ details[open] summary{margin-bottom:8px}
     <div class="card">
       <h2>1 · Qui court ?</h2>
       <div class="fields">
-        <div class="field" style="grid-column:1/-1"><label class="lbl" for="cNom">Nom et prénom</label><input id="cNom" list="rosterList" autocomplete="off" placeholder="ex. Martin Léa"><datalist id="rosterList"></datalist></div>
+        <div class="field" id="cWhoBox" style="grid-column:1/-1"><label class="lbl" for="cWho">Choisissez votre nom dans la liste</label><select id="cWho"></select></div>
+        <div class="field" id="cNomBox" style="grid-column:1/-1" hidden><label class="lbl" for="cNom">Nom et prénom (saisie manuelle)</label><input id="cNom" autocomplete="off" placeholder="ex. Martin Léa"></div>
         <div class="field"><label class="lbl" for="cGr">Groupe ou équipe</label><input id="cGr" placeholder="ex. 3"></div>
         <div class="field"><label class="lbl" for="cAge">Âge</label><input id="cAge" type="number" inputmode="numeric" min="16" max="70" placeholder="ex. 21"></div>
       </div>
@@ -443,6 +444,15 @@ details[open] summary{margin-bottom:8px}
         <label class="btn filebtn" for="rosterFile">Fichier CSV<input type="file" id="rosterFile" accept=".csv,.txt,text/csv,text/plain"></label>
         <span class="note" id="rosterMsg"></span>
       </div>
+      <div class="tsep">
+        <label class="lbl" for="rmNom">Ajouter une personne à la main</label>
+        <div class="row" style="gap:8px"><input id="rmNom" placeholder="Nom Prénom" autocomplete="off" style="flex:1;min-width:160px"><input id="rmG" placeholder="Gr." autocomplete="off" style="max-width:80px"><button class="btn navy sm" id="rmAdd">Ajouter</button></div>
+      </div>
+      <div class="tsep">
+        <label class="lbl" for="rmSel">Retirer une personne de la liste</label>
+        <div class="row" style="gap:8px"><select id="rmSel" style="flex:1;min-width:160px"></select><button class="btn red sm" id="rmDel">Retirer</button></div>
+        <p class="note" id="rmMsg" style="margin:6px 0 0"></p>
+      </div>
     </div>
     <div class="card">
       <h2>2 · Recevoir les carnets</h2>
@@ -467,6 +477,8 @@ details[open] summary{margin-bottom:8px}
       <h2>Accès des étudiants</h2>
       <div class="field"><label class="lbl" for="pageUrl">Lien public de cette page</label><input id="pageUrl" type="url" placeholder="https://www.epsmania.com/appli/demi-fond-l3.html"></div>
       <p class="note">Ce lien sert au QR d'accès ci-dessous (à projeter) et aux QR codes des carnets. Gardez l'adresse proposée, sans les menus du site.</p>
+      <label class="row note" style="gap:6px;margin:8px 0"><input type="checkbox" id="withList" style="width:22px;min-height:22px"> placer la liste de la classe dans le QR d'accès</label>
+      <p class="note" id="listNote" style="margin:0 0 6px"></p>
       <p class="note" id="accessTxt" style="word-break:break-all"></p>
       <div class="qr" id="qrAccess"></div>
     </div>
@@ -479,7 +491,7 @@ details[open] summary{margin-bottom:8px}
         <div class="field"><label class="lbl" for="sP6">Projet 6 min (% VMA)</label><input id="sP6" type="number" min="70" max="130"></div>
         <div class="field"><label class="lbl" for="sP9">Projet 9 min (% VMA)</label><input id="sP9" type="number" min="60" max="120"></div>
       </div>
-      <p class="note">Valeurs proposées par défaut, reprises du tableur de suivi : 120 % en 3 min, 100 % en 6 min, 85 % en 9 min. Chaque étudiant peut ajuster son projet. Le QR d'accès transmet aux téléphones des étudiants la longueur du tour et l'écart entre les plots.</p>
+      <p class="note">Valeurs proposées par défaut : 120 % en 3 min, 100 % en 6 min, 85 % en 9 min. Chaque étudiant peut ajuster son projet. Le QR d'accès transmet aux téléphones des étudiants la longueur du tour, l'écart entre les plots et, si vous le souhaitez, la liste de la classe.</p>
     </div>
   </div>
   <div class="card">
@@ -574,9 +586,11 @@ const store = {
 function blankCarnet() { return { nom: "", g: "", age: null, leger: null, vmaM: null, fcMode: 10, fc: { repos: null, echauf: null, leger: null }, chosen: [], co: {}, spent: 0, kards: [], t: 0 }; }
 const S = Object.assign({
   settings: { plot: 50, tour: 250, pct: { 3: 120, 6: 100, 9: 85 }, url: PAGE_URL_DEFAULT, v: 2 },
-  roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}, tk: {}, noCards: false
+  roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}, tk: {}, noCards: false, classList: []
 }, store.get() || {});
 S.me = Object.assign(blankCarnet(), S.me || {});
+if (!Array.isArray(S.classList)) S.classList = [];
+S.roster = (S.roster || []).filter(r => !(isHeaderName(r.nom) && !(S.students && S.students[r.id])));
 if (S.settings.v !== 2) { S.settings.tour = 250; if (![25, 50].includes(S.settings.plot)) S.settings.plot = 50; S.settings.v = 2; }
 function save() { if (!store.set(S)) toast("Enregistrement impossible dans ce navigateur : envoyez votre code avant de fermer."); }
 
@@ -685,6 +699,28 @@ $$("nav [role=tab]").forEach(b => b.addEventListener("click", () => show(b.datas
 /* ---------- CARNET ---------- */
 function bindField(id, get, set) { const el = $(id); el.addEventListener("input", () => { set(el.value); touch(); renderCarnetOut(); }); return () => { el.value = get() ?? ""; }; }
 function touch() { cur().t = Date.now(); save(); }
+let whoManual = false;
+function listPeople() {
+  const seen = new Set(), out = [];
+  [...(S.classList || []), ...S.roster.map(r => ({ n: r.nom, g: r.g }))].forEach(p => { const k = norm(p.n); if (!k || seen.has(k)) return; seen.add(k); out.push({ n: p.n, g: p.g || "" }); });
+  return out.sort((a, b) => a.n.localeCompare(b.n, "fr"));
+}
+function renderWho() {
+  const sel = $("#cWho"), c = cur(), L = listPeople(), nm = c.nom || "";
+  const hit = L.find(p => norm(p.n) === norm(nm));
+  const manual = whoManual || !L.length || (nm && !hit);
+  $("#cWhoBox").hidden = !L.length;
+  sel.innerHTML = '<option value="">— Choisir —</option>' + L.map(p => `<option value="${esc(p.n)}">${esc(p.n)}${p.g ? " · " + esc(p.g) : ""}</option>`).join("") + '<option value="__autre">Autre : ajouter mon nom à la main</option>';
+  sel.value = manual && L.length ? "__autre" : (hit ? hit.n : "");
+  $("#cNomBox").hidden = !manual;
+}
+$("#cWho").addEventListener("change", e => {
+  const v = e.target.value, c = cur();
+  if (v === "__autre") { whoManual = true; renderWho(); $("#cNom").focus(); return; }
+  whoManual = false; if (!v) return;
+  const p = listPeople().find(x => x.n === v); c.nom = v; if (p && p.g && !c.g) c.g = p.g;
+  touch(); renderCarnet();
+});
 const fills = [
   bindField("#cNom", () => cur().nom, v => cur().nom = v.slice(0, 40)),
   bindField("#cGr", () => cur().g, v => cur().g = v.slice(0, 6)),
@@ -698,7 +734,7 @@ function renderCarnet() {
   $("#editBar").hidden = !editing; $("#sendCard").hidden = !!editing;
   $("#carnetTitle").textContent = editing ? "Carnet de " + (c.nom || "l'étudiant") : "Mon carnet de coureur";
   if (editing) $("#editWho").textContent = "Saisie par le formateur";
-  $("#rosterList").innerHTML = S.roster.map(r => `<option value="${esc(r.nom)}">`).join("");
+  renderWho();
   fills.forEach(f => f());
   $$("#fcMode button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.m === c.fcMode)));
   const unit = c.fcMode === 15 ? "15 s" : "10 s";
@@ -1018,19 +1054,40 @@ function draw(taken = []) { const pool = CARDS.filter(k => !taken.includes(k.id)
 $("#kdFree").addEventListener("click", () => { reveal(draw(), $("#kdDrawn")); beep(1320, 0.12); });
 
 /* ---------- FORMATEUR ---------- */
+const HEAD_WORDS = new Set(["nom", "noms", "prenom", "prenoms", "adresse", "de", "courriel", "email", "mail", "e", "groupe", "groupes", "etudiant", "etudiants", "name", "first", "last", "student", "classe", "numero", "identifiant"]);
+function isHeaderName(nom) { const t = norm(nom).split(" ").filter(Boolean); return !t.length || t.every(w => HEAD_WORDS.has(w)); }
 function parseRoster(text) {
   return text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
-    const parts = l.split(/[;\t]|,(?=\s*\S+\s*$)/).map(x => x.trim().replace(/^"|"$/g, ""));
+    const raw = l.split(/[;\t]|,(?=\s*\S+\s*$)|,(?=\s*[^,\s])/).map(x => x.trim().replace(/^"|"$/g, "")).filter(x => x !== "");
+    const hadMail = raw.some(x => x.includes("@"));
+    const parts = raw.filter(x => !x.includes("@"));
+    if (!parts.length) return { nom: "", g: "" };
     let nom = parts[0], g = parts[1] || "";
-    if (parts.length >= 3 && !/^\d+$/.test(parts[1])) { nom = parts[0] + " " + parts[1]; g = parts[2] || ""; }
+    const second = parts[1] || "";
+    if (parts.length >= 3 && !/^\w{1,6}$/.test(second)) { nom = parts[0] + " " + parts[1]; g = parts[2] || ""; }
+    else if (hadMail && parts.length === 2 && !/^\d+$/.test(second)) { nom = parts[0] + " " + parts[1]; g = ""; }
     return { nom: nom.slice(0, 40), g: g.slice(0, 6) };
-  }).filter(r => r.nom && !/^(nom|name|etudiant|étudiant)\b/i.test(r.nom));
+  }).filter(r => r.nom && !isHeaderName(r.nom));
 }
 function addRoster(list) { let n = 0; list.forEach(r => { if (findKey(r.nom)) return; S.roster.push({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nom: r.nom, g: r.g }); n++; }); save(); return n; }
+$("#rmAdd").addEventListener("click", () => { const nom = $("#rmNom").value.trim().slice(0, 40); if (!nom || isHeaderName(nom)) { $("#rmMsg").textContent = "Saisissez un nom et un prénom."; return; } const n = addRoster([{ nom, g: $("#rmG").value.trim().slice(0, 6) }]); $("#rmMsg").textContent = n ? nom + " ajouté(e)." : nom + " est déjà dans la liste."; $("#rmNom").value = ""; $("#rmNom").focus(); renderFormateur(); });
+$("#rmNom").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#rmAdd").click(); } });
+let rmTimer = null;
+$("#rmDel").addEventListener("click", () => {
+  const id = $("#rmSel").value; const r = S.roster.find(x => x.id === id); if (!r) { $("#rmMsg").textContent = "Choisissez une personne."; return; }
+  const b = $("#rmDel");
+  if (b.dataset.arm !== id) { b.dataset.arm = id; b.textContent = "Confirmer le retrait"; $("#rmMsg").textContent = "Retirer " + r.nom + (S.students[id] ? " et son carnet" : "") + " ? Touchez de nouveau pour confirmer."; clearTimeout(rmTimer); rmTimer = setTimeout(() => { b.dataset.arm = ""; b.textContent = "Retirer"; }, 5000); return; }
+  clearTimeout(rmTimer); b.dataset.arm = ""; b.textContent = "Retirer";
+  S.roster = S.roster.filter(x => x.id !== id); delete S.students[id]; S.teams.forEach(t => t.m = t.m.filter(m => m !== id)); save();
+  $("#rmMsg").textContent = r.nom + " retiré(e)."; renderFormateur();
+});
 $("#rosterAdd").addEventListener("click", () => { const n = addRoster(parseRoster($("#rosterIn").value)); $("#rosterMsg").textContent = n + " étudiant" + (n > 1 ? "s" : "") + " ajouté" + (n > 1 ? "s" : "") + "."; $("#rosterIn").value = ""; renderFormateur(); });
 $("#rosterFile").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const n = addRoster(parseRoster(t)); $("#rosterMsg").textContent = n + " ajouté(s) depuis le fichier."; renderFormateur(); }); e.target.value = ""; });
+$("#withList").addEventListener("change", e => { S.settings.withList = e.target.checked; save(); renderAccess(); });
 $("#pageUrl").addEventListener("input", e => { S.settings.url = e.target.value.trim(); save(); renderAccess(); qrLast = ""; });
-function renderAccess() { const box = $("#qrAccess"); box.innerHTML = ""; const u = pageUrl(); if (!u || !window.QRious) { box.innerHTML = '<p class="note" style="margin:0;text-align:center">Le QR d\'accès apparaît quand le lien est renseigné.</p>'; return; } const cv = document.createElement("canvas"); box.appendChild(cv); const acc = u.replace(/#.*$/, "") + "#parcours-" + S.settings.tour + "-" + S.settings.plot; new QRious({ element: cv, value: acc, size: 640, level: "M" }); $("#accessTxt").textContent = "Lien à donner aux étudiants : " + acc; }
+function renderAccess() { const box = $("#qrAccess"); box.innerHTML = ""; const u = pageUrl(); if (!u || !window.QRious) { box.innerHTML = '<p class="note" style="margin:0;text-align:center">Le QR d\'accès apparaît quand le lien est renseigné.</p>'; return; } const cv = document.createElement("canvas"); box.appendChild(cv); const base = u.replace(/#.*$/, ""); let acc = base + "#parcours-" + S.settings.tour + "-" + S.settings.plot, withL = false;
+  if (S.settings.withList !== false && S.roster.length) { const cand = base + "#liste-" + S.settings.tour + "-" + S.settings.plot + "-" + b64u(JSON.stringify(S.roster.map(r => [r.nom, r.g]))); if (cand.length <= 1800) { acc = cand; withL = true; } }
+  $("#listNote").textContent = S.roster.length ? (withL ? "Le QR contient la liste de la classe (" + S.roster.length + " noms) : les étudiants choisissent leur nom dans un menu." : S.settings.withList === false ? "Liste non incluse dans le QR." : "Liste trop longue pour le QR : les étudiants saisiront leur nom.") : "Importez la liste pour la placer dans le QR."; new QRious({ element: cv, value: acc, size: 640, level: "M" }); $("#accessTxt").textContent = acc.length > 160 ? "Lien à donner aux étudiants : " + acc.slice(0, 90) + "… (long : utilisez le QR)" : "Lien à donner aux étudiants : " + acc; }
 
 [["#sTour", v => S.settings.tour = v], ["#sP3", v => S.settings.pct[3] = v], ["#sP6", v => S.settings.pct[6] = v], ["#sP9", v => S.settings.pct[9] = v]].forEach(([id, set]) => $(id).addEventListener("change", e => { const v = num(e.target.value); if (v) { set(v); save(); renderFormateur(); } }));
 function addCodes(text) { const l = decodeAll(text); if (!l.length) return null; const r = merge(l); return r; }
@@ -1053,7 +1110,8 @@ $("#demo").addEventListener("click", () => {
   save(); renderFormateur(); toast("Exemple fictif chargé (six étudiants).");
 });
 function renderFormateur() {
-  $("#pageUrl").value = S.settings.url || ""; renderAccess();
+  $("#pageUrl").value = S.settings.url || ""; $("#withList").checked = S.settings.withList !== false; renderAccess();
+  $("#rmSel").innerHTML = S.roster.length ? S.roster.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(r => `<option value="${esc(r.id)}">${esc(r.nom)}${r.g ? " · " + esc(r.g) : ""}</option>`).join("") : '<option value="">Liste vide</option>';
   $("#sTour").value = S.settings.tour; renderPlotSeg(); $("#sP3").value = S.settings.pct[3]; $("#sP6").value = S.settings.pct[6]; $("#sP9").value = S.settings.pct[9];
   const rows = S.roster.map(r => ({ r, c: S.students[r.id] }));
   const got = rows.filter(x => x.c), vmas = got.map(x => vma(x.c)).filter(Boolean);
@@ -1139,6 +1197,16 @@ function fromHash() {
   if (h.includes("DF506.")) { try { history.replaceState(null, "", location.pathname + location.search + "#formateur"); } catch (e) {} if (!unlocked()) { pending = h; showLock(); return true; } const r = addCodes(h); show("formateur"); if (r) toast(`Carnet reçu : ${r.added ? "nouvel étudiant" : "mise à jour"}.`); return true; }
   const pm = h.match(/^#parcours-(\d{2,3})-(25|50)$/);
   if (pm) { const t = +pm[1]; if (t >= 20 && t <= 400) S.settings.tour = t; setPlot(+pm[2]); save(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} show("carnet"); toast("Parcours : tour de " + S.settings.tour + " m, plots tous les " + S.settings.plot + " m."); return true; }
+  const lm = h.match(/^#liste-(\d{2,3})-(25|50)-([A-Za-z0-9_-]+)$/);
+  if (lm) {
+    try {
+      const arr = JSON.parse(unb64u(lm[3])); const t = +lm[1]; if (t >= 20 && t <= 400) S.settings.tour = t; setPlot(+lm[2]);
+      S.classList = (Array.isArray(arr) ? arr : []).map(x => ({ n: String(x[0] || "").slice(0, 40), g: String(x[1] || "").slice(0, 6) })).filter(x => x.n && !isHeaderName(x.n)).slice(0, 300);
+      save(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} show("carnet");
+      toast("Liste de la classe reçue : " + S.classList.length + " noms. Choisissez le vôtre.");
+    } catch (e) { toast("Lien de la classe illisible."); show("carnet"); }
+    return true;
+  }
   if (h === "#formateur") { show("formateur"); return true; }
   return false;
 }
