@@ -211,7 +211,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 07</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 09</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -591,7 +591,6 @@ const S = Object.assign({
 }, store.get() || {});
 S.me = Object.assign(blankCarnet(), S.me || {});
 if (!Array.isArray(S.classList)) S.classList = [];
-S.roster = (S.roster || []).filter(r => !(isHeaderName(r.nom) && !(S.students && S.students[r.id])));
 if (S.settings.v !== 2) { S.settings.tour = 250; if (![25, 50].includes(S.settings.plot)) S.settings.plot = 50; S.settings.v = 2; }
 function save() { if (!store.set(S)) toast("Enregistrement impossible dans ce navigateur : envoyez votre code avant de fermer."); }
 
@@ -1245,6 +1244,7 @@ $("#lockGo").addEventListener("click", tryUnlock);
 $("#lockIn").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
 $("#relock").addEventListener("click", () => { setUnlocked(false); editing = null; show("carnet"); toast("Espace formateur verrouillé."); });
 
+S.roster = (S.roster || []).filter(r => !(isHeaderName(r.nom) && !(S.students && S.students[r.id])));
 /* ---------- démarrage ---------- */
 function fromHash() {
   const h = decodeURIComponent(location.hash || "");
