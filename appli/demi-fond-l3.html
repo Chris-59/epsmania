@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Demi-fond L3 · carnet du coureur</title>
+<title>Exploration du demi-fond et de la course en durée · L3</title>
 <meta name="robots" content="noindex">
 <script>try{var t=localStorage.getItem('epsmania-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
@@ -199,7 +199,7 @@ details[open] summary{margin-bottom:8px}
 <body>
 <header>
   <div class="hw">
-    <div class="brand">Demi-fond <b>L3</b><small>UE 506.2 · carnet du coureur · FDE Perpignan</small></div>
+    <div class="brand">Course en durée <b>L3</b><small>Exploration du demi-fond et de la course en durée · UE 506.2 · FDE Perpignan</small></div>
     <nav role="tablist" aria-label="Rubriques">
       <button role="tab" data-tab="carnet" aria-selected="true">Mon carnet</button>
       <button role="tab" data-tab="chrono" aria-selected="false">Chrono</button>
@@ -211,12 +211,12 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 15</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 32</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
     <h1 id="carnetTitle">Mon carnet de coureur</h1>
-    <p class="lead" id="carnetLead">Votre VMA, vos deux courses parmi 3, 6 et 9 minutes, votre fréquence cardiaque et vos ressentis. Tout reste sur ce téléphone jusqu'à ce que vous montriez votre QR code au formateur.</p>
+    <p class="lead" id="carnetLead">Votre VMA, votre course de 3 ou de 6 minutes, votre fréquence cardiaque et vos ressentis. Tout reste sur ce téléphone jusqu'à ce que vous montriez votre QR code au formateur.</p>
     <div class="row" id="editBar" hidden><span class="pill gold" id="editWho"></span><button class="btn sm" id="editDone">Revenir à la classe</button></div>
   </div>
 
@@ -251,9 +251,9 @@ details[open] summary{margin-bottom:8px}
   </div>
 
   <div class="card">
-    <h2>4 · Mes deux courses</h2>
+    <h2>4 · Ma course</h2>
     <div class="row" style="margin-bottom:8px"><span class="pill gold" id="parcoursInfo"></span><span class="lbl">Plots tous les</span><div class="seg plotSeg" id="plotSegC"><button data-v="25">25 m</button><button data-v="50">50 m</button></div></div>
-    <p class="note" style="margin-top:0">Choisissez deux durées. Pour chacune, réglez votre projet en pourcentage de VMA : l'application calcule la distance à parcourir et le nombre de plots.</p>
+    <p class="note" style="margin-top:0">Choisissez une seule course, de 3 ou de 6 minutes. Réglez votre projet en pourcentage de VMA : l'application calcule la distance à parcourir et le nombre de plots.</p>
     <div class="durs" id="durs"></div>
     <p class="note" id="dursMsg"></p>
   </div>
@@ -321,7 +321,7 @@ details[open] summary{margin-bottom:8px}
       <div class="row" style="justify-content:center;margin:14px 0"><button class="btn gold" id="lvStart">Départ</button><button class="btn" id="lvStop" disabled>Arrêter</button><button class="btn ghost" id="lvUndo" disabled>Annuler le dernier plot</button></div>
       <button class="tap" id="lvTap" disabled>Plot !</button>
       <div class="kv" id="lvLive"></div>
-      <div class="row" id="lvSave" hidden><button class="btn navy" id="lvSaveBtn">Enregistrer ce résultat dans le carnet</button><span class="note" id="lvSaveMsg"></span></div>
+      <div class="row" id="lvSave" hidden><button class="btn navy" id="lvSaveBtn">Enregistrer ce résultat dans le carnet</button><span class="note" id="lvSaveMsg"></span><button class="btn gold sm" id="lvToCarnet" hidden>Voir mon graphique de régularité</button></div>
     </div>
   </div>
 
@@ -491,9 +491,9 @@ details[open] summary{margin-bottom:8px}
         <div class="field"><label class="lbl" for="sTour">Longueur du tour (m)</label><input id="sTour" type="number" min="20" max="400"></div>
         <div class="field"><label class="lbl" for="sP3">Projet 3 min (% VMA)</label><input id="sP3" type="number" min="70" max="130"></div>
         <div class="field"><label class="lbl" for="sP6">Projet 6 min (% VMA)</label><input id="sP6" type="number" min="70" max="130"></div>
-        <div class="field"><label class="lbl" for="sP9">Projet 9 min (% VMA)</label><input id="sP9" type="number" min="60" max="120"></div>
+        
       </div>
-      <p class="note">Valeurs proposées par défaut : 120 % en 3 min, 100 % en 6 min, 85 % en 9 min. Chaque étudiant peut ajuster son projet. Le QR d'accès transmet aux téléphones des étudiants la longueur du tour, l'écart entre les plots et, si vous le souhaitez, la liste de la classe.</p>
+      <p class="note">Valeurs proposées par défaut : 120 % en 3 min et 100 % en 6 min. Chaque étudiant peut ajuster son projet. Le QR d'accès transmet aux téléphones des étudiants la longueur du tour, l'écart entre les plots et, si vous le souhaitez, la liste de la classe.</p>
     </div>
   </div>
   <div class="card">
@@ -530,7 +530,7 @@ details[open] summary{margin-bottom:8px}
 const PAGE_URL_DEFAULT = "https://www.epsmania.com/appli/demi-fond-l3.html";
 const PREFIX = "DF506.";
 const MAIL = "christophe.honthaas@umontpellier.fr";
-const DURS = [3, 6, 9];
+const DURS = [3, 6];
 const ASPECTS = [
   { k: "c", t: "Cardio-respiratoire", q: "« je respire… »", d: ["Respiration normale, je parle sans gêne", "Je respire plus vite, je parle encore facilement", "Essoufflé, je parle par phrases courtes", "Très essoufflé, je ne dis que quelques mots", "À bout de souffle, je ne peux plus parler"] },
   { k: "m", t: "Musculo-articulaire", q: "« mes muscles… »", d: ["Muscles relâchés, aucune gêne", "Je sens mes muscles travailler", "Les muscles chauffent, légère fatigue", "Fatigue intense, muscles durs", "Brûlures, je dois ralentir ou m'arrêter"] },
@@ -749,10 +749,10 @@ function renderCarnet() {
   $("#durs").innerHTML = DURS.map(d => `<button class="dur" data-d="${d}" aria-pressed="${c.chosen.includes(d)}"><b>${d} min</b><span>${S.settings.pct[d]} % VMA proposé</span></button>`).join("");
   $$("#durs .dur").forEach(b => b.addEventListener("click", () => {
     const d = +b.dataset.d; const i = c.chosen.indexOf(d);
-    if (i >= 0) c.chosen.splice(i, 1); else { if (c.chosen.length >= 2) c.chosen.shift(); c.chosen.push(d); }
+    if (i >= 0) c.chosen.splice(i, 1); else c.chosen = [d];
     c.chosen.sort((a, b) => a - b); touch(); renderCarnet();
   }));
-  $("#dursMsg").textContent = c.chosen.length < 2 ? "Choisissez " + (2 - c.chosen.length) + " durée" + (c.chosen.length ? "" : "s") + "." : "Deux courses choisies : " + c.chosen.join(" min et ") + " min.";
+  $("#dursMsg").textContent = c.chosen.length ? "Course choisie : " + c.chosen[0] + " min. Vous pouvez en changer." : "Choisissez une durée : 3 ou 6 minutes.";
   renderCourses(); renderCarnetOut();
 }
 function renderCourses() {
@@ -760,7 +760,7 @@ function renderCourses() {
   $("#courses").innerHTML = c.chosen.map((d, i) => {
     const co = courseOf(c, d);
     return `<div class="card course ${i ? "b" : ""}" data-d="${d}">
-      <div class="row" style="justify-content:space-between"><h2>Course de ${d} minutes</h2><span class="pill ${i ? "track" : ""}">course ${i + 1}</span></div>
+      <div class="row" style="justify-content:space-between"><h2>Course de ${d} minutes</h2><span class="pill ${i ? "track" : ""}">ma course</span></div>
       <div class="field" style="margin-top:8px"><label class="lbl" for="pct-${d}">Mon projet : <span id="pctv-${d}">${co.pct}</span> % de ma VMA</label>
         <input id="pct-${d}" type="range" min="60" max="130" step="5" value="${co.pct}" style="padding:0;background:none;border:0"></div>
       <div class="kv" id="tg-${d}"></div>
@@ -779,7 +779,8 @@ function renderCourses() {
       <div class="row" style="margin-top:10px"><button class="btn red sm" id="rz-${d}">Remettre à zéro la course de ${d} min</button></div>
       <div class="row" id="rzc-${d}" hidden style="margin-top:8px"><span class="note">Effacer les plots, le pouls, le triangle et le commentaire de cette course ?</span><button class="btn red sm" id="rzy-${d}">Oui, remettre à zéro</button><button class="btn ghost sm" id="rzn-${d}">Annuler</button></div>
     </div>`;
-  }).join("") || `<div class="card"><p class="note" style="margin:0">Vos deux courses apparaîtront ici.</p></div>`;
+  }).join("") || `<div class="card"><p class="note" style="margin:0 0 6px">Votre course apparaîtra ici : choisissez 3 ou 6 minutes ci-dessus.</p><div id="rg-6"></div></div>`;
+  if (!c.chosen.length) renderRegul(6);
   c.chosen.forEach(d => {
     const co = courseOf(c, d);
     $("#pct-" + d).addEventListener("input", e => { co.pct = +e.target.value; $("#pctv-" + d).textContent = co.pct; touch(); renderCourseOut(d); renderCarnetOut(); });
@@ -830,15 +831,27 @@ function regulSVG(R, d) {
   b += `<text x="${L}" y="${H2 - 10}" font-size="12" fill="#58617A">plot 1</text><text x="${W - Rr}" y="${H2 - 10}" font-size="12" text-anchor="end" fill="#58617A">plot ${n}</text></svg>`;
   return a + b;
 }
+function demoCarnet(c, d) {
+  const f = Object.assign({}, c, { co: Object.assign({}, c.co) }); if (!vma(f)) f.vmaM = 14;
+  const base = courseOf(f, d), tg = target(f, d); if (!tg) return null;
+  const sp = []; let t = 0, i = 0; const n = Math.round(tg.plots);
+  while (i < n * 1.6) { const k = tg.perPlot / (1.18 - 0.34 * Math.min(1, t / (d * 60))); t += k; if (t > d * 60) break; sp.push(+t.toFixed(1)); i++; }
+  f.co[d] = Object.assign({}, base, { sp, sd: S.settings.plot }); return f;
+}
+const demoOn = {};
 function renderRegul(d) {
-  const box = $("#rg-" + d); if (!box) return; const c = cur(), tg = target(c, d), R = regulData(c, d);
-  if (!tg) { box.innerHTML = ""; return; }
-  if (!R) { box.innerHTML = '<p class="note" style="margin:8px 0 0">Graphique de régularité : courez avec le lièvre sonore (onglet Chrono) et enregistrez le résultat, les temps de passage sont gardés.</p>'; return; }
+  const box = $("#rg-" + d); if (!box) return; let c = cur(), tg = target(c, d), R = regulData(c, d), demo = false;
+  if (!R && demoOn[d]) { const f = demoCarnet(c, d); if (f) { c = f; tg = target(c, d); R = regulData(c, d); demo = true; } }
+  if (!R) {
+    box.innerHTML = `<h3 style="margin:14px 0 4px">Ma régularité</h3><p class="note" style="margin:0 0 6px">Le graphique apparaît ici après une course avec le lièvre sonore (onglet Chrono) : enregistrez le résultat, les temps de passage sont gardés.${tg ? "" : " Renseignez aussi votre VMA."}</p><button class="btn sm" id="rgd-${d}">Voir un exemple</button>`;
+    $("#rgd-" + d).addEventListener("click", () => { demoOn[d] = true; renderRegul(d); }); return;
+  }
   const cvTxt = R.cv < 5 ? "très régulier" : R.cv < 10 ? "régulier" : R.cv < 18 ? "assez irrégulier" : "irrégulier";
   const dv = (R.last / R.first - 1) * 100, trend = dv < -5 ? "Départ trop rapide : " + nf(Math.abs(dv), 0) + " % de vitesse perdue entre le début et la fin." : dv > 5 ? "Fin plus rapide que le début : projet un peu prudent au départ." : "Allure stable du début à la fin.";
-  box.innerHTML = `<h3 style="margin:14px 0 4px">Ma régularité</h3>${regulSVG(R, d)}
+  box.innerHTML = `<h3 style="margin:14px 0 4px">Ma régularité${demo ? " · exemple fictif" : ""}</h3>${demo ? '<p class="note" style="margin:0 0 6px">Exemple avec des données inventées : départ trop rapide puis fatigue. Vos propres courbes remplaceront celui-ci.</p><button class="btn sm" id="rgx-' + d + '">Masquer l\'exemple</button>' : ""}${regulSVG(R, d)}
     <div class="kv" style="margin-top:8px"><div><b>${nf(R.cv, 0)} %</b><span>variation entre les plots : ${cvTxt}</span></div><div><b>${R.inBand} / ${R.pct.length}</b><span>plots à ± 10 % du projet</span></div><div><b>${nf(R.first, 1)} → ${nf(R.last, 1)}</b><span>km/h, premier tiers puis dernier tiers</span></div></div>
     <p class="note" style="margin:6px 0 0">${trend} Courbe : plus elle reste dans la bande jaune, mieux le contrat est tenu. Barres : plus elles sont courtes, plus la course est régulière (vert : à ± 10 % ; rouge : trop vite ; bleu : trop lent).</p>`;
+  if (demo) $("#rgx-" + d).addEventListener("click", () => { demoOn[d] = false; renderRegul(d); });
 }
 function renderCarnetOut() {
   const c = cur(), vl = vmaLeger(c), v = vma(c);
@@ -849,7 +862,7 @@ function renderCarnetOut() {
   if (!editing) renderQR();
   if (fm) c.chosen.forEach(d => { if ($("#rs-" + d)) renderCourseOut(d); });
 }
-function triBoth() { const c = cur(); $("#triBoth").innerHTML = triSVG(c.chosen.map((d, i) => ({ name: d + " min", col: COL[i], dash: i === 1, v: courseOf(c, d) })), "Triangles de Rossi de mes deux courses"); }
+function triBoth() { const c = cur(); $("#triBoth").innerHTML = triSVG(c.chosen.map((d, i) => ({ name: d + " min", col: COL[i], dash: i === 1, v: courseOf(c, d) })), "Triangle de Rossi de ma course"); }
 function renderBilan() {
   const c = cur(); const rs = c.chosen.map(d => [d, result(c, d)]).filter(x => x[1]);
   if (!rs.length) { $("#bilan").innerHTML = '<p class="note" style="margin:0">Saisissez les plots franchis pour obtenir votre bilan.</p>'; return; }
@@ -938,11 +951,12 @@ function lvEnd(natural) {
 $("#lvStop").addEventListener("click", () => lv && lvEnd(false));
 $("#lvTap").addEventListener("click", () => { if (!lv || !lv.run) return; lv.taps.push(lvElapsed()); beep(1100, 0.05, 0, 0.2); lvLive(); });
 $("#lvUndo").addEventListener("click", () => { if (lv && lv.taps.length) { lv.taps.pop(); lv.run ? lvLive() : null; $("#lvSaveMsg").textContent = lv.taps.length + " plots."; } });
+$("#lvToCarnet").addEventListener("click", () => { show("carnet"); const d = lv ? lv.d : null; const el = d && $("#rg-" + d); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("#lvSaveBtn").addEventListener("click", () => {
   if (!lv) return; const co = courseOf(S.me, lv.d); const obs = ($("#lvObs").value || "").trim().slice(0, 40);
   co.plots = lv.taps.length; co.sp = lv.taps.map(t => Math.round(t * 10) / 10); co.sd = S.settings.plot; if (obs) co.obs = obs;
   S.me.obsLast = obs; S.me.t = Date.now(); save();
-  $("#lvSaveMsg").textContent = "Enregistré : " + lv.taps.length + " plots sur la course de " + lv.d + " min" + (obs ? ", observateur(s) : " + obs : "") + ". Le graphique de régularité est dans le carnet."; toast("Résultat ajouté au carnet.");
+  $("#lvSaveMsg").textContent = "Enregistré : " + lv.taps.length + " plots sur la course de " + lv.d + " min" + (obs ? ", observateur(s) : " + obs : "") + ". Le graphique de régularité est dans le carnet."; $("#lvToCarnet").hidden = false; toast("Résultat ajouté au carnet.");
 });
 $$("#chronoMode button").forEach(b => b.addEventListener("click", () => { $$("#chronoMode button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#lievreBox").hidden = b.dataset.m !== "lievre"; $("#legerBox").hidden = b.dataset.m !== "leger"; }));
 
@@ -1152,7 +1166,7 @@ function renderAccess() { const box = $("#qrAccess"); box.innerHTML = ""; const 
   if (S.settings.withList !== false && S.roster.length) { const cand = base + "#liste-" + S.settings.tour + "-" + S.settings.plot + "-" + b64u(JSON.stringify(S.roster.map(r => [r.nom, r.g]))); if (cand.length <= 1800) { acc = cand; withL = true; } }
   $("#listNote").textContent = S.roster.length ? (withL ? "Le QR contient la liste de la classe (" + S.roster.length + " noms) : les étudiants choisissent leur nom dans un menu." : S.settings.withList === false ? "Liste non incluse dans le QR." : "Liste trop longue pour le QR : les étudiants saisiront leur nom.") : "Importez la liste pour la placer dans le QR."; new QRious({ element: cv, value: acc, size: 640, level: "M" }); $("#accessTxt").textContent = acc.length > 160 ? "Lien à donner aux étudiants : " + acc.slice(0, 90) + "… (long : utilisez le QR)" : "Lien à donner aux étudiants : " + acc; }
 
-[["#sTour", v => S.settings.tour = v], ["#sP3", v => S.settings.pct[3] = v], ["#sP6", v => S.settings.pct[6] = v], ["#sP9", v => S.settings.pct[9] = v]].forEach(([id, set]) => $(id).addEventListener("change", e => { const v = num(e.target.value); if (v) { set(v); save(); renderFormateur(); } }));
+[["#sTour", v => S.settings.tour = v], ["#sP3", v => S.settings.pct[3] = v], ["#sP6", v => S.settings.pct[6] = v]].forEach(([id, set]) => $(id).addEventListener("change", e => { const v = num(e.target.value); if (v) { set(v); save(); renderFormateur(); } }));
 function addCodes(text) { const l = decodeAll(text); if (!l.length) return null; const r = merge(l); return r; }
 $("#pasteAdd").addEventListener("click", () => { const r = addCodes($("#pasteIn").value); $("#scanMsg").textContent = r ? `${r.added} carnet(s) ajouté(s), ${r.upd} mis à jour${r.old ? ", " + r.old + " ignoré(s) car plus ancien(s) que la version déjà reçue" : ""}.` : "Aucun code DF506 reconnu."; if (r) { $("#pasteIn").value = ""; renderFormateur(); } });
 $("#copyAll").addEventListener("click", async () => { const t = S.roster.filter(r => S.students[r.id]).map(r => encode(S.students[r.id])).join("\n"); try { await navigator.clipboard.writeText(t); toast("Carnets copiés."); } catch (e) { $("#pasteIn").value = t; toast("Les codes sont dans la zone de texte : copiez-les."); } });
@@ -1166,8 +1180,8 @@ $("#wipeYes").addEventListener("click", () => { S.roster = []; S.students = {}; 
 $("#demo").addEventListener("click", () => {
   const demo = [["Martin Léa", 1, 9, 172, [6, 9], [100, 85], [25, 30.5], [3, 2, 2], [4, 3, 4]], ["Durand Hugo", 1, 11, 188, [3, 9], [115, 90], [14, 32], [4, 4, 3], [3, 3, 2]], ["Benali Inès", 2, 7.5, 180, [6, 9], [95, 85], [20, 30], [3, 3, 3], [3, 2, 3]], ["Leroy Tom", 2, 12, 195, [3, 9], [120, 85], [15.5, 36], [5, 4, 4], [3, 3, 2]], ["Garcia Emma", 3, 8, 176, [6, 9], [100, 80], [21, 28], [3, 3, 2], [2, 3, 2]], ["Petit Noah", 3, 10, 185, [3, 6], [110, 100], [14.5, 25], [3, 3, 3], [3, 4, 4]]];
   demo.forEach(([nom, g, pal, fcl, ds, pcts, plots, r1, r2]) => {
-    const c = blankCarnet(); c.nom = nom; c.g = String(g); c.age = 21; c.leger = pal; c.fc = { repos: 66, echauf: 120, leger: fcl }; c.chosen = ds;
-    ds.forEach((d, i) => { const sc = 50 / S.settings.plot; const r = i ? r2 : r1; c.co[d] = { pct: pcts[i], plots: Math.round(plots[i] * sc * 2) / 2, fc: Math.round(fcl * (i ? 0.9 : 0.93)), c: r[0], m: r[1], p: r[2], x: "" }; });
+    const c = blankCarnet(); c.nom = nom; c.g = String(g); c.age = 21; c.leger = pal; c.fc = { repos: 66, echauf: 120, leger: fcl }; c.chosen = ds.slice(0, 1);
+    ds.slice(0, 1).forEach((d, i) => { const sc = 50 / S.settings.plot; const r = r1; c.co[d] = { pct: pcts[i], plots: Math.round(plots[i] * sc * 2) / 2, fc: Math.round(fcl * 0.93), c: r[0], m: r[1], p: r[2], x: "" }; });
     c.t = Date.now(); const k = findKey(nom); if (k) S.students[k] = c; else { const id = "s" + Math.random().toString(36).slice(2, 9); S.roster.push({ id, nom, g: String(g) }); S.students[id] = c; }
   });
   save(); renderFormateur(); toast("Exemple fictif chargé (six étudiants).");
@@ -1175,17 +1189,17 @@ $("#demo").addEventListener("click", () => {
 function renderFormateur() {
   $("#pageUrl").value = S.settings.url || ""; $("#withList").checked = S.settings.withList !== false; renderAccess();
   $("#rmSel").innerHTML = rmOptions();
-  $("#sTour").value = S.settings.tour; renderPlotSeg(); $("#sP3").value = S.settings.pct[3]; $("#sP6").value = S.settings.pct[6]; $("#sP9").value = S.settings.pct[9];
+  $("#sTour").value = S.settings.tour; renderPlotSeg(); $("#sP3").value = S.settings.pct[3]; $("#sP6").value = S.settings.pct[6];
   const rows = S.roster.map(r => ({ r, c: S.students[r.id] }));
   const got = rows.filter(x => x.c), vmas = got.map(x => vma(x.c)).filter(Boolean);
   const allRes = got.flatMap(x => x.c.chosen.map(d => result(x.c, d)).filter(Boolean));
   $("#kpis").innerHTML = `<div><b>${S.roster.length}</b><span>étudiants</span></div><div><b>${got.length}</b><span>carnets reçus</span></div><div><b>${vmas.length ? nf(vmas.reduce((a, b) => a + b, 0) / vmas.length, 1) : "—"}</b><span>VMA moyenne (km/h)</span></div><div><b>${allRes.length ? nf(allRes.filter(r => r.contract).length / allRes.length * 100, 0) + " %" : "—"}</b><span>contrats tenus</span></div>`;
   const cell = (c, d) => { const r = c && result(c, d); return r ? `${d}′ · ${sgn(r.ecart)} m` : c && c.chosen.includes(d) ? `${d}′ · —` : ""; };
-  $("#classTable").innerHTML = `<thead><tr><th>Étudiant</th><th>Gr.</th><th class="n">VMA</th><th>Course 1</th><th>Course 2</th><th class="n">Points</th><th class="n">FC max</th><th>Rossi moyen</th><th class="n">Contrats</th></tr></thead><tbody>${rows.map(({ r, c }) => {
+  $("#classTable").innerHTML = `<thead><tr><th>Étudiant</th><th>Gr.</th><th class="n">VMA</th><th>Course</th><th class="n">Points</th><th class="n">FC max</th><th>Rossi moyen</th><th class="n">Contrats</th></tr></thead><tbody>${rows.map(({ r, c }) => {
     if (!c) return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(r.g)}</td><td class="n">—</td><td></td><td></td><td class="n"></td><td class="n"></td><td></td><td class="n"></td></tr>`;
     const rs = c.chosen.map(d => result(c, d)).filter(Boolean); const pts = rs.reduce((s, x) => s + (x.pts || 0), 0);
     const ro = c.chosen.map(d => courseOf(c, d)).filter(x => x.c && x.m && x.p); const rm = ro.length ? ro.reduce((s, x) => s + (x.c + x.m + x.p) / 3, 0) / ro.length : null;
-    return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(c.g || r.g)}</td><td class="n">${vma(c) ? nf(vma(c), 1) : "—"}</td><td>${cell(c, c.chosen[0])}</td><td>${cell(c, c.chosen[1])}</td><td class="n">${rs.length ? nf(pts, 1) + " / " + rs.length * 3 : ""}</td><td class="n">${fcmax(c) || ""}</td><td>${rm ? `<span class="sq" style="background:var(--r${Math.round(rm)});color:${rm >= 3.5 ? "#fff" : "#1d1400"}">${nf(rm, 1)}</span>` : ""}</td><td class="n">${contrats(c)}</td></tr>`;
+    return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(c.g || r.g)}</td><td class="n">${vma(c) ? nf(vma(c), 1) : "—"}</td><td>${cell(c, c.chosen[0])}</td><td class="n">${rs.length ? nf(pts, 1) + " / " + rs.length * 3 : ""}</td><td class="n">${fcmax(c) || ""}</td><td>${rm ? `<span class="sq" style="background:var(--r${Math.round(rm)});color:${rm >= 3.5 ? "#fff" : "#1d1400"}">${nf(rm, 1)}</span>` : ""}</td><td class="n">${contrats(c)}</td></tr>`;
   }).join("") || '<tr><td colspan="9" class="note">Importez la liste ou chargez l\'exemple fictif.</td></tr>'}</tbody>`;
   $("#classCards").innerHTML = rows.map(({ r, c }) => {
     if (!c) return `<button class="ccard" data-id="${esc(r.id)}"><span class="l1"><b>${esc(r.nom)}</b><span class="note">${r.g ? "Gr. " + esc(r.g) : ""}</span></span><span class="meta">Carnet non reçu</span></button>`;
