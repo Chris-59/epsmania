@@ -204,7 +204,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 20</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 28</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -505,14 +505,14 @@ const ASPECTS = [
 ];
 const LVL = ["Très facile", "Facile", "Moyen", "Difficile", "Très difficile"];
 const CARDS = [
-  { id: "B1", type: "bonus", t: "Place VIP", e: "Votre refuge accueille une personne de plus pendant une minute." },
+  { id: "B1", type: "bonus", t: "Raccourci", e: "Pendant une minute, vos coureurs peuvent prendre le raccourci balisé : le tour est plus court mais compte en entier." },
   { id: "B2", type: "bonus", t: "Duo", e: "Deux coureurs de votre équipe font un tour côte à côte : s'ils arrivent ensemble, ce tour compte double." },
   { id: "B3", type: "bonus", t: "Bouclier", e: "Gardez-la en main : elle annule une carte malus jouée contre votre équipe." },
   { id: "B4", type: "bonus", t: "Lièvre", e: "Un coach qui ne court pas dans le jeu fait un tour devant l'un de vos coureurs pour lui donner l'allure." },
-  { id: "B5", type: "bonus", t: "Pause plot", e: "Un coureur de votre équipe peut souffler 30 secondes au plot où il se trouve, sans entrer au refuge. Une seule fois." },
+  { id: "B5", type: "bonus", t: "Jeton doré", e: "Le prochain tour d'un de vos coureurs compte double : à l'arrivée, il prend deux jetons." },
   { id: "B6", type: "bonus", t: "Pronostic", e: "Annoncez combien de tours votre équipe fera dans la minute qui suit. Juste à un tour près : un tour de plus." },
-  { id: "M1", type: "malus", t: "Refuge fermé", e: "Pendant une minute, le refuge de l'équipe ciblée n'accepte qu'une seule personne." },
-  { id: "M2", type: "malus", t: "Sortie express", e: "Un coureur de l'équipe ciblée qui se repose au refuge doit repartir tout de suite." },
+  { id: "M1", type: "malus", t: "Feu rouge", e: "Un coureur de l'équipe ciblée s'arrête 15 secondes au plot où il se trouve, puis repart." },
+  { id: "M2", type: "malus", t: "Pause forcée", e: "À la fin de son tour, un coureur de l'équipe ciblée reste 20 secondes au refuge (à côté s'il est plein)." },
   { id: "M3", type: "malus", t: "Détour", e: "Le prochain tour d'un coureur de l'équipe ciblée passe par le plot extérieur. Le tour compte normalement." },
   { id: "M4", type: "malus", t: "Ballon voyageur", e: "Un coureur de l'équipe ciblée court un tour en portant un ballon en mousse." },
   { id: "J1", type: "joker", t: "Joker", e: "Choisissez la carte bonus que vous voulez dans la liste." },
@@ -521,17 +521,17 @@ const CARDS = [
 const INK = 'stroke="#16213B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
 const HOUSE = (door) => `<polygon points="16,50 50,20 84,50" fill="#E3A21A" ${INK}/><rect x="24" y="48" width="52" height="36" rx="3" fill="#fff" ${INK}/>${door}`;
 const STAR = (cx, cy, r, fill) => { let p = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; p += (cx + rr * Math.cos(a)).toFixed(1) + "," + (cy + rr * Math.sin(a)).toFixed(1) + " "; } return `<polygon points="${p}" fill="${fill}" ${INK}/>`; };
-const BADGE = (cx, cy, txt, fill) => `<circle cx="${cx}" cy="${cy}" r="13" fill="${fill}" ${INK}/><text x="${cx}" y="${cy + 5.5}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="700" font-size="16" fill="#16213B">${txt}</text>`;
+const BADGE = (cx, cy, txt, fill) => { const w = txt.length > 2 ? 12 + txt.length * 8 : 26; return `${txt.length > 2 ? `<rect x="${cx - w / 2}" y="${cy - 13}" width="${w}" height="26" rx="13" fill="${fill}" ${INK}/>` : `<circle cx="${cx}" cy="${cy}" r="13" fill="${fill}" ${INK}/>`}<text x="${cx}" y="${cy + 5.5}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="700" font-size="16" fill="#16213B">${txt}</text>`; };
 const RUNNER = (x, col) => `<circle cx="${x + 4}" cy="22" r="8" fill="${col}" ${INK}/><path d="M${x + 2} 31 L${x - 3} 54 M${x - 10} 40 L${x + 2} 36 L${x + 13} 44 M${x - 3} 54 L${x - 14} 70 M${x - 3} 54 L${x + 9} 64 L${x + 6} 80" fill="none" stroke="#16213B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 const CARD_ART = {
-  B1: HOUSE(`<rect x="43" y="62" width="14" height="22" rx="2" fill="#2F5A9E" ${INK}/>`) + STAR(80, 20, 11, "#E3A21A") + BADGE(80, 76, "+1", "#E3A21A"),
+  B1: `<path d="M14 76 C12 18 88 18 86 76" fill="none" stroke="#16213B" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/><polygon points="10,62 18,62 22,78 6,78" fill="#E8772E" ${INK}/><polygon points="82,62 90,62 94,78 78,78" fill="#E8772E" ${INK}/><path d="M24 70 H70" stroke="#2F5A9E" stroke-width="10" stroke-linecap="round"/><path d="M62 56 L78 70 L62 84" fill="none" stroke="#2F5A9E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` + BADGE(50, 12, "1 min", "#E3A21A"),
   B2: RUNNER(30, "#E3A21A") + RUNNER(62, "#fff") + BADGE(92, 14, "×2", "#E3A21A"),
   B3: `<path d="M50 12 L80 24 V48 C80 68 66 80 50 88 C34 80 20 68 20 48 V24 Z" fill="#fff" ${INK}/><path d="M50 22 L70 30 V48 C70 62 61 71 50 77 Z" fill="#DCE8F8"/><path d="M36 50 L46 60 L66 38" fill="none" stroke="#2F5A9E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
   B4: `<path d="M8 54 H22 M4 64 H20 M10 74 H24" stroke="#2F5A9E" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="28" rx="8" ry="22" transform="rotate(-14 40 28)" fill="#fff" ${INK}/><ellipse cx="40" cy="30" rx="3.5" ry="14" transform="rotate(-14 40 30)" fill="#F8C9C0"/><ellipse cx="62" cy="28" rx="8" ry="22" transform="rotate(14 62 28)" fill="#fff" ${INK}/><ellipse cx="62" cy="30" rx="3.5" ry="14" transform="rotate(14 62 30)" fill="#F8C9C0"/><circle cx="51" cy="62" r="23" fill="#fff" ${INK}/><circle cx="43" cy="58" r="3.5" fill="#16213B"/><circle cx="59" cy="58" r="3.5" fill="#16213B"/><path d="M47 67 L55 67 L51 72 Z" fill="#B9472F"/><path d="M51 72 V76 M45 76 Q51 80 57 76" fill="none" stroke="#16213B" stroke-width="3" stroke-linecap="round"/>`,
-  B5: `<polygon points="44,16 56,16 72,76 28,76" fill="#E8772E" ${INK}/><path d="M36 46 H64 M32 61 H68" stroke="#fff" stroke-width="7"/><rect x="20" y="74" width="60" height="10" rx="3" fill="#16213B"/><circle cx="80" cy="26" r="14" fill="#2F5A9E" ${INK}/><rect x="74" y="19" width="4.5" height="14" rx="1.5" fill="#fff"/><rect x="81.5" y="19" width="4.5" height="14" rx="1.5" fill="#fff"/>`,
+  B5: `<circle cx="62" cy="44" r="24" fill="#E3A21A" ${INK}/><circle cx="62" cy="44" r="16" fill="none" stroke="#16213B" stroke-width="3"/><circle cx="42" cy="60" r="27" fill="#F2C14E" ${INK}/><circle cx="42" cy="60" r="18" fill="none" stroke="#16213B" stroke-width="3"/>` + STAR(42, 60, 10, "#fff") + BADGE(84, 80, "×2", "#fff"),
   B6: `<circle cx="44" cy="56" r="30" fill="#fff" ${INK}/><circle cx="44" cy="56" r="20" fill="#DCE8F8" ${INK}/><circle cx="44" cy="56" r="10" fill="#fff" ${INK}/><circle cx="44" cy="56" r="3.5" fill="#B9472F"/><path d="M86 14 L47 53" stroke="#16213B" stroke-width="5" stroke-linecap="round"/><path d="M86 14 L74 14 M86 14 L86 26" stroke="#E3A21A" stroke-width="6" stroke-linecap="round"/>`,
-  M1: HOUSE(`<rect x="40" y="62" width="20" height="16" rx="3" fill="#E3A21A" ${INK}/><path d="M44 62 V56 A6 6 0 0 1 56 56 V62" fill="none" ${INK}/><circle cx="50" cy="70" r="2.5" fill="#16213B"/>`) + `<circle cx="82" cy="22" r="12" fill="#B9472F" ${INK}/><path d="M76 22 H88" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
-  M2: `<rect x="18" y="18" width="34" height="66" rx="3" fill="#fff" ${INK}/><polygon points="18,18 36,26 36,90 18,84" fill="#F8E1DA" ${INK}/><circle cx="32" cy="54" r="2.5" fill="#16213B"/><path d="M44 52 H84" stroke="#B9472F" stroke-width="9" stroke-linecap="round"/><path d="M70 38 L86 52 L70 66" fill="none" stroke="#B9472F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 30 l6 -6 M66 32 l9 -3" stroke="#E3A21A" stroke-width="4" stroke-linecap="round"/>`,
+  M1: `<rect x="48" y="80" width="8" height="16" fill="#16213B"/><rect x="34" y="8" width="36" height="76" rx="10" fill="#16213B" ${INK}/><circle cx="52" cy="26" r="9" fill="#E8452E" stroke="#fff" stroke-width="3"/><circle cx="52" cy="46" r="9" fill="#5A6378"/><circle cx="52" cy="66" r="9" fill="#5A6378"/>` + BADGE(84, 64, "15 s", "#E3A21A"),
+  M2: HOUSE(`<rect x="43" y="62" width="14" height="22" rx="2" fill="#B9472F" ${INK}/>`) + `<circle cx="82" cy="24" r="15" fill="#fff" ${INK}/><path d="M82 24 V15 M82 24 L89 27" stroke="#16213B" stroke-width="3.5" stroke-linecap="round"/>` + BADGE(80, 80, "20 s", "#E3A21A"),
   M3: `<polygon points="46,40 54,40 64,74 36,74" fill="#E8772E" ${INK}/><path d="M40 58 H60" stroke="#fff" stroke-width="5"/><rect x="32" y="72" width="36" height="8" rx="2" fill="#16213B"/><path d="M14 82 C10 22 90 22 86 76" fill="none" stroke="#B9472F" stroke-width="6" stroke-dasharray="10 7" stroke-linecap="round"/><path d="M76 66 L86 80 L94 64" fill="none" stroke="#B9472F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
   M4: `<path d="M6 46 H20 M4 58 H18 M8 70 H22" stroke="#B9472F" stroke-width="4" stroke-linecap="round"/><circle cx="54" cy="56" r="30" fill="#fff" ${INK}/><polygon points="54,44 65,52 61,65 47,65 43,52" fill="#16213B"/><path d="M54 44 V27 M65 52 L81 46 M61 65 L71 80 M47 65 L37 80 M43 52 L27 46" stroke="#16213B" stroke-width="3.5"/><path d="M40 30 Q30 38 28 50" fill="none" stroke="#E3A21A" stroke-width="4" stroke-linecap="round"/>`,
   J1: STAR(50, 54, 36, "#E3A21A") + `<circle cx="42" cy="50" r="3.5" fill="#16213B"/><circle cx="58" cy="50" r="3.5" fill="#16213B"/><path d="M42 61 Q50 69 58 61" fill="none" stroke="#16213B" stroke-width="3.5" stroke-linecap="round"/>` + STAR(14, 20, 7, "#fff") + STAR(88, 22, 6, "#fff") + STAR(86, 84, 7, "#fff"),
