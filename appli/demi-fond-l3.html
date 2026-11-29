@@ -211,7 +211,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 09</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 15</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -453,6 +453,7 @@ details[open] summary{margin-bottom:8px}
         <label class="lbl" for="rmSel">Retirer une personne de la liste</label>
         <div class="row" style="gap:8px"><select id="rmSel" style="flex:1;min-width:160px"></select><button class="btn red sm" id="rmDel">Retirer</button></div>
         <p class="note" id="rmMsg" style="margin:6px 0 0"></p>
+        <button class="btn sm" id="baseReset" style="margin-top:6px">Rétablir toute la liste L3</button>
       </div>
     </div>
     <div class="card">
@@ -585,12 +586,14 @@ const store = {
   set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 function blankCarnet() { return { nom: "", g: "", age: null, leger: null, vmaM: null, fcMode: 10, fc: { repos: null, echauf: null, leger: null }, chosen: [], co: {}, spent: 0, kards: [], t: 0 }; }
+const CLASS_L3 = ["Adroguer Lou-Anne", "Albert-Bou Romane", "Arenne Lilas-Rose", "Baptiste Romane", "Besse Mathilde", "Blay Alycia", "Bollich Camille", "Borgogno Clara", "Cabaner Lydie", "Cagnotis Lola", "Cambillau Remy", "Canal Liliam", "Capitaine Clemence", "Cauquil Emma", "Cornu Marion", "Coupet Gaelle", "Daudin Nicolas", "Deguilly Eddy", "Delmas Melissa", "Desselier Zoe", "Diard Philippine", "El-Moutaouakkil Yousra", "Escande Marie", "Escudero Celia", "Esteve Chloe", "Figueres Flavie", "Fourcade Jade", "Gaffard Lucie", "Garcia Melinda", "Gayda Jenyfer", "Gimenez-Juarez Erwan", "Gomez Alicia", "Gross Eva", "Henry Laure", "Jacinto Maelys", "Jourdan Andrea", "Kollen Nicolas", "Lacroix Manon", "Lanoiselee-Chaze Margot", "Lavail Louisa", "Lescure Clara", "Lucas Melodie", "Machecourt Elise", "Magnac Leonie", "Malla Elise", "Mangrane Roxane", "Maubaret Lalie", "Mercier Anthony", "Montagne Amelie", "Nachid-Dore Melissa", "Nasarre Laurie", "Navarro-Combes Billie", "Oules-Rebull Morgane", "Pages Adeline", "Pawlaczyk Emma", "Petit Mark", "Pidolle Maelys", "Poltini Carla", "Pothin Jenifer", "Pouchol Loula", "Ribas Pierre-Jean", "Rioland Maureen", "Rivero Maely", "Rousseaux Loona", "Rousselin Juline", "Ruiz Mathis", "Sandadi Noella", "Sartegou Manon", "Savoyini-Pinel Charline", "Selve Eugenie", "Ternier Gwenaelle", "Torres Thomas", "Van-Wynsberghe Yann", "Vermote Lucie", "Vinci Claire", "Walcai Nina"];
 const S = Object.assign({
   settings: { plot: 50, tour: 250, pct: { 3: 120, 6: 100, 9: 85 }, url: PAGE_URL_DEFAULT, v: 2 },
-  roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}, tk: {}, noCards: false, classList: []
+  roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}, tk: {}, noCards: false, classList: [], baseOff: []
 }, store.get() || {});
 S.me = Object.assign(blankCarnet(), S.me || {});
 if (!Array.isArray(S.classList)) S.classList = [];
+if (!Array.isArray(S.baseOff)) S.baseOff = [];
 if (S.settings.v !== 2) { S.settings.tour = 250; if (![25, 50].includes(S.settings.plot)) S.settings.plot = 50; S.settings.v = 2; }
 function save() { if (!store.set(S)) toast("Enregistrement impossible dans ce navigateur : envoyez votre code avant de fermer."); }
 
@@ -704,7 +707,7 @@ function touch() { cur().t = Date.now(); save(); }
 let whoManual = false;
 function listPeople() {
   const seen = new Set(), out = [];
-  [...(S.classList || []), ...S.roster.map(r => ({ n: r.nom, g: r.g }))].forEach(p => { const k = norm(p.n); if (!k || seen.has(k)) return; seen.add(k); out.push({ n: p.n, g: p.g || "" }); });
+  [...CLASS_L3.filter(n => !S.baseOff.includes(norm(n))).map(n => ({ n, g: "" })), ...(S.classList || []), ...S.roster.map(r => ({ n: r.nom, g: r.g }))].forEach(p => { const k = norm(p.n); if (!k || seen.has(k)) return; seen.add(k); out.push({ n: p.n, g: p.g || "" }); });
   return out.sort((a, b) => a.n.localeCompare(b.n, "fr"));
 }
 function renderWho() {
@@ -1125,12 +1128,19 @@ function parseRoster(text) {
 function addRoster(list) { let n = 0; list.forEach(r => { if (findKey(r.nom)) return; S.roster.push({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nom: r.nom, g: r.g }); n++; }); save(); return n; }
 $("#rmAdd").addEventListener("click", () => { const nom = $("#rmNom").value.trim().slice(0, 40); if (!nom || isHeaderName(nom)) { $("#rmMsg").textContent = "Saisissez un nom et un prénom."; return; } const n = addRoster([{ nom, g: $("#rmG").value.trim().slice(0, 6) }]); $("#rmMsg").textContent = n ? nom + " ajouté(e)." : nom + " est déjà dans la liste."; $("#rmNom").value = ""; $("#rmNom").focus(); renderFormateur(); });
 $("#rmNom").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#rmAdd").click(); } });
+function rmOptions() {
+  const have = new Set(S.roster.map(r => norm(r.nom)));
+  const all = [...S.roster.map(r => ({ id: r.id, n: r.nom, g: r.g })), ...CLASS_L3.filter(n => !S.baseOff.includes(norm(n)) && !have.has(norm(n))).map(n => ({ id: "base:" + n, n, g: "" }))].sort((a, b) => a.n.localeCompare(b.n, "fr"));
+  return all.length ? all.map(r => `<option value="${esc(r.id)}">${esc(r.n)}${r.g ? " · " + esc(r.g) : ""}</option>`).join("") : '<option value="">Liste vide</option>';
+}
 let rmTimer = null;
+$("#baseReset").addEventListener("click", () => { S.baseOff = []; save(); $("#rmMsg").textContent = "Liste L3 rétablie (" + CLASS_L3.length + " noms)."; renderFormateur(); });
 $("#rmDel").addEventListener("click", () => {
-  const id = $("#rmSel").value; const r = S.roster.find(x => x.id === id); if (!r) { $("#rmMsg").textContent = "Choisissez une personne."; return; }
+  const id = $("#rmSel").value; const r = id.startsWith("base:") ? { id, nom: id.slice(5) } : S.roster.find(x => x.id === id); if (!r) { $("#rmMsg").textContent = "Choisissez une personne."; return; }
   const b = $("#rmDel");
   if (b.dataset.arm !== id) { b.dataset.arm = id; b.textContent = "Confirmer le retrait"; $("#rmMsg").textContent = "Retirer " + r.nom + (S.students[id] ? " et son carnet" : "") + " ? Touchez de nouveau pour confirmer."; clearTimeout(rmTimer); rmTimer = setTimeout(() => { b.dataset.arm = ""; b.textContent = "Retirer"; }, 5000); return; }
   clearTimeout(rmTimer); b.dataset.arm = ""; b.textContent = "Retirer";
+  if (id.startsWith("base:")) { S.baseOff.push(norm(r.nom)); } else { if (CLASS_L3.some(n => norm(n) === norm(r.nom))) S.baseOff.push(norm(r.nom)); }
   S.roster = S.roster.filter(x => x.id !== id); delete S.students[id]; S.teams.forEach(t => t.m = t.m.filter(m => m !== id)); save();
   $("#rmMsg").textContent = r.nom + " retiré(e)."; renderFormateur();
 });
@@ -1164,7 +1174,7 @@ $("#demo").addEventListener("click", () => {
 });
 function renderFormateur() {
   $("#pageUrl").value = S.settings.url || ""; $("#withList").checked = S.settings.withList !== false; renderAccess();
-  $("#rmSel").innerHTML = S.roster.length ? S.roster.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map(r => `<option value="${esc(r.id)}">${esc(r.nom)}${r.g ? " · " + esc(r.g) : ""}</option>`).join("") : '<option value="">Liste vide</option>';
+  $("#rmSel").innerHTML = rmOptions();
   $("#sTour").value = S.settings.tour; renderPlotSeg(); $("#sP3").value = S.settings.pct[3]; $("#sP6").value = S.settings.pct[6]; $("#sP9").value = S.settings.pct[9];
   const rows = S.roster.map(r => ({ r, c: S.students[r.id] }));
   const got = rows.filter(x => x.c), vmas = got.map(x => vma(x.c)).filter(Boolean);
