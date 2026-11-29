@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demi-fond L3 · carnet du coureur</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('epsmania-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE  : outil de terrain, sobre, lisible en plein soleil et au gymnase
+   IDEA   : le carnet du coureur et la feuille de piste de l'observateur
+   PICTURE: le triangle de Rossi et le grand chrono du lièvre sonore
+   COLOUR+TYPE : marine et or des applications L3, rouille pour la piste ; Barlow Condensed + Source Sans 3
+   LAYOUT : onglets, une colonne sur téléphone, deux au-delà de 860 px */
+:root{
+  --bg:#F3F4F8;--surface:#FFFFFF;--sunk:#E9ECF3;--ink:#16213B;--muted:#58617A;--line:#D9DDE7;
+  --band:#16213B;--band-ink:#F4F1E6;--band-muted:#AEB6CC;
+  --gold:#E3A21A;--gold-ink:#5A3D00;--gold-soft:#FBEFCF;
+  --track:#B9472F;--track-soft:#F8E1DA;--info-soft:#E3E8F5;--blue:#2F4F86;
+  --r1:#F6E7B4;--r2:#EDC860;--r3:#E3A21A;--r4:#D06A35;--r5:#A8392A;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(22,33,59,.06),0 4px 14px rgba(22,33,59,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1324;--surface:#151E35;--sunk:#1B2642;--ink:#E8EBF3;--muted:#9BA4BC;--line:#2A3654;
+  --band:#0A0F1D;--gold:#F0B536;--gold-ink:#F0B536;--gold-soft:#3A2F14;--track:#E57A5F;--track-soft:#3B2220;
+  --info-soft:#1F2A47;--blue:#8FB0E8;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1324;--surface:#151E35;--sunk:#1B2642;--ink:#E8EBF3;--muted:#9BA4BC;--line:#2A3654;
+  --band:#0A0F1D;--gold:#F0B536;--gold-ink:#F0B536;--gold-soft:#3A2F14;--track:#E57A5F;--track-soft:#3B2220;
+  --info-soft:#1F2A47;--blue:#8FB0E8;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px)} h2{font-size:24px} h3{font-size:19px}
+header{background:var(--band);color:var(--band-ink);position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+.hw{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:700 22px/1 var(--display);margin-right:auto}
+.brand b{color:var(--gold)}
+.brand small{display:block;font:600 12px/1.3 var(--body);color:var(--band-muted);margin-top:3px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--band-muted);font:600 15px var(--body);padding:9px 12px;border-radius:9px;cursor:pointer;min-height:44px}
+nav button[aria-selected="true"]{background:#26324F;color:var(--gold)}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+.lead{color:var(--muted);margin:6px 0 18px;max-width:72ch}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.card>h2,.card>h3{margin-bottom:10px}
+.lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.field{display:grid;gap:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+input[type=range]{accent-color:var(--gold);min-height:36px}
+input,select,textarea{font:600 16px var(--body);color:var(--ink);background:var(--sunk);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:80px;resize:vertical;font-weight:400}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{font:700 15px var(--body);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1400}
+.btn.navy{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn.ghost{border-color:var(--line);background:var(--sunk);color:var(--muted)}
+.btn.red{border-color:var(--track);color:var(--track);background:var(--surface)}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.note{font-size:14px;color:var(--muted)}
+.big{font:700 clamp(30px,6vw,44px)/1 var(--display);font-variant-numeric:tabular-nums}
+.big small{font:600 14px var(--body);color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--sunk);color:var(--muted)}
+.pill.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.pill.track{background:var(--track-soft);color:var(--track)}
+.callout{background:var(--gold-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.info{background:var(--info-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.warn{background:var(--track-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.seg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:8px;font:700 15px var(--body);color:var(--muted);cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+/* courses */
+.durs{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dur{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-height:96px}
+.dur b{display:block;font:700 34px/1 var(--display)}
+.dur span{font-size:13px;color:var(--muted)}
+.dur[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.course{border-top:4px solid var(--ink)}
+.course.b{border-top-color:var(--track)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin:10px 0}
+.kv div{background:var(--sunk);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font:700 24px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.kv span{font-size:12.5px;color:var(--muted)}
+/* rossi */
+.asp{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.asp:first-child{border-top:0}
+.asp .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lv5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lv{min-height:44px;border-radius:10px;border:2px solid var(--line);font:700 18px var(--body);cursor:pointer;color:#1d1400}
+.lv[data-v="1"]{background:var(--r1)}.lv[data-v="2"]{background:var(--r2)}.lv[data-v="3"]{background:var(--r3)}.lv[data-v="4"]{background:var(--r4);color:#fff}.lv[data-v="5"]{background:var(--r5);color:#fff}
+.lv{opacity:.55}
+.lv[aria-pressed="true"]{opacity:1;border-color:var(--ink);transform:translateY(-1px)}
+.desc{font-size:14px;color:var(--muted);min-height:20px}
+.tri svg text{font-family:var(--body)}
+/* chrono */
+.clock{font:700 clamp(64px,18vw,140px)/1 var(--display);font-variant-numeric:tabular-nums;text-align:center;letter-spacing:.01em}
+.status{text-align:center;font:700 clamp(22px,5vw,32px)/1.1 var(--display);padding:10px;border-radius:12px;background:var(--sunk)}
+.status.ahead{background:var(--track-soft);color:var(--track)}
+.status.ok{background:var(--gold-soft);color:var(--gold-ink)}
+.status.late{background:var(--info-soft);color:var(--blue)}
+.tap{width:100%;min-height:120px;font:700 34px var(--display);border-radius:18px;border:0;background:var(--gold);color:#1d1400;cursor:pointer}
+.tap:active{transform:scale(.99)}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
+.sq{display:inline-grid;place-items:center;min-width:26px;height:24px;border-radius:7px;font-weight:700;font-size:13px;padding:0 5px}
+/* refuge */
+.teams{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.team{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.team h3{display:flex;justify-content:space-between;gap:8px}
+.cnt{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;margin-top:8px}
+.cnt b{text-align:center;font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.cnt button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 20px var(--body);color:var(--ink);cursor:pointer}
+.places{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.places i{width:34px;height:34px;border-radius:50%;border:3px solid var(--gold);display:block}
+.podium{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.pod{border-radius:14px;padding:12px 14px;background:var(--sunk)}
+.pod b{display:block;font:700 22px/1.1 var(--display)}
+/* cartes */
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.kard{border-radius:16px;padding:14px;color:#fff;min-height:170px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.kard.bonus{background:var(--blue)}
+.kard.malus{background:#A8392A}
+.kard.joker{background:#7A5A0E}
+.kard .t{font:700 26px/1 var(--display)}
+.kard .k{font-size:12px;font-weight:700;opacity:.85}
+.kard p{margin:0;font-size:14.5px}
+.kard svg{position:absolute;right:-12px;bottom:-12px;width:90px;height:90px;opacity:.18}
+.drawn{max-width:340px;margin:0 auto}
+.drawn .kard{min-height:230px}
+.drawn .kard .t{font-size:38px}
+.drawn .kard p{font-size:17px}
+/* qr */
+.qr{background:#fff;padding:12px;border-radius:14px;border:1px solid var(--line);width:min(100%,320px);margin:0 auto}
+.qr canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.codebox{font:500 12.5px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;min-height:96px}
+details summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details[open] summary{margin-bottom:8px}
+.maj{font-size:12.5px;color:var(--muted);margin-top:28px}
+.majtop{font-size:13px;color:var(--muted);margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font-weight:600;z-index:30;max-width:90vw}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media(max-width:600px){.durs{gap:6px}.dur b{font-size:28px}.brand{font-size:19px}nav button{padding:8px 9px;font-size:14px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-weight:700}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hw">
+    <div class="brand">Demi-fond <b>L3</b><small>UE 506.2 · carnet du coureur · FDE Perpignan</small></div>
+    <nav role="tablist" aria-label="Rubriques">
+      <button role="tab" data-tab="carnet" aria-selected="true">Mon carnet</button>
+      <button role="tab" data-tab="chrono" aria-selected="false">Chrono</button>
+      <button role="tab" data-tab="refuge" aria-selected="false">Refuge</button>
+      <button role="tab" data-tab="cartes" aria-selected="false">Cartes</button>
+      <button role="tab" data-tab="formateur" aria-selected="false">Formateur</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<p class="majtop">Mise à jour : 29 novembre 2026, 10 h 50</p>
+<!-- ============ CARNET ============ -->
+<section id="p-carnet" class="grid">
+  <div>
+    <h1 id="carnetTitle">Mon carnet de coureur</h1>
+    <p class="lead" id="carnetLead">Votre VMA, vos deux courses parmi 3, 6 et 9 minutes, votre fréquence cardiaque et vos ressentis. Tout reste sur ce téléphone jusqu'à ce que vous montriez votre QR code au formateur.</p>
+    <div class="row" id="editBar" hidden><span class="pill gold" id="editWho"></span><button class="btn sm" id="editDone">Revenir à la classe</button></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>1 · Qui court ?</h2>
+      <div class="fields">
+        <div class="field" style="grid-column:1/-1"><label class="lbl" for="cNom">Nom et prénom</label><input id="cNom" list="rosterList" autocomplete="off" placeholder="ex. Martin Léa"><datalist id="rosterList"></datalist></div>
+        <div class="field"><label class="lbl" for="cGr">Groupe ou équipe</label><input id="cGr" placeholder="ex. 3"></div>
+        <div class="field"><label class="lbl" for="cAge">Âge</label><input id="cAge" type="number" inputmode="numeric" min="16" max="70" placeholder="ex. 21"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Ma VMA</h2>
+      <div class="fields">
+        <div class="field"><label class="lbl" for="cLeger">Test Luc Léger : palier atteint</label><input id="cLeger" type="number" inputmode="decimal" step="0.5" min="1" max="20" placeholder="ex. 9,5"></div>
+        <div class="field"><label class="lbl" for="cVmaM">Ou VMA connue (km/h)</label><input id="cVmaM" type="number" inputmode="decimal" step="0.5" min="6" max="25" placeholder="ex. 13"></div>
+      </div>
+      <div class="kv" id="vmaOut"></div>
+      <p class="note">Navette de 20 m, départ à 8,5 km/h, + 0,5 km/h à chaque palier d'une minute (Léger et al., 1988) : VMA estimée = 8 + 0,5 × palier. Un demi-palier s'écrit 9,5. Si vous saisissez une VMA connue, c'est elle qui sert aux calculs.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Ma fréquence cardiaque</h2>
+    <div class="row" style="margin-bottom:10px"><span class="lbl">Je compte mon pouls sur</span>
+      <div class="seg" id="fcMode"><button data-m="10" aria-pressed="true">10 s (× 6)</button><button data-m="15" aria-pressed="false">15 s (× 4)</button></div></div>
+    <div class="fields" id="fcFields"></div>
+    <p class="note" id="fcNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>4 · Mes deux courses</h2>
+    <p class="note" style="margin-top:0">Choisissez deux durées. Pour chacune, réglez votre projet en pourcentage de VMA : l'application calcule la distance à parcourir et le nombre de plots.</p>
+    <div class="durs" id="durs"></div>
+    <p class="note" id="dursMsg"></p>
+  </div>
+
+  <div class="grid g2" id="courses"></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Mes deux triangles</h2>
+      <div class="tri" id="triBoth"></div>
+      <p class="note">Plus le triangle est grand, plus l'effort a été coûteux. Comparez la forme : est-ce le souffle, les jambes ou le mental qui a lâché en premier ?</p>
+    </div>
+    <div class="card">
+      <h2>Mon bilan</h2>
+      <div id="bilan"></div>
+    </div>
+  </div>
+
+  <div class="card" id="sendCard">
+    <h2>5 · Envoyer mon carnet au formateur</h2>
+    <p class="note" style="margin-top:0">Le formateur scanne ce QR code avec l'appareil photo de son téléphone. Si vous complétez votre carnet ensuite, montrez le nouveau QR code : il remplace l'ancien.</p>
+    <div class="grid g2">
+      <div><div class="qr" id="qrMe" aria-label="QR code de mon carnet"></div><p class="note" id="qrMeInfo" style="text-align:center"></p></div>
+      <div>
+        <details><summary>Pas de scan possible ? Copier mon code</summary>
+          <textarea id="codeMe" class="codebox" readonly aria-label="Mon code"></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn gold" id="copyMe">Copier mon code</button></div>
+        </details>
+        <details style="margin-top:12px"><summary>Repères pour courir</summary>
+          <ul class="note" style="padding-left:18px;margin:0">
+            <li><b>VMA</b> : vitesse à laquelle vous consommez le maximum d'oxygène. On la tient environ 4 à 10 minutes.</li>
+            <li><b>Pouls</b> : deux doigts sur la carotide ou le poignet, jamais le pouce ; comptez dès la fin de la course.</li>
+            <li><b>Triangle de Rossi</b> : trois aspects notés de 1 à 5 (souffle, muscles, mental). Le niveau 3 est un effort soutenu mais tenable.</li>
+            <li><b>Contrat</b> : on ne gagne pas en courant vite, mais en courant <i>juste</i> : à moins de 50 m de son projet.</li>
+          </ul>
+        </details>
+        <div class="row" style="margin-top:14px"><button class="btn red sm" id="resetMe">Effacer mon carnet sur ce téléphone</button></div>
+        <div class="row" id="resetConfirm" hidden style="margin-top:8px"><span class="note">Tout effacer ?</span><button class="btn red sm" id="resetYes">Oui, effacer</button><button class="btn ghost sm" id="resetNo">Annuler</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHRONO ============ -->
+<section id="p-chrono" class="grid" hidden>
+  <div>
+    <h1>Chrono et lièvre sonore</h1>
+    <p class="lead">Pendant la course, l'observateur tient le téléphone du coureur. Le téléphone bipe à chaque plot au rythme du projet : à chaque passage, l'observateur touche « Plot ! » et annonce « ralentis », « maintiens » ou « accélère ».</p>
+    <div class="seg" id="chronoMode"><button data-m="lievre" aria-pressed="true">Lièvre sonore</button><button data-m="leger" aria-pressed="false">Bande Luc Léger</button></div>
+  </div>
+
+  <div id="lievreBox" class="grid">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div class="field" style="min-width:220px;flex:1"><label class="lbl" for="lvCourse">Course</label><select id="lvCourse"></select></div>
+        <label class="row note" style="gap:6px"><input type="checkbox" id="lvBeep" checked style="width:22px;min-height:22px"> bip à chaque plot</label>
+      </div>
+      <div class="kv" id="lvInfo"></div>
+    </div>
+    <div class="card">
+      <div class="clock" id="lvClock">0:00</div>
+      <div class="status" id="lvStatus">Prêt</div>
+      <div class="row" style="justify-content:center;margin:14px 0"><button class="btn gold" id="lvStart">Départ</button><button class="btn" id="lvStop" disabled>Arrêter</button><button class="btn ghost" id="lvUndo" disabled>Annuler le dernier plot</button></div>
+      <button class="tap" id="lvTap" disabled>Plot !</button>
+      <div class="kv" id="lvLive"></div>
+      <div class="row" id="lvSave" hidden><button class="btn navy" id="lvSaveBtn">Enregistrer ce résultat dans le carnet</button><span class="note" id="lvSaveMsg"></span></div>
+    </div>
+  </div>
+
+  <div id="legerBox" class="grid" hidden>
+    <div class="card">
+      <h2>Bande sonore du test navette</h2>
+      <p class="note" style="margin-top:0">Navette de 20 m, départ à 8,5 km/h, + 0,5 km/h par palier d'environ une minute. Un bip à chaque longueur, trois bips au changement de palier. Bande générée par l'application d'après le protocole de Léger et al. (1988) : si vous disposez de la bande officielle, préférez-la. Branchez le téléphone sur une enceinte.</p>
+      <div class="grid g3" style="margin:14px 0">
+        <div class="kv" style="margin:0"><div><b id="lgPal">1</b><span>palier</span></div></div>
+        <div class="kv" style="margin:0"><div><b id="lgV">8,5</b><span>km/h</span></div></div>
+        <div class="kv" style="margin:0"><div><b id="lgL">0</b><span>longueur dans le palier</span></div></div>
+      </div>
+      <div class="clock" id="lgClock" style="font-size:clamp(48px,12vw,96px)">0:00</div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn gold" id="lgStart">Lancer la bande</button><button class="btn" id="lgStop" disabled>Arrêter</button></div>
+      <p class="note" style="text-align:center">Le coureur s'arrête quand il ne peut plus atteindre la ligne au bip. Il note le dernier palier annoncé dans son carnet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFUGE ============ -->
+<section id="p-refuge" class="grid" hidden>
+  <div>
+    <h1>Le jeu du refuge</h1>
+    <p class="lead">Par équipes de quatre, tout le monde court pendant 9 minutes. À la fin d'un tour, on peut entrer se reposer dans la zone refuge, mais elle n'accueille que deux personnes à la fois : tant qu'elle est pleine, les autres continuent de courir. On additionne les tours de toute l'équipe.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Réglages de la manche</h2>
+      <div class="fields">
+        <div class="field"><label class="lbl" for="rfDur">Durée (min)</label><input id="rfDur" type="number" min="3" max="20" value="9"></div>
+        <div class="field"><label class="lbl" for="rfPl">Places au refuge</label><input id="rfPl" type="number" min="1" max="3" value="2"></div>
+        <div class="field"><label class="lbl" for="rfSize">Coureurs par équipe</label><input id="rfSize" type="number" min="3" max="6" value="4"></div>
+        <div class="field"><label class="lbl" for="rfTour">Longueur du tour (m)</label><input id="rfTour" type="number" min="20" max="400" value="200"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn navy" id="rfMake">Former les équipes</button>
+        <span class="note">Équipes hétérogènes équilibrées par la VMA si les carnets sont reçus, sinon au hasard.</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="clock" id="rfClock" style="font-size:clamp(56px,14vw,110px)">9:00</div>
+      <div class="places" id="rfPlaces" aria-label="Places au refuge"></div>
+      <div class="row" style="justify-content:center"><button class="btn gold" id="rfStart">Départ</button><button class="btn" id="rfStop" disabled>Arrêter</button><button class="btn ghost" id="rfMin">Minuteur carte : 1 min</button></div>
+      <p class="note" style="text-align:center" id="rfMinOut">Un bip à chaque minute, un long bip à la fin.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>Les équipes : tours et passages au refuge</h2><button class="btn ghost sm" id="rfZero">Remettre les compteurs à zéro</button></div>
+    <p class="note">Comptez pendant le jeu avec les boutons, ou à la fin avec des jetons : un jeton par tour, une pince à linge par passage au refuge.</p>
+    <div class="teams" id="rfTeams"></div>
+    <div class="row" style="margin-top:12px"><button class="btn navy" id="rfSaveSess">Enregistrer la manche</button><span class="note" id="rfSaveMsg"></span></div>
+  </div>
+  <div class="card">
+    <h2>Trois façons de gagner</h2>
+    <div class="podium" id="rfPod"></div>
+    <div class="info" style="margin-top:12px"><b>À débattre :</b> comment utiliser moins le refuge sans perdre de distance ? Partir moins vite, courir plus régulièrement, se relayer au refuge plutôt que s'y précipiter, se mettre d'accord sur qui s'arrête et quand.</div>
+  </div>
+  <div class="card">
+    <h2>Historique des manches</h2>
+    <div class="scroll" id="rfHist"></div>
+  </div>
+</section>
+
+<!-- ============ CARTES ============ -->
+<section id="p-cartes" class="grid" hidden>
+  <div>
+    <h1>Cartes bonus et malus</h1>
+    <p class="lead">Chaque coureur gagne des pièces dans ses courses : une pièce par tranche de 50 m, plus 20 pièces si le contrat est tenu (moins de 50 m d'écart). Avec 50 pièces, on achète une carte, que l'on joue pendant le jeu du refuge. Principe repris des cartes de Lucie Dal (TAP &amp; EPS), cartes inventées pour ce TD.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Acheter une carte</h2>
+      <div class="field"><label class="lbl" for="kdWho">Coureur</label><select id="kdWho"></select></div>
+      <div class="kv" id="kdPurse"></div>
+      <div class="row"><button class="btn gold" id="kdBuy">Acheter une carte (50 pièces)</button><button class="btn ghost" id="kdFree">Tirer sans payer</button></div>
+      <p class="note">Une carte se joue en l'annonçant au maître des cartes, une par équipe et par minute au plus. Les cartes visent une équipe, jamais une personne.</p>
+    </div>
+    <div class="card"><div class="drawn" id="kdDrawn"><p class="note" style="text-align:center">La carte tirée s'affiche ici.</p></div></div>
+  </div>
+  <div class="card">
+    <h2>Les douze cartes</h2>
+    <div class="cards" id="kdAll"></div>
+  </div>
+</section>
+
+<!-- ============ FORMATEUR ============ -->
+<section id="p-formateur" class="grid" hidden>
+  <div>
+    <h1>Espace formateur</h1>
+    <p class="lead">Importez la liste des étudiants, recevez leurs carnets par QR code, suivez la classe et exportez les résultats. Les données restent dans ce navigateur.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>1 · Importer les étudiants</h2>
+      <p class="note" style="margin-top:0">Une personne par ligne : « Nom Prénom », éventuellement suivi d'un point-virgule et du groupe. Un fichier CSV exporté d'un tableur fonctionne aussi.</p>
+      <textarea id="rosterIn" placeholder="Martin Léa;1&#10;Durand Hugo;1&#10;Benali Inès;2"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn navy" id="rosterAdd">Ajouter à la liste</button>
+        <label class="btn filebtn" for="rosterFile">Fichier CSV<input type="file" id="rosterFile" accept=".csv,.txt,text/csv,text/plain"></label>
+        <span class="note" id="rosterMsg"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>2 · Recevoir les carnets</h2>
+      <ol class="note" style="padding-left:18px;margin-top:0">
+        <li>Le plus simple : visez le QR code de l'étudiant avec l'appareil photo de votre téléphone et touchez le lien. Cette page s'ouvre et ajoute le carnet. Gardez le même téléphone et le même navigateur.</li>
+        <li>Ou photographiez les QR codes ici, ou collez les codes reçus en texte.</li>
+      </ol>
+      <div class="row">
+        <label class="btn gold filebtn" for="snap">Photographier un QR code<input type="file" id="snap" accept="image/*" capture="environment"></label>
+        <label class="btn filebtn" for="photos">Importer des photos<input type="file" id="photos" accept="image/*" multiple></label>
+      </div>
+      <details style="margin-top:10px"><summary>Codes en texte, ou transfert vers l'ordinateur</summary>
+        <textarea id="pasteIn" class="codebox" placeholder="Collez ici un ou plusieurs codes DF506…"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn navy" id="pasteAdd">Ajouter</button><button class="btn ghost" id="copyAll">Copier tous les carnets</button></div>
+      </details>
+      <p class="note" id="scanMsg"></p>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Accès des étudiants</h2>
+      <div class="field"><label class="lbl" for="pageUrl">Lien public de cette page</label><input id="pageUrl" type="url" placeholder="https://www.epsmania.com/appli/demi-fond-l3.html"></div>
+      <p class="note">Ce lien sert au QR d'accès ci-dessous (à projeter) et aux QR codes des carnets. Gardez l'adresse proposée, sans les menus du site.</p>
+      <div class="qr" id="qrAccess"></div>
+    </div>
+    <div class="card">
+      <h2>Réglages du parcours</h2>
+      <div class="row" style="margin-bottom:10px"><div class="seg" id="presets"><button data-p="piste">Piste 400 m</button><button data-p="cour">Cour 200 m</button><button data-p="gym">Gymnase 100 m</button></div></div>
+      <div class="fields">
+        <div class="field"><label class="lbl" for="sPlot">Écart entre plots (m)</label><input id="sPlot" type="number" min="5" max="100"></div>
+        <div class="field"><label class="lbl" for="sTour">Longueur du tour (m)</label><input id="sTour" type="number" min="20" max="400"></div>
+        <div class="field"><label class="lbl" for="sP3">Projet 3 min (% VMA)</label><input id="sP3" type="number" min="70" max="130"></div>
+        <div class="field"><label class="lbl" for="sP6">Projet 6 min (% VMA)</label><input id="sP6" type="number" min="70" max="130"></div>
+        <div class="field"><label class="lbl" for="sP9">Projet 9 min (% VMA)</label><input id="sP9" type="number" min="60" max="120"></div>
+      </div>
+      <p class="note">Valeurs proposées par défaut, reprises du tableur de suivi : 120 % en 3 min, 100 % en 6 min, 85 % en 9 min. Chaque étudiant peut ajuster son projet. Les réglages valent pour ce navigateur.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>La classe</h2>
+      <div class="row"><button class="btn ghost sm" id="demo">Exemple fictif</button><button class="btn sm" id="csvBtn">Exporter (CSV)</button><button class="btn red sm" id="wipe">Vider la classe</button></div></div>
+    <div class="row" id="wipeConfirm" hidden style="margin:8px 0"><span class="note">Effacer la liste, les carnets et les manches ?</span><button class="btn red sm" id="wipeYes">Oui, tout effacer</button><button class="btn ghost sm" id="wipeNo">Annuler</button></div>
+    <div class="kv" id="kpis"></div>
+    <p class="note">Touchez une ligne pour ouvrir le carnet de l'étudiant et le compléter vous-même.</p>
+    <div class="scroll"><table class="stack" id="classTable"></table></div>
+    <textarea id="csvOut" class="codebox" hidden aria-label="Export CSV" style="margin-top:10px"></textarea>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Ressentis moyens selon la durée</h2>
+      <div class="tri" id="triClass"></div>
+    </div>
+    <div class="card">
+      <h2>Le contrat selon la durée</h2>
+      <div id="contractRows"></div>
+      <p class="note">Un écart positif : on a couru plus que prévu ; négatif : moins. L'écart moyen dit si le projet était bien calibré pour la durée.</p>
+    </div>
+  </div>
+  <p class="maj">Christophe Honthaas · FDE Perpignan · EPS Mania</p>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+"use strict";
+const PAGE_URL_DEFAULT = "https://www.epsmania.com/appli/demi-fond-l3.html";
+const PREFIX = "DF506.";
+const DURS = [3, 6, 9];
+const ASPECTS = [
+  { k: "c", t: "Cardio-respiratoire", q: "« je respire… »", d: ["Respiration normale, je parle sans gêne", "Je respire plus vite, je parle encore facilement", "Essoufflé, je parle par phrases courtes", "Très essoufflé, je ne dis que quelques mots", "À bout de souffle, je ne peux plus parler"] },
+  { k: "m", t: "Musculo-articulaire", q: "« mes muscles… »", d: ["Muscles relâchés, aucune gêne", "Je sens mes muscles travailler", "Les muscles chauffent, légère fatigue", "Fatigue intense, muscles durs", "Brûlures, je dois ralentir ou m'arrêter"] },
+  { k: "p", t: "Psychologique", q: "« je me sens… »", d: ["Je me sens très bien, je pourrais continuer longtemps", "Je me sens bien, à l'aise", "C'est supportable, je reste concentré", "C'est pénible, je dois me forcer", "Insoutenable, j'ai envie d'arrêter"] }
+];
+const LVL = ["Très facile", "Facile", "Moyen", "Difficile", "Très difficile"];
+const CARDS = [
+  { id: "B1", type: "bonus", t: "Place VIP", e: "Votre refuge accueille une personne de plus pendant une minute." },
+  { id: "B2", type: "bonus", t: "Duo", e: "Deux coureurs de votre équipe font un tour côte à côte : s'ils arrivent ensemble, ce tour compte double." },
+  { id: "B3", type: "bonus", t: "Bouclier", e: "Gardez-la en main : elle annule une carte malus jouée contre votre équipe." },
+  { id: "B4", type: "bonus", t: "Lièvre", e: "Un coach (le formateur ou un non-coureur) court un tour devant l'un de vos coureurs pour lui donner l'allure." },
+  { id: "B5", type: "bonus", t: "Pause plot", e: "Un coureur de votre équipe peut souffler 30 secondes au plot où il se trouve, sans entrer au refuge. Une seule fois." },
+  { id: "B6", type: "bonus", t: "Pronostic", e: "Annoncez combien de tours votre équipe fera dans la minute qui suit. Juste à un tour près : un tour de plus." },
+  { id: "M1", type: "malus", t: "Refuge fermé", e: "Pendant une minute, le refuge de l'équipe ciblée n'accepte qu'une seule personne." },
+  { id: "M2", type: "malus", t: "Sortie express", e: "Un coureur de l'équipe ciblée qui se repose au refuge doit repartir tout de suite." },
+  { id: "M3", type: "malus", t: "Détour", e: "Le prochain tour d'un coureur de l'équipe ciblée passe par le plot extérieur. Le tour compte normalement." },
+  { id: "M4", type: "malus", t: "Ballon voyageur", e: "Un coureur de l'équipe ciblée court un tour en portant un ballon en mousse." },
+  { id: "J1", type: "joker", t: "Joker", e: "Choisissez la carte bonus que vous voulez dans la liste." },
+  { id: "J2", type: "joker", t: "Miroir", e: "Renvoyez à son expéditeur la dernière carte malus que votre équipe a reçue." }
+];
+const CARD_ICON = { bonus: '<path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z" fill="#fff"/>', malus: '<path d="M12 2L2 21h20z" fill="#fff"/>', joker: '<circle cx="12" cy="12" r="10" fill="#fff"/>' };
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = (v, d = 1) => (v == null || !isFinite(v)) ? "—" : (Math.round(v * 10 ** d) / 10 ** d).toLocaleString("fr-FR", { maximumFractionDigits: d });
+const num = v => { if (v === "" || v == null) return null; const x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : null; };
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const sgn = v => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString("fr-FR"); };
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+
+/* ---------- stockage ---------- */
+const KEY = "df506.v1";
+const store = {
+  get() { try { const v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+function blankCarnet() { return { nom: "", g: "", age: null, leger: null, vmaM: null, fcMode: 10, fc: { repos: null, echauf: null, leger: null }, chosen: [], co: {}, spent: 0, kards: [], t: 0 }; }
+const S = Object.assign({
+  settings: { plot: 50, tour: 200, pct: { 3: 120, 6: 100, 9: 85 }, url: PAGE_URL_DEFAULT },
+  roster: [], students: {}, me: blankCarnet(), teams: [], sessions: [], counts: {}
+}, store.get() || {});
+S.me = Object.assign(blankCarnet(), S.me || {});
+function save() { if (!store.set(S)) toast("Enregistrement impossible dans ce navigateur : envoyez votre code avant de fermer."); }
+
+/* ---------- calculs ---------- */
+function vmaLeger(c) { return c.leger ? 8 + 0.5 * c.leger : null; }
+function vma(c) { return c.vmaM || vmaLeger(c); }
+function courseOf(c, d) { return c.co[d] || (c.co[d] = { pct: S.settings.pct[d], plots: null, fc: null, c: 0, m: 0, p: 0, x: "" }); }
+function target(c, d) { const v = vma(c); const pct = courseOf(c, d).pct; if (!v) return null; const ms = v * pct / 100 / 3.6; const dist = ms * d * 60; return { kmh: v * pct / 100, dist, plots: dist / S.settings.plot, tours: dist / S.settings.tour, perPlot: S.settings.plot / ms, perTour: S.settings.tour / ms }; }
+function result(c, d) {
+  const co = courseOf(c, d); if (co.plots == null) return null;
+  const dist = co.plots * S.settings.plot, kmh = dist / (d * 60) * 3.6, v = vma(c), tg = target(c, d);
+  const ecart = tg ? dist - tg.dist : null;
+  return { dist, kmh, pctReal: v ? kmh / v * 100 : null, ecart, pts: ecart == null ? null : points(ecart), contract: ecart != null && Math.abs(ecart) <= 50, vmaAdj: kmh / (co.pct / 100) };
+}
+function points(e) { const a = Math.abs(e); const steps = [[50, 3], [100, 2.5], [150, 2], [200, 1.5], [250, 1], [300, 0.5]]; for (const [m, p] of steps) if (a <= m + 1e-9) return p; return 0; }
+function coins(c) { let n = 0; c.chosen.forEach(d => { const r = result(c, d); if (r) { n += Math.floor(r.dist / 50); if (r.contract) n += 20; } }); return n; }
+function bpm(count, mode) { const x = num(count); return x ? Math.round(x * (mode === 15 ? 4 : 6)) : null; }
+function fcmax(c) { const meas = c.fc.leger; const th = c.age ? 220 - c.age : null; return meas && (!th || meas > th * 0.85) ? Math.max(meas, 0) : th; }
+
+/* ---------- codes ---------- */
+function b64u(str) { const b = new TextEncoder().encode(str); let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function unb64u(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new TextDecoder().decode(u); }
+function encode(c) {
+  const co = {}; c.chosen.forEach(d => { const x = courseOf(c, d); co[d] = [x.pct, x.plots, x.fc, x.c, x.m, x.p, (x.x || "").slice(0, 100)]; });
+  return PREFIX + b64u(JSON.stringify({ n: c.nom.slice(0, 40), g: String(c.g || "").slice(0, 6), a: c.age, l: c.leger, v: c.vmaM, f: [c.fc.repos, c.fc.echauf, c.fc.leger], h: c.chosen, co, s: c.spent || 0, k: (c.kards || []).slice(-12), t: c.t || Date.now(), p: S.settings.plot }));
+}
+function decodeAll(text) {
+  const out = []; const re = /DF506\.([A-Za-z0-9_-]{10,})/g; let m;
+  while ((m = re.exec(text))) {
+    try {
+      const o = JSON.parse(unb64u(m[1])); if (!o || typeof o.n !== "string") continue;
+      const c = blankCarnet(); const nb = (v, lo, hi) => { v = num(v); return v != null && v >= lo && v <= hi ? v : null; };
+      c.nom = o.n.slice(0, 40); c.g = String(o.g || "").slice(0, 6); c.age = nb(o.a, 10, 90); c.leger = nb(o.l, 1, 21); c.vmaM = nb(o.v, 5, 26);
+      const f = Array.isArray(o.f) ? o.f : []; c.fc = { repos: nb(f[0], 30, 230), echauf: nb(f[1], 30, 230), leger: nb(f[2], 30, 230) };
+      c.chosen = (Array.isArray(o.h) ? o.h : []).map(Number).filter(d => DURS.includes(d)).slice(0, 2);
+      const lv = v => { v = Math.round(num(v) || 0); return v >= 1 && v <= 5 ? v : 0; };
+      Object.entries(o.co || {}).forEach(([d, a]) => { d = +d; if (!DURS.includes(d) || !Array.isArray(a)) return; c.co[d] = { pct: nb(a[0], 50, 140) || S.settings.pct[d], plots: nb(a[1], 0, 400), fc: nb(a[2], 30, 230), c: lv(a[3]), m: lv(a[4]), p: lv(a[5]), x: String(a[6] || "").slice(0, 100) }; });
+      if (o.p && o.p !== S.settings.plot) Object.values(c.co).forEach(x => { if (x.plots != null) x.plots = x.plots * o.p / S.settings.plot; });
+      c.spent = nb(o.s, 0, 100000) || 0; c.kards = (Array.isArray(o.k) ? o.k : []).filter(k => CARDS.some(x => x.id === k)); c.t = +o.t || Date.now();
+      out.push(c);
+    } catch (e) { /* code abîmé */ }
+  }
+  return out;
+}
+function merge(list) {
+  let added = 0, upd = 0, old = 0;
+  list.forEach(c => {
+    const key = findKey(c.nom);
+    if (key && S.students[key] && (S.students[key].t || 0) > c.t) { old++; return; }
+    if (key) { S.students[key] = c; upd++; } else { const k = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); S.roster.push({ id: k, nom: c.nom, g: c.g }); S.students[k] = c; added++; }
+  });
+  save(); return { added, upd, old };
+}
+function findKey(nom) { const n = norm(nom); if (!n) return null; const r = S.roster.find(x => norm(x.nom) === n) || S.roster.find(x => { const a = norm(x.nom).split(" ").sort().join(" "); return a === n.split(" ").sort().join(" "); }); return r ? r.id : null; }
+
+/* ---------- audio ---------- */
+let AC = null;
+function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } return AC; }
+function beep(f = 880, dur = 0.12, when = 0, vol = 0.35) { const a = audio(); if (!a) return; const o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.value = f; g.gain.value = vol; o.connect(g); g.connect(a.destination); const t = a.currentTime + when; o.start(t); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.stop(t + dur + 0.02); }
+let wake = null;
+async function keepAwake(on) { try { if (on && navigator.wakeLock) wake = await navigator.wakeLock.request("screen"); else if (wake) { await wake.release(); wake = null; } } catch (e) { wake = null; } }
+
+/* ---------- triangle ---------- */
+const ANG = { p: -90, c: 150, m: 30 };
+function triSVG(series, aria) {
+  const W = 340, H = 290, cx = W / 2, cy = 160, R = 112;
+  const pt = (k, v) => { const a = ANG[k] * Math.PI / 180; return [cx + R * v / 5 * Math.cos(a), cy + R * v / 5 * Math.sin(a)]; };
+  const fills = ["--r1", "--r2", "--r3", "--r4", "--r5"].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:400px;display:block;margin:0 auto" role="img" aria-label="${esc(aria)}">`;
+  for (let k = 5; k >= 1; k--) s += `<polygon points="${["p", "c", "m"].map(a => pt(a, k).join(",")).join(" ")}" fill="${fills[k - 1]}" fill-opacity=".35" stroke="var(--line)"/>`;
+  ["p", "c", "m"].forEach(a => { const [x, y] = pt(a, 5); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--muted)" opacity=".5"/>`; });
+  series.forEach(se => {
+    if (!["p", "c", "m"].some(a => se.v[a])) return;
+    const pts = ["p", "c", "m"].map(a => pt(a, se.v[a] || 0));
+    s += `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="${se.col}" fill-opacity=".14" stroke="${se.col}" stroke-width="2.5" ${se.dash ? 'stroke-dasharray="7 5"' : ""} stroke-linejoin="round"/>`;
+    pts.forEach((p, i) => { const a = ["p", "c", "m"][i]; if (se.v[a]) s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${se.col}" stroke="var(--surface)" stroke-width="2"><title>${esc(se.name)} : ${nf(se.v[a])}</title></circle>`; });
+  });
+  const T = (t, x, y, a) => `<text x="${x}" y="${y}" font-size="13" font-weight="700" text-anchor="${a}" fill="var(--ink)">${t}</text>`;
+  const [px, py] = pt("p", 5), [lx, ly] = pt("c", 5), [rx, ry] = pt("m", 5);
+  s += T("Psychologique", px, py - 10, "middle") + T("Cardio-", lx - 2, ly + 22, "start") + T("respiratoire", lx - 2, ly + 37, "start") + T("Musculo-", rx + 2, ry + 22, "end") + T("articulaire", rx + 2, ry + 37, "end");
+  s += "</svg>";
+  const leg = series.filter(se => ["p", "c", "m"].some(a => se.v[a])).map(se => `<span class="pill"><i style="display:inline-block;width:16px;height:4px;border-radius:2px;background:${se.col}${se.dash ? ";background:repeating-linear-gradient(90deg," + se.col + " 0 5px,transparent 5px 8px)" : ""}"></i>${esc(se.name)}</span>`).join(" ");
+  return s + `<div class="row" style="justify-content:center;margin-top:6px">${leg || '<span class="note">Notez vos ressentis pour voir le triangle.</span>'}</div>`;
+}
+const COL = ["var(--ink)", "var(--track)", "var(--gold)"];
+
+/* ---------- onglets ---------- */
+let editing = null; // id de l'étudiant édité par le formateur
+function cur() { return editing ? S.students[editing] : S.me; }
+function show(tab) {
+  $$("nav [role=tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  ["carnet", "chrono", "refuge", "cartes", "formateur"].forEach(n => $("#p-" + n).hidden = n !== tab);
+  if (tab === "carnet") renderCarnet();
+  if (tab === "chrono") renderChrono();
+  if (tab === "refuge") renderRefuge();
+  if (tab === "cartes") renderCartes();
+  if (tab === "formateur") renderFormateur();
+  window.scrollTo({ top: 0 });
+}
+$$("nav [role=tab]").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
+
+/* ---------- CARNET ---------- */
+function bindField(id, get, set) { const el = $(id); el.addEventListener("input", () => { set(el.value); touch(); renderCarnetOut(); }); return () => { el.value = get() ?? ""; }; }
+function touch() { cur().t = Date.now(); save(); }
+const fills = [
+  bindField("#cNom", () => cur().nom, v => cur().nom = v.slice(0, 40)),
+  bindField("#cGr", () => cur().g, v => cur().g = v.slice(0, 6)),
+  bindField("#cAge", () => cur().age, v => cur().age = num(v)),
+  bindField("#cLeger", () => cur().leger, v => cur().leger = num(v)),
+  bindField("#cVmaM", () => cur().vmaM, v => cur().vmaM = num(v))
+];
+$$("#fcMode button").forEach(b => b.addEventListener("click", () => { cur().fcMode = +b.dataset.m; touch(); renderCarnet(); }));
+function renderCarnet() {
+  const c = cur();
+  $("#editBar").hidden = !editing; $("#sendCard").hidden = !!editing;
+  $("#carnetTitle").textContent = editing ? "Carnet de " + (c.nom || "l'étudiant") : "Mon carnet de coureur";
+  if (editing) $("#editWho").textContent = "Saisie par le formateur";
+  $("#rosterList").innerHTML = S.roster.map(r => `<option value="${esc(r.nom)}">`).join("");
+  fills.forEach(f => f());
+  $$("#fcMode button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.m === c.fcMode)));
+  const unit = c.fcMode === 15 ? "15 s" : "10 s";
+  const FCF = [["repos", "Au repos, assis"], ["echauf", "Après l'échauffement"], ["leger", "Fin du test Luc Léger"]];
+  $("#fcFields").innerHTML = FCF.map(([k, t]) => `<div class="field"><label class="lbl" for="fc-${k}">${t} (pulsations en ${unit})</label><input id="fc-${k}" type="number" inputmode="numeric" min="5" max="60" value="${c.fc[k] ? Math.round(c.fc[k] / (c.fcMode === 15 ? 4 : 6)) : ""}"><span class="note" id="fcb-${k}">${c.fc[k] ? c.fc[k] + " bpm" : ""}</span></div>`).join("");
+  FCF.forEach(([k]) => $("#fc-" + k).addEventListener("input", e => { c.fc[k] = bpm(e.target.value, c.fcMode); $("#fcb-" + k).textContent = c.fc[k] ? c.fc[k] + " bpm" : ""; touch(); renderCarnetOut(); }));
+  $("#durs").innerHTML = DURS.map(d => `<button class="dur" data-d="${d}" aria-pressed="${c.chosen.includes(d)}"><b>${d} min</b><span>${S.settings.pct[d]} % VMA proposé</span></button>`).join("");
+  $$("#durs .dur").forEach(b => b.addEventListener("click", () => {
+    const d = +b.dataset.d; const i = c.chosen.indexOf(d);
+    if (i >= 0) c.chosen.splice(i, 1); else { if (c.chosen.length >= 2) c.chosen.shift(); c.chosen.push(d); }
+    c.chosen.sort((a, b) => a - b); touch(); renderCarnet();
+  }));
+  $("#dursMsg").textContent = c.chosen.length < 2 ? "Choisissez " + (2 - c.chosen.length) + " durée" + (c.chosen.length ? "" : "s") + "." : "Deux courses choisies : " + c.chosen.join(" min et ") + " min.";
+  renderCourses(); renderCarnetOut();
+}
+function renderCourses() {
+  const c = cur();
+  $("#courses").innerHTML = c.chosen.map((d, i) => {
+    const co = courseOf(c, d);
+    return `<div class="card course ${i ? "b" : ""}" data-d="${d}">
+      <div class="row" style="justify-content:space-between"><h2>Course de ${d} minutes</h2><span class="pill ${i ? "track" : ""}">course ${i + 1}</span></div>
+      <div class="field" style="margin-top:8px"><label class="lbl" for="pct-${d}">Mon projet : <span id="pctv-${d}">${co.pct}</span> % de ma VMA</label>
+        <input id="pct-${d}" type="range" min="60" max="130" step="5" value="${co.pct}" style="padding:0;background:none;border:0"></div>
+      <div class="kv" id="tg-${d}"></div>
+      <div class="fields">
+        <div class="field"><label class="lbl" for="pl-${d}">Plots franchis (à 0,5 près)</label><input id="pl-${d}" type="number" inputmode="decimal" step="0.5" min="0" value="${co.plots ?? ""}"></div>
+        <div class="field"><label class="lbl" for="fcc-${d}">Pouls à l'arrivée (en ${c.fcMode} s)</label><input id="fcc-${d}" type="number" inputmode="numeric" min="5" max="60" value="${co.fc ? Math.round(co.fc / (c.fcMode === 15 ? 4 : 6)) : ""}"></div>
+      </div>
+      <div class="kv" id="rs-${d}"></div>
+      <h3 style="margin-top:6px">Mon triangle de Rossi</h3>
+      <div id="ro-${d}">${ASPECTS.map(a => `<div class="asp"><div class="h"><b>${a.t}</b><span class="note">${a.q}</span></div>
+        <div class="lv5" role="group" aria-label="${a.t}">${[1, 2, 3, 4, 5].map(v => `<button class="lv" data-a="${a.k}" data-v="${v}" aria-pressed="${co[a.k] === v}" aria-label="${a.t} ${v} : ${LVL[v - 1]}">${v}</button>`).join("")}</div>
+        <div class="desc">${co[a.k] ? `<b>${LVL[co[a.k] - 1]}</b> · ${a.d[co[a.k] - 1]}` : "De 1 (très facile) à 5 (très difficile)."}</div></div>`).join("")}</div>
+      <div class="field" style="margin-top:8px"><label class="lbl" for="x-${d}">Ce que j'ai ressenti, ce qui m'a aidé</label><textarea id="x-${d}" maxlength="100" placeholder="ex. Parti trop vite, j'ai dû ralentir au 3e tour.">${esc(co.x)}</textarea></div>
+    </div>`;
+  }).join("") || `<div class="card"><p class="note" style="margin:0">Vos deux courses apparaîtront ici.</p></div>`;
+  c.chosen.forEach(d => {
+    const co = courseOf(c, d);
+    $("#pct-" + d).addEventListener("input", e => { co.pct = +e.target.value; $("#pctv-" + d).textContent = co.pct; touch(); renderCourseOut(d); renderCarnetOut(); });
+    $("#pl-" + d).addEventListener("input", e => { co.plots = num(e.target.value); touch(); renderCourseOut(d); renderCarnetOut(); });
+    $("#fcc-" + d).addEventListener("input", e => { co.fc = bpm(e.target.value, c.fcMode); touch(); renderCourseOut(d); });
+    $("#x-" + d).addEventListener("input", e => { co.x = e.target.value.slice(0, 100); touch(); });
+    $$("#ro-" + d + " .lv").forEach(b => b.addEventListener("click", () => { const a = b.dataset.a, v = +b.dataset.v; co[a] = co[a] === v ? 0 : v; touch(); renderCourses(); renderCarnetOut(); }));
+    renderCourseOut(d);
+  });
+}
+function renderCourseOut(d) {
+  const c = cur(), tg = target(c, d), r = result(c, d), co = courseOf(c, d), fm = fcmax(c);
+  $("#tg-" + d).innerHTML = tg ? `<div><b>${nf(tg.dist, 0)} m</b><span>distance visée</span></div><div><b>${nf(tg.plots, 1)}</b><span>plots de ${S.settings.plot} m</span></div><div><b>${nf(tg.kmh, 1)}</b><span>km/h visés</span></div><div><b>${nf(tg.perPlot, 1)} s</b><span>entre deux plots</span></div>` : `<div style="grid-column:1/-1"><span>Renseignez votre VMA ou votre palier pour calculer le projet.</span></div>`;
+  $("#rs-" + d).innerHTML = r ? `<div><b>${nf(r.dist, 0)} m</b><span>réalisés</span></div><div><b style="color:${r.contract ? "var(--gold-ink)" : "var(--track)"}">${r.ecart == null ? "—" : sgn(r.ecart) + " m"}</b><span>écart au projet</span></div><div><b>${r.pts == null ? "—" : nf(r.pts, 1) + " / 3"}</b><span>points de contrat</span></div><div><b>${nf(r.pctReal, 0)} %</b><span>de ma VMA réellement</span></div>${co.fc ? `<div><b>${co.fc}</b><span>bpm${fm ? " · " + nf(co.fc / fm * 100, 0) + " % FC max" : ""}</span></div>` : ""}` : "";
+}
+function renderCarnetOut() {
+  const c = cur(), vl = vmaLeger(c), v = vma(c);
+  $("#vmaOut").innerHTML = `<div><b>${v ? nf(v, 1) : "—"}</b><span>VMA retenue (km/h)${c.vmaM ? " · saisie" : vl ? " · Léger" : ""}</span></div><div><b>${v ? nf(v / 3.6 * 60, 0) : "—"}</b><span>mètres par minute à VMA</span></div>${vl ? `<div><b>${nf(6 * vl - 24.4, 0)}</b><span>VO2 max estimé (adulte, mL/kg/min)</span></div>` : ""}`;
+  const fm = fcmax(c);
+  $("#fcNote").textContent = (c.age ? "FC maximale théorique : 220 − âge = " + (220 - c.age) + " bpm (formule approximative, écart de ± 10 bpm courant). " : "Renseignez votre âge pour la FC maximale théorique. ") + (c.fc.leger ? "Le pouls de fin de test Luc Léger donne une valeur proche de votre FC maximale réelle." : "");
+  triBoth(); renderBilan();
+  if (!editing) renderQR();
+  if (fm) c.chosen.forEach(d => { if ($("#rs-" + d)) renderCourseOut(d); });
+}
+function triBoth() { const c = cur(); $("#triBoth").innerHTML = triSVG(c.chosen.map((d, i) => ({ name: d + " min", col: COL[i], dash: i === 1, v: courseOf(c, d) })), "Triangles de Rossi de mes deux courses"); }
+function renderBilan() {
+  const c = cur(); const rs = c.chosen.map(d => [d, result(c, d)]).filter(x => x[1]);
+  if (!rs.length) { $("#bilan").innerHTML = '<p class="note" style="margin:0">Saisissez les plots franchis pour obtenir votre bilan.</p>'; return; }
+  const pts = rs.reduce((s, [, r]) => s + (r.pts || 0), 0), adj = rs.map(([, r]) => r.vmaAdj), mean = adj.reduce((a, b) => a + b, 0) / adj.length;
+  const wallet = coins(c) - (c.spent || 0);
+  $("#bilan").innerHTML = `<div class="kv"><div><b>${nf(pts, 1)} / ${rs.length * 3}</b><span>points de contrat</span></div><div><b>${nf(mean, 1)}</b><span>VMA à essayer la prochaine fois (km/h)</span></div><div><b>${wallet}</b><span>pièces disponibles</span></div></div>
+    <ul class="note" style="padding-left:18px;margin:6px 0 0">${rs.map(([d, r]) => `<li>${d} min : ${r.ecart > 50 ? "plus vite que prévu, projet trop prudent" : r.ecart < -50 ? "moins loin que prévu, projet trop ambitieux ou départ trop rapide" : "projet tenu, contrat rempli"}.</li>`).join("")}</ul>
+    <p class="note">La « VMA à essayer » divise votre vitesse réelle par le pourcentage visé : c'est une piste pour régler le projet suivant, pas un test.</p>`;
+}
+let qrLast = "";
+function pageUrl() { return (S.settings.url || PAGE_URL_DEFAULT || "").trim(); }
+function renderQR() {
+  const code = encode(S.me); $("#codeMe").value = code;
+  const url = pageUrl(); const payload = url ? url.replace(/#.*$/, "") + "#" + code : code;
+  if (payload === qrLast) return; qrLast = payload;
+  const box = $("#qrMe"); box.innerHTML = "";
+  if (window.QRious) { const cv = document.createElement("canvas"); box.appendChild(cv); try { new QRious({ element: cv, value: payload, size: 640, level: "L" }); } catch (e) { box.innerHTML = '<p class="note">Code trop long : copiez-le en texte.</p>'; } }
+  else box.innerHTML = '<p class="note">QR code indisponible : copiez votre code en texte.</p>';
+  $("#qrMeInfo").textContent = (S.me.nom || "Sans nom") + " · " + (url ? "lien direct" : "code seul : le formateur le scanne depuis la page");
+}
+$("#copyMe").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#codeMe").value); toast("Code copié."); } catch (e) { $("#codeMe").select(); toast("Sélectionnez le code puis copiez-le."); } });
+$("#resetMe").addEventListener("click", () => $("#resetConfirm").hidden = false);
+$("#resetNo").addEventListener("click", () => $("#resetConfirm").hidden = true);
+$("#resetYes").addEventListener("click", () => { S.me = blankCarnet(); save(); $("#resetConfirm").hidden = true; renderCarnet(); toast("Carnet effacé."); });
+$("#editDone").addEventListener("click", () => { editing = null; show("formateur"); });
+
+/* ---------- CHRONO : lièvre ---------- */
+let lv = null;
+function lvCourses() { const c = S.me; return c.chosen.filter(d => target(c, d)); }
+function renderChrono() {
+  const opts = lvCourses();
+  $("#lvCourse").innerHTML = opts.length ? opts.map(d => `<option value="${d}">${d} min · ${courseOf(S.me, d).pct} % VMA</option>`).join("") : `<option value="">Choisissez vos courses et votre VMA dans le carnet</option>`;
+  if (lv && !lv.done) $("#lvCourse").value = lv.d;
+  renderLvInfo();
+}
+function renderLvInfo() {
+  const d = +$("#lvCourse").value; const tg = d ? target(S.me, d) : null;
+  $("#lvInfo").innerHTML = tg ? `<div><b>${nf(tg.dist, 0)} m</b><span>à parcourir</span></div><div><b>${nf(tg.plots, 1)}</b><span>plots</span></div><div><b>${nf(tg.perPlot, 1)} s</b><span>par plot</span></div><div><b>${nf(tg.perTour, 0)} s</b><span>par tour de ${S.settings.tour} m</span></div>` : "";
+  $("#lvStart").disabled = !tg || (lv && lv.run);
+  if (!lv || lv.done || !lv.run) $("#lvClock").textContent = d ? mmss(d * 60) : "0:00";
+}
+$("#lvCourse").addEventListener("change", renderLvInfo);
+$("#lvStart").addEventListener("click", () => {
+  const d = +$("#lvCourse").value; const tg = target(S.me, d); if (!tg) return;
+  audio(); keepAwake(true);
+  lv = { d, tg, t0: performance.now(), taps: [], run: true, done: false, nextBeep: tg.perPlot, nextMin: 60 };
+  beep(1320, 0.35); $("#lvStop").disabled = false; $("#lvTap").disabled = false; $("#lvUndo").disabled = false; $("#lvStart").disabled = true; $("#lvSave").hidden = true; $("#lvCourse").disabled = true;
+  lvTick();
+});
+function lvElapsed() { return (performance.now() - lv.t0) / 1000; }
+function lvTick() {
+  if (!lv || !lv.run) return;
+  const e = lvElapsed(), total = lv.d * 60;
+  if ($("#lvBeep").checked) while (e >= lv.nextBeep && lv.nextBeep < total) { beep(880, 0.1); lv.nextBeep += lv.tg.perPlot; }
+  while (e >= lv.nextMin && lv.nextMin < total) { beep(660, 0.25, 0.15); lv.nextMin += 60; }
+  $("#lvClock").textContent = mmss(total - e);
+  lvLive();
+  if (e >= total) { lvEnd(true); return; }
+  lv.raf = requestAnimationFrame(lvTick);
+}
+function lvLive() {
+  const e = Math.min(lvElapsed(), lv.d * 60), exp = e / lv.tg.perPlot, done = lv.taps.length, diff = done - exp;
+  const st = $("#lvStatus");
+  if (!done) { st.className = "status"; st.textContent = "Touchez « Plot ! » à chaque passage"; }
+  else { const lastDiff = done - lv.taps[done - 1] / lv.tg.perPlot; st.className = "status " + (lastDiff > 0.5 ? "ahead" : lastDiff < -0.5 ? "late" : "ok"); st.textContent = lastDiff > 0.5 ? "En avance : ralentis" : lastDiff < -0.5 ? "En retard : accélère" : "Dans l'allure : maintiens"; }
+  $("#lvLive").innerHTML = `<div><b>${done}</b><span>plots franchis</span></div><div><b>${nf(exp, 1)}</b><span>plots attendus à cet instant</span></div><div><b>${(diff >= 0 ? "+" : "") + nf(diff, 1)}</b><span>écart en plots</span></div>`;
+}
+function lvEnd(natural) {
+  lv.run = false; lv.done = true; cancelAnimationFrame(lv.raf); keepAwake(false);
+  if (natural) { beep(1320, 0.6); beep(1320, 0.6, 0.8); }
+  $("#lvStop").disabled = true; $("#lvTap").disabled = true; $("#lvCourse").disabled = false; $("#lvStart").disabled = false;
+  $("#lvClock").textContent = natural ? "Fini" : mmss(lv.d * 60 - lvElapsed());
+  $("#lvSave").hidden = !lv.taps.length; $("#lvSaveMsg").textContent = lv.taps.length ? lv.taps.length + " plots, à corriger dans le carnet si le coureur a dépassé un plot (+ 0,5)." : "";
+}
+$("#lvStop").addEventListener("click", () => lv && lvEnd(false));
+$("#lvTap").addEventListener("click", () => { if (!lv || !lv.run) return; lv.taps.push(lvElapsed()); beep(1100, 0.05, 0, 0.2); lvLive(); });
+$("#lvUndo").addEventListener("click", () => { if (lv && lv.taps.length) { lv.taps.pop(); lv.run ? lvLive() : null; $("#lvSaveMsg").textContent = lv.taps.length + " plots."; } });
+$("#lvSaveBtn").addEventListener("click", () => { if (!lv) return; courseOf(S.me, lv.d).plots = lv.taps.length; S.me.t = Date.now(); save(); $("#lvSaveMsg").textContent = "Enregistré : " + lv.taps.length + " plots sur la course de " + lv.d + " min."; toast("Résultat ajouté au carnet."); });
+$$("#chronoMode button").forEach(b => b.addEventListener("click", () => { $$("#chronoMode button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#lievreBox").hidden = b.dataset.m !== "lievre"; $("#legerBox").hidden = b.dataset.m !== "leger"; }));
+
+/* ---------- CHRONO : bande Léger ---------- */
+let lg = null;
+function legerPlan() { const plan = []; let t = 0; for (let p = 1; p <= 21; p++) { const v = 8 + 0.5 * p, iv = 72 / v, n = Math.round(60 / iv); for (let i = 1; i <= n; i++) { t += iv; plan.push({ t, p, i, n, v }); } } return plan; }
+$("#lgStart").addEventListener("click", () => { audio(); keepAwake(true); lg = { plan: legerPlan(), k: 0, t0: performance.now() + 5000, run: true }; beep(660, 0.2); beep(660, 0.2, 1); beep(660, 0.2, 2); beep(660, 0.2, 3); beep(1320, 0.4, 5); $("#lgStart").disabled = true; $("#lgStop").disabled = false; lgTick(); });
+$("#lgStop").addEventListener("click", () => { if (lg) { lg.run = false; cancelAnimationFrame(lg.raf); keepAwake(false); } $("#lgStart").disabled = false; $("#lgStop").disabled = true; });
+function lgTick() {
+  if (!lg || !lg.run) return;
+  const e = (performance.now() - lg.t0) / 1000;
+  $("#lgClock").textContent = e < 0 ? "Départ dans " + Math.ceil(-e) : mmss(e);
+  while (lg.k < lg.plan.length && e >= lg.plan[lg.k].t) {
+    const s = lg.plan[lg.k], nxt = lg.plan[lg.k + 1];
+    if (nxt && nxt.p !== s.p) { beep(990, 0.12); beep(990, 0.12, 0.2); beep(990, 0.12, 0.4); } else beep(880, 0.15);
+    lg.k++;
+  }
+  const s = lg.plan[Math.min(lg.k, lg.plan.length - 1)];
+  $("#lgPal").textContent = s.p; $("#lgV").textContent = nf(s.v, 1); $("#lgL").textContent = Math.max(0, s.i - 1) + " / " + s.n;
+  if (lg.k >= lg.plan.length) { lg.run = false; return; }
+  lg.raf = requestAnimationFrame(lgTick);
+}
+
+/* ---------- REFUGE ---------- */
+let rf = null;
+function rfSet() { return { dur: num($("#rfDur").value) || 9, pl: num($("#rfPl").value) || 2, size: num($("#rfSize").value) || 4, tour: num($("#rfTour").value) || S.settings.tour }; }
+function renderRefuge() {
+  if (!rf || !rf.run) $("#rfClock").textContent = mmss(rfSet().dur * 60);
+  $("#rfPlaces").innerHTML = Array.from({ length: rfSet().pl }, () => "<i></i>").join("");
+  $("#rfTeams").innerHTML = S.teams.length ? S.teams.map((t, i) => {
+    const k = S.counts[t.n] || { tours: 0, ref: 0 };
+    const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
+    const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
+    return `<div class="team"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : mem.length + " coureurs"}</span></h3>
+      <p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ") || "Équipe sans nom"}</p>
+      <div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>
+      <div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div><div class="note" style="text-align:center">passages au refuge</div></div>`;
+  }).join("") : '<p class="note">Formez les équipes à partir de la liste importée dans l\'espace formateur, ou ajoutez des équipes anonymes.</p><button class="btn" id="rfAnon">Créer 6 équipes anonymes</button>';
+  $$("#rfTeams .cnt button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
+  const an = $("#rfAnon"); if (an) an.addEventListener("click", () => { S.teams = Array.from({ length: 6 }, (_, i) => ({ n: "Équipe " + (i + 1), m: [] })); save(); renderRefuge(); });
+  renderPodium(); renderHist();
+}
+$("#rfPl").addEventListener("input", renderRefuge); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge);
+$("#rfMake").addEventListener("click", () => {
+  const size = rfSet().size; const people = S.roster.map(r => ({ id: r.id, v: S.students[r.id] ? vma(S.students[r.id]) : null }));
+  if (!people.length) { toast("Importez d'abord la liste des étudiants."); return; }
+  const withV = people.filter(p => p.v).sort((a, b) => b.v - a.v), noV = people.filter(p => !p.v).sort(() => Math.random() - 0.5);
+  const nT = Math.max(1, Math.round(people.length / size)); const teams = Array.from({ length: nT }, (_, i) => ({ n: "Équipe " + (i + 1), m: [] }));
+  let i = 0, dir = 1; [...withV, ...noV].forEach(p => { teams[i].m.push(p.id); i += dir; if (i === nT) { i = nT - 1; dir = -1; } else if (i < 0) { i = 0; dir = 1; } });
+  S.teams = teams; S.counts = {}; save(); renderRefuge(); toast(nT + " équipes formées.");
+});
+$("#rfStart").addEventListener("click", () => { audio(); keepAwake(true); rf = { t0: performance.now(), dur: rfSet().dur * 60, nextMin: 60, run: true }; beep(1320, 0.4); $("#rfStart").disabled = true; $("#rfStop").disabled = false; rfTick(); });
+$("#rfStop").addEventListener("click", () => rfEnd(false));
+function rfTick() { if (!rf || !rf.run) return; const e = (performance.now() - rf.t0) / 1000; while (e >= rf.nextMin && rf.nextMin < rf.dur) { beep(660, 0.25); rf.nextMin += 60; } $("#rfClock").textContent = mmss(rf.dur - e); if (e >= rf.dur) { rfEnd(true); return; } rf.raf = requestAnimationFrame(rfTick); }
+function rfEnd(nat) { if (!rf) return; rf.run = false; cancelAnimationFrame(rf.raf); keepAwake(false); if (nat) { beep(1320, 0.8); $("#rfClock").textContent = "Fini"; } $("#rfStart").disabled = false; $("#rfStop").disabled = true; }
+let mt = null;
+$("#rfMin").addEventListener("click", () => { audio(); clearInterval(mt); let r = 60; $("#rfMinOut").textContent = "Carte en cours : 60 s"; beep(990, 0.15); mt = setInterval(() => { r--; $("#rfMinOut").textContent = r > 0 ? "Carte en cours : " + r + " s" : "Fin de l'effet de la carte"; if (r <= 0) { clearInterval(mt); beep(990, 0.15); beep(990, 0.15, 0.25); } }, 1000); });
+$("#rfZero").addEventListener("click", () => { S.counts = {}; save(); renderRefuge(); });
+$("#rfSaveSess").addEventListener("click", () => {
+  if (!S.teams.length) return; const st = rfSet();
+  const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, tours: k.tours, ref: k.ref, dist: k.tours * st.tour }; });
+  if (!res.some(r => r.tours)) { $("#rfSaveMsg").textContent = "Aucun tour compté."; return; }
+  S.sessions.push({ d: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }), pl: st.pl, dur: st.dur, res }); save(); $("#rfSaveMsg").textContent = "Manche enregistrée."; renderRefuge();
+});
+function renderPodium() {
+  const st = rfSet(); const now = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, dist: k.tours * st.tour, ref: k.ref, tours: k.tours }; }).filter(r => r.tours);
+  if (!now.length) { $("#rfPod").innerHTML = '<p class="note" style="margin:0">Les vainqueurs apparaissent dès que des tours sont comptés.</p>'; return; }
+  const best = [...now].sort((a, b) => b.dist - a.dist)[0];
+  const last = S.sessions.length ? S.sessions[S.sessions.length - 1].res : [];
+  const prog = now.map(r => { const p = last.find(x => x.n === r.n); return { ...r, g: p ? r.dist - p.dist : null }; }).filter(r => r.g != null).sort((a, b) => b.g - a.g)[0];
+  const eco = [...now].sort((a, b) => a.ref - b.ref || b.dist - a.dist)[0];
+  $("#rfPod").innerHTML = `<div class="pod"><span class="lbl">Plus grande distance</span><b>${esc(best.n)}</b><span class="note">${nf(best.dist, 0)} m cumulés</span></div>
+    <div class="pod"><span class="lbl">Mieux que la dernière fois</span><b>${prog ? esc(prog.n) : "—"}</b><span class="note">${prog ? (prog.g >= 0 ? "+" : "") + nf(prog.g, 0) + " m par rapport à la manche précédente" : "Enregistrez une première manche pour comparer."}</span></div>
+    <div class="pod"><span class="lbl">Moins de refuge</span><b>${esc(eco.n)}</b><span class="note">${eco.ref} passage${eco.ref > 1 ? "s" : ""} · ${nf(eco.dist, 0)} m</span></div>`;
+}
+function renderHist() {
+  if (!S.sessions.length) { $("#rfHist").innerHTML = '<p class="note">Aucune manche enregistrée.</p>'; return; }
+  const names = [...new Set(S.sessions.flatMap(s => s.res.map(r => r.n)))];
+  $("#rfHist").innerHTML = `<table><thead><tr><th>Manche</th>${names.map(n => `<th class="n">${esc(n)}</th>`).join("")}</tr></thead><tbody>${S.sessions.map((s, i) => `<tr><td>${i + 1} · ${esc(s.d)}<br><span class="note">${s.dur} min · ${s.pl} place${s.pl > 1 ? "s" : ""}</span></td>${names.map(n => { const r = s.res.find(x => x.n === n); return `<td class="n">${r ? nf(r.dist, 0) + " m<br><span class='note'>" + r.ref + " refuge</span>" : "—"}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- CARTES ---------- */
+function cardHTML(k) { return `<div class="kard ${k.type}"><span class="k">${k.type === "bonus" ? "BONUS · pour votre équipe" : k.type === "malus" ? "MALUS · sur une équipe adverse" : "JOKER"}</span><span class="t">${esc(k.t)}</span><p>${esc(k.e)}</p><svg viewBox="0 0 24 24" aria-hidden="true">${CARD_ICON[k.type]}</svg></div>`; }
+function people() { const list = S.roster.map(r => ({ id: r.id, nom: r.nom, c: S.students[r.id] })); if (S.me.nom && !findKey(S.me.nom)) list.unshift({ id: "_me", nom: S.me.nom + " (ce téléphone)", c: S.me }); return list; }
+function renderCartes() {
+  const ps = people(); const sel = $("#kdWho"); const prev = sel.value;
+  sel.innerHTML = ps.length ? ps.map(p => `<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join("") : '<option value="">Renseignez votre nom dans le carnet</option>';
+  if (ps.some(p => p.id === prev)) sel.value = prev;
+  renderPurse(); $("#kdAll").innerHTML = CARDS.map(cardHTML).join("");
+}
+function who() { const id = $("#kdWho").value; if (id === "_me") return S.me; return S.students[id] || null; }
+function renderPurse() { const c = who(); $("#kdPurse").innerHTML = c ? `<div><b>${coins(c)}</b><span>pièces gagnées</span></div><div><b>${coins(c) - (c.spent || 0)}</b><span>pièces disponibles</span></div><div><b>${(c.kards || []).length}</b><span>cartes achetées</span></div>` : `<div style="grid-column:1/-1"><span>Aucun carnet pour ce coureur.</span></div>`; $("#kdBuy").disabled = !c || coins(c) - (c.spent || 0) < 50; }
+$("#kdWho").addEventListener("change", renderPurse);
+function draw() { const r = Math.random(); const pool = CARDS.filter(k => r < 0.5 ? k.type === "bonus" : r < 0.85 ? k.type === "malus" : k.type === "joker"); return pool[Math.floor(Math.random() * pool.length)]; }
+$("#kdBuy").addEventListener("click", () => { const c = who(); if (!c || coins(c) - (c.spent || 0) < 50) return; const k = draw(); c.spent = (c.spent || 0) + 50; c.kards = [...(c.kards || []), k.id]; c.t = Date.now(); save(); $("#kdDrawn").innerHTML = cardHTML(k); beep(1320, 0.12); beep(1760, 0.18, 0.12); renderPurse(); });
+$("#kdFree").addEventListener("click", () => { const k = draw(); $("#kdDrawn").innerHTML = cardHTML(k); beep(1320, 0.12); });
+
+/* ---------- FORMATEUR ---------- */
+function parseRoster(text) {
+  return text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+    const parts = l.split(/[;\t]|,(?=\s*\S+\s*$)/).map(x => x.trim().replace(/^"|"$/g, ""));
+    let nom = parts[0], g = parts[1] || "";
+    if (parts.length >= 3 && !/^\d+$/.test(parts[1])) { nom = parts[0] + " " + parts[1]; g = parts[2] || ""; }
+    return { nom: nom.slice(0, 40), g: g.slice(0, 6) };
+  }).filter(r => r.nom && !/^(nom|name|etudiant|étudiant)\b/i.test(r.nom));
+}
+function addRoster(list) { let n = 0; list.forEach(r => { if (findKey(r.nom)) return; S.roster.push({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nom: r.nom, g: r.g }); n++; }); save(); return n; }
+$("#rosterAdd").addEventListener("click", () => { const n = addRoster(parseRoster($("#rosterIn").value)); $("#rosterMsg").textContent = n + " étudiant" + (n > 1 ? "s" : "") + " ajouté" + (n > 1 ? "s" : "") + "."; $("#rosterIn").value = ""; renderFormateur(); });
+$("#rosterFile").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const n = addRoster(parseRoster(t)); $("#rosterMsg").textContent = n + " ajouté(s) depuis le fichier."; renderFormateur(); }); e.target.value = ""; });
+$("#pageUrl").addEventListener("input", e => { S.settings.url = e.target.value.trim(); save(); renderAccess(); qrLast = ""; });
+function renderAccess() { const box = $("#qrAccess"); box.innerHTML = ""; const u = pageUrl(); if (!u || !window.QRious) { box.innerHTML = '<p class="note" style="margin:0;text-align:center">Le QR d\'accès apparaît quand le lien est renseigné.</p>'; return; } const cv = document.createElement("canvas"); box.appendChild(cv); new QRious({ element: cv, value: u.replace(/#.*$/, ""), size: 640, level: "M" }); }
+const PRESETS = { piste: { plot: 50, tour: 400 }, cour: { plot: 25, tour: 200 }, gym: { plot: 20, tour: 100 } };
+$$("#presets button").forEach(b => b.addEventListener("click", () => { Object.assign(S.settings, PRESETS[b.dataset.p]); save(); renderFormateur(); toast("Parcours : tour de " + S.settings.tour + " m, plots tous les " + S.settings.plot + " m."); }));
+[["#sPlot", v => S.settings.plot = v], ["#sTour", v => S.settings.tour = v], ["#sP3", v => S.settings.pct[3] = v], ["#sP6", v => S.settings.pct[6] = v], ["#sP9", v => S.settings.pct[9] = v]].forEach(([id, set]) => $(id).addEventListener("change", e => { const v = num(e.target.value); if (v) { set(v); save(); renderFormateur(); } }));
+function addCodes(text) { const l = decodeAll(text); if (!l.length) return null; const r = merge(l); return r; }
+$("#pasteAdd").addEventListener("click", () => { const r = addCodes($("#pasteIn").value); $("#scanMsg").textContent = r ? `${r.added} carnet(s) ajouté(s), ${r.upd} mis à jour${r.old ? ", " + r.old + " ignoré(s) car plus ancien(s) que la version déjà reçue" : ""}.` : "Aucun code DF506 reconnu."; if (r) { $("#pasteIn").value = ""; renderFormateur(); } });
+$("#copyAll").addEventListener("click", async () => { const t = S.roster.filter(r => S.students[r.id]).map(r => encode(S.students[r.id])).join("\n"); try { await navigator.clipboard.writeText(t); toast("Carnets copiés."); } catch (e) { $("#pasteIn").value = t; toast("Les codes sont dans la zone de texte : copiez-les."); } });
+async function decodeImage(file) { return new Promise(res => { const img = new Image(); img.onload = () => { const max = 1400, sc = Math.min(1, max / Math.max(img.width, img.height)); const cv = document.createElement("canvas"); cv.width = img.width * sc; cv.height = img.height * sc; const cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, cv.width, cv.height); const d = cx.getImageData(0, 0, cv.width, cv.height); const q = window.jsQR ? jsQR(d.data, d.width, d.height) : null; URL.revokeObjectURL(img.src); res(q ? q.data : null); }; img.onerror = () => res(null); img.src = URL.createObjectURL(file); }); }
+async function scanFiles(files) { let ok = 0, ko = 0; for (const f of files) { const t = await decodeImage(f); const r = t ? addCodes(t) : null; r ? ok++ : ko++; } $("#scanMsg").textContent = `${ok} QR code(s) lu(s)${ko ? ", " + ko + " illisible(s)" : ""}.`; renderFormateur(); }
+$("#snap").addEventListener("change", e => { scanFiles([...e.target.files]); e.target.value = ""; });
+$("#photos").addEventListener("change", e => { scanFiles([...e.target.files]); e.target.value = ""; });
+$("#wipe").addEventListener("click", () => $("#wipeConfirm").hidden = false);
+$("#wipeNo").addEventListener("click", () => $("#wipeConfirm").hidden = true);
+$("#wipeYes").addEventListener("click", () => { S.roster = []; S.students = {}; S.teams = []; S.sessions = []; S.counts = {}; save(); $("#wipeConfirm").hidden = true; renderFormateur(); });
+$("#demo").addEventListener("click", () => {
+  const demo = [["Martin Léa", 1, 9, 172, [6, 9], [100, 85], [25, 30.5], [3, 2, 2], [4, 3, 4]], ["Durand Hugo", 1, 11, 188, [3, 9], [115, 90], [14, 32], [4, 4, 3], [3, 3, 2]], ["Benali Inès", 2, 7.5, 180, [6, 9], [95, 85], [20, 30], [3, 3, 3], [3, 2, 3]], ["Leroy Tom", 2, 12, 195, [3, 9], [120, 85], [15.5, 36], [5, 4, 4], [3, 3, 2]], ["Garcia Emma", 3, 8, 176, [6, 9], [100, 80], [21, 28], [3, 3, 2], [2, 3, 2]], ["Petit Noah", 3, 10, 185, [3, 6], [110, 100], [14.5, 25], [3, 3, 3], [3, 4, 4]]];
+  demo.forEach(([nom, g, pal, fcl, ds, pcts, plots, r1, r2]) => {
+    const c = blankCarnet(); c.nom = nom; c.g = String(g); c.age = 21; c.leger = pal; c.fc = { repos: 66, echauf: 120, leger: fcl }; c.chosen = ds;
+    ds.forEach((d, i) => { const sc = 50 / S.settings.plot; const r = i ? r2 : r1; c.co[d] = { pct: pcts[i], plots: Math.round(plots[i] * sc * 2) / 2, fc: Math.round(fcl * (i ? 0.9 : 0.93)), c: r[0], m: r[1], p: r[2], x: "" }; });
+    c.t = Date.now(); const k = findKey(nom); if (k) S.students[k] = c; else { const id = "s" + Math.random().toString(36).slice(2, 9); S.roster.push({ id, nom, g: String(g) }); S.students[id] = c; }
+  });
+  save(); renderFormateur(); toast("Exemple fictif chargé (six étudiants).");
+});
+function renderFormateur() {
+  $("#pageUrl").value = S.settings.url || ""; renderAccess();
+  $("#sPlot").value = S.settings.plot; $("#sTour").value = S.settings.tour; $("#sP3").value = S.settings.pct[3]; $("#sP6").value = S.settings.pct[6]; $("#sP9").value = S.settings.pct[9];
+  const rows = S.roster.map(r => ({ r, c: S.students[r.id] }));
+  const got = rows.filter(x => x.c), vmas = got.map(x => vma(x.c)).filter(Boolean);
+  const allRes = got.flatMap(x => x.c.chosen.map(d => result(x.c, d)).filter(Boolean));
+  $("#kpis").innerHTML = `<div><b>${S.roster.length}</b><span>étudiants</span></div><div><b>${got.length}</b><span>carnets reçus</span></div><div><b>${vmas.length ? nf(vmas.reduce((a, b) => a + b, 0) / vmas.length, 1) : "—"}</b><span>VMA moyenne (km/h)</span></div><div><b>${allRes.length ? nf(allRes.filter(r => r.contract).length / allRes.length * 100, 0) + " %" : "—"}</b><span>contrats tenus</span></div>`;
+  const cell = (c, d) => { const r = c && result(c, d); return r ? `${d}′ · ${sgn(r.ecart)} m` : c && c.chosen.includes(d) ? `${d}′ · —` : ""; };
+  $("#classTable").innerHTML = `<thead><tr><th>Étudiant</th><th>Gr.</th><th class="n">VMA</th><th>Course 1</th><th>Course 2</th><th class="n">Points</th><th class="n">FC max</th><th>Rossi moyen</th><th class="n">Pièces</th></tr></thead><tbody>${rows.map(({ r, c }) => {
+    if (!c) return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(r.g)}</td><td class="n">—</td><td></td><td></td><td class="n"></td><td class="n"></td><td></td><td class="n"></td></tr>`;
+    const rs = c.chosen.map(d => result(c, d)).filter(Boolean); const pts = rs.reduce((s, x) => s + (x.pts || 0), 0);
+    const ro = c.chosen.map(d => courseOf(c, d)).filter(x => x.c && x.m && x.p); const rm = ro.length ? ro.reduce((s, x) => s + (x.c + x.m + x.p) / 3, 0) / ro.length : null;
+    return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(c.g || r.g)}</td><td class="n">${vma(c) ? nf(vma(c), 1) : "—"}</td><td>${cell(c, c.chosen[0])}</td><td>${cell(c, c.chosen[1])}</td><td class="n">${rs.length ? nf(pts, 1) + " / " + rs.length * 3 : ""}</td><td class="n">${fcmax(c) || ""}</td><td>${rm ? `<span class="sq" style="background:var(--r${Math.round(rm)});color:${rm >= 3.5 ? "#fff" : "#1d1400"}">${nf(rm, 1)}</span>` : ""}</td><td class="n">${coins(c) - (c.spent || 0)}</td></tr>`;
+  }).join("") || '<tr><td colspan="9" class="note">Importez la liste ou chargez l\'exemple fictif.</td></tr>'}</tbody>`;
+  $$("#classTable tr.click").forEach(tr => tr.addEventListener("click", () => { const id = tr.dataset.id; if (!S.students[id]) { const r = S.roster.find(x => x.id === id); const c = blankCarnet(); c.nom = r.nom; c.g = r.g; S.students[id] = c; } editing = id; show("carnet"); }));
+  const byD = DURS.map((d, i) => { const cs = got.filter(x => x.c.chosen.includes(d)).map(x => courseOf(x.c, d)).filter(x => x.c && x.m && x.p); const mean = k => cs.length ? cs.reduce((s, x) => s + x[k], 0) / cs.length : 0; return { name: `${d} min (${cs.length})`, col: COL[i], dash: i === 1, v: { c: mean("c"), m: mean("m"), p: mean("p") } }; });
+  $("#triClass").innerHTML = triSVG(byD, "Triangles de Rossi moyens par durée");
+  const maxAbs = Math.max(100, ...DURS.map(d => { const rs = got.map(x => result(x.c, d)).filter(Boolean); return rs.length ? Math.abs(rs.reduce((s, r) => s + r.ecart, 0) / rs.length) : 0; }));
+  $("#contractRows").innerHTML = DURS.map(d => { const rs = got.map(x => result(x.c, d)).filter(r => r && r.ecart != null); if (!rs.length) return `<p class="note"><b>${d} min</b> · aucune course saisie</p>`; const m = rs.reduce((s, r) => s + r.ecart, 0) / rs.length, ok = rs.filter(r => r.contract).length; const w = Math.min(50, Math.abs(m) / maxAbs * 50);
+    return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>${d} min</b><span class="note">${rs.length} course${rs.length > 1 ? "s" : ""} · ${ok} contrat${ok > 1 ? "s" : ""} tenu${ok > 1 ? "s" : ""} · écart moyen ${sgn(m)} m</span></div><div style="position:relative;height:16px;background:var(--sunk);border-radius:8px;margin-top:4px"><div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--muted)"></div><div style="position:absolute;top:2px;bottom:2px;border-radius:6px;background:${m >= 0 ? "var(--track)" : "var(--blue)"};${m >= 0 ? "left:50%" : "right:50%"};width:${w}%"></div></div></div>`; }).join("");
+}
+$("#csvBtn").addEventListener("click", async () => {
+  const head = ["Nom", "Groupe", "Age", "Palier Leger", "VMA saisie", "VMA retenue", "FC repos", "FC echauffement", "FC fin Leger", "Course 1 (min)", "Projet 1 (%)", "Distance visee 1 (m)", "Distance 1 (m)", "Ecart 1 (m)", "Points 1", "FC 1", "Rossi C1", "Rossi M1", "Rossi P1", "Course 2 (min)", "Projet 2 (%)", "Distance visee 2 (m)", "Distance 2 (m)", "Ecart 2 (m)", "Points 2", "FC 2", "Rossi C2", "Rossi M2", "Rossi P2", "Pieces disponibles", "Cartes"];
+  const q = v => { v = v == null ? "" : String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const dec = v => v == null || !isFinite(v) ? "" : String(Math.round(v * 10) / 10).replace(".", ",");
+  const lines = [head.join(";")];
+  S.roster.forEach(r => { const c = S.students[r.id]; if (!c) { lines.push([r.nom, r.g].map(q).join(";")); return; }
+    const row = [c.nom || r.nom, c.g || r.g, c.age, dec(c.leger), dec(c.vmaM), dec(vma(c)), c.fc.repos, c.fc.echauf, c.fc.leger];
+    [0, 1].forEach(i => { const d = c.chosen[i]; if (!d) { row.push("", "", "", "", "", "", "", "", "", ""); return; } const co = courseOf(c, d), tg = target(c, d), rs = result(c, d); row.push(d, co.pct, dec(tg && tg.dist), dec(rs && rs.dist), dec(rs && rs.ecart), dec(rs && rs.pts), co.fc, co.c || "", co.m || "", co.p || ""); });
+    row.push(coins(c) - (c.spent || 0), (c.kards || []).map(id => CARDS.find(k => k.id === id).t).join(" + "));
+    lines.push(row.map(q).join(";")); });
+  const csv = "﻿" + lines.join("\r\n");
+  let saved = false;
+  try { const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = "Demi-fond L3 resultats.csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); saved = true; toast("Fichier CSV téléchargé."); } catch (e) { saved = false; }
+  if (!saved) { const ta = $("#csvOut"); ta.hidden = false; ta.value = csv.slice(1); ta.select(); try { await navigator.clipboard.writeText(csv.slice(1)); toast("CSV copié : collez-le dans un tableur."); } catch (e) { toast("Copiez le texte CSV affiché sous le tableau."); } }
+});
+
+/* ---------- démarrage ---------- */
+function fromHash() {
+  const h = decodeURIComponent(location.hash || "");
+  if (h.includes("DF506.")) { const r = addCodes(h); try { history.replaceState(null, "", location.pathname + location.search + "#formateur"); } catch (e) {} show("formateur"); if (r) toast(`Carnet reçu : ${r.added ? "nouvel étudiant" : "mise à jour"}.`); return true; }
+  if (h === "#formateur") { show("formateur"); return true; }
+  return false;
+}
+window.addEventListener("hashchange", fromHash);
+if (!fromHash()) show("carnet");
+}
+</script>
+</body>
+</html>
