@@ -120,6 +120,15 @@ th{font-size:12.5px;color:var(--muted);font-weight:700}
 td.n,th.n{text-align:right;white-space:nowrap}
 tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .sq{display:inline-grid;place-items:center;min-width:26px;height:24px;border-radius:7px;font-weight:700;font-size:13px;padding:0 5px}
+/* classe sur téléphone */
+.ccards{display:none;gap:8px}
+.ccard{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ccard .l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ccard .l1 b{font-size:17px}
+.ccard .cs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.ccard .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.ccard .meta strong{color:var(--ink)}
+@media(max-width:700px){.tableWrap{display:none}.ccards{display:grid}}
 /* refuge */
 .teams{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .team{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -177,7 +186,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 04</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 11 h 06</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -442,7 +451,8 @@ details[open] summary{margin-bottom:8px}
     <div class="row" id="wipeConfirm" hidden style="margin:8px 0"><span class="note">Effacer la liste, les carnets et les manches ?</span><button class="btn red sm" id="wipeYes">Oui, tout effacer</button><button class="btn ghost sm" id="wipeNo">Annuler</button></div>
     <div class="kv" id="kpis"></div>
     <p class="note">Touchez une ligne pour ouvrir le carnet de l'étudiant et le compléter vous-même.</p>
-    <div class="scroll"><table class="stack" id="classTable"></table></div>
+    <div class="scroll tableWrap"><table id="classTable"></table></div>
+    <div class="ccards" id="classCards"></div>
     <textarea id="csvOut" class="codebox" hidden aria-label="Export CSV" style="margin-top:10px"></textarea>
   </div>
   <div class="grid g2">
@@ -929,7 +939,16 @@ function renderFormateur() {
     const ro = c.chosen.map(d => courseOf(c, d)).filter(x => x.c && x.m && x.p); const rm = ro.length ? ro.reduce((s, x) => s + (x.c + x.m + x.p) / 3, 0) / ro.length : null;
     return `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.nom)}</td><td>${esc(c.g || r.g)}</td><td class="n">${vma(c) ? nf(vma(c), 1) : "—"}</td><td>${cell(c, c.chosen[0])}</td><td>${cell(c, c.chosen[1])}</td><td class="n">${rs.length ? nf(pts, 1) + " / " + rs.length * 3 : ""}</td><td class="n">${fcmax(c) || ""}</td><td>${rm ? `<span class="sq" style="background:var(--r${Math.round(rm)});color:${rm >= 3.5 ? "#fff" : "#1d1400"}">${nf(rm, 1)}</span>` : ""}</td><td class="n">${coins(c) - (c.spent || 0)}</td></tr>`;
   }).join("") || '<tr><td colspan="9" class="note">Importez la liste ou chargez l\'exemple fictif.</td></tr>'}</tbody>`;
-  $$("#classTable tr.click").forEach(tr => tr.addEventListener("click", () => { const id = tr.dataset.id; if (!S.students[id]) { const r = S.roster.find(x => x.id === id); const c = blankCarnet(); c.nom = r.nom; c.g = r.g; S.students[id] = c; } editing = id; show("carnet"); }));
+  $("#classCards").innerHTML = rows.map(({ r, c }) => {
+    if (!c) return `<button class="ccard" data-id="${esc(r.id)}"><span class="l1"><b>${esc(r.nom)}</b><span class="note">${r.g ? "Gr. " + esc(r.g) : ""}</span></span><span class="meta">Carnet non reçu</span></button>`;
+    const rs = c.chosen.map(d => result(c, d)).filter(Boolean); const pts = rs.reduce((s2, x) => s2 + (x.pts || 0), 0);
+    const ro = c.chosen.map(d => courseOf(c, d)).filter(x => x.c && x.m && x.p); const rm = ro.length ? ro.reduce((s2, x) => s2 + (x.c + x.m + x.p) / 3, 0) / ro.length : null;
+    const chip = d => { if (!d) return ""; const x = result(c, d); return `<span class="pill ${x ? (x.contract ? "gold" : "track") : ""}">${d} min · ${x ? sgn(x.ecart) + " m" : "à saisir"}</span>`; };
+    return `<button class="ccard" data-id="${esc(r.id)}"><span class="l1"><b>${esc(c.nom || r.nom)}</b><span class="note">${c.g || r.g ? "Gr. " + esc(c.g || r.g) + " · " : ""}VMA ${vma(c) ? nf(vma(c), 1) : "—"}</span></span>
+      <span class="cs">${chip(c.chosen[0])}${chip(c.chosen[1])}</span>
+      <span class="meta">${rs.length ? `<span>Points <strong>${nf(pts, 1)} / ${rs.length * 3}</strong></span>` : ""}${fcmax(c) ? `<span>FC max <strong>${fcmax(c)}</strong></span>` : ""}${rm ? `<span>Rossi <strong>${nf(rm, 1)}</strong></span>` : ""}<span>Pièces <strong>${coins(c) - (c.spent || 0)}</strong></span></span></button>`;
+  }).join("") || '<p class="note">Importez la liste ou chargez l\'exemple fictif.</p>';
+  $$("#classTable tr.click, #classCards .ccard").forEach(tr => tr.addEventListener("click", () => { const id = tr.dataset.id; if (!S.students[id]) { const r = S.roster.find(x => x.id === id); const c = blankCarnet(); c.nom = r.nom; c.g = r.g; S.students[id] = c; } editing = id; show("carnet"); }));
   const byD = DURS.map((d, i) => { const cs = got.filter(x => x.c.chosen.includes(d)).map(x => courseOf(x.c, d)).filter(x => x.c && x.m && x.p); const mean = k => cs.length ? cs.reduce((s, x) => s + x[k], 0) / cs.length : 0; return { name: `${d} min (${cs.length})`, col: COL[i], dash: i === 1, v: { c: mean("c"), m: mean("m"), p: mean("p") } }; });
   $("#triClass").innerHTML = triSVG(byD, "Triangles de Rossi moyens par durée");
   const maxAbs = Math.max(100, ...DURS.map(d => { const rs = got.map(x => result(x.c, d)).filter(Boolean); return rs.length ? Math.abs(rs.reduce((s, r) => s + r.ecart, 0) / rs.length) : 0; }));
