@@ -211,7 +211,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 13 h 58</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 14 h 07</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -312,6 +312,7 @@ details[open] summary{margin-bottom:8px}
         <div class="field" style="min-width:220px;flex:1"><label class="lbl" for="lvCourse">Course</label><select id="lvCourse"></select></div>
         <label class="row note" style="gap:6px"><input type="checkbox" id="lvBeep" checked style="width:22px;min-height:22px"> bip à chaque plot</label>
       </div>
+      <div class="field" style="margin-top:10px"><label class="lbl" for="lvObs">Observateur(s)</label><input id="lvObs" maxlength="40" autocomplete="off" placeholder="ex. Léa et Hugo"></div>
       <div class="kv" id="lvInfo"></div>
     </div>
     <div class="card">
@@ -613,8 +614,10 @@ function fcmax(c) { const meas = c.fc.leger; const th = c.age ? 220 - c.age : nu
 /* ---------- codes ---------- */
 function b64u(str) { const b = new TextEncoder().encode(str); let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function unb64u(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new TextDecoder().decode(u); }
+function spDeltas(sp) { if (!Array.isArray(sp) || !sp.length) return null; let prev = 0; return sp.slice(0, 200).map(t => { const v = Math.max(0, Math.round((t - prev) * 10)); prev += v / 10; return v; }); }
+function spFrom(a) { if (!Array.isArray(a) || !a.length) return null; let t = 0; const out = []; a.slice(0, 200).forEach(v => { v = +v; if (!isFinite(v) || v < 0) return; t += v / 10; out.push(Math.round(t * 10) / 10); }); return out.length ? out : null; }
 function encode(c) {
-  const co = {}; c.chosen.forEach(d => { const x = courseOf(c, d); co[d] = [x.pct, x.plots, x.fc, x.c, x.m, x.p, (x.x || "").slice(0, 100)]; });
+  const co = {}; c.chosen.forEach(d => { const x = courseOf(c, d); co[d] = [x.pct, x.plots, x.fc, x.c, x.m, x.p, (x.x || "").slice(0, 100), (x.obs || "").slice(0, 40), x.sd || null, spDeltas(x.sp)]; });
   return PREFIX + b64u(JSON.stringify({ n: c.nom.slice(0, 40), g: String(c.g || "").slice(0, 6), a: c.age, l: c.leger, v: c.vmaM, f: [c.fc.repos, c.fc.echauf, c.fc.leger], h: c.chosen, co, s: c.spent || 0, k: (c.kards || []).slice(-12), t: c.t || Date.now(), p: S.settings.plot }));
 }
 function decodeAll(text) {
@@ -628,7 +631,7 @@ function decodeAll(text) {
       const f = Array.isArray(o.f) ? o.f : []; c.fc = { repos: nb(f[0], 30, 230), echauf: nb(f[1], 30, 230), leger: nb(f[2], 30, 230) };
       c.chosen = (Array.isArray(o.h) ? o.h : []).map(Number).filter(d => DURS.includes(d)).slice(0, 2);
       const lv = v => { v = Math.round(num(v) || 0); return v >= 1 && v <= 5 ? v : 0; };
-      Object.entries(o.co || {}).forEach(([d, a]) => { d = +d; if (!DURS.includes(d) || !Array.isArray(a)) return; c.co[d] = { pct: nb(a[0], 50, 140) || S.settings.pct[d], plots: nb(a[1], 0, 400), fc: nb(a[2], 30, 230), c: lv(a[3]), m: lv(a[4]), p: lv(a[5]), x: String(a[6] || "").slice(0, 100) }; });
+      Object.entries(o.co || {}).forEach(([d, a]) => { d = +d; if (!DURS.includes(d) || !Array.isArray(a)) return; c.co[d] = { pct: nb(a[0], 50, 140) || S.settings.pct[d], plots: nb(a[1], 0, 400), fc: nb(a[2], 30, 230), c: lv(a[3]), m: lv(a[4]), p: lv(a[5]), x: String(a[6] || "").slice(0, 100), obs: String(a[7] || "").slice(0, 40), sd: nb(a[8], 5, 100), sp: spFrom(a[9]) }; });
       if (o.p && o.p !== S.settings.plot) Object.values(c.co).forEach(x => { if (x.plots != null) x.plots = x.plots * o.p / S.settings.plot; });
       c.spent = nb(o.s, 0, 100000) || 0; c.kards = (Array.isArray(o.k) ? o.k : []).filter(k => CARDS.some(x => x.id === k)); c.t = +o.t || Date.now();
       out.push(c);
@@ -762,8 +765,10 @@ function renderCourses() {
       <div class="fields">
         <div class="field"><label class="lbl" for="pl-${d}">Plots franchis (à 0,5 près)</label><input id="pl-${d}" type="number" inputmode="decimal" step="0.5" min="0" value="${co.plots ?? ""}"></div>
         <div class="field"><label class="lbl" for="fcc-${d}">Pouls à l'arrivée (en ${c.fcMode} s)</label><input id="fcc-${d}" type="number" inputmode="numeric" min="5" max="60" value="${co.fc ? Math.round(co.fc / (c.fcMode === 15 ? 4 : 6)) : ""}"></div>
+        <div class="field" style="grid-column:1/-1"><label class="lbl" for="ob-${d}">Observateur(s) de cette course</label><input id="ob-${d}" maxlength="40" autocomplete="off" placeholder="ex. Léa et Hugo" value="${esc(co.obs || "")}"></div>
       </div>
       <div class="kv" id="rs-${d}"></div>
+      <div id="rg-${d}"></div>
       <h3 style="margin-top:6px">Mon triangle de Rossi</h3>
       <div id="ro-${d}">${ASPECTS.map(a => `<div class="asp"><div class="h"><b>${a.t}</b><span class="note">${a.q}</span></div>
         <div class="lv5" role="group" aria-label="${a.t}">${[1, 2, 3, 4, 5].map(v => `<button class="lv" data-a="${a.k}" data-v="${v}" aria-pressed="${co[a.k] === v}" aria-label="${a.t} ${v} : ${LVL[v - 1]}">${v}</button>`).join("")}</div>
@@ -778,10 +783,11 @@ function renderCourses() {
     $("#pct-" + d).addEventListener("input", e => { co.pct = +e.target.value; $("#pctv-" + d).textContent = co.pct; touch(); renderCourseOut(d); renderCarnetOut(); });
     $("#pl-" + d).addEventListener("input", e => { co.plots = num(e.target.value); touch(); renderCourseOut(d); renderCarnetOut(); });
     $("#fcc-" + d).addEventListener("input", e => { co.fc = bpm(e.target.value, c.fcMode); touch(); renderCourseOut(d); });
+    $("#ob-" + d).addEventListener("input", e => { co.obs = e.target.value.slice(0, 40); touch(); });
     $("#x-" + d).addEventListener("input", e => { co.x = e.target.value.slice(0, 100); touch(); });
     $("#rz-" + d).addEventListener("click", () => { $("#rzc-" + d).hidden = false; });
     $("#rzn-" + d).addEventListener("click", () => { $("#rzc-" + d).hidden = true; });
-    $("#rzy-" + d).addEventListener("click", () => { c.co[d] = { pct: S.settings.pct[d], plots: null, fc: null, c: 0, m: 0, p: 0, x: "" }; touch(); renderCourses(); renderCarnetOut(); toast("Course de " + d + " min remise à zéro."); });
+    $("#rzy-" + d).addEventListener("click", () => { c.co[d] = { pct: S.settings.pct[d], plots: null, fc: null, c: 0, m: 0, p: 0, x: "", obs: "" }; touch(); renderCourses(); renderCarnetOut(); toast("Course de " + d + " min remise à zéro."); });
     $$("#ro-" + d + " .lv").forEach(b => b.addEventListener("click", () => { const a = b.dataset.a, v = +b.dataset.v; co[a] = co[a] === v ? 0 : v; touch(); renderCourses(); renderCarnetOut(); }));
     renderCourseOut(d);
   });
@@ -789,7 +795,48 @@ function renderCourses() {
 function renderCourseOut(d) {
   const c = cur(), tg = target(c, d), r = result(c, d), co = courseOf(c, d), fm = fcmax(c);
   $("#tg-" + d).innerHTML = tg ? `<div><b>${nf(tg.dist, 0)} m</b><span>distance visée</span></div><div style="background:var(--gold-soft)"><b>${nf(tg.plots, 1)}</b><span><b style="display:inline;font:700 13px var(--body)">Contrat</b> : plots de ${S.settings.plot} m à réaliser</span></div><div><b>${nf(tg.kmh, 1)}</b><span>km/h visés</span></div><div><b>${nf(tg.perPlot, 1)} s</b><span>entre deux plots</span></div>` : `<div style="grid-column:1/-1"><span>Renseignez votre VMA ou votre palier pour calculer le projet.</span></div>`;
+  renderRegul(d);
   $("#rs-" + d).innerHTML = r ? `<div><b>${nf(r.dist, 0)} m</b><span>réalisés</span></div><div><b style="color:${r.contract ? "var(--gold-ink)" : "var(--track)"}">${r.ecart == null ? "—" : sgn(r.ecart) + " m"}</b><span>écart au projet</span></div><div><b>${r.pts == null ? "—" : nf(r.pts, 1) + " / 3"}</b><span>points de contrat</span></div><div><b>${nf(r.pctReal, 0)} %</b><span>de ma VMA réellement</span></div>${co.fc ? `<div><b>${co.fc}</b><span>bpm${fm ? " · " + nf(co.fc / fm * 100, 0) + " % FC max" : ""}</span></div>` : ""}` : "";
+}
+function regulData(c, d) {
+  const co = courseOf(c, d), tg = target(c, d), sp = co.sp;
+  if (!tg || !Array.isArray(sp) || sp.length < 3) return null;
+  const sd = co.sd || S.settings.plot, ms = tg.kmh / 3.6, avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const iv = sp.map((t, i) => Math.max(0.1, t - (i ? sp[i - 1] : 0))), kmh = iv.map(x => sd / x * 3.6);
+  const ecart = sp.map((t, i) => (i + 1) * sd - ms * t), pct = kmh.map(v => (v / tg.kmh - 1) * 100);
+  const mean = avg(iv), sdev = Math.sqrt(avg(iv.map(x => (x - mean) ** 2))), n3 = Math.max(1, Math.floor(iv.length / 3));
+  return { sd, sp, iv, kmh, ecart, pct, cv: sdev / mean * 100, first: avg(kmh.slice(0, n3)), last: avg(kmh.slice(-n3)), tgKmh: tg.kmh, inBand: pct.filter(x => Math.abs(x) <= 10).length };
+}
+function regulSVG(R, d) {
+  const W = 480, L = 44, Rr = 10, T = 26, B = 30, tot = d * 60;
+  const lim = Math.max(100, Math.ceil(Math.max(...R.ecart.map(Math.abs)) * 1.15 / 50) * 50), H1 = 200, ph = H1 - T - B;
+  const X = t => L + t / tot * (W - L - Rr), Y = v => T + ph / 2 - v / lim * ph / 2;
+  let a = `<svg viewBox="0 0 ${W} ${H1}" role="img" aria-label="Écart au projet en mètres au fil de la course" style="width:100%;height:auto;display:block"><text x="${L}" y="14" font-size="13" font-weight="700" fill="#16213B">Avance (+) ou retard (−) sur mon projet, en mètres</text>`;
+  a += `<rect x="${L}" y="${Y(50)}" width="${W - L - Rr}" height="${Y(-50) - Y(50)}" fill="#FBEFCF"/><text x="${W - Rr - 4}" y="${Y(50) + 14}" font-size="12" text-anchor="end" fill="#5A3D00">contrat : ± 50 m</text>`;
+  [-lim, -lim / 2, 0, lim / 2, lim].forEach(v => { a += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0 ? "#16213B" : "#D9DDE7"}" stroke-width="${v === 0 ? 1.5 : 1}" ${v === 0 ? 'stroke-dasharray="5 4"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" font-size="12" text-anchor="end" fill="#58617A">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}</text>`; });
+  for (let m = 0; m <= d; m++) a += `<text x="${X(m * 60)}" y="${H1 - 10}" font-size="12" text-anchor="${m === d ? "end" : "middle"}" fill="#58617A">${m} min</text>`;
+  const pts = [[0, 0], ...R.sp.map((t, i) => [t, R.ecart[i]])];
+  a += `<polyline points="${pts.map(([t, v]) => X(t).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}" fill="none" stroke="#2F4F86" stroke-width="3" stroke-linejoin="round"/>`;
+  pts.slice(1).forEach(([t, v]) => { a += `<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="#2F4F86"/>`; });
+  a += "</svg>";
+  const lim2 = Math.max(25, Math.ceil(Math.max(...R.pct.map(Math.abs)) / 5) * 5), H2 = 190, ph2 = H2 - T - B, n = R.pct.length, bw = (W - L - Rr) / n;
+  const Y2 = v => T + ph2 / 2 - v / lim2 * ph2 / 2;
+  let b = `<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Vitesse de chaque plot par rapport au projet" style="width:100%;height:auto;display:block;margin-top:10px"><text x="${L}" y="14" font-size="13" font-weight="700" fill="#16213B">Vitesse de chaque plot par rapport au projet, en %</text>`;
+  b += `<rect x="${L}" y="${Y2(10)}" width="${W - L - Rr}" height="${Y2(-10) - Y2(10)}" fill="#E3EDE6"/><text x="${W - Rr - 4}" y="${Y2(10) + 13}" font-size="12" text-anchor="end" fill="#2F6B47">± 10 %</text>`;
+  [-lim2, 0, lim2].forEach(v => { b += `<line x1="${L}" x2="${W - Rr}" y1="${Y2(v)}" y2="${Y2(v)}" stroke="${v === 0 ? "#16213B" : "#D9DDE7"}" stroke-width="${v === 0 ? 1.5 : 1}"/><text x="${L - 6}" y="${Y2(v) + 4}" font-size="12" text-anchor="end" fill="#58617A">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}</text>`; });
+  R.pct.forEach((v, i) => { const x = L + i * bw + bw * 0.12, w = Math.max(2, bw * 0.76), y = Math.min(Y2(v), Y2(0)), h = Math.max(1.5, Math.abs(Y2(v) - Y2(0))); const col = Math.abs(v) <= 10 ? "#3E7C59" : v > 0 ? "#B9472F" : "#2F4F86"; b += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}" rx="1.5"/>`; });
+  b += `<text x="${L}" y="${H2 - 10}" font-size="12" fill="#58617A">plot 1</text><text x="${W - Rr}" y="${H2 - 10}" font-size="12" text-anchor="end" fill="#58617A">plot ${n}</text></svg>`;
+  return a + b;
+}
+function renderRegul(d) {
+  const box = $("#rg-" + d); if (!box) return; const c = cur(), tg = target(c, d), R = regulData(c, d);
+  if (!tg) { box.innerHTML = ""; return; }
+  if (!R) { box.innerHTML = '<p class="note" style="margin:8px 0 0">Graphique de régularité : courez avec le lièvre sonore (onglet Chrono) et enregistrez le résultat, les temps de passage sont gardés.</p>'; return; }
+  const cvTxt = R.cv < 5 ? "très régulier" : R.cv < 10 ? "régulier" : R.cv < 18 ? "assez irrégulier" : "irrégulier";
+  const dv = (R.last / R.first - 1) * 100, trend = dv < -5 ? "Départ trop rapide : " + nf(Math.abs(dv), 0) + " % de vitesse perdue entre le début et la fin." : dv > 5 ? "Fin plus rapide que le début : projet un peu prudent au départ." : "Allure stable du début à la fin.";
+  box.innerHTML = `<h3 style="margin:14px 0 4px">Ma régularité</h3>${regulSVG(R, d)}
+    <div class="kv" style="margin-top:8px"><div><b>${nf(R.cv, 0)} %</b><span>variation entre les plots : ${cvTxt}</span></div><div><b>${R.inBand} / ${R.pct.length}</b><span>plots à ± 10 % du projet</span></div><div><b>${nf(R.first, 1)} → ${nf(R.last, 1)}</b><span>km/h, premier tiers puis dernier tiers</span></div></div>
+    <p class="note" style="margin:6px 0 0">${trend} Courbe : plus elle reste dans la bande jaune, mieux le contrat est tenu. Barres : plus elles sont courtes, plus la course est régulière (vert : à ± 10 % ; rouge : trop vite ; bleu : trop lent).</p>`;
 }
 function renderCarnetOut() {
   const c = cur(), vl = vmaLeger(c), v = vma(c);
@@ -843,6 +890,7 @@ function renderChrono() {
   const opts = lvCourses();
   $("#lvCourse").innerHTML = opts.length ? opts.map(d => `<option value="${d}">${d} min · ${courseOf(S.me, d).pct} % VMA</option>`).join("") : `<option value="">Choisissez vos courses et votre VMA dans le carnet</option>`;
   if (lv && !lv.done) $("#lvCourse").value = lv.d;
+  $("#lvObs").value = S.me.obsLast || "";
   renderLvInfo();
 }
 function renderLvInfo() {
@@ -852,6 +900,7 @@ function renderLvInfo() {
   if (!lv || lv.done || !lv.run) $("#lvClock").textContent = d ? mmss(d * 60) : "0:00";
 }
 $("#lvCourse").addEventListener("change", renderLvInfo);
+$("#lvObs").addEventListener("input", e => { S.me.obsLast = e.target.value.slice(0, 40); save(); });
 $("#lvStart").addEventListener("click", () => {
   const d = +$("#lvCourse").value; const tg = target(S.me, d); if (!tg) return;
   audio(); keepAwake(true);
@@ -887,7 +936,12 @@ function lvEnd(natural) {
 $("#lvStop").addEventListener("click", () => lv && lvEnd(false));
 $("#lvTap").addEventListener("click", () => { if (!lv || !lv.run) return; lv.taps.push(lvElapsed()); beep(1100, 0.05, 0, 0.2); lvLive(); });
 $("#lvUndo").addEventListener("click", () => { if (lv && lv.taps.length) { lv.taps.pop(); lv.run ? lvLive() : null; $("#lvSaveMsg").textContent = lv.taps.length + " plots."; } });
-$("#lvSaveBtn").addEventListener("click", () => { if (!lv) return; courseOf(S.me, lv.d).plots = lv.taps.length; S.me.t = Date.now(); save(); $("#lvSaveMsg").textContent = "Enregistré : " + lv.taps.length + " plots sur la course de " + lv.d + " min."; toast("Résultat ajouté au carnet."); });
+$("#lvSaveBtn").addEventListener("click", () => {
+  if (!lv) return; const co = courseOf(S.me, lv.d); const obs = ($("#lvObs").value || "").trim().slice(0, 40);
+  co.plots = lv.taps.length; co.sp = lv.taps.map(t => Math.round(t * 10) / 10); co.sd = S.settings.plot; if (obs) co.obs = obs;
+  S.me.obsLast = obs; S.me.t = Date.now(); save();
+  $("#lvSaveMsg").textContent = "Enregistré : " + lv.taps.length + " plots sur la course de " + lv.d + " min" + (obs ? ", observateur(s) : " + obs : "") + ". Le graphique de régularité est dans le carnet."; toast("Résultat ajouté au carnet.");
+});
 $$("#chronoMode button").forEach(b => b.addEventListener("click", () => { $$("#chronoMode button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#lievreBox").hidden = b.dataset.m !== "lievre"; $("#legerBox").hidden = b.dataset.m !== "leger"; }));
 
 /* ---------- CHRONO : bande Léger ---------- */
@@ -1141,14 +1195,14 @@ function renderFormateur() {
     return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>${d} min</b><span class="note">${rs.length} course${rs.length > 1 ? "s" : ""} · ${ok} contrat${ok > 1 ? "s" : ""} tenu${ok > 1 ? "s" : ""} · écart moyen ${sgn(m)} m</span></div><div style="position:relative;height:16px;background:var(--sunk);border-radius:8px;margin-top:4px"><div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--muted)"></div><div style="position:absolute;top:2px;bottom:2px;border-radius:6px;background:${m >= 0 ? "var(--track)" : "var(--blue)"};${m >= 0 ? "left:50%" : "right:50%"};width:${w}%"></div></div></div>`; }).join("");
 }
 $("#csvBtn").addEventListener("click", async () => {
-  const head = ["Nom", "Groupe", "Age", "Palier Leger", "VMA saisie", "VMA retenue", "FC repos", "FC echauffement", "FC fin Leger", "Course 1 (min)", "Projet 1 (%)", "Distance visee 1 (m)", "Distance 1 (m)", "Ecart 1 (m)", "Points 1", "FC 1", "Rossi C1", "Rossi M1", "Rossi P1", "Course 2 (min)", "Projet 2 (%)", "Distance visee 2 (m)", "Distance 2 (m)", "Ecart 2 (m)", "Points 2", "FC 2", "Rossi C2", "Rossi M2", "Rossi P2", "Contrats tenus"];
+  const head = ["Nom", "Groupe", "Age", "Palier Leger", "VMA saisie", "VMA retenue", "FC repos", "FC echauffement", "FC fin Leger", "Course 1 (min)", "Projet 1 (%)", "Distance visee 1 (m)", "Distance 1 (m)", "Ecart 1 (m)", "Points 1", "FC 1", "Rossi C1", "Rossi M1", "Rossi P1", "Course 2 (min)", "Projet 2 (%)", "Distance visee 2 (m)", "Distance 2 (m)", "Ecart 2 (m)", "Points 2", "FC 2", "Rossi C2", "Rossi M2", "Rossi P2", "Contrats tenus", "Observateur course 1", "Observateur course 2"];
   const q = v => { v = v == null ? "" : String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const dec = v => v == null || !isFinite(v) ? "" : String(Math.round(v * 10) / 10).replace(".", ",");
   const lines = [head.join(";")];
   S.roster.forEach(r => { const c = S.students[r.id]; if (!c) { lines.push([r.nom, r.g].map(q).join(";")); return; }
     const row = [c.nom || r.nom, c.g || r.g, c.age, dec(c.leger), dec(c.vmaM), dec(vma(c)), c.fc.repos, c.fc.echauf, c.fc.leger];
     [0, 1].forEach(i => { const d = c.chosen[i]; if (!d) { row.push("", "", "", "", "", "", "", "", "", ""); return; } const co = courseOf(c, d), tg = target(c, d), rs = result(c, d); row.push(d, co.pct, dec(tg && tg.dist), dec(rs && rs.dist), dec(rs && rs.ecart), dec(rs && rs.pts), co.fc, co.c || "", co.m || "", co.p || ""); });
-    row.push(contrats(c));
+    row.push(contrats(c), ...[0, 1].map(i => c.chosen[i] ? (courseOf(c, c.chosen[i]).obs || "") : ""));
     lines.push(row.map(q).join(";")); });
   const csv = "﻿" + lines.join("\r\n");
   let saved = false;
