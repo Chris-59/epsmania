@@ -63,7 +63,7 @@ input[type=range]{accent-color:var(--gold);min-height:36px}
 input,select,textarea{font:600 16px var(--body);color:var(--ink);background:var(--sunk);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:80px;resize:vertical;font-weight:400}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{font:700 15px var(--body);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;font:700 15px var(--body);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1400}
 .btn.navy{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .btn.ghost{border-color:var(--line);background:var(--sunk);color:var(--muted)}
@@ -177,7 +177,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 10 h 50</p>
+<p class="majtop">Mise à jour : 29 novembre 2026, 10 h 55</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -238,7 +238,8 @@ details[open] summary{margin-bottom:8px}
 
   <div class="card" id="sendCard">
     <h2>5 · Envoyer mon carnet au formateur</h2>
-    <p class="note" style="margin-top:0">Le formateur scanne ce QR code avec l'appareil photo de son téléphone. Si vous complétez votre carnet ensuite, montrez le nouveau QR code : il remplace l'ancien.</p>
+    <p class="note" style="margin-top:0">Deux possibilités : le formateur scanne ce QR code avec l'appareil photo de son téléphone, ou vous lui envoyez votre carnet par courriel. Si vous complétez votre carnet ensuite, envoyez-le à nouveau : la nouvelle version remplace l'ancienne.</p>
+    <div class="row" style="margin-bottom:12px"><a class="btn gold" id="mailMe" href="#">Envoyer mon carnet par courriel</a><span class="note">à <b id="mailTo"></b></span></div>
     <div class="grid g2">
       <div><div class="qr" id="qrMe" aria-label="QR code de mon carnet"></div><p class="note" id="qrMeInfo" style="text-align:center"></p></div>
       <div>
@@ -390,14 +391,15 @@ details[open] summary{margin-bottom:8px}
       <h2>2 · Recevoir les carnets</h2>
       <ol class="note" style="padding-left:18px;margin-top:0">
         <li>Le plus simple : visez le QR code de l'étudiant avec l'appareil photo de votre téléphone et touchez le lien. Cette page s'ouvre et ajoute le carnet. Gardez le même téléphone et le même navigateur.</li>
-        <li>Ou photographiez les QR codes ici, ou collez les codes reçus en texte.</li>
+        <li>Carnets reçus par courriel : touchez le lien du message en l'ouvrant dans ce même navigateur, ou collez les messages (un ou plusieurs à la fois) dans la zone ci-dessous.</li>
+        <li>Ou photographiez les QR codes ici.</li>
       </ol>
       <div class="row">
         <label class="btn gold filebtn" for="snap">Photographier un QR code<input type="file" id="snap" accept="image/*" capture="environment"></label>
         <label class="btn filebtn" for="photos">Importer des photos<input type="file" id="photos" accept="image/*" multiple></label>
       </div>
-      <details style="margin-top:10px"><summary>Codes en texte, ou transfert vers l'ordinateur</summary>
-        <textarea id="pasteIn" class="codebox" placeholder="Collez ici un ou plusieurs codes DF506…"></textarea>
+      <details style="margin-top:10px"><summary>Codes reçus par courriel, ou transfert vers l'ordinateur</summary>
+        <textarea id="pasteIn" class="codebox" placeholder="Collez ici un ou plusieurs courriels ou codes DF506…"></textarea>
         <div class="row" style="margin-top:8px"><button class="btn navy" id="pasteAdd">Ajouter</button><button class="btn ghost" id="copyAll">Copier tous les carnets</button></div>
       </details>
       <p class="note" id="scanMsg"></p>
@@ -455,6 +457,7 @@ details[open] summary{margin-bottom:8px}
 "use strict";
 const PAGE_URL_DEFAULT = "https://www.epsmania.com/appli/demi-fond-l3.html";
 const PREFIX = "DF506.";
+const MAIL = "christophe.honthaas@umontpellier.fr";
 const DURS = [3, 6, 9];
 const ASPECTS = [
   { k: "c", t: "Cardio-respiratoire", q: "« je respire… »", d: ["Respiration normale, je parle sans gêne", "Je respire plus vite, je parle encore facilement", "Essoufflé, je parle par phrases courtes", "Très essoufflé, je ne dis que quelques mots", "À bout de souffle, je ne peux plus parler"] },
@@ -526,8 +529,9 @@ function encode(c) {
   return PREFIX + b64u(JSON.stringify({ n: c.nom.slice(0, 40), g: String(c.g || "").slice(0, 6), a: c.age, l: c.leger, v: c.vmaM, f: [c.fc.repos, c.fc.echauf, c.fc.leger], h: c.chosen, co, s: c.spent || 0, k: (c.kards || []).slice(-12), t: c.t || Date.now(), p: S.settings.plot }));
 }
 function decodeAll(text) {
-  const out = []; const re = /DF506\.([A-Za-z0-9_-]{10,})/g; let m;
+  const out = [], seen = new Set(); const re = /DF506\.([A-Za-z0-9_-]{10,})/g; let m;
   while ((m = re.exec(text))) {
+    if (seen.has(m[1])) continue; seen.add(m[1]);
     try {
       const o = JSON.parse(unb64u(m[1])); if (!o || typeof o.n !== "string") continue;
       const c = blankCarnet(); const nb = (v, lo, hi) => { v = num(v); return v != null && v >= lo && v <= hi ? v : null; };
@@ -688,15 +692,24 @@ function renderBilan() {
     <p class="note">La « VMA à essayer » divise votre vitesse réelle par le pourcentage visé : c'est une piste pour régler le projet suivant, pas un test.</p>`;
 }
 let qrLast = "";
+function renderMail(code, url) {
+  const nom = S.me.nom || "étudiant sans nom", link = url ? url.replace(/#.*$/, "") + "#" + code : "";
+  const subject = "Demi-fond L3 · carnet de " + nom;
+  const body = "Bonjour,\n\nVoici mon carnet du coureur (UE 506.2, atelier demi-fond).\n\n" + (link ? "Lien direct (à ouvrir dans le navigateur de la synthèse de classe) :\n" + link + "\n\n" : "") + "Code à coller dans l'espace formateur :\n" + code + "\n\n" + nom;
+  $("#mailMe").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  $("#mailTo").textContent = MAIL;
+}
 function pageUrl() { return (S.settings.url || PAGE_URL_DEFAULT || "").trim(); }
 function renderQR() {
   const code = encode(S.me); $("#codeMe").value = code;
   const url = pageUrl(); const payload = url ? url.replace(/#.*$/, "") + "#" + code : code;
+  renderMail(code, url);
   if (payload === qrLast) return; qrLast = payload;
   const box = $("#qrMe"); box.innerHTML = "";
   if (window.QRious) { const cv = document.createElement("canvas"); box.appendChild(cv); try { new QRious({ element: cv, value: payload, size: 640, level: "L" }); } catch (e) { box.innerHTML = '<p class="note">Code trop long : copiez-le en texte.</p>'; } }
   else box.innerHTML = '<p class="note">QR code indisponible : copiez votre code en texte.</p>';
   $("#qrMeInfo").textContent = (S.me.nom || "Sans nom") + " · " + (url ? "lien direct" : "code seul : le formateur le scanne depuis la page");
+  renderMail(code, url);
 }
 $("#copyMe").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#codeMe").value); toast("Code copié."); } catch (e) { $("#codeMe").select(); toast("Sélectionnez le code puis copiez-le."); } });
 $("#resetMe").addEventListener("click", () => $("#resetConfirm").hidden = false);
