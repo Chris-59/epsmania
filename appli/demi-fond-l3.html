@@ -239,7 +239,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 01</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 04</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -398,10 +398,12 @@ details[open] summary{margin-bottom:8px}
   </div>
   <div class="card" id="rfCardsBox">
     <div class="row" style="justify-content:space-between"><h2>Les cartes de la manche</h2><label class="row note" style="gap:6px"><input type="checkbox" id="rfNoCards" style="width:22px;min-height:22px"> manche de référence, sans cartes</label></div>
+    <div id="rfCardsBody">
     <p class="note" style="margin-top:0">Un contrat tenu en course rapporte une carte à l'équipe, deux au plus. On tire avant le départ, dans les blocs ci-dessous, et on pose les cartes face visible. Au bip de chaque minute, une seule équipe joue une carte, à tour de rôle ; la dernière minute, aucune. L'effet dure une minute : plot bleu sur le refuge pour un bonus, plot rouge sur le refuge de l'équipe visée pour un malus.</p>
     <div class="grid g2">
       <div class="turn" id="rfTurn"></div>
       <div><div class="drawn" id="rfDrawn"><div class="kard back"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div></div><p class="note" style="text-align:center;margin-top:8px" id="rfDrawnWho">La carte tirée ou jouée apparaît ici.</p></div>
+    </div>
     </div>
   </div>
   <div class="card">
@@ -1130,7 +1132,7 @@ function renderRefuge() {
   $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
   $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); audio(); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " tire :"; beep(1320, 0.12); beep(1760, 0.18, 0.12); renderRefuge(); }));
-  $("#rfNoCards").checked = !!S.noCards;
+  $("#rfNoCards").checked = !!S.noCards; $("#rfCardsBody").hidden = !!S.noCards; $("#rfCardsBox h2").textContent = S.noCards ? "Manche de référence : sans cartes" : "Les cartes de la manche";
   renderPodium(); renderHist(); renderTurn();
 }
 $("#rfNoCards").addEventListener("change", e => { S.noCards = e.target.checked; save(); renderRefuge(); });
