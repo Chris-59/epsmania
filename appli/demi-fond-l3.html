@@ -217,6 +217,56 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 @keyframes flipIn{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
 .spark{position:absolute;left:50%;top:45%;width:16px;height:16px;pointer-events:none;animation:spark .8s ease-out forwards}
 @keyframes spark{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1);opacity:0}}
+/* cartes illustrées et animation de pioche */
+.kimg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 12px rgba(10,20,40,.28))}
+.cards .kimg{max-width:240px;margin:0 auto}
+.pk{position:relative;isolation:isolate;width:100%;max-width:300px;margin:0 auto 14px;aspect-ratio:var(--ar,.63);perspective:1100px;--glow:#38BDF8}
+.pk.malus{--glow:#F97316}.pk.joker{--glow:#FACC15}
+.pk .fl{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.pk.flip .fl{transform:rotateY(180deg)}
+.pk .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pk .fc.front{transform:rotateY(180deg)}
+.pk .fc.front img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(10,20,40,.3))}
+.pk .fc.bk .kard{height:100%;min-height:0;box-sizing:border-box}
+.pk.in .fl{animation:pkIn .6s cubic-bezier(.2,1.5,.4,1) both}
+.pk.wait .fl{animation:pkWob .5s ease-in-out}
+@keyframes pkIn{from{transform:translateY(-70px) rotate(-10deg) scale(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes pkWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+.pk .rays{position:absolute;left:50%;top:42%;width:190%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(var(--glow) 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);opacity:0;pointer-events:none;z-index:-1}
+.pk .halo{position:absolute;inset:-12%;border-radius:40%;background:radial-gradient(circle,var(--glow),transparent 62%);opacity:0;pointer-events:none;z-index:-1}
+.pk.boom .rays{animation:pkRays 1.9s ease-out forwards}
+.pk.boom .halo{animation:pkHalo 1.4s ease-out forwards}
+@keyframes pkRays{0%{opacity:0;transform:scale(.35) rotate(0)}18%{opacity:.85}100%{opacity:0;transform:scale(1.15) rotate(70deg)}}
+@keyframes pkHalo{0%{opacity:0}20%{opacity:.75}100%{opacity:0}}
+.pk .masc{position:absolute;left:4%;width:92%;top:9%;height:50%;overflow:hidden;-webkit-mask:radial-gradient(ellipse at 50% 52%,#000 52%,transparent 71%);mask:radial-gradient(ellipse at 50% 52%,#000 52%,transparent 71%);opacity:0;pointer-events:none;z-index:3}
+.pk .masc img{position:absolute;left:-4.35%;top:-18%;width:108.7%;height:auto}
+.pk.boom .masc{animation:pkMasc 1.25s cubic-bezier(.25,1.4,.45,1) forwards}
+@keyframes pkMasc{0%{opacity:0;transform:none}12%{opacity:1}45%{transform:translateY(-30%) scale(1.5);filter:drop-shadow(0 0 16px var(--glow)) brightness(1.18)}78%{opacity:1;transform:translateY(-8%) scale(1.12)}100%{opacity:0;transform:none}}
+.pk .fx{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
+.pk .fx i{position:absolute;left:50%;top:40%;display:block}
+.pk .fx .st{width:22px;height:22px;margin:-11px;animation:pkStar 1s ease-out forwards}
+.pk .fx .st svg{width:100%;height:100%}
+@keyframes pkStar{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(200deg);opacity:0}}
+.pk .fx .wn{font:700 26px/1 var(--display);margin:-13px;animation:pkWarn 1.1s ease-out forwards}
+@keyframes pkWarn{0%{transform:translate(0,0) scale(.3);opacity:1}60%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1) rotate(var(--r));opacity:0}}
+.pk .fx .cf{top:-12%;width:9px;height:14px;border-radius:2px;background:var(--c);animation:pkConf 1.7s ease-in forwards;animation-delay:var(--d)}
+@keyframes pkConf{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.pk .fx .crown{left:50%;top:-6%;font-size:46px;margin-left:-23px;animation:pkCrown 1.4s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes pkCrown{0%{transform:translateY(30px) scale(.2);opacity:0}30%{transform:translateY(-14px) scale(1.2);opacity:1}75%{opacity:1}100%{transform:translateY(-34px) scale(1);opacity:0}}
+.pk.shake .fl{animation:pkShake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pkShake{10%,90%{transform:rotateY(180deg) translateX(-2px)}20%,80%{transform:rotateY(180deg) translateX(5px)}30%,50%,70%{transform:rotateY(180deg) translateX(-9px) rotate(-2deg)}40%,60%{transform:rotateY(180deg) translateX(9px) rotate(2deg)}}
+.pkFlash{position:fixed;inset:0;pointer-events:none;z-index:90;background:radial-gradient(circle at 50% 50%,transparent 35%,rgba(239,68,68,.45));animation:pkFlash .7s ease-out forwards}
+@keyframes pkFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.pkFly{position:fixed;z-index:95;pointer-events:none;border-radius:8px}
+nav [data-tab="carnet"]{position:relative}
+.kbadge{position:absolute;top:-2px;right:-4px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--gold);color:#1b2433;font:700 12px/1 var(--body);vertical-align:middle}
+.kbadge.pop{animation:kbPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kbPop{0%{transform:scale(.4)}60%{transform:scale(1.45)}100%{transform:scale(1)}}
+.myk{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.myk figure{margin:0;position:relative}
+.myk figure button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 15px/1 var(--body);cursor:pointer}
+.myk figure.new img{animation:kbPop .6s cubic-bezier(.2,1.6,.4,1)}
+@media (prefers-reduced-motion:reduce){.pk .fl{transition:none}.pk.in .fl,.pk.wait .fl,.pk.shake .fl,.pk .rays,.pk .halo,.pk .masc,.pk .fx i{animation:none!important}.pk .masc,.pk .fx{display:none}.pkFlash{display:none}}
 @media (prefers-reduced-motion:reduce){.flipOut,.flipIn,.spark{animation:none}.spark{display:none}}
 /* qr */
 .qr{background:#fff;padding:12px;border-radius:14px;border:1px solid var(--line);width:min(100%,320px);margin:0 auto}
@@ -239,7 +289,7 @@ details[open] summary{margin-bottom:8px}
   <div class="hw">
     <div class="brand">Course en durée <b>L3</b><small>Exploration du demi-fond et de la course en durée · UE 506.2 · FDE Perpignan</small></div>
     <nav role="tablist" aria-label="Rubriques">
-      <button role="tab" data-tab="carnet" aria-selected="true">Mon carnet</button>
+      <button role="tab" data-tab="carnet" aria-selected="true">Mon carnet<span class="kbadge" id="kBadge" hidden></span></button>
       <button role="tab" data-tab="chrono" aria-selected="false">Chrono</button>
       <button role="tab" data-tab="refuge" aria-selected="false">Refuge</button>
       <button role="tab" data-tab="cartes" aria-selected="false">Cartes</button>
@@ -249,7 +299,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 10</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 31</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -333,6 +383,11 @@ details[open] summary{margin-bottom:8px}
         <div class="row" id="resetConfirm" hidden style="margin-top:8px"><span class="note">Tout effacer ?</span><button class="btn red sm" id="resetYes">Oui, effacer</button><button class="btn ghost sm" id="resetNo">Annuler</button></div>
       </div>
     </div>
+  </div>
+  <div class="card" id="myCardsBox">
+    <h2>Mes cartes <span class="pill" id="myCardsN">0</span></h2>
+    <p class="note" style="margin-top:0">Chaque carte piochée sur ce téléphone (onglet Refuge ou onglet Cartes) s'ajoute ici. Touchez × pour la retirer.</p>
+    <div class="myk" id="myCards"></div>
   </div>
 </section>
 
@@ -449,9 +504,9 @@ details[open] summary{margin-bottom:8px}
         <li>Bouclier et Miroir se gardent en main : ils répondent à un malus.</li>
         <li>Une carte vise une équipe, jamais une personne. Un maître des cartes veille à l'application de la règle.</li>
       </ol>
-      <button class="btn ghost" id="kdFree">Essayer une carte au hasard</button>
+      <button class="btn gold" id="kdFree">Piocher une carte</button>
     </div>
-    <div class="card"><div class="drawn" id="kdDrawn"><div class="kard back"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div></div><p class="note" style="text-align:center;margin-top:10px">La carte tirée se retourne ici.</p></div>
+    <div class="card"><div class="drawn" id="kdDrawn"><div class="kard back"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div></div><p class="note" style="text-align:center;margin-top:10px">La carte piochée se retourne ici, puis rejoint votre carnet.</p></div>
   </div>
   <div class="card">
     <h2>Les huit cartes</h2>
@@ -797,7 +852,7 @@ function renderCarnet() {
     c.chosen.sort((a, b) => a - b); touch(); renderCarnet();
   }));
   $("#dursMsg").textContent = c.chosen.length ? "Course choisie : " + c.chosen[0] + " min. Vous pouvez en changer." : "Choisissez une durée : 3 ou 6 minutes.";
-  renderCourses(); renderCarnetOut();
+  renderCourses(); renderCarnetOut(); renderMyCards(); renderBadge();
 }
 function renderCourses() {
   const c = cur();
@@ -1061,12 +1116,12 @@ function teamExtra(t, i) {
 function playCard(id) {
   const t = S.teams[(rf.min - 1) % S.teams.length], k = tk(t), i = k.hand.indexOf(id); if (i < 0) return;
   k.hand.splice(i, 1); k.played.push(id); rf.cur = { id, by: t.n, target: null, off: null };
-  save(); const c = CARDS.find(x => x.id === id); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " joue :"; beep(1320, 0.12); renderRefuge();
+  save(); const c = CARDS.find(x => x.id === id); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " joue :"; renderRefuge();
 }
 function reactCard(id) {
   const cur = rf.cur, tg = S.teams.find(x => x.n === cur.target), k = tk(tg), i = k.hand.indexOf(id); if (i < 0) return;
   k.hand.splice(i, 1); k.played.push(id); cur.off = id; save();
-  reveal(CARDS.find(x => x.id === id), $("#rfDrawn")); $("#rfDrawnWho").textContent = tg.n + " répond :"; beep(990, 0.15); renderRefuge();
+  reveal(CARDS.find(x => x.id === id), $("#rfDrawn")); $("#rfDrawnWho").textContent = tg.n + " répond :"; renderRefuge();
 }
 function renderTurn() {
   const box = $("#rfTurn"); if (!box) return; const st = rfSet(), nT = S.teams.length;
@@ -1141,7 +1196,7 @@ function renderRefuge() {
   $$("#rfTeams .rmT").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; if (!confirm("Retirer " + t.n + " ?")) return; S.teams.splice(+b.dataset.t, 1); delete S.counts[t.n]; delete S.tk[t.n]; if (!S.teams.length) S.teams.push({ n: "Équipe 1", m: [], pn: [] }); save(); renderRefuge(); }));
   $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
-  $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); audio(); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " tire :"; beep(1320, 0.12); beep(1760, 0.18, 0.12); renderRefuge(); }));
+  $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); reveal(c, $("#rfDrawn"), { collect: true }); $("#rfDrawnWho").textContent = t.n + " pioche :"; renderRefuge(); }));
   $("#rfNoCards").checked = !!S.noCards; $("#rfCardsBody").hidden = !!S.noCards; $("#rfCardsBox h2").textContent = S.noCards ? "Manche de référence : sans cartes" : "Les cartes de la manche";
   renderPodium(); renderHist(); renderTurn();
 }
@@ -1179,20 +1234,59 @@ function renderHist() {
 }
 
 /* ---------- CARTES ---------- */
-function cardHTML(k, cls = "") { const L = TYPE_LBL[k.type]; return `<div class="kard ${k.type} ${cls}" data-id="${k.id}"><div class="face"><div class="top"><span class="tag">${TAG_ICON[k.type]}${L[0]}</span><span class="code">${k.id}</span></div><div class="art"><svg viewBox="0 0 100 100" role="img" aria-label="${esc(k.t)}">${CARD_ART[k.id]}</svg></div><div class="name">${esc(k.t)}</div><p class="eff">${esc(k.e)}</p><div class="foot">${L[1]}</div></div></div>`; }
+const KIMG = "/assets/cartes-demi-fond/", KSIZE = { B1: [307, 486], B2: [305, 486], B3: [304, 486], B5: [305, 486], J2: [389, 509], M1: [306, 486], M2: [383, 508], M3: [390, 508] };
+function kAlt(k) { return TYPE_LBL[k.type][0] + " " + k.id + " · " + k.t + " : " + k.e; }
+function cardHTML(k, cls = "") { return `<img class="kimg ${cls}" data-id="${k.id}" src="${KIMG}${k.id}.webp" width="${KSIZE[k.id][0]}" height="${KSIZE[k.id][1]}" alt="${esc(kAlt(k))}" loading="lazy" decoding="async">`; }
 function backHTML(cls = "") { return `<div class="kard back ${cls}"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div>`; }
-function reveal(k, box = $("#kdDrawn")) {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still) { box.innerHTML = cardHTML(k); return; }
-  box.innerHTML = backHTML("flipOut");
-  setTimeout(() => {
-    box.innerHTML = cardHTML(k, "flipIn") + Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2, r = 130 + (i % 3) * 20; return `<svg class="spark" style="--x:${Math.round(Math.cos(a) * r)}px;--y:${Math.round(Math.sin(a) * r)}px" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z" fill="#E3A21A"/></svg>`; }).join("");
-    setTimeout(() => $$(".spark", box).forEach(x => x.remove()), 900);
-  }, 230);
+const STAR_SVG = c => `<svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z" fill="${c}" stroke="#16213B" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+function kSound(type) {
+  if (type === "bonus") { [880, 1175, 1568].forEach((f, i) => beep(f, 0.12, i * 0.09, 0.25)); }
+  else if (type === "malus") { beep(240, 0.22, 0, 0.3); beep(170, 0.34, 0.22, 0.3); }
+  else { [784, 988, 1175, 1568, 1976].forEach((f, i) => beep(f, 0.1, i * 0.07, 0.22)); }
 }
-function renderCartes() { $("#kdAll").innerHTML = CARDS.map(cardHTML).join(""); }
+function kFx(pk, type) {
+  const fx = $(".fx", pk); let h = "";
+  if (type === "bonus") h = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2, r = 120 + (i % 3) * 30; return `<i class="st" style="--x:${Math.round(Math.cos(a) * r)}px;--y:${Math.round(Math.sin(a) * r)}px">${STAR_SVG(["#38BDF8", "#22D3EE", "#fff", "#FDE047"][i % 4])}</i>`; }).join("");
+  else if (type === "malus") { h = Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2 + 0.3, r = 120 + (i % 2) * 35; return `<i class="wn" style="--x:${Math.round(Math.cos(a) * r)}px;--y:${Math.round(Math.sin(a) * r)}px;--r:${(i % 2 ? 1 : -1) * 25}deg">⚠️</i>`; }).join(""); pk.classList.add("shake"); const f = document.createElement("div"); f.className = "pkFlash"; document.body.appendChild(f); setTimeout(() => f.remove(), 800); }
+  else h = `<i class="crown">👑</i>` + Array.from({ length: 34 }, (_, i) => `<i class="cf" style="--c:${["#FACC15", "#F59E0B", "#FFF", "#FDE68A", "#EAB308"][i % 5]};--x:${Math.round((Math.random() - 0.5) * 320)}px;--y:${Math.round(260 + Math.random() * 160)}px;--r:${Math.round(Math.random() * 720)}deg;--d:${(Math.random() * 0.4).toFixed(2)}s"></i>`).join("");
+  fx.innerHTML = h;
+}
+function myCards() { const c = cur(); if (!Array.isArray(c.kards)) c.kards = []; return c.kards; }
+function renderBadge(pop) { const n = (S.me.kards || []).length, b = $("#kBadge"); if (!b) return; b.hidden = !n; b.textContent = n; if (pop) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
+function renderMyCards(newIdx) {
+  const L = myCards(); $("#myCardsN").textContent = L.length;
+  $("#myCards").innerHTML = L.length ? L.map((id, i) => { const k = CARDS.find(x => x.id === id); return k ? `<figure class="${i === newIdx ? "new" : ""}">${cardHTML(k)}<button data-i="${i}" aria-label="Retirer ${esc(k.t)} de mon carnet">×</button></figure>` : ""; }).join("") : '<p class="note">Aucune carte pour l\'instant.</p>';
+  $$("#myCards figure button").forEach(b => b.addEventListener("click", () => { myCards().splice(+b.dataset.i, 1); touch(); renderMyCards(); renderBadge(); }));
+}
+function collect(k, from) {
+  const L = myCards(); L.push(k.id); touch(); renderMyCards(L.length - 1);
+  const tab = $('nav [data-tab="carnet"]'), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!from || !tab || still) { renderBadge(true); toast(k.t + " : ajoutée à votre carnet."); return; }
+  const r1 = from.getBoundingClientRect(), r2 = tab.getBoundingClientRect();
+  const g = document.createElement("img"); g.src = KIMG + k.id + ".webp"; g.alt = ""; g.className = "pkFly";
+  Object.assign(g.style, { left: r1.left + "px", top: r1.top + "px", width: r1.width + "px", height: r1.height + "px" }); document.body.appendChild(g);
+  const dx = r2.left + r2.width / 2 - (r1.left + r1.width / 2), dy = r2.top + r2.height / 2 - (r1.top + r1.height / 2);
+  const an = g.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 60}px) scale(.45) rotate(-12deg)`, opacity: 1, offset: 0.55 }, { transform: `translate(${dx}px,${dy}px) scale(.08) rotate(-30deg)`, opacity: 0.3 }], { duration: 850, easing: "cubic-bezier(.5,0,.6,1)" });
+  an.onfinish = () => { g.remove(); renderBadge(true); beep(1320, 0.08, 0, 0.2); toast(k.t + " : ajoutée à votre carnet."); };
+}
+function reveal(k, box = $("#kdDrawn"), opt = {}) {
+  (box._t || []).forEach(clearTimeout); box._t = [];
+  const T = (fn, ms) => box._t.push(setTimeout(fn, ms));
+  const [w, h] = KSIZE[k.id];
+  box.innerHTML = `<div class="pk ${k.type}" style="--ar:${w}/${h}"><div class="rays"></div><div class="halo"></div><div class="fl"><div class="fc bk">${backHTML()}</div><div class="fc front">${cardHTML(k).replace('loading="lazy"', 'loading="eager"')}</div></div><div class="masc"><img src="${KIMG}${k.id}.webp" alt=""></div><div class="fx"></div></div>`;
+  const pk = $(".pk", box), front = $(".fc.front img", pk);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { pk.classList.add("flip"); if (opt.collect) collect(k, null); return; }
+  audio(); pk.classList.add("in"); beep(420, 0.05, 0, 0.2);                               // 1. face cachée
+  T(() => { pk.classList.remove("in"); pk.classList.add("wait"); }, 650);
+  T(() => { pk.classList.remove("wait"); pk.classList.add("flip"); beep(660, 0.05, 0, 0.18); beep(990, 0.05, 0.08, 0.18); }, 1150); // 2. retournement
+  T(() => { pk.classList.add("boom"); kFx(pk, k.type); kSound(k.type); }, 1750);       // 3-4. mascotte et effet
+  T(() => { pk.classList.remove("shake"); }, 2400);
+  if (opt.collect) T(() => collect(k, front), 3150);                                    // 5. carnet
+}
+
+function renderCartes() { $("#kdAll").innerHTML = CARDS.map(k => cardHTML(k)).join(""); }
 function draw(taken = []) { const pool = CARDS.filter(k => !taken.includes(k.id)); const p = pool.length ? pool : CARDS; return p[Math.floor(Math.random() * p.length)]; }
-$("#kdFree").addEventListener("click", () => { reveal(draw(), $("#kdDrawn")); beep(1320, 0.12); });
+$("#kdFree").addEventListener("click", () => { reveal(draw(), $("#kdDrawn"), { collect: true }); });
 
 /* ---------- FORMATEUR ---------- */
 const HEAD_WORDS = new Set(["nom", "noms", "prenom", "prenoms", "adresse", "de", "courriel", "email", "mail", "e", "groupe", "groupes", "etudiant", "etudiants", "name", "first", "last", "student", "classe", "numero", "identifiant"]);
