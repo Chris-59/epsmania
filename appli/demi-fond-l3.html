@@ -1090,7 +1090,7 @@ function rfActive(tn) { const now = Date.now(), o = rfTm[tn] || {}; return Objec
 function rfStartTimer(tn, who, size) {
   const act = rfActive(tn), cap = rfCap(size);
   if (act.includes(who)) { toast("Déjà au refuge."); return false; }
-  if (act.length >= cap) { toast("Refuge plein : " + (act.map(x => x === "#" ? "un coureur" : x).join(", ")) + " y est déjà (" + cap + " place" + (cap > 1 ? "s" : "") + " pour " + size + " coureurs)."); return false; }
+  if (act.length >= cap) { toast("Refuge plein : " + (act.map(x => x === "#" ? "un coureur" : x).join(", ")) + (act.length > 1 ? " y sont déjà (" : " y est déjà (") + cap + " place" + (cap > 1 ? "s" : "") + " pour " + size + " coureurs)."); return false; }
   (rfTm[tn] = rfTm[tn] || {})[who] = Date.now() + RF_SEC * 1000; beep(660, 0.12); return true;
 }
 function rfTickTimers() {
