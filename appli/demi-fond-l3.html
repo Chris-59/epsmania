@@ -147,7 +147,14 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .cnt b{text-align:center;font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
 .cnt button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 20px var(--body);color:var(--ink);cursor:pointer}
 .pps{display:grid;gap:6px;margin-top:8px}
-.pp{display:grid;grid-template-columns:1fr 40px 28px 40px;gap:6px;align-items:center}
+.pp{display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ppn{display:flex;align-items:center;gap:6px;min-height:22px}
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc{display:grid;grid-template-columns:auto 36px 1fr 36px;gap:4px;align-items:center}
+.pc .lb{font-size:12px;color:var(--muted);margin:0;min-width:0}
+.tot{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--gold-soft)}
+.tot b{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.tot span{font-size:13px;line-height:1.3}
 .pp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tmb{font-style:normal;font:700 14px var(--body);font-variant-numeric:tabular-nums;margin-left:4px;padding:0 6px;border-radius:8px;display:none}
 .tmb.on{display:inline-block;background:var(--gold);color:#1b2433}
@@ -232,7 +239,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 20 h 56</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 01</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -1106,19 +1113,19 @@ function renderRefuge() {
   $("#rfPlaces").innerHTML = Array.from({ length: rfSet().pl }, () => "<i></i>").join("");
   $("#rfTeams").innerHTML = S.teams.length ? S.teams.map((t, i) => {
     const k = S.counts[t.n] || { tours: 0, ref: 0 };
-    const pn = Array.isArray(t.pn) ? t.pn : []; const pp = k.pp || {}; if (pn.length) k.ref = pn.reduce((a, n) => a + (pp[n] || 0), 0);
+    const pn = Array.isArray(t.pn) ? t.pn : []; const pp = k.pp || {}, tp = k.tp || {}; if (pn.length) { k.ref = pn.reduce((a, n) => a + (pp[n] || 0), 0); k.tours = pn.reduce((a, n) => a + (tp[n] || 0), 0); }
     const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
     const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
     const extra = teamExtra(t, i); const lim = 2 * (pn.length || mem.length || rfSet().size);
     return `<div class="team"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : (pn.length || mem.length) + " coureurs"}</span></h3>
       <label class="lbl" for="pn${i}">Prénoms des coureurs (séparés par des virgules)</label><input class="pn" id="pn${i}" data-t="${i}" type="text" value="${esc(pn.join(", "))}" placeholder="Léa, Tom, Sana, Hugo" autocomplete="off">
       ${mem.length ? `<p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ")}</p>` : ""}
-      <div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>
-      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}"><span>${esc(n)} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, n]))}'></em></span><button data-t="${i}" data-j="${j}" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div>`).join("")}</div><div class="cnt"><b style="grid-column:1/4">${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, "#"]))}'></em></b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
+      ${pn.length ? `<div class="tot"><b>${k.tours}</b><span>tours pour l'équipe · ${nf(k.tours * rfSet().tour, 0)} m<br><small>somme des tours de chaque coureur, en direct</small></span></div>` : `<div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>`}
+      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}"><div class="ppn"><strong>${esc(n)}</strong> <em class="tmb" data-tm='${esc(JSON.stringify([t.n, n]))}'></em></div><div class="pcs"><div class="pc"><span class="lb">Tours</span><button data-t="${i}" data-j="${j}" data-k="tp" data-s="-1" aria-label="Retirer un tour de ${esc(n)}">−</button><b>${tp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="tp" data-s="1" aria-label="Ajouter un tour à ${esc(n)}">+</button></div><div class="pc"><span class="lb">Refuge</span><button data-t="${i}" data-j="${j}" data-k="pp" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="pp" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div></div></div>`).join("")}</div><div class="note" style="text-align:center;margin-top:6px">passages au refuge pour l'équipe : <b>${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, "#"]))}'></em></b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
   }).join("") : '<p class="note">Aucune équipe pour l\'instant : touchez « Ajouter une équipe », puis saisissez les prénoms des coureurs que vous observez.</p>';
   $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); if (b.dataset.k === "ref" && +b.dataset.s > 0 && !rfStartTimer(t.n, "#", rfSet().size)) return; k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
   $$("#rfTeams .pn").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; t.pn = inp.value.split(/[,;]/).map(x => x.trim()).filter((x, j, a) => x && a.indexOf(x) === j); save(); renderRefuge(); }));
-  $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } if (+b.dataset.s > 0 && !rfStartTimer(t.n, n, t.pn.length || rfSet().size)) return; k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
+  $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); if (b.dataset.k === "tp") { k.tp = k.tp || {}; k.tp[n] = Math.max(0, (k.tp[n] || 0) + +b.dataset.s); save(); renderRefuge(); return; } k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } if (+b.dataset.s > 0 && !rfStartTimer(t.n, n, t.pn.length || rfSet().size)) return; k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
   $$("#rfTeams .rmT").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; if (!confirm("Retirer " + t.n + " ?")) return; S.teams.splice(+b.dataset.t, 1); delete S.counts[t.n]; delete S.tk[t.n]; if (!S.teams.length) S.teams.push({ n: "Équipe 1", m: [], pn: [] }); save(); renderRefuge(); }));
   $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
