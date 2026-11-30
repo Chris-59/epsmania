@@ -308,6 +308,23 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .pc .half[aria-pressed="true"]{background:#3b82f6!important;color:#fff!important;border-style:solid!important}
 .tot.ok{background:#DCFCE7;color:#14532D}
 .tot small strong{font-weight:800}
+.medw{position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s)}
+.med{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#fff 0 38%,color-mix(in srgb,var(--g) 30%,#fff) 62%,var(--g) 100%);border:max(2px,calc(var(--s) * .045)) solid var(--g);box-shadow:0 0 0 max(1.5px,calc(var(--s) * .025)) #16213B,0 max(2px,calc(var(--s) * .05)) 0 #16213B,0 0 calc(var(--s) * .18) color-mix(in srgb,var(--g) 70%,transparent);box-sizing:border-box}
+.med img{display:block;width:100%;height:100%;object-fit:cover}
+.medb{position:absolute;right:-4px;bottom:-2px;width:calc(var(--s) * .38)!important;height:calc(var(--s) * .38)!important;font-size:calc(var(--s) * .2)!important;border-width:2px!important;box-shadow:0 2px 0 #16213B!important}
+.medw.l4 .med{border-color:#7DD3FC;box-shadow:0 0 0 2px #16213B,0 0 0 calc(var(--s) * .06) #E0FBFF,0 0 0 calc(var(--s) * .085) #16213B,0 0 calc(var(--s) * .2) #38BDF8}
+.medw.l5 .med{border:0;padding:calc(var(--s) * .05);background:conic-gradient(from var(--a,0deg),#FACC15,#9B4DE0,#22C3EE,#FACC15);animation:lvSpin 4s linear infinite}
+.medw.l5 .med img{border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff 0 40%,#F3E8FF 70%,#E9D5FF)}
+.medw.l3 .med{animation:lvTw 2.4s ease-in-out infinite}
+.lvs{grid-template-columns:auto 1fr;gap:14px;padding:10px 12px}
+.lvs .mname{display:block;font:800 22px/1.05 var(--display);letter-spacing:.01em}
+.lvs .mlv{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.lvm{display:none}
+.famPick{margin:6px 0 2px}
+.famPick button{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px}
+.ladder .rung .rf{gap:6px;margin:6px 0 4px}
+.evo .medw{filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+@media (prefers-reduced-motion:reduce){.medw.l3 .med,.medw.l5 .med{animation:none}}
 /* cartes illustrées et animation de pioche */
 .kimg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 rgba(10,20,40,.35)) drop-shadow(0 10px 14px rgba(10,20,40,.22))}
 .cards{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr))!important;align-items:center}
@@ -394,7 +411,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 54</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 03</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -1395,6 +1412,7 @@ const FAMS = {
 const FAM_KEYS = ["bleu", "rouge", "or"];
 function famOf(t) { if (!FAMS[t.fam]) t.fam = FAM_KEYS[Math.max(0, S.teams.indexOf(t)) % 3]; return t.fam; }
 function mascName(f, n) { return FAMS[f].n[n - 1]; }
+function mascMed(f, n, size = 88, badge = true) { const F = FAMS[f], L = LEVELS[n - 1]; return `<span class="medw l${n}" style="--g:${F.g};--s:${size}px"><span class="med"><img src="${MIMG}med-${f}-${n}.webp" width="256" height="256" alt="${esc(F.n[n - 1])}, niveau ${n}"></span>${badge ? `<span class="medb lvb l${n}" aria-hidden="true">${L.e}</span>` : ""}</span>`; }
 function mascImg(f, n, cls = "") { const F = FAMS[f]; return `<img class="mimg ${cls}" src="${MIMG}${f}-${n}.webp" width="${F.w[n - 1]}" height="${F.h[n - 1]}" alt="Mascotte ${esc(F.n[n - 1])}, niveau ${n}">`; }
 function levelOf(j) { let L = LEVELS[0]; LEVELS.forEach(x => { if (j >= x.min) L = x; }); return L; }
 function teamJetons(t) {
@@ -1410,8 +1428,8 @@ function teamJetons(t) {
 function lvBadge(L, big) { return `<span class="lvb l${L.n}${big ? " big" : ""}" aria-hidden="true">${L.e}</span>`; }
 function lvStrip(J, L, t, i) {
   const nx = LEVELS[L.n] || null, pct = nx ? Math.round((J.total - L.min) / (nx.min - L.min) * 100) : 100, f = t ? famOf(t) : "bleu";
-  const pick = t && i != null ? `<div class="famPick" role="group" aria-label="Mascotte de l'équipe">${FAM_KEYS.map(k => `<button type="button" data-t="${i}" data-f="${k}" aria-pressed="${k === f}">${FAMS[k].e} ${esc(FAMS[k].n[0])}</button>`).join("")}</div>` : "";
-  return `<div class="lvm">${t ? mascImg(f, L.n, "lvl" + L.n) : ""}</div>${pick}<div class="lvs">${lvBadge(L)}<div><b>Niveau ${L.n} · ${L.t}</b><div class="lvbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${J.total} jeton${J.total > 1 ? "s" : ""}${nx ? " · encore " + (nx.min - J.total) + " pour le niveau " + nx.n : " · niveau maximum atteint"}</small></div></div>`;
+  const pick = t && i != null ? `<div class="famPick" role="group" aria-label="Mascotte de l'équipe">${FAM_KEYS.map(k => `<button type="button" data-t="${i}" data-f="${k}" aria-pressed="${k === f}">${mascMed(k, 1, 30, false)}<span>${esc(FAMS[k].n[0])}</span></button>`).join("")}</div>` : "";
+  return `<div class="lvs">${mascMed(f, L.n, 92)}<div><b class="mname">${esc(mascName(f, L.n))}</b><span class="mlv">Niveau ${L.n} · ${L.t}</span><div class="lvbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${J.total} jeton${J.total > 1 ? "s" : ""}${nx ? " · encore " + (nx.min - J.total) + " pour le niveau " + nx.n : " · niveau maximum atteint"}</small></div></div>${pick}`;
 }
 const lvQueue = [];
 function checkLevels() {
@@ -1429,7 +1447,7 @@ function showLevelUp() {
   const ov = document.createElement("div"); ov.className = "lvUp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Votre équipe évolue");
   ov.style.setProperty("--g", F.g);
   ov.innerHTML = `<div class="rays"></div>${conf}<div class="lvBox l${n} f-${f}"><div class="lvTitle">⚡ LEVEL UP !</div><p class="lvSub">${esc(tn)} : votre équipe évolue !</p>
-    <div class="evo${still ? " done" : ""}"><div class="evoOld">${mascImg(f, was)}</div><div class="evoNew">${mascImg(f, n)}</div><div class="evoFlash"></div></div>
+    <div class="evo${still ? " done" : ""}"><div class="evoOld">${mascMed(f, was, 160, false)}</div><div class="evoNew">${mascMed(f, n, 160, false)}</div><div class="evoFlash"></div></div>
     <p class="lvTeam">${F.e} ${esc(mascName(f, was))} devient ${esc(mascName(f, n))} !</p><p class="lvLv">${L.e} Niveau ${n} — ${esc(L.t)}</p><p class="lvRew">🎁 ${esc(L.r)}</p><br><button class="btn gold" type="button">Continuer</button></div>`;
   document.body.appendChild(ov); audio();
   if (!still) { [330, 392, 494].forEach((fq, i) => beep(fq, 0.09, i * 0.18, 0.18)); setTimeout(() => fanfare(n), 1250); setTimeout(() => $(".evo", ov) && $(".evo", ov).classList.add("done"), 1150); } else fanfare(n);
@@ -1441,7 +1459,7 @@ function showLevelUp() {
 function renderDefi() {
   const rows = S.teams.map(t => ({ t, J: teamJetons(t) })).map(o => ({ ...o, L: levelOf(o.J.total) }));
   $("#dTeams").innerHTML = rows.length ? rows.map(({ t, J, L }) => `<div class="dteam team lv-${L.n}"><h3><span>${esc(t.n)}</span><span class="pill">${FAMS[famOf(t)].e} ${esc(mascName(famOf(t), L.n))}</span></h3>${(t.pn || []).length ? `<p class="note" style="margin:0">${esc(t.pn.join(" · "))}</p>` : ""}${lvStrip(J, L, t)}<table>${J.det.map(([l, v]) => `<tr><td>${esc(l)}</td><td class="n">${v}</td></tr>`).join("")}</table></div>`).join("") : '<p class="note">Ajoutez les équipes dans l\'onglet Refuge.</p>';
-  $("#dLadder").innerHTML = LEVELS.slice().reverse().map(L => { const who = rows.filter(r => r.L.n === L.n).map(r => r.t.n); const nx = LEVELS[L.n]; return `<div class="rung">${lvBadge(L)}<div><b>Niveau ${L.n} · ${L.t}</b><span class="rf">${FAM_KEYS.map(k => mascImg(k, L.n)).join("")}</span><span>${nx ? L.min + " à " + (nx.min - 1) + " jetons" : L.min + " jetons et plus"} · ${esc(L.r)}</span>${who.length ? `<span class="who">${esc(who.join(", "))}</span>` : ""}</div></div>`; }).join("");
+  $("#dLadder").innerHTML = LEVELS.slice().reverse().map(L => { const who = rows.filter(r => r.L.n === L.n).map(r => r.t.n); const nx = LEVELS[L.n]; return `<div class="rung">${lvBadge(L)}<div><b>Niveau ${L.n} · ${L.t}</b><span class="rf">${FAM_KEYS.map(k => mascMed(k, L.n, 40, false)).join("")}</span><span>${nx ? L.min + " à " + (nx.min - 1) + " jetons" : L.min + " jetons et plus"} · ${esc(L.r)}</span>${who.length ? `<span class="who">${esc(who.join(", "))}</span>` : ""}</div></div>`; }).join("");
   checkLevels();
 }
 function renderCartes() { renderDefi(); }
