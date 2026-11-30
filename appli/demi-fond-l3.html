@@ -149,6 +149,9 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .pps{display:grid;gap:6px;margin-top:8px}
 .pp{display:grid;grid-template-columns:1fr 40px 28px 40px;gap:6px;align-items:center}
 .pp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmb{font-style:normal;font:700 14px var(--body);font-variant-numeric:tabular-nums;margin-left:4px;padding:0 6px;border-radius:8px;display:none}
+.tmb.on{display:inline-block;background:var(--gold);color:#1b2433}
+.tmb.late{background:var(--bad,#c0392b);color:#fff}
 .pp button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 18px var(--body);color:var(--ink);cursor:pointer}
 .pp b{text-align:center;font-variant-numeric:tabular-nums}
 .pp.full b{color:var(--bad,#c0392b)}
@@ -229,7 +232,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 20 h 50</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 20 h 56</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -370,7 +373,7 @@ details[open] summary{margin-bottom:8px}
       <h2>Réglages de la manche</h2>
       <div class="fields">
         <div class="field"><label class="lbl" for="rfDur">Durée (min)</label><input id="rfDur" type="number" min="3" max="20" value="12"></div>
-        <div class="field"><label class="lbl" for="rfPl">Places au refuge (1 au départ, 4 au plus pour une équipe de 5)</label><input id="rfPl" type="number" min="1" max="4" value="1"></div>
+        <div class="field"><label class="lbl" for="rfPl">Places au refuge (automatique : 1 pour 4 coureurs, 2 pour 5)</label><input id="rfPl" type="number" value="1" disabled></div>
         <div class="field"><label class="lbl" for="rfSize">Coureurs par équipe</label><input id="rfSize" type="number" min="3" max="6" value="4"></div>
         <div class="field"><label class="lbl" for="rfTour">Longueur du tour (m)</label><input id="rfTour" type="number" min="20" max="400" value="250"></div>
       </div>
@@ -1080,7 +1083,24 @@ function renderTurn() {
 }
 
 
-function rfSet() { const size = num($("#rfSize").value) || 4; return { dur: num($("#rfDur").value) || 12, pl: Math.max(1, Math.min(num($("#rfPl").value) || 1, size - 1)), size, tour: num($("#rfTour").value) || S.settings.tour }; }
+/* refuge : places simultanées (1 si équipe de 4, 2 si équipe de 5) et compte à rebours de 30 s par passage */
+const RF_SEC = 30; const rfTm = {};
+function rfCap(size) { return Math.max(1, size - 3); }
+function rfActive(tn) { const now = Date.now(), o = rfTm[tn] || {}; return Object.keys(o).filter(n => o[n] > now); }
+function rfStartTimer(tn, who, size) {
+  const act = rfActive(tn), cap = rfCap(size);
+  if (act.includes(who)) { toast("Déjà au refuge."); return false; }
+  if (act.length >= cap) { toast("Refuge plein : " + (act.map(x => x === "#" ? "un coureur" : x).join(", ")) + " y est déjà (" + cap + " place" + (cap > 1 ? "s" : "") + " pour " + size + " coureurs)."); return false; }
+  (rfTm[tn] = rfTm[tn] || {})[who] = Date.now() + RF_SEC * 1000; beep(660, 0.12); return true;
+}
+function rfTickTimers() {
+  const now = Date.now();
+  $$("#rfTeams [data-tm]").forEach(el => { const [tn, who] = JSON.parse(el.dataset.tm); const end = ((rfTm[tn] || {})[who]) || 0; const left = Math.ceil((end - now) / 1000);
+    if (left > 0) { el.textContent = "0:" + String(left).padStart(2, "0"); el.classList.add("on"); el.classList.toggle("late", left <= 5); }
+    else if (el.classList.contains("on")) { el.classList.remove("on", "late"); el.textContent = ""; beep(1000, 0.2); beep(1000, 0.2, 0.3); beep(1000, 0.4, 0.6); toast("30 secondes écoulées : " + (who === "#" ? "le coureur" : who) + " quitte le refuge."); } });
+}
+setInterval(rfTickTimers, 250);
+function rfSet() { const size = num($("#rfSize").value) || 4; return { dur: num($("#rfDur").value) || 12, pl: rfCap(size), size, tour: num($("#rfTour").value) || S.settings.tour }; }
 function renderRefuge() {
   if (!rf || !rf.run) $("#rfClock").textContent = mmss(rfSet().dur * 60);
   $("#rfPlaces").innerHTML = Array.from({ length: rfSet().pl }, () => "<i></i>").join("");
@@ -1094,11 +1114,11 @@ function renderRefuge() {
       <label class="lbl" for="pn${i}">Prénoms des coureurs (séparés par des virgules)</label><input class="pn" id="pn${i}" data-t="${i}" type="text" value="${esc(pn.join(", "))}" placeholder="Léa, Tom, Sana, Hugo" autocomplete="off">
       ${mem.length ? `<p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ")}</p>` : ""}
       <div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>
-      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}"><span>${esc(n)}</span><button data-t="${i}" data-j="${j}" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div>`).join("")}</div><div class="cnt"><b style="grid-column:1/4">${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
+      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}"><span>${esc(n)} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, n]))}'></em></span><button data-t="${i}" data-j="${j}" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div>`).join("")}</div><div class="cnt"><b style="grid-column:1/4">${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, "#"]))}'></em></b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
   }).join("") : '<p class="note">Aucune équipe pour l\'instant : touchez « Ajouter une équipe », puis saisissez les prénoms des coureurs que vous observez.</p>';
-  $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
+  $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); if (b.dataset.k === "ref" && +b.dataset.s > 0 && !rfStartTimer(t.n, "#", rfSet().size)) return; k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
   $$("#rfTeams .pn").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; t.pn = inp.value.split(/[,;]/).map(x => x.trim()).filter((x, j, a) => x && a.indexOf(x) === j); save(); renderRefuge(); }));
-  $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
+  $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } if (+b.dataset.s > 0 && !rfStartTimer(t.n, n, t.pn.length || rfSet().size)) return; k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
   $$("#rfTeams .rmT").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; if (!confirm("Retirer " + t.n + " ?")) return; S.teams.splice(+b.dataset.t, 1); delete S.counts[t.n]; delete S.tk[t.n]; if (!S.teams.length) S.teams.push({ n: "Équipe 1", m: [], pn: [] }); save(); renderRefuge(); }));
   $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
