@@ -146,6 +146,13 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .cnt{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;margin-top:8px}
 .cnt b{text-align:center;font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
 .cnt button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 20px var(--body);color:var(--ink);cursor:pointer}
+.pps{display:grid;gap:6px;margin-top:8px}
+.pp{display:grid;grid-template-columns:1fr 40px 28px 40px;gap:6px;align-items:center}
+.pp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 18px var(--body);color:var(--ink);cursor:pointer}
+.pp b{text-align:center;font-variant-numeric:tabular-nums}
+.pp.full b{color:var(--bad,#c0392b)}
+.team input.pn{width:100%}
 .over{color:var(--bad,#c0392b);font-weight:700}
 .places{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .places i{width:34px;height:34px;border-radius:50%;border:3px solid var(--gold);display:block}
@@ -222,7 +229,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 20 h 55</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 15</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -368,8 +375,8 @@ details[open] summary{margin-bottom:8px}
         <div class="field"><label class="lbl" for="rfTour">Longueur du tour (m)</label><input id="rfTour" type="number" min="20" max="400" value="250"></div>
       </div>
       <div class="row" style="margin-top:12px">
-        <button class="btn navy" id="rfMake">Former les équipes</button>
-        <span class="note">Équipes hétérogènes équilibrées par la VMA si les carnets sont reçus, sinon au hasard.</span>
+        <button class="btn navy" id="rfAddTeam">Ajouter une équipe</button>
+        <span class="note">Chaque observateur ajoute l'équipe qu'il observe, puis saisit les prénoms de ses membres.</span>
       </div>
     </div>
     <div class="card">
@@ -1075,16 +1082,20 @@ function renderRefuge() {
   $("#rfPlaces").innerHTML = Array.from({ length: rfSet().pl }, () => "<i></i>").join("");
   $("#rfTeams").innerHTML = S.teams.length ? S.teams.map((t, i) => {
     const k = S.counts[t.n] || { tours: 0, ref: 0 };
+    const pn = Array.isArray(t.pn) ? t.pn : []; const pp = k.pp || {}; if (pn.length) k.ref = pn.reduce((a, n) => a + (pp[n] || 0), 0);
     const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
     const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
-    const extra = teamExtra(t, i); const lim = 2 * (mem.length || rfSet().size);
-    return `<div class="team"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : mem.length + " coureurs"}</span></h3>
-      <p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ") || "Équipe sans nom"}</p>
+    const extra = teamExtra(t, i); const lim = 2 * (pn.length || mem.length || rfSet().size);
+    return `<div class="team"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : (pn.length || mem.length) + " coureurs"}</span></h3>
+      <label class="lbl" for="pn${i}">Prénoms des coureurs (séparés par des virgules)</label><input class="pn" id="pn${i}" data-t="${i}" type="text" value="${esc(pn.join(", "))}" placeholder="Léa, Tom, Sana, Hugo" autocomplete="off">
+      ${mem.length ? `<p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ")}</p>` : ""}
       <div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>
-      <div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div><div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}</div>`;
-  }).join("") : '<p class="note">Formez les équipes à partir de la liste importée dans l\'espace formateur, ou ajoutez des équipes anonymes.</p><button class="btn" id="rfAnon">Créer 6 équipes anonymes</button>';
+      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}"><span>${esc(n)}</span><button data-t="${i}" data-j="${j}" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div>`).join("")}</div><div class="cnt"><b style="grid-column:1/4">${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
+  }).join("") : '<p class="note">Aucune équipe pour l\'instant : touchez « Ajouter une équipe », puis saisissez les prénoms des coureurs que vous observez.</p>';
   $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
-  const an = $("#rfAnon"); if (an) an.addEventListener("click", () => { S.teams = Array.from({ length: 6 }, (_, i) => ({ n: "Équipe " + (i + 1), m: [] })); save(); renderRefuge(); });
+  $$("#rfTeams .pn").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; t.pn = inp.value.split(/[,;]/).map(x => x.trim()).filter((x, j, a) => x && a.indexOf(x) === j); save(); renderRefuge(); }));
+  $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
+  $$("#rfTeams .rmT").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; if (!confirm("Retirer " + t.n + " ?")) return; S.teams.splice(+b.dataset.t, 1); delete S.counts[t.n]; delete S.tk[t.n]; save(); renderRefuge(); }));
   $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
   $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); audio(); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " tire :"; beep(1320, 0.12); beep(1760, 0.18, 0.12); renderRefuge(); }));
@@ -1093,14 +1104,7 @@ function renderRefuge() {
 }
 $("#rfNoCards").addEventListener("change", e => { S.noCards = e.target.checked; save(); renderRefuge(); });
 $("#rfPl").addEventListener("input", renderRefuge); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge); $("#rfSize").addEventListener("input", renderRefuge);
-$("#rfMake").addEventListener("click", () => {
-  const size = rfSet().size; const people = S.roster.map(r => ({ id: r.id, v: S.students[r.id] ? vma(S.students[r.id]) : null }));
-  if (!people.length) { toast("Importez d'abord la liste des étudiants."); return; }
-  const withV = people.filter(p => p.v).sort((a, b) => b.v - a.v), noV = people.filter(p => !p.v).sort(() => Math.random() - 0.5);
-  const nT = Math.max(1, Math.round(people.length / size)); const teams = Array.from({ length: nT }, (_, i) => ({ n: "Équipe " + (i + 1), m: [] }));
-  let i = 0, dir = 1; [...withV, ...noV].forEach(p => { teams[i].m.push(p.id); i += dir; if (i === nT) { i = nT - 1; dir = -1; } else if (i < 0) { i = 0; dir = 1; } });
-  S.teams = teams; S.counts = {}; S.tk = {}; save(); renderRefuge(); toast(nT + " équipes formées.");
-});
+$("#rfAddTeam").addEventListener("click", () => { let n = S.teams.length + 1; while (S.teams.some(x => x.n === "Équipe " + n)) n++; S.teams.push({ n: "Équipe " + n, m: [], pn: [] }); save(); renderRefuge(); });
 $("#rfStart").addEventListener("click", () => { audio(); keepAwake(true); rf = { t0: performance.now(), dur: rfSet().dur * 60, nextMin: 60, run: true, min: 1, cur: null }; beep(1320, 0.4); $("#rfStart").disabled = true; $("#rfStop").disabled = false; renderTurn(); rfTick(); });
 $("#rfStop").addEventListener("click", () => rfEnd(false));
 function rfTick() { if (!rf || !rf.run) return; const e = (performance.now() - rf.t0) / 1000; while (e >= rf.nextMin && rf.nextMin < rf.dur) { beep(660, 0.25); rf.nextMin += 60; rf.min++; rf.cur = null; renderTurn(); } $("#rfClock").textContent = mmss(rf.dur - e); if (e >= rf.dur) { rfEnd(true); return; } rf.raf = requestAnimationFrame(rfTick); }
