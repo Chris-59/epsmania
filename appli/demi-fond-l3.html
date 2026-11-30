@@ -217,6 +217,56 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 @keyframes flipIn{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
 .spark{position:absolute;left:50%;top:45%;width:16px;height:16px;pointer-events:none;animation:spark .8s ease-out forwards}
 @keyframes spark{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1);opacity:0}}
+/* défi des coureurs : jetons et niveaux */
+.lvs{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin:8px 0 4px;padding:8px 10px;border-radius:12px;background:var(--sunk);border:1.5px solid var(--line)}
+.lvb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;border:2.5px solid #16213B;box-shadow:0 3px 0 #16213B}
+.lvb.l1{background:radial-gradient(circle at 35% 30%,#F3C79B,#B8692E)}.lvb.l2{background:radial-gradient(circle at 35% 30%,#fff,#9AA6B8)}.lvb.l3{background:radial-gradient(circle at 35% 30%,#FFF2A8,#E8A400)}.lvb.l4{background:radial-gradient(circle at 35% 30%,#E0FBFF,#22A6E8)}.lvb.l5{background:radial-gradient(circle at 35% 30%,#FFE58A,#9B4DE0)}
+.lvb.big{width:110px;height:110px;font-size:62px;border-width:4px;box-shadow:0 6px 0 #16213B}
+.lvs b{font:700 15px/1.2 var(--body)}
+.lvs small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.lvbar{height:10px;border-radius:999px;background:var(--line);margin-top:5px;overflow:hidden}
+.lvbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#22C3EE,#FACC15);transition:width .6s ease}
+.team.lv-3 .lvb{animation:lvTw 2.4s ease-in-out infinite}
+@keyframes lvTw{0%,100%{filter:none}50%{filter:drop-shadow(0 0 7px #FACC15) brightness(1.12)}}
+.team.lv-4{border:3px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#22C3EE,#E0FBFF,#2F7BE8,#22C3EE) border-box}
+.team.lv-5{border:3px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--a,0deg),#FACC15,#9B4DE0,#22C3EE,#FACC15) border-box;animation:lvSpin 4s linear infinite}
+.team.lv-5 h3 span:first-child::after{content:" 👑"}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes lvSpin{to{--a:360deg}}
+.ladder{display:grid;gap:8px}
+.ladder .rung{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.ladder .rung b{font:700 16px/1.2 var(--display)}
+.ladder .rung span{display:block;font-size:13px;color:var(--muted)}
+.ladder .rung .who{color:var(--ink);font-weight:700}
+.jrules{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.jrules li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
+.jrules .jn{font:800 18px/1 var(--display);text-align:center;background:var(--gold);color:#1b2433;border-radius:10px;padding:8px 0;border:2px solid #16213B}
+.dteams{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.dteam{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--surface)}
+.dteam h3{margin:0 0 6px}
+.dteam table{width:100%;font-size:13px;margin-top:6px}
+.dteam td.n{text-align:right;font-weight:700}
+.lvUp{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(8,14,30,.78);padding:16px;animation:lvFade .3s ease-out}
+@keyframes lvFade{from{opacity:0}}
+.lvUp .rays{position:absolute;left:50%;top:45%;width:160vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(rgba(250,204,21,.22) 0 8deg,transparent 8deg 18deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 55%);mask:radial-gradient(circle,#000 10%,transparent 55%);animation:lvRot 9s linear infinite;pointer-events:none}
+@keyframes lvRot{to{transform:rotate(360deg)}}
+.lvBox{position:relative;width:min(100%,380px);text-align:center;background:linear-gradient(160deg,#1769D6,#22C3EE);border:4px solid #16213B;border-radius:24px;padding:18px 16px 16px;box-shadow:0 8px 0 #16213B,0 20px 40px rgba(0,0,0,.4);color:#fff;animation:lvPop .6s cubic-bezier(.2,1.6,.4,1)}
+.lvBox.l5{background:linear-gradient(160deg,#9B4DE0,#E8A400)}
+@keyframes lvPop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.lvTitle{font:800 44px/1 var(--display);letter-spacing:.03em;color:#FFE14D;text-shadow:3px 3px 0 #E0342B,-2px -2px 0 #16213B,2px -2px 0 #16213B,-2px 2px 0 #16213B,2px 2px 0 #16213B;transform:rotate(-3deg);margin-bottom:10px;animation:lvWob 1.2s ease-in-out infinite}
+@keyframes lvWob{50%{transform:rotate(3deg) scale(1.06)}}
+.lvRow{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 10px}
+.lvRow .lvb.big{animation:lvBadge .9s .25s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes lvBadge{from{transform:scale(0) rotate(-180deg)}}
+.lvMasc{width:110px;height:110px;border-radius:50%;overflow:hidden;position:relative;border:4px solid #16213B;background:#fff;box-shadow:0 6px 0 #16213B;animation:lvBadge .9s .45s cubic-bezier(.2,1.6,.4,1) both}
+.lvMasc img{position:absolute;left:-30%;top:-14%;width:160%;height:auto}
+.lvBox p{margin:6px 0;font-size:16px;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.lvBox .lvTeam{font:800 22px/1.15 var(--display)}
+.lvBox .lvRew{display:inline-block;background:rgba(255,255,255,.92);color:#16213B;border:2px solid #16213B;border-radius:12px;padding:6px 10px;font-size:14px;font-weight:700;text-shadow:none}
+.lvBox .btn{margin-top:12px}
+.lvUp .cf{position:absolute;top:-20px;width:10px;height:15px;border-radius:2px;background:var(--c);left:var(--l);animation:lvConf var(--s) linear var(--d) infinite;pointer-events:none}
+@keyframes lvConf{to{transform:translateY(110vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.lvUp .rays,.lvTitle,.lvBox,.lvRow .lvb.big,.lvMasc,.team.lv-3 .lvb,.team.lv-5{animation:none!important}.lvUp .cf{display:none}}
 /* cartes illustrées et animation de pioche */
 .kimg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 12px rgba(10,20,40,.28))}
 .cards .kimg{max-width:240px;margin:0 auto}
@@ -292,14 +342,14 @@ details[open] summary{margin-bottom:8px}
       <button role="tab" data-tab="carnet" aria-selected="true">Mon carnet<span class="kbadge" id="kBadge" hidden></span></button>
       <button role="tab" data-tab="chrono" aria-selected="false">Chrono</button>
       <button role="tab" data-tab="refuge" aria-selected="false">Refuge</button>
-      <button role="tab" data-tab="cartes" aria-selected="false">Cartes</button>
+      <button role="tab" data-tab="cartes" aria-selected="false">Défi</button>
       <button role="tab" data-tab="formateur" aria-selected="false">Formateur</button>
     </nav>
   </div>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 31</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 37</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -491,7 +541,31 @@ details[open] summary{margin-bottom:8px}
 <!-- ============ CARTES ============ -->
 <section id="p-cartes" class="grid" hidden>
   <div>
-    <h1>Cartes bonus et malus</h1>
+    <h1>Le défi des coureurs</h1>
+    <p class="lead">Chaque équipe gagne des jetons en courant juste, pas en courant vite. Les jetons font monter l'équipe de niveau. Les récompenses sont seulement visuelles : aucune ne donne d'avantage dans le jeu.</p>
+  </div>
+  <div class="card">
+    <h2>Où en sont les équipes ?</h2>
+    <div class="dteams" id="dTeams"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Gagner des jetons</h2>
+      <ul class="jrules">
+        <li><span class="jn">+1</span><span>par <b>contrat individuel tenu</b> en course (moins de 50 m d'écart au projet).</span></li>
+        <li><span class="jn">+2</span><span>par <b>contrat d'équipe tenu</b> à un tour près, à chaque manche enregistrée.</span></li>
+        <li><span class="jn">+2</span><span>quand l'équipe fait <b>mieux que la manche précédente</b> (plus de distance).</span></li>
+        <li><span class="jn">+1</span><span>pour un <b>refuge sobre</b> : au plus un passage par coureur dans la manche.</span></li>
+      </ul>
+      <p class="note" style="margin-bottom:0">Les jetons de manche s'ajoutent quand le formateur ou l'observateur touche « Enregistrer la manche » dans l'onglet Refuge.</p>
+    </div>
+    <div class="card">
+      <h2>Les cinq niveaux</h2>
+      <div class="ladder" id="dLadder"></div>
+    </div>
+  </div>
+  <div>
+    <h1 style="margin-top:8px">Cartes bonus et malus</h1>
     <p class="lead">Les cartes récompensent la régularité : chaque contrat tenu en course (moins de 50 m d'écart) rapporte une carte à l'équipe du coureur, deux cartes au plus par équipe. Principe repris des cartes de Lucie Dal (TAP &amp; EPS), cartes inventées pour ce TD.</p>
   </div>
   <div class="grid g2">
@@ -1110,8 +1184,8 @@ function teamExtra(t, i) {
   const chips = [...k.hand.map(id => [id, 0]), ...k.played.map(id => [id, 1])].map(([id, d]) => { const c = CARDS.find(x => x.id === id); return c ? `<span class="chip ${c.type}${d ? " done" : ""}">${esc(c.t)}</span>` : ""; }).join("");
   return `<div class="tsep"><label class="lbl" for="ct${i}">Contrat d'équipe (tours)</label>
     <div class="row" style="gap:8px"><input id="ct${i}" class="ct" data-t="${i}" type="number" min="0" max="99" inputmode="numeric" value="${k.ct == null ? "" : k.ct}" style="max-width:90px"><span class="note">${sug != null ? "repère : " + sug + " tours si personne ne s'arrête" : ""}</span></div></div>
-    ${S.noCards ? "" : `<div class="cnt"><button class="adjb" data-t="${i}" data-s="-1" aria-label="Retirer un contrat">−</button><b>${tc}</b><button class="adjb" data-t="${i}" data-s="1" aria-label="Ajouter un contrat">+</button></div><div class="note" style="text-align:center">contrats tenus · cartes ${dr} / ${ent}</div>
-    <button class="btn gold sm draw" data-t="${i}" ${dr >= ent ? "disabled" : ""} style="width:100%;margin-top:8px">Tirer une carte</button><div style="margin-top:6px">${chips}</div>`}`;
+    <div class="cnt"><button class="adjb" data-t="${i}" data-s="-1" aria-label="Retirer un contrat">−</button><b>${tc}</b><button class="adjb" data-t="${i}" data-s="1" aria-label="Ajouter un contrat">+</button></div><div class="note" style="text-align:center">contrats individuels tenus · 1 jeton chacun${S.noCards ? "" : " · cartes " + dr + " / " + ent}</div>
+    ${S.noCards ? "" : `<button class="btn gold sm draw" data-t="${i}" ${dr >= ent ? "disabled" : ""} style="width:100%;margin-top:8px">Tirer une carte</button><div style="margin-top:6px">${chips}</div>`}`;
 }
 function playCard(id) {
   const t = S.teams[(rf.min - 1) % S.teams.length], k = tk(t), i = k.hand.indexOf(id); if (i < 0) return;
@@ -1184,7 +1258,8 @@ function renderRefuge() {
     const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
     const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
     const extra = teamExtra(t, i); const lim = 2 * (pn.length || mem.length || rfSet().size);
-    return `<div class="team"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : (pn.length || mem.length) + " coureurs"}</span></h3>
+    const J = teamJetons(t), LV = levelOf(J.total);
+    return `<div class="team lv-${LV.n}"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : (pn.length || mem.length) + " coureurs"}</span></h3>${lvStrip(J, LV)}
       <label class="lbl" for="pn${i}">Prénoms des coureurs (séparés par des virgules)</label><input class="pn" id="pn${i}" data-t="${i}" type="text" value="${esc(pn.join(", "))}" placeholder="Léa, Tom, Sana, Hugo" autocomplete="off">
       ${mem.length ? `<p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ")}</p>` : ""}
       ${pn.length ? `<div class="tot"><b>${k.tours}</b><span>tours pour l'équipe · ${nf(k.tours * rfSet().tour, 0)} m<br><small>somme des tours de chaque coureur, en direct</small></span></div>` : `<div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>`}
@@ -1198,7 +1273,7 @@ function renderRefuge() {
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
   $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); reveal(c, $("#rfDrawn"), { collect: true }); $("#rfDrawnWho").textContent = t.n + " pioche :"; renderRefuge(); }));
   $("#rfNoCards").checked = !!S.noCards; $("#rfCardsBody").hidden = !!S.noCards; $("#rfCardsBox h2").textContent = S.noCards ? "Manche de référence : sans cartes" : "Les cartes de la manche";
-  renderPodium(); renderHist(); renderTurn();
+  renderPodium(); renderHist(); renderTurn(); checkLevels();
 }
 $("#rfNoCards").addEventListener("change", e => { S.noCards = e.target.checked; save(); renderRefuge(); });
 $("#rfPl").addEventListener("input", renderRefuge); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge); $("#rfSize").addEventListener("input", renderRefuge);
@@ -1210,7 +1285,7 @@ function rfEnd(nat) { if (!rf) return; rf.run = false; cancelAnimationFrame(rf.r
 $("#rfZero").addEventListener("click", () => { S.counts = {}; const old = S.tk; S.tk = {}; Object.keys(old).forEach(n => { S.tk[n] = { adj: old[n].adj || 0, hand: [], played: [], ct: null }; }); if (rf) rf.cur = null; save(); renderRefuge(); });
 $("#rfSaveSess").addEventListener("click", () => {
   if (!S.teams.length) return; const st = rfSet();
-  const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, tours: k.tours, ref: k.ref, dist: k.tours * st.tour, ct: (S.tk[t.n] || {}).ct ?? null }; });
+  const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, tours: k.tours, ref: k.ref, dist: k.tours * st.tour, ct: (S.tk[t.n] || {}).ct ?? null, nr: (Array.isArray(t.pn) && t.pn.length) || t.m.length || st.size }; });
   if (!res.some(r => r.tours)) { $("#rfSaveMsg").textContent = "Aucun tour compté."; return; }
   S.sessions.push({ d: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }), pl: st.pl, dur: st.dur, res }); save(); $("#rfSaveMsg").textContent = "Manche enregistrée."; renderRefuge();
 });
@@ -1284,7 +1359,59 @@ function reveal(k, box = $("#kdDrawn"), opt = {}) {
   if (opt.collect) T(() => collect(k, front), 3150);                                    // 5. carnet
 }
 
-function renderCartes() { $("#kdAll").innerHTML = CARDS.map(k => cardHTML(k)).join(""); }
+/* ---------- DÉFI DES COUREURS : jetons de régularité et niveaux ---------- */
+const LEVELS = [
+  { n: 1, min: 0, t: "Jeune coureur", p: "Jeunes coureurs", e: "🥉", r: "Badge Jeune coureur" },
+  { n: 2, min: 3, t: "Coureur en progrès", p: "Coureurs en progrès", e: "🥈", r: "Nouvelle apparence de la mascotte" },
+  { n: 3, min: 6, t: "Coureur confirmé", p: "Coureurs confirmés", e: "⭐", r: "Effet spécial sur le badge de l'équipe" },
+  { n: 4, min: 10, t: "Coureur expert", p: "Coureurs experts", e: "💎", r: "Cadre Expert autour de l'équipe" },
+  { n: 5, min: 15, t: "Maître du demi-fond", p: "Maîtres du demi-fond", e: "👑", r: "Mascotte légendaire et cadre animé" }
+];
+/* mascottes provisoires (extraites des cartes) : remplacer par /assets/mascottes/niveau-N.webp quand elles existeront */
+const MASCOT_LV = { 1: "B1", 2: "B2", 3: "B5", 4: "B3", 5: "J2" };
+function levelOf(j) { let L = LEVELS[0]; LEVELS.forEach(x => { if (j >= x.min) L = x; }); return L; }
+function teamJetons(t) {
+  const ci = teamContrats(t), size = rfSet().size; let ce = 0, pr = 0, rf = 0, prev = null;
+  S.sessions.forEach(s => { const r = (s.res || []).find(x => x.n === t.n); if (!r || !r.tours) return;
+    if (r.ct != null && Math.abs(r.tours - r.ct) <= 1) ce += 2;
+    if (prev && r.dist > prev.dist) pr += 2;
+    if (r.ref <= (r.nr || size)) rf += 1;
+    prev = r; });
+  return { total: ci + ce + pr + rf, det: [["Contrats individuels tenus", ci], ["Contrats d'équipe tenus", ce], ["Mieux que la manche précédente", pr], ["Refuge sobre", rf]] };
+}
+function lvBadge(L, big) { return `<span class="lvb l${L.n}${big ? " big" : ""}" aria-hidden="true">${L.e}</span>`; }
+function lvStrip(J, L) {
+  const nx = LEVELS[L.n] || null, pct = nx ? Math.round((J.total - L.min) / (nx.min - L.min) * 100) : 100;
+  return `<div class="lvs">${lvBadge(L)}<div><b>Niveau ${L.n} · ${L.t}</b><div class="lvbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small>${J.total} jeton${J.total > 1 ? "s" : ""}${nx ? " · encore " + (nx.min - J.total) + " pour le niveau " + nx.n : " · niveau maximum atteint"}</small></div></div>`;
+}
+const lvQueue = [];
+function checkLevels() {
+  S.lv = S.lv || {}; let ch = false;
+  S.teams.forEach(t => { const L = levelOf(teamJetons(t).total).n, was = S.lv[t.n];
+    if (was == null || L < was) { S.lv[t.n] = L; ch = true; }
+    else if (L > was) { S.lv[t.n] = L; ch = true; lvQueue.push([t.n, L]); } });
+  if (ch) save();
+  if (lvQueue.length && !$(".lvUp")) showLevelUp();
+}
+function fanfare(n) { [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.14, i * 0.12, 0.25)); beep(n === 5 ? 1568 : 1319, 0.4, 0.52, 0.25); if (n === 5) [1319, 1568, 2093].forEach((f, i) => beep(f, 0.12, 0.95 + i * 0.1, 0.2)); }
+function showLevelUp() {
+  const [tn, n] = lvQueue.shift(), L = LEVELS[n - 1], m = MASCOT_LV[n];
+  const conf = matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : Array.from({ length: 40 }, (_, i) => `<i class="cf" style="--c:${["#FACC15", "#22C3EE", "#E0342B", "#fff", "#9B4DE0"][i % 5]};--l:${Math.round(Math.random() * 100)}%;--s:${(2.4 + Math.random() * 2).toFixed(2)}s;--d:${(-Math.random() * 3).toFixed(2)}s;--r:${Math.round(Math.random() * 900)}deg"></i>`).join("");
+  const ov = document.createElement("div"); ov.className = "lvUp"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Niveau supérieur");
+  ov.innerHTML = `<div class="rays"></div>${conf}<div class="lvBox l${n}"><div class="lvTitle">LEVEL UP !</div><div class="lvRow">${lvBadge(L, true)}<div class="lvMasc"><img src="${KIMG}${m}.webp" alt=""></div></div><p class="lvTeam">${esc(tn)} passe au niveau ${n} !</p><p>Vous êtes désormais des <b>${esc(L.p)}</b> !</p><p class="lvRew">🎁 ${esc(L.r)}</p><br><button class="btn gold" type="button">Continuer</button></div>`;
+  document.body.appendChild(ov); audio(); fanfare(n);
+  const btn = $("button", ov); btn.focus();
+  const close = () => { clearTimeout(ov._t); ov.remove(); if (lvQueue.length) setTimeout(showLevelUp, 250); };
+  btn.addEventListener("click", close); ov.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  ov._t = setTimeout(close, 7000);
+}
+function renderDefi() {
+  const rows = S.teams.map(t => ({ t, J: teamJetons(t) })).map(o => ({ ...o, L: levelOf(o.J.total) }));
+  $("#dTeams").innerHTML = rows.length ? rows.map(({ t, J, L }) => `<div class="dteam team lv-${L.n}"><h3><span>${esc(t.n)}</span></h3>${(t.pn || []).length ? `<p class="note" style="margin:0">${esc(t.pn.join(" · "))}</p>` : ""}${lvStrip(J, L)}<table>${J.det.map(([l, v]) => `<tr><td>${esc(l)}</td><td class="n">${v}</td></tr>`).join("")}</table></div>`).join("") : '<p class="note">Ajoutez les équipes dans l\'onglet Refuge.</p>';
+  $("#dLadder").innerHTML = LEVELS.slice().reverse().map(L => { const who = rows.filter(r => r.L.n === L.n).map(r => r.t.n); const nx = LEVELS[L.n]; return `<div class="rung">${lvBadge(L)}<div><b>Niveau ${L.n} · ${L.t}</b><span>${nx ? L.min + " à " + (nx.min - 1) + " jetons" : L.min + " jetons et plus"} · ${esc(L.r)}</span>${who.length ? `<span class="who">${esc(who.join(", "))}</span>` : ""}</div></div>`; }).join("");
+  checkLevels();
+}
+function renderCartes() { renderDefi(); $("#kdAll").innerHTML = CARDS.map(k => cardHTML(k)).join(""); }
 function draw(taken = []) { const pool = CARDS.filter(k => !taken.includes(k.id)); const p = pool.length ? pool : CARDS; return p[Math.floor(Math.random() * p.length)]; }
 $("#kdFree").addEventListener("click", () => { reveal(draw(), $("#kdDrawn"), { collect: true }); });
 
@@ -1341,7 +1468,7 @@ $("#snap").addEventListener("change", e => { scanFiles([...e.target.files]); e.t
 $("#photos").addEventListener("change", e => { scanFiles([...e.target.files]); e.target.value = ""; });
 $("#wipe").addEventListener("click", () => $("#wipeConfirm").hidden = false);
 $("#wipeNo").addEventListener("click", () => $("#wipeConfirm").hidden = true);
-$("#wipeYes").addEventListener("click", () => { S.roster = []; S.students = {}; S.teams = [{ n: "Équipe 1", m: [], pn: [] }]; S.sessions = []; S.counts = {}; save(); $("#wipeConfirm").hidden = true; renderFormateur(); });
+$("#wipeYes").addEventListener("click", () => { S.roster = []; S.students = {}; S.teams = [{ n: "Équipe 1", m: [], pn: [] }]; S.sessions = []; S.counts = {}; S.lv = {}; save(); $("#wipeConfirm").hidden = true; renderFormateur(); });
 $("#demo").addEventListener("click", () => {
   const demo = [["Martin Léa", 1, 9, 172, [6, 9], [100, 85], [25, 30.5], [3, 2, 2], [4, 3, 4]], ["Durand Hugo", 1, 11, 188, [3, 9], [115, 90], [14, 32], [4, 4, 3], [3, 3, 2]], ["Benali Inès", 2, 7.5, 180, [6, 9], [95, 85], [20, 30], [3, 3, 3], [3, 2, 3]], ["Leroy Tom", 2, 12, 195, [3, 9], [120, 85], [15.5, 36], [5, 4, 4], [3, 3, 2]], ["Garcia Emma", 3, 8, 176, [6, 9], [100, 80], [21, 28], [3, 3, 2], [2, 3, 2]], ["Petit Noah", 3, 10, 185, [3, 6], [110, 100], [14.5, 25], [3, 3, 3], [3, 4, 4]]];
   demo.forEach(([nom, g, pal, fcl, ds, pcts, plots, r1, r2]) => {
