@@ -437,7 +437,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 28</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 36</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -1035,8 +1035,11 @@ function regulData(c, d) {
   const sd = co.sd || S.settings.plot, ms = tg.kmh / 3.6, avg = a => a.reduce((x, y) => x + y, 0) / a.length;
   const iv = sp.map((t, i) => Math.max(0.1, t - (i ? sp[i - 1] : 0))), kmh = iv.map(x => sd / x * 3.6);
   const ecart = sp.map((t, i) => (i + 1) * sd - ms * t), pct = kmh.map(v => (v / tg.kmh - 1) * 100);
-  const mean = avg(iv), sdev = Math.sqrt(avg(iv.map(x => (x - mean) ** 2))), n3 = Math.max(1, Math.floor(iv.length / 3));
-  return { sd, sp, iv, kmh, ecart, pct, cv: sdev / mean * 100, first: avg(kmh.slice(0, n3)), last: avg(kmh.slice(-n3)), tgKmh: tg.kmh, inBand: pct.filter(x => Math.abs(x) <= 10).length };
+  /* vitesses de tronçon = distance ÷ temps (et non moyenne des vitesses plot par plot, que les petites erreurs de l'observateur gonflent) */
+  const sum = a => a.reduce((x, y) => x + y, 0), spd = a => a.length * sd / sum(a) * 3.6;
+  const k = Math.max(1, Math.round(100 / sd)), seg = []; for (let i = 0; i + k <= iv.length; i += k) seg.push(iv.slice(i, i + k));
+  const segT = seg.map(sum), segKmh = seg.map(spd), mT = avg(segT), sdev = Math.sqrt(avg(segT.map(x => (x - mT) ** 2))), n3 = Math.max(1, Math.floor(iv.length / 3));
+  return { sd, sp, iv, kmh, ecart, pct, segM: k * sd, nSeg: seg.length, cv: segT.length > 1 ? sdev / mT * 100 : 0, first: spd(iv.slice(0, n3)), last: spd(iv.slice(-n3)), mean: spd(iv), tgKmh: tg.kmh, inBand: segKmh.filter(v => Math.abs(v / tg.kmh - 1) <= 0.1).length };
 }
 function regulHTML(R, d) {
   const sd = R.sd, ms = R.tgKmh / 3.6, last = R.sp[R.sp.length - 1];
@@ -1090,7 +1093,7 @@ function renderRegul(d) {
   const cvTxt = R.cv < 5 ? "très régulier" : R.cv < 10 ? "régulier" : R.cv < 18 ? "assez irrégulier" : "irrégulier";
   const dv = (R.last / R.first - 1) * 100, trend = dv < -5 ? "Départ trop rapide : " + nf(Math.abs(dv), 0) + " % de vitesse perdue entre le début et la fin." : dv > 5 ? "Fin plus rapide que le début : projet un peu prudent au départ." : "Allure stable du début à la fin.";
   box.innerHTML = `<h3 style="margin:14px 0 4px">Ma régularité${demo ? " · exemple fictif" : ""}</h3>${demo ? '<p class="note" style="margin:0 0 6px">Exemple avec des données inventées : départ trop rapide puis fatigue. Vos propres courbes remplaceront celui-ci.</p><button class="btn sm" id="rgx-' + d + '">Masquer l\'exemple</button>' : ""}${regulHTML(R, d)}
-    <div class="kv" style="margin-top:8px"><div><b>${nf(R.cv, 0)} %</b><span>variation entre les plots : ${cvTxt}</span></div><div><b>${R.inBand} / ${R.pct.length}</b><span>plots à ± 10 % du projet</span></div><div><b>${nf(R.first, 1)} → ${nf(R.last, 1)}</b><span>km/h, premier tiers puis dernier tiers</span></div></div>
+    <div class="kv" style="margin-top:8px"><div><b>${nf(R.mean, 1)} km/h</b><span>vitesse moyenne réelle (projet : ${nf(R.tgKmh, 1)})</span></div><div><b>${nf(R.first, 1)} → ${nf(R.last, 1)}</b><span>km/h sur le premier, puis le dernier tiers de la course</span></div><div><b>${R.inBand} / ${R.nSeg}</b><span>tronçons de ${R.segM} m à ± 10 % du projet</span></div><div><b>${nf(R.cv, 0)} %</b><span>variation entre tronçons de ${R.segM} m : ${cvTxt}</span></div></div>
     <p class="note" style="margin:6px 0 0">${trend} Une ligne par minute : la barre part vers la droite si vous êtes allé trop vite (rouge), vers la gauche si trop lentement (bleu) ; la zone verte au centre, c\u2019est ± 10 % du projet. Tout à droite : vos mètres d\u2019avance (+) ou de retard (−) sur le projet à la fin de la minute. Le contrat est tenu si l\u2019écart final reste entre −50 m et +50 m.</p>`;
   if (demo) $("#rgx-" + d).addEventListener("click", () => { demoOn[d] = false; renderRegul(d); });
 }
