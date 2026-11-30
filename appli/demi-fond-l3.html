@@ -229,7 +229,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 15</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 20 h 50</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -612,6 +612,10 @@ const S = Object.assign({
 S.me = Object.assign(blankCarnet(), S.me || {});
 if (!Array.isArray(S.classList)) S.classList = [];
 if (!Array.isArray(S.baseOff)) S.baseOff = [];
+/* refuge : anciennes équipes formées automatiquement, remises à zéro une seule fois */
+if (!S.teamsV2) { S.teams = []; S.counts = {}; S.tk = {}; S.teamsV2 = true; }
+if (!Array.isArray(S.teams)) S.teams = [];
+if (!S.teams.length) S.teams.push({ n: "Équipe 1", m: [], pn: [] });
 if (S.settings.v !== 2) { S.settings.tour = 250; if (![25, 50].includes(S.settings.plot)) S.settings.plot = 50; S.settings.v = 2; }
 function save() { if (!store.set(S)) toast("Enregistrement impossible dans ce navigateur : envoyez votre code avant de fermer."); }
 
@@ -1095,7 +1099,7 @@ function renderRefuge() {
   $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
   $$("#rfTeams .pn").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; t.pn = inp.value.split(/[,;]/).map(x => x.trim()).filter((x, j, a) => x && a.indexOf(x) === j); save(); renderRefuge(); }));
   $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
-  $$("#rfTeams .rmT").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; if (!confirm("Retirer " + t.n + " ?")) return; S.teams.splice(+b.dataset.t, 1); delete S.counts[t.n]; delete S.tk[t.n]; save(); renderRefuge(); }));
+  $$("#rfTeams .rmT").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; if (!confirm("Retirer " + t.n + " ?")) return; S.teams.splice(+b.dataset.t, 1); delete S.counts[t.n]; delete S.tk[t.n]; if (!S.teams.length) S.teams.push({ n: "Équipe 1", m: [], pn: [] }); save(); renderRefuge(); }));
   $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
   $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); audio(); reveal(c, $("#rfDrawn")); $("#rfDrawnWho").textContent = t.n + " tire :"; beep(1320, 0.12); beep(1760, 0.18, 0.12); renderRefuge(); }));
@@ -1204,7 +1208,7 @@ $("#snap").addEventListener("change", e => { scanFiles([...e.target.files]); e.t
 $("#photos").addEventListener("change", e => { scanFiles([...e.target.files]); e.target.value = ""; });
 $("#wipe").addEventListener("click", () => $("#wipeConfirm").hidden = false);
 $("#wipeNo").addEventListener("click", () => $("#wipeConfirm").hidden = true);
-$("#wipeYes").addEventListener("click", () => { S.roster = []; S.students = {}; S.teams = []; S.sessions = []; S.counts = {}; save(); $("#wipeConfirm").hidden = true; renderFormateur(); });
+$("#wipeYes").addEventListener("click", () => { S.roster = []; S.students = {}; S.teams = [{ n: "Équipe 1", m: [], pn: [] }]; S.sessions = []; S.counts = {}; save(); $("#wipeConfirm").hidden = true; renderFormateur(); });
 $("#demo").addEventListener("click", () => {
   const demo = [["Martin Léa", 1, 9, 172, [6, 9], [100, 85], [25, 30.5], [3, 2, 2], [4, 3, 4]], ["Durand Hugo", 1, 11, 188, [3, 9], [115, 90], [14, 32], [4, 4, 3], [3, 3, 2]], ["Benali Inès", 2, 7.5, 180, [6, 9], [95, 85], [20, 30], [3, 3, 3], [3, 2, 3]], ["Leroy Tom", 2, 12, 195, [3, 9], [120, 85], [15.5, 36], [5, 4, 4], [3, 3, 2]], ["Garcia Emma", 3, 8, 176, [6, 9], [100, 80], [21, 28], [3, 3, 2], [2, 3, 2]], ["Petit Noah", 3, 10, 185, [3, 6], [110, 100], [14.5, 25], [3, 3, 3], [3, 4, 4]]];
   demo.forEach(([nom, g, pal, fcl, ds, pcts, plots, r1, r2]) => {
