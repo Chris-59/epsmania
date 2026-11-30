@@ -140,13 +140,16 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .ccard .meta strong{color:var(--ink)}
 @media(max-width:700px){.tableWrap{display:none}.ccards{display:grid}}
 /* refuge */
-.teams{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.teams{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .team{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
 .team h3{display:flex;justify-content:space-between;gap:8px}
 .cnt{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;margin-top:8px}
 .cnt b{text-align:center;font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
 .cnt button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 20px var(--body);color:var(--ink);cursor:pointer}
-.pps{display:grid;gap:6px;margin-top:8px}
+.pps{display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.team{padding:16px}
+@media(min-width:700px){.pps{grid-template-columns:1fr 1fr}.team .cnt{max-width:420px;margin-inline:auto}}
+@media(min-width:900px){.pcs{gap:14px}.pc{padding:10px;gap:8px}.pc b{font-size:34px}.pc button{min-height:48px}.ppn strong{font-size:18px}.tot b{font-size:44px}.tot span{font-size:15px}}
 .pp{display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .ppn{display:flex;align-items:center;gap:6px;min-height:22px}
 .pcs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -246,7 +249,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 07</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 10</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
