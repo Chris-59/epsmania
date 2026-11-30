@@ -94,10 +94,22 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .seg button{border:0;background:none;padding:8px 14px;border-radius:8px;font:700 15px var(--body);color:var(--muted);cursor:pointer;min-height:40px}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 /* courses */
-.durs{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.dur{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-height:96px}
-.dur b{display:block;font:700 34px/1 var(--display)}
-.dur span{font-size:13px;color:var(--muted)}
+.durs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:4px}
+.dur{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:16px 18px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-height:110px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.dur:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--line));transform:translateY(-2px)}
+.dur.on{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 28%,transparent)}
+.dur .dial{width:68px;height:68px}
+.dur .dial .dt{fill:none;stroke:var(--line);stroke-width:7}
+.dur .dial .da{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}
+.dur .dial text{font:700 18px var(--display);fill:var(--ink)}
+.dur .dtx{display:grid;gap:2px;min-width:0}
+.dur .dk{font:700 12px var(--body)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.dur .dtx b{font:700 36px/1 var(--display)!important;margin:0}
+.dur .dp{font-size:14px!important;font-weight:600;color:var(--ink)!important}
+.dur .dd{font-size:13px!important;color:var(--muted)}
+.dur .dck{position:absolute;top:10px;right:12px;font:700 12px var(--body);background:var(--gold);color:#1b2433;border-radius:999px;padding:4px 10px}
+#courses{grid-template-columns:1fr}
+
 .dur[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
 .course{border-top:4px solid var(--ink)}
 .course.b{border-top-color:var(--track)}
@@ -404,7 +416,7 @@ details[open] summary{margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font-weight:600;z-index:30;max-width:90vw}
 .filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
-@media(max-width:600px){.durs{gap:6px}.dur b{font-size:28px}.brand{font-size:19px}nav button{padding:8px 9px;font-size:14px}
+@media(max-width:600px){.durs{gap:10px}.dur{padding:12px 14px;gap:12px}.dur .dial{width:56px;height:56px}.brand{font-size:19px}nav button{padding:8px 9px;font-size:14px}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-weight:700}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -425,7 +437,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 25</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 28</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -959,7 +971,10 @@ function renderCarnet() {
   const FCF = [["repos", "Au repos, assis"], ["echauf", "Après l'échauffement"], ["leger", "Fin du test Luc Léger"]];
   $("#fcFields").innerHTML = FCF.map(([k, t]) => `<div class="field"><label class="lbl" for="fc-${k}">${t} (pulsations en ${unit})</label><input id="fc-${k}" type="number" inputmode="numeric" min="5" max="60" value="${c.fc[k] ? Math.round(c.fc[k] / (c.fcMode === 15 ? 4 : 6)) : ""}"><span class="note" id="fcb-${k}">${c.fc[k] ? c.fc[k] + " bpm" : ""}</span></div>`).join("");
   FCF.forEach(([k]) => $("#fc-" + k).addEventListener("input", e => { c.fc[k] = bpm(e.target.value, c.fcMode); $("#fcb-" + k).textContent = c.fc[k] ? c.fc[k] + " bpm" : ""; touch(); renderCarnetOut(); }));
-  $("#durs").innerHTML = DURS.map(d => `<button class="dur" data-d="${d}" aria-pressed="${c.chosen.includes(d)}"><b>${d} min</b><span>${S.settings.pct[d]} % VMA proposé</span></button>`).join("");
+  const DUR_TXT = { 3: ["Court et vif", "Au-dessus de la VMA : on apprend à ne pas partir trop vite."], 6: ["Long et régulier", "Autour de la VMA, proche du temps limite : on apprend à tenir."] };
+  $("#durs").innerHTML = DURS.map(d => { const on = c.chosen.includes(d), pct = courseOf(c, d).pct, tg = target(c, d), fr = Math.min(1, d / 6), R0 = 26, L0 = 2 * Math.PI * R0;
+    return `<button class="dur${on ? " on" : ""}" data-d="${d}" aria-pressed="${on}"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${R0}" class="dt"/><circle cx="32" cy="32" r="${R0}" class="da" stroke-dasharray="${(L0 * fr).toFixed(1)} ${L0.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle">${d}′</text></svg>
+      <span class="dtx"><span class="dk">${DUR_TXT[d][0]}</span><b>${d} min</b><span class="dp">${pct} % de VMA proposé${tg ? " · ≈ " + nf(tg.dist, 0) + " m pour vous" : ""}</span><span class="dd">${DUR_TXT[d][1]}</span></span>${on ? '<span class="dck">✓ Ma course</span>' : ""}</button>`; }).join("");
   $$("#durs .dur").forEach(b => b.addEventListener("click", () => {
     const d = +b.dataset.d; const i = c.chosen.indexOf(d);
     if (i >= 0) c.chosen.splice(i, 1); else c.chosen = [d];
