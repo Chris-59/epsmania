@@ -333,6 +333,11 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .miniClock .btn{min-height:38px;padding:6px 14px}
 .miniClock #mcGo.stop{background:#E0342B;border-color:#E0342B;color:#fff}
 @media (prefers-reduced-motion:reduce){.miniClock{animation:none}}
+.recap{margin-top:8px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#422006;border:2px solid #E8A400;display:grid;gap:2px;animation:kbPop .5s cubic-bezier(.2,1.6,.4,1)}
+.recap b{font:800 18px/1.1 var(--display)}
+.recap span{font-size:14px;font-weight:600}
+.recap small{font-size:12.5px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.recap{animation:none}}
 /* cartes illustrées et animation de pioche */
 .kimg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 rgba(10,20,40,.35)) drop-shadow(0 10px 14px rgba(10,20,40,.22))}
 .cards{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr))!important;align-items:center}
@@ -420,7 +425,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 17</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 18</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -582,7 +587,7 @@ details[open] summary{margin-bottom:8px}
     <div class="row" style="justify-content:space-between"><h2>Les équipes : tours et passages au refuge</h2><button class="btn ghost sm" id="rfZero">Nouvelle manche (remise à zéro)</button></div>
     <p class="note">Avant le départ : VMA et passages prévus pour chaque coureur, l'application calcule le contrat (vous pouvez le modifier). Pendant le jeu : un tour, un passage au refuge. Au bip final : touchez « ½ » si le coureur a dépassé la moitié du tour en cours.</p>
     <div class="teams" id="rfTeams"></div>
-    <div class="row" style="margin-top:12px"><button class="btn navy" id="rfSaveSess">Enregistrer la manche</button><span class="note" id="rfSaveMsg"></span></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="rfReveal">Fin de manche : voir les contrats</button><button class="btn navy" id="rfSaveSess">Enregistrer la manche</button><span class="note" id="rfSaveMsg"></span></div>
   </div>
   <div class="card">
     <h2>Quatre façons de gagner</h2>
@@ -1228,6 +1233,16 @@ function teamState(t) {
   const ct = runners.every(r => r.c != null) ? runners.reduce((a, r) => a + r.c, 0) : null, tot = runners.reduce((a, r) => a + r.done, 0);
   return { runners, ct, tot, ic: runners.filter(r => r.ok).length, ok: ct != null && tot > 0 && Math.abs(tot - ct) <= teamTol(pn.length) };
 }
+function mancheJetons(t, s) {
+  const st = rfSet(), k = S.counts[t.n] || {}, nr = (t.pn || []).length || t.m.length || st.size, L = S.sessions;
+  const prevS = S.rfSaved ? L[L.length - 2] : L[L.length - 1], prev = prevS && (prevS.res || []).find(x => x.n === t.n);
+  const items = [["contrat" + (s.ic > 1 ? "s" : "") + " individuel" + (s.ic > 1 ? "s" : "") + " tenu" + (s.ic > 1 ? "s" : ""), s.ic], ["contrat d'équipe", s.ok ? 2 : 0], ["mieux que la manche précédente", prev && s.tot * st.tour > prev.dist ? 2 : 0], ["refuge sobre", s.tot > 0 && (k.ref || 0) <= nr ? 1 : 0]];
+  return { items, total: items.reduce((a, x) => a + x[1], 0) };
+}
+function recapHTML(t, s) {
+  const m = mancheJetons(t, s), got = m.items.filter(x => x[1] > 0);
+  return `<div class="recap"><b>Jetons de cette manche : ${m.total}</b><span>${got.length ? got.map(x => "+" + x[1] + " " + x[0]).join(" · ") : "aucun jeton cette fois"}</span><small>${S.rfSaved ? "✓ Ajoutés au niveau de l'équipe." : "Ils s'ajoutent quand vous touchez « Enregistrer la manche »."}</small></div>`;
+}
 function teamExtra(t, i) {
   if ((t.pn || []).length) return "";
   const k = tk(t);
@@ -1296,7 +1311,7 @@ function rfTickTimers() {
 setInterval(rfTickTimers, 250);
 function rfSet() { const size = num($("#rfSize").value) || 4; return { dur: num($("#rfDur").value) || 12, pl: rfCap(size), size, tour: num($("#rfTour").value) || S.settings.tour }; }
 function renderRefuge() {
-  if (!rf || !rf.run) $("#rfClock").textContent = mmss(rfSet().dur * 60);
+  if (!rf || !rf.run) $("#rfClock").textContent = S.rfDone ? "Fini" : mmss(rfSet().dur * 60);
   $("#rfPlaces").innerHTML = Array.from({ length: rfSet().pl }, () => "<i></i>").join("");
   $("#rfTeams").innerHTML = S.teams.length ? S.teams.map((t, i) => {
     const k = S.counts[t.n] || { tours: 0, ref: 0 };
@@ -1304,12 +1319,12 @@ function renderRefuge() {
     const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
     const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
     const extra = teamExtra(t, i); const lim = 2 * (pn.length || mem.length || rfSet().size);
-    const J = teamJetons(t), LV = levelOf(J.total), TS = teamState(t);
+    const J = teamJetons(t), LV = levelOf(J.total), TS = teamState(t), DONE = !!S.rfDone;
     return `<div class="team lv-${LV.n}"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : (pn.length || mem.length) + " coureurs"}</span></h3>${lvStrip(J, LV, t, i)}
       <label class="lbl" for="pn${i}">Prénoms des coureurs (séparés par des virgules)</label><input class="pn" id="pn${i}" data-t="${i}" type="text" value="${esc(pn.join(", "))}" placeholder="Léa, Tom, Sana, Hugo" autocomplete="off">
       ${mem.length ? `<p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ")}</p>` : ""}
-      ${pn.length ? `<div class="tot${TS.ok ? " ok" : ""}"><b>${nf(TS.tot, 1)}</b><span>tours pour l'équipe · ${nf(TS.tot * rfSet().tour, 0)} m<br><small>${TS.ct != null ? "contrat d'équipe : <strong>" + nf(TS.ct, 1) + " tours</strong> (tenu à " + nf(teamTol(pn.length), 1) + " tour près)" + (TS.ok ? " ✓ tenu" : TS.tot ? " · écart " + (TS.tot - TS.ct > 0 ? "+" : "") + nf(TS.tot - TS.ct, 1) : "") : "contrat d'équipe : complétez la VMA de chaque coureur"}</small></span></div>` : `<div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>`}
-      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}${TS.runners[j].ok ? " cok" : ""}"><div class="ppn"><strong>${esc(n)}</strong> <em class="tmb" data-tm='${esc(JSON.stringify([t.n, n]))}'></em><span class="cst">${TS.runners[j].c != null ? nf(TS.runners[j].done, 1) + " / " + nf(TS.runners[j].c, 1) + " tours" + (TS.runners[j].ok ? " ✓" : "") : "contrat à calculer"}</span></div><div class="ctr"><label>VMA <input class="cv" data-t="${i}" data-j="${j}" type="number" min="5" max="25" step="0.5" inputmode="decimal" value="${ciOf(t, n).v ?? ""}"> km/h</label><label>Refuge prévu <select class="cp" data-t="${i}" data-j="${j}">${[0, 1, 2].map(v => `<option value="${v}"${ciOf(t, n).p === v ? " selected" : ""}>${v}</option>`).join("")}</select></label><label>Contrat <input class="cc" data-t="${i}" data-j="${j}" type="number" min="0" max="60" step="0.5" inputmode="decimal" value="${ciOf(t, n).c ?? ""}" placeholder="${autoContract(ciOf(t, n)) ?? "—"}"> tours</label></div><div class="pcs"><div class="pc t"><span class="lb">🏃 Tours</span><button data-t="${i}" data-j="${j}" data-k="tp" data-s="-1" aria-label="Retirer un tour de ${esc(n)}">−</button><b>${tp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="tp" data-s="1" aria-label="Ajouter un tour à ${esc(n)}">+</button><button class="half" data-t="${i}" data-j="${j}" data-k="hf" aria-pressed="${!!(k.hf || {})[n]}" aria-label="Demi-tour au bip final pour ${esc(n)}">+ ½ tour (bip final)</button></div><div class="pc r"><span class="lb">🏠 Refuge</span><button data-t="${i}" data-j="${j}" data-k="pp" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="pp" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div></div></div>`).join("")}</div><div class="note" style="text-align:center;margin-top:6px">passages au refuge pour l'équipe : <b>${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, "#"]))}'></em></b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
+      ${pn.length ? `<div class="tot${DONE && TS.ok ? " ok" : ""}"><b>${nf(TS.tot, 1)}</b><span>tours pour l'équipe · ${nf(TS.tot * rfSet().tour, 0)} m<br><small>${TS.ct != null ? "contrat d'équipe : <strong>" + nf(TS.ct, 1) + " tours</strong> (tenu à " + nf(teamTol(pn.length), 1) + " tour près)" + (DONE ? (TS.ok ? " ✓ tenu" : TS.tot ? " · écart " + (TS.tot - TS.ct > 0 ? "+" : "") + nf(TS.tot - TS.ct, 1) : "") : "") : "contrat d'équipe : complétez la VMA de chaque coureur"}</small></span></div>${DONE ? recapHTML(t, TS) : ""}` : `<div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>`}
+      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}${DONE && TS.runners[j].ok ? " cok" : ""}"><div class="ppn"><strong>${esc(n)}</strong> <em class="tmb" data-tm='${esc(JSON.stringify([t.n, n]))}'></em><span class="cst">${TS.runners[j].c != null ? nf(TS.runners[j].done, 1) + " / " + nf(TS.runners[j].c, 1) + " tours" + (DONE ? (TS.runners[j].ok ? " ✓ tenu" : " · écart " + (TS.runners[j].done - TS.runners[j].c > 0 ? "+" : "") + nf(TS.runners[j].done - TS.runners[j].c, 1)) : "") : "contrat à calculer"}</span></div><div class="ctr"><label>VMA <input class="cv" data-t="${i}" data-j="${j}" type="number" min="5" max="25" step="0.5" inputmode="decimal" value="${ciOf(t, n).v ?? ""}"> km/h</label><label>Refuge prévu <select class="cp" data-t="${i}" data-j="${j}">${[0, 1, 2].map(v => `<option value="${v}"${ciOf(t, n).p === v ? " selected" : ""}>${v}</option>`).join("")}</select></label><label>Contrat <input class="cc" data-t="${i}" data-j="${j}" type="number" min="0" max="60" step="0.5" inputmode="decimal" value="${ciOf(t, n).c ?? ""}" placeholder="${autoContract(ciOf(t, n)) ?? "—"}"> tours</label></div><div class="pcs"><div class="pc t"><span class="lb">🏃 Tours</span><button data-t="${i}" data-j="${j}" data-k="tp" data-s="-1" aria-label="Retirer un tour de ${esc(n)}">−</button><b>${tp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="tp" data-s="1" aria-label="Ajouter un tour à ${esc(n)}">+</button><button class="half" data-t="${i}" data-j="${j}" data-k="hf" aria-pressed="${!!(k.hf || {})[n]}" aria-label="Demi-tour au bip final pour ${esc(n)}">+ ½ tour (bip final)</button></div><div class="pc r"><span class="lb">🏠 Refuge</span><button data-t="${i}" data-j="${j}" data-k="pp" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="pp" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div></div></div>`).join("")}</div><div class="note" style="text-align:center;margin-top:6px">passages au refuge pour l'équipe : <b>${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, "#"]))}'></em></b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
   }).join("") : '<p class="note">Aucune équipe pour l\'instant : touchez « Ajouter une équipe », puis saisissez les prénoms des coureurs que vous observez.</p>';
   $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); if (b.dataset.k === "ref" && +b.dataset.s > 0 && !rfStartTimer(t.n, "#", rfSet().size)) return; k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
   $$("#rfTeams .pn").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; t.pn = inp.value.split(/[,;]/).map(x => x.trim()).filter((x, j, a) => x && a.indexOf(x) === j); save(); renderRefuge(); }));
@@ -1319,20 +1334,23 @@ function renderRefuge() {
     if (el.classList.contains("cv")) o.v = v; else if (el.classList.contains("cp")) o.p = +el.value; else o.c = v; save(); renderRefuge(); }));
   $$("#rfTeams .famPick button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; t.fam = b.dataset.f; save(); renderRefuge(); }));
   $$("#rfTeams .ct").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = inp.value === "" ? null : num(inp.value); save(); renderRefuge(); }));
+  $("#rfReveal").hidden = !!S.rfDone; $("#rfSaveSess").disabled = !!S.rfSaved;
   renderPodium(); renderHist(); checkLevels();
 }
 $("#rfPl").addEventListener("input", renderRefuge); $("#rfPct").value = S.settings.rpct || 80; $("#rfPct").addEventListener("change", () => { S.settings.rpct = num($("#rfPct").value) || 80; save(); renderRefuge(); }); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge); $("#rfSize").addEventListener("input", renderRefuge);
 $("#rfAddTeam").addEventListener("click", () => { let n = S.teams.length + 1; while (S.teams.some(x => x.n === "Équipe " + n)) n++; S.teams.push({ n: "Équipe " + n, m: [], pn: [], fam: FAM_KEYS[S.teams.length % 3] }); save(); renderRefuge(); });
-$("#rfStart").addEventListener("click", () => { audio(); keepAwake(true); rf = { t0: performance.now(), dur: rfSet().dur * 60, nextMin: 60, run: true, min: 1, cur: null }; beep(1320, 0.4); $("#rfStart").disabled = true; $("#rfStop").disabled = false; renderTurn(); rfTick(); });
+$("#rfStart").addEventListener("click", () => { S.rfDone = false; S.rfSaved = false; save(); audio(); keepAwake(true); rf = { t0: performance.now(), dur: rfSet().dur * 60, nextMin: 60, run: true, min: 1, cur: null }; beep(1320, 0.4); $("#rfStart").disabled = true; $("#rfStop").disabled = false; renderTurn(); rfTick(); });
 $("#rfStop").addEventListener("click", () => rfEnd(false));
 function rfTick() { if (!rf || !rf.run) return; const e = (performance.now() - rf.t0) / 1000; while (e >= rf.nextMin && rf.nextMin < rf.dur) { beep(660, 0.25); rf.nextMin += 60; rf.min++; rf.cur = null; renderTurn(); } $("#rfClock").textContent = mmss(rf.dur - e); if (e >= rf.dur) { rfEnd(true); return; } rf.raf = requestAnimationFrame(rfTick); }
-function rfEnd(nat) { if (!rf) return; rf.run = false; cancelAnimationFrame(rf.raf); keepAwake(false); if (nat) { beep(1320, 0.8); $("#rfClock").textContent = "Fini"; } $("#rfStart").disabled = false; $("#rfStop").disabled = true; renderTurn(); }
-$("#rfZero").addEventListener("click", () => { S.counts = {}; const old = S.tk; S.tk = {}; Object.keys(old).forEach(n => { S.tk[n] = { adj: old[n].adj || 0, hand: [], played: [], ct: null }; }); if (rf) rf.cur = null; save(); renderRefuge(); });
+function rfEnd(nat) { if (!rf) return; S.rfDone = true; save(); setTimeout(renderRefuge, 0); rf.run = false; cancelAnimationFrame(rf.raf); keepAwake(false); if (nat) { beep(1320, 0.8); $("#rfClock").textContent = "Fini"; } $("#rfStart").disabled = false; $("#rfStop").disabled = true; renderTurn(); }
+$("#rfReveal").addEventListener("click", () => { S.rfDone = true; save(); renderRefuge(); });
+$("#rfZero").addEventListener("click", () => { S.counts = {}; S.rfDone = false; S.rfSaved = false; $("#rfSaveMsg").textContent = ""; const old = S.tk; S.tk = {}; Object.keys(old).forEach(n => { S.tk[n] = { adj: old[n].adj || 0, hand: [], played: [], ct: null }; }); if (rf) rf.cur = null; save(); renderRefuge(); });
 $("#rfSaveSess").addEventListener("click", () => {
   if (!S.teams.length) return; const st = rfSet();
   const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }, s = teamState(t); return { n: t.n, tours: s.tot, ref: k.ref || 0, dist: s.tot * st.tour, ct: s.ct, ic: s.ic, ctOk: s.ok, nr: (Array.isArray(t.pn) && t.pn.length) || t.m.length || st.size }; });
   if (!res.some(r => r.tours)) { $("#rfSaveMsg").textContent = "Aucun tour compté."; return; }
-  S.sessions.push({ d: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }), pl: st.pl, dur: st.dur, res }); save(); $("#rfSaveMsg").textContent = "Manche enregistrée."; renderRefuge();
+  if (S.rfSaved) { $("#rfSaveMsg").textContent = "Cette manche est déjà enregistrée. Touchez « Nouvelle manche » pour la suivante."; return; }
+  S.sessions.push({ d: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }), pl: st.pl, dur: st.dur, res }); S.rfDone = true; S.rfSaved = true; save(); $("#rfSaveMsg").textContent = "Manche enregistrée : jetons ajoutés."; renderRefuge();
 });
 function renderPodium() {
   const st = rfSet(); const now = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }, s = teamState(t); return { n: t.n, dist: s.tot * st.tour, ref: k.ref || 0, tours: s.tot, ct: s.ct, tol: teamTol((t.pn || []).length) }; }).filter(r => r.tours);
@@ -1341,11 +1359,11 @@ function renderPodium() {
   const last = S.sessions.length ? S.sessions[S.sessions.length - 1].res : [];
   const prog = now.map(r => { const p = last.find(x => x.n === r.n); return { ...r, g: p ? r.dist - p.dist : null }; }).filter(r => r.g != null).sort((a, b) => b.g - a.g)[0];
   const eco = [...now].sort((a, b) => a.ref - b.ref || b.dist - a.dist)[0];
-  const ctr = now.filter(r => r.ct != null).map(r => ({ ...r, e: Math.abs(r.tours - r.ct) })).sort((a, b) => a.e - b.e || b.dist - a.dist)[0];
+  const ctr = !S.rfDone ? null : now.filter(r => r.ct != null).map(r => ({ ...r, e: Math.abs(r.tours - r.ct) })).sort((a, b) => a.e - b.e || b.dist - a.dist)[0];
   $("#rfPod").innerHTML = `<div class="pod"><span class="lbl">Plus grande distance</span><b>${esc(best.n)}</b><span class="note">${nf(best.dist, 0)} m cumulés</span></div>
     <div class="pod"><span class="lbl">Mieux que la dernière fois</span><b>${prog ? esc(prog.n) : "—"}</b><span class="note">${prog ? (prog.g >= 0 ? "+" : "") + nf(prog.g, 0) + " m par rapport à la manche précédente" : "Enregistrez une première manche pour comparer."}</span></div>
     <div class="pod"><span class="lbl">Moins de refuge</span><b>${esc(eco.n)}</b><span class="note">${eco.ref} passage${eco.ref > 1 ? "s" : ""} · ${nf(eco.dist, 0)} m</span></div>
-    <div class="pod"><span class="lbl">Contrat d'équipe</span><b>${ctr ? esc(ctr.n) : "—"}</b><span class="note">${ctr ? (ctr.e <= ctr.tol ? "Contrat d'équipe tenu" : "Écart de " + nf(ctr.e, 1) + " tours") + " : " + nf(ctr.tours, 1) + " tours faits pour " + nf(ctr.ct, 1) + " prévus" : "Complétez la VMA de chaque coureur pour calculer les contrats."}</span></div>`;
+    <div class="pod"><span class="lbl">Contrat d'équipe</span><b>${ctr ? esc(ctr.n) : "—"}</b><span class="note">${ctr ? (ctr.e <= ctr.tol ? "Contrat d'équipe tenu" : "Écart de " + nf(ctr.e, 1) + " tours") + " : " + nf(ctr.tours, 1) + " tours faits pour " + nf(ctr.ct, 1) + " prévus" : !S.rfDone ? "Résultat au bip final." : "Complétez la VMA de chaque coureur pour calculer les contrats."}</span></div>`;
 }
 function renderHist() {
   if (!S.sessions.length) { $("#rfHist").innerHTML = '<p class="note">Aucune manche enregistrée.</p>'; return; }
