@@ -425,7 +425,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 18</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 25</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -532,7 +532,7 @@ details[open] summary{margin-bottom:8px}
     <div class="card">
       <div class="clock" id="lvClock">0:00</div>
       <div class="status" id="lvStatus">Prêt</div>
-      <div class="row" style="justify-content:center;margin:14px 0"><button class="btn gold" id="lvStart">Départ</button><button class="btn" id="lvStop" disabled>Arrêter</button><button class="btn ghost" id="lvUndo" disabled>Annuler le dernier plot</button></div>
+      <div class="row" style="justify-content:center;margin:14px 0"><button class="btn gold" id="lvStart">Départ</button><button class="btn" id="lvStop" disabled>Arrêter</button><button class="btn ghost" id="lvUndo" disabled>Annuler le dernier plot</button><button class="btn ghost" id="lvReset" disabled>Remettre à zéro</button></div>
       <button class="tap" id="lvTap" disabled>Plot !</button>
       <div class="kv" id="lvLive"></div>
       <div class="row" id="lvSave" hidden><button class="btn navy" id="lvSaveBtn">Enregistrer ce résultat dans le carnet</button><span class="note" id="lvSaveMsg"></span><button class="btn gold sm" id="lvToCarnet" hidden>Voir mon graphique de régularité</button></div>
@@ -1146,7 +1146,7 @@ $("#lvStart").addEventListener("click", () => {
   const d = +$("#lvCourse").value; const tg = target(S.me, d); if (!tg) return;
   audio(); keepAwake(true);
   lv = { d, tg, t0: performance.now(), taps: [], run: true, done: false, nextBeep: tg.perPlot, nextMin: 60 };
-  beep(1320, 0.35); $("#lvStop").disabled = false; $("#lvTap").disabled = false; $("#lvUndo").disabled = false; $("#lvStart").disabled = true; $("#lvSave").hidden = true; $("#lvCourse").disabled = true;
+  beep(1320, 0.35); $("#lvStop").disabled = false; $("#lvTap").disabled = false; $("#lvUndo").disabled = false; $("#lvReset").disabled = false; $("#lvStart").disabled = true; $("#lvSave").hidden = true; $("#lvCourse").disabled = true;
   lvTick();
 });
 function lvElapsed() { return (performance.now() - lv.t0) / 1000; }
@@ -1175,6 +1175,13 @@ function lvEnd(natural) {
   $("#lvSave").hidden = !lv.taps.length; $("#lvSaveMsg").textContent = lv.taps.length ? lv.taps.length + " plots, à corriger dans le carnet si le coureur a dépassé un plot (+ 0,5)." : "";
 }
 $("#lvStop").addEventListener("click", () => lv && lvEnd(false));
+$("#lvReset").addEventListener("click", () => {
+  if (!lv) return; if (lv.run && !confirm("La course est en cours. Tout remettre à zéro ?")) return;
+  cancelAnimationFrame(lv.raf); keepAwake(false); lv = null;
+  $("#lvStatus").className = "status"; $("#lvStatus").textContent = "Prêt"; $("#lvLive").innerHTML = ""; $("#lvSave").hidden = true; $("#lvSaveMsg").textContent = ""; $("#lvToCarnet").hidden = true;
+  $("#lvStop").disabled = true; $("#lvTap").disabled = true; $("#lvUndo").disabled = true; $("#lvReset").disabled = true; $("#lvCourse").disabled = false;
+  renderLvInfo(); toast("Chrono remis à zéro.");
+});
 $("#lvTap").addEventListener("click", () => { if (!lv || !lv.run) return; lv.taps.push(lvElapsed()); beep(1100, 0.05, 0, 0.2); lvLive(); });
 $("#lvUndo").addEventListener("click", () => { if (lv && lv.taps.length) { lv.taps.pop(); lv.run ? lvLive() : null; $("#lvSaveMsg").textContent = lv.taps.length + " plots."; } });
 $("#lvToCarnet").addEventListener("click", () => { show("carnet"); const d = lv ? lv.d : null; const el = d && $("#rg-" + d); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
