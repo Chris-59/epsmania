@@ -146,6 +146,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .cnt{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;margin-top:8px}
 .cnt b{text-align:center;font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
 .cnt button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--sunk);font:700 20px var(--body);color:var(--ink);cursor:pointer}
+.over{color:var(--bad,#c0392b);font-weight:700}
 .places{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .places i{width:34px;height:34px;border-radius:50%;border:3px solid var(--gold);display:block}
 .chip{display:inline-block;border-radius:999px;padding:3px 10px;font:700 12px var(--body);border:2px solid var(--ink);margin:2px 4px 2px 0}
@@ -221,7 +222,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 29 novembre 2026, 15 h 20</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 20 h 55</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -355,14 +356,14 @@ details[open] summary{margin-bottom:8px}
 <section id="p-refuge" class="grid" hidden>
   <div>
     <h1>Le jeu du refuge</h1>
-    <p class="lead">Par équipes de quatre, tout le monde court pendant 9 minutes. À la fin d'un tour, on peut entrer se reposer dans la zone refuge, mais elle n'accueille que deux personnes à la fois : tant qu'elle est pleine, les autres continuent de courir. On additionne les tours de toute l'équipe. Avant le départ, chaque équipe annonce son contrat : le nombre de tours qu'elle pense réaliser.</p>
+    <p class="lead">Par équipes de quatre ou cinq, tout le monde court pendant 12 minutes. À la fin d'un tour, on peut entrer se reposer dans la zone refuge, mais au départ elle n'accueille qu'une seule personne à la fois : tant qu'elle est pleine, les autres continuent de courir. Le formateur peut l'ouvrir à deux personnes, voire jusqu'à quatre pour une équipe de cinq. Règles : on quitte le refuge au bout de 30 secondes au plus, et chacun peut y entrer deux fois au maximum. On additionne les tours de toute l'équipe. Avant le départ, chaque équipe annonce son contrat : le nombre de tours qu'elle pense réaliser.</p>
   </div>
   <div class="grid g2">
     <div class="card">
       <h2>Réglages de la manche</h2>
       <div class="fields">
-        <div class="field"><label class="lbl" for="rfDur">Durée (min)</label><input id="rfDur" type="number" min="3" max="20" value="9"></div>
-        <div class="field"><label class="lbl" for="rfPl">Places au refuge</label><input id="rfPl" type="number" min="1" max="3" value="2"></div>
+        <div class="field"><label class="lbl" for="rfDur">Durée (min)</label><input id="rfDur" type="number" min="3" max="20" value="12"></div>
+        <div class="field"><label class="lbl" for="rfPl">Places au refuge (1 au départ, 4 au plus pour une équipe de 5)</label><input id="rfPl" type="number" min="1" max="4" value="1"></div>
         <div class="field"><label class="lbl" for="rfSize">Coureurs par équipe</label><input id="rfSize" type="number" min="3" max="6" value="4"></div>
         <div class="field"><label class="lbl" for="rfTour">Longueur du tour (m)</label><input id="rfTour" type="number" min="20" max="400" value="250"></div>
       </div>
@@ -372,10 +373,10 @@ details[open] summary{margin-bottom:8px}
       </div>
     </div>
     <div class="card">
-      <div class="clock" id="rfClock" style="font-size:clamp(56px,14vw,110px)">9:00</div>
+      <div class="clock" id="rfClock" style="font-size:clamp(56px,14vw,110px)">12:00</div>
       <div class="places" id="rfPlaces" aria-label="Places au refuge"></div>
       <div class="row" style="justify-content:center"><button class="btn gold" id="rfStart">Départ</button><button class="btn" id="rfStop" disabled>Arrêter</button></div>
-      <p class="note" style="text-align:center" id="rfMinOut">Un bip à chaque minute, un long bip à la fin. Le bip de la minute donne la main à l'équipe suivante pour les cartes.</p>
+      <p class="note" style="text-align:center" id="rfMinOut">Un bip à chaque minute, un long bip à la fin. Rappel : 30 secondes au refuge au plus, et deux passages au maximum par personne. Le bip de la minute donne la main à l'équipe suivante pour les cartes.</p>
     </div>
   </div>
   <div class="card" id="rfCardsBox">
@@ -1068,7 +1069,7 @@ function renderTurn() {
 }
 
 
-function rfSet() { return { dur: num($("#rfDur").value) || 9, pl: num($("#rfPl").value) || 2, size: num($("#rfSize").value) || 4, tour: num($("#rfTour").value) || S.settings.tour }; }
+function rfSet() { const size = num($("#rfSize").value) || 4; return { dur: num($("#rfDur").value) || 12, pl: Math.max(1, Math.min(num($("#rfPl").value) || 1, size - 1)), size, tour: num($("#rfTour").value) || S.settings.tour }; }
 function renderRefuge() {
   if (!rf || !rf.run) $("#rfClock").textContent = mmss(rfSet().dur * 60);
   $("#rfPlaces").innerHTML = Array.from({ length: rfSet().pl }, () => "<i></i>").join("");
@@ -1076,11 +1077,11 @@ function renderRefuge() {
     const k = S.counts[t.n] || { tours: 0, ref: 0 };
     const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
     const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
-    const extra = teamExtra(t, i);
+    const extra = teamExtra(t, i); const lim = 2 * (mem.length || rfSet().size);
     return `<div class="team"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : mem.length + " coureurs"}</span></h3>
       <p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ") || "Équipe sans nom"}</p>
       <div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>
-      <div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div><div class="note" style="text-align:center">passages au refuge</div>${extra}</div>`;
+      <div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref}</b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div><div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}</div>`;
   }).join("") : '<p class="note">Formez les équipes à partir de la liste importée dans l\'espace formateur, ou ajoutez des équipes anonymes.</p><button class="btn" id="rfAnon">Créer 6 équipes anonymes</button>';
   $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
   const an = $("#rfAnon"); if (an) an.addEventListener("click", () => { S.teams = Array.from({ length: 6 }, (_, i) => ({ n: "Équipe " + (i + 1), m: [] })); save(); renderRefuge(); });
@@ -1091,7 +1092,7 @@ function renderRefuge() {
   renderPodium(); renderHist(); renderTurn();
 }
 $("#rfNoCards").addEventListener("change", e => { S.noCards = e.target.checked; save(); renderRefuge(); });
-$("#rfPl").addEventListener("input", renderRefuge); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge);
+$("#rfPl").addEventListener("input", renderRefuge); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge); $("#rfSize").addEventListener("input", renderRefuge);
 $("#rfMake").addEventListener("click", () => {
   const size = rfSet().size; const people = S.roster.map(r => ({ id: r.id, v: S.students[r.id] ? vma(S.students[r.id]) : null }));
   if (!people.length) { toast("Importez d'abord la liste des étudiants."); return; }
