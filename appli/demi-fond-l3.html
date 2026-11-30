@@ -325,6 +325,14 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .ladder .rung .rf{gap:6px;margin:6px 0 4px}
 .evo .medw{filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
 @media (prefers-reduced-motion:reduce){.medw.l3 .med,.medw.l5 .med{animation:none}}
+.miniClock{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 14px 8px;border-top:1px solid rgba(255,255,255,.12);background:var(--band);animation:mcIn .2s ease-out}
+.miniClock[hidden]{display:none}
+@keyframes mcIn{from{opacity:0;transform:translateY(-6px)}}
+.miniClock .mcl{font:600 13px var(--body);color:var(--band-muted);text-transform:uppercase;letter-spacing:.06em}
+.miniClock b{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--gold);min-width:3.2ch;text-align:center}
+.miniClock .btn{min-height:38px;padding:6px 14px}
+.miniClock #mcGo.stop{background:#E0342B;border-color:#E0342B;color:#fff}
+@media (prefers-reduced-motion:reduce){.miniClock{animation:none}}
 /* cartes illustrées et animation de pioche */
 .kimg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 rgba(10,20,40,.35)) drop-shadow(0 10px 14px rgba(10,20,40,.22))}
 .cards{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr))!important;align-items:center}
@@ -408,10 +416,11 @@ details[open] summary{margin-bottom:8px}
       <button role="tab" data-tab="formateur" aria-selected="false">Formateur</button>
     </nav>
   </div>
+  <div class="miniClock" id="miniClock" hidden aria-live="off"><span class="mcl" id="mcLbl">Refuge</span><b id="mcTime">12:00</b><button class="btn gold sm" id="mcTap" hidden>Plot !</button><button class="btn sm" id="mcGo" hidden>Départ</button></div>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 03</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 10</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -1612,6 +1621,37 @@ $("#lockIn").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock
 $("#relock").addEventListener("click", () => { setUnlocked(false); editing = null; show("carnet"); toast("Espace formateur verrouillé."); });
 
 S.roster = (S.roster || []).filter(r => !(isHeaderName(r.nom) && !(S.students && S.students[r.id])));
+/* ---------- chrono toujours visible (bandeau sous le menu quand le grand chrono sort de l'écran) ---------- */
+(function () {
+  const box = $("#miniClock"), tm = $("#mcTime"), lb = $("#mcLbl"), go = $("#mcGo"), tap = $("#mcTap"), hd = document.querySelector("header");
+  const vis = el => el && el.offsetParent !== null;
+  function target() {
+    const tab = (document.querySelector('nav [aria-selected="true"]') || {}).dataset?.tab;
+    if (tab === "refuge") return { el: $("#rfClock"), start: $("#rfStart"), stop: $("#rfStop"), lbl: "Refuge" };
+    if (tab === "chrono") {
+      if (vis($("#lvClock"))) return { el: $("#lvClock"), start: $("#lvStart"), stop: $("#lvStop"), tap: $("#lvTap"), lbl: "Lièvre" };
+      if (vis($("#lgClock"))) return { el: $("#lgClock"), start: $("#lgStart"), stop: $("#lgStop"), lbl: "Bande" };
+    }
+    return null;
+  }
+  let cur = null;
+  function tick() {
+    const T = target(); cur = T;
+    if (!T || !vis(T.el)) { box.hidden = true; return; }
+    const hb = hd.getBoundingClientRect().bottom - (box.hidden ? 0 : box.offsetHeight), r = T.el.getBoundingClientRect();
+    const out = r.bottom < hb + 4 || r.top > innerHeight;
+    box.hidden = !out; if (!out) return;
+    lb.textContent = T.lbl; tm.textContent = T.el.textContent;
+    const running = T.stop && !T.stop.disabled;
+    if (running) { go.hidden = false; go.textContent = "Arrêter"; go.classList.add("stop"); }
+    else if (T.start && !T.start.disabled) { go.hidden = false; go.textContent = "Départ"; go.classList.remove("stop"); }
+    else go.hidden = true;
+    tap.hidden = !(T.tap && !T.tap.disabled && running);
+  }
+  go.addEventListener("click", () => { if (!cur) return; const b = cur.stop && !cur.stop.disabled ? cur.stop : cur.start; if (b && !b.disabled) b.click(); tick(); });
+  tap.addEventListener("click", () => { if (cur && cur.tap && !cur.tap.disabled) cur.tap.click(); });
+  setInterval(tick, 250); addEventListener("scroll", tick, { passive: true });
+})();
 /* ---------- démarrage ---------- */
 function fromHash() {
   const h = decodeURIComponent(location.hash || "");
