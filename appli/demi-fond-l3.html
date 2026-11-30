@@ -297,6 +297,17 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--sunk)}
 .lvBox .lvLv{font:800 19px/1.2 var(--display)}
 .lvBox{width:min(100%,400px)}
 @media (prefers-reduced-motion:reduce){.mimg.lvl3,.mimg.lvl5{animation:none}.evo .evoNew{opacity:1;transform:none}.evo .evoOld{display:none}}
+.ctr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.ctr label{display:inline-flex;align-items:center;gap:4px;margin:0;font-size:13px;color:var(--muted)}
+.ctr input,.ctr select{width:64px;min-height:34px;padding:2px 6px;font-size:15px}
+.ctr select{width:54px}
+.cst{margin-left:auto;font:700 13px var(--body);color:var(--muted);white-space:nowrap}
+.pp.cok{border-color:#16A34A;box-shadow:inset 0 0 0 1.5px #16A34A}
+.pp.cok .cst{color:#16A34A}
+.pc .half{grid-column:1/4;min-height:32px;font-size:12px!important;font-weight:600!important;background:transparent!important;color:#3b82f6!important;border:1.5px dashed #3b82f6!important}
+.pc .half[aria-pressed="true"]{background:#3b82f6!important;color:#fff!important;border-style:solid!important}
+.tot.ok{background:#DCFCE7;color:#14532D}
+.tot small strong{font-weight:800}
 /* cartes illustrées et animation de pioche */
 .kimg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 rgba(10,20,40,.35)) drop-shadow(0 10px 14px rgba(10,20,40,.22))}
 .cards{grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr))!important;align-items:center}
@@ -373,7 +384,7 @@ details[open] summary{margin-bottom:8px}
   <div class="hw">
     <div class="brand">Course en durée <b>L3</b><small>Exploration du demi-fond et de la course en durée · UE 506.2 · FDE Perpignan</small></div>
     <nav role="tablist" aria-label="Rubriques">
-      <button role="tab" data-tab="carnet" aria-selected="true">Mon carnet<span class="kbadge" id="kBadge" hidden></span></button>
+      <button role="tab" data-tab="carnet" aria-selected="true">Mon carnet</button>
       <button role="tab" data-tab="chrono" aria-selected="false">Chrono</button>
       <button role="tab" data-tab="refuge" aria-selected="false">Refuge</button>
       <button role="tab" data-tab="cartes" aria-selected="false">Défi</button>
@@ -383,7 +394,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 48</p>
+<p class="majtop">Mise à jour : 30 novembre 2026, 21 h 54</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -468,11 +479,6 @@ details[open] summary{margin-bottom:8px}
       </div>
     </div>
   </div>
-  <div class="card" id="myCardsBox">
-    <h2>Mes cartes <span class="pill" id="myCardsN">0</span></h2>
-    <p class="note" style="margin-top:0">Chaque carte piochée sur ce téléphone (onglet Refuge ou onglet Cartes) s'ajoute ici. Touchez × pour la retirer.</p>
-    <div class="myk" id="myCards"></div>
-  </div>
 </section>
 
 <!-- ============ CHRONO ============ -->
@@ -522,7 +528,7 @@ details[open] summary{margin-bottom:8px}
 <section id="p-refuge" class="grid" hidden>
   <div>
     <h1>Le jeu du refuge</h1>
-    <p class="lead">Par équipes de quatre ou cinq, tout le monde court pendant 12 minutes. À la fin d'un tour, on peut entrer se reposer dans la zone refuge, mais au départ elle n'accueille qu'une seule personne à la fois : tant qu'elle est pleine, les autres continuent de courir. Le formateur peut l'ouvrir à deux personnes, voire jusqu'à quatre pour une équipe de cinq. Règles : on quitte le refuge au bout de 30 secondes au plus, et chacun peut y entrer deux fois au maximum. On additionne les tours de toute l'équipe. Avant le départ, chaque équipe annonce son contrat : le nombre de tours qu'elle pense réaliser.</p>
+    <p class="lead">Par équipes de quatre ou cinq, tout le monde court pendant 12 minutes. À la fin d'un tour, on peut se reposer au refuge : une place pour une équipe de quatre, deux pour une équipe de cinq, 30 secondes au plus, deux passages au maximum par coureur. Avant le départ, chaque coureur calcule son contrat (VMA, allure, passages prévus) ; le contrat d'équipe est la somme des contrats. On gagne en courant juste, pas en courant vite.</p>
   </div>
   <div class="grid g2">
     <div class="card">
@@ -532,6 +538,7 @@ details[open] summary{margin-bottom:8px}
         <div class="field"><label class="lbl" for="rfPl">Places au refuge (automatique : 1 pour 4 coureurs, 2 pour 5)</label><input id="rfPl" type="number" value="1" disabled></div>
         <div class="field"><label class="lbl" for="rfSize">Coureurs par équipe</label><input id="rfSize" type="number" min="3" max="6" value="4"></div>
         <div class="field"><label class="lbl" for="rfTour">Longueur du tour (m)</label><input id="rfTour" type="number" min="20" max="400" value="250"></div>
+        <div class="field"><label class="lbl" for="rfPct">Allure du contrat (% de VMA)</label><input id="rfPct" type="number" min="60" max="100" step="5" value="80"></div>
       </div>
       <div class="row" style="margin-top:12px">
         <button class="btn navy" id="rfAddTeam">Ajouter une équipe</button>
@@ -542,22 +549,12 @@ details[open] summary{margin-bottom:8px}
       <div class="clock" id="rfClock" style="font-size:clamp(56px,14vw,110px)">12:00</div>
       <div class="places" id="rfPlaces" aria-label="Places au refuge"></div>
       <div class="row" style="justify-content:center"><button class="btn gold" id="rfStart">Départ</button><button class="btn" id="rfStop" disabled>Arrêter</button></div>
-      <p class="note" style="text-align:center" id="rfMinOut">Un bip à chaque minute, un long bip à la fin. Rappel : 30 secondes au refuge au plus, et deux passages au maximum par personne. Le bip de la minute donne la main à l'équipe suivante pour les cartes.</p>
-    </div>
-  </div>
-  <div class="card" id="rfCardsBox">
-    <div class="row" style="justify-content:space-between"><h2>Les cartes de la manche</h2><label class="row note" style="gap:6px"><input type="checkbox" id="rfNoCards" style="width:22px;min-height:22px"> manche de référence, sans cartes</label></div>
-    <div id="rfCardsBody">
-    <p class="note" style="margin-top:0">Un contrat tenu en course rapporte une carte à l'équipe, deux au plus. On tire avant le départ, dans les blocs ci-dessous, et on pose les cartes face visible. Au bip de chaque minute, une seule équipe joue une carte, à tour de rôle ; la dernière minute, aucune. L'effet dure une minute : plot bleu sur le refuge pour un bonus, plot rouge sur le refuge de l'équipe visée pour un malus.</p>
-    <div class="grid g2">
-      <div class="turn" id="rfTurn"></div>
-      <div class="drawbox"><div class="drawn" id="rfDrawn"><div class="kard back"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div></div><p class="note" style="text-align:center;margin-top:8px" id="rfDrawnWho">La carte tirée ou jouée apparaît ici.</p></div>
-    </div>
+      <p class="note" style="text-align:center" id="rfMinOut">Un bip à chaque minute, un long bip à la fin. Rappel : 30 secondes au refuge au plus, et deux passages au maximum par personne.</p>
     </div>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h2>Les équipes : tours et passages au refuge</h2><button class="btn ghost sm" id="rfZero">Nouvelle manche (remise à zéro)</button></div>
-    <p class="note">Comptez pendant le jeu avec les boutons, ou à la fin avec des jetons : un jeton par tour, une pince à linge par passage au refuge.</p>
+    <p class="note">Avant le départ : VMA et passages prévus pour chaque coureur, l'application calcule le contrat (vous pouvez le modifier). Pendant le jeu : un tour, un passage au refuge. Au bip final : touchez « ½ » si le coureur a dépassé la moitié du tour en cours.</p>
     <div class="teams" id="rfTeams"></div>
     <div class="row" style="margin-top:12px"><button class="btn navy" id="rfSaveSess">Enregistrer la manche</button><span class="note" id="rfSaveMsg"></span></div>
   </div>
@@ -586,8 +583,8 @@ details[open] summary{margin-bottom:8px}
     <div class="card">
       <h2>Gagner des jetons</h2>
       <ul class="jrules">
-        <li><span class="jn">+1</span><span>par <b>contrat individuel tenu</b> en course (moins de 50 m d'écart au projet).</span></li>
-        <li><span class="jn">+2</span><span>par <b>contrat d'équipe tenu</b> à un tour près, à chaque manche enregistrée.</span></li>
+        <li><span class="jn">+1</span><span>par <b>contrat individuel tenu</b> sur le 12 minutes, à un demi-tour près.</span></li>
+        <li><span class="jn">+2</span><span>par <b>contrat d'équipe tenu</b> : la somme des contrats, à un tour près (un tour et demi pour une équipe de cinq).</span></li>
         <li><span class="jn">+2</span><span>quand l'équipe fait <b>mieux que la manche précédente</b> (plus de distance).</span></li>
         <li><span class="jn">+1</span><span>pour un <b>refuge sobre</b> : au plus un passage par coureur dans la manche.</span></li>
       </ul>
@@ -597,28 +594,6 @@ details[open] summary{margin-bottom:8px}
       <h2>Les cinq niveaux</h2>
       <div class="ladder" id="dLadder"></div>
     </div>
-  </div>
-  <div>
-    <h1 style="margin-top:8px">Cartes bonus et malus</h1>
-    <p class="lead">Les cartes récompensent la régularité : chaque contrat tenu en course (moins de 50 m d'écart) rapporte une carte à l'équipe du coureur, deux cartes au plus par équipe. Principe repris des cartes de Lucie Dal (TAP &amp; EPS), cartes inventées pour ce TD.</p>
-  </div>
-  <div class="grid g2">
-    <div class="card">
-      <h2>La règle sur la piste</h2>
-      <ol style="margin:0 0 12px;padding-left:20px;line-height:1.5">
-        <li>Les cartes se tirent avant la manche, dans l'onglet Refuge, et se posent face visible près du refuge de l'équipe.</li>
-        <li>Au bip de chaque minute, une seule équipe, à tour de rôle, peut jouer une carte. La dernière minute, aucune carte.</li>
-        <li>L'effet dure une minute au plus : plot bleu sur le refuge pour un bonus, plot rouge sur le refuge de l'équipe visée pour un malus.</li>
-        <li>Bouclier et Miroir se gardent en main : ils répondent à un malus.</li>
-        <li>Une carte vise une équipe, jamais une personne. Un maître des cartes veille à l'application de la règle.</li>
-      </ol>
-      <button class="btn gold" id="kdFree">Piocher une carte</button>
-    </div>
-    <div class="card drawbox"><div class="drawn" id="kdDrawn"><div class="kard back"><div class="face"><span class="q">?</span><span class="bt">Demi-fond L3</span></div></div></div><p class="note" style="text-align:center;margin-top:10px">La carte piochée se retourne ici, puis rejoint votre carnet.</p></div>
-  </div>
-  <div class="card">
-    <h2>Les huit cartes</h2>
-    <div class="cards" id="kdAll"></div>
   </div>
 </section>
 
@@ -960,7 +935,7 @@ function renderCarnet() {
     c.chosen.sort((a, b) => a - b); touch(); renderCarnet();
   }));
   $("#dursMsg").textContent = c.chosen.length ? "Course choisie : " + c.chosen[0] + " min. Vous pouvez en changer." : "Choisissez une durée : 3 ou 6 minutes.";
-  renderCourses(); renderCarnetOut(); renderMyCards(); renderBadge();
+  renderCourses(); renderCarnetOut();
 }
 function renderCourses() {
   const c = cur();
@@ -1213,13 +1188,24 @@ function teamSuggest(t) {
   t.m.forEach(id => { const c = S.students[id], v = c && vma(c); if (v) { m += v * pct / 100 / 3.6 * st.dur * 60; n++; } });
   return n ? Math.round(m * (t.m.length / n) / st.tour) : null;
 }
+/* contrats sur le jeu du refuge : contrat individuel calculé, contrat d'équipe = somme */
+function rfPctV() { return S.settings.rpct || 80; }
+function ciOf(t, n) { t.ci = t.ci || {}; return t.ci[n] || (t.ci[n] = { v: null, p: 2, c: null }); }
+function autoContract(o) { if (!o.v) return null; const st = rfSet(); return Math.floor(o.v * rfPctV() / 100 * 1000 / 60 * (st.dur - 0.5 * o.p) / st.tour * 2) / 2; }
+function runnerContract(t, n) { const o = ciOf(t, n); return o.c != null ? o.c : autoContract(o); }
+function teamTol(nb) { return nb >= 5 ? 1.5 : 1; }
+function teamState(t) {
+  const k = S.counts[t.n] || {}, pn = Array.isArray(t.pn) ? t.pn : [];
+  if (!pn.length) { const ct = tk(t).ct ?? null, tot = k.tours || 0; return { runners: [], ct, tot, ic: 0, ok: ct != null && tot > 0 && Math.abs(tot - ct) <= 1 }; }
+  const tp = k.tp || {}, hf = k.hf || {};
+  const runners = pn.map(n => { const c = runnerContract(t, n), done = (tp[n] || 0) + (hf[n] ? 0.5 : 0); return { n, c, done, ok: c != null && done > 0 && Math.abs(done - c) <= 0.5 }; });
+  const ct = runners.every(r => r.c != null) ? runners.reduce((a, r) => a + r.c, 0) : null, tot = runners.reduce((a, r) => a + r.done, 0);
+  return { runners, ct, tot, ic: runners.filter(r => r.ok).length, ok: ct != null && tot > 0 && Math.abs(tot - ct) <= teamTol(pn.length) };
+}
 function teamExtra(t, i) {
-  const k = tk(t), ent = teamEntitled(t), dr = teamDrawn(t), sug = teamSuggest(t), tc = teamContrats(t);
-  const chips = [...k.hand.map(id => [id, 0]), ...k.played.map(id => [id, 1])].map(([id, d]) => { const c = CARDS.find(x => x.id === id); return c ? `<span class="chip ${c.type}${d ? " done" : ""}">${esc(c.t)}</span>` : ""; }).join("");
-  return `<div class="tsep"><label class="lbl" for="ct${i}">Contrat d'équipe (tours)</label>
-    <div class="row" style="gap:8px"><input id="ct${i}" class="ct" data-t="${i}" type="number" min="0" max="99" inputmode="numeric" value="${k.ct == null ? "" : k.ct}" style="max-width:90px"><span class="note">${sug != null ? "repère : " + sug + " tours si personne ne s'arrête" : ""}</span></div></div>
-    <div class="cnt"><button class="adjb" data-t="${i}" data-s="-1" aria-label="Retirer un contrat">−</button><b>${tc}</b><button class="adjb" data-t="${i}" data-s="1" aria-label="Ajouter un contrat">+</button></div><div class="note" style="text-align:center">contrats individuels tenus · 1 jeton chacun${S.noCards ? "" : " · cartes " + dr + " / " + ent}</div>
-    ${S.noCards ? "" : `<button class="btn gold sm draw" data-t="${i}" ${dr >= ent ? "disabled" : ""} style="width:100%;margin-top:8px">Tirer une carte</button><div style="margin-top:6px">${chips}</div>`}`;
+  if ((t.pn || []).length) return "";
+  const k = tk(t);
+  return `<div class="tsep"><label class="lbl" for="ct${i}">Contrat d'équipe (tours)</label><input id="ct${i}" class="ct" data-t="${i}" type="number" min="0" max="199" step="0.5" inputmode="decimal" value="${k.ct == null ? "" : k.ct}" style="max-width:110px"><p class="note" style="margin:4px 0 0">Saisissez les prénoms pour que l'application calcule les contrats.</p></div>`;
 }
 function playCard(id) {
   const t = S.teams[(rf.min - 1) % S.teams.length], k = tk(t), i = k.hand.indexOf(id); if (i < 0) return;
@@ -1292,26 +1278,24 @@ function renderRefuge() {
     const mem = t.m.map(id => S.roster.find(r => r.id === id)).filter(Boolean);
     const vm = mem.map(r => S.students[r.id] && vma(S.students[r.id])).filter(Boolean);
     const extra = teamExtra(t, i); const lim = 2 * (pn.length || mem.length || rfSet().size);
-    const J = teamJetons(t), LV = levelOf(J.total);
+    const J = teamJetons(t), LV = levelOf(J.total), TS = teamState(t);
     return `<div class="team lv-${LV.n}"><h3><span>${esc(t.n)}</span><span class="pill">${vm.length ? "VMA moy. " + nf(vm.reduce((a, b) => a + b, 0) / vm.length, 1) : (pn.length || mem.length) + " coureurs"}</span></h3>${lvStrip(J, LV, t, i)}
       <label class="lbl" for="pn${i}">Prénoms des coureurs (séparés par des virgules)</label><input class="pn" id="pn${i}" data-t="${i}" type="text" value="${esc(pn.join(", "))}" placeholder="Léa, Tom, Sana, Hugo" autocomplete="off">
       ${mem.length ? `<p class="note" style="margin:4px 0">${mem.map(r => esc(r.nom)).join(" · ")}</p>` : ""}
-      ${pn.length ? `<div class="tot"><b>${k.tours}</b><span>tours pour l'équipe · ${nf(k.tours * rfSet().tour, 0)} m<br><small>somme des tours de chaque coureur, en direct</small></span></div>` : `<div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>`}
-      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}"><div class="ppn"><strong>${esc(n)}</strong> <em class="tmb" data-tm='${esc(JSON.stringify([t.n, n]))}'></em></div><div class="pcs"><div class="pc t"><span class="lb">🏃 Tours</span><button data-t="${i}" data-j="${j}" data-k="tp" data-s="-1" aria-label="Retirer un tour de ${esc(n)}">−</button><b>${tp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="tp" data-s="1" aria-label="Ajouter un tour à ${esc(n)}">+</button></div><div class="pc r"><span class="lb">🏠 Refuge</span><button data-t="${i}" data-j="${j}" data-k="pp" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="pp" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div></div></div>`).join("")}</div><div class="note" style="text-align:center;margin-top:6px">passages au refuge pour l'équipe : <b>${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, "#"]))}'></em></b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
+      ${pn.length ? `<div class="tot${TS.ok ? " ok" : ""}"><b>${nf(TS.tot, 1)}</b><span>tours pour l'équipe · ${nf(TS.tot * rfSet().tour, 0)} m<br><small>${TS.ct != null ? "contrat d'équipe : <strong>" + nf(TS.ct, 1) + " tours</strong> (tenu à " + nf(teamTol(pn.length), 1) + " tour près)" + (TS.ok ? " ✓ tenu" : TS.tot ? " · écart " + (TS.tot - TS.ct > 0 ? "+" : "") + nf(TS.tot - TS.ct, 1) : "") : "contrat d'équipe : complétez la VMA de chaque coureur"}</small></span></div>` : `<div class="cnt"><button data-t="${i}" data-k="tours" data-s="-1" aria-label="Retirer un tour">−</button><b>${k.tours}</b><button data-t="${i}" data-k="tours" data-s="1" aria-label="Ajouter un tour">+</button></div><div class="note" style="text-align:center">tours · ${nf(k.tours * rfSet().tour, 0)} m</div>`}
+      ${pn.length ? `<div class="pps">${pn.map((n, j) => `<div class="pp${(pp[n] || 0) >= 2 ? " full" : ""}${TS.runners[j].ok ? " cok" : ""}"><div class="ppn"><strong>${esc(n)}</strong> <em class="tmb" data-tm='${esc(JSON.stringify([t.n, n]))}'></em><span class="cst">${TS.runners[j].c != null ? nf(TS.runners[j].done, 1) + " / " + nf(TS.runners[j].c, 1) + " tours" + (TS.runners[j].ok ? " ✓" : "") : "contrat à calculer"}</span></div><div class="ctr"><label>VMA <input class="cv" data-t="${i}" data-j="${j}" type="number" min="5" max="25" step="0.5" inputmode="decimal" value="${ciOf(t, n).v ?? ""}"> km/h</label><label>Refuge prévu <select class="cp" data-t="${i}" data-j="${j}">${[0, 1, 2].map(v => `<option value="${v}"${ciOf(t, n).p === v ? " selected" : ""}>${v}</option>`).join("")}</select></label><label>Contrat <input class="cc" data-t="${i}" data-j="${j}" type="number" min="0" max="60" step="0.5" inputmode="decimal" value="${ciOf(t, n).c ?? ""}" placeholder="${autoContract(ciOf(t, n)) ?? "—"}"> tours</label></div><div class="pcs"><div class="pc t"><span class="lb">🏃 Tours</span><button data-t="${i}" data-j="${j}" data-k="tp" data-s="-1" aria-label="Retirer un tour de ${esc(n)}">−</button><b>${tp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="tp" data-s="1" aria-label="Ajouter un tour à ${esc(n)}">+</button><button class="half" data-t="${i}" data-j="${j}" data-k="hf" aria-pressed="${!!(k.hf || {})[n]}" aria-label="Demi-tour au bip final pour ${esc(n)}">+ ½ tour (bip final)</button></div><div class="pc r"><span class="lb">🏠 Refuge</span><button data-t="${i}" data-j="${j}" data-k="pp" data-s="-1" aria-label="Retirer un passage de ${esc(n)}">−</button><b>${pp[n] || 0}</b><button data-t="${i}" data-j="${j}" data-k="pp" data-s="1" aria-label="Ajouter un passage à ${esc(n)}">+</button></div></div></div>`).join("")}</div><div class="note" style="text-align:center;margin-top:6px">passages au refuge pour l'équipe : <b>${k.ref}</b></div>` : `<div class="cnt"><button data-t="${i}" data-k="ref" data-s="-1" aria-label="Retirer un passage">−</button><b>${k.ref} <em class="tmb" data-tm='${esc(JSON.stringify([t.n, "#"]))}'></em></b><button data-t="${i}" data-k="ref" data-s="1" aria-label="Ajouter un passage">+</button></div>`}<div class="note${k.ref > lim ? " over" : ""}" style="text-align:center">passages au refuge · maximum ${lim} (2 par coureur, 30 s au plus)${k.ref > lim ? " : dépassé" : ""}</div>${extra}<button class="btn ghost sm rmT" data-t="${i}" style="margin-top:8px">Retirer cette équipe</button></div>`;
   }).join("") : '<p class="note">Aucune équipe pour l\'instant : touchez « Ajouter une équipe », puis saisissez les prénoms des coureurs que vous observez.</p>';
   $$("#rfTeams .cnt button:not(.adjb)").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); if (b.dataset.k === "ref" && +b.dataset.s > 0 && !rfStartTimer(t.n, "#", rfSet().size)) return; k[b.dataset.k] = Math.max(0, k[b.dataset.k] + +b.dataset.s); save(); renderRefuge(); }));
   $$("#rfTeams .pn").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; t.pn = inp.value.split(/[,;]/).map(x => x.trim()).filter((x, j, a) => x && a.indexOf(x) === j); save(); renderRefuge(); }));
-  $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); if (b.dataset.k === "tp") { k.tp = k.tp || {}; k.tp[n] = Math.max(0, (k.tp[n] || 0) + +b.dataset.s); save(); renderRefuge(); return; } k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } if (+b.dataset.s > 0 && !rfStartTimer(t.n, n, t.pn.length || rfSet().size)) return; k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
+  $$("#rfTeams .pp button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], n = t.pn[+b.dataset.j]; const k = S.counts[t.n] || (S.counts[t.n] = { tours: 0, ref: 0 }); if (b.dataset.k === "tp") { k.tp = k.tp || {}; k.tp[n] = Math.max(0, (k.tp[n] || 0) + +b.dataset.s); save(); renderRefuge(); return; } if (b.dataset.k === "hf") { k.hf = k.hf || {}; k.hf[n] = !k.hf[n]; save(); renderRefuge(); return; } k.pp = k.pp || {}; const v = (k.pp[n] || 0) + +b.dataset.s; if (v > 2) { toast(n + " a déjà fait ses deux passages."); return; } if (+b.dataset.s > 0 && !rfStartTimer(t.n, n, t.pn.length || rfSet().size)) return; k.pp[n] = Math.max(0, v); save(); renderRefuge(); }));
   $$("#rfTeams .rmT").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; if (!confirm("Retirer " + t.n + " ?")) return; S.teams.splice(+b.dataset.t, 1); delete S.counts[t.n]; delete S.tk[t.n]; if (!S.teams.length) S.teams.push({ n: "Équipe 1", m: [], pn: [] }); save(); renderRefuge(); }));
+  $$("#rfTeams .cv, #rfTeams .cp, #rfTeams .cc").forEach(el => el.addEventListener("change", () => { const t = S.teams[+el.dataset.t], o = ciOf(t, t.pn[+el.dataset.j]); const v = el.value === "" ? null : num(el.value);
+    if (el.classList.contains("cv")) o.v = v; else if (el.classList.contains("cp")) o.p = +el.value; else o.c = v; save(); renderRefuge(); }));
   $$("#rfTeams .famPick button").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t]; t.fam = b.dataset.f; save(); renderRefuge(); }));
-  $$("#rfTeams .adjb").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); k.adj += +b.dataset.s; if (teamContrats(t) < 0) k.adj -= +b.dataset.s; save(); renderRefuge(); }));
-  $$("#rfTeams .ct").forEach(inp => inp.addEventListener("input", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = num(inp.value); save(); renderPodium(); }));
-  $$("#rfTeams .draw").forEach(b => b.addEventListener("click", () => { const t = S.teams[+b.dataset.t], k = tk(t); if (S.noCards || teamDrawn(t) >= teamEntitled(t)) return; const c = draw([...k.hand, ...k.played]); k.hand.push(c.id); save(); reveal(c, $("#rfDrawn"), { collect: true }); $("#rfDrawnWho").textContent = t.n + " pioche :"; renderRefuge(); }));
-  $("#rfNoCards").checked = !!S.noCards; $("#rfCardsBody").hidden = !!S.noCards; $("#rfCardsBox h2").textContent = S.noCards ? "Manche de référence : sans cartes" : "Les cartes de la manche";
-  renderPodium(); renderHist(); renderTurn(); checkLevels();
+  $$("#rfTeams .ct").forEach(inp => inp.addEventListener("change", () => { const t = S.teams[+inp.dataset.t]; tk(t).ct = inp.value === "" ? null : num(inp.value); save(); renderRefuge(); }));
+  renderPodium(); renderHist(); checkLevels();
 }
-$("#rfNoCards").addEventListener("change", e => { S.noCards = e.target.checked; save(); renderRefuge(); });
-$("#rfPl").addEventListener("input", renderRefuge); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge); $("#rfSize").addEventListener("input", renderRefuge);
+$("#rfPl").addEventListener("input", renderRefuge); $("#rfPct").value = S.settings.rpct || 80; $("#rfPct").addEventListener("change", () => { S.settings.rpct = num($("#rfPct").value) || 80; save(); renderRefuge(); }); $("#rfDur").addEventListener("input", renderRefuge); $("#rfTour").addEventListener("input", renderRefuge); $("#rfSize").addEventListener("input", renderRefuge);
 $("#rfAddTeam").addEventListener("click", () => { let n = S.teams.length + 1; while (S.teams.some(x => x.n === "Équipe " + n)) n++; S.teams.push({ n: "Équipe " + n, m: [], pn: [], fam: FAM_KEYS[S.teams.length % 3] }); save(); renderRefuge(); });
 $("#rfStart").addEventListener("click", () => { audio(); keepAwake(true); rf = { t0: performance.now(), dur: rfSet().dur * 60, nextMin: 60, run: true, min: 1, cur: null }; beep(1320, 0.4); $("#rfStart").disabled = true; $("#rfStop").disabled = false; renderTurn(); rfTick(); });
 $("#rfStop").addEventListener("click", () => rfEnd(false));
@@ -1320,12 +1304,12 @@ function rfEnd(nat) { if (!rf) return; rf.run = false; cancelAnimationFrame(rf.r
 $("#rfZero").addEventListener("click", () => { S.counts = {}; const old = S.tk; S.tk = {}; Object.keys(old).forEach(n => { S.tk[n] = { adj: old[n].adj || 0, hand: [], played: [], ct: null }; }); if (rf) rf.cur = null; save(); renderRefuge(); });
 $("#rfSaveSess").addEventListener("click", () => {
   if (!S.teams.length) return; const st = rfSet();
-  const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, tours: k.tours, ref: k.ref, dist: k.tours * st.tour, ct: (S.tk[t.n] || {}).ct ?? null, nr: (Array.isArray(t.pn) && t.pn.length) || t.m.length || st.size }; });
+  const res = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }, s = teamState(t); return { n: t.n, tours: s.tot, ref: k.ref || 0, dist: s.tot * st.tour, ct: s.ct, ic: s.ic, ctOk: s.ok, nr: (Array.isArray(t.pn) && t.pn.length) || t.m.length || st.size }; });
   if (!res.some(r => r.tours)) { $("#rfSaveMsg").textContent = "Aucun tour compté."; return; }
   S.sessions.push({ d: new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }), pl: st.pl, dur: st.dur, res }); save(); $("#rfSaveMsg").textContent = "Manche enregistrée."; renderRefuge();
 });
 function renderPodium() {
-  const st = rfSet(); const now = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }; return { n: t.n, dist: k.tours * st.tour, ref: k.ref, tours: k.tours, ct: (S.tk[t.n] || {}).ct ?? null }; }).filter(r => r.tours);
+  const st = rfSet(); const now = S.teams.map(t => { const k = S.counts[t.n] || { tours: 0, ref: 0 }, s = teamState(t); return { n: t.n, dist: s.tot * st.tour, ref: k.ref || 0, tours: s.tot, ct: s.ct, tol: teamTol((t.pn || []).length) }; }).filter(r => r.tours);
   if (!now.length) { $("#rfPod").innerHTML = '<p class="note" style="margin:0">Les vainqueurs apparaissent dès que des tours sont comptés.</p>'; return; }
   const best = [...now].sort((a, b) => b.dist - a.dist)[0];
   const last = S.sessions.length ? S.sessions[S.sessions.length - 1].res : [];
@@ -1335,7 +1319,7 @@ function renderPodium() {
   $("#rfPod").innerHTML = `<div class="pod"><span class="lbl">Plus grande distance</span><b>${esc(best.n)}</b><span class="note">${nf(best.dist, 0)} m cumulés</span></div>
     <div class="pod"><span class="lbl">Mieux que la dernière fois</span><b>${prog ? esc(prog.n) : "—"}</b><span class="note">${prog ? (prog.g >= 0 ? "+" : "") + nf(prog.g, 0) + " m par rapport à la manche précédente" : "Enregistrez une première manche pour comparer."}</span></div>
     <div class="pod"><span class="lbl">Moins de refuge</span><b>${esc(eco.n)}</b><span class="note">${eco.ref} passage${eco.ref > 1 ? "s" : ""} · ${nf(eco.dist, 0)} m</span></div>
-    <div class="pod"><span class="lbl">Contrat d'équipe</span><b>${ctr ? esc(ctr.n) : "—"}</b><span class="note">${ctr ? (ctr.e <= 1 ? "Contrat tenu à un tour près" : "Écart de " + ctr.e + " tours") + " : " + ctr.tours + " tours faits pour " + ctr.ct + " annoncés" : "Les équipes annoncent leur nombre de tours avant le départ."}</span></div>`;
+    <div class="pod"><span class="lbl">Contrat d'équipe</span><b>${ctr ? esc(ctr.n) : "—"}</b><span class="note">${ctr ? (ctr.e <= ctr.tol ? "Contrat d'équipe tenu" : "Écart de " + nf(ctr.e, 1) + " tours") + " : " + nf(ctr.tours, 1) + " tours faits pour " + nf(ctr.ct, 1) + " prévus" : "Complétez la VMA de chaque coureur pour calculer les contrats."}</span></div>`;
 }
 function renderHist() {
   if (!S.sessions.length) { $("#rfHist").innerHTML = '<p class="note">Aucune manche enregistrée.</p>'; return; }
@@ -1414,13 +1398,14 @@ function mascName(f, n) { return FAMS[f].n[n - 1]; }
 function mascImg(f, n, cls = "") { const F = FAMS[f]; return `<img class="mimg ${cls}" src="${MIMG}${f}-${n}.webp" width="${F.w[n - 1]}" height="${F.h[n - 1]}" alt="Mascotte ${esc(F.n[n - 1])}, niveau ${n}">`; }
 function levelOf(j) { let L = LEVELS[0]; LEVELS.forEach(x => { if (j >= x.min) L = x; }); return L; }
 function teamJetons(t) {
-  const ci = teamContrats(t), size = rfSet().size; let ce = 0, pr = 0, rf = 0, prev = null;
+  const size = rfSet().size; let ci = 0, ce = 0, pr = 0, rf = 0, prev = null;
   S.sessions.forEach(s => { const r = (s.res || []).find(x => x.n === t.n); if (!r || !r.tours) return;
-    if (r.ct != null && Math.abs(r.tours - r.ct) <= 1) ce += 2;
+    ci += r.ic || 0;
+    if (r.ctOk != null ? r.ctOk : (r.ct != null && Math.abs(r.tours - r.ct) <= 1)) ce += 2;
     if (prev && r.dist > prev.dist) pr += 2;
     if (r.ref <= (r.nr || size)) rf += 1;
     prev = r; });
-  return { total: ci + ce + pr + rf, det: [["Contrats individuels tenus", ci], ["Contrats d'équipe tenus", ce], ["Mieux que la manche précédente", pr], ["Refuge sobre", rf]] };
+  return { total: ci + ce + pr + rf, det: [["Contrats individuels tenus (12 min)", ci], ["Contrats d'équipe tenus", ce], ["Mieux que la manche précédente", pr], ["Refuge sobre", rf]] };
 }
 function lvBadge(L, big) { return `<span class="lvb l${L.n}${big ? " big" : ""}" aria-hidden="true">${L.e}</span>`; }
 function lvStrip(J, L, t, i) {
@@ -1459,9 +1444,9 @@ function renderDefi() {
   $("#dLadder").innerHTML = LEVELS.slice().reverse().map(L => { const who = rows.filter(r => r.L.n === L.n).map(r => r.t.n); const nx = LEVELS[L.n]; return `<div class="rung">${lvBadge(L)}<div><b>Niveau ${L.n} · ${L.t}</b><span class="rf">${FAM_KEYS.map(k => mascImg(k, L.n)).join("")}</span><span>${nx ? L.min + " à " + (nx.min - 1) + " jetons" : L.min + " jetons et plus"} · ${esc(L.r)}</span>${who.length ? `<span class="who">${esc(who.join(", "))}</span>` : ""}</div></div>`; }).join("");
   checkLevels();
 }
-function renderCartes() { renderDefi(); $("#kdAll").innerHTML = CARDS.map(k => cardHTML(k)).join(""); }
+function renderCartes() { renderDefi(); }
 function draw(taken = []) { const pool = CARDS.filter(k => !taken.includes(k.id)); const p = pool.length ? pool : CARDS; return p[Math.floor(Math.random() * p.length)]; }
-$("#kdFree").addEventListener("click", () => { reveal(draw(), $("#kdDrawn"), { collect: true }); });
+
 
 /* ---------- FORMATEUR ---------- */
 const HEAD_WORDS = new Set(["nom", "noms", "prenom", "prenoms", "adresse", "de", "courriel", "email", "mail", "e", "groupe", "groupes", "etudiant", "etudiants", "name", "first", "last", "student", "classe", "numero", "identifiant"]);
