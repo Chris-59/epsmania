@@ -419,6 +419,15 @@ details[open] summary{margin-bottom:8px}
 @media(max-width:600px){.durs{gap:10px}.dur{padding:12px 14px;gap:12px}.dur .dial{width:56px;height:56px}.brand{font-size:19px}nav button{padding:8px 9px;font-size:14px}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-weight:700}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.syn h3{margin:18px 0 8px;font-size:18px}.syn h3:first-of-type{margin-top:6px}
+.syn table{font-size:14px}.syn td:first-child{white-space:nowrap}.syn .scroll{margin:4px 0 6px}
+.stk{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--sunk);min-width:120px}
+.stk span{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.syn ul.note{padding-left:18px;margin:4px 0}.syn ul.note li{margin:3px 0}
+.synhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.synhead select{min-height:38px;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -437,7 +446,7 @@ details[open] summary{margin-bottom:8px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 30 novembre 2026, 22 h 36</p>
+<p class="majtop">Mise à jour : 1er décembre 2026, 15 h 00</p>
 <!-- ============ CARNET ============ -->
 <section id="p-carnet" class="grid">
   <div>
@@ -737,6 +746,12 @@ details[open] summary{margin-bottom:8px}
       <div id="contractRows"></div>
       <p class="note">Un écart positif : on a couru plus que prévu ; négatif : moins. L'écart moyen dit si le projet était bien calibré pour la durée.</p>
     </div>
+  </div>
+  <div class="card syn">
+    <div class="synhead"><h2>Synthèse détaillée de la séance</h2>
+      <div class="row"><select id="synG" aria-label="Groupe analysé"></select><button class="btn sm" id="synCopy">Copier la synthèse</button></div></div>
+    <p class="note" style="margin-top:4px">Calculée à partir des carnets reçus et des manches du refuge enregistrées sur ce navigateur. Touchez un nom dans le tableau de la classe pour corriger un carnet.</p>
+    <div id="synBody"></div>
   </div>
   <p class="maj">Christophe Honthaas · FDE Perpignan · EPS Mania</p>
 </section>
@@ -1572,11 +1587,15 @@ $("#photos").addEventListener("change", e => { scanFiles([...e.target.files]); e
 $("#wipe").addEventListener("click", () => $("#wipeConfirm").hidden = false);
 $("#wipeNo").addEventListener("click", () => $("#wipeConfirm").hidden = true);
 $("#wipeYes").addEventListener("click", () => { S.roster = []; S.students = {}; S.teams = [{ n: "Équipe 1", m: [], pn: [] }]; S.sessions = []; S.counts = {}; S.lv = {}; save(); $("#wipeConfirm").hidden = true; renderFormateur(); });
+const DEMO_X = { "Martin Léa": "Partie trop vite, j'ai dû ralentir au 3e tour.", "Leroy Tom": "Les bips du lièvre m'ont aidé à tenir l'allure.", "Petit Noah": "Dur dans la tête à partir de la 2e minute." };
+const DEMO_TR = { "Martin Léa": -14, "Durand Hugo": 2, "Benali Inès": 0, "Leroy Tom": -4, "Garcia Emma": 7, "Petit Noah": -9 };
 $("#demo").addEventListener("click", () => {
   const demo = [["Martin Léa", 1, 9, 172, [6, 9], [100, 85], [25, 30.5], [3, 2, 2], [4, 3, 4]], ["Durand Hugo", 1, 11, 188, [3, 9], [115, 90], [14, 32], [4, 4, 3], [3, 3, 2]], ["Benali Inès", 2, 7.5, 180, [6, 9], [95, 85], [20, 30], [3, 3, 3], [3, 2, 3]], ["Leroy Tom", 2, 12, 195, [3, 9], [120, 85], [15.5, 36], [5, 4, 4], [3, 3, 2]], ["Garcia Emma", 3, 8, 176, [6, 9], [100, 80], [21, 28], [3, 3, 2], [2, 3, 2]], ["Petit Noah", 3, 10, 185, [3, 6], [110, 100], [14.5, 25], [3, 3, 3], [3, 4, 4]]];
   demo.forEach(([nom, g, pal, fcl, ds, pcts, plots, r1, r2]) => {
     const c = blankCarnet(); c.nom = nom; c.g = String(g); c.age = 21; c.leger = pal; c.fc = { repos: 66, echauf: 120, leger: fcl }; c.chosen = ds.slice(0, 1);
-    ds.slice(0, 1).forEach((d, i) => { const sc = 50 / S.settings.plot; const r = r1; c.co[d] = { pct: pcts[i], plots: Math.round(plots[i] * sc * 2) / 2, fc: Math.round(fcl * 0.93), c: r[0], m: r[1], p: r[2], x: "" }; });
+    ds.slice(0, 1).forEach((d, i) => { const sc = 50 / S.settings.plot; const r = r1; c.co[d] = { pct: pcts[i], plots: Math.round(plots[i] * sc * 2) / 2, fc: Math.round(fcl * 0.93), c: r[0], m: r[1], p: r[2], x: DEMO_X[nom] || "" };
+      const co = c.co[d], n = Math.floor(co.plots), tr = DEMO_TR[nom] || 0, base = d * 60 / co.plots; let t = 0; co.sd = S.settings.plot; co.sp = [];
+      for (let k = 0; k < n; k++) { const f = 1 + tr / 100 * (k / Math.max(1, n - 1) - 0.5) * -1; t += base * f * (1 + (Math.sin(k * 2.7 + nom.length) * 0.09)); co.sp.push(Math.round(t * 10) / 10); } });
     c.t = Date.now(); const k = findKey(nom); if (k) S.students[k] = c; else { const id = "s" + Math.random().toString(36).slice(2, 9); S.roster.push({ id, nom, g: String(g) }); S.students[id] = c; }
   });
   save(); renderFormateur(); toast("Exemple fictif chargé (six étudiants).");
@@ -1611,7 +1630,133 @@ function renderFormateur() {
   const maxAbs = Math.max(100, ...DURS.map(d => { const rs = got.map(x => result(x.c, d)).filter(Boolean); return rs.length ? Math.abs(rs.reduce((s, r) => s + r.ecart, 0) / rs.length) : 0; }));
   $("#contractRows").innerHTML = DURS.map(d => { const rs = got.map(x => result(x.c, d)).filter(r => r && r.ecart != null); if (!rs.length) return `<p class="note"><b>${d} min</b> · aucune course saisie</p>`; const m = rs.reduce((s, r) => s + r.ecart, 0) / rs.length, ok = rs.filter(r => r.contract).length; const w = Math.min(50, Math.abs(m) / maxAbs * 50);
     return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>${d} min</b><span class="note">${rs.length} course${rs.length > 1 ? "s" : ""} · ${ok} contrat${ok > 1 ? "s" : ""} tenu${ok > 1 ? "s" : ""} · écart moyen ${sgn(m)} m</span></div><div style="position:relative;height:16px;background:var(--sunk);border-radius:8px;margin-top:4px"><div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--muted)"></div><div style="position:absolute;top:2px;bottom:2px;border-radius:6px;background:${m >= 0 ? "var(--track)" : "var(--blue)"};${m >= 0 ? "left:50%" : "right:50%"};width:${w}%"></div></div></div>`; }).join("");
+  renderSynth();
 }
+/* ---------- synthèse détaillée (onglet formateur) ---------- */
+const synRender = { txt: "" };
+const avgOf = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function cvTxtOf(cv) { return cv < 5 ? "très régulier" : cv < 10 ? "régulier" : cv < 18 ? "assez irrégulier" : "irrégulier"; }
+function trendOf(R) { const dv = (R.last / R.first - 1) * 100; return { dv, k: dv < -5 ? "ralentit" : dv > 5 ? "accélère" : "stable" }; }
+function synRows() {
+  const g = S.settings.synG || "";
+  return S.roster.map(r => ({ r, c: S.students[r.id] })).filter(x => !g || String((x.c && x.c.g) || x.r.g || "") === g);
+}
+function renderSynth() {
+  const box = $("#synBody"); if (!box) return;
+  const groups = [...new Set(S.roster.map(r => String((S.students[r.id] && S.students[r.id].g) || r.g || "")).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  if (S.settings.synG && !groups.includes(S.settings.synG)) S.settings.synG = "";
+  $("#synG").innerHTML = `<option value="">Toute la classe</option>` + groups.map(g => `<option value="${esc(g)}"${g === S.settings.synG ? " selected" : ""}>Groupe ${esc(g)}</option>`).join("");
+  const rows = synRows(), got = rows.filter(x => x.c), T = [];
+  const nomOf = x => x.c.nom || x.r.nom;
+  if (!got.length) { box.innerHTML = '<p class="note">Aucun carnet reçu pour l\'instant. Chargez l\'exemple fictif pour voir à quoi ressemble la synthèse.</p>'; synRender.txt = ""; return; }
+  const runs = got.flatMap(x => x.c.chosen.map(d => ({ x, d, co: courseOf(x.c, d), r: result(x.c, d), R: regulData(x.c, d) })));
+  const done = runs.filter(o => o.r && o.r.ecart != null);
+  let h = "";
+
+  /* 1 · Vue d'ensemble */
+  const vm = got.map(x => vma(x.c)).filter(Boolean), ok = done.filter(o => o.r.contract).length;
+  const by = d => runs.filter(o => o.d === d).length;
+  h += `<h3>1 · Vue d'ensemble</h3><div class="kv">
+    <div><b>${got.length} / ${rows.length}</b><span>carnets reçus</span></div>
+    <div><b>${done.length}</b><span>course${done.length > 1 ? "s" : ""} saisie${done.length > 1 ? "s" : ""} (${by(3)} en 3 min, ${by(6)} en 6 min)</span></div>
+    <div><b>${vm.length ? nf(avgOf(vm), 1) : "—"}</b><span>VMA moyenne estimée${vm.length > 1 ? " (" + nf(Math.min(...vm), 1) + " à " + nf(Math.max(...vm), 1) + " km/h)" : " (km/h)"}</span></div>
+    <div><b>${done.length ? nf(ok / done.length * 100, 0) + " %" : "—"}</b><span>contrats tenus (${ok} sur ${done.length})</span></div>
+    <div><b>${done.length ? nf(avgOf(done.map(o => Math.abs(o.r.ecart))), 0) + " m" : "—"}</b><span>écart moyen au projet, en valeur absolue</span></div>
+    <div><b>${done.length ? nf(avgOf(done.map(o => o.r.pts || 0)), 1) + " / 3" : "—"}</b><span>points de contrat par course</span></div></div>`;
+  T.push("SYNTHÈSE DEMI-FOND L3" + (S.settings.synG ? " · groupe " + S.settings.synG : ""), "", "1. Vue d'ensemble",
+    `- Carnets reçus : ${got.length} / ${rows.length} ; courses saisies : ${done.length} (${by(3)} en 3 min, ${by(6)} en 6 min)`,
+    `- VMA moyenne estimée : ${vm.length ? nf(avgOf(vm), 1) + " km/h" + (vm.length > 1 ? " (de " + nf(Math.min(...vm), 1) + " à " + nf(Math.max(...vm), 1) + ")" : "") : "—"}`,
+    `- Contrats tenus : ${ok} sur ${done.length}${done.length ? " (" + nf(ok / done.length * 100, 0) + " %)" : ""} ; écart moyen absolu : ${done.length ? nf(avgOf(done.map(o => Math.abs(o.r.ecart))), 0) + " m" : "—"}`, "");
+
+  /* 2 · Calibrage des projets */
+  h += `<h3>2 · Le calibrage des projets</h3><div class="leg"><span><i style="background:var(--blue)"></i>moins loin que prévu (au-delà de − 50 m)</span><span><i style="background:var(--gold)"></i>contrat tenu (± 50 m)</span><span><i style="background:var(--track)"></i>plus loin que prévu (au-delà de + 50 m)</span></div>
+    <div class="scroll"><table><thead><tr><th>Durée</th><th class="n">Courses</th><th>Répartition</th><th class="n">Moins loin</th><th class="n">Tenus</th><th class="n">Plus loin</th><th class="n">Écart moyen</th><th class="n">% VMA visé → tenu</th></tr></thead><tbody>`;
+  T.push("2. Le calibrage des projets");
+  const piste = [];
+  DURS.forEach(d => {
+    const L = done.filter(o => o.d === d); if (!L.length) { h += `<tr><td><b>${d} min</b></td><td class="n">0</td><td colspan="6" class="note">aucune course saisie</td></tr>`; return; }
+    const lo = L.filter(o => o.r.ecart < -50).length, hi = L.filter(o => o.r.ecart > 50).length, mid = L.length - lo - hi;
+    const pv = avgOf(L.map(o => o.co.pct)), pr = avgOf(L.map(o => o.r.pctReal).filter(v => v != null)), em = avgOf(L.map(o => o.r.ecart));
+    const w = n => n / L.length * 100;
+    h += `<tr><td><b>${d} min</b></td><td class="n">${L.length}</td><td><div class="stk"><span style="width:${w(lo)}%;background:var(--blue)"></span><span style="width:${w(mid)}%;background:var(--gold)"></span><span style="width:${w(hi)}%;background:var(--track)"></span></div></td><td class="n">${lo}</td><td class="n">${mid}</td><td class="n">${hi}</td><td class="n">${sgn(em)} m</td><td class="n">${nf(pv, 0)} % → ${pr != null ? nf(pr, 0) + " %" : "—"}</td></tr>`;
+    T.push(`- ${d} min : ${L.length} course(s) ; ${mid} contrat(s) tenu(s), ${lo} moins loin que prévu, ${hi} plus loin ; écart moyen ${sgn(em)} m ; projet moyen ${nf(pv, 0)} % de VMA, réellement tenu ${pr != null ? nf(pr, 0) + " %" : "—"}`);
+    if (L.length >= 3 && lo / L.length >= 0.5) piste.push(`En ${d} min, ${lo} course${lo > 1 ? "s" : ""} sur ${L.length} finissent en deçà du projet : le projet de ${nf(pv, 0)} % de VMA semble trop élevé pour la classe, ou les départs sont trop rapides (voir la régularité).`);
+    else if (L.length >= 3 && hi / L.length >= 0.5) piste.push(`En ${d} min, ${hi} course${hi > 1 ? "s" : ""} sur ${L.length} vont au-delà du projet : les VMA estimées sont prudentes ; faire repartir chacun de sa « VMA à essayer ».`);
+    else if (L.length >= 3 && mid / L.length >= 0.6) piste.push(`En ${d} min, ${mid} contrats tenus sur ${L.length} : les projets sont bien calibrés ; la durée supérieure ou le jeu du refuge peuvent prendre le relais.`);
+  });
+  h += `</tbody></table></div>`;
+  const adj = got.map(x => { const rs = x.c.chosen.map(d => result(x.c, d)).filter(Boolean), v = vma(x.c); if (!rs.length || !v) return null; const a = avgOf(rs.map(r => r.vmaAdj)); return { n: nomOf(x), v, a, d: a - v }; }).filter(o => o && Math.abs(o.d) >= 0.5).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+  h += adj.length ? `<p class="note" style="margin:8px 0 4px"><b>VMA à réajuster</b> (écart d'au moins 0,5 km/h entre la VMA estimée et la « VMA à essayer ») :</p><div class="scroll"><table><thead><tr><th>Étudiant</th><th class="n">VMA estimée</th><th class="n">VMA à essayer</th><th class="n">Écart</th></tr></thead><tbody>${adj.map(o => `<tr><td>${esc(o.n)}</td><td class="n">${nf(o.v, 1)}</td><td class="n"><b>${nf(o.a, 1)}</b></td><td class="n" style="color:${o.d > 0 ? "var(--track)" : "var(--blue)"}">${o.d > 0 ? "+" : "−"}${nf(Math.abs(o.d), 1)} km/h</td></tr>`).join("")}</tbody></table></div>` : `<p class="note">Aucune VMA à réajuster de plus de 0,5 km/h.</p>`;
+  T.push(adj.length ? "- VMA à réajuster : " + adj.map(o => `${o.n} ${nf(o.v, 1)} → ${nf(o.a, 1)} km/h`).join(" ; ") : "- Aucune VMA à réajuster de plus de 0,5 km/h.", "");
+
+  /* 3 · Régularité */
+  const reg = runs.filter(o => o.R).map(o => ({ ...o, t: trendOf(o.R) })).sort((a, b) => a.R.cv - b.R.cv);
+  h += `<h3>3 · La régularité (relevés de l'observateur)</h3>`;
+  T.push("3. La régularité");
+  if (!reg.length) { h += `<p class="note">Aucun relevé de temps de passage reçu : la régularité apparaît quand l'observateur a utilisé le chrono plot par plot.</p>`; T.push("- Aucun relevé de temps de passage.", ""); }
+  else {
+    const nk = k => reg.filter(o => o.t.k === k).length, cvm = avgOf(reg.map(o => o.R.cv));
+    h += `<div class="kv"><div><b>${reg.length}</b><span>course${reg.length > 1 ? "s" : ""} avec relevé</span></div><div><b>${nf(cvm, 0)} %</b><span>variation moyenne entre tronçons : ${cvTxtOf(cvm)}</span></div><div><b>${nk("stable")}</b><span>allure stable du début à la fin</span></div><div><b>${nk("ralentit")}</b><span>départ trop rapide (perte de plus de 5 %)</span></div><div><b>${nk("accélère")}</b><span>fin plus rapide que le début</span></div></div>
+      <div class="scroll"><table><thead><tr><th>Étudiant</th><th>Durée</th><th class="n">Variation</th><th class="n">1er → dernier tiers</th><th>Allure</th><th class="n">Tronçons à ± 10 %</th></tr></thead><tbody>${reg.map(o => `<tr><td>${esc(nomOf(o.x))}</td><td>${o.d} min</td><td class="n">${nf(o.R.cv, 0)} % <span class="note">${cvTxtOf(o.R.cv)}</span></td><td class="n">${nf(o.R.first, 1)} → ${nf(o.R.last, 1)} km/h</td><td>${o.t.k === "ralentit" ? "ralentit (" + sgn(o.t.dv) + " %)" : o.t.k === "accélère" ? "accélère (" + sgn(o.t.dv) + " %)" : "stable"}</td><td class="n">${o.R.inBand} / ${o.R.nSeg}</td></tr>`).join("")}</tbody></table></div>`;
+    T.push(`- ${reg.length} course(s) avec relevé ; variation moyenne ${nf(cvm, 0)} % (${cvTxtOf(cvm)}) ; ${nk("stable")} allure(s) stable(s), ${nk("ralentit")} départ(s) trop rapide(s), ${nk("accélère")} fin(s) plus rapide(s)`, "- Les plus réguliers : " + reg.slice(0, 3).map(o => `${nomOf(o.x)} (${nf(o.R.cv, 0)} %)`).join(", "), "");
+    if (reg.length >= 3 && nk("ralentit") / reg.length >= 0.4) piste.push(`${nk("ralentit")} coureurs sur ${reg.length} perdent plus de 5 % de vitesse entre le début et la fin : travailler le premier tour (temps de passage annoncés, lièvre).`);
+  }
+
+  /* 4 · Effort et ressentis */
+  h += `<h3>4 · L'effort et les ressentis</h3><div class="scroll"><table><thead><tr><th>Durée</th><th class="n">Pouls à l'arrivée</th><th class="n">% FC max</th><th class="n">Souffle</th><th class="n">Muscles</th><th class="n">Mental</th><th>Ce qui pèse le plus</th></tr></thead><tbody>`;
+  T.push("4. L'effort et les ressentis (triangle de Rossi, de 1 à 5)");
+  const chip = v => v ? `<span class="sq" style="background:var(--r${Math.round(v)});color:${v >= 3.5 ? "#fff" : "#1d1400"}">${nf(v, 1)}</span>` : "—";
+  const DIM = { c: "le souffle", m: "les muscles", p: "le mental" };
+  let domAll = { c: 0, m: 0, p: 0 };
+  DURS.forEach(d => {
+    const L = runs.filter(o => o.d === d); if (!L.length) return;
+    const fc = L.map(o => o.co.fc).filter(Boolean), pf = L.map(o => { const fm = fcmax(o.x.c); return o.co.fc && fm ? o.co.fc / fm * 100 : null; }).filter(v => v != null);
+    const ro = L.filter(o => o.co.c && o.co.m && o.co.p), mk = k => avgOf(ro.map(o => o.co[k]));
+    const dom = { c: 0, m: 0, p: 0 }; ro.forEach(o => { const mx = Math.max(o.co.c, o.co.m, o.co.p), ks = ["c", "m", "p"].filter(k => o.co[k] === mx); if (ks.length === 1) { dom[ks[0]]++; domAll[ks[0]]++; } });
+    const domTxt = ro.length ? ["c", "m", "p"].filter(k => dom[k]).sort((a, b) => dom[b] - dom[a]).map(k => `${DIM[k]} (${dom[k]})`).join(", ") || "à égalité" : "—";
+    h += `<tr><td><b>${d} min</b></td><td class="n">${fc.length ? nf(avgOf(fc), 0) + " bpm" : "—"}</td><td class="n">${pf.length ? nf(avgOf(pf), 0) + " %" : "—"}</td><td class="n">${chip(mk("c"))}</td><td class="n">${chip(mk("m"))}</td><td class="n">${chip(mk("p"))}</td><td>${domTxt}</td></tr>`;
+    T.push(`- ${d} min : pouls à l'arrivée ${fc.length ? nf(avgOf(fc), 0) + " bpm" : "—"} (${pf.length ? nf(avgOf(pf), 0) + " % de la FC max" : "FC max non renseignée"}) ; souffle ${nf(mk("c"), 1)}, muscles ${nf(mk("m"), 1)}, mental ${nf(mk("p"), 1)} ; ce qui pèse le plus : ${domTxt}`);
+  });
+  h += `</tbody></table></div><p class="note">« Ce qui pèse le plus » compte, pour chaque coureur, la dimension la plus haute de son triangle (les égalités ne sont pas comptées).</p>`;
+  const domMax = ["c", "m", "p"].sort((a, b) => domAll[b] - domAll[a])[0];
+  if (domAll[domMax] >= 3 && domMax === "p") piste.push(`Le mental pèse le plus pour ${domAll.p} coureurs : un bon point de départ pour l'écrit réflexif (culture corporelle, connaissance de soi).`);
+  T.push("");
+
+  /* 5 · Refuge */
+  h += `<h3>5 · Le jeu du refuge</h3>`; T.push("5. Le jeu du refuge");
+  if (!S.sessions.length) { h += `<p class="note">Aucune manche enregistrée sur ce navigateur.</p>`; T.push("- Aucune manche enregistrée.", ""); }
+  else {
+    const names = [...new Set(S.sessions.flatMap(se => se.res.map(r => r.n)))];
+    const tr = names.map(n => { const L = S.sessions.map(se => se.res.find(r => r.n === n)).filter(r => r && r.tours); const t = S.teams.find(x => x.n === n); const J = t ? teamJetons(t).total : null, Lv = J != null ? levelOf(J) : null;
+      return { n, L, best: L.length ? Math.max(...L.map(r => r.dist)) : 0, first: L[0], last: L[L.length - 1], ref: L.reduce((a, r) => a + (r.ref || 0), 0), ic: L.reduce((a, r) => a + (r.ic || 0), 0), ce: L.filter(r => r.ctOk).length, J, Lv, masc: t && Lv ? mascName(famOf(t), Lv.n) : "" }; }).filter(o => o.L.length);
+    h += `<div class="scroll"><table><thead><tr><th>Équipe</th><th class="n">Manches</th><th class="n">Meilleure distance</th><th class="n">Progrès</th><th class="n">Refuges</th><th class="n">Contrats ind.</th><th class="n">Contrats d'équipe</th><th>Niveau</th></tr></thead><tbody>${tr.map(o => `<tr><td><b>${esc(o.n)}</b></td><td class="n">${o.L.length}</td><td class="n">${nf(o.best, 0)} m</td><td class="n">${o.L.length > 1 ? (o.last.dist - o.first.dist >= 0 ? "+" : "−") + nf(Math.abs(o.last.dist - o.first.dist), 0) + " m" : "—"}</td><td class="n">${o.ref}</td><td class="n">${o.ic}</td><td class="n">${o.ce} / ${o.L.length}</td><td>${o.Lv ? o.Lv.e + " " + esc(o.Lv.t) + (o.masc ? " · " + esc(o.masc) : "") + ` <span class="note">(${o.J} jetons)</span>` : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+    tr.forEach(o => T.push(`- ${o.n} : ${o.L.length} manche(s), meilleure distance ${nf(o.best, 0)} m${o.L.length > 1 ? ", progrès " + sgn(o.last.dist - o.first.dist) + " m" : ""} ; ${o.ref} passage(s) au refuge ; ${o.ic} contrat(s) individuel(s) et ${o.ce} contrat(s) d'équipe tenus${o.Lv ? " ; niveau " + o.Lv.t + (o.masc ? " (" + o.masc + ")" : "") + ", " + o.J + " jetons" : ""}`));
+    T.push("");
+  }
+
+  /* 6 · Paroles d'étudiants */
+  const said = runs.filter(o => (o.co.x || "").trim());
+  h += `<h3>6 · Ce que disent les étudiants</h3>` + (said.length ? `<ul class="note">${said.map(o => `<li><b>${esc(nomOf(o.x))}</b> (${o.d} min) : « ${esc(o.co.x.trim())} »</li>`).join("")}</ul>` : `<p class="note">Aucun commentaire saisi dans les carnets.</p>`);
+  T.push("6. Ce que disent les étudiants", ...(said.length ? said.map(o => `- ${nomOf(o.x)} (${o.d} min) : « ${o.co.x.trim()} »`) : ["- Aucun commentaire."]), "");
+
+  /* 7 · Vigilance et pistes */
+  const miss = rows.filter(x => !x.c).map(x => x.r.nom), noRun = got.filter(x => !x.c.chosen.some(d => result(x.c, d))).map(nomOf);
+  const far = done.filter(o => Math.abs(o.r.ecart) > 150).map(o => `${nomOf(o.x)} (${o.d} min, ${sgn(o.r.ecart)} m)`);
+  const hot = runs.filter(o => { const fm = fcmax(o.x.c); return [o.co.c, o.co.m, o.co.p].includes(5) || (o.co.fc && fm && o.co.fc / fm >= 0.95); }).map(o => `${nomOf(o.x)} (${o.d} min)`);
+  const vig = [];
+  if (miss.length) vig.push(`<b>Carnets non reçus (${miss.length})</b> : ${miss.map(esc).join(", ")}.`);
+  if (noRun.length) vig.push(`<b>Course non saisie</b> : ${noRun.map(esc).join(", ")}.`);
+  if (far.length) vig.push(`<b>Écart de plus de 150 m</b> : ${far.map(esc).join(", ")}. Vérifier le nombre de plots ou la VMA estimée.`);
+  if (hot.length) vig.push(`<b>Effort maximal ressenti ou mesuré</b> (une dimension à 5, ou pouls à 95 % de la FC max et plus) : ${hot.map(esc).join(", ")}.`);
+  if (adj.length) piste.push(adj.length > 1 ? `${adj.length} étudiants peuvent repartir de leur « VMA à essayer » à la prochaine course.` : `Un étudiant peut repartir de sa « VMA à essayer » à la prochaine course.`);
+  h += `<h3>7 · Points de vigilance et pistes</h3>` + (vig.length ? `<ul class="note">${vig.map(v => `<li>${v}</li>`).join("")}</ul>` : `<p class="note">Rien à signaler.</p>`)
+    + (piste.length ? `<p class="note" style="margin:10px 0 2px"><b>Pistes pour la suite</b></p><ul class="note">${piste.map(v => `<li>${esc(v)}</li>`).join("")}</ul>` : "");
+  T.push("7. Points de vigilance et pistes", ...vig.map(v => "- " + v.replace(/<[^>]+>/g, "")), ...piste.map(v => "- " + v));
+  if (!vig.length && !piste.length) T.push("- Rien à signaler.");
+  box.innerHTML = h; synRender.txt = T.join("\n");
+}
+$("#synG").addEventListener("change", e => { S.settings.synG = e.target.value; save(); renderSynth(); });
+$("#synCopy").addEventListener("click", async () => { renderSynth(); try { await navigator.clipboard.writeText(synRender.txt); toast("Synthèse copiée : collez-la dans un courriel ou un document."); } catch (e) { const ta = $("#csvOut"); ta.hidden = false; ta.value = synRender.txt; ta.select(); toast("Copiez le texte affiché sous le tableau de la classe."); } });
 $("#csvBtn").addEventListener("click", async () => {
   const head = ["Nom", "Groupe", "Age", "Palier Leger", "VMA saisie", "VMA retenue", "FC repos", "FC echauffement", "FC fin Leger", "Course 1 (min)", "Projet 1 (%)", "Distance visee 1 (m)", "Distance 1 (m)", "Ecart 1 (m)", "Points 1", "FC 1", "Rossi C1", "Rossi M1", "Rossi P1", "Course 2 (min)", "Projet 2 (%)", "Distance visee 2 (m)", "Distance 2 (m)", "Ecart 2 (m)", "Points 2", "FC 2", "Rossi C2", "Rossi M2", "Rossi P2", "Contrats tenus", "Observateur course 1", "Observateur course 2"];
   const q = v => { v = v == null ? "" : String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
