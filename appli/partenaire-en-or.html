@@ -163,19 +163,25 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .niveau-btn:hover{transform:scale(1.15)}
 .legende .niveau-btn{width:22px;height:22px;font-size:.7rem;cursor:default}
 .legende .niveau-btn:hover{transform:none}
-/* saisie en jauge : trois barres de hauteur croissante */
-.jauge{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:36px}
-.jbar{width:18px;border:0;padding:0;border-radius:4px 4px 2px 2px;background:var(--n0-bg);cursor:pointer;transition:background .12s,transform .12s}
-.jbar:nth-child(1){height:12px}.jbar:nth-child(2){height:23px}.jbar:nth-child(3){height:34px}
-.jbar:hover{transform:scaleY(1.06);transform-origin:bottom}
-.jbar.on1{background:var(--n1)}.jbar.on2{background:var(--n2)}.jbar.on3{background:var(--n3)}
-/* saisie à touche unique : un seul bouton qui passe au niveau suivant */
-.cyc{width:48px;height:32px;border-radius:9px;border:2px solid transparent;font-size:1rem;font-weight:800;cursor:pointer;color:#fff;transition:transform .12s}
-.cyc:active{transform:scale(.94)}
-.cyc.n0{background:var(--n0-bg);border-color:var(--n0-bd);color:var(--n0-tx)}
-.cyc.n1{background:var(--n1)}
-.cyc.n2{background:var(--n2);color:var(--or-ink)}
-.cyc.n3{background:var(--n3)}
+/* fiche élève : un élève à la fois, grands boutons, partenaire du défi */
+.namebtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left;padding:0;font-weight:700}
+.namebtn:hover{text-decoration:underline;color:var(--bleu-t)}
+.niveau-btn{position:relative}
+.niveau-btn.wp::after{content:"";position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--dark)}
+.fiche-nav{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}
+.fiche-nav select{flex:1;min-width:0;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.55rem .75rem;font-size:1.05rem;font-weight:700;background:var(--blanc);color:var(--noir);min-height:46px}
+.fiche-nav .btn{min-height:46px;min-width:50px;justify-content:center;font-size:1.1rem}
+.fiche-sum{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.fiche-list{display:flex;flex-direction:column;gap:.5rem}
+.fiche-row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:10px;background:var(--fond)}
+.fiche-row .fd{font-family:var(--display);font-weight:800;color:var(--gris)}
+.fiche-row select{width:100%;min-width:0;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.5rem .6rem;font-size:.95rem;background:var(--blanc);color:var(--noir);min-height:46px}
+.fiche-btns{display:flex;gap:.4rem}
+.fbtn{width:52px;height:46px;border-radius:12px;border:2px solid var(--n0-bd);background:var(--n0-bg);color:var(--n0-tx);font-size:1.15rem;font-weight:800;cursor:pointer}
+.fbtn.n1{background:var(--n1);border-color:var(--n1);color:#fff}
+.fbtn.n2{background:var(--n2);border-color:var(--n2);color:var(--or-ink)}
+.fbtn.n3{background:var(--n3);border-color:var(--n3);color:#fff}
+@media(max-width:520px){.fiche-row{grid-template-columns:minmax(0,1fr) auto}.fiche-row .fd{grid-column:1/-1}.fbtn{width:46px}}
 .td-pts{font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--bleu-t)}
 .td-defis{font-weight:700;color:var(--gris)}
 .empty-state{padding:2rem 1.25rem;text-align:center;color:var(--gris)}
@@ -291,7 +297,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 21 h 41 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 21 h 48 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -354,7 +360,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
         <div class="fields">
           <div class="field"><label for="cfg-classe">Classe / Groupe</label><input type="text" id="cfg-classe" placeholder="ex. 3e B, Terminale EPS…"></div>
           <div class="field"><label for="cfg-date">Date de séance</label><input type="date" id="cfg-date"></div>
-          <div class="field"><label for="cfg-defis">Nombre de défis (1 à 20)</label><input type="number" id="cfg-defis" min="1" max="20" value="14"></div>
+          <div class="field"><label for="cfg-defis">Nombre de défis (1 à 40)</label><input type="number" id="cfg-defis" min="1" max="40" value="14"><div class="btn-row" style="margin-top:.3rem"><button class="btn btn-ghost btn-sm" id="btn-defis-auto" type="button">= nombre d'élèves − 1</button></div><p class="note">Avec 25 élèves, 24 défis permettent de rencontrer chacun des autres.</p></div>
         </div>
       </div>
 
@@ -399,12 +405,12 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
   <div class="affichage">Affichage de la saisie
     <div class="seg" id="saisie-style" role="group" aria-label="Affichage de la saisie">
       <button type="button" data-style="pastilles" aria-pressed="true">● Pastilles</button>
-      <button type="button" data-style="jauge" aria-pressed="false">▂▄▆ Jauge</button>
-      <button type="button" data-style="cycle" aria-pressed="false">☝ Touche unique</button>
+      <button type="button" data-style="fiche" aria-pressed="false">👤 Fiche élève (avec qui)</button>
     </div>
   </div>
   <div class="legende" id="legende"></div>
-  <div class="card" style="padding:0;overflow:hidden">
+  <div class="card" id="fiche" hidden></div>
+  <div class="card" id="table-card" style="padding:0;overflow:hidden">
     <div class="obs-table-wrapper">
       <table class="obs-table"><thead id="obs-thead"></thead><tbody id="obs-tbody"></tbody></table>
     </div>
@@ -487,7 +493,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 const STORE = "epsmania-partenaire-en-or";
 const LABELS = ["–", "1", "2", "3"];
 const MAX_ELEVES = 300;
-const STYLES = ["pastilles", "jauge", "cycle"];
+const STYLES = ["pastilles", "fiche"];
 /* Niveaux proposés par activité : de simples points de départ, tous modifiables dans la configuration. */
 const PRESETS = {
   tt: { nom: "Tennis de table", emo: "🏓", regle: "3 essais au maximum par duo · Changer de partenaire après une validation ou 3 échecs.",
@@ -501,7 +507,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
   return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, saisie: "pastilles",
-    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
+    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
 
@@ -510,7 +516,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
-const clampDefis = v => Math.max(1, Math.min(20, parseInt(v, 10) || 14));
+const clampDefis = v => Math.max(1, Math.min(40, parseInt(v, 10) || 14));
 function normNiveaux(arr, fb) {
   return [0, 1, 2].map(i => {
     const x = (Array.isArray(arr) && arr[i] && typeof arr[i] === "object") ? arr[i] : {};
@@ -536,6 +542,7 @@ function load() {
       state.classe = String(d.classe || "");
       state.date = d.date || today();
       state.scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
+      state.partners = (d.partners && typeof d.partners === "object") ? d.partners : {};
       readSetup(d, state);
       state.saisie = STYLES.includes(d.saisie) ? d.saisie : "pastilles";
     }
@@ -667,13 +674,16 @@ $("#eleve-list").addEventListener("change", e => {
   if (nv !== old && state.eleves.includes(nv)) { toast("Ce nom existe déjà dans la liste.", true); inp.value = old; return; }
   state.eleves[i] = nv;
   if (state.scores[old] && !state.scores[nv]) { state.scores[nv] = state.scores[old]; delete state.scores[old]; }
+  if (state.partners[old]) { state.partners[nv] = state.partners[old]; delete state.partners[old]; }
+  Object.values(state.partners).forEach(a => a.forEach((x, k) => { if (x === old) a[k] = nv; }));
   save();
 });
 $("#eleve-list").addEventListener("click", e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
   const i = +b.dataset.del, nom = state.eleves[i];
   if (state.scores[nom] && state.scores[nom].some(v => v > 0) && !confirm(nom + " a déjà des résultats. Le retirer quand même ?")) return;
-  state.eleves.splice(i, 1); delete state.scores[nom];
+  state.eleves.splice(i, 1); delete state.scores[nom]; delete state.partners[nom];
+  Object.values(state.partners).forEach(a => a.forEach((x, k) => { if (x === nom) a[k] = ""; }));
   save(); renderEleveList();
 });
 $("#btn-add").addEventListener("click", () => {
@@ -686,18 +696,19 @@ $("#btn-add").addEventListener("click", () => {
 $("#btn-exemple").addEventListener("click", () => {
   if (state.eleves.length && !confirm("Remplacer la liste actuelle par 15 élèves fictifs ?")) return;
   state.eleves = ["Alice", "Baptiste", "Camille", "David", "Emma", "Florian", "Gaëlle", "Hugo", "Inès", "Jules", "Karim", "Léa", "Mathieu", "Nina", "Oscar"];
-  state.scores = {}; save(); renderEleveList(); toast("15 élèves fictifs chargés");
+  state.scores = {}; state.partners = {}; save(); renderEleveList(); toast("15 élèves fictifs chargés");
 });
 $("#btn-vider").addEventListener("click", () => {
   if (!state.eleves.length) return;
   if (!confirm("Vider la liste des élèves" + (hasResults() ? " et effacer les résultats saisis" : "") + " ?")) return;
-  state.eleves = []; state.scores = {}; save(); renderEleveList(); toast("Liste vidée");
+  state.eleves = []; state.scores = {}; state.partners = {}; save(); renderEleveList(); toast("Liste vidée");
 });
 $("#btn-modele").addEventListener("click", () => {
   download("Modele liste eleves Partenaire en Or.csv", "Nom;Prénom;Classe\r\nMARTIN;Léa;3e B\r\nDURAND;Hugo;3e B\r\nBENALI;Inès;3e B\r\n", "text/csv;charset=utf-8");
   toast("Modèle téléchargé : remplissez-le puis importez-le");
 });
 ["cfg-classe", "cfg-date", "cfg-defis"].forEach(id => $("#" + id).addEventListener("change", readConfig));
+$("#btn-defis-auto").addEventListener("click", () => { $("#cfg-defis").value = Math.max(1, Math.min(40, state.eleves.length - 1)); readConfig(); toast(plural(state.nbDefis, "défi") + " pour " + plural(state.eleves.length, "élève")); });
 function readConfig() {
   state.classe = $("#cfg-classe").value.trim();
   state.date = $("#cfg-date").value || today();
@@ -719,6 +730,13 @@ function fitScores() {
     keep[nom] = a;
   });
   state.scores = keep;
+  const pk = {};
+  state.eleves.forEach(nom => {
+    const a = Array.isArray(state.partners[nom]) ? state.partners[nom].slice(0, n).map(v => (typeof v === "string" && v !== nom && state.eleves.includes(v)) ? v : "") : [];
+    while (a.length < n) a.push("");
+    pk[nom] = a;
+  });
+  state.partners = pk;
 }
 $("#btn-start").addEventListener("click", () => {
   readConfig(); readNiveaux();
@@ -726,7 +744,7 @@ $("#btn-start").addEventListener("click", () => {
   if (!state.eleves.length) { toast("Ajoutez ou importez au moins un élève.", true); return; }
   if (hasResults()) {
     const effacer = confirm("Des résultats sont déjà saisis.\n\nOK : les effacer et démarrer une nouvelle séance.\nAnnuler : garder les résultats et reprendre la séance.");
-    if (effacer) state.scores = {};
+    if (effacer) { state.scores = {}; state.partners = {}; }
   }
   const avant = hasResults();
   fitScores(); save();
@@ -974,7 +992,7 @@ $("#imp-cancel").addEventListener("click", closeImport);
 $("#imp-ok").addEventListener("click", () => {
   const res = computeImport(); if (!res || !res.names.length) return;
   if (res.mode === "remplacer" && hasResults() && !confirm("Remplacer la liste efface les résultats déjà saisis. Continuer ?")) return;
-  if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; }
+  if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; state.partners = {}; }
   else state.eleves = state.eleves.concat(res.names).slice(0, MAX_ELEVES);
   const filtre = !$("#imp-classe-box").hidden ? $("#imp-classe").value : "";
   const cl = filtre || (res.classes.length === 1 ? res.classes[0] : "");
@@ -985,9 +1003,8 @@ $("#imp-ok").addEventListener("click", () => {
 
 /* ================= SAISIE ================= */
 const HINTS = {
-  pastilles: "Toucher un niveau pour le saisir, le retoucher pour l'effacer",
-  jauge: "Toucher une barre : plus elle est haute, plus le niveau est élevé. La retoucher efface.",
-  cycle: "Toucher la case pour passer au niveau suivant, puis pour effacer"
+  pastilles: "Toucher un niveau pour le saisir, le retoucher pour l'effacer · Toucher un nom ouvre sa fiche (avec qui)",
+  fiche: "Un élève à la fois : choisir le partenaire puis le niveau réussi"
 };
 function renderLegende() {
   $("#legende").innerHTML = '<span><span class="niveau-btn n0">–</span> Non réalisé</span>' +
@@ -995,6 +1012,7 @@ function renderLegende() {
     `<span>· ${HINTS[state.saisie]}</span>` + (state.regle ? `<span>· ${esc(state.regle)}</span>` : "");
   document.querySelectorAll("#saisie-style button").forEach(b => b.setAttribute("aria-pressed", b.dataset.style === state.saisie ? "true" : "false"));
 }
+let ficheI = 0;
 function renderSaisie() {
   const tb = $("#obs-tbody"), th = $("#obs-thead");
   renderLegende();
@@ -1002,11 +1020,14 @@ function renderSaisie() {
     th.innerHTML = "";
     tb.innerHTML = '<tr><td class="empty-state" style="position:static;text-align:center">Aucune séance démarrée.<br><button class="btn btn-orange btn-sm" data-go="config">⚙ Aller à la configuration</button></td></tr>';
     $("#seance-meta").innerHTML = "";
+    $("#fiche").hidden = true; $("#table-card").hidden = false;
     return;
   }
   fitScores();
   const dateStr = state.date ? new Date(state.date + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
   $("#seance-meta").innerHTML = `${state.classe ? `<span class="meta-pill"><strong>${esc(state.classe)}</strong></span>` : ""}<span class="meta-pill">${PRESETS[state.sport].emo} ${esc(sportLabel() || "Activité")}</span><span class="meta-pill">📅 ${esc(dateStr)}</span><span class="meta-pill">${plural(state.nbDefis, "défi")}</span><span class="meta-pill">👥 ${plural(state.eleves.length, "élève")}</span>`;
+  $("#fiche").hidden = state.saisie !== "fiche"; $("#table-card").hidden = state.saisie === "fiche";
+  if (state.saisie === "fiche") { renderFiche(); return; }
   const n = state.nbDefis;
   let head = "<tr><th>Élève</th>";
   for (let d = 0; d < n; d++) head += `<th class="th-defi">D${d + 1}</th>`;
@@ -1015,30 +1036,61 @@ function renderSaisie() {
   tb.innerHTML = state.eleves.map((nom, i) => rowHTML(nom, i)).join("");
 }
 function cellHTML(v, i, d) {
-  const at = `data-i="${i}" data-d="${d}"`;
-  if (state.saisie === "jauge")
-    return `<div class="jauge" role="group" aria-label="Défi ${d + 1}">${[1, 2, 3].map(k => `<button class="jbar${v >= k ? " on" + v : ""}" ${at} data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}" aria-label="Niveau ${k}"></button>`).join("")}</div>`;
-  if (state.saisie === "cycle")
-    return `<div class="defi-cell"><button class="cyc n${v}" ${at} data-cycle="1" title="Défi ${d + 1} · ${v ? esc(nivTitle(v)) : "non réalisé"} (toucher pour changer)" aria-label="Défi ${d + 1} : ${v ? "niveau " + v : "non réalisé"}, toucher pour changer">${LABELS[v]}</button></div>`;
-  return `<div class="defi-cell">${[1, 2, 3].map(k => `<button class="niveau-btn ${v === k ? "n" + k : "n0"}" ${at} data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}">${LABELS[k]}</button>`).join("")}</div>`;
+  const p = v > 0 ? (state.partners[state.eleves[i]] || [])[d] : "";
+  return `<div class="defi-cell">${[1, 2, 3].map(k => `<button class="niveau-btn ${v === k ? "n" + k : "n0"}${v === k && p ? " wp" : ""}" data-i="${i}" data-d="${d}" data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}${v === k && p ? " · avec " + esc(p) : ""}">${LABELS[k]}</button>`).join("")}</div>`;
 }
 function rowHTML(nom, i) {
   const sc = state.scores[nom], n = state.nbDefis;
   const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length;
-  let h = `<tr data-row="${i}"><td>${esc(nom)}</td>`;
+  let h = `<tr data-row="${i}"><td><button class="namebtn" data-fiche="${i}" title="Ouvrir la fiche : avec qui chaque défi a été réussi">${esc(nom)}</button></td>`;
   for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d)}</td>`;
   return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
 }
 $("#obs-tbody").addEventListener("click", e => {
+  const f = e.target.closest("button[data-fiche]");
+  if (f) { ficheI = +f.dataset.fiche; state.saisie = "fiche"; save(); renderSaisie(); window.scrollTo(0, 0); return; }
   const b = e.target.closest("button[data-i]"); if (!b) return;
   const i = +b.dataset.i, d = +b.dataset.d, nom = state.eleves[i];
   if (!state.scores[nom]) return;
   const cur = state.scores[nom][d];
-  state.scores[nom][d] = b.dataset.cycle ? (cur + 1) % 4 : (cur === +b.dataset.n ? 0 : +b.dataset.n);
+  state.scores[nom][d] = cur === +b.dataset.n ? 0 : +b.dataset.n;
   save();
   const had = document.activeElement === b;
   b.closest("tr").outerHTML = rowHTML(nom, i);
-  if (had) { const nb = document.querySelector(`#obs-tbody button[data-i="${i}"][data-d="${d}"]` + (b.dataset.cycle ? "[data-cycle]" : `[data-n="${b.dataset.n}"]`)); if (nb) nb.focus(); }
+  if (had) { const nb = document.querySelector(`#obs-tbody button[data-i="${i}"][data-d="${d}"][data-n="${b.dataset.n}"]`); if (nb) nb.focus(); }
+});
+/* fiche élève */
+const partnersOf = nom => { const sc = state.scores[nom] || [], pa = state.partners[nom] || []; return sc.map((v, d) => v > 0 ? pa[d] : "").filter(Boolean); };
+const nbPartners = nom => new Set(partnersOf(nom)).size;
+function renderFiche() {
+  const box = $("#fiche"), n = state.eleves.length;
+  ficheI = Math.max(0, Math.min(n - 1, ficheI));
+  const nom = state.eleves[ficheI], sc = state.scores[nom], pa = state.partners[nom];
+  const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length, par = nbPartners(nom);
+  const y = window.scrollY;
+  let h = `<div class="fiche-nav"><button class="btn btn-ghost" data-f="prev" aria-label="Élève précédent">◀</button><select id="fiche-sel" aria-label="Élève">${state.eleves.map((e, i) => `<option value="${i}"${i === ficheI ? " selected" : ""}>${esc(e)}</option>`).join("")}</select><button class="btn btn-ghost" data-f="next" aria-label="Élève suivant">▶</button></div>`;
+  h += `<div class="fiche-sum"><span class="meta-pill"><strong>${fmtN(pts)}</strong> pts</span><span class="meta-pill"><strong>${def}</strong> / ${state.nbDefis} défis</span><span class="meta-pill"><strong>${par}</strong> ${par > 1 ? "partenaires différents" : "partenaire différent"}</span></div><div class="fiche-list">`;
+  for (let d = 0; d < state.nbDefis; d++) {
+    const v = sc[d] || 0, cur = pa[d] || "";
+    const used = new Set(sc.map((x, k) => (k !== d && x > 0 && pa[k]) ? pa[k] : null).filter(Boolean));
+    const opts = state.eleves.filter(e => e !== nom).map(e => `<option value="${esc(e)}"${e === cur ? " selected" : ""}>${esc(e)}${used.has(e) ? " ✓ déjà fait" : ""}</option>`).join("");
+    h += `<div class="fiche-row"><span class="fd">Défi ${d + 1}</span><select data-pd="${d}" aria-label="Partenaire du défi ${d + 1}"><option value="">Avec qui ?</option>${opts}</select><div class="fiche-btns">${[1, 2, 3].map(k => `<button class="fbtn ${v === k ? "n" + k : ""}" data-fd="${d}" data-n="${k}" aria-pressed="${v === k}" title="${esc(nivTitle(k))}">${k}</button>`).join("")}</div></div>`;
+  }
+  box.innerHTML = h + "</div>";
+  window.scrollTo(0, y);
+}
+$("#fiche").addEventListener("click", e => {
+  const nav = e.target.closest("[data-f]");
+  if (nav) { const n = state.eleves.length; ficheI = (ficheI + (nav.dataset.f === "next" ? 1 : -1) + n) % n; renderFiche(); window.scrollTo(0, 0); return; }
+  const b = e.target.closest("button[data-fd]"); if (!b) return;
+  const nom = state.eleves[ficheI], d = +b.dataset.fd, k = +b.dataset.n;
+  state.scores[nom][d] = state.scores[nom][d] === k ? 0 : k;
+  save(); renderFiche();
+});
+$("#fiche").addEventListener("change", e => {
+  if (e.target.id === "fiche-sel") { ficheI = +e.target.value; renderFiche(); return; }
+  const s = e.target.closest("select[data-pd]"); if (!s) return;
+  state.partners[state.eleves[ficheI]][+s.dataset.pd] = s.value; save(); renderFiche();
 });
 $("#saisie-style").addEventListener("click", e => {
   const b = e.target.closest("button[data-style]"); if (!b) return;
@@ -1049,7 +1101,7 @@ $("#saisie-style").addEventListener("click", e => {
 function getStats() {
   return state.eleves.filter(e => state.scores[e]).map(nom => {
     const sc = state.scores[nom];
-    return { nom, sc, pts: sum(sc.map(ptsOf)), def: sc.filter(v => v > 0).length, n1: sc.filter(v => v === 1).length, n2: sc.filter(v => v === 2).length, n3: sc.filter(v => v === 3).length };
+    return { nom, sc, pts: sum(sc.map(ptsOf)), def: sc.filter(v => v > 0).length, n1: sc.filter(v => v === 1).length, n2: sc.filter(v => v === 2).length, n3: sc.filter(v => v === 3).length, par: nbPartners(nom) };
   }).sort((a, b) => b.pts - a.pts || b.def - a.def || a.nom.localeCompare(b.nom, "fr"));
 }
 const fr1 = x => x.toFixed(1).replace(".", ",");
@@ -1069,6 +1121,7 @@ function renderSynthese() {
     { v: fr1(totalDef / data.length), l: "Défis moyens par élève", c: "var(--gris)" },
     { v: fmtN(maxPts), l: "Meilleur score", c: "var(--bleu-t)" }
   ];
+  if (data.some(d => d.par > 0)) kpis.splice(5, 0, { v: fr1(tot("par") / data.length), l: "Partenaires différents par élève", c: "var(--gris)" });
   $("#kpi-grid").innerHTML = kpis.map(k => `<div class="stat-card"><div class="stat-value" style="color:${k.c}">${k.v}</div><div class="stat-label">${k.l}</div></div>`).join("");
   $("#classement-list").innerHTML = data.map(d => {
     const rank = data.findIndex(x => x.pts === d.pts && x.def === d.def); // ex aequo : même rang
@@ -1117,9 +1170,10 @@ function renderHeatTable(data) {
   h += '<th class="tot">Pts</th><th class="tot">Défis</th></tr></thead><tbody>';
   data.forEach(d => {
     h += `<tr><td>${esc(d.nom)}</td>`;
-    d.sc.forEach(v => {
+    d.sc.forEach((v, k) => {
       const bg = v === 1 ? "var(--n1)" : v === 2 ? "var(--n2)" : v === 3 ? "var(--n3)" : "var(--n0-bg)";
-      h += `<td><span class="heat-dot" style="background:${bg};${v === 2 ? "color:var(--or-ink)" : ""}">${v ? LABELS[v] : ""}</span></td>`;
+      const w = v ? (state.partners[d.nom] || [])[k] : "";
+      h += `<td><span class="heat-dot" style="background:${bg};${v === 2 ? "color:var(--or-ink)" : ""}"${w ? ` title="avec ${esc(w)}"` : ""}>${v ? LABELS[v] : ""}</span></td>`;
     });
     h += `<td style="font-weight:800;color:var(--bleu-t)">${fmtN(d.pts)}</td><td style="color:var(--gris);font-weight:700">${d.def}</td></tr>`;
   });
@@ -1135,8 +1189,10 @@ const csvCell = v => { const s = String(v); return /[;"\n\r]/.test(s) ? '"' + s.
 const fileStem = () => ["Partenaire en Or", sportLabel(), state.classe, state.date].filter(Boolean).join(" ").replace(/[\\/:*?"<>|_#&']+/g, " ").replace(/\s+/g, " ").trim();
 function csvLines(withExtra) {
   const data = getStats(), n = state.nbDefis;
-  const head = ["Élève", ...Array.from({ length: n }, (_, i) => "D" + (i + 1)), "Points", "Défis"].concat(withExtra ? state.niveaux.map(x => x.nom) : []);
-  return { data, lines: [head.map(csvCell).join(";")].concat(data.map(d => [d.nom, ...d.sc, fmtN(d.pts), d.def].concat(withExtra ? [d.n1, d.n2, d.n3] : []).map(csvCell).join(";"))) };
+  const wp = withExtra && data.some(d => d.par > 0);
+  const head = ["Élève", ...Array.from({ length: n }, (_, i) => "D" + (i + 1)), "Points", "Défis"].concat(withExtra ? state.niveaux.map(x => x.nom) : [], wp ? ["Partenaires différents", ...Array.from({ length: n }, (_, i) => "D" + (i + 1) + " avec")] : []);
+  const row = d => [d.nom, ...d.sc, fmtN(d.pts), d.def].concat(withExtra ? [d.n1, d.n2, d.n3] : [], wp ? [d.par, ...d.sc.map((v, k) => v > 0 ? ((state.partners[d.nom] || [])[k] || "") : "")] : []);
+  return { data, lines: [head.map(csvCell).join(";")].concat(data.map(d => row(d).map(csvCell).join(";"))) };
 }
 function renderExportPreview() {
   fitScores();
@@ -1159,8 +1215,8 @@ $("#btn-json").addEventListener("click", () => {
   fitScores();
   const payload = {
     meta: { outil: "Partenaire en Or (EPS Mania)", sport: state.sport, sportNom: state.sportNom, niveaux: state.niveaux, regle: state.regle, classe: state.classe, date: state.date, nbDefis: state.nbDefis, exportedAt: new Date().toISOString() },
-    eleves: state.eleves, scores: state.scores,
-    synthese: getStats().map(d => ({ nom: d.nom, pts: d.pts, def: d.def, n1: d.n1, n2: d.n2, n3: d.n3 }))
+    eleves: state.eleves, scores: state.scores, partenaires: state.partners,
+    synthese: getStats().map(d => ({ nom: d.nom, pts: d.pts, def: d.def, n1: d.n1, n2: d.n2, n3: d.n3, partenaires: d.par }))
   };
   download(fileStem() + ".json", JSON.stringify(payload, null, 2), "application/json");
   toast("Sauvegarde JSON téléchargée");
@@ -1177,6 +1233,7 @@ $("#json-file").addEventListener("change", e => {
       const m = d.meta || {};
       state.eleves = d.eleves.map(String).slice(0, MAX_ELEVES);
       state.scores = d.scores && typeof d.scores === "object" ? d.scores : {};
+      state.partners = d.partenaires && typeof d.partenaires === "object" ? d.partenaires : {};
       state.classe = m.classe || "";
       state.date = m.date || today();
       state.nbDefis = clampDefis(m.nbDefis);
