@@ -293,7 +293,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 22 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 25 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -366,7 +366,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
           <div class="field"><label for="cfg-sport">Activité</label>
             <select id="cfg-sport"><option value="tt">Tennis de table</option><option value="bad">Badminton</option><option value="autre">Autre activité…</option></select></div>
           <div class="field"><label for="cfg-nbniv">Nombre de niveaux</label><select id="cfg-nbniv"><option value="1">1 niveau</option><option value="2">2 niveaux</option><option value="3">3 niveaux</option></select></div>
-          <div class="field"><label for="cfg-rejouer">Rejouer avec le même partenaire</label><select id="cfg-rejouer"><option value="non">Non : une seule fois par niveau</option><option value="oui">Oui : autorisé</option></select></div>
+          <div class="field"><label for="cfg-rejouer">Rejouer avec le même partenaire</label><select id="cfg-rejouer"><option value="niveau">Non : une seule fois par niveau</option><option value="jamais">Non : une seule fois, quel que soit le niveau</option><option value="oui">Oui : autorisé</option></select></div>
           <div class="field" id="sport-nom-box" hidden><label for="cfg-sport-nom">Nom de l'activité</label><input type="text" id="cfg-sport-nom" maxlength="40" placeholder="ex. Volley-ball"></div>
         </div>
         <p class="note" style="margin:.9rem 0 .6rem">Définissez les niveaux (1 à 3) : nom, points et critère de réussite. Vous pouvez les modifier à tout moment, les points se recalculent sur les résultats déjà saisis.</p>
@@ -497,7 +497,7 @@ const PRESETS = {
 const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
-  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: false,
+  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau",
     eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
@@ -523,7 +523,7 @@ function readSetup(d, into) { // activité, niveaux, règle : lus dans l'état e
   into.sportNom = sp === "autre" ? String(d.sportNom || "").slice(0, 40) : PRESETS[sp].nom;
   into.niveaux = normNiveaux(d.niveaux, PRESETS[sp].niveaux);
   into.nbNiv = Math.max(1, Math.min(3, parseInt(d.nbNiv, 10) || 3));
-  into.rejouer = d.rejouer === true;
+  into.rejouer = (d.rejouer === true || d.rejouer === "oui") ? "oui" : d.rejouer === "jamais" ? "jamais" : "niveau";
   into.regle = typeof d.regle === "string" ? d.regle.slice(0, 160) : PRESETS[sp].regle;
 }
 function load() {
@@ -618,7 +618,7 @@ function fillSetup() {
   state.niveaux.forEach((n, i) => { $("#niv-nom-" + (i + 1)).value = n.nom; $("#niv-pts-" + (i + 1)).value = n.pts; $("#niv-desc-" + (i + 1)).value = n.desc; });
   $("#cfg-regle").value = state.regle;
   $("#cfg-nbniv").value = state.nbNiv;
-  $("#cfg-rejouer").value = state.rejouer ? "oui" : "non";
+  $("#cfg-rejouer").value = state.rejouer;
   [1, 2, 3].forEach(k => $("#niv-row-" + k).hidden = k > state.nbNiv);
   applySport();
 }
@@ -643,7 +643,7 @@ $("#cfg-nbniv").addEventListener("change", e => {
   if (touche) Object.keys(state.scores).forEach(k => { state.scores[k] = state.scores[k].map(v => Math.min(v, nb)); });
   save(); fillSetup();
 });
-$("#cfg-rejouer").addEventListener("change", e => { state.rejouer = e.target.value === "oui"; save(); });
+$("#cfg-rejouer").addEventListener("change", e => { state.rejouer = e.target.value; save(); });
 $("#cfg-sport-nom").addEventListener("input", e => { state.sportNom = e.target.value.slice(0, 40); save(); applySport(); });
 function readNiveaux() {
   state.niveaux = state.niveaux.map((old, i) => {
@@ -1049,11 +1049,11 @@ function openPartnerPop(b) {
   if (!state.scores[nom]) return;
   popCtx = { i, d, k };
   const sc = state.scores[nom], pa = state.partners[nom], cur = state.scores[nom][d] === k ? pa[d] : "";
-  const used = new Set(sc.map((x, j) => (j !== d && x === k && pa[j]) ? pa[j] : null).filter(Boolean));
+  const used = new Set(sc.map((x, j) => (j !== d && (state.rejouer === "jamais" ? x > 0 : x === k) && pa[j]) ? pa[j] : null).filter(Boolean));
   $("#pop-t").textContent = nom + " · défi " + (d + 1) + " · " + state.niveaux[k - 1].nom + " : avec qui ?";
-  const dispo = state.eleves.filter(e => e !== nom && (state.rejouer || !used.has(e)));
-  $("#pop-list").innerHTML = dispo.length ? dispo.map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}${state.rejouer && used.has(e) ? " <small>✓ déjà joué à ce niveau</small>" : ""}</button>`).join("") : '<p class="note" style="padding:.5rem">Cet élève a déjà joué avec tous les autres à ce niveau.</p>';
-  $("#pop-t").textContent += " (" + plural(dispo.length, "partenaire possible", "partenaires possibles") + (state.rejouer ? "" : " à ce niveau") + ")";
+  const dispo = state.eleves.filter(e => e !== nom && (state.rejouer === "oui" || !used.has(e)));
+  $("#pop-list").innerHTML = dispo.length ? dispo.map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}${state.rejouer === "oui" && used.has(e) ? " <small>✓ déjà joué à ce niveau</small>" : ""}</button>`).join("") : `<p class="note" style="padding:.5rem">Cet élève a déjà joué avec tous les autres${state.rejouer === "jamais" ? "" : " à ce niveau"}.</p>`;
+  $("#pop-t").textContent += " (" + plural(dispo.length, "partenaire possible", "partenaires possibles") + (state.rejouer === "oui" ? "" : state.rejouer === "jamais" ? ", jamais rencontrés" : " à ce niveau") + ")";
   $("#pop-clear").hidden = state.scores[nom][d] !== k;
   $("#pop-bg").hidden = false;
 }
