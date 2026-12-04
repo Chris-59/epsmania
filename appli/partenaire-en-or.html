@@ -163,7 +163,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .niveau-btn:hover{transform:scale(1.15)}
 .legende .niveau-btn{width:22px;height:22px;font-size:.7rem;cursor:default}
 .legende .niveau-btn:hover{transform:none}
-/* fiche élève : un élève à la fois, grands boutons, partenaire du défi */
+/* tableau de pastilles, liste des partenaires */
 .namebtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left;padding:0;font-weight:700}
 .namebtn:hover{text-decoration:underline;color:var(--bleu-t)}
 .niveau-btn{position:relative;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -293,7 +293,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 15 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 16 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -1045,11 +1045,11 @@ function openPartnerPop(b) {
   if (!state.scores[nom]) return;
   popCtx = { i, d, k };
   const sc = state.scores[nom], pa = state.partners[nom], cur = state.scores[nom][d] === k ? pa[d] : "";
-  const used = new Set(sc.map((x, j) => (j !== d && x > 0 && pa[j]) ? pa[j] : null).filter(Boolean));
+  const used = new Set(sc.map((x, j) => (j !== d && x === k && pa[j]) ? pa[j] : null).filter(Boolean));
   $("#pop-t").textContent = nom + " · défi " + (d + 1) + " · " + state.niveaux[k - 1].nom + " : avec qui ?";
   const dispo = state.eleves.filter(e => e !== nom && !used.has(e));
-  $("#pop-list").innerHTML = dispo.length ? dispo.map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}</button>`).join("") : '<p class="note" style="padding:.5rem">Cet élève a déjà joué avec tous les autres.</p>';
-  $("#pop-t").textContent += " (" + plural(dispo.length, "partenaire possible", "partenaires possibles") + ")";
+  $("#pop-list").innerHTML = dispo.length ? dispo.map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}</button>`).join("") : '<p class="note" style="padding:.5rem">Cet élève a déjà joué avec tous les autres à ce niveau.</p>';
+  $("#pop-t").textContent += " (" + plural(dispo.length, "partenaire possible", "partenaires possibles") + " à ce niveau" + ")";
   $("#pop-clear").hidden = state.scores[nom][d] !== k;
   $("#pop-bg").hidden = false;
 }
