@@ -178,20 +178,6 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 #pop-foot{display:flex;gap:.5rem;padding:.6rem}
 #pop-foot button{flex:1;text-align:center}
 .niveau-btn.wp::after{content:"";position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--dark)}
-.fiche-nav{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}
-.fiche-nav select{flex:1;min-width:0;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.55rem .75rem;font-size:1.05rem;font-weight:700;background:var(--blanc);color:var(--noir);min-height:46px}
-.fiche-nav .btn{min-height:46px;min-width:50px;justify-content:center;font-size:1.1rem}
-.fiche-sum{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
-.fiche-list{display:flex;flex-direction:column;gap:.5rem}
-.fiche-row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:10px;background:var(--fond)}
-.fiche-row .fd{font-family:var(--display);font-weight:800;color:var(--gris)}
-.fiche-row select{width:100%;min-width:0;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.5rem .6rem;font-size:.95rem;background:var(--blanc);color:var(--noir);min-height:46px}
-.fiche-btns{display:flex;gap:.4rem}
-.fbtn{width:52px;height:46px;border-radius:12px;border:2px solid var(--n0-bd);background:var(--n0-bg);color:var(--n0-tx);font-size:1.15rem;font-weight:800;cursor:pointer}
-.fbtn.n1{background:var(--n1);border-color:var(--n1);color:#fff}
-.fbtn.n2{background:var(--n2);border-color:var(--n2);color:var(--or-ink)}
-.fbtn.n3{background:var(--n3);border-color:var(--n3);color:#fff}
-@media(max-width:520px){.fiche-row{grid-template-columns:minmax(0,1fr) auto}.fiche-row .fd{grid-column:1/-1}.fbtn{width:46px}}
 .td-pts{font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--bleu-t)}
 .td-defis{font-weight:700;color:var(--gris)}
 .empty-state{padding:2rem 1.25rem;text-align:center;color:var(--gris)}
@@ -307,7 +293,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 13 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 15 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -413,15 +399,8 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
       <button class="btn btn-primary btn-sm" data-go="synthese">📊 Voir la synthèse</button>
     </div>
   </div>
-  <div class="affichage">Affichage de la saisie
-    <div class="seg" id="saisie-style" role="group" aria-label="Affichage de la saisie">
-      <button type="button" data-style="fiche" aria-pressed="true">👤 Fiche élève (avec qui)</button>
-      <button type="button" data-style="pastilles" aria-pressed="false">▦ Tableau de pastilles</button>
-    </div>
-  </div>
   <div class="legende" id="legende"></div>
-  <div class="card" id="fiche" hidden></div>
-  <div class="card" id="table-card" style="padding:0;overflow:hidden">
+    <div class="card" id="table-card" style="padding:0;overflow:hidden">
     <div class="obs-table-wrapper">
       <table class="obs-table"><thead id="obs-thead"></thead><tbody id="obs-tbody"></tbody></table>
     </div>
@@ -505,7 +484,6 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 const STORE = "epsmania-partenaire-en-or";
 const LABELS = ["–", "1", "2", "3"];
 const MAX_ELEVES = 300;
-const STYLES = ["pastilles", "fiche"];
 /* Niveaux proposés par activité : de simples points de départ, tous modifiables dans la configuration. */
 const PRESETS = {
   tt: { nom: "Tennis de table", emo: "🏓", regle: "3 essais au maximum par duo · Changer de partenaire après une validation ou 3 échecs.",
@@ -518,7 +496,7 @@ const PRESETS = {
 const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
-  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, saisie: "fiche", nbNiv: 3,
+  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3,
     eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
@@ -557,7 +535,6 @@ function load() {
       state.scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
       state.partners = (d.partners && typeof d.partners === "object") ? d.partners : {};
       readSetup(d, state);
-      state.saisie = STYLES.includes(d.saisie) ? d.saisie : "fiche";
     }
   } catch (e) {}
 }
@@ -777,8 +754,7 @@ $("#btn-start").addEventListener("click", () => {
 });
 $("#btn-reset").addEventListener("click", () => {
   if (!confirm("Réinitialiser toutes les données (élèves, activité, niveaux, séance et résultats) ?")) return;
-  const style = state.saisie;
-  state = freshState(); state.saisie = style;
+  state = freshState();
   save(); fillConfig(); renderEleveList(); closeImport(); showView("config"); toast("Données réinitialisées");
 });
 
@@ -1026,17 +1002,12 @@ $("#imp-ok").addEventListener("click", () => {
 });
 
 /* ================= SAISIE ================= */
-const HINTS = {
-  pastilles: "Toucher une pastille ouvre la liste des partenaires · Toucher un nom ouvre sa fiche",
-  fiche: "Un élève à la fois : choisir le partenaire puis le niveau réussi"
-};
+const HINT = "Toucher une pastille ouvre la liste des partenaires (ceux déjà rencontrés disparaissent)";
 function renderLegende() {
   $("#legende").innerHTML = '<span><span class="niveau-btn n0">–</span> Non réalisé</span>' +
     state.niveaux.slice(0, NB()).map((n, i) => `<span><span class="niveau-btn n${i + 1}">${i + 1}</span> ${esc(n.nom)} · ${esc(ptsTxt(n.pts))}${n.desc ? " · " + esc(n.desc) : ""}</span>`).join("") +
-    `<span>· ${HINTS[state.saisie]}</span>` + (state.regle ? `<span>· ${esc(state.regle)}</span>` : "");
-  document.querySelectorAll("#saisie-style button").forEach(b => b.setAttribute("aria-pressed", b.dataset.style === state.saisie ? "true" : "false"));
+    `<span>· ${HINT}</span>` + (state.regle ? `<span>· ${esc(state.regle)}</span>` : "");
 }
-let ficheI = 0;
 function renderSaisie() {
   const tb = $("#obs-tbody"), th = $("#obs-thead");
   renderLegende();
@@ -1044,14 +1015,11 @@ function renderSaisie() {
     th.innerHTML = "";
     tb.innerHTML = '<tr><td class="empty-state" style="position:static;text-align:center">Aucune séance démarrée.<br><button class="btn btn-orange btn-sm" data-go="config">⚙ Aller à la configuration</button></td></tr>';
     $("#seance-meta").innerHTML = "";
-    $("#fiche").hidden = true; $("#table-card").hidden = false;
     return;
   }
   fitScores();
   const dateStr = state.date ? new Date(state.date + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
   $("#seance-meta").innerHTML = `${state.classe ? `<span class="meta-pill"><strong>${esc(state.classe)}</strong></span>` : ""}<span class="meta-pill">${PRESETS[state.sport].emo} ${esc(sportLabel() || "Activité")}</span><span class="meta-pill">📅 ${esc(dateStr)}</span><span class="meta-pill">${plural(state.nbDefis, "défi")}</span><span class="meta-pill">👥 ${plural(state.eleves.length, "élève")}</span>`;
-  $("#fiche").hidden = state.saisie !== "fiche"; $("#table-card").hidden = state.saisie === "fiche";
-  if (state.saisie === "fiche") { renderFiche(); return; }
   const n = state.nbDefis;
   let head = "<tr><th>Élève</th>";
   for (let d = 0; d < n; d++) head += `<th class="th-defi">D${d + 1}</th>`;
@@ -1066,7 +1034,7 @@ function cellHTML(v, i, d) {
 function rowHTML(nom, i) {
   const sc = state.scores[nom], n = state.nbDefis;
   const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length;
-  let h = `<tr data-row="${i}"><td><button class="namebtn" data-fiche="${i}" title="Ouvrir la fiche : avec qui chaque défi a été réussi">${esc(nom)}</button></td>`;
+  let h = `<tr data-row="${i}"><td>${esc(nom)}</td>`;
   for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d)}</td>`;
   return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
 }
@@ -1079,7 +1047,9 @@ function openPartnerPop(b) {
   const sc = state.scores[nom], pa = state.partners[nom], cur = state.scores[nom][d] === k ? pa[d] : "";
   const used = new Set(sc.map((x, j) => (j !== d && x > 0 && pa[j]) ? pa[j] : null).filter(Boolean));
   $("#pop-t").textContent = nom + " · défi " + (d + 1) + " · " + state.niveaux[k - 1].nom + " : avec qui ?";
-  $("#pop-list").innerHTML = state.eleves.filter(e => e !== nom).map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}${used.has(e) ? " <small>✓ déjà fait</small>" : ""}</button>`).join("");
+  const dispo = state.eleves.filter(e => e !== nom && !used.has(e));
+  $("#pop-list").innerHTML = dispo.length ? dispo.map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}</button>`).join("") : '<p class="note" style="padding:.5rem">Cet élève a déjà joué avec tous les autres.</p>';
+  $("#pop-t").textContent += " (" + plural(dispo.length, "partenaire possible", "partenaires possibles") + ")";
   $("#pop-clear").hidden = state.scores[nom][d] !== k;
   $("#pop-bg").hidden = false;
 }
@@ -1107,49 +1077,12 @@ $("#pop-cancel").addEventListener("click", closePop);
 $("#pop-bg").addEventListener("click", e => { if (e.target.id === "pop-bg") closePop(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pop-bg").hidden) closePop(); });
 $("#obs-tbody").addEventListener("click", e => {
-  const f = e.target.closest("button[data-fiche]");
-  if (f) { ficheI = +f.dataset.fiche; state.saisie = "fiche"; save(); renderSaisie(); window.scrollTo(0, 0); return; }
   const b = e.target.closest("button[data-i]"); if (!b) return;
   openPartnerPop(b);
 });
 /* fiche élève */
 const partnersOf = nom => { const sc = state.scores[nom] || [], pa = state.partners[nom] || []; return sc.map((v, d) => v > 0 ? pa[d] : "").filter(Boolean); };
 const nbPartners = nom => new Set(partnersOf(nom)).size;
-function renderFiche() {
-  const box = $("#fiche"), n = state.eleves.length;
-  ficheI = Math.max(0, Math.min(n - 1, ficheI));
-  const nom = state.eleves[ficheI], sc = state.scores[nom], pa = state.partners[nom];
-  const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length, par = nbPartners(nom);
-  const y = window.scrollY;
-  let h = `<div class="fiche-nav"><button class="btn btn-ghost" data-f="prev" aria-label="Élève précédent">◀</button><select id="fiche-sel" aria-label="Élève">${state.eleves.map((e, i) => `<option value="${i}"${i === ficheI ? " selected" : ""}>${esc(e)}</option>`).join("")}</select><button class="btn btn-ghost" data-f="next" aria-label="Élève suivant">▶</button></div>`;
-  h += `<div class="fiche-sum"><span class="meta-pill"><strong>${fmtN(pts)}</strong> pts</span><span class="meta-pill"><strong>${def}</strong> / ${state.nbDefis} défis</span><span class="meta-pill"><strong>${par}</strong> ${par > 1 ? "partenaires différents" : "partenaire différent"}</span></div><div class="fiche-list">`;
-  for (let d = 0; d < state.nbDefis; d++) {
-    const v = sc[d] || 0, cur = pa[d] || "";
-    const used = new Set(sc.map((x, k) => (k !== d && x > 0 && pa[k]) ? pa[k] : null).filter(Boolean));
-    const opts = state.eleves.filter(e => e !== nom).map(e => `<option value="${esc(e)}"${e === cur ? " selected" : ""}>${esc(e)}${used.has(e) ? " ✓ déjà fait" : ""}</option>`).join("");
-    h += `<div class="fiche-row"><span class="fd">Défi ${d + 1}</span><select data-pd="${d}" aria-label="Partenaire du défi ${d + 1}"><option value="">Avec qui ?</option>${opts}</select><div class="fiche-btns">${LV().map(k => `<button class="fbtn ${v === k ? "n" + k : ""}" data-fd="${d}" data-n="${k}" aria-pressed="${v === k}" title="${esc(nivTitle(k))}">${k}</button>`).join("")}</div></div>`;
-  }
-  box.innerHTML = h + "</div>";
-  window.scrollTo(0, y);
-}
-$("#fiche").addEventListener("click", e => {
-  const nav = e.target.closest("[data-f]");
-  if (nav) { const n = state.eleves.length; ficheI = (ficheI + (nav.dataset.f === "next" ? 1 : -1) + n) % n; renderFiche(); window.scrollTo(0, 0); return; }
-  const b = e.target.closest("button[data-fd]"); if (!b) return;
-  const nom = state.eleves[ficheI], d = +b.dataset.fd, k = +b.dataset.n;
-  state.scores[nom][d] = state.scores[nom][d] === k ? 0 : k;
-  save(); renderFiche();
-});
-$("#fiche").addEventListener("change", e => {
-  if (e.target.id === "fiche-sel") { ficheI = +e.target.value; renderFiche(); return; }
-  const s = e.target.closest("select[data-pd]"); if (!s) return;
-  state.partners[state.eleves[ficheI]][+s.dataset.pd] = s.value; save(); renderFiche();
-});
-$("#saisie-style").addEventListener("click", e => {
-  const b = e.target.closest("button[data-style]"); if (!b) return;
-  state.saisie = b.dataset.style; save(); renderSaisie();
-});
-
 /* ================= SYNTHÈSE ================= */
 function getStats() {
   return state.eleves.filter(e => state.scores[e]).map(nom => {
