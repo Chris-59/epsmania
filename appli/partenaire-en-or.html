@@ -166,7 +166,17 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 /* fiche élève : un élève à la fois, grands boutons, partenaire du défi */
 .namebtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;text-align:left;padding:0;font-weight:700}
 .namebtn:hover{text-decoration:underline;color:var(--bleu-t)}
-.niveau-btn{position:relative}
+.niveau-btn{position:relative;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#pop-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}
+#pop{background:var(--blanc);color:var(--noir);border:1px solid var(--gris-clair);border-radius:14px;width:min(360px,100%);max-height:min(80vh,560px);display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#pop h3{font-family:var(--display);font-size:1.02rem;padding:.9rem 1rem .5rem}
+#pop-list{overflow-y:auto;padding:0 .6rem .4rem;display:flex;flex-direction:column;gap:.3rem}
+#pop-list button,#pop-foot button{border:0;border-radius:9px;background:var(--sunk);color:var(--noir);padding:.6rem .8rem;font-size:.98rem;font-weight:700;text-align:left;cursor:pointer;min-height:44px}
+#pop-list button:hover{background:var(--row-hover)}
+#pop-list button.cur{outline:3px solid var(--or)}
+#pop-list button small{color:var(--gris);font-weight:400}
+#pop-foot{display:flex;gap:.5rem;padding:.6rem}
+#pop-foot button{flex:1;text-align:center}
 .niveau-btn.wp::after{content:"";position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--dark)}
 .fiche-nav{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}
 .fiche-nav select{flex:1;min-width:0;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.55rem .75rem;font-size:1.05rem;font-weight:700;background:var(--blanc);color:var(--noir);min-height:46px}
@@ -297,7 +307,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 21 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -486,6 +496,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 
 </main>
 
+<div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1016,7 +1027,7 @@ $("#imp-ok").addEventListener("click", () => {
 
 /* ================= SAISIE ================= */
 const HINTS = {
-  pastilles: "Toucher un niveau pour le saisir, le retoucher pour l'effacer · Toucher un nom ouvre sa fiche (avec qui)",
+  pastilles: "Toucher un niveau pour le saisir, le retoucher pour l'effacer · Appui long sur une pastille : choisir le partenaire · Toucher un nom ouvre sa fiche",
   fiche: "Un élève à la fois : choisir le partenaire puis le niveau réussi"
 };
 function renderLegende() {
@@ -1059,7 +1070,44 @@ function rowHTML(nom, i) {
   for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d)}</td>`;
   return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
 }
+/* appui long (ou clic droit) sur une pastille : liste des partenaires possibles */
+let popCtx = null, lpTimer = 0, lpFired = false;
+function openPartnerPop(b) {
+  const i = +b.dataset.i, d = +b.dataset.d, k = +b.dataset.n, nom = state.eleves[i];
+  if (!state.scores[nom]) return;
+  popCtx = { i, d, k };
+  const sc = state.scores[nom], pa = state.partners[nom], cur = state.scores[nom][d] === k ? pa[d] : "";
+  const used = new Set(sc.map((x, j) => (j !== d && x > 0 && pa[j]) ? pa[j] : null).filter(Boolean));
+  $("#pop-t").textContent = nom + " · défi " + (d + 1) + " · " + state.niveaux[k - 1].nom + " : avec qui ?";
+  $("#pop-list").innerHTML = state.eleves.filter(e => e !== nom).map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}${used.has(e) ? " <small>✓ déjà fait</small>" : ""}</button>`).join("");
+  $("#pop-bg").hidden = false;
+}
+function closePop() { $("#pop-bg").hidden = true; popCtx = null; }
+function popChoose(name) {
+  if (!popCtx) return;
+  const nom = state.eleves[popCtx.i];
+  state.scores[nom][popCtx.d] = popCtx.k;
+  state.partners[nom][popCtx.d] = name;
+  save();
+  const tr = document.querySelector(`#obs-tbody tr[data-row="${popCtx.i}"]`); if (tr) tr.outerHTML = rowHTML(nom, popCtx.i);
+  const i = popCtx.i; closePop();
+  if (name) toast(nom + " : défi validé avec " + name);
+}
+$("#pop-list").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (b) popChoose(b.dataset.p); });
+$("#pop-none").addEventListener("click", () => popChoose(""));
+$("#pop-cancel").addEventListener("click", closePop);
+$("#pop-bg").addEventListener("click", e => { if (e.target.id === "pop-bg") closePop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pop-bg").hidden) closePop(); });
+const tbodyEl = $("#obs-tbody");
+tbodyEl.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".niveau-btn[data-i]"); if (!b) return;
+  lpFired = false; clearTimeout(lpTimer);
+  lpTimer = setTimeout(() => { lpFired = true; openPartnerPop(b); }, 500);
+});
+["pointerup", "pointerleave", "pointercancel", "pointermove"].forEach(t => tbodyEl.addEventListener(t, e => { if (t !== "pointermove" || Math.abs(e.movementX) + Math.abs(e.movementY) > 6) clearTimeout(lpTimer); }));
+tbodyEl.addEventListener("contextmenu", e => { const b = e.target.closest(".niveau-btn[data-i]"); if (!b) return; e.preventDefault(); clearTimeout(lpTimer); if (!lpFired) { lpFired = true; openPartnerPop(b); } });
 $("#obs-tbody").addEventListener("click", e => {
+  if (lpFired) { lpFired = false; e.preventDefault(); return; }
   const f = e.target.closest("button[data-fiche]");
   if (f) { ficheI = +f.dataset.fiche; state.saisie = "fiche"; save(); renderSaisie(); window.scrollTo(0, 0); return; }
   const b = e.target.closest("button[data-i]"); if (!b) return;
