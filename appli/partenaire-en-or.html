@@ -3,25 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Le Partenaire en Or · défis de tennis de table | EPS Mania</title>
+<title>Le Partenaire en Or · défis en EPS | EPS Mania</title>
 <meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('epsmania-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* Le Partenaire en Or : outil de terrain pour l'enseignant (saisie des défis en tennis de table).
-   Couleurs du logo EPS Mania : bleu, or, rouille, gris clair. */
+/* Le Partenaire en Or : outil de terrain pour l'enseignant (saisie de défis par niveaux de réussite).
+   Couleurs du logo EPS Mania : bleu, or, rouille, gris clair. Mode clair et mode sombre. */
 :root{
   --rouille:#D9661A; --bleu:#2A73D6; --or:#E9B411; --or-ink:#3D2E00; --gris-clair:#DFE2E8;
-  --noir:#1B1D22; --gris:#5A606B; --fond:#F6F7F9; --blanc:#FFFFFF; --sunk:#EEF1F5;
+  --noir:#1B1D22; --gris:#5A606B; --fond:#F6F7F9; --blanc:#FFFFFF; --sunk:#EEF1F5; --dark:#1B1D22;
+  --bleu-t:#2A73D6; --rouille-t:#D9661A; --or-t:#B88A00;
+  --rouille-soft:#FBE5D6; --rouille-soft-h:#F5C9AA; --or-soft:#FBF1D2;
+  --n0-bg:#E8ECF2; --n0-bd:#D0D7E0; --n0-tx:#7A8291; --row-alt:#F9FAFB; --row-hover:#EAF2FC; --sep:#C9CFD9; --ign:#A2A8B2;
+  --toast-bg:#1B1D22; --toast-ink:#FFFFFF;
   --n1:var(--bleu); --n2:var(--or); --n3:var(--rouille);
   --display:'Archivo','Arial Narrow',Arial,sans-serif;
   --body:'Atkinson Hyperlegible',Verdana,Geneva,sans-serif;
   --card-shadow:0 1px 2px rgba(27,29,34,.06),0 4px 14px rgba(27,29,34,.06);
   --radius:12px;
   color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --gris-clair:#323742; --noir:#F1F2F5; --gris:#A9AFBA; --fond:#14161A; --blanc:#1D2026; --sunk:#262A32; --dark:#0C0D10;
+  --bleu:#3A82E0; --bleu-t:#7DB2F7; --rouille-t:#F39A55; --or-t:#F0C545;
+  --rouille-soft:#3A2417; --rouille-soft-h:#4C2D1B; --or-soft:#3A3114;
+  --n0-bg:#2C313A; --n0-bd:#3B414C; --n0-tx:#8D95A3; --row-alt:#20242B; --row-hover:#27303D; --sep:#3B414C; --ign:#6B7280;
+  --toast-bg:#F1F2F5; --toast-ink:#1B1D22;
+  --card-shadow:none;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -30,21 +44,28 @@ button,input,select,textarea{font-family:var(--body)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 
 /* EN-TÊTE */
-header{background:var(--noir);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.25)}
-.hw{max-width:1280px;margin:0 auto;padding:8px 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;min-height:60px}
-.logo{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.2rem;color:var(--blanc);display:flex;align-items:center;gap:.5rem;line-height:1.1}
+header{background:var(--dark);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.hw{max-width:1280px;margin:0 auto;padding:8px 1.25rem;display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;min-height:60px}
+.logo{margin-right:auto;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.2rem;color:#fff;display:flex;align-items:center;gap:.5rem;line-height:1.1}
 .logo span{color:var(--or)}
 .logo small{display:block;font:400 .72rem/1.3 var(--body);color:#AEB4BF;font-stretch:100%}
+.logo .emo{font-size:1.5rem}
 .nav-tabs{display:flex;gap:.25rem;flex-wrap:wrap}
 .nav-tab{padding:.45rem .9rem;border-radius:7px;border:none;background:transparent;color:#AEB4BF;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px;transition:all .2s}
-.nav-tab:hover{background:rgba(255,255,255,.12);color:var(--blanc)}
+.nav-tab:hover{background:rgba(255,255,255,.12);color:#fff}
 .nav-tab[aria-selected="true"]{background:rgba(255,255,255,.12);color:var(--or)}
+.tools{display:flex;gap:.25rem}
+.tool-btn{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:7px;min-height:40px;min-width:40px;padding:0 .7rem;cursor:pointer;font-size:1.05rem;line-height:1}
+.tool-btn:hover{background:rgba(255,255,255,.2)}
+.tool-btn[aria-pressed="true"]{background:var(--or);color:var(--or-ink)}
 
 main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .majtop{font-size:.8rem;color:var(--gris);margin-bottom:.9rem}
 .majtop a{color:inherit}
 .view{display:none}
 .view.active{display:block}
+.immersif .majtop{display:none}
+.immersif main{padding-top:.7rem}
 
 /* CARTES */
 .card{background:var(--blanc);border-radius:var(--radius);box-shadow:var(--card-shadow);border:1px solid var(--gris-clair);padding:1.25rem 1.4rem;margin-bottom:1.25rem}
@@ -58,10 +79,10 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .eleve-list{display:flex;flex-direction:column;gap:.4rem;max-height:380px;overflow-y:auto;padding-right:2px}
 .eleve-row{display:flex;align-items:center;gap:.5rem}
 .eleve-row .num{width:24px;text-align:right;font-size:.78rem;color:var(--gris);flex-shrink:0}
-.eleve-row input[type=text],.field input{flex:1;width:100%;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.5rem .75rem;font-size:.95rem;background:var(--blanc);color:var(--noir);outline:none;min-height:40px}
-.eleve-row input:focus,.field input:focus{border-color:var(--bleu)}
-.del-btn{width:30px;height:30px;border-radius:50%;border:none;background:#FBE5D6;color:var(--rouille);font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.del-btn:hover{background:#F5C9AA}
+.eleve-row input[type=text],.field input,.field select{flex:1;width:100%;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.5rem .75rem;font-size:.95rem;background:var(--blanc);color:var(--noir);outline:none;min-height:40px}
+.eleve-row input:focus,.field input:focus,.field select:focus{border-color:var(--bleu)}
+.del-btn{width:30px;height:30px;border-radius:50%;border:none;background:var(--rouille-soft);color:var(--rouille-t);font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.del-btn:hover{background:var(--rouille-soft-h)}
 .empty-list{border:2px dashed var(--gris-clair);border-radius:10px;padding:1.1rem;text-align:center;color:var(--gris);font-size:.9rem;line-height:1.5}
 .btn-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
 .field{display:flex;flex-direction:column;gap:.3rem}
@@ -69,76 +90,93 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .fields{display:flex;flex-direction:column;gap:.75rem}
 
 .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:8px;border:none;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .18s;min-height:40px;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{background:var(--bleu);color:#fff}
-.btn-primary:hover{background:#1F5FB5}
+.btn-primary:hover{filter:brightness(.9)}
 .btn-orange{background:var(--rouille);color:#fff}
-.btn-orange:hover{background:#B85514}
+.btn-orange:hover{filter:brightness(.9)}
 .btn-or{background:var(--or);color:var(--or-ink)}
-.btn-or:hover{background:#D3A10C}
-.btn-noir{background:var(--noir);color:#fff}
+.btn-or:hover{filter:brightness(.92)}
+.btn-noir{background:var(--dark);color:#fff;border:1.5px solid var(--gris-clair)}
 .btn-noir:hover{background:#000}
-.btn-outline{background:transparent;border:1.5px solid var(--bleu);color:var(--bleu)}
-.btn-outline:hover{background:var(--bleu);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--bleu-t);color:var(--bleu-t)}
+.btn-outline:hover{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .btn-ghost{background:var(--sunk);color:var(--noir)}
 .btn-ghost:hover{background:var(--gris-clair)}
 .btn-sm{padding:.35rem .8rem;font-size:.82rem;min-height:34px}
 
-.niveau-chips{display:flex;gap:.5rem;flex-wrap:wrap}
-.niveau-chip{display:flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border-radius:20px;font-size:.85rem;font-weight:700;color:#fff}
-.chip-n1{background:var(--n1)}
-.chip-n2{background:var(--n2);color:var(--or-ink)}
-.chip-n3{background:var(--n3)}
+/* NIVEAUX MODIFIABLES */
+.niv-row{display:grid;grid-template-columns:34px 92px 84px minmax(0,1fr);gap:.5rem;align-items:end;margin-bottom:.7rem}
+.niv-row .field input{min-height:38px;padding:.4rem .6rem}
+.niv-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-bottom:2px}
+.niv-dot.d1{background:var(--n1)}
+.niv-dot.d2{background:var(--n2);color:var(--or-ink)}
+.niv-dot.d3{background:var(--n3)}
+@media(max-width:520px){.niv-row{grid-template-columns:34px minmax(0,1fr) 84px}.niv-row .niv-desc{grid-column:1/-1}}
 
 /* IMPORT */
 .import-card{border-top:4px solid var(--or)}
-.import-card textarea{width:100%;min-height:130px;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.6rem .75rem;font-size:.92rem;resize:vertical;outline:none}
+.import-card textarea{width:100%;min-height:130px;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.6rem .75rem;font-size:.92rem;resize:vertical;outline:none;background:var(--blanc);color:var(--noir)}
 .import-card textarea:focus{border-color:var(--bleu)}
 .imp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.75rem;margin:.9rem 0}
-.imp-opts select{width:100%;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.45rem .6rem;font-size:.9rem;min-height:40px;background:var(--blanc)}
 .imp-check{display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700;color:var(--noir);cursor:pointer}
 .imp-check input{width:18px;height:18px;accent-color:var(--bleu)}
-.seg{display:inline-flex;background:var(--sunk);border:1px solid var(--gris-clair);border-radius:9px;padding:3px}
+.seg{display:inline-flex;background:var(--sunk);border:1px solid var(--gris-clair);border-radius:9px;padding:3px;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:.4rem .8rem;border-radius:7px;font-size:.86rem;font-weight:700;color:var(--gris);cursor:pointer;min-height:34px}
-.seg button[aria-pressed="true"]{background:var(--blanc);color:var(--noir);box-shadow:var(--card-shadow)}
+.seg button[aria-pressed="true"]{background:var(--blanc);color:var(--noir);box-shadow:var(--card-shadow);outline:1px solid var(--gris-clair)}
 .imp-table-wrap{overflow-x:auto;border:1px solid var(--gris-clair);border-radius:10px}
 .imp-table{width:100%;border-collapse:collapse;font-size:.84rem}
 .imp-table th{background:var(--sunk);padding:.4rem;text-align:left;vertical-align:top}
-.imp-table th select{width:100%;min-width:120px;border:1.5px solid var(--gris-clair);border-radius:7px;padding:.3rem .4rem;font-size:.82rem;font-weight:700;background:var(--blanc)}
-.imp-table th select.on{border-color:var(--bleu);color:var(--bleu)}
+.imp-table th select{width:100%;min-width:120px;border:1.5px solid var(--gris-clair);border-radius:7px;padding:.3rem .4rem;font-size:.82rem;font-weight:700;background:var(--blanc);color:var(--noir)}
+.imp-table th select.on{border-color:var(--bleu-t);color:var(--bleu-t)}
 .imp-table td{padding:.35rem .55rem;border-top:1px solid var(--gris-clair);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
-.imp-table tr.ign td{color:#A2A8B2;text-decoration:line-through}
-.imp-result{margin-top:.9rem;padding:.75rem .9rem;border-radius:10px;background:#FBF1D2;font-size:.9rem;line-height:1.5}
+.imp-table td.ign{color:var(--ign)}
+.imp-result{margin-top:.9rem;padding:.75rem .9rem;border-radius:10px;background:var(--or-soft);font-size:.9rem;line-height:1.5}
 .imp-result b{font-family:var(--display);font-size:1.05rem}
 .imp-result .names{display:block;margin-top:.3rem;color:var(--gris);font-size:.84rem}
-.imp-result.err{background:#FBE5D6}
+.imp-result.err{background:var(--rouille-soft)}
 
 /* SAISIE */
 .saisie-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.1rem}
 .saisie-title{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:1.6rem}
-.saisie-title span{color:var(--rouille)}
+.saisie-title span{color:var(--rouille-t)}
 .legende{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin-bottom:1rem;font-size:.82rem;color:var(--gris);align-items:center}
 .legende span{display:flex;align-items:center;gap:.3rem}
+.affichage{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.9rem;font-size:.82rem;font-weight:700;color:var(--gris)}
 .obs-table-wrapper{overflow-x:auto}
 .obs-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.82rem}
-.obs-table th{background:var(--noir);color:#fff;font-family:var(--display);font-weight:700;padding:.5rem .4rem;text-align:center;white-space:nowrap}
+.obs-table th{background:var(--dark);color:#fff;font-family:var(--display);font-weight:700;padding:.5rem .4rem;text-align:center;white-space:nowrap}
 .obs-table th:first-child{text-align:left;padding-left:.8rem;min-width:130px;position:sticky;left:0;z-index:2}
 .obs-table th.th-defi{border-left:3px solid rgba(255,255,255,.35)}
 .obs-table th.th-total{background:var(--bleu)}
-.obs-table td{padding:.3rem .25rem;text-align:center;border-bottom:1px solid #EEF1F5;vertical-align:middle;background:var(--blanc)}
-.obs-table td.td-defi{border-left:3px solid #C9CFD9}
+.obs-table td{padding:.3rem .25rem;text-align:center;border-bottom:1px solid var(--sunk);vertical-align:middle;background:var(--blanc)}
+.obs-table td.td-defi{border-left:3px solid var(--sep)}
 .obs-table td:first-child{text-align:left;padding-left:.8rem;font-weight:700;font-size:.9rem;white-space:nowrap;position:sticky;left:0;z-index:1;box-shadow:2px 0 4px rgba(0,0,0,.05)}
-.obs-table tr:nth-child(even) td{background:#F9FAFB}
-.obs-table tr:hover td{background:#EAF2FC}
+.obs-table tr:nth-child(even) td{background:var(--row-alt)}
+.obs-table tr:hover td{background:var(--row-hover)}
 .defi-cell{display:flex;align-items:center;justify-content:center;gap:3px;height:34px}
 .niveau-btn{width:28px;height:28px;border-radius:50%;border:2px solid transparent;font-size:.78rem;font-weight:700;cursor:pointer;transition:transform .15s;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
-.niveau-btn.n0{background:#E8ECF2;border-color:#D0D7E0;color:#7A8291}
+.niveau-btn.n0{background:var(--n0-bg);border-color:var(--n0-bd);color:var(--n0-tx)}
 .niveau-btn.n1{background:var(--n1);border-color:var(--n1)}
 .niveau-btn.n2{background:var(--n2);border-color:var(--n2);color:var(--or-ink)}
 .niveau-btn.n3{background:var(--n3);border-color:var(--n3)}
 .niveau-btn:hover{transform:scale(1.15)}
 .legende .niveau-btn{width:22px;height:22px;font-size:.7rem;cursor:default}
 .legende .niveau-btn:hover{transform:none}
-.td-pts{font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--bleu)}
+/* saisie en jauge : trois barres de hauteur croissante */
+.jauge{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:36px}
+.jbar{width:18px;border:0;padding:0;border-radius:4px 4px 2px 2px;background:var(--n0-bg);cursor:pointer;transition:background .12s,transform .12s}
+.jbar:nth-child(1){height:12px}.jbar:nth-child(2){height:23px}.jbar:nth-child(3){height:34px}
+.jbar:hover{transform:scaleY(1.06);transform-origin:bottom}
+.jbar.on1{background:var(--n1)}.jbar.on2{background:var(--n2)}.jbar.on3{background:var(--n3)}
+/* saisie à touche unique : un seul bouton qui passe au niveau suivant */
+.cyc{width:48px;height:32px;border-radius:9px;border:2px solid transparent;font-size:1rem;font-weight:800;cursor:pointer;color:#fff;transition:transform .12s}
+.cyc:active{transform:scale(.94)}
+.cyc.n0{background:var(--n0-bg);border-color:var(--n0-bd);color:var(--n0-tx)}
+.cyc.n1{background:var(--n1)}
+.cyc.n2{background:var(--n2);color:var(--or-ink)}
+.cyc.n3{background:var(--n3)}
+.td-pts{font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--bleu-t)}
 .td-defis{font-weight:700;color:var(--gris)}
 .empty-state{padding:2rem 1.25rem;text-align:center;color:var(--gris)}
 .empty-state .btn{margin-top:.9rem}
@@ -156,33 +194,34 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 @media(max-width:820px){.synth-grid{grid-template-columns:minmax(0,1fr)}}
 .classement-list{display:flex;flex-direction:column;gap:.5rem;flex:1}
 .classement-row{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:8px;background:var(--fond);flex:1 1 auto}
-.classement-row:hover{background:#E6EDF7}
+.classement-row:hover{background:var(--row-hover)}
 .rank-badge{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:.85rem;flex-shrink:0}
 .rank-1{background:#FFD24A;color:#6B4A00}
 .rank-2{background:#C9CDD3;color:#3A3F47}
 .rank-3{background:#D08A4E;color:#fff}
 .rank-n{background:var(--blanc);color:var(--gris);border:1.5px solid var(--gris-clair)}
 .rank-name{flex:1;font-weight:700;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rank-bar-wrap{flex:2;height:10px;background:#E8ECF2;border-radius:5px;overflow:hidden}
+.rank-bar-wrap{flex:2;height:10px;background:var(--n0-bg);border-radius:5px;overflow:hidden}
 .rank-bar{height:100%;border-radius:5px;transition:width .6s ease}
-.rank-pts{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--bleu);min-width:48px;text-align:right}
+.rank-pts{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--bleu-t);min-width:56px;text-align:right}
 .rank-defis{font-size:.78rem;color:var(--gris);min-width:54px;text-align:right}
 .niveau-repartition{display:flex;gap:1rem;flex-wrap:wrap}
 .niv-block{flex:1;min-width:120px;border-radius:10px;padding:1rem;text-align:center;color:#fff}
 .niv-block .nb{font-family:var(--display);font-weight:900;font-size:2rem}
-.niv-block .nl{font-size:.8rem;opacity:.9}
+.niv-block .nl{font-size:.8rem;opacity:.95;font-weight:700}
+.niv-block .nd{font-size:.74rem;opacity:.9;margin-top:.15rem}
 .niv-block.n1bg{background:var(--n1)}
 .niv-block.n2bg{background:var(--n2);color:var(--or-ink)}
 .niv-block.n3bg{background:var(--n3)}
 .chart-wrap{position:relative;flex:1}
 .chart-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
 .heat-table{width:100%;border-collapse:collapse;font-size:.82rem}
-.heat-table th{padding:.5rem .4rem;background:var(--noir);color:#fff;font-family:var(--display);font-weight:700;text-align:center}
+.heat-table th{padding:.5rem .4rem;background:var(--dark);color:#fff;font-family:var(--display);font-weight:700;text-align:center}
 .heat-table th:first-child{text-align:left;padding-left:.7rem}
 .heat-table th.tot{background:var(--bleu)}
-.heat-table td{padding:.4rem;text-align:center;border-bottom:1px solid #EEF1F5}
+.heat-table td{padding:.4rem;text-align:center;border-bottom:1px solid var(--sunk)}
 .heat-table td:first-child{text-align:left;padding-left:.7rem;font-weight:700;white-space:nowrap}
-.heat-table tr:nth-child(even) td{background:#F9FAFB}
+.heat-table tr:nth-child(even) td{background:var(--row-alt)}
 .heat-dot{display:inline-block;width:20px;height:20px;border-radius:50%;line-height:20px;font-size:.75rem;font-weight:700;color:#fff}
 
 /* EXPORT */
@@ -190,26 +229,29 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .export-card{background:var(--blanc);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--card-shadow);border:1px solid var(--gris-clair);display:flex;flex-direction:column;gap:.75rem;border-top:4px solid var(--bleu)}
 .export-card.t-or{border-top-color:var(--or)}
 .export-card.t-rouille{border-top-color:var(--rouille)}
-.export-card.t-noir{border-top-color:var(--noir)}
+.export-card.t-noir{border-top-color:var(--gris)}
 .export-card .btn{margin-top:auto;align-self:flex-start}
 .export-icon{font-size:2rem}
 .export-name{font-family:var(--display);font-weight:800;font-size:1.05rem}
 .export-desc{font-size:.86rem;color:var(--gris);line-height:1.5}
 #export-preview{font-size:.82rem;color:var(--gris);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;max-height:240px;background:var(--fond);border-radius:8px;padding:1rem}
 
-#toast{position:fixed;bottom:2rem;right:2rem;background:var(--noir);color:#fff;padding:.75rem 1.25rem;border-radius:10px;font-weight:700;font-size:.9rem;box-shadow:0 4px 20px rgba(0,0,0,.25);transform:translateY(80px);opacity:0;transition:all .3s;z-index:9999;max-width:calc(100vw - 2rem)}
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--toast-bg);color:var(--toast-ink);padding:.75rem 1.25rem;border-radius:10px;font-weight:700;font-size:.9rem;box-shadow:0 4px 20px rgba(0,0,0,.25);transform:translateY(80px);opacity:0;transition:all .3s;z-index:9999;max-width:calc(100vw - 2rem)}
 #toast.show{transform:translateY(0);opacity:1}
-#toast.err{background:var(--rouille)}
+#toast.err{background:var(--rouille);color:#fff}
 
 @media(max-width:520px){
-  .nav-tab{padding:.35rem .55rem;font-size:.8rem}
+  .nav-tab{padding:.35rem .6rem;font-size:.8rem}
+  .nav-tab .lbl{display:none}
+  .nav-tab[aria-selected="true"] .lbl{display:inline}
+  .nav-tabs{order:3;flex-basis:100%;justify-content:space-between}
   main{padding:1rem .75rem 3rem}
   .hw{padding:8px .75rem}
   #toast{right:1rem;bottom:1rem}
 }
 @page{size:A4 landscape;margin:8mm}
 @media print{
-  header,.nav-tabs,.btn,.export-grid,.majtop,#toast{display:none!important}
+  header,.nav-tabs,.btn,.export-grid,.majtop,#toast,.affichage{display:none!important}
   .view{display:none!important}
   #view-synthese{display:block!important}
   body{background:#fff;min-height:0}
@@ -234,18 +276,22 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 
 <header>
   <div class="hw">
-    <div class="logo">🏓<div>Partenaire <span>en Or</span><small>Défis de tennis de table · EPS Mania</small></div></div>
+    <div class="logo"><span class="emo" id="logo-emo" aria-hidden="true">🏓</span><div>Partenaire <span>en Or</span><small id="logo-sub">Défis · Tennis de table · EPS Mania</small></div></div>
     <nav class="nav-tabs" role="tablist" aria-label="Rubriques">
-      <button class="nav-tab" role="tab" data-view="config" aria-selected="true">⚙ Configuration</button>
-      <button class="nav-tab" role="tab" data-view="saisie" aria-selected="false">✏ Saisie</button>
-      <button class="nav-tab" role="tab" data-view="synthese" aria-selected="false">📊 Synthèse</button>
-      <button class="nav-tab" role="tab" data-view="export" aria-selected="false">⬇ Export</button>
+      <button class="nav-tab" role="tab" data-view="config" aria-selected="true">⚙<span class="lbl"> Configuration</span></button>
+      <button class="nav-tab" role="tab" data-view="saisie" aria-selected="false">✏<span class="lbl"> Saisie</span></button>
+      <button class="nav-tab" role="tab" data-view="synthese" aria-selected="false">📊<span class="lbl"> Synthèse</span></button>
+      <button class="nav-tab" role="tab" data-view="export" aria-selected="false">⬇<span class="lbl"> Export</span></button>
     </nav>
+    <div class="tools">
+      <button class="tool-btn" id="btn-theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button>
+      <button class="tool-btn" id="btn-full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button>
+    </div>
   </div>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 21 h 22 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 21 h 41 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -289,7 +335,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
               </select></div>
             <div class="field" id="imp-classe-box" hidden><label for="imp-classe">Classe à importer</label><select id="imp-classe"></select></div>
             <div class="field"><label>Liste actuelle</label>
-              <div class="seg" role="group" aria-label="Mode d'import"><button type="button" data-mode="remplacer" aria-pressed="true">Remplacer</button><button type="button" data-mode="ajouter" aria-pressed="false">Compléter</button></div></div>
+              <div class="seg" id="imp-mode" role="group" aria-label="Mode d'import"><button type="button" data-mode="remplacer" aria-pressed="true">Remplacer</button><button type="button" data-mode="ajouter" aria-pressed="false">Compléter</button></div></div>
           </div>
           <p class="note" style="margin-bottom:.4rem">Vérifiez le rôle de chaque colonne (menus au-dessus du tableau). Les colonnes « Ignorer » ne sont pas importées.</p>
           <div class="imp-table-wrap"><table class="imp-table" id="imp-table"></table></div>
@@ -313,13 +359,20 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
       </div>
 
       <div class="card">
-        <div class="card-title">⭐ Barème des niveaux</div>
-        <div class="niveau-chips" style="margin-bottom:.75rem">
-          <div class="niveau-chip chip-n1">● N1 · 1 pt · 3 échanges</div>
-          <div class="niveau-chip chip-n2">◆ N2 · 2 pts · 5 échanges</div>
-          <div class="niveau-chip chip-n3">★ N3 · 3 pts · alternance CD/Rev</div>
+        <div class="card-title">🎯 Activité et niveaux</div>
+        <div class="fields">
+          <div class="field"><label for="cfg-sport">Activité</label>
+            <select id="cfg-sport"><option value="tt">Tennis de table</option><option value="bad">Badminton</option><option value="autre">Autre activité…</option></select></div>
+          <div class="field" id="sport-nom-box" hidden><label for="cfg-sport-nom">Nom de l'activité</label><input type="text" id="cfg-sport-nom" maxlength="40" placeholder="ex. Volley-ball"></div>
         </div>
-        <p class="note">3 essais au maximum par duo · Changer de partenaire après une validation ou 3 échecs.</p>
+        <p class="note" style="margin:.9rem 0 .6rem">Définissez les trois niveaux : nom, points et critère de réussite. Vous pouvez les modifier à tout moment, les points se recalculent sur les résultats déjà saisis.</p>
+        <div id="niv-edit">
+          <div class="niv-row"><span class="niv-dot d1">1</span><div class="field"><label for="niv-nom-1">Nom</label><input type="text" id="niv-nom-1" maxlength="24"></div><div class="field"><label for="niv-pts-1">Points</label><input type="number" id="niv-pts-1" min="0" max="20" step="0.5"></div><div class="field niv-desc"><label for="niv-desc-1">Critère de réussite</label><input type="text" id="niv-desc-1" maxlength="80" placeholder="ex. 3 échanges"></div></div>
+          <div class="niv-row"><span class="niv-dot d2">2</span><div class="field"><label for="niv-nom-2">Nom</label><input type="text" id="niv-nom-2" maxlength="24"></div><div class="field"><label for="niv-pts-2">Points</label><input type="number" id="niv-pts-2" min="0" max="20" step="0.5"></div><div class="field niv-desc"><label for="niv-desc-2">Critère de réussite</label><input type="text" id="niv-desc-2" maxlength="80" placeholder="ex. 5 échanges"></div></div>
+          <div class="niv-row"><span class="niv-dot d3">3</span><div class="field"><label for="niv-nom-3">Nom</label><input type="text" id="niv-nom-3" maxlength="24"></div><div class="field"><label for="niv-pts-3">Points</label><input type="number" id="niv-pts-3" min="0" max="20" step="0.5"></div><div class="field niv-desc"><label for="niv-desc-3">Critère de réussite</label><input type="text" id="niv-desc-3" maxlength="80" placeholder="ex. alternance coup droit et revers"></div></div>
+        </div>
+        <div class="field"><label for="cfg-regle">Règle de rotation ou consigne (facultatif)</label><input type="text" id="cfg-regle" maxlength="160" placeholder="ex. 3 essais par duo, puis changement de partenaire"></div>
+        <div class="btn-row"><button class="btn btn-ghost btn-sm" id="btn-niv-defaut" type="button">↺ Rétablir les niveaux proposés pour cette activité</button></div>
       </div>
 
       <div class="btn-row" style="margin-top:0">
@@ -343,13 +396,14 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
       <button class="btn btn-primary btn-sm" data-go="synthese">📊 Voir la synthèse</button>
     </div>
   </div>
-  <div class="legende">
-    <span><span class="niveau-btn n0">–</span> Non réalisé</span>
-    <span><span class="niveau-btn n1">1</span> N1 · 1 pt</span>
-    <span><span class="niveau-btn n2">2</span> N2 · 2 pts</span>
-    <span><span class="niveau-btn n3">3</span> N3 · 3 pts</span>
-    <span>· Toucher un niveau pour le saisir, le retoucher pour l'effacer</span>
+  <div class="affichage">Affichage de la saisie
+    <div class="seg" id="saisie-style" role="group" aria-label="Affichage de la saisie">
+      <button type="button" data-style="pastilles" aria-pressed="true">● Pastilles</button>
+      <button type="button" data-style="jauge" aria-pressed="false">▂▄▆ Jauge</button>
+      <button type="button" data-style="cycle" aria-pressed="false">☝ Touche unique</button>
+    </div>
   </div>
+  <div class="legende" id="legende"></div>
   <div class="card" style="padding:0;overflow:hidden">
     <div class="obs-table-wrapper">
       <table class="obs-table"><thead id="obs-thead"></thead><tbody id="obs-tbody"></tbody></table>
@@ -406,7 +460,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
     <div class="export-card t-or">
       <div class="export-icon">💾</div>
       <div class="export-name">Sauvegarde JSON</div>
-      <div class="export-desc">Toute la séance (élèves, défis, résultats) dans un fichier, pour la reprendre sur un autre appareil ou la garder en archive.</div>
+      <div class="export-desc">Toute la séance (élèves, activité, niveaux, résultats) dans un fichier, pour la reprendre sur un autre appareil ou la garder en archive.</div>
       <button class="btn btn-or" id="btn-json">💾 Sauvegarder (JSON)</button>
     </div>
     <div class="export-card t-noir">
@@ -431,17 +485,48 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 "use strict";
 /* ================= ÉTAT ================= */
 const STORE = "epsmania-partenaire-en-or";
-const POINTS = [0, 1, 2, 3];
 const LABELS = ["–", "1", "2", "3"];
-const COLORS = ["n0", "n1", "n2", "n3"];
 const MAX_ELEVES = 300;
+const STYLES = ["pastilles", "jauge", "cycle"];
+/* Niveaux proposés par activité : de simples points de départ, tous modifiables dans la configuration. */
+const PRESETS = {
+  tt: { nom: "Tennis de table", emo: "🏓", regle: "3 essais au maximum par duo · Changer de partenaire après une validation ou 3 échecs.",
+    niveaux: [{ nom: "N1", pts: 1, desc: "3 échanges" }, { nom: "N2", pts: 2, desc: "5 échanges" }, { nom: "N3", pts: 3, desc: "alternance coup droit et revers" }] },
+  bad: { nom: "Badminton", emo: "🏸", regle: "3 essais au maximum par duo · Changer de partenaire après une validation ou 3 échecs.",
+    niveaux: [{ nom: "N1", pts: 1, desc: "5 échanges" }, { nom: "N2", pts: 2, desc: "10 échanges" }, { nom: "N3", pts: 3, desc: "10 échanges en alternant dégagés et amortis" }] },
+  autre: { nom: "", emo: "🎯", regle: "",
+    niveaux: [{ nom: "N1", pts: 1, desc: "" }, { nom: "N2", pts: 2, desc: "" }, { nom: "N3", pts: 3, desc: "" }] }
+};
+const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-let state = { eleves: [], nbDefis: 14, classe: "", date: today(), scores: {} }; // scores[nom][défi] = 0|1|2|3
+function freshState() {
+  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, saisie: "pastilles",
+    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
+}
+let state = freshState();
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+const clampDefis = v => Math.max(1, Math.min(20, parseInt(v, 10) || 14));
+function normNiveaux(arr, fb) {
+  return [0, 1, 2].map(i => {
+    const x = (Array.isArray(arr) && arr[i] && typeof arr[i] === "object") ? arr[i] : {};
+    const p = parseFloat(x.pts);
+    return { nom: String(x.nom == null ? fb[i].nom : x.nom).trim().slice(0, 24) || "N" + (i + 1),
+             pts: isFinite(p) ? Math.max(0, Math.min(20, Math.round(p * 100) / 100)) : fb[i].pts,
+             desc: String(x.desc == null ? fb[i].desc : x.desc).slice(0, 80) };
+  });
+}
+function readSetup(d, into) { // activité, niveaux, règle : lus dans l'état enregistré ou dans une sauvegarde
+  const sp = PRESETS[d.sport] ? d.sport : "tt";
+  into.sport = sp;
+  into.sportNom = sp === "autre" ? String(d.sportNom || "").slice(0, 40) : PRESETS[sp].nom;
+  into.niveaux = normNiveaux(d.niveaux, PRESETS[sp].niveaux);
+  into.regle = typeof d.regle === "string" ? d.regle.slice(0, 160) : PRESETS[sp].regle;
+}
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -451,12 +536,59 @@ function load() {
       state.classe = String(d.classe || "");
       state.date = d.date || today();
       state.scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
+      readSetup(d, state);
+      state.saisie = STYLES.includes(d.saisie) ? d.saisie : "pastilles";
     }
   } catch (e) {}
 }
-const clampDefis = v => Math.max(1, Math.min(20, parseInt(v, 10) || 14));
 const hasResults = () => Object.values(state.scores).some(a => Array.isArray(a) && a.some(v => v > 0));
 const plural = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
+const fmtN = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2)).replace(".", ",");
+const ptsTxt = p => fmtN(p) + " pt" + (p >= 2 ? "s" : "");
+const ptsOf = v => (v > 0 && state.niveaux[v - 1]) ? state.niveaux[v - 1].pts : 0;
+const sum = arr => Math.round(arr.reduce((s, x) => s + x, 0) * 100) / 100;
+const nivTitle = v => { const n = state.niveaux[v - 1]; return n.nom + " · " + ptsTxt(n.pts) + (n.desc ? " · " + n.desc : ""); };
+const sportLabel = () => state.sportNom.trim();
+function sportDe() { const n = sportLabel(); if (!n) return "défis"; const l = n === n.toUpperCase() ? n : n.charAt(0).toLowerCase() + n.slice(1); return "défis " + (/^[aeiouyàâéèêîïôù]/i.test(l) ? "d'" : "de ") + l; }
+
+/* ================= THÈME ET PLEIN ÉCRAN ================= */
+function applyTheme(t, persist) {
+  document.documentElement.setAttribute("data-theme", t);
+  if (persist) {
+    try { localStorage.setItem("epsmania-theme", t); } catch (e) {}
+    try { if (parent !== window) parent.document.documentElement.setAttribute("data-theme", t); } catch (e) {} // la page du site suit le choix
+  }
+  const b = $("#btn-theme");
+  b.textContent = t === "dark" ? "☀️" : "🌙";
+  b.setAttribute("aria-label", t === "dark" ? "Passer en mode clair" : "Passer en mode sombre");
+  b.title = t === "dark" ? "Mode clair" : "Mode sombre";
+  redrawChart();
+}
+$("#btn-theme").addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+window.addEventListener("storage", e => { if (e.key === "epsmania-theme" && (e.newValue === "dark" || e.newValue === "light")) applyTheme(e.newValue, false); });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { let s = null; try { s = localStorage.getItem("epsmania-theme"); } catch (x) {} if (s !== "dark" && s !== "light") applyTheme(e.matches ? "dark" : "light", false); }); } catch (e) {}
+
+let soft = false; // plein écran « léger » quand le navigateur n'a pas d'API plein écran (iPhone)
+const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const fsOk = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+function fsUpdate() {
+  const on = fsOn() || soft;
+  document.body.classList.toggle("immersif", on);
+  const b = $("#btn-full"); b.setAttribute("aria-pressed", on ? "true" : "false");
+  b.setAttribute("aria-label", on ? "Quitter le plein écran" : "Plein écran"); b.title = on ? "Quitter le plein écran" : "Plein écran";
+}
+$("#btn-full").addEventListener("click", () => {
+  const el = document.documentElement;
+  if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  if (soft) { soft = false; fsUpdate(); return; }
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (fsOk() && req) {
+    const r = req.call(el);
+    if (r && r.catch) r.catch(() => { soft = true; fsUpdate(); toast("Plein écran du navigateur indisponible ici : affichage agrandi à la place."); });
+  } else { soft = true; fsUpdate(); }
+});
+document.addEventListener("fullscreenchange", fsUpdate);
+document.addEventListener("webkitfullscreenchange", fsUpdate);
 
 /* ================= NAVIGATION ================= */
 function showView(id) {
@@ -472,7 +604,52 @@ document.addEventListener("click", e => {
   if (t) showView(t.dataset.view || t.dataset.go);
 });
 
-/* ================= CONFIGURATION ================= */
+/* ================= ACTIVITÉ ET NIVEAUX ================= */
+function applySport() {
+  const nom = sportLabel();
+  $("#logo-emo").textContent = PRESETS[state.sport].emo;
+  $("#logo-sub").textContent = "Défis" + (nom ? " · " + nom : "") + " · EPS Mania";
+  document.title = "Le Partenaire en Or · " + sportDe() + " | EPS Mania";
+}
+function fillSetup() {
+  $("#cfg-sport").value = state.sport;
+  $("#sport-nom-box").hidden = state.sport !== "autre";
+  $("#cfg-sport-nom").value = state.sport === "autre" ? state.sportNom : "";
+  state.niveaux.forEach((n, i) => { $("#niv-nom-" + (i + 1)).value = n.nom; $("#niv-pts-" + (i + 1)).value = n.pts; $("#niv-desc-" + (i + 1)).value = n.desc; });
+  $("#cfg-regle").value = state.regle;
+  applySport();
+}
+const sameNiv = (a, b) => a.every((n, i) => n.nom === b[i].nom && n.pts === b[i].pts && n.desc === b[i].desc);
+$("#cfg-sport").addEventListener("change", e => {
+  const k = e.target.value, cur = PRESETS[state.sport];
+  if (k === "autre") {
+    state.sport = "autre"; state.sportNom = "";
+  } else {
+    const custom = !sameNiv(state.niveaux, cur.niveaux) || state.regle !== cur.regle;
+    if (custom && !confirm("Remplacer vos niveaux et votre règle par ceux proposés pour " + PRESETS[k].nom + " ?")) { e.target.value = state.sport; return; }
+    state.sport = k; state.sportNom = PRESETS[k].nom; state.niveaux = clone(PRESETS[k].niveaux); state.regle = PRESETS[k].regle;
+  }
+  save(); fillSetup();
+  if (state.sport === "autre") $("#cfg-sport-nom").focus();
+});
+$("#cfg-sport-nom").addEventListener("input", e => { state.sportNom = e.target.value.slice(0, 40); save(); applySport(); });
+function readNiveaux() {
+  state.niveaux = state.niveaux.map((old, i) => {
+    const nom = $("#niv-nom-" + (i + 1)).value.trim().slice(0, 24) || "N" + (i + 1);
+    const p = parseFloat(String($("#niv-pts-" + (i + 1)).value).replace(",", "."));
+    return { nom, pts: isFinite(p) ? Math.max(0, Math.min(20, Math.round(p * 100) / 100)) : old.pts, desc: $("#niv-desc-" + (i + 1)).value.slice(0, 80) };
+  });
+  state.regle = $("#cfg-regle").value.slice(0, 160);
+  save();
+}
+["nom", "pts", "desc"].forEach(k => [1, 2, 3].forEach(i => $("#niv-" + k + "-" + i).addEventListener("input", readNiveaux)));
+$("#cfg-regle").addEventListener("input", readNiveaux);
+[1, 2, 3].forEach(i => ["nom", "pts"].forEach(k => $("#niv-" + k + "-" + i).addEventListener("blur", () => { $("#niv-nom-" + i).value = state.niveaux[i - 1].nom; $("#niv-pts-" + i).value = state.niveaux[i - 1].pts; })));
+$("#btn-niv-defaut").addEventListener("click", () => {
+  state.niveaux = clone(PRESETS[state.sport].niveaux); state.regle = PRESETS[state.sport].regle; save(); fillSetup(); toast("Niveaux proposés rétablis");
+});
+
+/* ================= LISTE DES ÉLÈVES ================= */
 function renderEleveList() {
   const el = $("#eleve-list");
   $("#eleve-count").textContent = plural(state.eleves.length, "élève");
@@ -532,6 +709,7 @@ function fillConfig() {
   $("#cfg-classe").value = state.classe;
   $("#cfg-date").value = state.date;
   $("#cfg-defis").value = state.nbDefis;
+  fillSetup();
 }
 function fitScores() {
   const n = state.nbDefis, keep = {};
@@ -543,7 +721,7 @@ function fitScores() {
   state.scores = keep;
 }
 $("#btn-start").addEventListener("click", () => {
-  readConfig();
+  readConfig(); readNiveaux();
   state.eleves = state.eleves.map(s => s.trim()).filter(Boolean);
   if (!state.eleves.length) { toast("Ajoutez ou importez au moins un élève.", true); return; }
   if (hasResults()) {
@@ -556,8 +734,9 @@ $("#btn-start").addEventListener("click", () => {
   showView("saisie");
 });
 $("#btn-reset").addEventListener("click", () => {
-  if (!confirm("Réinitialiser toutes les données (élèves, séance et résultats) ?")) return;
-  state = { eleves: [], nbDefis: 14, classe: "", date: today(), scores: {} };
+  if (!confirm("Réinitialiser toutes les données (élèves, activité, niveaux, séance et résultats) ?")) return;
+  const style = state.saisie;
+  state = freshState(); state.saisie = style;
   save(); fillConfig(); renderEleveList(); closeImport(); showView("config"); toast("Données réinitialisées");
 });
 
@@ -591,7 +770,6 @@ function detectSep(text) {
     const score = withSep / lines.length * 10 + Math.min(...counts.filter(c => c > 0)) / 100;
     if (score > bestScore) { bestScore = score; best = sep; }
   }
-  // Une virgule seule entre un nom et un prénom (« Martin, Léa ») ne vaut pas séparateur de colonnes si elle n'est pas sur la majorité des lignes
   return bestScore >= 5 ? best : "";
 }
 function parseCSV(text, sep) {
@@ -655,6 +833,7 @@ function buildName(r, roles, fmt) {
   if (fmt === "p") return prenom;
   return prenom + " " + nomAff;
 }
+const impMode = () => $("#imp-mode [aria-pressed='true']").dataset.mode;
 function computeImport() {
   if (!imp) return null;
   const header = $("#imp-header").checked;
@@ -662,7 +841,7 @@ function computeImport() {
   const ci = imp.roles.indexOf("classe");
   const filtre = (!$("#imp-classe-box").hidden && $("#imp-classe").value) || "";
   const fmt = $("#imp-format").value;
-  const mode = document.querySelector('.seg [aria-pressed="true"]').dataset.mode;
+  const mode = impMode();
   const base = mode === "ajouter" ? state.eleves.slice() : [];
   const names = [], deja = [], homonymes = [];
   let horsClasse = 0;
@@ -705,7 +884,6 @@ function startPreview(text, source) {
   $("#imp-header").checked = header;
   const sepName = { ";": "point-virgule", "\t": "tabulation", ",": "virgule", "": "une colonne" }[sep];
   $("#imp-source").textContent = source + " · " + plural(rows.length, "ligne") + " · séparateur : " + sepName + ".";
-  // Classe : liste des valeurs
   setupClasses();
   renderImport();
   $("#import-card").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -733,7 +911,7 @@ function renderImport() {
     h += `<th><select data-col="${c}" class="${r !== "ignorer" ? "on" : ""}" aria-label="Rôle de la colonne ${c + 1}">${ROLES.map(([v, l]) => `<option value="${v}"${v === r ? " selected" : ""}>${l}</option>`).join("")}</select>${header ? `<div class="note" style="margin-top:.25rem;font-weight:400">${esc(imp.rows[0][c] || "")}</div>` : ""}</th>`;
   }
   h += "</tr></thead><tbody>";
-  shown.forEach(r => { h += "<tr>"; for (let c = 0; c < nc; c++) h += `<td${(imp.roles[c] || "ignorer") === "ignorer" ? ' style="color:#A2A8B2"' : ""}>${esc(r[c] || "")}</td>`; h += "</tr>"; });
+  shown.forEach(r => { h += "<tr>"; for (let c = 0; c < nc; c++) h += `<td${(imp.roles[c] || "ignorer") === "ignorer" ? ' class="ign"' : ""}>${esc(r[c] || "")}</td>`; h += "</tr>"; });
   const reste = imp.rows.length - (header ? 1 : 0) - shown.length;
   if (reste > 0) h += `<tr><td colspan="${nc}" class="note">… et ${plural(reste, "autre ligne")}</td></tr>`;
   h += "</tbody>";
@@ -787,9 +965,9 @@ $("#imp-header").addEventListener("change", () => {
   setupClasses(); renderImport();
 });
 ["imp-format", "imp-classe"].forEach(id => $("#" + id).addEventListener("change", updateImportResult));
-document.querySelector(".seg").addEventListener("click", e => {
+$("#imp-mode").addEventListener("click", e => {
   const b = e.target.closest("button[data-mode]"); if (!b) return;
-  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  document.querySelectorAll("#imp-mode button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   updateImportResult();
 });
 $("#imp-cancel").addEventListener("click", closeImport);
@@ -798,7 +976,6 @@ $("#imp-ok").addEventListener("click", () => {
   if (res.mode === "remplacer" && hasResults() && !confirm("Remplacer la liste efface les résultats déjà saisis. Continuer ?")) return;
   if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; }
   else state.eleves = state.eleves.concat(res.names).slice(0, MAX_ELEVES);
-  // Une seule classe importée : elle renseigne le champ « Classe / Groupe » s'il est vide
   const filtre = !$("#imp-classe-box").hidden ? $("#imp-classe").value : "";
   const cl = filtre || (res.classes.length === 1 ? res.classes[0] : "");
   if (cl && !$("#cfg-classe").value.trim()) { $("#cfg-classe").value = cl; }
@@ -807,8 +984,20 @@ $("#imp-ok").addEventListener("click", () => {
 });
 
 /* ================= SAISIE ================= */
+const HINTS = {
+  pastilles: "Toucher un niveau pour le saisir, le retoucher pour l'effacer",
+  jauge: "Toucher une barre : plus elle est haute, plus le niveau est élevé. La retoucher efface.",
+  cycle: "Toucher la case pour passer au niveau suivant, puis pour effacer"
+};
+function renderLegende() {
+  $("#legende").innerHTML = '<span><span class="niveau-btn n0">–</span> Non réalisé</span>' +
+    state.niveaux.map((n, i) => `<span><span class="niveau-btn n${i + 1}">${i + 1}</span> ${esc(n.nom)} · ${esc(ptsTxt(n.pts))}${n.desc ? " · " + esc(n.desc) : ""}</span>`).join("") +
+    `<span>· ${HINTS[state.saisie]}</span>` + (state.regle ? `<span>· ${esc(state.regle)}</span>` : "");
+  document.querySelectorAll("#saisie-style button").forEach(b => b.setAttribute("aria-pressed", b.dataset.style === state.saisie ? "true" : "false"));
+}
 function renderSaisie() {
   const tb = $("#obs-tbody"), th = $("#obs-thead");
+  renderLegende();
   if (!Object.keys(state.scores).length || !state.eleves.length) {
     th.innerHTML = "";
     tb.innerHTML = '<tr><td class="empty-state" style="position:static;text-align:center">Aucune séance démarrée.<br><button class="btn btn-orange btn-sm" data-go="config">⚙ Aller à la configuration</button></td></tr>';
@@ -817,7 +1006,7 @@ function renderSaisie() {
   }
   fitScores();
   const dateStr = state.date ? new Date(state.date + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
-  $("#seance-meta").innerHTML = `${state.classe ? `<span class="meta-pill"><strong>${esc(state.classe)}</strong></span>` : ""}<span class="meta-pill">📅 ${esc(dateStr)}</span><span class="meta-pill">🏓 ${plural(state.nbDefis, "défi")}</span><span class="meta-pill">👥 ${plural(state.eleves.length, "élève")}</span>`;
+  $("#seance-meta").innerHTML = `${state.classe ? `<span class="meta-pill"><strong>${esc(state.classe)}</strong></span>` : ""}<span class="meta-pill">${PRESETS[state.sport].emo} ${esc(sportLabel() || "Activité")}</span><span class="meta-pill">📅 ${esc(dateStr)}</span><span class="meta-pill">${plural(state.nbDefis, "défi")}</span><span class="meta-pill">👥 ${plural(state.eleves.length, "élève")}</span>`;
   const n = state.nbDefis;
   let head = "<tr><th>Élève</th>";
   for (let d = 0; d < n; d++) head += `<th class="th-defi">D${d + 1}</th>`;
@@ -825,30 +1014,42 @@ function renderSaisie() {
   th.innerHTML = head;
   tb.innerHTML = state.eleves.map((nom, i) => rowHTML(nom, i)).join("");
 }
+function cellHTML(v, i, d) {
+  const at = `data-i="${i}" data-d="${d}"`;
+  if (state.saisie === "jauge")
+    return `<div class="jauge" role="group" aria-label="Défi ${d + 1}">${[1, 2, 3].map(k => `<button class="jbar${v >= k ? " on" + v : ""}" ${at} data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}" aria-label="Niveau ${k}"></button>`).join("")}</div>`;
+  if (state.saisie === "cycle")
+    return `<div class="defi-cell"><button class="cyc n${v}" ${at} data-cycle="1" title="Défi ${d + 1} · ${v ? esc(nivTitle(v)) : "non réalisé"} (toucher pour changer)" aria-label="Défi ${d + 1} : ${v ? "niveau " + v : "non réalisé"}, toucher pour changer">${LABELS[v]}</button></div>`;
+  return `<div class="defi-cell">${[1, 2, 3].map(k => `<button class="niveau-btn ${v === k ? "n" + k : "n0"}" ${at} data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}">${LABELS[k]}</button>`).join("")}</div>`;
+}
 function rowHTML(nom, i) {
   const sc = state.scores[nom], n = state.nbDefis;
-  const pts = sc.reduce((s, v) => s + POINTS[v], 0), def = sc.filter(v => v > 0).length;
+  const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length;
   let h = `<tr data-row="${i}"><td>${esc(nom)}</td>`;
-  for (let d = 0; d < n; d++) {
-    const v = sc[d] || 0;
-    h += `<td class="td-defi"><div class="defi-cell">${[1, 2, 3].map(nv => `<button class="niveau-btn ${v === nv ? COLORS[nv] : "n0"}" data-i="${i}" data-d="${d}" data-n="${nv}" aria-pressed="${v === nv}" title="Défi ${d + 1} · niveau ${nv} · ${nv} pt${nv > 1 ? "s" : ""}">${LABELS[nv]}</button>`).join("")}</div></td>`;
-  }
-  return h + `<td class="td-pts">${pts}</td><td class="td-defis">${def}</td></tr>`;
+  for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d)}</td>`;
+  return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
 }
 $("#obs-tbody").addEventListener("click", e => {
-  const b = e.target.closest("button[data-n]"); if (!b) return;
-  const i = +b.dataset.i, d = +b.dataset.d, nv = +b.dataset.n, nom = state.eleves[i];
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const i = +b.dataset.i, d = +b.dataset.d, nom = state.eleves[i];
   if (!state.scores[nom]) return;
-  state.scores[nom][d] = state.scores[nom][d] === nv ? 0 : nv;
+  const cur = state.scores[nom][d];
+  state.scores[nom][d] = b.dataset.cycle ? (cur + 1) % 4 : (cur === +b.dataset.n ? 0 : +b.dataset.n);
   save();
-  const tr = b.closest("tr"); tr.outerHTML = rowHTML(nom, i);
+  const had = document.activeElement === b;
+  b.closest("tr").outerHTML = rowHTML(nom, i);
+  if (had) { const nb = document.querySelector(`#obs-tbody button[data-i="${i}"][data-d="${d}"]` + (b.dataset.cycle ? "[data-cycle]" : `[data-n="${b.dataset.n}"]`)); if (nb) nb.focus(); }
+});
+$("#saisie-style").addEventListener("click", e => {
+  const b = e.target.closest("button[data-style]"); if (!b) return;
+  state.saisie = b.dataset.style; save(); renderSaisie();
 });
 
 /* ================= SYNTHÈSE ================= */
 function getStats() {
   return state.eleves.filter(e => state.scores[e]).map(nom => {
     const sc = state.scores[nom];
-    return { nom, sc, pts: sc.reduce((s, v) => s + POINTS[v], 0), def: sc.filter(v => v > 0).length, n1: sc.filter(v => v === 1).length, n2: sc.filter(v => v === 2).length, n3: sc.filter(v => v === 3).length };
+    return { nom, sc, pts: sum(sc.map(ptsOf)), def: sc.filter(v => v > 0).length, n1: sc.filter(v => v === 1).length, n2: sc.filter(v => v === 2).length, n3: sc.filter(v => v === 3).length };
   }).sort((a, b) => b.pts - a.pts || b.def - a.def || a.nom.localeCompare(b.nom, "fr"));
 }
 const fr1 = x => x.toFixed(1).replace(".", ",");
@@ -858,27 +1059,31 @@ function renderSynthese() {
   const vide = !data.length || !Object.keys(state.scores).length;
   $("#synth-content").hidden = vide; $("#synth-empty").hidden = !vide;
   if (vide) return;
-  const sum = k => data.reduce((s, d) => s + d[k], 0);
-  const totalPts = sum("pts"), totalDef = sum("def"), maxPts = data[0].pts;
+  const tot = k => data.reduce((s, d) => s + d[k], 0);
+  const totalPts = sum(data.map(d => d.pts)), totalDef = tot("def"), maxPts = data[0].pts;
   const kpis = [
     { v: data.length, l: "Élèves", c: "var(--noir)" },
-    { v: totalDef, l: "Défis réalisés", c: "var(--bleu)" },
-    { v: totalPts, l: "Points cumulés", c: "var(--rouille)" },
-    { v: fr1(totalPts / data.length), l: "Points moyens par élève", c: "#B88A00" },
+    { v: totalDef, l: "Défis réalisés", c: "var(--bleu-t)" },
+    { v: fmtN(totalPts), l: "Points cumulés", c: "var(--rouille-t)" },
+    { v: fr1(totalPts / data.length), l: "Points moyens par élève", c: "var(--or-t)" },
     { v: fr1(totalDef / data.length), l: "Défis moyens par élève", c: "var(--gris)" },
-    { v: maxPts, l: "Meilleur score", c: "var(--bleu)" }
+    { v: fmtN(maxPts), l: "Meilleur score", c: "var(--bleu-t)" }
   ];
   $("#kpi-grid").innerHTML = kpis.map(k => `<div class="stat-card"><div class="stat-value" style="color:${k.c}">${k.v}</div><div class="stat-label">${k.l}</div></div>`).join("");
-  $("#classement-list").innerHTML = data.map((d, i) => {
+  $("#classement-list").innerHTML = data.map(d => {
     const rank = data.findIndex(x => x.pts === d.pts && x.def === d.def); // ex aequo : même rang
     const cls = rank === 0 ? "rank-1" : rank === 1 ? "rank-2" : rank === 2 ? "rank-3" : "rank-n";
     const pct = maxPts > 0 ? Math.round(d.pts / maxPts * 100) : 0;
     const col = d.pts >= maxPts * .66 ? "var(--bleu)" : d.pts >= maxPts * .33 ? "var(--or)" : "var(--rouille)";
-    return `<div class="classement-row"><div class="rank-badge ${cls}">${rank + 1}</div><div class="rank-name">${esc(d.nom)}</div><div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${col}"></div></div><div class="rank-pts">${d.pts} pts</div><div class="rank-defis">${plural(d.def, "défi")}</div></div>`;
+    return `<div class="classement-row"><div class="rank-badge ${cls}">${rank + 1}</div><div class="rank-name">${esc(d.nom)}</div><div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${col}"></div></div><div class="rank-pts">${fmtN(d.pts)} pts</div><div class="rank-defis">${plural(d.def, "défi")}</div></div>`;
   }).join("");
-  $("#niv-repartition").innerHTML = `<div class="niv-block n1bg"><div class="nb">${sum("n1")}</div><div class="nl">Niveau 1 · 1 pt</div></div><div class="niv-block n2bg"><div class="nb">${sum("n2")}</div><div class="nl">Niveau 2 · 2 pts</div></div><div class="niv-block n3bg"><div class="nb">${sum("n3")}</div><div class="nl">Niveau 3 · 3 pts</div></div>`;
+  $("#niv-repartition").innerHTML = state.niveaux.map((n, i) => `<div class="niv-block n${i + 1}bg"><div class="nb">${tot("n" + (i + 1))}</div><div class="nl">${esc(n.nom)} · ${esc(ptsTxt(n.pts))}</div>${n.desc ? `<div class="nd">${esc(n.desc)}</div>` : ""}</div>`).join("");
   drawBarChart(data.slice(0, 10), maxPts);
   renderHeatTable(data);
+}
+function redrawChart() {
+  const v = $("#view-synthese");
+  if (v && v.classList.contains("active")) { const d = getStats(); if (d.length) drawBarChart(d.slice(0, 10), d[0].pts); }
 }
 function drawBarChart(data, maxVal) {
   const canvas = $("#chart-niv"); if (!canvas || !data.length) return;
@@ -888,20 +1093,21 @@ function drawBarChart(data, maxVal) {
   const dpr = window.devicePixelRatio || 1;
   canvas.width = W * dpr; canvas.height = H * dpr;
   const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const cInk = css("--noir") || "#1B1D22", cTrack = css("--n0-bg") || "#EEF1F5", cBlue = css("--bleu") || "#2A73D6", cOr = css("--or") || "#E9B411", cPts = css("--bleu-t") || "#2A73D6";
   ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif";
   const PAD_L = Math.min(130, Math.max(70, Math.ceil(Math.max(...data.map(d => ctx.measureText(d.nom).width))) + 10));
-  const maxW = Math.max(40, W - PAD_L - 56);
+  const maxW = Math.max(40, W - PAD_L - 64);
   const step = (H - PAD * 2) / data.length, bh = Math.min(30, Math.max(BAR_H, step - GAP));
   const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); };
   data.forEach((d, i) => {
     const y = PAD + i * step + (step - bh) / 2, bw = maxVal > 0 ? d.pts / maxVal * maxW : 0;
-    ctx.fillStyle = "#EEF1F5"; rr(PAD_L, y, maxW, bh, 4);
-    const g = ctx.createLinearGradient(PAD_L, 0, PAD_L + Math.max(bw, 1), 0); g.addColorStop(0, "#2A73D6"); g.addColorStop(1, "#E9B411");
+    ctx.fillStyle = cTrack; rr(PAD_L, y, maxW, bh, 4);
+    const g = ctx.createLinearGradient(PAD_L, 0, PAD_L + Math.max(bw, 1), 0); g.addColorStop(0, cBlue); g.addColorStop(1, cOr);
     ctx.fillStyle = g; if (bw > 4) rr(PAD_L, y, bw, bh, 4);
-    ctx.fillStyle = "#1B1D22"; ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.fillStyle = cInk; ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
     ctx.fillText(d.nom, PAD_L - 6, y + bh / 2);
-    ctx.fillStyle = "#2A73D6"; ctx.font = "800 12px Archivo, sans-serif"; ctx.textAlign = "left";
-    ctx.fillText(d.pts + " pts", PAD_L + maxW + 6, y + bh / 2);
+    ctx.fillStyle = cPts; ctx.font = "800 12px Archivo, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(fmtN(d.pts) + " pts", PAD_L + maxW + 6, y + bh / 2);
   });
 }
 function renderHeatTable(data) {
@@ -912,24 +1118,25 @@ function renderHeatTable(data) {
   data.forEach(d => {
     h += `<tr><td>${esc(d.nom)}</td>`;
     d.sc.forEach(v => {
-      const bg = v === 1 ? "var(--n1)" : v === 2 ? "var(--n2)" : v === 3 ? "var(--n3)" : "#E8ECF2";
+      const bg = v === 1 ? "var(--n1)" : v === 2 ? "var(--n2)" : v === 3 ? "var(--n3)" : "var(--n0-bg)";
       h += `<td><span class="heat-dot" style="background:${bg};${v === 2 ? "color:var(--or-ink)" : ""}">${v ? LABELS[v] : ""}</span></td>`;
     });
-    h += `<td style="font-weight:800;color:var(--bleu)">${d.pts}</td><td style="color:var(--gris);font-weight:700">${d.def}</td></tr>`;
+    h += `<td style="font-weight:800;color:var(--bleu-t)">${fmtN(d.pts)}</td><td style="color:var(--gris);font-weight:700">${d.def}</td></tr>`;
   });
   $("#heat-table").innerHTML = h + "</tbody>";
 }
-window.addEventListener("resize", () => {
-  if ($("#view-synthese").classList.contains("active")) { const d = getStats(); if (d.length) drawBarChart(d.slice(0, 10), d[0].pts); }
-});
+window.addEventListener("resize", redrawChart);
+let themeAvantImpression = null;
+window.addEventListener("beforeprint", () => { themeAvantImpression = document.documentElement.getAttribute("data-theme"); document.documentElement.setAttribute("data-theme", "light"); redrawChart(); });
+window.addEventListener("afterprint", () => { if (themeAvantImpression) document.documentElement.setAttribute("data-theme", themeAvantImpression); themeAvantImpression = null; redrawChart(); });
 
 /* ================= EXPORT ================= */
 const csvCell = v => { const s = String(v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-const fileStem = () => ["Partenaire en Or", state.classe, state.date].filter(Boolean).join(" ").replace(/[\\/:*?"<>|_#&']+/g, " ").replace(/\s+/g, " ").trim();
+const fileStem = () => ["Partenaire en Or", sportLabel(), state.classe, state.date].filter(Boolean).join(" ").replace(/[\\/:*?"<>|_#&']+/g, " ").replace(/\s+/g, " ").trim();
 function csvLines(withExtra) {
   const data = getStats(), n = state.nbDefis;
-  const head = ["Élève", ...Array.from({ length: n }, (_, i) => "D" + (i + 1)), "Points", "Défis"].concat(withExtra ? ["N1", "N2", "N3"] : []);
-  return { data, lines: [head.map(csvCell).join(";")].concat(data.map(d => [d.nom, ...d.sc, d.pts, d.def].concat(withExtra ? [d.n1, d.n2, d.n3] : []).map(csvCell).join(";"))) };
+  const head = ["Élève", ...Array.from({ length: n }, (_, i) => "D" + (i + 1)), "Points", "Défis"].concat(withExtra ? state.niveaux.map(x => x.nom) : []);
+  return { data, lines: [head.map(csvCell).join(";")].concat(data.map(d => [d.nom, ...d.sc, fmtN(d.pts), d.def].concat(withExtra ? [d.n1, d.n2, d.n3] : []).map(csvCell).join(";"))) };
 }
 function renderExportPreview() {
   fitScores();
@@ -940,17 +1147,18 @@ $("#btn-csv").addEventListener("click", () => {
   fitScores();
   const { data, lines } = csvLines(true);
   if (!data.length || !Object.keys(state.scores).length) { toast("Aucune donnée à exporter", true); return; }
-  const n = state.nbDefis, totalPts = data.reduce((s, d) => s + d.pts, 0), totalDef = data.reduce((s, d) => s + d.def, 0);
+  const n = state.nbDefis, totalPts = sum(data.map(d => d.pts)), totalDef = data.reduce((s, d) => s + d.def, 0);
   const vide = Array(n).fill("");
-  const out = [csvCell("Partenaire en Or · " + (state.classe || "Classe") + " · " + state.date)].concat(lines, [""],
-    [["TOTAL", ...vide, totalPts, totalDef].join(";"), ["Moyenne", ...vide, fr1(totalPts / data.length), fr1(totalDef / data.length)].join(";")]);
+  const bareme = "Niveaux : " + state.niveaux.map((x, i) => (i + 1) + " = " + x.nom + " (" + ptsTxt(x.pts) + (x.desc ? ", " + x.desc : "") + ")").join(" ; ");
+  const out = [csvCell("Partenaire en Or · " + [sportLabel(), state.classe || "Classe", state.date].filter(Boolean).join(" · ")), csvCell(bareme)].concat(lines, [""],
+    [["TOTAL", ...vide, fmtN(totalPts), totalDef].join(";"), ["Moyenne", ...vide, fr1(totalPts / data.length), fr1(totalDef / data.length)].join(";")]);
   download(fileStem() + ".csv", out.join("\r\n"), "text/csv;charset=utf-8");
   toast("CSV téléchargé");
 });
 $("#btn-json").addEventListener("click", () => {
   fitScores();
   const payload = {
-    meta: { outil: "Partenaire en Or (EPS Mania)", classe: state.classe, date: state.date, nbDefis: state.nbDefis, exportedAt: new Date().toISOString() },
+    meta: { outil: "Partenaire en Or (EPS Mania)", sport: state.sport, sportNom: state.sportNom, niveaux: state.niveaux, regle: state.regle, classe: state.classe, date: state.date, nbDefis: state.nbDefis, exportedAt: new Date().toISOString() },
     eleves: state.eleves, scores: state.scores,
     synthese: getStats().map(d => ({ nom: d.nom, pts: d.pts, def: d.def, n1: d.n1, n2: d.n2, n3: d.n3 }))
   };
@@ -966,11 +1174,13 @@ $("#json-file").addEventListener("change", e => {
       const d = JSON.parse(decodeBuffer(rd.result));
       if (!Array.isArray(d.eleves)) throw 0;
       if (hasResults() && !confirm("La séance en cours sur cet appareil sera remplacée. Continuer ?")) return;
+      const m = d.meta || {};
       state.eleves = d.eleves.map(String).slice(0, MAX_ELEVES);
       state.scores = d.scores && typeof d.scores === "object" ? d.scores : {};
-      state.classe = (d.meta && d.meta.classe) || "";
-      state.date = (d.meta && d.meta.date) || today();
-      state.nbDefis = clampDefis(d.meta && d.meta.nbDefis);
+      state.classe = m.classe || "";
+      state.date = m.date || today();
+      state.nbDefis = clampDefis(m.nbDefis);
+      readSetup(m, state); // anciennes sauvegardes sans activité : tennis de table et niveaux d'origine
       fitScores(); save(); fillConfig(); renderEleveList();
       toast("Séance chargée · " + plural(state.eleves.length, "élève"));
       showView("saisie");
@@ -996,7 +1206,8 @@ function toast(msg, err) {
 }
 
 /* ================= DÉMARRAGE ================= */
-load(); fillConfig(); renderEleveList();
+load(); applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+fillConfig(); renderEleveList(); fsUpdate();
 if (state.eleves.length && hasResults()) toast("Séance précédente retrouvée sur cet appareil");
 </script>
 </body>
