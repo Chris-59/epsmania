@@ -163,7 +163,9 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .niveau-btn.n1{background:var(--n1);border-color:var(--n1)}
 .niveau-btn.n2{background:var(--n2);border-color:var(--n2);color:var(--or-ink)}
 .niveau-btn.n3{background:var(--n3);border-color:var(--n3)}
-.niveau-btn:hover{transform:scale(1.15)}
+.niveau-btn:hover:not(:disabled){transform:scale(1.15)}
+.niveau-btn:disabled{opacity:.3;cursor:not-allowed}
+.niveau-btn.n0.nx{border-color:var(--or);box-shadow:0 0 0 2px rgba(233,180,17,.35)}
 .legende .niveau-btn{width:22px;height:22px;font-size:.7rem;cursor:default}
 .legende .niveau-btn:hover{transform:none}
 /* tableau de pastilles, liste des partenaires */
@@ -303,7 +305,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 23 h 29 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 23 h 42 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -1020,7 +1022,7 @@ $("#imp-ok").addEventListener("click", () => {
 });
 
 /* ================= SAISIE ================= */
-const HINT = "Toucher une pastille ouvre la liste des partenaires (ceux déjà rencontrés disparaissent)";
+const HINT = "Toucher une pastille ouvre la liste des partenaires (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert.";
 function renderLegende() {
   $("#legende").innerHTML = '<span><span class="niveau-btn n0">–</span> Non réalisé</span>' +
     state.niveaux.slice(0, NB()).map((n, i) => `<span><span class="niveau-btn n${i + 1}">${i + 1}</span> ${esc(n.nom)} · ${esc(ptsTxt(n.pts))}${n.desc ? " · " + esc(n.desc) : ""}</span>`).join("") +
@@ -1045,15 +1047,16 @@ function renderSaisie() {
   th.innerHTML = head;
   tb.innerHTML = state.eleves.map((nom, i) => rowHTML(nom, i)).join("");
 }
-function cellHTML(v, i, d) {
+function cellHTML(v, i, d, ff) {
+  const lock = v === 0 && d > ff, nx = v === 0 && d === ff;
   const p = v > 0 ? (state.partners[state.eleves[i]] || [])[d] : "";
-  return `<div class="defi-cell">${LV().map(k => `<button class="niveau-btn ${v === k ? "n" + k : "n0"}${v === k && p ? " wp" : ""}" data-i="${i}" data-d="${d}" data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}${v === k && p ? " · avec " + esc(p) : ""}">${LABELS[k]}</button>`).join("")}</div>`;
+  return `<div class="defi-cell">${LV().map(k => `<button class="niveau-btn ${v === k ? "n" + k : "n0"}${v === k && p ? " wp" : ""}${nx ? " nx" : ""}"${lock ? " disabled" : ""} data-i="${i}" data-d="${d}" data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}${v === k && p ? " · avec " + esc(p) : ""}">${LABELS[k]}</button>`).join("")}</div>`;
 }
 function rowHTML(nom, i) {
   const sc = state.scores[nom], n = state.nbDefis;
-  const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length;
+  const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length, ff = sc.findIndex(v => !v);
   let h = `<tr data-row="${i}"><td>${esc(nom)}</td>`;
-  for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d)}</td>`;
+  for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d, ff < 0 ? n : ff)}</td>`;
   return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
 }
 /* toucher une pastille : liste des partenaires possibles */
