@@ -307,7 +307,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 4 décembre 2026, 22 h 13 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -496,7 +496,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 
 </main>
 
-<div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
+<div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-clear">Effacer</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1027,7 +1027,7 @@ $("#imp-ok").addEventListener("click", () => {
 
 /* ================= SAISIE ================= */
 const HINTS = {
-  pastilles: "Toucher un niveau pour le saisir, le retoucher pour l'effacer · Appui long sur une pastille : choisir le partenaire · Toucher un nom ouvre sa fiche",
+  pastilles: "Toucher une pastille ouvre la liste des partenaires · Toucher un nom ouvre sa fiche",
   fiche: "Un élève à la fois : choisir le partenaire puis le niveau réussi"
 };
 function renderLegende() {
@@ -1070,8 +1070,8 @@ function rowHTML(nom, i) {
   for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d)}</td>`;
   return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
 }
-/* appui long (ou clic droit) sur une pastille : liste des partenaires possibles */
-let popCtx = null, lpTimer = 0, lpFired = false;
+/* toucher une pastille : liste des partenaires possibles */
+let popCtx = null;
 function openPartnerPop(b) {
   const i = +b.dataset.i, d = +b.dataset.d, k = +b.dataset.n, nom = state.eleves[i];
   if (!state.scores[nom]) return;
@@ -1080,6 +1080,7 @@ function openPartnerPop(b) {
   const used = new Set(sc.map((x, j) => (j !== d && x > 0 && pa[j]) ? pa[j] : null).filter(Boolean));
   $("#pop-t").textContent = nom + " · défi " + (d + 1) + " · " + state.niveaux[k - 1].nom + " : avec qui ?";
   $("#pop-list").innerHTML = state.eleves.filter(e => e !== nom).map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${esc(e)}${used.has(e) ? " <small>✓ déjà fait</small>" : ""}</button>`).join("");
+  $("#pop-clear").hidden = state.scores[nom][d] !== k;
   $("#pop-bg").hidden = false;
 }
 function closePop() { $("#pop-bg").hidden = true; popCtx = null; }
@@ -1095,30 +1096,21 @@ function popChoose(name) {
 }
 $("#pop-list").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (b) popChoose(b.dataset.p); });
 $("#pop-none").addEventListener("click", () => popChoose(""));
+$("#pop-clear").addEventListener("click", () => {
+  if (!popCtx) return;
+  const nom = state.eleves[popCtx.i], i = popCtx.i, d = popCtx.d;
+  state.scores[nom][d] = 0; state.partners[nom][d] = ""; save();
+  const tr = document.querySelector(`#obs-tbody tr[data-row="${i}"]`); if (tr) tr.outerHTML = rowHTML(nom, i);
+  closePop();
+});
 $("#pop-cancel").addEventListener("click", closePop);
 $("#pop-bg").addEventListener("click", e => { if (e.target.id === "pop-bg") closePop(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pop-bg").hidden) closePop(); });
-const tbodyEl = $("#obs-tbody");
-tbodyEl.addEventListener("pointerdown", e => {
-  const b = e.target.closest(".niveau-btn[data-i]"); if (!b) return;
-  lpFired = false; clearTimeout(lpTimer);
-  lpTimer = setTimeout(() => { lpFired = true; openPartnerPop(b); }, 500);
-});
-["pointerup", "pointerleave", "pointercancel", "pointermove"].forEach(t => tbodyEl.addEventListener(t, e => { if (t !== "pointermove" || Math.abs(e.movementX) + Math.abs(e.movementY) > 6) clearTimeout(lpTimer); }));
-tbodyEl.addEventListener("contextmenu", e => { const b = e.target.closest(".niveau-btn[data-i]"); if (!b) return; e.preventDefault(); clearTimeout(lpTimer); if (!lpFired) { lpFired = true; openPartnerPop(b); } });
 $("#obs-tbody").addEventListener("click", e => {
-  if (lpFired) { lpFired = false; e.preventDefault(); return; }
   const f = e.target.closest("button[data-fiche]");
   if (f) { ficheI = +f.dataset.fiche; state.saisie = "fiche"; save(); renderSaisie(); window.scrollTo(0, 0); return; }
   const b = e.target.closest("button[data-i]"); if (!b) return;
-  const i = +b.dataset.i, d = +b.dataset.d, nom = state.eleves[i];
-  if (!state.scores[nom]) return;
-  const cur = state.scores[nom][d];
-  state.scores[nom][d] = cur === +b.dataset.n ? 0 : +b.dataset.n;
-  save();
-  const had = document.activeElement === b;
-  b.closest("tr").outerHTML = rowHTML(nom, i);
-  if (had) { const nb = document.querySelector(`#obs-tbody button[data-i="${i}"][data-d="${d}"][data-n="${b.dataset.n}"]`); if (nb) nb.focus(); }
+  openPartnerPop(b);
 });
 /* fiche élève */
 const partnersOf = nom => { const sc = state.scores[nom] || [], pa = state.partners[nom] || []; return sc.map((v, d) => v > 0 ? pa[d] : "").filter(Boolean); };
