@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Partenaire en Or · défis de tennis de table | EPS Mania</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Le Partenaire en Or : outil de terrain pour l'enseignant (saisie des défis en tennis de table).
+   Couleurs du logo EPS Mania : bleu, or, rouille, gris clair. */
+:root{
+  --rouille:#D9661A; --bleu:#2A73D6; --or:#E9B411; --or-ink:#3D2E00; --gris-clair:#DFE2E8;
+  --noir:#1B1D22; --gris:#5A606B; --fond:#F6F7F9; --blanc:#FFFFFF; --sunk:#EEF1F5;
+  --n1:var(--bleu); --n2:var(--or); --n3:var(--rouille);
+  --display:'Archivo','Arial Narrow',Arial,sans-serif;
+  --body:'Atkinson Hyperlegible',Verdana,Geneva,sans-serif;
+  --card-shadow:0 1px 2px rgba(27,29,34,.06),0 4px 14px rgba(27,29,34,.06);
+  --radius:12px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--body);background:var(--fond);color:var(--noir);min-height:100vh;font-size:16px;line-height:1.45}
+button,input,select,textarea{font-family:var(--body)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+
+/* EN-TÊTE */
+header{background:var(--noir);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.hw{max-width:1280px;margin:0 auto;padding:8px 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;min-height:60px}
+.logo{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.2rem;color:var(--blanc);display:flex;align-items:center;gap:.5rem;line-height:1.1}
+.logo span{color:var(--or)}
+.logo small{display:block;font:400 .72rem/1.3 var(--body);color:#AEB4BF;font-stretch:100%}
+.nav-tabs{display:flex;gap:.25rem;flex-wrap:wrap}
+.nav-tab{padding:.45rem .9rem;border-radius:7px;border:none;background:transparent;color:#AEB4BF;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px;transition:all .2s}
+.nav-tab:hover{background:rgba(255,255,255,.12);color:var(--blanc)}
+.nav-tab[aria-selected="true"]{background:rgba(255,255,255,.12);color:var(--or)}
+
+main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
+.majtop{font-size:.8rem;color:var(--gris);margin-bottom:.9rem}
+.majtop a{color:inherit}
+.view{display:none}
+.view.active{display:block}
+
+/* CARTES */
+.card{background:var(--blanc);border-radius:var(--radius);box-shadow:var(--card-shadow);border:1px solid var(--gris-clair);padding:1.25rem 1.4rem;margin-bottom:1.25rem}
+.card-title{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:1.08rem;color:var(--noir);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.card-title .count{margin-left:auto;font:700 .8rem var(--body);color:var(--gris);background:var(--sunk);border-radius:20px;padding:.2rem .7rem}
+.note{font-size:.84rem;color:var(--gris);line-height:1.5}
+
+/* CONFIGURATION */
+.config-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+@media(max-width:760px){.config-grid{grid-template-columns:minmax(0,1fr)}}
+.eleve-list{display:flex;flex-direction:column;gap:.4rem;max-height:380px;overflow-y:auto;padding-right:2px}
+.eleve-row{display:flex;align-items:center;gap:.5rem}
+.eleve-row .num{width:24px;text-align:right;font-size:.78rem;color:var(--gris);flex-shrink:0}
+.eleve-row input[type=text],.field input{flex:1;width:100%;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.5rem .75rem;font-size:.95rem;background:var(--blanc);color:var(--noir);outline:none;min-height:40px}
+.eleve-row input:focus,.field input:focus{border-color:var(--bleu)}
+.del-btn{width:30px;height:30px;border-radius:50%;border:none;background:#FBE5D6;color:var(--rouille);font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.del-btn:hover{background:#F5C9AA}
+.empty-list{border:2px dashed var(--gris-clair);border-radius:10px;padding:1.1rem;text-align:center;color:var(--gris);font-size:.9rem;line-height:1.5}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field label{font-size:.82rem;color:var(--gris);font-weight:700}
+.fields{display:flex;flex-direction:column;gap:.75rem}
+
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:8px;border:none;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .18s;min-height:40px;text-decoration:none}
+.btn-primary{background:var(--bleu);color:#fff}
+.btn-primary:hover{background:#1F5FB5}
+.btn-orange{background:var(--rouille);color:#fff}
+.btn-orange:hover{background:#B85514}
+.btn-or{background:var(--or);color:var(--or-ink)}
+.btn-or:hover{background:#D3A10C}
+.btn-noir{background:var(--noir);color:#fff}
+.btn-noir:hover{background:#000}
+.btn-outline{background:transparent;border:1.5px solid var(--bleu);color:var(--bleu)}
+.btn-outline:hover{background:var(--bleu);color:#fff}
+.btn-ghost{background:var(--sunk);color:var(--noir)}
+.btn-ghost:hover{background:var(--gris-clair)}
+.btn-sm{padding:.35rem .8rem;font-size:.82rem;min-height:34px}
+
+.niveau-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.niveau-chip{display:flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border-radius:20px;font-size:.85rem;font-weight:700;color:#fff}
+.chip-n1{background:var(--n1)}
+.chip-n2{background:var(--n2);color:var(--or-ink)}
+.chip-n3{background:var(--n3)}
+
+/* IMPORT */
+.import-card{border-top:4px solid var(--or)}
+.import-card textarea{width:100%;min-height:130px;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.6rem .75rem;font-size:.92rem;resize:vertical;outline:none}
+.import-card textarea:focus{border-color:var(--bleu)}
+.imp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.75rem;margin:.9rem 0}
+.imp-opts select{width:100%;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.45rem .6rem;font-size:.9rem;min-height:40px;background:var(--blanc)}
+.imp-check{display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700;color:var(--noir);cursor:pointer}
+.imp-check input{width:18px;height:18px;accent-color:var(--bleu)}
+.seg{display:inline-flex;background:var(--sunk);border:1px solid var(--gris-clair);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;padding:.4rem .8rem;border-radius:7px;font-size:.86rem;font-weight:700;color:var(--gris);cursor:pointer;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--blanc);color:var(--noir);box-shadow:var(--card-shadow)}
+.imp-table-wrap{overflow-x:auto;border:1px solid var(--gris-clair);border-radius:10px}
+.imp-table{width:100%;border-collapse:collapse;font-size:.84rem}
+.imp-table th{background:var(--sunk);padding:.4rem;text-align:left;vertical-align:top}
+.imp-table th select{width:100%;min-width:120px;border:1.5px solid var(--gris-clair);border-radius:7px;padding:.3rem .4rem;font-size:.82rem;font-weight:700;background:var(--blanc)}
+.imp-table th select.on{border-color:var(--bleu);color:var(--bleu)}
+.imp-table td{padding:.35rem .55rem;border-top:1px solid var(--gris-clair);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.imp-table tr.ign td{color:#A2A8B2;text-decoration:line-through}
+.imp-result{margin-top:.9rem;padding:.75rem .9rem;border-radius:10px;background:#FBF1D2;font-size:.9rem;line-height:1.5}
+.imp-result b{font-family:var(--display);font-size:1.05rem}
+.imp-result .names{display:block;margin-top:.3rem;color:var(--gris);font-size:.84rem}
+.imp-result.err{background:#FBE5D6}
+
+/* SAISIE */
+.saisie-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.1rem}
+.saisie-title{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:1.6rem}
+.saisie-title span{color:var(--rouille)}
+.legende{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin-bottom:1rem;font-size:.82rem;color:var(--gris);align-items:center}
+.legende span{display:flex;align-items:center;gap:.3rem}
+.obs-table-wrapper{overflow-x:auto}
+.obs-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.82rem}
+.obs-table th{background:var(--noir);color:#fff;font-family:var(--display);font-weight:700;padding:.5rem .4rem;text-align:center;white-space:nowrap}
+.obs-table th:first-child{text-align:left;padding-left:.8rem;min-width:130px;position:sticky;left:0;z-index:2}
+.obs-table th.th-defi{border-left:3px solid rgba(255,255,255,.35)}
+.obs-table th.th-total{background:var(--bleu)}
+.obs-table td{padding:.3rem .25rem;text-align:center;border-bottom:1px solid #EEF1F5;vertical-align:middle;background:var(--blanc)}
+.obs-table td.td-defi{border-left:3px solid #C9CFD9}
+.obs-table td:first-child{text-align:left;padding-left:.8rem;font-weight:700;font-size:.9rem;white-space:nowrap;position:sticky;left:0;z-index:1;box-shadow:2px 0 4px rgba(0,0,0,.05)}
+.obs-table tr:nth-child(even) td{background:#F9FAFB}
+.obs-table tr:hover td{background:#EAF2FC}
+.defi-cell{display:flex;align-items:center;justify-content:center;gap:3px;height:34px}
+.niveau-btn{width:28px;height:28px;border-radius:50%;border:2px solid transparent;font-size:.78rem;font-weight:700;cursor:pointer;transition:transform .15s;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.niveau-btn.n0{background:#E8ECF2;border-color:#D0D7E0;color:#7A8291}
+.niveau-btn.n1{background:var(--n1);border-color:var(--n1)}
+.niveau-btn.n2{background:var(--n2);border-color:var(--n2);color:var(--or-ink)}
+.niveau-btn.n3{background:var(--n3);border-color:var(--n3)}
+.niveau-btn:hover{transform:scale(1.15)}
+.legende .niveau-btn{width:22px;height:22px;font-size:.7rem;cursor:default}
+.legende .niveau-btn:hover{transform:none}
+.td-pts{font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--bleu)}
+.td-defis{font-weight:700;color:var(--gris)}
+.empty-state{padding:2rem 1.25rem;text-align:center;color:var(--gris)}
+.empty-state .btn{margin-top:.9rem}
+.seance-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.35rem}
+.meta-pill{background:var(--blanc);border-radius:20px;padding:.3rem .75rem;font-size:.8rem;color:var(--gris);font-weight:700;border:1px solid var(--gris-clair)}
+.meta-pill strong{color:var(--noir)}
+
+/* SYNTHÈSE */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
+.stat-card{background:var(--blanc);border-radius:var(--radius);padding:1.2rem 1rem;box-shadow:var(--card-shadow);border:1px solid var(--gris-clair);text-align:center}
+.stat-value{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:2.2rem;line-height:1;margin-bottom:.3rem}
+.stat-label{font-size:.8rem;color:var(--gris);font-weight:700}
+.synth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+.synth-grid .card{margin-bottom:0;display:flex;flex-direction:column}
+@media(max-width:820px){.synth-grid{grid-template-columns:minmax(0,1fr)}}
+.classement-list{display:flex;flex-direction:column;gap:.5rem;flex:1}
+.classement-row{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:8px;background:var(--fond);flex:1 1 auto}
+.classement-row:hover{background:#E6EDF7}
+.rank-badge{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:.85rem;flex-shrink:0}
+.rank-1{background:#FFD24A;color:#6B4A00}
+.rank-2{background:#C9CDD3;color:#3A3F47}
+.rank-3{background:#D08A4E;color:#fff}
+.rank-n{background:var(--blanc);color:var(--gris);border:1.5px solid var(--gris-clair)}
+.rank-name{flex:1;font-weight:700;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-bar-wrap{flex:2;height:10px;background:#E8ECF2;border-radius:5px;overflow:hidden}
+.rank-bar{height:100%;border-radius:5px;transition:width .6s ease}
+.rank-pts{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--bleu);min-width:48px;text-align:right}
+.rank-defis{font-size:.78rem;color:var(--gris);min-width:54px;text-align:right}
+.niveau-repartition{display:flex;gap:1rem;flex-wrap:wrap}
+.niv-block{flex:1;min-width:120px;border-radius:10px;padding:1rem;text-align:center;color:#fff}
+.niv-block .nb{font-family:var(--display);font-weight:900;font-size:2rem}
+.niv-block .nl{font-size:.8rem;opacity:.9}
+.niv-block.n1bg{background:var(--n1)}
+.niv-block.n2bg{background:var(--n2);color:var(--or-ink)}
+.niv-block.n3bg{background:var(--n3)}
+.chart-wrap{position:relative;flex:1}
+.chart-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.heat-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.heat-table th{padding:.5rem .4rem;background:var(--noir);color:#fff;font-family:var(--display);font-weight:700;text-align:center}
+.heat-table th:first-child{text-align:left;padding-left:.7rem}
+.heat-table th.tot{background:var(--bleu)}
+.heat-table td{padding:.4rem;text-align:center;border-bottom:1px solid #EEF1F5}
+.heat-table td:first-child{text-align:left;padding-left:.7rem;font-weight:700;white-space:nowrap}
+.heat-table tr:nth-child(even) td{background:#F9FAFB}
+.heat-dot{display:inline-block;width:20px;height:20px;border-radius:50%;line-height:20px;font-size:.75rem;font-weight:700;color:#fff}
+
+/* EXPORT */
+.export-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.export-card{background:var(--blanc);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--card-shadow);border:1px solid var(--gris-clair);display:flex;flex-direction:column;gap:.75rem;border-top:4px solid var(--bleu)}
+.export-card.t-or{border-top-color:var(--or)}
+.export-card.t-rouille{border-top-color:var(--rouille)}
+.export-card.t-noir{border-top-color:var(--noir)}
+.export-card .btn{margin-top:auto;align-self:flex-start}
+.export-icon{font-size:2rem}
+.export-name{font-family:var(--display);font-weight:800;font-size:1.05rem}
+.export-desc{font-size:.86rem;color:var(--gris);line-height:1.5}
+#export-preview{font-size:.82rem;color:var(--gris);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;max-height:240px;background:var(--fond);border-radius:8px;padding:1rem}
+
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--noir);color:#fff;padding:.75rem 1.25rem;border-radius:10px;font-weight:700;font-size:.9rem;box-shadow:0 4px 20px rgba(0,0,0,.25);transform:translateY(80px);opacity:0;transition:all .3s;z-index:9999;max-width:calc(100vw - 2rem)}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.err{background:var(--rouille)}
+
+@media(max-width:520px){
+  .nav-tab{padding:.35rem .55rem;font-size:.8rem}
+  main{padding:1rem .75rem 3rem}
+  .hw{padding:8px .75rem}
+  #toast{right:1rem;bottom:1rem}
+}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  header,.nav-tabs,.btn,.export-grid,.majtop,#toast{display:none!important}
+  .view{display:none!important}
+  #view-synthese{display:block!important}
+  body{background:#fff;min-height:0}
+  main{padding:0}
+  .card,.stat-card{box-shadow:none;break-inside:avoid}
+  .stats-grid{margin-bottom:.7rem;gap:.5rem}
+  .stat-card{padding:.5rem}
+  .stat-value{font-size:1.5rem}
+  .synth-grid{gap:.7rem}
+  .classement-list{gap:.2rem}
+  .classement-row{padding:.2rem .5rem;flex:0 0 auto}
+  .rank-badge{width:24px;height:24px;font-size:.75rem}
+  .niv-block{padding:.5rem}
+  .niv-block .nb{font-size:1.4rem}
+  .chart-wrap{min-height:260px}
+  .heat-table tr{break-inside:avoid}
+  .card{padding:.8rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hw">
+    <div class="logo">🏓<div>Partenaire <span>en Or</span><small>Défis de tennis de table · EPS Mania</small></div></div>
+    <nav class="nav-tabs" role="tablist" aria-label="Rubriques">
+      <button class="nav-tab" role="tab" data-view="config" aria-selected="true">⚙ Configuration</button>
+      <button class="nav-tab" role="tab" data-view="saisie" aria-selected="false">✏ Saisie</button>
+      <button class="nav-tab" role="tab" data-view="synthese" aria-selected="false">📊 Synthèse</button>
+      <button class="nav-tab" role="tab" data-view="export" aria-selected="false">⬇ Export</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<p class="majtop">Mise à jour : 4 décembre 2026, 21 h 22 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+
+<!-- ============ CONFIGURATION ============ -->
+<div id="view-config" class="view active">
+  <div class="config-grid">
+
+    <div>
+      <div class="card">
+        <div class="card-title">👥 Liste des élèves <span class="count" id="eleve-count">0 élève</span></div>
+        <div class="eleve-list" id="eleve-list"></div>
+        <div class="btn-row">
+          <button class="btn btn-or btn-sm" id="btn-import-file">📥 Importer un fichier CSV</button>
+          <button class="btn btn-outline btn-sm" id="btn-import-paste">📋 Coller une liste</button>
+          <button class="btn btn-outline btn-sm" id="btn-add">+ Ajouter un élève</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" id="btn-modele">⬇ Modèle de fichier CSV</button>
+          <button class="btn btn-ghost btn-sm" id="btn-exemple">Exemple fictif (15 élèves)</button>
+          <button class="btn btn-ghost btn-sm" id="btn-vider">Vider la liste</button>
+        </div>
+        <input type="file" id="csv-file" accept=".csv,.txt,text/csv,text/plain" hidden>
+      </div>
+
+      <!-- Import -->
+      <div class="card import-card" id="import-card" hidden>
+        <div class="card-title">📥 Importer des élèves</div>
+        <div id="imp-paste-zone" hidden>
+          <p class="note" style="margin-bottom:.5rem">Collez une colonne copiée depuis un tableur, Pronote ou l'ENT, ou tapez un élève par ligne.</p>
+          <textarea id="imp-text" placeholder="MARTIN;Léa;3e B&#10;DURAND;Hugo;3e B&#10;BENALI;Inès;3e B"></textarea>
+          <div class="btn-row"><button class="btn btn-primary btn-sm" id="imp-analyse">Analyser la liste</button></div>
+        </div>
+        <div id="imp-preview" hidden>
+          <p class="note" id="imp-source"></p>
+          <div class="imp-opts">
+            <label class="imp-check"><input type="checkbox" id="imp-header"> La première ligne contient les titres</label>
+            <div class="field"><label for="imp-format">Nom affiché</label>
+              <select id="imp-format">
+                <option value="pn">Prénom Nom (Léa Martin)</option>
+                <option value="pi">Prénom et initiale (Léa M.)</option>
+                <option value="np">NOM Prénom (MARTIN Léa)</option>
+                <option value="p">Prénom seul (Léa)</option>
+              </select></div>
+            <div class="field" id="imp-classe-box" hidden><label for="imp-classe">Classe à importer</label><select id="imp-classe"></select></div>
+            <div class="field"><label>Liste actuelle</label>
+              <div class="seg" role="group" aria-label="Mode d'import"><button type="button" data-mode="remplacer" aria-pressed="true">Remplacer</button><button type="button" data-mode="ajouter" aria-pressed="false">Compléter</button></div></div>
+          </div>
+          <p class="note" style="margin-bottom:.4rem">Vérifiez le rôle de chaque colonne (menus au-dessus du tableau). Les colonnes « Ignorer » ne sont pas importées.</p>
+          <div class="imp-table-wrap"><table class="imp-table" id="imp-table"></table></div>
+          <div class="imp-result" id="imp-result"></div>
+          <div class="btn-row">
+            <button class="btn btn-orange" id="imp-ok">✓ Importer ces élèves</button>
+            <button class="btn btn-ghost" id="imp-cancel">Annuler</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">📅 Informations de séance</div>
+        <div class="fields">
+          <div class="field"><label for="cfg-classe">Classe / Groupe</label><input type="text" id="cfg-classe" placeholder="ex. 3e B, Terminale EPS…"></div>
+          <div class="field"><label for="cfg-date">Date de séance</label><input type="date" id="cfg-date"></div>
+          <div class="field"><label for="cfg-defis">Nombre de défis (1 à 20)</label><input type="number" id="cfg-defis" min="1" max="20" value="14"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⭐ Barème des niveaux</div>
+        <div class="niveau-chips" style="margin-bottom:.75rem">
+          <div class="niveau-chip chip-n1">● N1 · 1 pt · 3 échanges</div>
+          <div class="niveau-chip chip-n2">◆ N2 · 2 pts · 5 échanges</div>
+          <div class="niveau-chip chip-n3">★ N3 · 3 pts · alternance CD/Rev</div>
+        </div>
+        <p class="note">3 essais au maximum par duo · Changer de partenaire après une validation ou 3 échecs.</p>
+      </div>
+
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn btn-orange" id="btn-start">🚀 Démarrer la séance</button>
+        <button class="btn btn-ghost btn-sm" id="btn-reset">🗑 Tout réinitialiser</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ SAISIE ============ -->
+<div id="view-saisie" class="view">
+  <div class="saisie-header">
+    <div>
+      <div class="saisie-title">Saisie des <span>défis</span></div>
+      <div class="seance-meta" id="seance-meta"></div>
+    </div>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn btn-outline btn-sm" data-go="config">⚙ Configuration</button>
+      <button class="btn btn-primary btn-sm" data-go="synthese">📊 Voir la synthèse</button>
+    </div>
+  </div>
+  <div class="legende">
+    <span><span class="niveau-btn n0">–</span> Non réalisé</span>
+    <span><span class="niveau-btn n1">1</span> N1 · 1 pt</span>
+    <span><span class="niveau-btn n2">2</span> N2 · 2 pts</span>
+    <span><span class="niveau-btn n3">3</span> N3 · 3 pts</span>
+    <span>· Toucher un niveau pour le saisir, le retoucher pour l'effacer</span>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="obs-table-wrapper">
+      <table class="obs-table"><thead id="obs-thead"></thead><tbody id="obs-tbody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SYNTHÈSE ============ -->
+<div id="view-synthese" class="view">
+  <div class="saisie-header">
+    <div class="saisie-title">Synthèse <span>de séance</span></div>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn btn-outline btn-sm" data-go="saisie">✏ Retour à la saisie</button>
+      <button class="btn btn-orange btn-sm" data-go="export">⬇ Exporter</button>
+    </div>
+  </div>
+  <div id="synth-content">
+    <div class="stats-grid" id="kpi-grid"></div>
+    <div class="synth-grid">
+      <div class="card">
+        <div class="card-title">🏆 Classement par points</div>
+        <div class="classement-list" id="classement-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📈 Répartition des niveaux</div>
+        <div class="niveau-repartition" id="niv-repartition" style="margin-bottom:1rem"></div>
+        <div class="chart-wrap"><canvas id="chart-niv" aria-label="Points des dix premiers élèves"></canvas></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1.25rem">
+      <div class="card-title">📋 Détail par élève</div>
+      <div class="obs-table-wrapper"><table class="heat-table" id="heat-table"></table></div>
+    </div>
+  </div>
+  <div class="card empty-state" id="synth-empty" hidden>Aucune donnée : démarrez une séance dans l'onglet Configuration.<br><button class="btn btn-orange btn-sm" data-go="config">⚙ Aller à la configuration</button></div>
+</div>
+
+<!-- ============ EXPORT ============ -->
+<div id="view-export" class="view">
+  <div class="saisie-title" style="margin-bottom:1.1rem">Export des <span>résultats</span></div>
+  <div class="export-grid">
+    <div class="export-card">
+      <div class="export-icon">📊</div>
+      <div class="export-name">Tableau CSV</div>
+      <div class="export-desc">Tous les résultats (élèves × défis × niveaux), avec totaux et moyenne. S'ouvre dans Excel, LibreOffice ou Google Sheets (séparateur point-virgule).</div>
+      <button class="btn btn-primary" id="btn-csv">⬇ Télécharger le CSV</button>
+    </div>
+    <div class="export-card t-rouille">
+      <div class="export-icon">🖨</div>
+      <div class="export-name">Impression / PDF</div>
+      <div class="export-desc">Ouvre l'impression de la synthèse. Choisissez « Enregistrer au format PDF » pour obtenir un fichier.</div>
+      <button class="btn btn-orange" id="btn-print">🖨 Imprimer la synthèse</button>
+    </div>
+    <div class="export-card t-or">
+      <div class="export-icon">💾</div>
+      <div class="export-name">Sauvegarde JSON</div>
+      <div class="export-desc">Toute la séance (élèves, défis, résultats) dans un fichier, pour la reprendre sur un autre appareil ou la garder en archive.</div>
+      <button class="btn btn-or" id="btn-json">💾 Sauvegarder (JSON)</button>
+    </div>
+    <div class="export-card t-noir">
+      <div class="export-icon">📂</div>
+      <div class="export-name">Charger une sauvegarde</div>
+      <div class="export-desc">Importe un fichier JSON exporté auparavant. La séance en cours sur cet appareil est remplacée.</div>
+      <input type="file" id="json-file" accept=".json,application/json" hidden>
+      <button class="btn btn-noir" id="btn-json-load">📂 Charger un fichier JSON</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.25rem">
+    <div class="card-title">👁 Aperçu des données</div>
+    <div id="export-preview"></div>
+  </div>
+</div>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= ÉTAT ================= */
+const STORE = "epsmania-partenaire-en-or";
+const POINTS = [0, 1, 2, 3];
+const LABELS = ["–", "1", "2", "3"];
+const COLORS = ["n0", "n1", "n2", "n3"];
+const MAX_ELEVES = 300;
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+let state = { eleves: [], nbDefis: 14, classe: "", date: today(), scores: {} }; // scores[nom][défi] = 0|1|2|3
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (d && Array.isArray(d.eleves)) {
+      state.eleves = d.eleves.map(String).slice(0, MAX_ELEVES);
+      state.nbDefis = clampDefis(d.nbDefis);
+      state.classe = String(d.classe || "");
+      state.date = d.date || today();
+      state.scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
+    }
+  } catch (e) {}
+}
+const clampDefis = v => Math.max(1, Math.min(20, parseInt(v, 10) || 14));
+const hasResults = () => Object.values(state.scores).some(a => Array.isArray(a) && a.some(v => v > 0));
+const plural = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
+
+/* ================= NAVIGATION ================= */
+function showView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
+  document.querySelectorAll(".nav-tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === id ? "true" : "false"));
+  if (id === "saisie") renderSaisie();
+  if (id === "synthese") renderSynthese();
+  if (id === "export") renderExportPreview();
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-view],[data-go]");
+  if (t) showView(t.dataset.view || t.dataset.go);
+});
+
+/* ================= CONFIGURATION ================= */
+function renderEleveList() {
+  const el = $("#eleve-list");
+  $("#eleve-count").textContent = plural(state.eleves.length, "élève");
+  if (!state.eleves.length) {
+    el.innerHTML = '<div class="empty-list">Aucun élève pour l\'instant.<br>Importez un fichier CSV (Pronote, ENT, tableur), collez une liste ou ajoutez les élèves un par un.</div>';
+    return;
+  }
+  el.innerHTML = state.eleves.map((nom, i) => `<div class="eleve-row"><span class="num">${i + 1}</span><input type="text" value="${esc(nom)}" data-i="${i}" maxlength="60" aria-label="Élève ${i + 1}"><button class="del-btn" data-del="${i}" aria-label="Retirer ${esc(nom)}">×</button></div>`).join("");
+}
+$("#eleve-list").addEventListener("change", e => {
+  const inp = e.target.closest("input[data-i]"); if (!inp) return;
+  const i = +inp.dataset.i, old = state.eleves[i];
+  let nv = inp.value.trim().replace(/\s+/g, " ");
+  if (!nv) { inp.value = old; return; }
+  if (nv !== old && state.eleves.includes(nv)) { toast("Ce nom existe déjà dans la liste.", true); inp.value = old; return; }
+  state.eleves[i] = nv;
+  if (state.scores[old] && !state.scores[nv]) { state.scores[nv] = state.scores[old]; delete state.scores[old]; }
+  save();
+});
+$("#eleve-list").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  const i = +b.dataset.del, nom = state.eleves[i];
+  if (state.scores[nom] && state.scores[nom].some(v => v > 0) && !confirm(nom + " a déjà des résultats. Le retirer quand même ?")) return;
+  state.eleves.splice(i, 1); delete state.scores[nom];
+  save(); renderEleveList();
+});
+$("#btn-add").addEventListener("click", () => {
+  let k = state.eleves.length + 1, nom;
+  do { nom = "Élève " + k++; } while (state.eleves.includes(nom));
+  state.eleves.push(nom); save(); renderEleveList();
+  const inputs = document.querySelectorAll("#eleve-list input"); const last = inputs[inputs.length - 1];
+  if (last) { last.focus(); last.select(); }
+});
+$("#btn-exemple").addEventListener("click", () => {
+  if (state.eleves.length && !confirm("Remplacer la liste actuelle par 15 élèves fictifs ?")) return;
+  state.eleves = ["Alice", "Baptiste", "Camille", "David", "Emma", "Florian", "Gaëlle", "Hugo", "Inès", "Jules", "Karim", "Léa", "Mathieu", "Nina", "Oscar"];
+  state.scores = {}; save(); renderEleveList(); toast("15 élèves fictifs chargés");
+});
+$("#btn-vider").addEventListener("click", () => {
+  if (!state.eleves.length) return;
+  if (!confirm("Vider la liste des élèves" + (hasResults() ? " et effacer les résultats saisis" : "") + " ?")) return;
+  state.eleves = []; state.scores = {}; save(); renderEleveList(); toast("Liste vidée");
+});
+$("#btn-modele").addEventListener("click", () => {
+  download("Modele liste eleves Partenaire en Or.csv", "Nom;Prénom;Classe\r\nMARTIN;Léa;3e B\r\nDURAND;Hugo;3e B\r\nBENALI;Inès;3e B\r\n", "text/csv;charset=utf-8");
+  toast("Modèle téléchargé : remplissez-le puis importez-le");
+});
+["cfg-classe", "cfg-date", "cfg-defis"].forEach(id => $("#" + id).addEventListener("change", readConfig));
+function readConfig() {
+  state.classe = $("#cfg-classe").value.trim();
+  state.date = $("#cfg-date").value || today();
+  state.nbDefis = clampDefis($("#cfg-defis").value);
+  $("#cfg-defis").value = state.nbDefis;
+  save();
+}
+function fillConfig() {
+  $("#cfg-classe").value = state.classe;
+  $("#cfg-date").value = state.date;
+  $("#cfg-defis").value = state.nbDefis;
+}
+function fitScores() {
+  const n = state.nbDefis, keep = {};
+  state.eleves.forEach(nom => {
+    const a = Array.isArray(state.scores[nom]) ? state.scores[nom].slice(0, n).map(v => (v >= 0 && v <= 3) ? v | 0 : 0) : [];
+    while (a.length < n) a.push(0);
+    keep[nom] = a;
+  });
+  state.scores = keep;
+}
+$("#btn-start").addEventListener("click", () => {
+  readConfig();
+  state.eleves = state.eleves.map(s => s.trim()).filter(Boolean);
+  if (!state.eleves.length) { toast("Ajoutez ou importez au moins un élève.", true); return; }
+  if (hasResults()) {
+    const effacer = confirm("Des résultats sont déjà saisis.\n\nOK : les effacer et démarrer une nouvelle séance.\nAnnuler : garder les résultats et reprendre la séance.");
+    if (effacer) state.scores = {};
+  }
+  const avant = hasResults();
+  fitScores(); save();
+  toast((avant ? "Séance reprise" : "Séance démarrée") + " · " + plural(state.eleves.length, "élève") + " · " + plural(state.nbDefis, "défi"));
+  showView("saisie");
+});
+$("#btn-reset").addEventListener("click", () => {
+  if (!confirm("Réinitialiser toutes les données (élèves, séance et résultats) ?")) return;
+  state = { eleves: [], nbDefis: 14, classe: "", date: today(), scores: {} };
+  save(); fillConfig(); renderEleveList(); closeImport(); showView("config"); toast("Données réinitialisées");
+});
+
+/* ================= IMPORT CSV ================= */
+const ROLES = [["ignorer", "Ignorer"], ["nom", "Nom"], ["prenom", "Prénom"], ["complet", "Nom complet"], ["classe", "Classe / groupe"]];
+let imp = null; // { rows, roles, header, source }
+
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function headerRole(cell) {
+  const t = norm(cell);
+  if (!t) return null;
+  if (/^(prenom|prenoms|prenom usuel|first ?name|given name)$/.test(t)) return "prenom";
+  if (/^(nom|noms|nom de famille|nom d usage|nom de naissance|nom usuel|last ?name|surname|family name)$/.test(t)) return "nom";
+  if (/^(eleve|eleves|nom complet|nom et prenom|nom prenom|prenom nom|prenom et nom|identite|name|full name|nom de l eleve|etudiant|etudiants|apprenant|apprenants|participant)$/.test(t)) return "complet";
+  if (/^(classe|classes|groupe|groupes|division|div|groupe classe|section|class|group|niveau)$/.test(t)) return "classe";
+  return null;
+}
+function decodeBuffer(buf) {
+  let txt;
+  try { txt = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+  catch (e) { txt = new TextDecoder("windows-1252").decode(buf); } // CSV enregistré par Excel en « ANSI »
+  return txt.replace(/^﻿/, "");
+}
+function detectSep(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim()).slice(0, 15);
+  let best = "", bestScore = 0;
+  for (const sep of [";", "\t", ","]) {
+    const counts = lines.map(l => { let n = 0, q = false; for (const c of l) { if (c === '"') q = !q; else if (c === sep && !q) n++; } return n; });
+    const withSep = counts.filter(c => c > 0).length;
+    if (!withSep) continue;
+    const score = withSep / lines.length * 10 + Math.min(...counts.filter(c => c > 0)) / 100;
+    if (score > bestScore) { bestScore = score; best = sep; }
+  }
+  // Une virgule seule entre un nom et un prénom (« Martin, Léa ») ne vaut pas séparateur de colonnes si elle n'est pas sur la majorité des lignes
+  return bestScore >= 5 ? best : "";
+}
+function parseCSV(text, sep) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"' && cell.trim() === "") { q = true; cell = ""; }
+    else if (sep && c === sep) { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  row.push(cell); rows.push(row);
+  return rows.map(r => r.map(x => x.replace(/\s+/g, " ").trim())).filter(r => r.some(x => x !== ""));
+}
+function guessRoles(rows, header) {
+  const nc = Math.max(...rows.map(r => r.length));
+  if (header) {
+    const roles = []; const used = new Set();
+    for (let c = 0; c < nc; c++) { const r = headerRole(rows[0][c]); roles.push(r && !used.has(r) ? r : "ignorer"); if (r) used.add(r); }
+    return roles;
+  }
+  const data = rows.slice(0, 40);
+  const col = c => data.map(r => r[c] || "").filter(Boolean);
+  const isMail = v => v.includes("@");
+  const isCode = v => /^[\p{L}\p{N}°\- ]{1,8}$/u.test(v) && /\d/.test(v);
+  const isWordish = v => /^[\p{L}][\p{L}'’\- ]*$/u.test(v);
+  const roles = Array(nc).fill("ignorer");
+  const nameCols = [];
+  for (let c = 0; c < nc; c++) {
+    const v = col(c); if (!v.length) continue;
+    if (v.every(isMail) || v.every(x => /^\d+([.,]\d+)?$/.test(x))) continue;
+    if (v.filter(isCode).length >= v.length * .8) { if (!roles.includes("classe")) roles[c] = "classe"; continue; }
+    if (v.filter(isWordish).length >= v.length * .8) nameCols.push(c);
+  }
+  if (nameCols.length === 1) roles[nameCols[0]] = "complet";
+  else if (nameCols.length >= 2) {
+    const [a, b] = nameCols;
+    const caps = c => col(c).filter(x => x === x.toUpperCase() && /\p{Lu}/u.test(x)).length;
+    // Pronote et les ENT écrivent le nom en majuscules : il désigne la colonne « Nom »
+    if (caps(b) > caps(a)) { roles[b] = "nom"; roles[a] = "prenom"; } else { roles[a] = "nom"; roles[b] = "prenom"; }
+    const hasSpaces = c => col(c).filter(x => x.includes(" ")).length > col(c).length * .6;
+    if (hasSpaces(a) && !hasSpaces(b)) { roles[a] = "complet"; roles[b] = "ignorer"; }
+  }
+  if (!roles.some(r => r !== "ignorer") && nc) roles[0] = "complet";
+  return roles;
+}
+const cap = s => s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+function buildName(r, roles, fmt) {
+  const get = role => { const i = roles.indexOf(role); return i >= 0 ? (r[i] || "").trim() : ""; };
+  let nom = get("nom"), prenom = get("prenom");
+  const complet = get("complet");
+  if (!nom && !prenom) return complet;
+  if (!prenom) return nom;
+  if (!nom) return prenom;
+  const nomAff = nom === nom.toUpperCase() ? cap(nom) : nom;
+  if (fmt === "pi") return prenom + " " + nomAff.charAt(0).toUpperCase() + ".";
+  if (fmt === "np") return nom.toUpperCase() + " " + prenom;
+  if (fmt === "p") return prenom;
+  return prenom + " " + nomAff;
+}
+function computeImport() {
+  if (!imp) return null;
+  const header = $("#imp-header").checked;
+  const rows = header ? imp.rows.slice(1) : imp.rows;
+  const ci = imp.roles.indexOf("classe");
+  const filtre = (!$("#imp-classe-box").hidden && $("#imp-classe").value) || "";
+  const fmt = $("#imp-format").value;
+  const mode = document.querySelector('.seg [aria-pressed="true"]').dataset.mode;
+  const base = mode === "ajouter" ? state.eleves.slice() : [];
+  const names = [], deja = [], homonymes = [];
+  let horsClasse = 0;
+  const seen = new Set(base);
+  const fresh = new Map();
+  rows.forEach(r => {
+    if (filtre && ci >= 0 && (r[ci] || "") !== filtre) { horsClasse++; return; }
+    let n = buildName(r, imp.roles, fmt).replace(/\s+/g, " ").trim().slice(0, 60);
+    if (!n) return;
+    if (base.includes(n)) { deja.push(n); return; }
+    if (fresh.has(n)) {
+      const k = fresh.get(n) + 1; fresh.set(n, k);
+      homonymes.push(n);
+      let alt = n + " (" + k + ")"; while (seen.has(alt)) alt += "'";
+      n = alt;
+    } else fresh.set(n, 1);
+    seen.add(n); names.push(n);
+  });
+  const classes = ci >= 0 ? [...new Set(rows.map(r => r[ci] || "").filter(Boolean))] : [];
+  return { names, deja, homonymes, horsClasse, classes, mode, total: base.length + names.length };
+}
+function openImport(mode) {
+  $("#import-card").hidden = false;
+  $("#imp-paste-zone").hidden = mode !== "coller";
+  $("#imp-preview").hidden = true;
+  imp = null;
+  if (mode === "coller") { $("#imp-text").value = ""; $("#imp-text").focus(); }
+  $("#import-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function closeImport() { $("#import-card").hidden = true; imp = null; $("#csv-file").value = ""; }
+function startPreview(text, source) {
+  const sep = detectSep(text);
+  const rows = parseCSV(text, sep);
+  if (!rows.length) { toast("Aucune ligne lisible dans ce contenu.", true); return; }
+  const header = rows.length > 1 && rows[0].some(c => headerRole(c));
+  imp = { rows, source, header, sep };
+  imp.roles = guessRoles(rows, header);
+  $("#import-card").hidden = false;
+  $("#imp-preview").hidden = false;
+  $("#imp-header").checked = header;
+  const sepName = { ";": "point-virgule", "\t": "tabulation", ",": "virgule", "": "une colonne" }[sep];
+  $("#imp-source").textContent = source + " · " + plural(rows.length, "ligne") + " · séparateur : " + sepName + ".";
+  // Classe : liste des valeurs
+  setupClasses();
+  renderImport();
+  $("#import-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function setupClasses() {
+  const header = $("#imp-header").checked;
+  const ci = imp.roles.indexOf("classe");
+  const rows = header ? imp.rows.slice(1) : imp.rows;
+  const classes = ci >= 0 ? [...new Set(rows.map(r => r[ci] || "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true })) : [];
+  const box = $("#imp-classe-box"), sel = $("#imp-classe");
+  if (classes.length > 1) {
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">Toutes les classes (' + classes.length + ')</option>' + classes.map(c => `<option value="${esc(c)}">${esc(c)} (${rows.filter(r => r[ci] === c).length})</option>`).join("");
+    if (classes.includes(prev)) sel.value = prev;
+    box.hidden = false;
+  } else { box.hidden = true; sel.innerHTML = ""; }
+}
+function renderImport() {
+  const header = $("#imp-header").checked;
+  const nc = Math.max(...imp.rows.map(r => r.length));
+  const shown = imp.rows.slice(header ? 1 : 0, (header ? 1 : 0) + 6);
+  let h = "<thead><tr>";
+  for (let c = 0; c < nc; c++) {
+    const r = imp.roles[c] || "ignorer";
+    h += `<th><select data-col="${c}" class="${r !== "ignorer" ? "on" : ""}" aria-label="Rôle de la colonne ${c + 1}">${ROLES.map(([v, l]) => `<option value="${v}"${v === r ? " selected" : ""}>${l}</option>`).join("")}</select>${header ? `<div class="note" style="margin-top:.25rem;font-weight:400">${esc(imp.rows[0][c] || "")}</div>` : ""}</th>`;
+  }
+  h += "</tr></thead><tbody>";
+  shown.forEach(r => { h += "<tr>"; for (let c = 0; c < nc; c++) h += `<td${(imp.roles[c] || "ignorer") === "ignorer" ? ' style="color:#A2A8B2"' : ""}>${esc(r[c] || "")}</td>`; h += "</tr>"; });
+  const reste = imp.rows.length - (header ? 1 : 0) - shown.length;
+  if (reste > 0) h += `<tr><td colspan="${nc}" class="note">… et ${plural(reste, "autre ligne")}</td></tr>`;
+  h += "</tbody>";
+  $("#imp-table").innerHTML = h;
+  const hasNP = imp.roles.includes("nom") && imp.roles.includes("prenom");
+  $("#imp-format").disabled = !hasNP;
+  $("#imp-format").title = hasNP ? "" : "Disponible quand une colonne Nom et une colonne Prénom sont choisies";
+  updateImportResult();
+}
+function updateImportResult() {
+  const res = computeImport(), box = $("#imp-result");
+  if (!imp.roles.some(r => ["nom", "prenom", "complet"].includes(r))) {
+    box.className = "imp-result err"; box.innerHTML = "Choisissez au moins une colonne <b>Nom</b>, <b>Prénom</b> ou <b>Nom complet</b>.";
+    $("#imp-ok").disabled = true; return;
+  }
+  const n = res.names.length;
+  let html = n ? `<b>${plural(n, "élève")}</b> ${n > 1 ? "seront importés" : "sera importé"}` : "<b>Aucun élève</b> à importer";
+  html += res.mode === "ajouter" ? ` et ${n > 1 ? "ajoutés" : "ajouté"} aux ${plural(state.eleves.length, "élève")} de la liste.` : (state.eleves.length ? ` et ${n > 1 ? "remplaceront" : "remplacera"} la liste actuelle.` : ".");
+  if (res.horsClasse) html += ` ${plural(res.horsClasse, "ligne")} d'une autre classe ${res.horsClasse > 1 ? "sont écartées" : "est écartée"}.`;
+  if (res.deja.length) html += ` ${plural(res.deja.length, "nom")} déjà ${res.deja.length > 1 ? "présents" : "présent"}, ${res.deja.length > 1 ? "ignorés" : "ignoré"}.`;
+  if (res.homonymes.length) html += ` ⚠ Homonymes numérotés : ${esc([...new Set(res.homonymes)].join(", "))} (choisissez « Prénom Nom » pour les distinguer).`;
+  if (res.total > MAX_ELEVES) html += ` ⚠ Au-delà de ${MAX_ELEVES} élèves, la liste est coupée.`;
+  if (n) html += `<span class="names">${esc(res.names.slice(0, 12).join(" · "))}${n > 12 ? " …" : ""}</span>`;
+  box.className = "imp-result" + (n ? "" : " err"); box.innerHTML = html;
+  $("#imp-ok").disabled = !n;
+}
+$("#btn-import-file").addEventListener("click", () => { $("#csv-file").value = ""; $("#csv-file").click(); });
+$("#btn-import-paste").addEventListener("click", () => openImport("coller"));
+$("#csv-file").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (/\.(xlsx?|ods)$/i.test(f.name)) { toast("Enregistrez d'abord le tableur au format CSV (Fichier › Enregistrer sous › CSV).", true); return; }
+  const rd = new FileReader();
+  rd.onload = () => { $("#imp-paste-zone").hidden = true; startPreview(decodeBuffer(rd.result), "Fichier « " + f.name + " »"); };
+  rd.onerror = () => toast("Lecture du fichier impossible.", true);
+  rd.readAsArrayBuffer(f);
+});
+$("#imp-analyse").addEventListener("click", () => {
+  const t = $("#imp-text").value;
+  if (!t.trim()) { toast("Collez d'abord une liste.", true); return; }
+  startPreview(t, "Liste collée");
+});
+$("#imp-table").addEventListener("change", e => {
+  const s = e.target.closest("select[data-col]"); if (!s) return;
+  const c = +s.dataset.col, v = s.value;
+  if (v !== "ignorer") imp.roles = imp.roles.map((r, i) => (i !== c && r === v) ? "ignorer" : r);
+  imp.roles[c] = v;
+  setupClasses(); renderImport();
+});
+$("#imp-header").addEventListener("change", () => {
+  if ($("#imp-header").checked) imp.roles = guessRoles(imp.rows, true).map((r, i) => r !== "ignorer" ? r : (imp.roles[i] || "ignorer"));
+  setupClasses(); renderImport();
+});
+["imp-format", "imp-classe"].forEach(id => $("#" + id).addEventListener("change", updateImportResult));
+document.querySelector(".seg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-mode]"); if (!b) return;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  updateImportResult();
+});
+$("#imp-cancel").addEventListener("click", closeImport);
+$("#imp-ok").addEventListener("click", () => {
+  const res = computeImport(); if (!res || !res.names.length) return;
+  if (res.mode === "remplacer" && hasResults() && !confirm("Remplacer la liste efface les résultats déjà saisis. Continuer ?")) return;
+  if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; }
+  else state.eleves = state.eleves.concat(res.names).slice(0, MAX_ELEVES);
+  // Une seule classe importée : elle renseigne le champ « Classe / Groupe » s'il est vide
+  const filtre = !$("#imp-classe-box").hidden ? $("#imp-classe").value : "";
+  const cl = filtre || (res.classes.length === 1 ? res.classes[0] : "");
+  if (cl && !$("#cfg-classe").value.trim()) { $("#cfg-classe").value = cl; }
+  readConfig(); save(); renderEleveList(); closeImport();
+  toast(plural(res.names.length, "élève") + (res.names.length > 1 ? " importés" : " importé"));
+});
+
+/* ================= SAISIE ================= */
+function renderSaisie() {
+  const tb = $("#obs-tbody"), th = $("#obs-thead");
+  if (!Object.keys(state.scores).length || !state.eleves.length) {
+    th.innerHTML = "";
+    tb.innerHTML = '<tr><td class="empty-state" style="position:static;text-align:center">Aucune séance démarrée.<br><button class="btn btn-orange btn-sm" data-go="config">⚙ Aller à la configuration</button></td></tr>';
+    $("#seance-meta").innerHTML = "";
+    return;
+  }
+  fitScores();
+  const dateStr = state.date ? new Date(state.date + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+  $("#seance-meta").innerHTML = `${state.classe ? `<span class="meta-pill"><strong>${esc(state.classe)}</strong></span>` : ""}<span class="meta-pill">📅 ${esc(dateStr)}</span><span class="meta-pill">🏓 ${plural(state.nbDefis, "défi")}</span><span class="meta-pill">👥 ${plural(state.eleves.length, "élève")}</span>`;
+  const n = state.nbDefis;
+  let head = "<tr><th>Élève</th>";
+  for (let d = 0; d < n; d++) head += `<th class="th-defi">D${d + 1}</th>`;
+  head += '<th class="th-total">Pts</th><th class="th-total">Défis</th></tr>';
+  th.innerHTML = head;
+  tb.innerHTML = state.eleves.map((nom, i) => rowHTML(nom, i)).join("");
+}
+function rowHTML(nom, i) {
+  const sc = state.scores[nom], n = state.nbDefis;
+  const pts = sc.reduce((s, v) => s + POINTS[v], 0), def = sc.filter(v => v > 0).length;
+  let h = `<tr data-row="${i}"><td>${esc(nom)}</td>`;
+  for (let d = 0; d < n; d++) {
+    const v = sc[d] || 0;
+    h += `<td class="td-defi"><div class="defi-cell">${[1, 2, 3].map(nv => `<button class="niveau-btn ${v === nv ? COLORS[nv] : "n0"}" data-i="${i}" data-d="${d}" data-n="${nv}" aria-pressed="${v === nv}" title="Défi ${d + 1} · niveau ${nv} · ${nv} pt${nv > 1 ? "s" : ""}">${LABELS[nv]}</button>`).join("")}</div></td>`;
+  }
+  return h + `<td class="td-pts">${pts}</td><td class="td-defis">${def}</td></tr>`;
+}
+$("#obs-tbody").addEventListener("click", e => {
+  const b = e.target.closest("button[data-n]"); if (!b) return;
+  const i = +b.dataset.i, d = +b.dataset.d, nv = +b.dataset.n, nom = state.eleves[i];
+  if (!state.scores[nom]) return;
+  state.scores[nom][d] = state.scores[nom][d] === nv ? 0 : nv;
+  save();
+  const tr = b.closest("tr"); tr.outerHTML = rowHTML(nom, i);
+});
+
+/* ================= SYNTHÈSE ================= */
+function getStats() {
+  return state.eleves.filter(e => state.scores[e]).map(nom => {
+    const sc = state.scores[nom];
+    return { nom, sc, pts: sc.reduce((s, v) => s + POINTS[v], 0), def: sc.filter(v => v > 0).length, n1: sc.filter(v => v === 1).length, n2: sc.filter(v => v === 2).length, n3: sc.filter(v => v === 3).length };
+  }).sort((a, b) => b.pts - a.pts || b.def - a.def || a.nom.localeCompare(b.nom, "fr"));
+}
+const fr1 = x => x.toFixed(1).replace(".", ",");
+function renderSynthese() {
+  fitScores();
+  const data = getStats();
+  const vide = !data.length || !Object.keys(state.scores).length;
+  $("#synth-content").hidden = vide; $("#synth-empty").hidden = !vide;
+  if (vide) return;
+  const sum = k => data.reduce((s, d) => s + d[k], 0);
+  const totalPts = sum("pts"), totalDef = sum("def"), maxPts = data[0].pts;
+  const kpis = [
+    { v: data.length, l: "Élèves", c: "var(--noir)" },
+    { v: totalDef, l: "Défis réalisés", c: "var(--bleu)" },
+    { v: totalPts, l: "Points cumulés", c: "var(--rouille)" },
+    { v: fr1(totalPts / data.length), l: "Points moyens par élève", c: "#B88A00" },
+    { v: fr1(totalDef / data.length), l: "Défis moyens par élève", c: "var(--gris)" },
+    { v: maxPts, l: "Meilleur score", c: "var(--bleu)" }
+  ];
+  $("#kpi-grid").innerHTML = kpis.map(k => `<div class="stat-card"><div class="stat-value" style="color:${k.c}">${k.v}</div><div class="stat-label">${k.l}</div></div>`).join("");
+  $("#classement-list").innerHTML = data.map((d, i) => {
+    const rank = data.findIndex(x => x.pts === d.pts && x.def === d.def); // ex aequo : même rang
+    const cls = rank === 0 ? "rank-1" : rank === 1 ? "rank-2" : rank === 2 ? "rank-3" : "rank-n";
+    const pct = maxPts > 0 ? Math.round(d.pts / maxPts * 100) : 0;
+    const col = d.pts >= maxPts * .66 ? "var(--bleu)" : d.pts >= maxPts * .33 ? "var(--or)" : "var(--rouille)";
+    return `<div class="classement-row"><div class="rank-badge ${cls}">${rank + 1}</div><div class="rank-name">${esc(d.nom)}</div><div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${col}"></div></div><div class="rank-pts">${d.pts} pts</div><div class="rank-defis">${plural(d.def, "défi")}</div></div>`;
+  }).join("");
+  $("#niv-repartition").innerHTML = `<div class="niv-block n1bg"><div class="nb">${sum("n1")}</div><div class="nl">Niveau 1 · 1 pt</div></div><div class="niv-block n2bg"><div class="nb">${sum("n2")}</div><div class="nl">Niveau 2 · 2 pts</div></div><div class="niv-block n3bg"><div class="nb">${sum("n3")}</div><div class="nl">Niveau 3 · 3 pts</div></div>`;
+  drawBarChart(data.slice(0, 10), maxPts);
+  renderHeatTable(data);
+}
+function drawBarChart(data, maxVal) {
+  const canvas = $("#chart-niv"); if (!canvas || !data.length) return;
+  const wrap = canvas.parentElement, PAD = 6, BAR_H = 20, GAP = 7;
+  wrap.style.minHeight = (PAD * 2 + data.length * (BAR_H + GAP)) + "px";
+  const W = wrap.clientWidth || 320, H = wrap.clientHeight || 160;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif";
+  const PAD_L = Math.min(130, Math.max(70, Math.ceil(Math.max(...data.map(d => ctx.measureText(d.nom).width))) + 10));
+  const maxW = Math.max(40, W - PAD_L - 56);
+  const step = (H - PAD * 2) / data.length, bh = Math.min(30, Math.max(BAR_H, step - GAP));
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); };
+  data.forEach((d, i) => {
+    const y = PAD + i * step + (step - bh) / 2, bw = maxVal > 0 ? d.pts / maxVal * maxW : 0;
+    ctx.fillStyle = "#EEF1F5"; rr(PAD_L, y, maxW, bh, 4);
+    const g = ctx.createLinearGradient(PAD_L, 0, PAD_L + Math.max(bw, 1), 0); g.addColorStop(0, "#2A73D6"); g.addColorStop(1, "#E9B411");
+    ctx.fillStyle = g; if (bw > 4) rr(PAD_L, y, bw, bh, 4);
+    ctx.fillStyle = "#1B1D22"; ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.fillText(d.nom, PAD_L - 6, y + bh / 2);
+    ctx.fillStyle = "#2A73D6"; ctx.font = "800 12px Archivo, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(d.pts + " pts", PAD_L + maxW + 6, y + bh / 2);
+  });
+}
+function renderHeatTable(data) {
+  const n = state.nbDefis;
+  let h = "<thead><tr><th>Élève</th>";
+  for (let d = 0; d < n; d++) h += `<th>D${d + 1}</th>`;
+  h += '<th class="tot">Pts</th><th class="tot">Défis</th></tr></thead><tbody>';
+  data.forEach(d => {
+    h += `<tr><td>${esc(d.nom)}</td>`;
+    d.sc.forEach(v => {
+      const bg = v === 1 ? "var(--n1)" : v === 2 ? "var(--n2)" : v === 3 ? "var(--n3)" : "#E8ECF2";
+      h += `<td><span class="heat-dot" style="background:${bg};${v === 2 ? "color:var(--or-ink)" : ""}">${v ? LABELS[v] : ""}</span></td>`;
+    });
+    h += `<td style="font-weight:800;color:var(--bleu)">${d.pts}</td><td style="color:var(--gris);font-weight:700">${d.def}</td></tr>`;
+  });
+  $("#heat-table").innerHTML = h + "</tbody>";
+}
+window.addEventListener("resize", () => {
+  if ($("#view-synthese").classList.contains("active")) { const d = getStats(); if (d.length) drawBarChart(d.slice(0, 10), d[0].pts); }
+});
+
+/* ================= EXPORT ================= */
+const csvCell = v => { const s = String(v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const fileStem = () => ["Partenaire en Or", state.classe, state.date].filter(Boolean).join(" ").replace(/[\\/:*?"<>|_#&']+/g, " ").replace(/\s+/g, " ").trim();
+function csvLines(withExtra) {
+  const data = getStats(), n = state.nbDefis;
+  const head = ["Élève", ...Array.from({ length: n }, (_, i) => "D" + (i + 1)), "Points", "Défis"].concat(withExtra ? ["N1", "N2", "N3"] : []);
+  return { data, lines: [head.map(csvCell).join(";")].concat(data.map(d => [d.nom, ...d.sc, d.pts, d.def].concat(withExtra ? [d.n1, d.n2, d.n3] : []).map(csvCell).join(";"))) };
+}
+function renderExportPreview() {
+  fitScores();
+  const { data, lines } = csvLines(false);
+  $("#export-preview").textContent = data.length && Object.keys(state.scores).length ? lines.slice(0, 7).join("\n") + (data.length > 6 ? "\n…" : "") : "Aucune donnée.";
+}
+$("#btn-csv").addEventListener("click", () => {
+  fitScores();
+  const { data, lines } = csvLines(true);
+  if (!data.length || !Object.keys(state.scores).length) { toast("Aucune donnée à exporter", true); return; }
+  const n = state.nbDefis, totalPts = data.reduce((s, d) => s + d.pts, 0), totalDef = data.reduce((s, d) => s + d.def, 0);
+  const vide = Array(n).fill("");
+  const out = [csvCell("Partenaire en Or · " + (state.classe || "Classe") + " · " + state.date)].concat(lines, [""],
+    [["TOTAL", ...vide, totalPts, totalDef].join(";"), ["Moyenne", ...vide, fr1(totalPts / data.length), fr1(totalDef / data.length)].join(";")]);
+  download(fileStem() + ".csv", out.join("\r\n"), "text/csv;charset=utf-8");
+  toast("CSV téléchargé");
+});
+$("#btn-json").addEventListener("click", () => {
+  fitScores();
+  const payload = {
+    meta: { outil: "Partenaire en Or (EPS Mania)", classe: state.classe, date: state.date, nbDefis: state.nbDefis, exportedAt: new Date().toISOString() },
+    eleves: state.eleves, scores: state.scores,
+    synthese: getStats().map(d => ({ nom: d.nom, pts: d.pts, def: d.def, n1: d.n1, n2: d.n2, n3: d.n3 }))
+  };
+  download(fileStem() + ".json", JSON.stringify(payload, null, 2), "application/json");
+  toast("Sauvegarde JSON téléchargée");
+});
+$("#btn-json-load").addEventListener("click", () => $("#json-file").click());
+$("#json-file").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(decodeBuffer(rd.result));
+      if (!Array.isArray(d.eleves)) throw 0;
+      if (hasResults() && !confirm("La séance en cours sur cet appareil sera remplacée. Continuer ?")) return;
+      state.eleves = d.eleves.map(String).slice(0, MAX_ELEVES);
+      state.scores = d.scores && typeof d.scores === "object" ? d.scores : {};
+      state.classe = (d.meta && d.meta.classe) || "";
+      state.date = (d.meta && d.meta.date) || today();
+      state.nbDefis = clampDefis(d.meta && d.meta.nbDefis);
+      fitScores(); save(); fillConfig(); renderEleveList();
+      toast("Séance chargée · " + plural(state.eleves.length, "élève"));
+      showView("saisie");
+    } catch (err) { toast("Fichier JSON invalide.", true); }
+  };
+  rd.readAsArrayBuffer(f);
+  e.target.value = "";
+});
+$("#btn-print").addEventListener("click", () => { showView("synthese"); setTimeout(() => window.print(), 300); });
+function download(filename, content, type) {
+  const blob = new Blob(["﻿" + content], { type });
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ================= UTILITAIRES ================= */
+let toastTimer;
+function toast(msg, err) {
+  const t = $("#toast"); t.textContent = (err ? "⚠ " : "✓ ") + msg;
+  t.classList.toggle("err", !!err); t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), err ? 4200 : 2800);
+}
+
+/* ================= DÉMARRAGE ================= */
+load(); fillConfig(); renderEleveList();
+if (state.eleves.length && hasResults()) toast("Séance précédente retrouvée sur cet appareil");
+</script>
+</body>
+</html>
