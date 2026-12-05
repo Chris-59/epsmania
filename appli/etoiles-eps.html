@@ -71,7 +71,7 @@ textarea{min-height:120px;resize:vertical}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 10 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 11 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -180,6 +180,7 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
 .sec h3 small{font:400 14px var(--body);color:var(--mute)}
 .lvls{display:grid;gap:6px}
 .lvls button{min-height:44px;text-align:left;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.lvls button small{display:block;font-size:13px;line-height:1.35;opacity:.85;margin-top:2px}
 .lvls button.on{background:var(--bleu);color:#fff;border-color:var(--bleu)}
 .match{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 .match>span:first-child{font-weight:700;white-space:nowrap}
@@ -241,83 +242,116 @@ const lab=a=>a.map(l=>({l}));
 const cls6=['A','B','C','D','E','F'].map(x=>'Classe '+x);
 const M=o=>{o.gmax=o.gmax||14;o.pm=o.pm||[];o.aide=o.aide||[];if(o.h.mode==='matchs'&&!Array.isArray(o.h.bonus))o.h.bonus=o.v.niv.map(()=>o.h.bonus);return o};
 
+const BK=['Joueur organisateur, impliqué dans l’organisation collective. En attaque : crée le danger par de bons choix et des changements de rythme, garde la balle sous pression ; sans ballon, propose des solutions près et loin du porteur. En défense : presse le porteur et les non-porteurs, récupère des ballons, relance vite.',
+ 'Joueur impliqué et lucide, engagement maîtrisé, connaissances précises. En attaque : fait progresser la balle par des choix simples (dribble ou passe), peut accélérer, trouve des tirs favorables ; sans ballon, rompt l’alignement et occupe les couloirs latéraux. En défense : gêne le porteur sans faute, couvre une ligne de passe.',
+ 'Joueur passif, peu vigilant, centré sur la balle. Porteur : se débarrasse vite du ballon ou dribble trop ; sans ballon : suit de loin ou colle trop près. En défense : maîtrise mal le non-contact (déséquilibres, fautes).'];
+const VB=['Joueur organisateur, en anticipation : anticipe les actions défensives et offensives avant que la balle soit jouée ; peu de pertes de balle, les actions sont finalisées.',
+ 'Joueur impliqué et lucide, en action : se place bien, surtout en défense, lit le jeu une fois la balle touchée mais enchaîne peu ; pertes de balle au moment de conclure.',
+ 'Joueur passif, peu vigilant, en réaction : se place difficilement en attaque comme en défense, ne lit le jeu que quand la balle arrive sur lui ; nombreuses pertes de balle.'];
+const prof=(P)=>['A','B','C','D','E','F'].map((x,i)=>({l:'Classe '+x,d:P[i>>1]}));
 const TPL=[
 M({id:'relais',nom:'Relais vitesse',ca:1,
- v:{nom:'Temps du relais 2 × 30 m',u:'s',niv:rng([['8 à 9 s',8,9],['9 à 10 s',9,10],['10 à 11 s',10,11],['11 à 12 s',11,12],['12 à 13 s',12,13],['13 à 14 s',13,14]])},
- h:{nom:'Relais',mode:'essais',nb:4,opts:[{l:'Cible atteinte ou battue',v:4},{l:'Cible + 0,5 s',v:3},{l:'Cible + 1 s',v:2},{l:'Cible + 1,5 s',v:1},{l:'Au-delà',v:0}],cols:cols([0,4,8,12],['moins de 4','4 à 7','8 à 11','12 à 16'])},
+ v:{nom:'Zone de temps (2 × 30 m)',u:'s',niv:rng([['Zone 1 : 8 à 9 s',8,9],['Zone 2 : 9 à 10 s',9,10],['Zone 3 : 10 à 11 s',10,11],['Zone 4 : 11 à 12 s',11,12],['Zone 5 : 12 à 13 s',12,13],['Zone 6 : 13 à 14 s',13,14]])},
+ h:{nom:'Relais',mode:'essais',nb:4,opts:[{l:'Cible atteinte ou battue',v:4},{l:'Cible manquée de 0,5 s',v:3},{l:'Manquée de 1 s',v:2},{l:'Manquée de 1,5 s',v:1}],cols:cols([0,4,8,12],['moins de 4','4 à 7','8 à 11','12 à 16'])},
  g:[[5,8,11,14],[3.5,6.5,9.5,12.5],[2,5,8,11],[1,3.5,6.5,9.5],[1,2,5,8],[0.5,1,4,7]],
- aide:['Cible du binôme : somme des performances sur 30 m départ arrêté et départ lancé','Chaque course rapporte des relais selon l’écart à la cible (4 courses, 16 relais au maximum)'],
- roles:[R('Juge',[1,2,3,4]),R('Coach',[0.5,1,1.5,2])]}),
+ place:'La zone de temps est la performance maximale du binôme sur le 2 × 30 m.',
+ aide:['Triplettes : chaque élève court 4 fois, avec deux partenaires différents, en donneur et en receveur','Cible du binôme : somme des performances sur 30 m départ arrêté et départ lancé (ex. 5,5 s + 5 s = 10,5 s)','Compétence : stabilité d’un niveau de performance (relais gagnés à chaque course selon l’écart à la cible)','Variante « relais sur un temps » (12 s ou 24 s) : cible en plots ; écart de moins de 1 plot = 3 relais, de moins de 2 plots = 2, de moins de 3 plots = 1'],
+ roles:[R('Juge',[1,2,3,4],['Jugement absent, règlement méconnu','Jugement imprécis, règlement approximatif','Jugement précis, règlement maîtrisé dans un rôle','Jugement précis dans au moins deux rôles']),R('Coach',[0.5,1,1.5,2],['Course 2 moins bonne que la course 1','Course 2 égale à la course 1','Course 2 meilleure que la course 1','Courses 1 et 2 au niveau de la cible ou au-delà'])]}),
 M({id:'combine',nom:'Combiné athlétique',ca:1,
- v:{nom:'Écart total à la cible',u:'plots',niv:rng([['+20 et plus',20,999],['+15 à +19',15,20],['+10 à +14',10,15],['+5 à +9',5,10],['0 à +4',0,5],['−1 à −5',-5,0],['−6 et moins',-999,-5]])},
- h:{nom:'Plots de compétence',mode:'nombre',cols:cols([-99,0,2,5],['moins de 0','0 à 1','2 à 4','5 et plus'])},
+ v:{nom:'Performance brute (total des plots)',u:'plots',niv:rng([['+20 et plus',20,999],['+15 à +19',15,20],['+10 à +14',10,15],['+5 à +9',5,10],['0 à +4',0,5],['−1 à −5',-5,0],['−6 et moins',-999,-5]])},
+ h:{nom:'Plots perf cible',mode:'nombre',cols:cols([-99,0,2,5],['moins de 0','0 à 1','2 à 4','5 et plus'])},
  g:[[7.5,10,12,14],[7,9,11,13],[6.5,8,10,12],[5.5,7,9,11],[4.5,6,8,10],[3.5,5,7,9],[2,4,6,8]],
- aide:['Course de 6 s (un plot tous les 1,66 m), lancer 3–4 kg (tous les 20 cm), multibond 5 sauts (tous les 40 cm)','Bonus d’enchaînement : épreuves isolées 1 plot, juxtaposées 2, enchaînées 3, combinées 4'],
- roles:[R('Gestion du concours (starter, chronométreur, juge)',[1,2,4,6],['Passif','Chef commentateur','Technicien appliqué','Technicien communiquant'])]}),
+ place:'Total des écarts aux plots de performance brute moyenne (course 6 s, lancer, multibond).',
+ aide:['Course de 6 s (un plot tous les 1,66 m), lancer de poids 3–4 kg (tous les 20 cm), multibond de 5 foulées (tous les 40 cm)','Perf brute moyenne : course 21 km/h (garçons), 17 km/h (filles) ; lancer 8 m / 6 m ; multibond 9,5 m / 8 m','Perf cible atteinte = 1 plot ; bonus d’enchaînement : épreuves isolées 1 plot, juxtaposées 2, enchaînées 3, combinées 4','8 essais au total pour l’ensemble des concours'],
+ roles:[R('Gestion du concours (starter, chronométreur, accesseur, juge)',[1,2,4,6],['Passif, spectateur','Chef commentateur','Technicien appliqué','Technicien communiquant'])]}),
 M({id:'escalade',nom:'Escalade',ca:2,
- v:{nom:'Cotation des voies',niv:lab(['5C / 6A','5B / 5C','5A / 5B','4C / 5A','4B / 4C'])},
+ v:{nom:'Cotation (filles · garçons)',niv:lab(['Filles 5C · Garçons 6A','Filles 5B · Garçons 5C','Filles 5A · Garçons 5B','Filles 4C · Garçons 5A','Filles 4B · Garçons 4C'])},
  h:{nom:'Étoiles',mode:'nombre',cols:cols([1,2,3,4,5],['1 voie','2 voies','3 voies','4 voies','5 voies'],['1 étoile','2 étoiles','3 étoiles','4 étoiles','5 étoiles'])},
  g:[[7,8.5,10,11.5,14],[5,6.5,8,9.5,12],[4,5.5,7,8.5,10],[3,4.5,6,7,9],[1,2.5,4,5.5,7]],
- aide:['Premier cycle : 1 voie réussie dans la cotation = 1 étoile, jusqu’à 5 voies = 5 étoiles','Voie terminée = cotation de la voie ; dernier tiers atteint = cotation inférieure ; sinon voie invalidée','Variante « bons appuis » : 1 étoile (< 20 %), 2 (20–40 %), 3 (40–60 %), 4 (> 70 %)'],
- roles:[R('Assureur',[1,2,3,4]),R('Coach / observateur',[0,1,1.5,2],['Aucun conseil','Conseils génériques','Conseils fiables sur les appuis','Conseils sur les appuis et le choix de cotation'])]}),
+ place:'Voie terminée = cotation de la voie ; dernier tiers atteint = cotation inférieure ; sinon voie invalidée.',
+ aide:['Premier cycle : 5 voies différentes dans la même cotation ; 1 voie réussie = 1 étoile, jusqu’à 5 voies = 5 étoiles','Variante « bons appuis » (2 voies) : 1 étoile (< 20 % de bons appuis), 2 (20–40 %), 3 (40–60 %), 4 (> 70 %)','Nœud de sécurité contrôlé par l’enseignant dès que les mains du grimpeur dépassent 4 m environ'],
+ roles:[R('Assureur',[1,2,3,4],['Corde mal saisie, assure en tractant, le nœud se défait','Assure tendu, le nœud se défait','Laisse le grimpeur libre, le nœud tient','Anticipe l’évolution du grimpeur, le nœud tient']),R('Coach / observateur',[0,1,1.5,2],['Aucun conseil','Conseils génériques, bons appuis mal identifiés','Conseils fiables sur la qualité des appuis','Conseils sur les appuis, leur placement et le choix de cotation'])]}),
 M({id:'co',nom:'Course d’orientation',ca:2,
- v:{nom:'Temps',niv:lab(['Dans les 45 min','Retard ≤ 2 min','Retard ≤ 3 min','Retard ≤ 4 min'])},
- h:{nom:'Balises',mode:'choix',cols:cols([1,2,3,4],['6 postes · 1 balise','8 postes · 2 balises','10 postes · 3 balises','12 postes · 4 balises'],['Parcours vert','Parcours bleu','Parcours rouge','Parcours noir'])},
- g:[[7,9,12,14],[6,8,10,12],[4,5,7,9],[3,4,5,7]],div2:'Retard de plus de 4 min : note divisée par 2',
- aide:['Chaque balise fausse ou manquante : −1 point (ajustement)','Retard de plus de 4 min : note divisée par 2'],
- roles:[R('Binôme',[2,4,5,6],['Parcours vert','Parcours bleu','Parcours rouge','Parcours noir'])]}),
+ v:{nom:'Gestion du temps',niv:lab(['45 min ou moins','Retard de 2 min au plus','Retard de 3 min au plus','Retard de 4 min au plus'])},
+ h:{nom:'Balises',mode:'choix',cols:cols([1,2,3,4],['6 balises','8 balises','10 balises','12 balises'],['Parcours vert','Parcours bleu','Parcours rouge','Parcours noir'])},
+ g:[[7,9,12,14],[6,8,10,12],[4,5,7,9],[3,4,5,7]],div2:'Retard de plus de 4 min : note sur 14 divisée par 2',
+ place:'45 minutes pour un parcours évolutif sur quatre niveaux (12 postes au plus), tracé différent de celui de la séquence.',
+ aide:['Parcours vert = 1 balise, bleu = 2, rouge = 3, noir = 4','Chaque balise fausse ou manquante : −1 point (ajustement)','Retard de plus de 4 min : note sur 14 divisée par 2','Binôme (6 points) : parcours en 45 min, sinon note divisée par 2'],
+ roles:[R('Binôme orienteur',[2,4,5,6],['Parcours vert','Parcours bleu','Parcours rouge','Parcours noir'])]}),
 M({id:'danse',nom:'Danse (création)',ca:3,
- v:{nom:'Coups de chapeau',u:'coups de chapeau',niv:rng([['8 coups de chapeau',8,999],['7',7,8],['6',6,7],['5',5,6],['4',4,5],['3',3,4],['2 et moins',0,3]])},
- h:{nom:'Claps',mode:'items',items:[{l:'Traitement du propos',min:1,max:4},{l:'Fluidité',min:1,max:4},{l:'Éléments de composition',min:1,max:4}],cols:cols([0,4,7,10],['moins de 4','4 à 6','7 à 9','10 à 12'])},
+ v:{nom:'Coups de chapeau',u:'coups de chapeau',niv:rng([['8 coups de chapeau',8,999],['7 coups de chapeau',7,8],['6 coups de chapeau',6,7],['5 coups de chapeau',5,6],['4 coups de chapeau',4,5],['3 coups de chapeau',3,4],['2 coups de chapeau',0,3]])},
+ h:{nom:'Claps',mode:'items',items:[{l:'Traitement du propos, thème',min:1,max:4},{l:'Fluidité',min:1,max:4},{l:'Éléments de composition',min:1,max:4}],cols:cols([0,4,7,10],['moins de 4','4 à 6','7 à 9','10 à 12'])},
  g:[[5,8,11,14],[3.5,6.5,9.5,12.5],[2.5,5,8,11],[2,3.5,6.5,9.5],[1.5,2,5,8],[1,1.5,4,7.5],[0.5,1,3,7]],
- aide:['Coups de chapeau : engagement moteur et engagement émotionnel du danseur','Éléments de composition : moins de 8 étoiles = 1 clap ; 9 à 11 = 2 ; 12 à 13 = 3 ; 14 = 4','14 étoiles possibles : début et fin lisibles (2), 3 formations spatiales (2), 3 procédés (2), 2 énergies (2), 3 formes de relations (2), 1 effet de surprise (2), paramètres supplémentaires (1 ou 2)'],
- roles:[R('Observation et conseil',[1,2,3,4],['Repère 4 étoiles, conseille sur 1 composante','5 à 8 étoiles, 2 composantes','9 à 11 étoiles, 3 composantes','12 à 14 étoiles, 4 composantes']),R('Appréciation',[0,1,1.5,2],['Binaire','Partielle','Argumentée','Argumentée et personnalisée'])]}),
+ place:'Coups de chapeau : 2 items notés de 1 à 4, engagement moteur et engagement émotionnel (récite, raconte, exprime, respire).',
+ aide:['Groupes de 3 à 6, chorégraphie de 1 min 30 à 2 min 30 sur un thème','Éléments de composition : moins de 8 étoiles = 1 clap ; 9 à 11 = 2 ; 12 à 13 = 3 ; 14 = 4','14 étoiles possibles : début et fin lisibles (2), 3 formations spatiales (2), 3 procédés (2), 2 énergies (2), 3 formes de relations (2), 1 effet de surprise (2), paramètres supplémentaires (1 ou 2)'],
+ roles:[R('Spectateur : observation et conseil',[1,2,3,4],['Repère 4 étoiles, conseille sur 1 composante','5 à 8 étoiles, 2 composantes','9 à 12 étoiles, 3 composantes','12 à 14 étoiles, 4 composantes']),R('Spectateur : appréciation',[0,1,1.5,2],['Binaire','Partielle','Argumentée','Argumentée et personnalisée'])]}),
 M({id:'acro',nom:'Acrosport',ca:3,
- v:{nom:'Acros',u:'acros',niv:rng([['21 à 24 acros',21,999],['17 à 20',17,21],['13 à 16',13,17],['9 à 12',9,13],['Moins de 9',0,9]])},
+ v:{nom:'Acros (exécution)',u:'acros',niv:rng([['21 à 24 acros',21,999],['17 à 20 acros',17,21],['13 à 16 acros',13,17],['9 à 12 acros',9,13],['Moins de 9 acros',0,9]])},
  h:{nom:'Étoiles collectives',mode:'nombre',cols:cols([0,6,9,12],['moins de 6','6 à 8','9 à 11','12 à 15'])},
  g:[[7,8,11,14],[6,7,10,13],[5,6,9,12],[4,5,8,11],[3,4,7,10]],
- aide:['Figures (4) : 1 à 3 acros selon les critères présents (alignement, maintien, sécurité)','Éléments de liaison (2) : difficulté A, B, C ou D (tonicité, amplitude, alignement)','Étoiles collectives (15) : efficacité collective, respect du protocole, difficulté, fluidité, rythme, procédés de composition','Rôles : valeurs reprises de la ressource (total 5 points), à ajuster dans les réglages si besoin'],
- roles:[R('Observer et juger',[1,1.5,2,3]),R('Voltigeur, porteur, pareur, chorégraphe',[0.5,1,1.5,2])]}),
+ place:'24 acros : 4 figures (1 à 3 acros selon les critères alignement, maintien, sécurité), 2 éléments de liaison (difficulté A, B, C-D puis critères tonicité, amplitude, alignement).',
+ aide:['Groupes de 4 à 6 ; chaque élève participe à au moins 4 figures et propose 3 éléments de liaison','15 étoiles collectives (1 à 3 par item) : respect du protocole, difficulté de l’enchaînement, fluidité, rythme, procédés de composition','Rôles : valeurs reprises de la ressource (3 + 2 = 5 points), à ajuster dans les réglages si besoin'],
+ roles:[R('Observer / juger',[1,1.5,2,3],['Peu d’intérêt, ne justifie pas','Repère quelques figures et fautes','Identifie les fautes de stabilité et quelques-unes de sécurité','Valide stabilité et sécurité, justifie sa note']),R('Voltigeur, porteur, pareur, chorégraphe',[0.5,1,1.5,2],['Centré sur sa prestation','Subit les choix','Donne son avis sur les choix','Membre actif : propose, régule'])]}),
 M({id:'basket',nom:'Basket-ball',ca:4,
- v:{nom:'Classe de joueur',niv:lab(cls6)},
+ v:{nom:'Classe de joueur',niv:prof(BK)},
  h:{nom:'Paniers',mode:'matchs',nb:2,bonus:5,tiers:{V:[{c:'b',v:8},{c:3,v:7},{c:2,v:6},{c:0,v:5}],D:[{c:'b',v:4},{c:3,v:3},{c:1,v:2},{c:0,v:1}]},cols:cols([0,4,8,12],['0 à 3','4 à 7','8 à 11','12 à 16'])},
  g:[[11,12,13,14],[9,10,11,12],[7,8,9,10],[5,6,7,8],[3,4,5,6],[1,2,3,4]],
- pm:['Contre-attaque collective (au moins 1 passe) menant à un surnombre 1 contre 0 ou 2 contre 1','Tir cadré à son initiative','Interception'],
- aide:['Poules de 3 équipes : 2 matchs joués, 1 match observé (arbitrage, table de marque)','Matchs de 4 × 3 min ; chacun défend sur son homologue de niveau (A sur A…)'],
- roles:[R('OTM / arbitre',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Non fiable','Hésitant','Fiable','Efficace'])]}),
+ place:'Équipes homogènes entre elles : dans chaque équipe, les joueurs se classent de A (le plus efficace) à F. A défend sur A, B sur B… : si un duel reste déséquilibré pendant la séquence, on ajuste le classement.',
+ pm:['Contre-attaque collective menant à un surnombre 1 contre 0 ou 2 contre 1 (bonus 1)','Tir cadré à son initiative (bonus 2 : 2 par joueur et par match)','Interception (bonus 3 : 4 par match)'],
+ aide:['Poules de 3 équipes : 2 matchs joués de 4 × 3 min, 1 match observé (arbitrage, table de marque)','Barème à un seul bonus de 5 points manière ; la ressource propose aussi un barème à 3 bonus (8, 7, 6, 5 paniers en victoire ; 4, 3, 2, 1 en défaite)','3 fautes : joueur retiré du match et −1 point sur la note finale (ajustement)','Égalité : on joue jusqu’au premier panier (panier en or)'],
+ roles:[R('OTM / arbitre',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Non fiable, beaucoup d’erreurs','Hésitant (contacts, relevé des bonus)','Fiable, se corrige vite','Efficace, patron du terrain'])]}),
 M({id:'volley',nom:'Volley-ball',ca:4,
- v:{nom:'Classe de joueur',niv:lab(cls6)},
+ v:{nom:'Classe de joueur',niv:prof(VB)},
  h:{nom:'Filets',mode:'matchs',nb:4,bonus:9,tiers:{V:[{c:'b',v:4},{c:0,v:3}],D:[{c:'b',v:2},{c:6,v:1},{c:0,v:0}]},cols:cols([0,4,8,12],['0 à 3','4 à 7','8 à 11','12 à 16'])},
  g:[[8,10,12,14],[6,8,10,12],[5,6,8,10],[4.5,5.5,7.5,9],[3.5,4.5,6,8],[2,3.5,5,7]],
- pm:['Balle renvoyée en zone arrière','Balle accélérée'],
- aide:['Par poule : 2 matchs joués en 25 points et 1 match arbitré'],
- roles:[R('Arbitre',[1,2,4,6],['Peu concentré','Concentré mais en difficulté','Concentré, annonce claire','Communicant et précis'])]}),
+ place:'Équipes de 3 ou 4 joueurs, homogènes entre elles et hétérogènes en leur sein ; chaque joueur reçoit une lettre de A à F selon son profil.',
+ pm:['Échange gagné en atteignant la zone arrière','Échange gagné en accélérant la balle (balle au sol ou faute directe du défenseur)'],
+ aide:['Par poule : 2 matchs joués en 25 points et 1 match arbitré ; poules croisées, 4 matchs par équipe','Bonus fixé à 9 points manière pour toute la classe','La ressource écrit « Très bon niveau : 13 à 16 filets » ; 12 filets est rattaché ici au très bon niveau'],
+ roles:[R('Arbitre',[1,2,4,6],['Peu concentré, en difficulté','Concentré, parfois en difficulté sur le règlement','Concentré, annonce claire, fiches justes','Communicant et précis, annonce les bonus'])]}),
 M({id:'bad',nom:'Badminton',ca:4,
- v:{nom:'Poule',niv:lab(['Poule 1','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6','Poule 7'])},
+ v:{nom:'Poule',niv:lab(['Poule 1 (la plus forte)','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6','Poule 7'])},
  h:{nom:'Volants',mode:'matchs',nb:3,bonus:5,tiers:{V:[{c:'b',v:4},{c:0,v:3}],D:[{c:'b',v:2},{c:3,v:1.5},{c:0,v:1}]},cols:cols([0,3,6,10],['0 à 2','3 à 5','6 à 9','10 à 12'])},
  g:[[6,9,12,14],[5,8,10,12],[4.5,7,8,10],[4,6,7,9],[3,5,6,8],[2,4,5,7.5],[1,3,4,7]],
- pm:['Point gagné en moins de 5 touches','Point direct','Point dans une zone cible dangereuse','Point choisi par l’élève'],
- aide:['Chaque joueur rencontre les autres joueurs de sa poule (3 matchs)','Colonne Insuffisant : la ressource donne une fourchette (6 à 7 en poule 1…) ; la borne basse est retenue'],
- roles:[R('Arbitre / secrétaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]])]}),
+ place:'Poules homogènes de 4 joueurs, de la poule 1 (la plus performante) à la poule 7 ; variante : situer l’élève par son classement dans sa poule.',
+ pm:['Point marqué en moins de 5 touches','Point direct','Point marqué dans une zone cible dangereuse','Point choisi par l’élève'],
+ aide:['Matchs en 11 points ; chaque joueur rencontre les 3 autres joueurs de sa poule','Bonus : 5 points manière pour toute la classe (seuil adaptable)','Colonne Insuffisant : la ressource donne une fourchette (6 à 7 en poule 1…) ; la borne basse est retenue'],
+ roles:[R('Arbitre / secrétaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Peu concentré, fiche erronée','Concentration intermittente','Concentré, fiche sans erreur','Annonce chaque point et chaque point manière'])]}),
 M({id:'savate',nom:'Savate boxe française',ca:4,
- v:{nom:'Poule',niv:lab(['Poule 1','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6'])},
- h:{nom:'Gants',mode:'matchs',nb:2,bonus:10,tiers:{V:[{c:'b',v:5},{c:0,v:4}],D:[{c:'b',v:3},{c:6,v:2},{c:0,v:1}]},cols:cols([0,4,6,9],['0 à 3','4 à 5','6 à 8','9 à 10'])},
+ v:{nom:'Poule',niv:lab(['Poule 1 (la plus forte)','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6'])},
+ h:{nom:'Gants',mode:'matchs',nb:2,bonus:10,tiers:{V:[{c:'b',v:5},{c:0,v:4}],D:[{c:'b',v:3},{c:6,v:2},{c:0,v:1}]},cols:cols([0,4,6,9],['2 ou 3','4 à 5','6 à 8','9 à 10'])},
  g:[[11,12,13,14],[9,10,11,12],[7,8,9,10],[5,6,7,8],[3,4,5,6],[1,2,3,4]],
- pm:['Touche bonifiée'],
- aide:['Bonus : 10 touches bonifiées dans l’assaut (seuil adaptable)'],
+ place:'Poules de 3 ou 4 tireurs de niveau et de gabarit proches.',
+ pm:['Touche bonifiée (toucher sans être touché, ou esquiver puis toucher)'],
+ aide:['2 assauts par tireur, de 3 reprises de 1 min 30 (1 min de repos)','Bonus : 10 touches bonifiées (seuil adaptable) ; les touches bonifiées comptent double dans la reprise choisie avant l’assaut','La ressource écrit « Insuffisant : 2 gants » ; 3 gants est rattaché ici à l’insuffisant'],
  roles:[R('Arbitre / juge / partenaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Subit','Cadre','Maîtrise','Dirige'])]}),
-M({id:'step',nom:'Step',ca:5,
- v:{nom:'Séries à la FC cible',niv:lab(['4 séries sur 4','3 séries sur 4','2 séries sur 4','1 série sur 4'])},
- h:{nom:'Steps',mode:'items',items:[{l:'Continuité',min:0,max:4},{l:'Rythme',min:0,max:4},{l:'Modification, complexification',min:0,max:4},{l:'Qualité d’exécution',min:0,max:4}],cols:cols([0,5,9,13],['moins de 5','5 à 8','9 à 12','13 à 16'])},
+M({id:'step',nom:'Step (fréquence cardiaque cible)',ca:5,
+ v:{nom:'Séries à la FC cible',niv:lab(['FC cible atteinte 4 séries sur 4','3 séries sur 4','2 séries sur 4','1 série sur 4'])},
+ h:{nom:'Steps',mode:'items',items:[{l:'Continuité',min:1,max:4},{l:'Rythme',min:1,max:4},{l:'Modification, complexification',min:1,max:4},{l:'Qualité d’exécution (tonicité, amplitude, sécurité)',min:1,max:4}],cols:cols([0,5,9,13],['moins de 5','5 à 8','9 à 12','13 à 16'])},
  g:[[3,8,11,14],[2,6,9,12],[1,4,7,10],[0,2,5,8]],
- aide:['Low step : endurance fondamentale, 4 × 4 min (récupération 2 min), 135–140 bpm','Body step : puissance aérobie, 6 × 2 min (récupération 2 min), 140–145 bpm'],
- roles:[R('Carnet : conception',[0,1,2,3]),R('Carnet : analyse des ressentis',[0,1,2,3])]}),
-M({id:'muscu',nom:'Musculation',ca:5,gmax:16,
- v:{nom:'Poids',u:'poids',niv:rng([['26 à 30 poids',26,999],['21 à 25',21,26],['16 à 20',16,21],['11 à 15',11,16],['6 à 10',6,11],['0 à 5',0,6]])},
- h:{nom:'Haltères',mode:'nombre',cols:cols([0,3,6,9],['1 à 2','3 à 5','6 à 8','9 à 10'])},
+ place:'FC cible = FC repos + (FC de réserve × % d’intensité) ; tolérance de ± 10 pulsations/min.',
+ aide:['Low step : endurance fondamentale, 4 × 4 min (récupération 2 min), tempo 135–140 BPM, intensité 50 à 65 %','Body step : puissance aérobie, 6 × 2 min (récupération 2 min), tempo 140–145 BPM, intensité > 85 %','Protocole non respecté (bloc absent ou non modifié) : 4 steps au plus'],
+ roles:[R('Carnet : concevoir',[0,1,2,3],['Carnet non rendu','Carnet incomplet, séances manquantes','Paramètres non explicités','Carnet complet']),R('Analyser (le jour de l’épreuve)',[0,1,2,3],['Pas d’analyse des ressentis','Ressentis cités','Justification sur 3 éléments','Justification sur 4 éléments, ressentis élaborés'])]}),
+M({id:'step1',nom:'Step (thèmes d’entraînement)',ca:5,
+ v:{nom:'FC en fin d’épreuve',niv:lab(['Dans la fourchette cible','Proche de la fourchette (± 5 puls/min)','Éloignée de la fourchette','Hors fourchette toute l’épreuve'])},
+ h:{nom:'Steps',mode:'items',items:[{l:'Sécurité',min:1,max:4},{l:'Rythme',min:1,max:4},{l:'Tonicité, amplitude',min:1,max:4},{l:'Complexification',min:1,max:4},{l:'Continuité',min:1,max:4}],cols:cols([0,7,11,16],['moins de 7','7 à 10','11 à 15','16 à 20'])},
+ g:[[5,8,11,14],[3,6,9,12],[1,4,7,10],[1,2,5,8]],
+ place:'Thème 1 : puissance aérobie, 4 séries de 4 min ; thème 2 : capacité aérobie, 3 × 8 min ; thème 3 : endurance fondamentale, 2 × 14 min (tempo 135–145 BPM).',
+ aide:['La ressource écrit « Fragile : entre 6 et 10 steps » après « Insuffisant : moins de 7 » ; le fragile commence ici à 7','Le carnet (6 points) n’a pas de points par niveau dans la ressource : 0 à 3 par composante, modifiable'],
+ roles:[R('Carnet : concevoir',[0,1,2,3],['Thème annoncé uniquement','Thème juste ou argumentation aléatoire','Thème adapté, peu argumenté','Thème adapté et bien argumenté']),R('Carnet : analyser',[0,1,2,3],['Pas de régulation, choix incohérents','Paramètres cohérents, bilan peu développé','Régulations ponctuelles, bilans complets','Régulations régulières et cohérentes'])]}),
+M({id:'muscu',nom:'Musculation (2nde)',ca:5,gmax:16,
+ v:{nom:'Poids (réalisation)',u:'poids',niv:rng([['26 à 30 poids',26,999],['21 à 25 poids',21,26],['16 à 20 poids',16,21],['11 à 15 poids',11,16],['6 à 10 poids',6,11],['0 à 5 poids',0,6]])},
+ h:{nom:'Haltères',mode:'items',items:[{l:'Connaissances',min:0,max:2},{l:'Tenue du cahier',min:0,max:2},{l:'Conception',min:0,max:2},{l:'Analyse',min:0,max:2},{l:'Adaptation, personnalisation',min:0,max:2}],cols:cols([0,3,6,9],['1 à 2','3 à 5','6 à 8','9 à 10'])},
  g:[[12.5,14,15,16],[10,11.5,12.5,14],[8,9,10,11.5],[6,7,8,9],[3.5,4.5,6,7],[1,2,3.5,4.5]],
- aide:['Poids : 6 exercices, 5 poids chacun (sécurité, placement, amplitude, rythme, respiration)','Haltères (10) : connaissances, cahier, conception, analyse, adaptation'],
- roles:[R('Coopération',[[0,0.5],[1,1.5],[2,3],[3.5,4]],['Passif','Suiveur','Acteur','Moteur'])]})
+ place:'6 exercices, 5 poids chacun (sécurité et organisation, placement, amplitude, rythme, respiration), évalués sur capsules vidéo : 30 poids au plus.',
+ aide:['Thème de travail : renforcement musculaire ; duos d’entraînement','16 points pour la réalisation individuelle, 4 points pour le travail coopératif du duo'],
+ roles:[R('Partenaire / coach vidéo',[[0,0.5],[1,1.5],[2,3],[3.5,4]],['Passif','Suiveur','Acteur','Moteur'])]}),
+M({id:'modele',nom:'Autre APSA (modèle général)',ca:0,
+ v:{nom:'Performance individuelle',niv:lab(['Niveau 1 (le meilleur)','Niveau 2','Niveau 3','Niveau 4','Niveau 5','Niveau 6'])},
+ h:{nom:'Étoiles',mode:'nombre',cols:cols([0,4,8,12],['moins de 4','4 à 7','8 à 11','12 et plus'])},
+ g:[[5,8,11,14],[3.5,6.5,9.5,12.5],[2,5,8,11],[1,3.5,6.5,9.5],[1,2,5,8],[0.5,1,4,7]],
+ place:'Tableau vierge de la ressource : renommez les niveaux, l’unité (zones, relais, paniers, claps…) et les seuils dans les réglages.',
+ aide:['Croiser une performance individuelle (verticalité) avec des compétences (horizontalité) pour une note sur 14','Les points manière peuvent aussi être proposés par les élèves'],
+ roles:[R('Rôle 1',[1,2,3,4]),R('Rôle 2',[0.5,1,1.5,2])]})
 ];
 
 let S={classes:[],evals:[],perso:[],ui:{view:'home'}};
@@ -333,6 +367,7 @@ const sc=(v,max)=>v==null||isNaN(v)?'s-':'s'+Math.max(0,Math.min(4,Math.floor(v/
 const scCol=(t,c)=>'s'+Math.round(c/Math.max(1,t.h.cols.length-1)*4);
 const rolesMax=t=>t.roles.reduce((a,r)=>a+Math.max(...r.niv.map(n=>n.b)),0);
 const allTpl=()=>TPL.concat(S.perso);
+const caTxt=t=>t.ca?'CA'+t.ca:'Toutes APSA';
 
 function res(e,sid){return e.res[sid]||(e.res[sid]={v:null,perf:'',m:[],e:[],it:[],n:'',ch:null,ro:[],aj:0,com:'',eq:'',d2:false})}
 function seuil(t,ri){const b=t.h.bonus||[];return b[ri??0]??b[0]??0}
@@ -374,7 +409,7 @@ function vHome(){
 function cardEval(e){
   const c=cls(e.classeId),st=stats(e),n=e.t.h.cols.length,cnt=Array(n).fill(0);
   st.ns.forEach(x=>{if(x.col!=null)cnt[x.col]++});const tot=cnt.reduce((a,b)=>a+b,0)||1;
-  return `<button class="evc" data-a="openEval" data-x="${e.id}"><div><h3>${esc(e.t.nom)} <span class="chip">CA${e.t.ca}</span> ${e.demo?'<span class="chip">Exemple</span>':''}</h3><p>${esc(c?c.nom:'Classe supprimée')} · ${frDate(e.date)} · ${st.ok.length}/${st.L.length} notés</p></div>
+  return `<button class="evc" data-a="openEval" data-x="${e.id}"><div><h3>${esc(e.t.nom)} <span class="chip">${caTxt(e.t)}</span> ${e.demo?'<span class="chip">Exemple</span>':''}</h3><p>${esc(c?c.nom:'Classe supprimée')} · ${frDate(e.date)} · ${st.ok.length}/${st.L.length} notés</p></div>
   <span class="note ${sc(st.moy,20)}">${fmt(st.moy)}</span><div class="dist">${cnt.map((k,i)=>`<i class="${scCol(e.t,i)}" style="width:${k/tot*100}%"></i>`).join('')}</div></button>`;
 }
 function classSynth(c){
@@ -401,7 +436,7 @@ function vClass(c){
 function vEval(e){
   const c=cls(e.classeId),t=e.t,st=stats(e),tab=S.ui.tab||'eleves';
   const body={eleves:tEleves,grille:tGrille,synthese:tSynth,reglages:tReglages}[tab]||tEleves;
-  return `<section class="band head wrapmax"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › <button class="link" data-a="openClass" data-x="${e.classeId}">${esc(c?c.nom:'Classe supprimée')}</button></p><h1>${esc(t.nom)} <span class="ca">CA${t.ca}</span></h1><p class="lead">${esc(e.titre||'Évaluation')} · ${frDate(e.date)}</p></div>
+  return `<section class="band head wrapmax"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › <button class="link" data-a="openClass" data-x="${e.classeId}">${esc(c?c.nom:'Classe supprimée')}</button></p><h1>${esc(t.nom)} <span class="ca">${caTxt(t)}</span></h1><p class="lead">${esc(e.titre||'Évaluation')} · ${frDate(e.date)}</p></div>
   <div class="kpis"><div><b>${st.ok.length}/${st.L.length}</b><span>élèves notés</span></div><div><b>${fmt(st.moy)}</b><span>moyenne sur 20</span></div><div><b>${fmt(t.gmax)} + ${fmt(rolesMax(t))}</b><span>grille + rôles</span></div></div></section>
   <nav class="tabs band wrapmax">${[['eleves','Élèves'],['grille','Grille à projeter'],['synthese','Synthèse'],['reglages','Réglages de l’APSA']].map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-a="tab" data-x="${k}">${l}</button>`).join('')}</nav>
   <section class="band wrapmax">${body(e,st)}</section>`;
@@ -434,17 +469,20 @@ function tGrille(e,st){
   <tbody>${t.v.niv.map((rw,r)=>`<tr><th class="rh">${esc(rw.l)}</th>${h.cols.map((_,c)=>{const v=t.g[r][c],k=r+'|'+c;return `<td class="${sc(v,t.gmax)} ${S.ui.sim===k?'sel':''}" data-a="sim" data-x="${k}"><b>${fmt(v)}</b>${place&&pos[k]?`<span class="who">${pos[k].map(esc).join(', ')}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
   ${simTxt}
   <div class="cards">
+  ${placeCard(t)}
   <div class="card"><h3>Gagner des ${esc(h.nom.toLowerCase())}</h3>
   ${h.mode==='matchs'?`<table class="rt"><thead><tr><th>Résultat</th><th>Condition</th><th>${esc(h.nom)}</th></tr></thead><tbody>${['V','D'].map(k=>h.tiers[k].map((x,i)=>`<tr>${i===0?`<th rowspan="${h.tiers[k].length}">${k==='V'?'Victoire':'Défaite'}</th>`:''}<td>${tierTxt(x)}</td><td><b>${fmt(x.v)}</b></td></tr>`).join('')).join('')}</tbody></table><p class="hint">${h.nb} matchs · ${esc(h.nom.toLowerCase())} additionnés</p>`
   :h.mode==='essais'?`<table class="rt"><tbody>${h.opts.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.v)}</b></td></tr>`).join('')}</tbody></table><p class="hint">${h.nb} essais · total additionné</p>`
   :h.mode==='items'?`<table class="rt"><tbody>${h.items.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.min)} à ${fmt(o.max)}</b></td></tr>`).join('')}</tbody></table>`
   :`<p>${h.mode==='choix'?'Le niveau de parcours choisi et réussi donne la colonne.':'Total relevé par l’enseignant ou par les observateurs.'}</p>`}
-  ${t.aide.length?`<ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>
+  ${t.aide.length&&h.mode!=='matchs'?`<ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>
   ${h.mode==='matchs'?`<div class="card"><h3>Points manière et bonus</h3>${t.pm.length?`<ul>${t.pm.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<p>Points manière définis par l’enseignant ou les élèves.</p>'}
-  <p class="tot">${same?`Bonus dès ${fmt(bon[0])} points manière dans le match, pour tous les niveaux.`:'Bonus selon le niveau :'}</p>${same?'':`<table class="rt"><tbody>${t.v.niv.map((n,i)=>`<tr><td>${esc(n.l)}</td><td><b>${fmt(bon[i])} points manière</b></td></tr>`).join('')}</tbody></table>`}</div>`:''}
+  <p class="tot">${same?`Bonus dès ${fmt(bon[0])} points manière dans le match, pour tous les niveaux.`:'Bonus selon le niveau :'}</p>${same?'':`<table class="rt"><tbody>${t.v.niv.map((n,i)=>`<tr><td>${esc(n.l)}</td><td><b>${fmt(bon[i])} points manière</b></td></tr>`).join('')}</tbody></table>`}${t.aide.length?`<h3 style="margin-top:14px">Organisation</h3><ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>`:''}
   <div class="card wide"><h3>Rôles sociaux : ${fmt(rolesMax(t))} points</h3><div class="scroll"><table class="rt"><thead><tr><th>Rôle</th>${LV.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${t.roles.map(ro=>`<tr><th>${esc(ro.nom)}</th>${ro.niv.map((n,j)=>`<td><b>${n.a===n.b?fmt(n.a):fmt(n.a)+' à '+fmt(n.b)} pt</b>${n.l!==LV[j]?esc(n.l):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
   </div>`;
 }
+function placeCard(t){const N=t.v.niv,G=[];N.forEach(n=>{const g=G[G.length-1];if(n.d&&g&&g.d===n.d)g.l.push(n.l);else G.push({d:n.d,l:[n.l]})});const hasD=N.some(n=>n.d);if(!t.place&&!hasD)return '';
+  return `<div class="card ${hasD?'wide':''}"><h3>Se situer : ${esc(t.v.nom.toLowerCase())}</h3>${t.place?`<p>${esc(t.place)}</p>`:''}${hasD?`<table class="rt"><tbody>${G.filter(g=>g.d).map(g=>`<tr><th>${g.l.map(esc).join(' et ')}</th><td>${esc(g.d)}</td></tr>`).join('')}</tbody></table>`:''}</div>`}
 function tSynth(e,st){
   const t=e.t,c=cls(e.classeId),T=st.ok.map(n=>n.total);
   const rows=st.L.map((s,i)=>({s,n:st.ns[i],r:res(e,s.id)}));
@@ -474,7 +512,7 @@ function tReglages(e){
   const t=e.t,h=t.h,num=t.v.niv.some(n=>n.min!=null);
   return `<p class="lead">Les modifications ne concernent que cette évaluation et se recalculent aussitôt. Enregistrez-les comme modèle pour les réutiliser.</p>
   <div class="cards">
-  <div class="card"><h3>Identité</h3><label>Nom de l’APSA ${inp('t.nom',t.nom)}</label><label>Champ d’apprentissage <select data-f="t.ca">${[1,2,3,4,5].map(n=>`<option ${t.ca==n?'selected':''}>${n}</option>`).join('')}</select></label><label>Axe vertical (performance) ${inp('t.vnom',t.v.nom)}</label><label>Unité horizontale (compétences) ${inp('t.hnom',h.nom)}</label><label>Note maximale de la grille ${inp('t.gmax',t.gmax,'number')}</label>
+  <div class="card"><h3>Identité</h3><label>Nom de l’APSA ${inp('t.nom',t.nom)}</label><label>Champ d’apprentissage <select data-f="t.ca">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${t.ca==n?'selected':''}>${n||'Toutes APSA'}</option>`).join('')}</select></label><label>Axe vertical (performance) ${inp('t.vnom',t.v.nom)}</label><label>Unité horizontale (compétences) ${inp('t.hnom',h.nom)}</label><label>Note maximale de la grille ${inp('t.gmax',t.gmax,'number')}</label>
   ${h.mode==='matchs'||h.mode==='essais'?`<label>Nombre de ${h.mode==='matchs'?'matchs':'essais'} ${inp('h.nb',h.nb,'number')}</label>`:''}</div>
   <div class="card"><h3>Points manière et repères</h3><label>Points manière (un par ligne)<textarea data-f="t.pm">${esc(t.pm.join('\n'))}</textarea></label><label>Repères affichés aux élèves (un par ligne)<textarea data-f="t.aide">${esc(t.aide.join('\n'))}</textarea></label></div>
   <div class="card wide"><h3>Grille de notation</h3><div class="scroll"><table class="edit"><thead><tr><th>Niveau</th>${num?'<th>Min</th><th>Max</th>':''}${h.cols.map((c,j)=>`<th>${inp('col.l.'+j,c.l)}${inp('col.d.'+j,c.d)}${h.mode!=='choix'?inp('col.min.'+j,c.min,'number'):''}</th>`).join('')}${h.mode==='matchs'?'<th>Seuil bonus</th>':''}</tr></thead>
@@ -526,7 +564,7 @@ function drawer(){
   <div class="big"><span class="note ${sc(n.total,20)}">${fmt(n.total)}</span><span>/20 · grille ${fmt(n.grille)} + rôles ${fmt(n.roles)}${n.aj?' '+(n.aj>0?'+':'−')+' '+fmt(Math.abs(n.aj)):''}${r.d2?' ÷ 2':''}</span></div></div>
   <div class="sec"><label>Équipe ou groupe<input data-f="eq" value="${esc(r.eq)}" placeholder="ex. Équipe 2"></label></div>
   <div class="sec"><h3>${esc(t.v.nom)} <small>verticalité</small></h3>${num?`<label>Performance relevée${t.v.u?' ('+esc(t.v.u)+')':''}<input type="number" step="any" inputmode="decimal" data-f="perf" value="${esc(r.perf)}"></label><p class="hint">Le niveau se place seul ; vous pouvez aussi le choisir.</p>`:''}
-  <div class="lvls">${t.v.niv.map((x,i)=>`<button class="${n.ri===i?'on':''}" data-a="setV" data-x="${i}">${esc(x.l)}</button>`).join('')}</div></div>
+  <div class="lvls">${t.v.niv.map((x,i)=>`<button class="${n.ri===i?'on':''}" data-a="setV" data-x="${i}">${esc(x.l)}${x.d&&(i===0||t.v.niv[i-1].d!==x.d)?`<small>${esc(x.d)}</small>`:''}</button>`).join('')}</div>${t.place?`<p class="hint">${esc(t.place)}</p>`:''}</div>
   <div class="sec"><h3>${esc(h.nom)} <small>horizontalité</small></h3>${comp}<p class="tot">${n.col!=null?`${n.tot!=null?'★ '+fmt(n.tot)+' · ':''}<span class="lv ${scCol(t,n.col)}">${esc(h.cols[n.col].l)}</span>`:'Aucune saisie'} </p>${next?`<p class="hint">${next}</p>`:''}</div>
   <div class="sec"><h3>Rôles sociaux <small>${fmt(n.roles)} / ${fmt(rolesMax(t))}</small></h3>${t.roles.map((ro,k)=>`<p class="tot">${esc(ro.nom)}</p><div class="rgrp">${ro.niv.map((lv,j)=>{const vs=[];for(let v=lv.a;v<=lv.b+1e-9;v+=0.5)vs.push(Math.round(v*2)/2);if(!vs.length)vs.push(lv.a);return `<div><small>${esc(LV[j])}${lv.l!==LV[j]?' · '+esc(lv.l):''}</small><div class="vals">${vs.map(v=>`<button class="${r.ro[k]===v?'on':''}" data-a="role" data-x="${k}|${v}">${fmt(v)}</button>`).join('')}</div></div>`}).join('')}</div>`).join('')}</div>
   <div class="sec"><h3>Ajustement et commentaire</h3><div class="step"><button data-a="aj" data-x="-0.5" aria-label="Retirer 0,5 point">−</button><b>${fmt(r.aj||0)}</b><button data-a="aj" data-x="0.5" aria-label="Ajouter 0,5 point">+</button></div>
@@ -688,7 +726,7 @@ const A={
  newClass:()=>modal(`<h2>Nouvelle classe</h2><label>Nom de la classe<input id="cn" placeholder="ex. 2nde 4"></label><label>Liste des élèves (une ligne par élève : NOM Prénom)<textarea id="cl" style="min-height:160px"></textarea></label><p class="hint">Pour un fichier de Pronote ou de l’ENT, préférez « Importer un fichier CSV ».</p><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn blu" data-a="impOpen">Importer un fichier CSV</button><button class="btn pri" data-a="mkClass">Créer la classe</button></div>`),
  mkClass:()=>{const nom=$('#cn').value.trim();if(!nom){toast('Donnez un nom à la classe.');return}const c={id:uid(),nom,eleves:[]};addList(c,parseList($('#cl').value));S.classes.push(c);closeModal();S.ui={...S.ui,view:'class',id:c.id};refresh()},
  newEval:()=>{if(!S.classes.length){impOpen(null);toast('Importez ou créez d’abord une classe.');return}
-   const g=[1,2,3,4,5].map(ca=>{const L=allTpl().filter(t=>t.ca==ca);return L.length?`<optgroup label="Champ d’apprentissage ${ca}">${L.map(t=>`<option value="${esc(t.id)}">${esc(t.nom)}${t.perso?' (modèle perso)':''}</option>`).join('')}</optgroup>`:''}).join('');
+   const g=[1,2,3,4,5,0].map(ca=>{const L=allTpl().filter(t=>t.ca==ca);return L.length?`<optgroup label="${ca?'Champ d’apprentissage '+ca:'Toutes APSA'}">${L.map(t=>`<option value="${esc(t.id)}">${esc(t.nom)}${t.perso?' (modèle perso)':''}</option>`).join('')}</optgroup>`:''}).join('');
    modal(`<h2>Nouvelle évaluation</h2><label>Classe<select id="ec">${S.classes.map(c=>`<option value="${c.id}" ${S.ui.view==='class'&&S.ui.id===c.id?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></label><label>APSA et barème<select id="et">${g}</select></label><label>Intitulé<input id="en" value="Évaluation de fin de cycle"></label><label>Date<input id="ed" type="date" value="${today()}"></label><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn pri" data-a="mkEval">Créer</button></div>`)},
  mkEval:()=>{const tp=allTpl().find(t=>t.id===$('#et').value);if(!tp)return;const e={id:uid(),classeId:$('#ec').value,tplId:tp.id,t:clone(tp),titre:$('#en').value.trim(),date:$('#ed').value||today(),res:{}};delete e.t.perso;S.evals.push(e);closeModal();A.openEval(e.id)},
  mClose:()=>closeModal(),
