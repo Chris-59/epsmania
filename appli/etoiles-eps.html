@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Étoiles EPS · évaluer par points manière | EPS Mania</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('epsmania-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de terrain pour l'enseignant d'EPS, net et lisible au bord du terrain ou au vidéoprojecteur
+   IDEA: la fiche d'évaluation cartonnée, grille croisée performance × compétences au centre
+   PICTURE: la grille colorée avec les élèves placés dessus ; la synthèse en barres
+   COLOUR and TYPE: couleurs du logo EPS Mania (bleu, or, rouille, gris clair) ; Archivo et Atkinson Hyperlegible, comme les autres outils du site
+   LAYOUT: en-tête sombre, liste d'élèves et tiroir de saisie, onglets grille, synthèse, réglages */
+:root{--bg:#F6F7F9;--card:#fff;--ink:#1B1D22;--mute:#5A606B;--line:#DFE2E8;--gris:#EEF1F5;--hov:#EAF2FC;--bleu:#2A73D6;--bleu2:#2A73D6;--or:#E9B411;--orink:#3D2E00;--rouille:#D9661A;--rouille2:#B9520F;--dark:#1B1D22;--shadow:0 1px 2px rgba(27,29,34,.06),0 4px 14px rgba(27,29,34,.06);--display:'Archivo','Arial Narrow',Arial,sans-serif;--body:'Atkinson Hyperlegible',Verdana,Geneva,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#14161A;--card:#1D2026;--ink:#F1F2F5;--mute:#A9AFBA;--line:#323742;--gris:#262A32;--hov:#27303D;--bleu:#3A82E0;--bleu2:#7DB2F7;--rouille2:#F39A55;--dark:#0C0D10;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-stretch:108%;font-weight:800;line-height:1.1;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,40px)}h2{font-size:22px}h3{font-size:18px}
+.band{padding:clamp(16px,2.6vw,30px) max(3.5vw,14px)}
+.wrapmax{max-width:1280px;margin:0 auto}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--bleu)}
+.btn.pri{background:var(--or);border-color:var(--or);color:var(--orink)}
+.btn.blu{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.dgr{color:var(--rouille2);border-color:var(--rouille)}
+.link{background:none;border:0;padding:0;color:var(--bleu2);text-decoration:underline;cursor:pointer;font-weight:700}
+.s0{background:#C2541A;color:#fff}.s1{background:#F2A65A;color:#3A1E05}.s2{background:#E9B411;color:#3D2E00}.s3{background:#78A9EC;color:#0E2440}.s4{background:#2A73D6;color:#fff}.s-{background:var(--gris);color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--dark);position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.hw{max-width:1280px;margin:0 auto;padding:8px max(3.5vw,14px);display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:60px}
+.brand{margin-right:auto;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 0;text-align:left}
+.brand b{font:800 21px/1.05 var(--display);font-stretch:112%;display:block}
+.brand b span{color:var(--or)}
+.brand small{display:block;font-size:12px;color:#AEB4BF}
+.navt{display:flex;gap:4px;flex-wrap:wrap}
+.navt button{min-height:40px;background:none;border:0;color:#AEB4BF;padding:0 12px;border-radius:7px;cursor:pointer;font-weight:700;font-size:15px}
+.navt button:hover{background:rgba(255,255,255,.12);color:#fff}
+.navt button.on{background:rgba(255,255,255,.12);color:var(--or)}
+.tools{display:flex;gap:4px}
+.tool{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:7px;min-height:40px;min-width:40px;padding:0 10px;cursor:pointer;font-size:17px;line-height:1}
+.tool:hover{background:rgba(255,255,255,.2)}
+.tool[aria-pressed=true]{background:var(--or);color:var(--orink)}
+.majtop{max-width:1280px;margin:0 auto;padding:10px max(3.5vw,14px) 0;font-size:13px;color:var(--mute)}
+.majtop a{color:inherit}
+.immersif .majtop{display:none}
+</style>
+<header class="top"><div class="hw">
+  <button class="brand" data-a="home" aria-label="Accueil d’Étoiles EPS">
+    <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#E9B411"/><path d="M22 8l4.1 8.6 9.4 1.2-6.9 6.5 1.8 9.3L22 29l-8.4 4.6 1.8-9.3-6.9-6.5 9.4-1.2z" fill="#1B1D22"/></svg>
+    <span><b>Étoiles <span>EPS</span></b><small>Évaluer par points manière · EPS Mania</small></span>
+  </button>
+  <nav class="navt" id="nav" aria-label="Rubriques"></nav>
+  <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
+</div></header>
+<p class="majtop">Mise à jour : 5 décembre 2026, 10 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
+.lead{max-width:70ch;margin:0;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.crumb{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.ca{display:inline-block;font-size:.5em;vertical-align:middle;background:var(--bleu);color:#fff;border-radius:6px;padding:2px 8px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpis div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:8px 14px}
+.head .kpis div{flex:0 0 auto;min-width:120px}
+.kpis b{display:block;font:800 28px/1.1 var(--display)}
+.kpis span{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.evc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.evc:hover{border-color:var(--or)}
+.evc h3{margin:0}.evc p{margin:0;font-size:14px;color:var(--mute)}
+.dist{grid-column:1/-1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--gris);margin-top:6px}
+.dist i{display:block;height:100%}
+.chip{font:700 12px var(--body);border-radius:5px;padding:1px 7px;background:var(--gris);color:var(--mute);vertical-align:middle}
+.row-btn{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:52px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:8px;cursor:pointer;text-align:left}
+.row-btn:hover{border-color:var(--or)}
+.row-btn span{color:var(--mute);font-size:14px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--mute)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.howto b{font:800 19px var(--display);color:var(--bleu2);display:block}
+</style>
+<main id="app"></main>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding-top:0;padding-bottom:0;border-bottom:1px solid var(--line)}
+.tab{min-height:46px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:700;border-bottom:3px solid transparent;color:var(--mute)}
+.tab.on{color:var(--ink);border-color:var(--or)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{min-height:42px;min-width:44px;padding:0 12px;border:0;border-right:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--bleu);color:#fff}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px}
+table{border-collapse:collapse;width:100%}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.list th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--gris)}
+.list td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.list tbody tr[data-a]{cursor:pointer}.list tbody tr:hover{background:var(--hov)}
+.list th.num{text-align:right}
+.elist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.elist div{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--gris);border-radius:8px;padding:6px 10px;min-height:44px}
+.card details{margin-top:12px}.card summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.list tfoot td{font-weight:700;background:var(--gris)}
+.num{text-align:right;white-space:nowrap}
+.note{display:inline-block;min-width:3.4em;text-align:center;border-radius:7px;padding:3px 8px;font:800 18px/1.2 var(--display);white-space:nowrap}
+.lv{display:inline-block;border-radius:5px;padding:1px 7px;font-size:13px;font-weight:700;white-space:nowrap}
+.star{font-weight:700;color:var(--rouille2);white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tfoot{display:none}}
+</style>
+
+<style>
+.gt{border-collapse:separate;border-spacing:4px;min-width:560px}
+.gt th{font-size:14px;padding:8px;text-align:center;vertical-align:bottom}
+.gt th small{display:block;font-weight:400;color:var(--mute)}
+.gt th.rh{text-align:left;vertical-align:middle;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:7px}
+.gt td{text-align:center;border-radius:8px;padding:10px 6px;cursor:pointer;min-width:84px;transition:transform .15s}
+.gt td b{font:800 24px/1 var(--display);display:block}
+.gt td.sel{outline:4px solid var(--ink);outline-offset:-2px}
+.gt td:hover{transform:scale(1.04)}
+.who{display:block;font-size:12px;line-height:1.25;margin-top:4px}
+.corner{text-align:left!important;font-size:13px!important;color:var(--mute)}
+.sim{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--or);border-radius:10px;padding:12px 16px;margin:14px 0}
+.cards{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:stretch}
+.card{flex:1 1 320px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:16px}
+.card.wide{flex-basis:100%}
+.card ul{margin:0;padding-left:1.2em}.card li{margin:3px 0}
+.rt td,.rt th{border:1px solid var(--line);padding:8px;font-size:14px;vertical-align:top}
+.rt th{background:var(--gris);text-align:left}
+.rt td b{display:block;color:var(--bleu2)}
+.edit td,.edit th{padding:3px}.edit input{padding:6px;min-width:64px}
+.edit .rl input{min-width:120px}
+label{display:block;font-size:14px;font-weight:700;margin:8px 0}
+label input,label select,label textarea{margin-top:4px;font-weight:400}
+.mini{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:6px;margin:4px 0}
+.hbar{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.hbar .tr{background:var(--gris);border-radius:6px;height:26px;overflow:hidden}
+.hbar .tr i{display:block;height:100%;border-radius:6px;min-width:3px}
+.hbar b{text-align:right}
+.ptitle{display:none}
+@media print{.top,.majtop,.tabs,.bar,.noprint,#dr,#scrim,#toast{display:none!important}body{background:#fff;color:#000}.band{padding:6px 0}.ptitle{display:block}.card,.list{box-shadow:none;break-inside:avoid}.gt td,.hbar i,.note,.lv,.s0,.s1,.s2,.s3,.s4{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+<style>
+#scrim{position:fixed;inset:0;background:rgba(10,15,25,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#scrim.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(540px,100vw);background:var(--bg);box-shadow:-10px 0 30px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .22s;z-index:40;overflow-y:auto}
+#dr.on{transform:none}
+.dh{position:sticky;top:0;z-index:2;background:var(--dark);color:#fff;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.dh h2{margin:0;font-size:23px}
+.dh .nav2{display:flex;gap:6px}
+.dh button{min-height:44px;min-width:44px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;font-weight:700}
+.dh button:disabled{opacity:.35}
+.big{display:flex;align-items:baseline;gap:10px;grid-column:1/-1}
+.big .note{font-size:32px;padding:4px 14px}
+.big span{font-size:14px;opacity:.9}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sec h3 small{font:400 14px var(--body);color:var(--mute)}
+.lvls{display:grid;gap:6px}
+.lvls button{min-height:44px;text-align:left;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.lvls button.on{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.match{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.match>span:first-child{font-weight:700;white-space:nowrap}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.step button{min-width:44px;min-height:42px;border:0;background:none;cursor:pointer;font-size:20px;font-weight:700}
+.step b{min-width:2.2em;text-align:center}
+.unit{font-weight:700;white-space:nowrap;min-width:5.5em;text-align:right}
+.unit em{font-style:normal;background:var(--or);color:var(--orink);border-radius:4px;padding:0 5px;font-size:12px;margin-right:4px}
+@media(max-width:480px){.match{grid-template-columns:auto minmax(0,1fr)}.match .unit{text-align:left}}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.tot{margin-top:10px;font-weight:700}
+.rgrp{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.rgrp>div{flex:1 1 110px}
+.rgrp small{display:block;font-size:12px;color:var(--mute);margin-bottom:3px;min-height:2.4em}
+.vals{display:flex;flex-wrap:wrap;gap:4px}
+.vals button{min-width:44px;min-height:40px;border-radius:7px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.vals button.on{background:var(--or);border-color:var(--or);color:var(--orink)}
+</style>
+<div id="scrim" data-a="close"></div>
+<aside id="dr" aria-label="Saisie élève"></aside>
+
+<style>
+#md{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,15,25,.5);z-index:60;padding:14px}
+#md.on{display:grid}
+#md .box{background:var(--bg);border-radius:14px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+#md .acts{justify-content:flex-end;margin-top:14px}
+.imptab{font-size:13px;margin-top:10px}
+.imptab th,.imptab td{border:1px solid var(--line);padding:5px 7px;text-align:left}
+.imptab select{padding:5px;font-size:14px;min-width:120px}
+.imptab select.on{border-color:var(--bleu);font-weight:700}
+.imptab td.ign{color:var(--mute);opacity:.6}
+.impres{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--gris);font-size:15px}
+.impres.err{border-left:4px solid var(--rouille)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<div id="md" role="dialog" aria-modal="true"><div class="box" id="mdb"></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" hidden>
+<input type="file" id="jsonFile" accept=".json,application/json" hidden>
+
+<script>
+{
+const K='etoilesEPS.v1';
+const LV=['Insuffisant','Fragile','Satisfaisant','Très bon'];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n==null||n===''||isNaN(n))?'–':String(Math.round(n*100)/100).replace('.',',');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const frDate=s=>{const p=(s||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s};
+const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+const plural=(n,w)=>n+' '+w+(n>1?'s':'');
+const cols=(mins,d,labs)=>mins.map((m,i)=>({l:labs?labs[i]:LV[i],d:d?d[i]:'',min:m}));
+const R=(nom,pts,labs)=>({nom,niv:pts.map((p,i)=>({l:labs?labs[i]:LV[i],a:Array.isArray(p)?p[0]:p,b:Array.isArray(p)?p[1]:p}))});
+const rng=a=>a.map(([l,min,max])=>({l,min,max}));
+const lab=a=>a.map(l=>({l}));
+const cls6=['A','B','C','D','E','F'].map(x=>'Classe '+x);
+const M=o=>{o.gmax=o.gmax||14;o.pm=o.pm||[];o.aide=o.aide||[];if(o.h.mode==='matchs'&&!Array.isArray(o.h.bonus))o.h.bonus=o.v.niv.map(()=>o.h.bonus);return o};
+
+const TPL=[
+M({id:'relais',nom:'Relais vitesse',ca:1,
+ v:{nom:'Temps du relais 2 × 30 m',u:'s',niv:rng([['8 à 9 s',8,9],['9 à 10 s',9,10],['10 à 11 s',10,11],['11 à 12 s',11,12],['12 à 13 s',12,13],['13 à 14 s',13,14]])},
+ h:{nom:'Relais',mode:'essais',nb:4,opts:[{l:'Cible atteinte ou battue',v:4},{l:'Cible + 0,5 s',v:3},{l:'Cible + 1 s',v:2},{l:'Cible + 1,5 s',v:1},{l:'Au-delà',v:0}],cols:cols([0,4,8,12],['moins de 4','4 à 7','8 à 11','12 à 16'])},
+ g:[[5,8,11,14],[3.5,6.5,9.5,12.5],[2,5,8,11],[1,3.5,6.5,9.5],[1,2,5,8],[0.5,1,4,7]],
+ aide:['Cible du binôme : somme des performances sur 30 m départ arrêté et départ lancé','Chaque course rapporte des relais selon l’écart à la cible (4 courses, 16 relais au maximum)'],
+ roles:[R('Juge',[1,2,3,4]),R('Coach',[0.5,1,1.5,2])]}),
+M({id:'combine',nom:'Combiné athlétique',ca:1,
+ v:{nom:'Écart total à la cible',u:'plots',niv:rng([['+20 et plus',20,999],['+15 à +19',15,20],['+10 à +14',10,15],['+5 à +9',5,10],['0 à +4',0,5],['−1 à −5',-5,0],['−6 et moins',-999,-5]])},
+ h:{nom:'Plots de compétence',mode:'nombre',cols:cols([-99,0,2,5],['moins de 0','0 à 1','2 à 4','5 et plus'])},
+ g:[[7.5,10,12,14],[7,9,11,13],[6.5,8,10,12],[5.5,7,9,11],[4.5,6,8,10],[3.5,5,7,9],[2,4,6,8]],
+ aide:['Course de 6 s (un plot tous les 1,66 m), lancer 3–4 kg (tous les 20 cm), multibond 5 sauts (tous les 40 cm)','Bonus d’enchaînement : épreuves isolées 1 plot, juxtaposées 2, enchaînées 3, combinées 4'],
+ roles:[R('Gestion du concours (starter, chronométreur, juge)',[1,2,4,6],['Passif','Chef commentateur','Technicien appliqué','Technicien communiquant'])]}),
+M({id:'escalade',nom:'Escalade',ca:2,
+ v:{nom:'Cotation des voies',niv:lab(['5C / 6A','5B / 5C','5A / 5B','4C / 5A','4B / 4C'])},
+ h:{nom:'Étoiles',mode:'nombre',cols:cols([1,2,3,4,5],['1 voie','2 voies','3 voies','4 voies','5 voies'],['1 étoile','2 étoiles','3 étoiles','4 étoiles','5 étoiles'])},
+ g:[[7,8.5,10,11.5,14],[5,6.5,8,9.5,12],[4,5.5,7,8.5,10],[3,4.5,6,7,9],[1,2.5,4,5.5,7]],
+ aide:['Premier cycle : 1 voie réussie dans la cotation = 1 étoile, jusqu’à 5 voies = 5 étoiles','Voie terminée = cotation de la voie ; dernier tiers atteint = cotation inférieure ; sinon voie invalidée','Variante « bons appuis » : 1 étoile (< 20 %), 2 (20–40 %), 3 (40–60 %), 4 (> 70 %)'],
+ roles:[R('Assureur',[1,2,3,4]),R('Coach / observateur',[0,1,1.5,2],['Aucun conseil','Conseils génériques','Conseils fiables sur les appuis','Conseils sur les appuis et le choix de cotation'])]}),
+M({id:'co',nom:'Course d’orientation',ca:2,
+ v:{nom:'Temps',niv:lab(['Dans les 45 min','Retard ≤ 2 min','Retard ≤ 3 min','Retard ≤ 4 min'])},
+ h:{nom:'Balises',mode:'choix',cols:cols([1,2,3,4],['6 postes · 1 balise','8 postes · 2 balises','10 postes · 3 balises','12 postes · 4 balises'],['Parcours vert','Parcours bleu','Parcours rouge','Parcours noir'])},
+ g:[[7,9,12,14],[6,8,10,12],[4,5,7,9],[3,4,5,7]],div2:'Retard de plus de 4 min : note divisée par 2',
+ aide:['Chaque balise fausse ou manquante : −1 point (ajustement)','Retard de plus de 4 min : note divisée par 2'],
+ roles:[R('Binôme',[2,4,5,6],['Parcours vert','Parcours bleu','Parcours rouge','Parcours noir'])]}),
+M({id:'danse',nom:'Danse (création)',ca:3,
+ v:{nom:'Coups de chapeau',u:'coups de chapeau',niv:rng([['8 coups de chapeau',8,999],['7',7,8],['6',6,7],['5',5,6],['4',4,5],['3',3,4],['2 et moins',0,3]])},
+ h:{nom:'Claps',mode:'items',items:[{l:'Traitement du propos',min:1,max:4},{l:'Fluidité',min:1,max:4},{l:'Éléments de composition',min:1,max:4}],cols:cols([0,4,7,10],['moins de 4','4 à 6','7 à 9','10 à 12'])},
+ g:[[5,8,11,14],[3.5,6.5,9.5,12.5],[2.5,5,8,11],[2,3.5,6.5,9.5],[1.5,2,5,8],[1,1.5,4,7.5],[0.5,1,3,7]],
+ aide:['Coups de chapeau : engagement moteur et engagement émotionnel du danseur','Éléments de composition : moins de 8 étoiles = 1 clap ; 9 à 11 = 2 ; 12 à 13 = 3 ; 14 = 4','14 étoiles possibles : début et fin lisibles (2), 3 formations spatiales (2), 3 procédés (2), 2 énergies (2), 3 formes de relations (2), 1 effet de surprise (2), paramètres supplémentaires (1 ou 2)'],
+ roles:[R('Observation et conseil',[1,2,3,4],['Repère 4 étoiles, conseille sur 1 composante','5 à 8 étoiles, 2 composantes','9 à 11 étoiles, 3 composantes','12 à 14 étoiles, 4 composantes']),R('Appréciation',[0,1,1.5,2],['Binaire','Partielle','Argumentée','Argumentée et personnalisée'])]}),
+M({id:'acro',nom:'Acrosport',ca:3,
+ v:{nom:'Acros',u:'acros',niv:rng([['21 à 24 acros',21,999],['17 à 20',17,21],['13 à 16',13,17],['9 à 12',9,13],['Moins de 9',0,9]])},
+ h:{nom:'Étoiles collectives',mode:'nombre',cols:cols([0,6,9,12],['moins de 6','6 à 8','9 à 11','12 à 15'])},
+ g:[[7,8,11,14],[6,7,10,13],[5,6,9,12],[4,5,8,11],[3,4,7,10]],
+ aide:['Figures (4) : 1 à 3 acros selon les critères présents (alignement, maintien, sécurité)','Éléments de liaison (2) : difficulté A, B, C ou D (tonicité, amplitude, alignement)','Étoiles collectives (15) : efficacité collective, respect du protocole, difficulté, fluidité, rythme, procédés de composition','Rôles : valeurs reprises de la ressource (total 5 points), à ajuster dans les réglages si besoin'],
+ roles:[R('Observer et juger',[1,1.5,2,3]),R('Voltigeur, porteur, pareur, chorégraphe',[0.5,1,1.5,2])]}),
+M({id:'basket',nom:'Basket-ball',ca:4,
+ v:{nom:'Classe de joueur',niv:lab(cls6)},
+ h:{nom:'Paniers',mode:'matchs',nb:2,bonus:5,tiers:{V:[{c:'b',v:8},{c:3,v:7},{c:2,v:6},{c:0,v:5}],D:[{c:'b',v:4},{c:3,v:3},{c:1,v:2},{c:0,v:1}]},cols:cols([0,4,8,12],['0 à 3','4 à 7','8 à 11','12 à 16'])},
+ g:[[11,12,13,14],[9,10,11,12],[7,8,9,10],[5,6,7,8],[3,4,5,6],[1,2,3,4]],
+ pm:['Contre-attaque collective (au moins 1 passe) menant à un surnombre 1 contre 0 ou 2 contre 1','Tir cadré à son initiative','Interception'],
+ aide:['Poules de 3 équipes : 2 matchs joués, 1 match observé (arbitrage, table de marque)','Matchs de 4 × 3 min ; chacun défend sur son homologue de niveau (A sur A…)'],
+ roles:[R('OTM / arbitre',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Non fiable','Hésitant','Fiable','Efficace'])]}),
+M({id:'volley',nom:'Volley-ball',ca:4,
+ v:{nom:'Classe de joueur',niv:lab(cls6)},
+ h:{nom:'Filets',mode:'matchs',nb:4,bonus:9,tiers:{V:[{c:'b',v:4},{c:0,v:3}],D:[{c:'b',v:2},{c:6,v:1},{c:0,v:0}]},cols:cols([0,4,8,12],['0 à 3','4 à 7','8 à 11','12 à 16'])},
+ g:[[8,10,12,14],[6,8,10,12],[5,6,8,10],[4.5,5.5,7.5,9],[3.5,4.5,6,8],[2,3.5,5,7]],
+ pm:['Balle renvoyée en zone arrière','Balle accélérée'],
+ aide:['Par poule : 2 matchs joués en 25 points et 1 match arbitré'],
+ roles:[R('Arbitre',[1,2,4,6],['Peu concentré','Concentré mais en difficulté','Concentré, annonce claire','Communicant et précis'])]}),
+M({id:'bad',nom:'Badminton',ca:4,
+ v:{nom:'Poule',niv:lab(['Poule 1','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6','Poule 7'])},
+ h:{nom:'Volants',mode:'matchs',nb:3,bonus:5,tiers:{V:[{c:'b',v:4},{c:0,v:3}],D:[{c:'b',v:2},{c:3,v:1.5},{c:0,v:1}]},cols:cols([0,3,6,10],['0 à 2','3 à 5','6 à 9','10 à 12'])},
+ g:[[6,9,12,14],[5,8,10,12],[4.5,7,8,10],[4,6,7,9],[3,5,6,8],[2,4,5,7.5],[1,3,4,7]],
+ pm:['Point gagné en moins de 5 touches','Point direct','Point dans une zone cible dangereuse','Point choisi par l’élève'],
+ aide:['Chaque joueur rencontre les autres joueurs de sa poule (3 matchs)','Colonne Insuffisant : la ressource donne une fourchette (6 à 7 en poule 1…) ; la borne basse est retenue'],
+ roles:[R('Arbitre / secrétaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]])]}),
+M({id:'savate',nom:'Savate boxe française',ca:4,
+ v:{nom:'Poule',niv:lab(['Poule 1','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6'])},
+ h:{nom:'Gants',mode:'matchs',nb:2,bonus:10,tiers:{V:[{c:'b',v:5},{c:0,v:4}],D:[{c:'b',v:3},{c:6,v:2},{c:0,v:1}]},cols:cols([0,4,6,9],['0 à 3','4 à 5','6 à 8','9 à 10'])},
+ g:[[11,12,13,14],[9,10,11,12],[7,8,9,10],[5,6,7,8],[3,4,5,6],[1,2,3,4]],
+ pm:['Touche bonifiée'],
+ aide:['Bonus : 10 touches bonifiées dans l’assaut (seuil adaptable)'],
+ roles:[R('Arbitre / juge / partenaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Subit','Cadre','Maîtrise','Dirige'])]}),
+M({id:'step',nom:'Step',ca:5,
+ v:{nom:'Séries à la FC cible',niv:lab(['4 séries sur 4','3 séries sur 4','2 séries sur 4','1 série sur 4'])},
+ h:{nom:'Steps',mode:'items',items:[{l:'Continuité',min:0,max:4},{l:'Rythme',min:0,max:4},{l:'Modification, complexification',min:0,max:4},{l:'Qualité d’exécution',min:0,max:4}],cols:cols([0,5,9,13],['moins de 5','5 à 8','9 à 12','13 à 16'])},
+ g:[[3,8,11,14],[2,6,9,12],[1,4,7,10],[0,2,5,8]],
+ aide:['Low step : endurance fondamentale, 4 × 4 min (récupération 2 min), 135–140 bpm','Body step : puissance aérobie, 6 × 2 min (récupération 2 min), 140–145 bpm'],
+ roles:[R('Carnet : conception',[0,1,2,3]),R('Carnet : analyse des ressentis',[0,1,2,3])]}),
+M({id:'muscu',nom:'Musculation',ca:5,gmax:16,
+ v:{nom:'Poids',u:'poids',niv:rng([['26 à 30 poids',26,999],['21 à 25',21,26],['16 à 20',16,21],['11 à 15',11,16],['6 à 10',6,11],['0 à 5',0,6]])},
+ h:{nom:'Haltères',mode:'nombre',cols:cols([0,3,6,9],['1 à 2','3 à 5','6 à 8','9 à 10'])},
+ g:[[12.5,14,15,16],[10,11.5,12.5,14],[8,9,10,11.5],[6,7,8,9],[3.5,4.5,6,7],[1,2,3.5,4.5]],
+ aide:['Poids : 6 exercices, 5 poids chacun (sécurité, placement, amplitude, rythme, respiration)','Haltères (10) : connaissances, cahier, conception, analyse, adaptation'],
+ roles:[R('Coopération',[[0,0.5],[1,1.5],[2,3],[3.5,4]],['Passif','Suiveur','Acteur','Moteur'])]})
+];
+
+let S={classes:[],evals:[],perso:[],ui:{view:'home'}};
+try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.classes)S=x}catch(e){}
+S.ui=S.ui||{view:'home'};S.perso=S.perso||[];S.ui.sid=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const cls=id=>S.classes.find(c=>c.id===id);
+const ev=id=>S.evals.find(e=>e.id===id);
+const cur=()=>S.ui.view==='eval'?ev(S.ui.id):null;
+const cmpName=(a,b)=>a.nom.localeCompare(b.nom,'fr')||a.prenom.localeCompare(b.prenom,'fr');
+const sc=(v,max)=>v==null||isNaN(v)?'s-':'s'+Math.max(0,Math.min(4,Math.floor(v/max*5)));
+const scCol=(t,c)=>'s'+Math.round(c/Math.max(1,t.h.cols.length-1)*4);
+const rolesMax=t=>t.roles.reduce((a,r)=>a+Math.max(...r.niv.map(n=>n.b)),0);
+const allTpl=()=>TPL.concat(S.perso);
+
+function res(e,sid){return e.res[sid]||(e.res[sid]={v:null,perf:'',m:[],e:[],it:[],n:'',ch:null,ro:[],aj:0,com:'',eq:'',d2:false})}
+function seuil(t,ri){const b=t.h.bonus||[];return b[ri??0]??b[0]??0}
+function unitMatch(t,m,ri){if(!m||!m.res)return null;const pm=m.pm||0,bo=pm>=seuil(t,ri);for(const x of t.h.tiers[m.res]){if(x.c==='b'){if(bo)return{v:x.v,b:true}}else if(pm>=x.c)return{v:x.v}}return{v:0}}
+function rowOf(t,r){if(r.perf!==''&&r.perf!=null&&t.v.niv.some(n=>n.min!=null)){const x=+r.perf,i=t.v.niv.findIndex(n=>n.min!=null&&x>=n.min&&x<n.max);if(i>=0)return i}return r.v??null}
+function note(t,r){
+  const ri=rowOf(t,r),h=t.h;let tot=null,col=null;
+  if(h.mode==='choix'){col=r.ch??null}
+  else{
+    let vals=[];
+    if(h.mode==='matchs')vals=(r.m||[]).slice(0,h.nb).map(m=>unitMatch(t,m,ri)).filter(Boolean).map(u=>u.v);
+    else if(h.mode==='essais')vals=(r.e||[]).slice(0,h.nb).filter(x=>x!=null).map(i=>h.opts[i]?h.opts[i].v:0);
+    else if(h.mode==='items')vals=(r.it||[]).slice(0,h.items.length).filter(x=>x!=null);
+    else if(r.n!==''&&r.n!=null&&!isNaN(r.n))vals=[+r.n];
+    if(vals.length){tot=vals.reduce((a,b)=>a+b,0);col=0;h.cols.forEach((c,i)=>{if(tot>=c.min)col=i})}
+  }
+  const grille=(ri!=null&&col!=null&&t.g[ri])?t.g[ri][col]:null;
+  const roles=t.roles.reduce((a,_,k)=>a+(r.ro[k]!=null?r.ro[k]:0),0);
+  const aj=+r.aj||0;let total=null;
+  if(grille!=null){total=grille+roles+aj;if(r.d2)total/=2;total=Math.max(0,Math.min(20,total))}
+  return{ri,col,tot,grille,roles,aj,total};
+}
+function stats(e){const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[];const ns=L.map(s=>note(e.t,res(e,s.id)));const ok=ns.filter(n=>n.total!=null);return{L,ns,ok,moy:ok.length?ok.reduce((a,n)=>a+n.total,0)/ok.length:null}}
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const median=a=>{if(!a.length)return null;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const hbars=(rows,max)=>rows.map(([l,n,c])=>`<div class="hbar"><span>${l}</span><div class="tr"><i class="${c}" style="width:${max?n/max*100:0}%"></i></div><b>${n}</b></div>`).join('');
+
+/* ---------- vues ---------- */
+function nav(){const v=S.ui.view;$('#nav').innerHTML=[['home','Accueil'],['save','Sauvegarde'],['about','Le principe']].map(([k,l])=>`<button class="${v===k||(k==='home'&&(v==='eval'||v==='class'))?'on':''}" data-a="go" data-x="${k}">${l}</button>`).join('')}
+function vHome(){
+  const L=S.evals.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const demo=S.evals.some(e=>e.demo);
+  return `<section class="band head wrapmax"><div><h1>Évaluer en étoiles</h1><p class="lead">La performance (verticalité) croisée avec les compétences (horizontalité) donne une note sur 14. Les 6 points restants vont aux rôles sociaux. Les points manière déclenchent un bonus, différencié selon le niveau de l’élève.</p></div>
+  <div class="acts"><button class="btn pri" data-a="newEval">Nouvelle évaluation</button><button class="btn blu" data-a="impOpen">Importer un fichier CSV</button><button class="btn" data-a="newClass">Nouvelle classe</button></div></section>
+  <section class="band grid2 wrapmax"><div><h2>Évaluations</h2>${L.length?L.map(cardEval).join(''):'<p class="empty">Aucune évaluation pour l’instant. Créez ou importez une classe, puis une évaluation dans l’une des 12 APSA proposées.</p>'}${demo?'<p class="hint">La classe « 2nde 3 (exemple) » sert à découvrir l’outil. <button class="link" data-a="delDemo">Supprimer l’exemple</button></p>':''}</div>
+  <div><h2>Classes</h2>${S.classes.length?S.classes.map(c=>`<button class="row-btn" data-a="openClass" data-x="${c.id}"><b>${esc(c.nom)}</b><span>${plural(c.eleves.length,'élève')} · ${plural(S.evals.filter(e=>e.classeId===c.id).length,'évaluation')}</span></button>`).join(''):'<p class="empty">Aucune classe. Importez un fichier CSV ou collez une liste.</p>'}
+  <h2 style="margin-top:18px">En trois gestes</h2><div class="howto"><div><b>1. Classe</b>Importez le CSV de Pronote, de l’ENT ou d’un tableur, ou collez la liste.</div><div><b>2. APSA</b>Choisissez un barème ; tout reste modifiable.</div><div><b>3. Saisie</b>Niveau, matchs, points manière, rôles : la note se calcule seule, la synthèse aussi.</div></div></div></section>`;
+}
+function cardEval(e){
+  const c=cls(e.classeId),st=stats(e),n=e.t.h.cols.length,cnt=Array(n).fill(0);
+  st.ns.forEach(x=>{if(x.col!=null)cnt[x.col]++});const tot=cnt.reduce((a,b)=>a+b,0)||1;
+  return `<button class="evc" data-a="openEval" data-x="${e.id}"><div><h3>${esc(e.t.nom)} <span class="chip">CA${e.t.ca}</span> ${e.demo?'<span class="chip">Exemple</span>':''}</h3><p>${esc(c?c.nom:'Classe supprimée')} · ${frDate(e.date)} · ${st.ok.length}/${st.L.length} notés</p></div>
+  <span class="note ${sc(st.moy,20)}">${fmt(st.moy)}</span><div class="dist">${cnt.map((k,i)=>`<i class="${scCol(e.t,i)}" style="width:${k/tot*100}%"></i>`).join('')}</div></button>`;
+}
+function classSynth(c){
+  const E=S.evals.filter(e=>e.classeId===c.id).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  if(!E.length)return `<div class="card wide"><h3>Synthèse de la classe</h3><p class="mute">Elle apparaîtra dès la première évaluation : une ligne par élève, une colonne par APSA, et la moyenne.</p><button class="btn pri" data-a="newEval">Nouvelle évaluation</button></div>`;
+  const L=c.eleves.slice().sort(cmpName);
+  const N=L.map(s=>E.map(e=>note(e.t,res(e,s.id)).total));
+  const rowM=N.map(r=>mean(r.filter(x=>x!=null)));
+  const colM=E.map((_,j)=>mean(N.map(r=>r[j]).filter(x=>x!=null)));
+  return `<div class="card wide"><h3>Synthèse de la classe <span class="chip">${plural(E.length,'évaluation')}</span></h3>
+  <div class="scroll"><table class="list stack"><thead><tr><th>Élève</th>${E.map(e=>`<th class="num">${esc(e.t.nom)}<br><small>${frDate(e.date)}</small></th>`).join('')}<th class="num">Moyenne</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td><b>${esc(s.nom)}</b> ${esc(s.prenom)}</td>${N[i].map(v=>`<td class="num"><span class="note ${sc(v,20)}">${fmt(v)}</span></td>`).join('')}<td class="num"><span class="note ${sc(rowM[i],20)}">${fmt(rowM[i])}</span></td></tr>`).join('')}</tbody>
+  <tfoot><tr><td>Moyenne de la classe</td>${colM.map(v=>`<td class="num">${fmt(v)}</td>`).join('')}<td class="num">${fmt(mean(rowM.filter(x=>x!=null)))}</td></tr></tfoot></table></div>
+  <div class="acts noprint" style="margin-top:10px"><button class="btn" data-a="csvClass">Exporter la synthèse (CSV)</button><button class="btn" data-a="print">Imprimer ou PDF</button></div></div>`;
+}
+function vClass(c){
+  const L=c.eleves.slice().sort(cmpName);
+  return `<section class="band head wrapmax"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › Classe</p><h1>${esc(c.nom)}</h1><p class="lead">${plural(L.length,'élève')} · liste triée par nom</p></div>
+  <div class="acts noprint"><button class="btn blu" data-a="impOpen" data-x="${c.id}">Importer un fichier CSV</button><button class="btn" data-a="renClass">Renommer</button><button class="btn dgr" data-a="delClass">Supprimer la classe</button></div></section>
+  <section class="band wrapmax"><div class="cards" style="margin-top:0">${classSynth(c)}
+  <div class="card wide noprint"><h3>Élèves <span class="chip">${L.length}</span></h3>${L.length?`<div class="elist">${L.map(s=>`<div><span><b>${esc(s.nom)}</b> ${esc(s.prenom)}</span><button class="link" data-a="delStu" data-x="${s.id}" aria-label="Retirer ${esc(s.prenom)} ${esc(s.nom)}">Retirer</button></div>`).join('')}</div>`:'<p class="empty">Aucun élève : importez un fichier CSV ou collez une liste.</p>'}
+  <details ${L.length?'':'open'}><summary>Ajouter des élèves en collant une liste</summary><p class="hint">Une ligne par élève : « NOM Prénom » ou « Nom;Prénom ». Pour un fichier de Pronote ou de l’ENT, utilisez « Importer un fichier CSV ». Les élèves déjà présents sont ignorés.</p><textarea id="imp" placeholder="DUPONT Marie&#10;MARTIN Lucas"></textarea><div class="acts" style="margin-top:10px"><button class="btn pri" data-a="impStu">Ajouter à la classe</button><button class="btn blu" data-a="impOpen" data-x="${c.id}">Importer un fichier CSV</button></div></details></div></div></section>`;
+}
+function vEval(e){
+  const c=cls(e.classeId),t=e.t,st=stats(e),tab=S.ui.tab||'eleves';
+  const body={eleves:tEleves,grille:tGrille,synthese:tSynth,reglages:tReglages}[tab]||tEleves;
+  return `<section class="band head wrapmax"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › <button class="link" data-a="openClass" data-x="${e.classeId}">${esc(c?c.nom:'Classe supprimée')}</button></p><h1>${esc(t.nom)} <span class="ca">CA${t.ca}</span></h1><p class="lead">${esc(e.titre||'Évaluation')} · ${frDate(e.date)}</p></div>
+  <div class="kpis"><div><b>${st.ok.length}/${st.L.length}</b><span>élèves notés</span></div><div><b>${fmt(st.moy)}</b><span>moyenne sur 20</span></div><div><b>${fmt(t.gmax)} + ${fmt(rolesMax(t))}</b><span>grille + rôles</span></div></div></section>
+  <nav class="tabs band wrapmax">${[['eleves','Élèves'],['grille','Grille à projeter'],['synthese','Synthèse'],['reglages','Réglages de l’APSA']].map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-a="tab" data-x="${k}">${l}</button>`).join('')}</nav>
+  <section class="band wrapmax">${body(e,st)}</section>`;
+}
+function tEleves(e,st){
+  const t=e.t,hide=S.ui.hide,so=S.ui.sort||'nom';
+  const rows=st.L.map((s,i)=>({s,n:st.ns[i],r:res(e,s.id)}));
+  if(so==='note')rows.sort((a,b)=>(b.n.total??-1)-(a.n.total??-1));
+  else if(so==='eq')rows.sort((a,b)=>(a.r.eq||'~').localeCompare(b.r.eq||'~','fr')||cmpName(a.s,b.s));
+  return `<div class="bar"><div class="seg" role="group" aria-label="Trier">${[['nom','Nom'],['eq','Équipe'],['note','Note']].map(([k,l])=>`<button class="${so===k?'on':''}" data-a="sort" data-x="${k}">Trier : ${l}</button>`).join('')}</div>
+  <label class="chk"><input type="checkbox" data-a="hide" ${hide?'checked':''}> Masquer les notes (projection)</label>
+  <button class="btn" data-a="csv">Exporter les notes (CSV)</button><button class="btn dgr" data-a="delEval">Supprimer l’évaluation</button></div>
+  ${rows.length?`<table class="list stack"><thead><tr><th>Élève</th><th>Équipe</th><th>${esc(t.v.nom)}</th><th>${esc(t.h.nom)}</th><th>Rôles</th><th class="num">Note /20</th></tr></thead><tbody>
+  ${rows.map(({s,n,r})=>`<tr data-a="edit" data-x="${s.id}" tabindex="0"><td><b>${esc(s.nom)}</b> ${esc(s.prenom)}</td><td>${r.eq?esc(r.eq):'<span class="mute">—</span>'}</td><td>${n.ri!=null?esc(t.v.niv[n.ri].l):'<span class="mute">à saisir</span>'}</td>
+  <td>${n.col!=null?`${n.tot!=null?`<span class="star">★ ${fmt(n.tot)}</span> `:''}<span class="lv ${scCol(t,n.col)}">${esc(t.h.cols[n.col].l)}</span>`:'<span class="mute">à saisir</span>'}</td>
+  <td>${fmt(n.roles)} / ${fmt(rolesMax(t))}</td><td class="num">${hide?'<span class="mute">•••</span>':`<span class="note ${sc(n.total,20)}">${fmt(n.total)}</span>`}</td></tr>`).join('')}</tbody></table>`
+  :`<p class="empty">Cette classe n’a pas encore d’élèves. <button class="link" data-a="impOpen" data-x="${e.classeId}">Importer un fichier CSV</button></p>`}`;
+}
+function tierTxt(x){return x.c==='b'?'Avec BONUS':x.c>0?`Sans bonus, ${fmt(x.c)} point${x.c>1?'s':''} manière ou plus`:'Autres cas'}
+function tGrille(e,st){
+  const t=e.t,h=t.h,place=S.ui.place,sim=(S.ui.sim||'').split('|').map(Number);
+  const pos={};if(place)st.L.forEach((s,i)=>{const n=st.ns[i];if(n.ri!=null&&n.col!=null)(pos[n.ri+'|'+n.col]=pos[n.ri+'|'+n.col]||[]).push(s.prenom)});
+  let simTxt='';
+  if(S.ui.sim&&t.g[sim[0]]&&t.g[sim[0]][sim[1]]!=null){const [r,c]=sim,v=t.g[r][c];
+    simTxt=`<div class="sim"><b>Je me situe : ${esc(t.v.niv[r].l)} · ${esc(h.cols[c].l)} → ${fmt(v)} / ${fmt(t.gmax)}</b>${c<h.cols.length-1?`<p class="hint">Avec ${h.mode==='choix'?'le '+esc(h.cols[c+1].l.toLowerCase()):fmt(h.cols[c+1].min)+' '+esc(h.nom.toLowerCase())} : ${fmt(t.g[r][c+1])} / ${fmt(t.gmax)}.</p>`:''}${r>0?`<p class="hint">En progressant d’un niveau de performance (${esc(t.v.niv[r-1].l)}) : ${fmt(t.g[r-1][c])} / ${fmt(t.gmax)}.</p>`:''}</div>`}
+  const bon=h.mode==='matchs'?h.bonus:null,same=bon&&bon.every(x=>x===bon[0]);
+  return `<div class="bar"><label class="chk"><input type="checkbox" data-a="place" ${place?'checked':''}> Placer les élèves sur la grille</label><button class="btn" data-a="print">Imprimer ou PDF</button><span class="hint">Touchez une case pour voir ce qu’elle rapporte et ce qu’il faut pour progresser.</span></div>
+  <h2>${esc(t.nom)} : note sur ${fmt(t.gmax)}</h2>
+  <div class="scroll"><table class="gt"><thead><tr><th class="corner">${esc(t.v.nom)} ↓<br>${esc(h.nom)} →</th>${h.cols.map(c=>`<th>${esc(c.l)}<small>${esc(c.d)}${c.d&&h.mode!=='choix'?' '+esc(h.nom.toLowerCase()):''}</small></th>`).join('')}</tr></thead>
+  <tbody>${t.v.niv.map((rw,r)=>`<tr><th class="rh">${esc(rw.l)}</th>${h.cols.map((_,c)=>{const v=t.g[r][c],k=r+'|'+c;return `<td class="${sc(v,t.gmax)} ${S.ui.sim===k?'sel':''}" data-a="sim" data-x="${k}"><b>${fmt(v)}</b>${place&&pos[k]?`<span class="who">${pos[k].map(esc).join(', ')}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  ${simTxt}
+  <div class="cards">
+  <div class="card"><h3>Gagner des ${esc(h.nom.toLowerCase())}</h3>
+  ${h.mode==='matchs'?`<table class="rt"><thead><tr><th>Résultat</th><th>Condition</th><th>${esc(h.nom)}</th></tr></thead><tbody>${['V','D'].map(k=>h.tiers[k].map((x,i)=>`<tr>${i===0?`<th rowspan="${h.tiers[k].length}">${k==='V'?'Victoire':'Défaite'}</th>`:''}<td>${tierTxt(x)}</td><td><b>${fmt(x.v)}</b></td></tr>`).join('')).join('')}</tbody></table><p class="hint">${h.nb} matchs · ${esc(h.nom.toLowerCase())} additionnés</p>`
+  :h.mode==='essais'?`<table class="rt"><tbody>${h.opts.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.v)}</b></td></tr>`).join('')}</tbody></table><p class="hint">${h.nb} essais · total additionné</p>`
+  :h.mode==='items'?`<table class="rt"><tbody>${h.items.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.min)} à ${fmt(o.max)}</b></td></tr>`).join('')}</tbody></table>`
+  :`<p>${h.mode==='choix'?'Le niveau de parcours choisi et réussi donne la colonne.':'Total relevé par l’enseignant ou par les observateurs.'}</p>`}
+  ${t.aide.length?`<ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>
+  ${h.mode==='matchs'?`<div class="card"><h3>Points manière et bonus</h3>${t.pm.length?`<ul>${t.pm.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<p>Points manière définis par l’enseignant ou les élèves.</p>'}
+  <p class="tot">${same?`Bonus dès ${fmt(bon[0])} points manière dans le match, pour tous les niveaux.`:'Bonus selon le niveau :'}</p>${same?'':`<table class="rt"><tbody>${t.v.niv.map((n,i)=>`<tr><td>${esc(n.l)}</td><td><b>${fmt(bon[i])} points manière</b></td></tr>`).join('')}</tbody></table>`}</div>`:''}
+  <div class="card wide"><h3>Rôles sociaux : ${fmt(rolesMax(t))} points</h3><div class="scroll"><table class="rt"><thead><tr><th>Rôle</th>${LV.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${t.roles.map(ro=>`<tr><th>${esc(ro.nom)}</th>${ro.niv.map((n,j)=>`<td><b>${n.a===n.b?fmt(n.a):fmt(n.a)+' à '+fmt(n.b)} pt</b>${n.l!==LV[j]?esc(n.l):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+  </div>`;
+}
+function tSynth(e,st){
+  const t=e.t,c=cls(e.classeId),T=st.ok.map(n=>n.total);
+  const rows=st.L.map((s,i)=>({s,n:st.ns[i],r:res(e,s.id)}));
+  const bands=[['Moins de 4',0,4],['4 à 8',4,8],['8 à 12',8,12],['12 à 16',12,16],['16 à 20',16,21]].map(([l,a,b],i)=>[l,T.filter(x=>x>=a&&x<b).length,'s'+i]);
+  const cc=t.h.cols.map((k,i)=>[esc(k.l),st.ns.filter(n=>n.col===i).length,scCol(t,i)]);
+  const rr=t.v.niv.map((k,i)=>[esc(k.l),st.ns.filter(n=>n.ri===i).length,'s'+Math.round((t.v.niv.length-1-i)/Math.max(1,t.v.niv.length-1)*4)]);
+  const eqs={};rows.forEach(x=>{if(x.r.eq&&x.n.total!=null)(eqs[x.r.eq]=eqs[x.r.eq]||[]).push(x.n.total)});
+  const EQ=Object.keys(eqs).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
+  const miss=rows.filter(x=>x.n.total==null);
+  const rk=rows.filter(x=>x.n.total!=null).sort((a,b)=>b.n.total-a.n.total).concat(miss);
+  const mx=a=>Math.max(1,...a.map(x=>x[1]));
+  return `<div class="bar"><button class="btn pri" data-a="print">Imprimer ou PDF</button><button class="btn" data-a="csv">Exporter les notes (CSV)</button><span class="hint">L’impression ne garde que la synthèse, en mode clair.</span></div>
+  <div class="ptitle"><h1>${esc(t.nom)} · ${esc(c?c.nom:'')}</h1><p>${esc(e.titre||'')} · ${frDate(e.date)}</p></div>
+  <div class="kpis"><div><b>${fmt(st.moy)}</b><span>moyenne /20</span></div><div><b>${fmt(median(T))}</b><span>médiane</span></div><div><b>${T.length?fmt(Math.min(...T))+' – '+fmt(Math.max(...T)):'–'}</b><span>note mini – maxi</span></div><div><b>${fmt(mean(st.ok.map(n=>n.grille)))} / ${fmt(t.gmax)}</b><span>grille (motricité)</span></div><div><b>${fmt(mean(st.ok.map(n=>n.roles)))} / ${fmt(rolesMax(t))}</b><span>rôles sociaux</span></div><div><b>${st.ok.length}/${st.L.length}</b><span>élèves notés</span></div></div>
+  <div class="cards">
+  <div class="card"><h3>Répartition des notes</h3>${hbars(bands,mx(bands))}<p class="hint">Borne basse incluse.</p></div>
+  <div class="card"><h3>${esc(t.h.nom)} : niveaux de compétence</h3>${hbars(cc,mx(cc))}</div>
+  <div class="card"><h3>${esc(t.v.nom)}</h3>${hbars(rr,mx(rr))}</div>
+  ${EQ.length?`<div class="card"><h3>Moyenne par équipe</h3>${EQ.map(q=>{const m=mean(eqs[q]);return `<div class="hbar"><span>${esc(q)} <small class="mute">(${eqs[q].length})</small></span><div class="tr"><i class="${sc(m,20)}" style="width:${m/20*100}%"></i></div><b>${fmt(m)}</b></div>`}).join('')}</div>`:''}
+  <div class="card"><h3>À compléter</h3>${miss.length?`<ul>${miss.map(x=>`<li><button class="link" data-a="edit" data-x="${x.s.id}">${esc(x.s.prenom)} ${esc(x.s.nom)}</button> : ${[x.n.ri==null?esc(t.v.nom.toLowerCase()):'',x.n.col==null?esc(t.h.nom.toLowerCase()):''].filter(Boolean).join(' et ')}</li>`).join('')}</ul>`:'<p>Tous les élèves ont une note.</p>'}</div>
+  <div class="card wide"><h3>Classement</h3><div class="scroll"><table class="list stack"><thead><tr><th class="num">Rang</th><th>Élève</th><th>Équipe</th><th>${esc(t.v.nom)}</th><th>${esc(t.h.nom)}</th><th class="num">Grille</th><th class="num">Rôles</th><th class="num">Note /20</th><th>Commentaire</th></tr></thead><tbody>
+  ${rk.map((x,i)=>`<tr><td class="num">${x.n.total!=null?i+1:'–'}</td><td><b>${esc(x.s.nom)}</b> ${esc(x.s.prenom)}</td><td>${esc(x.r.eq)}</td><td>${x.n.ri!=null?esc(t.v.niv[x.n.ri].l):'–'}</td><td>${x.n.col!=null?(x.n.tot!=null?'★ '+fmt(x.n.tot)+' · ':'')+esc(t.h.cols[x.n.col].l):'–'}</td><td class="num">${fmt(x.n.grille)}</td><td class="num">${fmt(x.n.roles)}</td><td class="num"><span class="note ${sc(x.n.total,20)}">${fmt(x.n.total)}</span></td><td>${esc(x.r.com)}</td></tr>`).join('')}</tbody></table></div></div>
+  </div>`;
+}
+function inp(f,v,type){return `<input ${type?'type="'+type+'" step="any" inputmode="decimal"':''} data-f="${f}" value="${esc(v??'')}">`}
+function tReglages(e){
+  const t=e.t,h=t.h,num=t.v.niv.some(n=>n.min!=null);
+  return `<p class="lead">Les modifications ne concernent que cette évaluation et se recalculent aussitôt. Enregistrez-les comme modèle pour les réutiliser.</p>
+  <div class="cards">
+  <div class="card"><h3>Identité</h3><label>Nom de l’APSA ${inp('t.nom',t.nom)}</label><label>Champ d’apprentissage <select data-f="t.ca">${[1,2,3,4,5].map(n=>`<option ${t.ca==n?'selected':''}>${n}</option>`).join('')}</select></label><label>Axe vertical (performance) ${inp('t.vnom',t.v.nom)}</label><label>Unité horizontale (compétences) ${inp('t.hnom',h.nom)}</label><label>Note maximale de la grille ${inp('t.gmax',t.gmax,'number')}</label>
+  ${h.mode==='matchs'||h.mode==='essais'?`<label>Nombre de ${h.mode==='matchs'?'matchs':'essais'} ${inp('h.nb',h.nb,'number')}</label>`:''}</div>
+  <div class="card"><h3>Points manière et repères</h3><label>Points manière (un par ligne)<textarea data-f="t.pm">${esc(t.pm.join('\n'))}</textarea></label><label>Repères affichés aux élèves (un par ligne)<textarea data-f="t.aide">${esc(t.aide.join('\n'))}</textarea></label></div>
+  <div class="card wide"><h3>Grille de notation</h3><div class="scroll"><table class="edit"><thead><tr><th>Niveau</th>${num?'<th>Min</th><th>Max</th>':''}${h.cols.map((c,j)=>`<th>${inp('col.l.'+j,c.l)}${inp('col.d.'+j,c.d)}${h.mode!=='choix'?inp('col.min.'+j,c.min,'number'):''}</th>`).join('')}${h.mode==='matchs'?'<th>Seuil bonus</th>':''}</tr></thead>
+  <tbody>${t.v.niv.map((rw,i)=>`<tr><td class="rl">${inp('row.l.'+i,rw.l)}</td>${num?`<td>${inp('row.min.'+i,rw.min,'number')}</td><td>${inp('row.max.'+i,rw.max,'number')}</td>`:''}${t.g[i].map((v,j)=>`<td>${inp('g.'+i+'.'+j,v,'number')}</td>`).join('')}${h.mode==='matchs'?`<td>${inp('bonus.'+i,h.bonus[i],'number')}</td>`:''}</tr>`).join('')}</tbody></table></div>
+  <p class="hint">En tête de colonne : intitulé, repère affiché${h.mode!=='choix'?', puis seuil minimal de l’unité':''}.${h.mode==='matchs'?' Le seuil de bonus se règle par niveau : c’est ce qui différencie le bonus dans la classe.':''}</p></div>
+  ${h.mode==='matchs'?`<div class="card"><h3>${esc(h.nom)} par match</h3>${['V','D'].map(k=>`<p class="tot">${k==='V'?'Victoire':'Défaite'}</p>${h.tiers[k].map((x,i)=>`<div class="mini"><span>${x.c==='b'?'Avec bonus':x.c>0?'Points manière ≥':'Autres cas'}</span>${x.c!=='b'&&x.c>0?inp('tier.'+k+'.'+i+'.c',x.c,'number'):'<span></span>'}${inp('tier.'+k+'.'+i+'.v',x.v,'number')}</div>`).join('')}`).join('')}</div>`:''}
+  ${h.mode==='essais'?`<div class="card"><h3>Résultats d’un essai</h3>${h.opts.map((o,i)=>`<div class="mini">${inp('opt.l.'+i,o.l)}${inp('opt.v.'+i,o.v,'number')}<span></span></div>`).join('')}</div>`:''}
+  ${h.mode==='items'?`<div class="card"><h3>Critères (min, max)</h3>${h.items.map((o,i)=>`<div class="mini">${inp('item.l.'+i,o.l)}${inp('item.min.'+i,o.min,'number')}${inp('item.max.'+i,o.max,'number')}</div>`).join('')}</div>`:''}
+  <div class="card"><h3>Rôles (${fmt(rolesMax(t))} points)</h3>${t.roles.map((ro,k)=>`<label>Rôle ${k+1} ${inp('role.'+k,ro.nom)}</label>${ro.niv.map((n,j)=>`<div class="mini">${inp('rl.l.'+k+'.'+j,n.l)}${inp('rl.a.'+k+'.'+j,n.a,'number')}${inp('rl.b.'+k+'.'+j,n.b,'number')}</div>`).join('')}`).join('')}<p class="hint">Pour chaque niveau : descripteur, points minimum et maximum.</p></div>
+  <div class="card"><h3>Modèles</h3><div class="acts"><button class="btn pri" data-a="savePerso">Enregistrer comme modèle</button><button class="btn" data-a="resetTpl">Revenir au barème d’origine</button></div>
+  <details style="margin-top:12px"><summary>Édition avancée (ajouter des lignes, des colonnes, des rôles)</summary><textarea id="json" style="min-height:220px;font-family:monospace;font-size:13px">${esc(JSON.stringify(t,null,1))}</textarea><button class="btn" data-a="applyJson" style="margin-top:8px">Appliquer</button></details></div>
+  </div>`;
+}
+function vSave(){
+  return `<section class="band head wrapmax"><div><h1>Sauvegarde</h1><p class="lead">Les données restent dans ce navigateur, sur cet appareil : rien n’est envoyé sur Internet, et l’outil fonctionne sans connexion une fois ouvert. Exportez régulièrement une sauvegarde pour ne rien perdre ou pour passer d’un appareil à l’autre.</p></div></section>
+  <section class="band wrapmax"><div class="cards" style="margin-top:0"><div class="card"><h3>Exporter</h3><p>${plural(S.classes.length,'classe')}, ${plural(S.evals.length,'évaluation')}, ${S.perso.length+(S.perso.length>1?' modèles personnels':' modèle personnel')}.</p><div class="acts"><button class="btn pri" data-a="dlExp">Télécharger la sauvegarde</button><button class="btn" data-a="copyExp">Copier</button></div></div>
+  <div class="card"><h3>Importer une sauvegarde</h3><div class="acts"><button class="btn blu" data-a="pickJson">Choisir un fichier .json</button></div><label>Ou collez une sauvegarde<textarea id="impj"></textarea></label><div class="acts"><button class="btn pri" data-a="impAdd">Ajouter aux données</button><button class="btn dgr" data-a="impRep">Tout remplacer</button></div></div></div></section>`;
+}
+function vAbout(){
+  return `<section class="band head wrapmax"><div><h1>Le principe</h1><p class="lead">Une base commune à toutes les APSA, lisible par les élèves comme par les enseignants.</p></div></section>
+  <section class="band wrapmax"><div class="cards" style="margin-top:0">
+  <div class="card"><h3>Verticalité et horizontalité</h3><p>La performance individuelle (niveau de jeu, poule, temps, cotation…) donne la ligne de la grille. Les compétences, souvent collectives, donnent la colonne. La case indique la note sur 14, du rouille au bleu selon la progression.</p></div>
+  <div class="card"><h3>Des étoiles plutôt que des points</h3><p>Performance et compétences se comptent en étoiles, paniers, filets, volants, gants, claps, steps… selon le champ d’apprentissage. On évite ainsi la confusion avec la note et l’on reste dans une logique de compétences.</p></div>
+  <div class="card"><h3>Points manière et bonus</h3><p>Les points manière récompensent la façon de répondre au projet de jeu ou d’action. Un nombre attendu de points manière déclenche un bonus, dont le seuil peut varier selon le niveau de l’élève dans la classe.</p></div>
+  <div class="card"><h3>14 + 6</h3><p>Le croisement AFL1 et AFL2, au service de la motricité, est noté sur 14. Les 6 points restants vont aux rôles sociaux (arbitre, juge, coach, assureur, observateur…). En musculation, la ressource propose 16 + 4.</p></div>
+  <div class="card wide"><h3>Sources et usage</h3><ul><li>Principe des points manière : travaux de l’académie de Nancy-Metz, recontextualisés par l’académie de Dijon (décembre 2024) : <a href="https://eps.wp.ac-dijon.fr/2024/12/24/ressources-pour-une-evaluation-formative-et-sommative-explicite/" target="_blank" rel="noopener">ressources pour une évaluation formative et sommative explicite</a>.</li><li>Évaluation à dominante formative ; elle peut devenir sommative en seconde ou en première, mais n’est pas certificative au baccalauréat. Le format peut être repris au collège en l’associant aux domaines du socle et aux AFC.</li><li>Les barèmes proposés reprennent ceux de la ressource de Dijon ; quand elle était ambiguë, le choix retenu est signalé dans les repères de l’APSA. Tout est modifiable.</li><li>Outil inspiré de l’application EPS EVAL, créée par une équipe d’EPS de Bourgogne.</li></ul></div>
+  </div></section>`;
+}
+
+/* ---------- tiroir de saisie ---------- */
+function drawer(){
+  const e=cur(),sid=S.ui.sid,d=$('#dr');
+  if(!e||!sid){d.classList.remove('on');$('#scrim').classList.remove('on');return}
+  const c=cls(e.classeId),L=c.eleves.slice().sort(cmpName),idx=L.findIndex(s=>s.id===sid),s=L[idx];
+  if(!s){S.ui.sid=null;return drawer()}
+  const t=e.t,h=t.h,r=res(e,sid),n=note(t,r),num=t.v.niv.some(x=>x.min!=null);
+  let comp='';
+  if(h.mode==='matchs'){const sb=seuil(t,n.ri);
+    comp=`<p class="hint">Bonus dès <b>${fmt(sb)}</b> points manière dans le match${n.ri!=null?' (niveau '+esc(t.v.niv[n.ri].l)+')':''}.</p>`+Array.from({length:h.nb},(_,i)=>{const m=r.m[i]||{},u=unitMatch(t,m,n.ri);
+      return `<div class="match"><span>Match ${i+1}</span><div class="seg"><button class="${m.res==='V'?'on':''}" data-a="mres" data-x="${i}|V">Victoire</button><button class="${m.res==='D'?'on':''}" data-a="mres" data-x="${i}|D">Défaite</button></div>
+      <div class="step" title="Points manière"><button data-a="mpm" data-x="${i}|-1" aria-label="Retirer un point manière">−</button><b>${m.pm||0}</b><button data-a="mpm" data-x="${i}|1" aria-label="Ajouter un point manière">+</button></div><span class="unit">${u?(u.b?'<em>BONUS</em>':'')+'+'+fmt(u.v):'—'}</span></div>`}).join('')+
+      `<p class="hint">Le compteur central = points manière du match.</p>${r.eq?`<button class="btn" data-a="team">Reporter ces matchs à toute l’équipe « ${esc(r.eq)} »</button>`:''}`}
+  else if(h.mode==='essais')comp=Array.from({length:h.nb},(_,i)=>`<p class="tot">Essai ${i+1}</p><div class="vals">${h.opts.map((o,j)=>`<button class="${r.e[i]===j?'on':''}" data-a="ess" data-x="${i}|${j}">${esc(o.l)} (${fmt(o.v)})</button>`).join('')}</div>`).join('');
+  else if(h.mode==='items')comp=h.items.map((o,i)=>`<p class="tot">${esc(o.l)}</p><div class="vals">${Array.from({length:o.max-o.min+1},(_,k)=>o.min+k).map(v=>`<button class="${r.it[i]===v?'on':''}" data-a="itm" data-x="${i}|${v}">${v}</button>`).join('')}</div>`).join('');
+  else if(h.mode==='choix')comp=`<div class="lvls">${h.cols.map((cc,j)=>`<button class="${r.ch===j?'on':''}" data-a="cho" data-x="${j}">${esc(cc.l)} <span class="mute">${esc(cc.d)}</span></button>`).join('')}</div>`;
+  else comp=`<label>Total de ${esc(h.nom.toLowerCase())}<input type="number" step="any" inputmode="decimal" data-f="n" value="${esc(r.n)}"></label>`;
+  let next='';if(n.col!=null&&n.tot!=null&&n.col<h.cols.length-1)next=`Encore ${fmt(h.cols[n.col+1].min-n.tot)} pour « ${esc(h.cols[n.col+1].l)} ».`;
+  d.innerHTML=`<div class="dh"><h2>${esc(s.prenom)} ${esc(s.nom)}</h2><div class="nav2"><button data-a="mv" data-x="-1" aria-label="Élève précédent" ${idx<=0?'disabled':''}>‹</button><button data-a="mv" data-x="1" aria-label="Élève suivant" ${idx>=L.length-1?'disabled':''}>›</button><button data-a="close" aria-label="Fermer">✕</button></div>
+  <div class="big"><span class="note ${sc(n.total,20)}">${fmt(n.total)}</span><span>/20 · grille ${fmt(n.grille)} + rôles ${fmt(n.roles)}${n.aj?' '+(n.aj>0?'+':'−')+' '+fmt(Math.abs(n.aj)):''}${r.d2?' ÷ 2':''}</span></div></div>
+  <div class="sec"><label>Équipe ou groupe<input data-f="eq" value="${esc(r.eq)}" placeholder="ex. Équipe 2"></label></div>
+  <div class="sec"><h3>${esc(t.v.nom)} <small>verticalité</small></h3>${num?`<label>Performance relevée${t.v.u?' ('+esc(t.v.u)+')':''}<input type="number" step="any" inputmode="decimal" data-f="perf" value="${esc(r.perf)}"></label><p class="hint">Le niveau se place seul ; vous pouvez aussi le choisir.</p>`:''}
+  <div class="lvls">${t.v.niv.map((x,i)=>`<button class="${n.ri===i?'on':''}" data-a="setV" data-x="${i}">${esc(x.l)}</button>`).join('')}</div></div>
+  <div class="sec"><h3>${esc(h.nom)} <small>horizontalité</small></h3>${comp}<p class="tot">${n.col!=null?`${n.tot!=null?'★ '+fmt(n.tot)+' · ':''}<span class="lv ${scCol(t,n.col)}">${esc(h.cols[n.col].l)}</span>`:'Aucune saisie'} </p>${next?`<p class="hint">${next}</p>`:''}</div>
+  <div class="sec"><h3>Rôles sociaux <small>${fmt(n.roles)} / ${fmt(rolesMax(t))}</small></h3>${t.roles.map((ro,k)=>`<p class="tot">${esc(ro.nom)}</p><div class="rgrp">${ro.niv.map((lv,j)=>{const vs=[];for(let v=lv.a;v<=lv.b+1e-9;v+=0.5)vs.push(Math.round(v*2)/2);if(!vs.length)vs.push(lv.a);return `<div><small>${esc(LV[j])}${lv.l!==LV[j]?' · '+esc(lv.l):''}</small><div class="vals">${vs.map(v=>`<button class="${r.ro[k]===v?'on':''}" data-a="role" data-x="${k}|${v}">${fmt(v)}</button>`).join('')}</div></div>`}).join('')}</div>`).join('')}</div>
+  <div class="sec"><h3>Ajustement et commentaire</h3><div class="step"><button data-a="aj" data-x="-0.5" aria-label="Retirer 0,5 point">−</button><b>${fmt(r.aj||0)}</b><button data-a="aj" data-x="0.5" aria-label="Ajouter 0,5 point">+</button></div>
+  ${t.div2?`<label class="chk"><input type="checkbox" data-a="d2" ${r.d2?'checked':''}> ${esc(t.div2)}</label>`:''}<label>Commentaire<textarea data-f="com" placeholder="Observation, conseil, projet pour la suite…">${esc(r.com)}</textarea></label></div>
+  <div class="sec acts"><button class="btn" data-a="clearStu">Effacer la saisie</button>${idx<L.length-1?'<button class="btn pri" data-a="mv" data-x="1">Élève suivant</button>':'<button class="btn pri" data-a="close">Terminer</button>'}</div>`;
+  d.classList.add('on');$('#scrim').classList.add('on');
+}
+
+/* ---------- rendu ---------- */
+function render(){
+  nav();const v=S.ui.view;let html;
+  if(v==='class'&&cls(S.ui.id))html=vClass(cls(S.ui.id));
+  else if(v==='eval'&&ev(S.ui.id))html=vEval(ev(S.ui.id));
+  else if(v==='save')html=vSave();
+  else if(v==='about')html=vAbout();
+  else{S.ui.view='home';html=vHome()}
+  $('#app').innerHTML=html;drawer();
+}
+const refresh=()=>{save();render()};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2800)}
+let resolver=null;
+function modal(html){$('#mdb').innerHTML=html;$('#md').classList.add('on');const f=$('#mdb input,#mdb select,#mdb textarea');if(f)f.focus()}
+function closeModal(){$('#md').classList.remove('on');imp=null}
+function ask(msg,ok){return new Promise(r=>{resolver=r;modal(`<h2>Confirmer</h2><p>${esc(msg)}</p><div class="acts"><button class="btn" data-a="mNo">Annuler</button><button class="btn dgr" data-a="mOk">${esc(ok||'Confirmer')}</button></div>`)})}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié dans le presse-papiers.')}catch(e){toast('Copie refusée par le navigateur.')}}
+function dl(name,txt,type,bom){try{const b=new Blob([(bom?'﻿':'')+txt],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('Fichier téléchargé : '+name)}catch(e){toast('Téléchargement impossible ici : utilisez Copier.')}}
+const fname=s=>s.replace(/[\\/:*?"<>|_()#&']/g,' ').replace(/\s+/g,' ').trim();
+function parseList(txt){return lines(txt).map(l=>{let p=l.split(/[;\t,]/).map(x=>x.trim()).filter(Boolean);if(p.length>=2)return{nom:p[0].toUpperCase(),prenom:p.slice(1).join(' ')};return splitFull(l)}).filter(s=>s.nom)}
+function splitFull(l){const w=l.trim().split(/\s+/);let k=0;while(k<w.length-1&&w[k]===w[k].toUpperCase()&&/\p{L}/u.test(w[k]))k++;if(k===0)k=1;return{nom:w.slice(0,k).join(' ').toUpperCase(),prenom:w.slice(k).join(' ')}}
+const key=s=>(s.nom+'|'+s.prenom).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function addList(c,list){const have=new Set(c.eleves.map(key));let n=0,d=0;list.forEach(s=>{if(have.has(key(s))){d++;return}c.eleves.push({id:uid(),nom:s.nom,prenom:s.prenom});have.add(key(s));n++});return{n,d}}
+const csvq=v=>{const s=String(v??'');return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const f2=v=>v==null?'':String(Math.round(v*100)/100).replace('.',',');
+function csvEval(e){const t=e.t,st=stats(e),c=cls(e.classeId);
+  const rows=[['Nom','Prénom','Équipe',t.v.nom,t.h.nom,'Niveau de compétence','Grille /'+t.gmax,'Rôles /'+rolesMax(t),'Ajustement','Note /20','Commentaire']];
+  st.L.forEach((s,i)=>{const n=st.ns[i],r=res(e,s.id);rows.push([s.nom,s.prenom,r.eq,n.ri!=null?t.v.niv[n.ri].l:'',f2(n.tot),n.col!=null?t.h.cols[n.col].l:'',f2(n.grille),f2(n.roles),f2(n.aj),f2(n.total),r.com])});
+  return{name:fname(`Notes ${t.nom} ${c?c.nom:''} ${frDate(e.date).replace(/\//g,'-')}`)+'.csv',txt:rows.map(r=>r.map(csvq).join(';')).join('\r\n')}}
+function importData(txt,replace){let d;try{d=JSON.parse(txt.replace(/^﻿/,''))}catch(e){toast('Sauvegarde illisible.');return}
+  if(!d||!Array.isArray(d.classes)||!Array.isArray(d.evals)){toast('Ce fichier n’est pas une sauvegarde Étoiles EPS.');return}
+  if(replace){S.classes=d.classes;S.evals=d.evals;S.perso=d.perso||[]}
+  else{const has=(arr,x)=>arr.some(y=>y.id===x.id);d.classes.forEach(x=>{if(!has(S.classes,x))S.classes.push(x)});d.evals.forEach(x=>{if(!has(S.evals,x))S.evals.push(x)});(d.perso||[]).forEach(x=>{if(!has(S.perso,x))S.perso.push(x)})}
+  S.ui={view:'home'};refresh();toast('Import terminé.')}
+
+/* ---------- import CSV (Pronote, ENT, tableur) ---------- */
+const ROLES=[['ignorer','Ignorer'],['nom','Nom'],['prenom','Prénom'],['complet','Nom complet'],['classe','Classe / groupe']];
+let imp=null;
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function headerRole(cell){const t=norm(cell);if(!t)return null;
+  if(/^(prenom|prenoms|prenom usuel|first ?name|given name)$/.test(t))return 'prenom';
+  if(/^(nom|noms|nom de famille|nom d usage|nom de naissance|nom usuel|last ?name|surname|family name)$/.test(t))return 'nom';
+  if(/^(eleve|eleves|nom complet|nom et prenom|nom prenom|prenom nom|prenom et nom|identite|name|full name|nom de l eleve|etudiant|etudiants|apprenant|apprenants|participant)$/.test(t))return 'complet';
+  if(/^(classe|classes|groupe|groupes|division|div|groupe classe|section|class|group|niveau)$/.test(t))return 'classe';return null}
+function decodeBuf(buf){let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}return t.replace(/^﻿/,'')}
+function detectSep(text){const ls=text.split(/\r?\n/).filter(l=>l.trim()).slice(0,15);let best='',bs=0;
+  for(const sep of [';','\t',',']){const counts=ls.map(l=>{let n=0,q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q)n++}return n});const w=counts.filter(x=>x>0).length;if(!w)continue;const score=w/ls.length*10+Math.min(...counts.filter(x=>x>0))/100;if(score>bs){bs=score;best=sep}}
+  return bs>=5?best:''}
+function parseCSV(text,sep){const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch}
+    else if(ch==='"'&&cell.trim()===''){q=true;cell=''}
+    else if(sep&&ch===sep){row.push(cell);cell=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}
+    else cell+=ch}
+  row.push(cell);rows.push(row);
+  return rows.map(r=>r.map(x=>x.replace(/\s+/g,' ').trim())).filter(r=>r.some(x=>x!==''))}
+function guessRoles(rows,header){const nc=Math.max(...rows.map(r=>r.length));
+  if(header){const roles=[],used=new Set();for(let c=0;c<nc;c++){const r=headerRole(rows[0][c]);roles.push(r&&!used.has(r)?r:'ignorer');if(r)used.add(r)}return roles}
+  const data=rows.slice(0,40),col=c=>data.map(r=>r[c]||'').filter(Boolean);
+  const isCode=v=>/^[\p{L}\p{N}°\- ]{1,8}$/u.test(v)&&/\d/.test(v),isWord=v=>/^[\p{L}][\p{L}'’\- ]*$/u.test(v);
+  const roles=Array(nc).fill('ignorer'),nameCols=[];
+  for(let c=0;c<nc;c++){const v=col(c);if(!v.length)continue;if(v.every(x=>x.includes('@'))||v.every(x=>/^\d+([.,]\d+)?$/.test(x)))continue;
+    if(v.filter(isCode).length>=v.length*.8){if(!roles.includes('classe'))roles[c]='classe';continue}
+    if(v.filter(isWord).length>=v.length*.8)nameCols.push(c)}
+  if(nameCols.length===1)roles[nameCols[0]]='complet';
+  else if(nameCols.length>=2){const [a,b]=nameCols,caps=c=>col(c).filter(x=>x===x.toUpperCase()&&/\p{Lu}/u.test(x)).length;
+    if(caps(b)>caps(a)){roles[b]='nom';roles[a]='prenom'}else{roles[a]='nom';roles[b]='prenom'}
+    const sp=c=>col(c).filter(x=>x.includes(' ')).length>col(c).length*.6;if(sp(a)&&!sp(b)){roles[a]='complet';roles[b]='ignorer'}}
+  if(!roles.some(r=>r!=='ignorer')&&nc)roles[0]='complet';return roles}
+const capW=s=>s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+function rowName(r,roles){const g=k=>{const i=roles.indexOf(k);return i>=0?(r[i]||'').trim():''};let nom=g('nom'),prenom=g('prenom');const full=g('complet');
+  if(!nom&&!prenom&&full)return splitFull(full);if(!nom&&!prenom)return null;
+  return{nom:nom.toUpperCase(),prenom:prenom&&prenom===prenom.toUpperCase()?capW(prenom):prenom}}
+function impOpen(target){imp={target:target||null};
+  modal(`<h2>Importer des élèves</h2><p class="hint">Fichier CSV exporté de Pronote, de l’ENT ou d’un tableur (Excel, LibreOffice : Enregistrer sous › CSV), ou liste collée. Les colonnes sont reconnues automatiquement et restent modifiables.</p>
+  <div class="acts" style="justify-content:flex-start"><button class="btn pri" data-a="impFile">Choisir un fichier CSV</button><button class="btn" data-a="impModel">Modèle de fichier CSV</button></div>
+  <label>Ou collez la liste (copiée d’un tableur ou d’une page)<textarea id="impTxt" placeholder="Nom;Prénom;Classe&#10;MARTIN;Léa;2nde 3"></textarea></label><button class="btn" data-a="impParse">Analyser la liste collée</button>
+  <div id="impPrev"></div><div class="acts"><button class="btn" data-a="mClose">Fermer</button></div>`)}
+function impStart(text,source){const sep=detectSep(text),rows=parseCSV(text,sep);if(!rows.length){toast('Aucune ligne lisible.');return}
+  const header=rows.length>1&&rows[0].some(c=>headerRole(c));Object.assign(imp,{rows,source,header,sep,roles:guessRoles(rows,header)});
+  if(!imp.dest)imp.dest=imp.target?'add':'new';imp.name=imp.name||'';impRender()}
+function impCompute(){const rows=imp.header?imp.rows.slice(1):imp.rows,ci=imp.roles.indexOf('classe');
+  const list=[];rows.forEach(r=>{const s=rowName(r,imp.roles);if(s&&s.nom)list.push({...s,cl:ci>=0?(r[ci]||'').trim():''})});
+  const classes=ci>=0?[...new Set(list.map(x=>x.cl).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})):[];
+  return{list,classes}}
+function impRender(){const box=$('#impPrev');if(!box||!imp||!imp.rows)return;
+  const nc=Math.max(...imp.rows.map(r=>r.length)),shown=imp.rows.slice(imp.header?1:0,(imp.header?1:0)+6),{list,classes}=impCompute();
+  const sepName={';':'point-virgule','\t':'tabulation',',':'virgule','':'une colonne'}[imp.sep];
+  const tc=imp.target?cls(imp.target):null;
+  const dests=tc?[['add','Ajouter à « '+tc.nom+' »'],['rep','Remplacer la liste de « '+tc.nom+' »']]:[['new','Créer une nouvelle classe']];
+  if(classes.length)dests.push(['split',`Une classe par valeur de la colonne Classe (${classes.length} : ${classes.slice(0,4).join(', ')}${classes.length>4?'…':''})`]);
+  if(!dests.some(d=>d[0]===imp.dest))imp.dest=dests[0][0];
+  const okCols=imp.roles.some(r=>['nom','prenom','complet'].includes(r));
+  let msg;
+  if(!okCols)msg='<div class="impres err">Choisissez au moins une colonne <b>Nom</b>, <b>Prénom</b> ou <b>Nom complet</b>.</div>';
+  else{let nNew=list.length,dup=0;
+    if(imp.dest==='add'&&tc){const have=new Set(tc.eleves.map(key));nNew=list.filter(s=>!have.has(key(s))).length;dup=list.length-nNew}
+    msg=`<div class="impres${list.length?'':' err'}"><b>${plural(nNew,'élève')}</b> à importer${imp.dest==='split'?' dans '+plural(classes.length,'classe'):''}${dup?` · ${dup} déjà présent${dup>1?'s':''}, ignoré${dup>1?'s':''}`:''}${imp.dest==='rep'?' · la liste actuelle sera remplacée (les élèves retirés perdent leurs saisies)':''}.<br><small>${esc(list.slice(0,10).map(s=>s.prenom+' '+s.nom).join(' · '))}${list.length>10?' …':''}</small></div>`}
+  box.innerHTML=`<p class="hint">${esc(imp.source)} · ${plural(imp.rows.length,'ligne')} · séparateur : ${sepName}.</p>
+  <label class="chk"><input type="checkbox" id="impHead" ${imp.header?'checked':''}> La première ligne contient les intitulés des colonnes</label>
+  <div class="scroll"><table class="imptab"><thead><tr>${Array.from({length:nc},(_,c)=>{const r=imp.roles[c]||'ignorer';return `<th><select class="impRole ${r!=='ignorer'?'on':''}" data-col="${c}" aria-label="Rôle de la colonne ${c+1}">${ROLES.map(([v,l])=>`<option value="${v}" ${v===r?'selected':''}>${l}</option>`).join('')}</select>${imp.header?`<div class="mute" style="font-weight:400">${esc(imp.rows[0][c]||'')}</div>`:''}</th>`}).join('')}</tr></thead>
+  <tbody>${shown.map(r=>`<tr>${Array.from({length:nc},(_,c)=>`<td class="${(imp.roles[c]||'ignorer')==='ignorer'?'ign':''}">${esc(r[c]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <label>Destination<select id="impDest">${dests.map(([v,l])=>`<option value="${v}" ${v===imp.dest?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+  ${imp.dest==='new'?`<label>Nom de la nouvelle classe<input id="impName" value="${esc(imp.name||(classes.length===1?classes[0]:''))}" placeholder="ex. 2nde 4"></label>`:''}
+  ${msg}<div class="acts"><button class="btn pri" data-a="impDo" ${okCols&&list.length?'':'disabled'}>Importer</button></div>`}
+function impDo(){const{list,classes}=impCompute();if(!list.length)return;let goto=null,n=0,d=0;
+  const add=(c,l)=>{const r=addList(c,l);n+=r.n;d+=r.d};
+  if(imp.dest==='split'){classes.forEach(cn=>{let c=S.classes.find(x=>x.nom===cn);if(!c){c={id:uid(),nom:cn,eleves:[]};S.classes.push(c)}add(c,list.filter(s=>s.cl===cn));goto=goto||c.id});
+    const sans=list.filter(s=>!s.cl);if(sans.length){const c={id:uid(),nom:'Sans classe',eleves:[]};S.classes.push(c);add(c,sans)}
+    if(classes.length>1)goto=null}
+  else if(imp.dest==='new'){const nm=(($('#impName')||{}).value||'').trim()||(classes.length===1?classes[0]:'Nouvelle classe');const c={id:uid(),nom:nm,eleves:[]};S.classes.push(c);add(c,list);goto=c.id}
+  else{const c=cls(imp.target);if(imp.dest==='rep'){const keep=new Map(c.eleves.map(s=>[key(s),s]));c.eleves=[];list.forEach(s=>{const k=key(s);if(keep.has(k)&&!c.eleves.includes(keep.get(k)))c.eleves.push(keep.get(k));else if(!c.eleves.some(x=>key(x)===k))c.eleves.push({id:uid(),nom:s.nom,prenom:s.prenom})});n=c.eleves.length}else add(c,list);goto=c.id}
+  closeModal();S.ui={...S.ui,view:goto?'class':'home',id:goto,sid:null};refresh();toast(plural(n,'élève')+' importé'+(n>1?'s':'')+(d?` · ${d} déjà présent${d>1?'s':''}`:'')+'.')}
+function impChange(el){if(!imp||!imp.rows)return false;
+  if(el.id==='impHead'){imp.header=el.checked;imp.roles=guessRoles(imp.rows,imp.header);impRender();return true}
+  if(el.id==='impDest'){imp.dest=el.value;impRender();return true}
+  if(el.id==='impName'){imp.name=el.value;return true}
+  if(el.classList.contains('impRole')){const c=+el.dataset.col,v=el.value;if(v!=='ignorer')imp.roles=imp.roles.map((r,i)=>i!==c&&r===v?'ignorer':r);imp.roles[c]=v;impRender();return true}
+  return false}
+
+/* ---------- thème et plein écran ---------- */
+function applyTheme(t,store){document.documentElement.setAttribute('data-theme',t);
+  if(store){try{localStorage.setItem('epsmania-theme',t)}catch(e){}try{if(parent!==window)parent.document.documentElement.setAttribute('data-theme',t)}catch(e){}}
+  const b=$('#btnTheme'),d=t==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Passer en mode clair':'Passer en mode sombre');b.title=d?'Mode clair':'Mode sombre'}
+window.addEventListener('storage',e=>{if(e.key==='epsmania-theme'&&(e.newValue==='dark'||e.newValue==='light'))applyTheme(e.newValue,false)});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('epsmania-theme')}catch(x){}if(s!=='dark'&&s!=='light')applyTheme(e.matches?'dark':'light',false)})}catch(e){}
+let soft=false;
+const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),fsOk=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+function fsUpdate(){const on=fsOn()||soft;document.body.classList.toggle('immersif',on);const b=$('#btnFull');b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.title=on?'Quitter le plein écran':'Plein écran'}
+document.addEventListener('fullscreenchange',fsUpdate);document.addEventListener('webkitfullscreenchange',fsUpdate);
+let themeAvant=null;
+window.addEventListener('beforeprint',()=>{themeAvant=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light')});
+window.addEventListener('afterprint',()=>{if(themeAvant)document.documentElement.setAttribute('data-theme',themeAvant);themeAvant=null});
+
+/* ---------- actions ---------- */
+const A={
+ home:()=>{S.ui={...S.ui,view:'home',sid:null};refresh();scrollTo(0,0)},
+ go:x=>{S.ui={...S.ui,view:x,sid:null};refresh();scrollTo(0,0)},
+ openClass:x=>{closeModal();S.ui={...S.ui,view:'class',id:x,sid:null};refresh();scrollTo(0,0)},
+ openEval:x=>{S.ui={...S.ui,view:'eval',id:x,tab:'eleves',sid:null,sim:null};refresh();scrollTo(0,0)},
+ tab:x=>{S.ui.tab=x;S.ui.sid=null;refresh()},
+ sort:x=>{S.ui.sort=x;refresh()},
+ hide:(x,b)=>{S.ui.hide=b.checked;refresh()},
+ place:(x,b)=>{S.ui.place=b.checked;refresh()},
+ sim:x=>{S.ui.sim=S.ui.sim===x?null:x;refresh()},
+ print:()=>{try{window.print()}catch(e){toast('Impression indisponible : utilisez le menu du navigateur.')}},
+ theme:()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true),
+ full:()=>{const el=document.documentElement;if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}if(soft){soft=false;fsUpdate();return}
+   const req=el.requestFullscreen||el.webkitRequestFullscreen;if(fsOk()&&req){const r=req.call(el);if(r&&r.catch)r.catch(()=>{soft=true;fsUpdate()})}else{soft=true;fsUpdate()}},
+ newClass:()=>modal(`<h2>Nouvelle classe</h2><label>Nom de la classe<input id="cn" placeholder="ex. 2nde 4"></label><label>Liste des élèves (une ligne par élève : NOM Prénom)<textarea id="cl" style="min-height:160px"></textarea></label><p class="hint">Pour un fichier de Pronote ou de l’ENT, préférez « Importer un fichier CSV ».</p><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn blu" data-a="impOpen">Importer un fichier CSV</button><button class="btn pri" data-a="mkClass">Créer la classe</button></div>`),
+ mkClass:()=>{const nom=$('#cn').value.trim();if(!nom){toast('Donnez un nom à la classe.');return}const c={id:uid(),nom,eleves:[]};addList(c,parseList($('#cl').value));S.classes.push(c);closeModal();S.ui={...S.ui,view:'class',id:c.id};refresh()},
+ newEval:()=>{if(!S.classes.length){impOpen(null);toast('Importez ou créez d’abord une classe.');return}
+   const g=[1,2,3,4,5].map(ca=>{const L=allTpl().filter(t=>t.ca==ca);return L.length?`<optgroup label="Champ d’apprentissage ${ca}">${L.map(t=>`<option value="${esc(t.id)}">${esc(t.nom)}${t.perso?' (modèle perso)':''}</option>`).join('')}</optgroup>`:''}).join('');
+   modal(`<h2>Nouvelle évaluation</h2><label>Classe<select id="ec">${S.classes.map(c=>`<option value="${c.id}" ${S.ui.view==='class'&&S.ui.id===c.id?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></label><label>APSA et barème<select id="et">${g}</select></label><label>Intitulé<input id="en" value="Évaluation de fin de cycle"></label><label>Date<input id="ed" type="date" value="${today()}"></label><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn pri" data-a="mkEval">Créer</button></div>`)},
+ mkEval:()=>{const tp=allTpl().find(t=>t.id===$('#et').value);if(!tp)return;const e={id:uid(),classeId:$('#ec').value,tplId:tp.id,t:clone(tp),titre:$('#en').value.trim(),date:$('#ed').value||today(),res:{}};delete e.t.perso;S.evals.push(e);closeModal();A.openEval(e.id)},
+ mClose:()=>closeModal(),
+ mOk:()=>{closeModal();resolver&&resolver(true);resolver=null},
+ mNo:()=>{closeModal();resolver&&resolver(false);resolver=null},
+ impOpen:x=>impOpen(x),
+ impFile:()=>{const f=$('#csvFile');f.value='';f.click()},
+ impModel:()=>dl('Modele liste eleves Etoiles EPS.csv','Nom;Prénom;Classe\r\nMARTIN;Léa;2nde 3\r\nDURAND;Hugo;2nde 3\r\nBENALI;Inès;2nde 3\r\n','text/csv;charset=utf-8',true),
+ impParse:()=>{const t=$('#impTxt').value;if(!t.trim()){toast('Collez d’abord une liste.');return}impStart(t,'Liste collée')},
+ impDo:()=>impDo(),
+ renClass:()=>{const c=cls(S.ui.id);modal(`<h2>Renommer la classe</h2><label>Nom<input id="rn" value="${esc(c.nom)}"></label><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn pri" data-a="doRen">Enregistrer</button></div>`)},
+ doRen:()=>{const v=$('#rn').value.trim();if(v){cls(S.ui.id).nom=v;closeModal();refresh()}},
+ delClass:async()=>{const c=cls(S.ui.id),n=S.evals.filter(e=>e.classeId===c.id).length;if(await ask(`Supprimer « ${c.nom} » et ${plural(n,'évaluation')} ? Cette action est définitive.`,'Supprimer')){S.classes=S.classes.filter(x=>x.id!==c.id);S.evals=S.evals.filter(e=>e.classeId!==c.id);A.home()}},
+ delDemo:async()=>{if(await ask('Supprimer la classe et l’évaluation d’exemple ?','Supprimer')){const ids=S.evals.filter(e=>e.demo).map(e=>e.classeId);S.evals=S.evals.filter(e=>!e.demo&&!ids.includes(e.classeId));S.classes=S.classes.filter(c=>!ids.includes(c.id));refresh()}},
+ delStu:async x=>{const c=cls(S.ui.id),s=c.eleves.find(y=>y.id===x);if(await ask(`Retirer ${s.prenom} ${s.nom} de la classe ?`,'Retirer')){c.eleves=c.eleves.filter(y=>y.id!==x);refresh()}},
+ impStu:()=>{const r=addList(cls(S.ui.id),parseList($('#imp').value));refresh();toast(plural(r.n,'élève')+' ajouté'+(r.n>1?'s':'')+(r.d?` · ${r.d} déjà présent${r.d>1?'s':''}`:'')+'.')},
+ delEval:async()=>{const e=cur();if(await ask(`Supprimer l’évaluation « ${e.t.nom} » ? Les notes saisies seront perdues.`,'Supprimer')){S.evals=S.evals.filter(x=>x.id!==e.id);A.home()}},
+ csv:()=>{const o=csvEval(cur());dl(o.name,o.txt,'text/csv;charset=utf-8',true)},
+ csvClass:()=>{const c=cls(S.ui.id),E=S.evals.filter(e=>e.classeId===c.id).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+   const rows=[['Nom','Prénom'].concat(E.map(e=>e.t.nom+' '+frDate(e.date)),['Moyenne'])];
+   c.eleves.slice().sort(cmpName).forEach(s=>{const v=E.map(e=>note(e.t,res(e,s.id)).total);rows.push([s.nom,s.prenom].concat(v.map(f2),[f2(mean(v.filter(x=>x!=null)))]))});
+   dl(fname('Synthese '+c.nom)+'.csv',rows.map(r=>r.map(csvq).join(';')).join('\r\n'),'text/csv;charset=utf-8',true)},
+ copyExp:()=>copy(JSON.stringify({classes:S.classes,evals:S.evals,perso:S.perso})),
+ dlExp:()=>dl('Sauvegarde Etoiles EPS '+frDate(today()).replace(/\//g,'-')+'.json',JSON.stringify({classes:S.classes,evals:S.evals,perso:S.perso}),'application/json'),
+ pickJson:()=>{const f=$('#jsonFile');f.value='';f.click()},
+ impAdd:()=>{const t=$('#impj').value.trim();if(!t){toast('Collez une sauvegarde ou choisissez un fichier.');return}importData(t,false)},
+ impRep:async()=>{const t=$('#impj').value.trim();if(!t){toast('Collez une sauvegarde ou choisissez un fichier.');return}if(await ask('Remplacer toutes les données de cet appareil par la sauvegarde ?','Remplacer'))importData(t,true)},
+ edit:x=>{if(S.ui.tab==='synthese'){S.ui.tab='eleves';render()}S.ui.sid=x;save();drawer()},
+ close:()=>{S.ui.sid=null;refresh()},
+ mv:x=>{const e=cur(),L=cls(e.classeId).eleves.slice().sort(cmpName),i=L.findIndex(s=>s.id===S.ui.sid)+ +x;if(L[i]){S.ui.sid=L[i].id;refresh();$('#dr').scrollTop=0}},
+ setV:x=>{const r=res(cur(),S.ui.sid);r.v=+x;r.perf='';refresh()},
+ mres:x=>{const [i,k]=x.split('|'),r=res(cur(),S.ui.sid);r.m[i]=r.m[i]||{pm:0};r.m[i].res=r.m[i].res===k?'':k;refresh()},
+ mpm:x=>{const [i,d]=x.split('|'),r=res(cur(),S.ui.sid);r.m[i]=r.m[i]||{res:'',pm:0};r.m[i].pm=Math.max(0,(r.m[i].pm||0)+ +d);refresh()},
+ ess:x=>{const [i,j]=x.split('|').map(Number),r=res(cur(),S.ui.sid);r.e[i]=r.e[i]===j?null:j;refresh()},
+ itm:x=>{const [i,v]=x.split('|').map(Number),r=res(cur(),S.ui.sid);r.it[i]=r.it[i]===v?null:v;refresh()},
+ cho:x=>{const r=res(cur(),S.ui.sid);r.ch=r.ch===+x?null:+x;refresh()},
+ role:x=>{const [k,v]=x.split('|').map(Number),r=res(cur(),S.ui.sid);r.ro[k]=r.ro[k]===v?null:v;refresh()},
+ aj:x=>{const r=res(cur(),S.ui.sid);r.aj=Math.round(((+r.aj||0)+ +x)*2)/2;refresh()},
+ d2:(x,b)=>{res(cur(),S.ui.sid).d2=b.checked;refresh()},
+ team:()=>{const e=cur(),r=res(e,S.ui.sid);let n=0;cls(e.classeId).eleves.forEach(s=>{if(s.id!==S.ui.sid){const o=res(e,s.id);if(o.eq&&o.eq===r.eq){o.m=clone(r.m);n++}}});refresh();toast(plural(n,'coéquipier')+' mis à jour.')},
+ clearStu:async()=>{if(await ask('Effacer toute la saisie de cet élève pour cette évaluation ?','Effacer')){delete cur().res[S.ui.sid];refresh()}},
+ savePerso:()=>{const t=clone(cur().t);t.id='p'+uid();t.perso=true;S.perso.push(t);save();toast('Modèle enregistré : il apparaîtra dans « Nouvelle évaluation ».')},
+ resetTpl:async()=>{const e=cur(),o=allTpl().find(t=>t.id===e.tplId);if(!o){toast('Barème d’origine introuvable.');return}if(await ask('Revenir au barème d’origine ? Vos réglages de cette évaluation seront perdus (les saisies restent).','Revenir')){e.t=clone(o);delete e.t.perso;refresh()}},
+ applyJson:()=>{const e=cur();let t;try{t=JSON.parse($('#json').value)}catch(err){toast('JSON invalide.');return}
+   if(!t.v||!Array.isArray(t.v.niv)||!t.h||!Array.isArray(t.h.cols)||!Array.isArray(t.g)||t.g.length!==t.v.niv.length||t.g.some(r=>!Array.isArray(r)||r.length!==t.h.cols.length)||!Array.isArray(t.roles)){toast('Structure incohérente : autant de lignes de grille que de niveaux, autant de cases que de colonnes.');return}
+   t.pm=t.pm||[];t.aide=t.aide||[];t.gmax=t.gmax||14;if(t.h.mode==='matchs'){t.h.bonus=t.v.niv.map((_,i)=>(t.h.bonus||[])[i]??(t.h.bonus||[0])[0]??0)}e.t=t;refresh();toast('Barème mis à jour.')}
+};
+function setField(f,el){
+  const e=cur(),val=el.value,num=parseFloat(String(val).replace(',','.')),N=isNaN(num)?0:num;
+  if(!e)return false;
+  if(['perf','n','eq','com'].includes(f)&&S.ui.sid){const r=res(e,S.ui.sid);r[f]=(f==='eq'||f==='com')?val:(val===''?'':num);return f!=='com'}
+  const t=e.t,h=t.h,p=f.split('.');
+  switch(p[0]){
+   case 't':({nom:()=>t.nom=val,ca:()=>t.ca=+val,gmax:()=>t.gmax=num||14,pm:()=>t.pm=lines(val),aide:()=>t.aide=lines(val),vnom:()=>t.v.nom=val,hnom:()=>h.nom=val})[p[1]]();break;
+   case 'g':t.g[+p[1]][+p[2]]=N;break;
+   case 'col':h.cols[+p[2]][p[1]]=p[1]==='min'?N:val;break;
+   case 'row':{const rw=t.v.niv[+p[2]];if(p[1]==='l')rw.l=val;else rw[p[1]]=val===''?undefined:num}break;
+   case 'bonus':h.bonus[+p[1]]=N;break;
+   case 'tier':h.tiers[p[1]][+p[2]][p[3]]=N;break;
+   case 'h':h.nb=Math.max(1,Math.min(12,parseInt(val)||1));break;
+   case 'opt':h.opts[+p[2]][p[1]]=p[1]==='l'?val:N;break;
+   case 'item':h.items[+p[2]][p[1]]=p[1]==='l'?val:Math.round(N);break;
+   case 'role':t.roles[+p[1]].nom=val;break;
+   case 'rl':t.roles[+p[2]].niv[+p[3]][p[1]]=p[1]==='l'?val:N;break;
+  }
+  return false;
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.x,b,ev)});
+document.addEventListener('change',ev=>{const el=ev.target;
+  if(el.id==='csvFile'&&el.files[0]){const f=el.files[0];if(/\.(xlsx?|ods)$/i.test(f.name)){toast('Enregistrez d’abord le tableur au format CSV (Fichier › Enregistrer sous › CSV).');return}const rd=new FileReader();rd.onload=()=>impStart(decodeBuf(rd.result),'Fichier « '+f.name+' »');rd.onerror=()=>toast('Lecture du fichier impossible.');rd.readAsArrayBuffer(f);return}
+  if(el.id==='jsonFile'&&el.files[0]){el.files[0].text().then(t=>{const z=$('#impj');if(z)z.value=t;toast('Fichier chargé : choisissez « Ajouter » ou « Tout remplacer ».')});return}
+  if(impChange(el))return;
+  const f=el.closest('[data-f]');if(!f)return;const again=setField(f.dataset.f,f);save();if(again)render()});
+document.addEventListener('input',ev=>{const f=ev.target.closest('[data-f="com"]');if(f){setField('com',f);save()}if(ev.target.id==='impName'&&imp)imp.name=ev.target.value});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('#md').classList.contains('on'))A.mNo();else if(S.ui.sid)A.close()}if(ev.key==='Enter'&&ev.target.matches('tr[data-a="edit"]'))A.edit(ev.target.dataset.x)});
+
+function seed(){
+  const N=[['MARTIN','Léa'],['BERNARD','Hugo'],['PETIT','Inès'],['DUBOIS','Nathan'],['MOREAU','Chloé'],['LAURENT','Yanis'],['SIMON','Manon'],['MICHEL','Lucas'],['GARCIA','Jade'],['ROUX','Adam'],['FOURNIER','Lina'],['GIRARD','Théo']];
+  const c={id:uid(),nom:'2nde 3 (exemple)',eleves:N.map(([nom,prenom])=>({id:uid(),nom,prenom}))};
+  const e={id:uid(),classeId:c.id,tplId:'basket',t:clone(TPL.find(t=>t.id==='basket')),titre:'Évaluation de fin de cycle',date:today(),res:{},demo:true};
+  const ro=[2,3.5,4,5,6,1.5,4.5,3,4];
+  c.eleves.slice().sort(cmpName).forEach((s,i)=>{if(i>8)return;const r=res(e,s.id);r.eq='Équipe '+(i%3+1);r.v=Math.floor(i/1.5)%6;r.m=[{res:i%2?'D':'V',pm:(i*3)%7},{res:i%3?'V':'D',pm:(i*2)%6}];r.ro=[ro[i]]});
+  S.classes.push(c);S.evals.push(e);S.ui={view:'home'};
+}
+if(!S.classes.length&&!S.evals.length&&!S.seeded){S.seeded=true;seed();save()}
+applyTheme(document.documentElement.getAttribute('data-theme')||'light',false);
+render();
+}
+</script>
+</body>
+</html>
