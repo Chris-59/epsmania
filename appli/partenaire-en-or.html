@@ -305,7 +305,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 4 décembre 2026, 23 h 42 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 10 h 08 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -758,6 +758,7 @@ function fitScores() {
     pk[nom] = a;
   });
   state.partners = pk;
+  state.eleves.forEach(compact);
 }
 $("#btn-start").addEventListener("click", () => {
   readConfig(); readNiveaux();
@@ -1075,6 +1076,13 @@ function openPartnerPop(b) {
   $("#pop-bg").hidden = false;
 }
 function closePop() { $("#pop-bg").hidden = true; popCtx = null; }
+/* les défis notés restent toujours groupés au début de la ligne : pas de trou entre deux défis */
+function compact(nom) {
+  const sc = state.scores[nom], pa = state.partners[nom]; if (!sc || !pa) return;
+  const idx = sc.map((v, i) => i).filter(i => sc[i] > 0), ns = idx.map(i => sc[i]), np = idx.map(i => pa[i] || "");
+  while (ns.length < sc.length) { ns.push(0); np.push(""); }
+  state.scores[nom] = ns; state.partners[nom] = np;
+}
 /* réciprocité : si A réussit avec B, B réussit avec A (même niveau, toujours la première case libre de B) */
 function unmirror(nom, d) {
   const k = state.scores[nom][d], P = state.partners[nom][d];
@@ -1098,7 +1106,7 @@ function refreshRows(names) {
 function popChoose(name) {
   if (!popCtx) return;
   const nom = state.eleves[popCtx.i], d = popCtx.d, k = popCtx.k;
-  const a = unmirror(nom, d);
+  const a = unmirror(nom, d); if (a) compact(a);
   state.scores[nom][d] = k; state.partners[nom][d] = name;
   const b = mirror(nom, d, k, name);
   save(); refreshRows([nom, a, b]); closePop();
@@ -1110,7 +1118,8 @@ $("#pop-clear").addEventListener("click", () => {
   if (!popCtx) return;
   const nom = state.eleves[popCtx.i], d = popCtx.d;
   const a = unmirror(nom, d);
-  state.scores[nom][d] = 0; state.partners[nom][d] = ""; save();
+  state.scores[nom][d] = 0; state.partners[nom][d] = "";
+  compact(nom); if (a) compact(a); save();
   refreshRows([nom, a]); closePop();
 });
 $("#pop-cancel").addEventListener("click", closePop);
