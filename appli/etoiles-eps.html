@@ -71,7 +71,7 @@ textarea{min-height:120px;resize:vertical}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 11 h 21 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 11 h 49 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -154,6 +154,7 @@ table{border-collapse:collapse;width:100%}
 label{display:block;font-size:14px;font-weight:700;margin:8px 0}
 label input,label select,label textarea{margin-top:4px;font-weight:400}
 .mini{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:6px;margin:4px 0}
+.afc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.afc>div{background:var(--gris);border-radius:10px;padding:10px 14px}.afc b{display:block}.afc small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
 .hbar{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
 .hbar .tr{background:var(--gris);border-radius:6px;height:26px;overflow:hidden}
 .hbar .tr i{display:block;height:100%;border-radius:6px;min-width:3px}
@@ -262,7 +263,7 @@ const VB=['Joueur organisateur, en anticipation : anticipe les actions défensiv
  'Joueur passif, peu vigilant, en réaction : se place difficilement en attaque comme en défense, ne lit le jeu que quand la balle arrive sur lui ; nombreuses pertes de balle.'];
 const prof=(P)=>['A','B','C','D','E','F'].map((x,i)=>({l:'Classe '+x,d:P[i>>1]}));
 const TPL=[
-M({id:'relais',nom:'Relais vitesse',ca:1,
+M({id:'relais',nom:'Relais vitesse',ca:1,rec:'zones',
  v:{nom:'Zone de temps (2 × 30 m)',u:'s',niv:rng([['Zone 1 : 8 à 9 s',8,9],['Zone 2 : 9 à 10 s',9,10],['Zone 3 : 10 à 11 s',10,11],['Zone 4 : 11 à 12 s',11,12],['Zone 5 : 12 à 13 s',12,13],['Zone 6 : 13 à 14 s',13,14]])},
  h:{nom:'Relais',mode:'essais',nb:4,opts:[{l:'Cible atteinte ou battue',v:4},{l:'Cible manquée de 0,5 s',v:3},{l:'Manquée de 1 s',v:2},{l:'Manquée de 1,5 s',v:1}],cols:cols([0,4,8,12],['moins de 4','4 à 7','8 à 11','12 à 16'])},
  g:[[5,8,11,14],[3.5,6.5,9.5,12.5],[2,5,8,11],[1,3.5,6.5,9.5],[1,2,5,8],[0.5,1,4,7]],
@@ -276,7 +277,7 @@ M({id:'combine',nom:'Combiné athlétique',ca:1,
  place:'Total des écarts aux plots de performance brute moyenne (course 6 s, lancer, multibond).',
  aide:['Course de 6 s (un plot tous les 1,66 m), lancer de poids 3–4 kg (tous les 20 cm), multibond de 5 foulées (tous les 40 cm)','Perf brute moyenne : course 21 km/h (garçons), 17 km/h (filles) ; lancer 8 m / 6 m ; multibond 9,5 m / 8 m','Perf cible atteinte = 1 plot ; bonus d’enchaînement : épreuves isolées 1 plot, juxtaposées 2, enchaînées 3, combinées 4','8 essais au total pour l’ensemble des concours'],
  roles:[R('Gestion du concours (starter, chronométreur, accesseur, juge)',[1,2,4,6],['Passif, spectateur','Chef commentateur','Technicien appliqué','Technicien communiquant'])]}),
-M({id:'escalade',nom:'Escalade',ca:2,
+M({id:'escalade',nom:'Escalade',ca:2,rec:'cot',
  v:{nom:'Cotation (filles · garçons)',niv:lab(['Filles 5C · Garçons 6A','Filles 5B · Garçons 5C','Filles 5A · Garçons 5B','Filles 4C · Garçons 5A','Filles 4B · Garçons 4C'])},
  h:{nom:'Étoiles',mode:'nombre',cols:cols([1,2,3,4,5],['1 voie','2 voies','3 voies','4 voies','5 voies'],['1 étoile','2 étoiles','3 étoiles','4 étoiles','5 étoiles'])},
  g:[[7,8.5,10,11.5,14],[5,6.5,8,9.5,12],[4,5.5,7,8.5,10],[3,4.5,6,7,9],[1,2.5,4,5.5,7]],
@@ -336,21 +337,21 @@ M({id:'savate',nom:'Savate boxe française',ca:4,
  pm:['Touche bonifiée (toucher sans être touché, ou esquiver puis toucher)'],
  aide:['2 assauts par tireur, de 3 reprises de 1 min 30 (1 min de repos)','Bonus : 10 touches bonifiées (seuil adaptable) ; les touches bonifiées comptent double dans la reprise choisie avant l’assaut','La ressource écrit « Insuffisant : 2 gants » ; 3 gants est rattaché ici à l’insuffisant'],
  roles:[R('Arbitre / juge / partenaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Subit','Cadre','Maîtrise','Dirige'])]}),
-M({id:'step',nom:'Step (fréquence cardiaque cible)',ca:5,
+M({id:'step',nom:'Step (fréquence cardiaque cible)',ca:5,lyc:true,
  v:{nom:'Séries à la FC cible',niv:lab(['FC cible atteinte 4 séries sur 4','3 séries sur 4','2 séries sur 4','1 série sur 4'])},
  h:{nom:'Steps',mode:'items',items:[{l:'Continuité',min:1,max:4},{l:'Rythme',min:1,max:4},{l:'Modification, complexification',min:1,max:4},{l:'Qualité d’exécution (tonicité, amplitude, sécurité)',min:1,max:4}],cols:cols([0,5,9,13],['moins de 5','5 à 8','9 à 12','13 à 16'])},
  g:[[3,8,11,14],[2,6,9,12],[1,4,7,10],[0,2,5,8]],
  place:'FC cible = FC repos + (FC de réserve × % d’intensité) ; tolérance de ± 10 pulsations/min.',
  aide:['Low step : endurance fondamentale, 4 × 4 min (récupération 2 min), tempo 135–140 BPM, intensité 50 à 65 %','Body step : puissance aérobie, 6 × 2 min (récupération 2 min), tempo 140–145 BPM, intensité > 85 %','Protocole non respecté (bloc absent ou non modifié) : 4 steps au plus'],
  roles:[R('Carnet : concevoir',[0,1,2,3],['Carnet non rendu','Carnet incomplet, séances manquantes','Paramètres non explicités','Carnet complet']),R('Analyser (le jour de l’épreuve)',[0,1,2,3],['Pas d’analyse des ressentis','Ressentis cités','Justification sur 3 éléments','Justification sur 4 éléments, ressentis élaborés'])]}),
-M({id:'step1',nom:'Step (thèmes d’entraînement)',ca:5,
+M({id:'step1',nom:'Step (thèmes d’entraînement)',ca:5,lyc:true,
  v:{nom:'FC en fin d’épreuve',niv:lab(['Dans la fourchette cible','Proche de la fourchette (± 5 puls/min)','Éloignée de la fourchette','Hors fourchette toute l’épreuve'])},
  h:{nom:'Steps',mode:'items',items:[{l:'Sécurité',min:1,max:4},{l:'Rythme',min:1,max:4},{l:'Tonicité, amplitude',min:1,max:4},{l:'Complexification',min:1,max:4},{l:'Continuité',min:1,max:4}],cols:cols([0,7,11,16],['moins de 7','7 à 10','11 à 15','16 à 20'])},
  g:[[5,8,11,14],[3,6,9,12],[1,4,7,10],[1,2,5,8]],
  place:'Thème 1 : puissance aérobie, 4 séries de 4 min ; thème 2 : capacité aérobie, 3 × 8 min ; thème 3 : endurance fondamentale, 2 × 14 min (tempo 135–145 BPM).',
  aide:['La ressource écrit « Fragile : entre 6 et 10 steps » après « Insuffisant : moins de 7 » ; le fragile commence ici à 7','Le carnet (6 points) n’a pas de points par niveau dans la ressource : 0 à 3 par composante, modifiable'],
  roles:[R('Carnet : concevoir',[0,1,2,3],['Thème annoncé uniquement','Thème juste ou argumentation aléatoire','Thème adapté, peu argumenté','Thème adapté et bien argumenté']),R('Carnet : analyser',[0,1,2,3],['Pas de régulation, choix incohérents','Paramètres cohérents, bilan peu développé','Régulations ponctuelles, bilans complets','Régulations régulières et cohérentes'])]}),
-M({id:'muscu',nom:'Musculation (2nde)',ca:5,gmax:16,
+M({id:'muscu',nom:'Musculation (2nde)',ca:5,lyc:true,gmax:16,
  v:{nom:'Poids (réalisation)',u:'poids',niv:rng([['26 à 30 poids',26,999],['21 à 25 poids',21,26],['16 à 20 poids',16,21],['11 à 15 poids',11,16],['6 à 10 poids',6,11],['0 à 5 poids',0,6]])},
  h:{nom:'Haltères',mode:'items',items:[{l:'Connaissances',min:0,max:2},{l:'Tenue du cahier',min:0,max:2},{l:'Conception',min:0,max:2},{l:'Analyse',min:0,max:2},{l:'Adaptation, personnalisation',min:0,max:2}],cols:cols([0,3,6,9],['1 à 2','3 à 5','6 à 8','9 à 10'])},
  g:[[12.5,14,15,16],[10,11.5,12.5,14],[8,9,10,11.5],[6,7,8,9],[3.5,4.5,6,7],[1,2,3.5,4.5]],
@@ -366,6 +367,41 @@ M({id:'modele',nom:'Autre APSA (modèle général)',ca:0,
  roles:[R('Rôle 1',[1,2,3,4]),R('Rôle 2',[0.5,1,1.5,2])]})
 ];
 
+const SC=['Joueur organisateur, impliqué dans l’organisation collective. En attaque : crée le danger par de bons choix et des changements de rythme, conserve la balle sous pression ; sans balle, propose des solutions près et loin du porteur. En défense : presse le porteur et les non-porteurs, récupère des balles, relance vite.',
+ 'Joueur impliqué et lucide, engagement maîtrisé. En attaque : fait progresser la balle par des choix simples, trouve des tirs ou des passes en position favorable ; sans balle, se démarque et occupe la largeur. En défense : gêne le porteur sans faute, couvre une ligne de passe.',
+ 'Joueur passif, peu vigilant, centré sur la balle. Porteur : se débarrasse vite de la balle ou la garde trop ; sans balle : suit de loin ou colle trop près. En défense : maîtrise mal le non-contact (déséquilibres, fautes).'];
+const ADP='Points manière proposés à titre d’exemple : à adapter aux objets d’enseignement de la séquence (ils peuvent aussi être choisis par les élèves)';
+const coSport=(id,nom,pm)=>M({id,nom,ca:4,adapt:'Basket-ball',v:{nom:'Classe de joueur',niv:prof(SC)},
+ h:{nom:'Étoiles',mode:'matchs',nb:2,bonus:5,tiers:{V:[{c:'b',v:8},{c:3,v:7},{c:2,v:6},{c:0,v:5}],D:[{c:'b',v:4},{c:3,v:3},{c:1,v:2},{c:0,v:1}]},cols:cols([0,4,8,12],['0 à 3','4 à 7','8 à 11','12 à 16'])},
+ g:[[11,12,13,14],[9,10,11,12],[7,8,9,10],[5,6,7,8],[3,4,5,6],[1,2,3,4]],
+ place:'Équipes homogènes entre elles : dans chaque équipe, les joueurs se classent de A (le plus efficace) à F, et chacun s’oppose à son homologue de niveau.',
+ pm,aide:['Structure reprise du basket-ball, que la ressource de Dijon dit adaptable au football, au rugby, au hockey, au handball et à l’ultimate',ADP,'Poules de 3 équipes : 2 matchs joués, 1 match observé (arbitrage, table de marque)'],
+ roles:[R('OTM / arbitre',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Non fiable, beaucoup d’erreurs','Hésitant','Fiable, se corrige vite','Efficace, patron du terrain'])]});
+TPL.splice(TPL.findIndex(t=>t.id==='step'),0,
+ coSport('hand','Handball',['Contre-attaque collective menant à un surnombre','Tir en position favorable, à son initiative','Récupération de balle (interception, dissuasion)']),
+ coSport('foot','Football',['Contre-attaque collective menant à un surnombre','Tir cadré, à son initiative','Récupération de balle (interception, tacle propre)']),
+ coSport('ultimate','Ultimate',['Point marqué en contre-attaque (peu de passes après la récupération)','Passe réussie dans la course du receveur, vers l’espace libre','Interception ou block']),
+ M({id:'tt',nom:'Tennis de table',ca:4,adapt:'Badminton',v:{nom:'Poule',niv:lab(['Poule 1 (la plus forte)','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6','Poule 7'])},
+  h:{nom:'Balles',mode:'matchs',nb:3,bonus:5,tiers:{V:[{c:'b',v:4},{c:0,v:3}],D:[{c:'b',v:2},{c:3,v:1.5},{c:0,v:1}]},cols:cols([0,3,6,10],['0 à 2','3 à 5','6 à 9','10 à 12'])},
+  g:[[6,9,12,14],[5,8,10,12],[4.5,7,8,10],[4,6,7,9],[3,5,6,8],[2,4,5,7.5],[1,3,4,7]],
+  place:'Poules homogènes de 4 joueurs, de la poule 1 (la plus performante) à la poule 7 ; variante : situer l’élève par son classement dans sa poule.',
+  pm:['Point gagné en accélérant la balle (attaque)','Point gagné par un placement (angle, longueur)','Point gagné sur le service ou la remise','Point choisi par l’élève'],
+  aide:['Structure reprise du badminton, que la ressource de Dijon dit adaptable aux APSA de duel',ADP,'Matchs en 11 points ; chaque joueur rencontre les 3 autres joueurs de sa poule'],
+  roles:[R('Arbitre / secrétaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Peu concentré, fiche erronée','Concentration intermittente','Concentré, fiche sans erreur','Annonce chaque point et chaque point manière'])]}),
+ M({id:'cirque',nom:'Arts du cirque',ca:3,adapt:'Danse',v:{nom:'Coups de chapeau',u:'coups de chapeau',niv:rng([['8 coups de chapeau',8,999],['7 coups de chapeau',7,8],['6 coups de chapeau',6,7],['5 coups de chapeau',5,6],['4 coups de chapeau',4,5],['3 coups de chapeau',3,4],['2 coups de chapeau',0,3]])},
+  h:{nom:'Claps',mode:'items',items:[{l:'Traitement du propos, univers',min:1,max:4},{l:'Fluidité',min:1,max:4},{l:'Éléments de composition',min:1,max:4}],cols:cols([0,4,7,10],['moins de 4','4 à 6','7 à 9','10 à 12'])},
+  g:[[5,8,11,14],[3.5,6.5,9.5,12.5],[2.5,5,8,11],[2,3.5,6.5,9.5],[1.5,2,5,8],[1,1.5,4,7.5],[0.5,1,3,7]],
+  place:'Coups de chapeau : 2 items notés de 1 à 4, engagement moteur (maîtrise des techniques de cirque) et engagement émotionnel.',
+  aide:['Structure reprise de la danse, que la ressource de Dijon dit adaptable aux arts du cirque','Étoiles de composition à définir pour le cirque (entrée et sortie lisibles, procédés de composition, relations entre artistes, effet de surprise…)'],
+  roles:[R('Spectateur : observation et conseil',[1,2,3,4],['Repère quelques éléments, conseille sur 1 composante','Conseille sur 2 composantes','Conseille sur 3 composantes','Conseille sur 4 composantes']),R('Spectateur : appréciation',[0,1,1.5,2],['Binaire','Partielle','Argumentée','Argumentée et personnalisée'])]})
+);
+const AFC={1:{m:['Gérer son effort, faire des choix pour réaliser la meilleure performance dans au moins deux familles athlétiques et/ou au moins de deux styles de nages','Planifier et réaliser une épreuve combinée'],r:['Aider ses camarades et assumer différents rôles sociaux'],a:['S’engager dans un programme de préparation individuel ou collectif','S’échauffer avant un effort']},
+ 2:{m:['Réussir un déplacement planifié dans un milieu naturel aménagé ou artificiellement recréé plus ou moins connu','Gérer ses ressources pour réaliser en totalité un parcours sécurisé'],r:['Assurer la sécurité de son camarade','Respecter et faire respecter les règles de sécurité'],a:[]},
+ 3:{m:['Mobiliser les capacités expressives du corps pour imaginer composer et interpréter une séquence artistique ou acrobatique','Participer activement au sein d’un groupe, à l’élaboration et à la formalisation d’un projet artistique'],r:['Apprécier des prestations en utilisant différents supports d’observation et d’analyse'],a:[]},
+ 4:{pre:'En situation d’opposition réelle et équilibrée',m:['Réaliser des actions décisives en situation favorable afin de faire basculer le rapport de force en sa faveur ou en faveur de son équipe','Adapter son engagement moteur en fonction de son état physique et du rapport de force'],r:['Être solidaire de ses partenaires et respectueux de son (ses) adversaire(s) et de l’arbitre','Observer et co-arbitrer','Accepter le résultat de la rencontre et savoir l’analyser avec objectivité'],a:[]}};
+const CAN={1:'Produire une performance optimale, mesurable à une échéance donnée',2:'Adapter ses déplacements à des environnements variés',3:'S’exprimer devant les autres par une prestation artistique et/ou acrobatique',4:'Conduire et maîtriser un affrontement collectif ou interindividuel'};
+const LVM=['Maîtrise insuffisante','Maîtrise fragile','Maîtrise satisfaisante','Très bonne maîtrise'];
+const COT=['3A','3B','3C','4A','4B','4C','5A','5B','5C','6A','6B','6C','7A'];
 let S={classes:[],evals:[],perso:[],ui:{view:'home'}};
 try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.classes)S=x}catch(e){}
 S.ui=S.ui||{view:'home'};S.perso=S.perso||[];S.ui.sid=null;
@@ -380,6 +416,15 @@ const scCol=(t,c)=>'s'+Math.round(c/Math.max(1,t.h.cols.length-1)*4);
 const rolesMax=t=>t.roles.reduce((a,r)=>a+Math.max(...r.niv.map(n=>n.b)),0);
 const allTpl=()=>TPL.concat(S.perso);
 const caTxt=t=>t.ca?'CA'+t.ca:'Toutes APSA';
+const isCol=e=>e&&e.niv==='college';
+const tplFor=niv=>allTpl().filter(t=>niv!=='college'||!t.lyc);
+const lvl4=(t,c)=>c==null?null:Math.round(c/Math.max(1,t.h.cols.length-1)*3);
+const roleLvl=(t,r)=>{const js=t.roles.map((ro,k)=>lvOf(ro,r.ro[k])).filter(j=>j>=0);return js.length?Math.round(js.reduce((a,b)=>a+b,0)/js.length):null};
+function tplOptions(niv,sel){return [1,2,3,4,5,0].map(ca=>{const L=tplFor(niv).filter(t=>t.ca==ca);return L.length?`<optgroup label="${ca?'Champ d’apprentissage '+ca:'Toutes APSA'}">${L.map(t=>`<option value="${esc(t.id)}" ${t.id===sel?'selected':''}>${esc(t.nom)}${t.adapt?' (sur le modèle : '+esc(t.adapt)+')':''}${t.perso?' (modèle perso)':''}</option>`).join('')}</optgroup>`:''}).join('')}
+function afcCard(e){const t=e.t,A=AFC[t.ca];if(!isCol(e)||!A)return '';
+  const col=(ti,sub,L)=>`<div><b>${ti}</b><small>${sub}</small><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  return `<div class="card wide"><h3>Attendus de fin de cycle 4 · CA${t.ca} : ${esc(CAN[t.ca])}</h3>${A.pre?`<p class="hint">${esc(A.pre)} :</p>`:''}<div class="afc">${col('Grille sur '+fmt(t.gmax)+' (motricité)','Repère socle proposé : domaine 1',A.m)}${col('Rôles sur '+fmt(rolesMax(t)),'Repère socle proposé : domaine 3',A.r)}${A.a.length?col('Autres attendus du champ','Selon le projet (domaines 2 et 4)',A.a):''}</div>
+  <p class="hint">Programme d’EPS du cycle 4 en vigueur (2015, consolidé en 2020). Au brevet, depuis la session 2026, le contrôle continu repose sur les moyennes annuelles de 3e : la note sur 20 suffit, le positionnement par attendu sert le suivi des élèves.</p></div>`}
 
 function res(e,sid){return e.res[sid]||(e.res[sid]={v:null,perf:'',m:[],e:[],it:[],n:'',ch:null,ro:[],aj:0,com:'',eq:'',d2:false})}
 function seuil(t,ri){const b=t.h.bonus||[];return b[ri??0]??b[0]??0}
@@ -413,7 +458,7 @@ function vHome(){
   const L=S.evals.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const demo=S.evals.some(e=>e.demo);
   return `<section class="band head wrapmax"><div><h1>Évaluer en étoiles</h1><p class="lead">La performance (verticalité) croisée avec les compétences (horizontalité) donne une note sur 14. Les 6 points restants vont aux rôles sociaux. Les points manière déclenchent un bonus, différencié selon le niveau de l’élève.</p></div>
-  <div class="acts"><button class="btn pri" data-a="newEval">Nouvelle évaluation</button><button class="btn blu" data-a="impOpen">Importer un fichier CSV</button><button class="btn" data-a="newClass">Nouvelle classe</button></div></section>
+  <div class="acts" style="flex-direction:column;align-items:flex-end"><div class="seg" role="group" aria-label="Niveau d’enseignement">${[['lycee','Lycée'],['college','Collège (cycle 4)']].map(([k,l])=>`<button class="${(S.niv||'lycee')===k?'on':''}" data-a="niv" data-x="${k}">${l}</button>`).join('')}</div><div class="acts"><button class="btn pri" data-a="newEval">Nouvelle évaluation</button><button class="btn blu" data-a="impOpen">Importer un fichier CSV</button><button class="btn" data-a="newClass">Nouvelle classe</button></div></div></section>
   <section class="band grid2 wrapmax"><div><h2>Évaluations</h2>${L.length?L.map(cardEval).join(''):'<p class="empty">Aucune évaluation pour l’instant. Créez ou importez une classe, puis une évaluation dans l’une des 12 APSA proposées.</p>'}${demo?'<p class="hint">La classe « 2nde 3 (exemple) » sert à découvrir l’outil. <button class="link" data-a="delDemo">Supprimer l’exemple</button></p>':''}</div>
   <div><h2>Classes</h2>${S.classes.length?S.classes.map(c=>`<button class="row-btn" data-a="openClass" data-x="${c.id}"><b>${esc(c.nom)}</b><span>${plural(c.eleves.length,'élève')} · ${plural(S.evals.filter(e=>e.classeId===c.id).length,'évaluation')}</span></button>`).join(''):'<p class="empty">Aucune classe. Importez un fichier CSV ou collez une liste.</p>'}
   <h2 style="margin-top:18px">En trois gestes</h2><div class="howto"><div><b>1. Classe</b>Importez le CSV de Pronote, de l’ENT ou d’un tableur, ou collez la liste.</div><div><b>2. APSA</b>Choisissez un barème ; tout reste modifiable.</div><div><b>3. Saisie</b>Niveau, matchs, points manière, rôles : la note se calcule seule, la synthèse aussi.</div></div></div></section>`;
@@ -421,7 +466,7 @@ function vHome(){
 function cardEval(e){
   const c=cls(e.classeId),st=stats(e),n=e.t.h.cols.length,cnt=Array(n).fill(0);
   st.ns.forEach(x=>{if(x.col!=null)cnt[x.col]++});const tot=cnt.reduce((a,b)=>a+b,0)||1;
-  return `<button class="evc" data-a="openEval" data-x="${e.id}"><div><h3>${esc(e.t.nom)} <span class="chip">${caTxt(e.t)}</span> ${e.demo?'<span class="chip">Exemple</span>':''}</h3><p>${esc(c?c.nom:'Classe supprimée')} · ${frDate(e.date)} · ${st.ok.length}/${st.L.length} notés</p></div>
+  return `<button class="evc" data-a="openEval" data-x="${e.id}"><div><h3>${esc(e.t.nom)} <span class="chip">${caTxt(e.t)}</span> <span class="chip">${isCol(e)?'Collège':'Lycée'}</span> ${e.demo?'<span class="chip">Exemple</span>':''}</h3><p>${esc(c?c.nom:'Classe supprimée')} · ${frDate(e.date)} · ${st.ok.length}/${st.L.length} notés</p></div>
   <span class="note ${sc(st.moy,20)}">${fmt(st.moy)}</span><div class="dist">${cnt.map((k,i)=>`<i class="${scCol(e.t,i)}" style="width:${k/tot*100}%"></i>`).join('')}</div></button>`;
 }
 function classSynth(c){
@@ -448,7 +493,7 @@ function vClass(c){
 function vEval(e){
   const c=cls(e.classeId),t=e.t,st=stats(e),tab=S.ui.tab||'eleves';
   const body={eleves:tEleves,grille:tGrille,synthese:tSynth,reglages:tReglages}[tab]||tEleves;
-  return `<section class="band head wrapmax"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › <button class="link" data-a="openClass" data-x="${e.classeId}">${esc(c?c.nom:'Classe supprimée')}</button></p><h1>${esc(t.nom)} <span class="ca">${caTxt(t)}</span></h1><p class="lead">${esc(e.titre||'Évaluation')} · ${frDate(e.date)}</p></div>
+  return `<section class="band head wrapmax"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › <button class="link" data-a="openClass" data-x="${e.classeId}">${esc(c?c.nom:'Classe supprimée')}</button></p><h1>${esc(t.nom)} <span class="ca">${caTxt(t)}</span> <span class="ca" style="background:var(--rouille)">${isCol(e)?'Collège':'Lycée'}</span></h1><p class="lead">${esc(e.titre||'Évaluation')} · ${frDate(e.date)}</p></div>
   <div class="kpis"><div><b>${st.ok.length}/${st.L.length}</b><span>élèves notés</span></div><div><b>${fmt(st.moy)}</b><span>moyenne sur 20</span></div><div><b>${fmt(t.gmax)} + ${fmt(rolesMax(t))}</b><span>grille + rôles</span></div></div></section>
   <nav class="tabs band wrapmax">${[['eleves','Élèves'],['grille','Grille à projeter'],['synthese','Synthèse'],['reglages','Réglages de l’APSA']].map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-a="tab" data-x="${k}">${l}</button>`).join('')}</nav>
   <section class="band wrapmax">${body(e,st)}</section>`;
@@ -476,11 +521,12 @@ function tGrille(e,st){
     simTxt=`<div class="sim"><b>Je me situe : ${esc(t.v.niv[r].l)} · ${esc(h.cols[c].l)} → ${fmt(v)} / ${fmt(t.gmax)}</b>${c<h.cols.length-1?`<p class="hint">Avec ${h.mode==='choix'?'le '+esc(h.cols[c+1].l.toLowerCase()):fmt(h.cols[c+1].min)+' '+esc(h.nom.toLowerCase())} : ${fmt(t.g[r][c+1])} / ${fmt(t.gmax)}.</p>`:''}${r>0?`<p class="hint">En progressant d’un niveau de performance (${esc(t.v.niv[r-1].l)}) : ${fmt(t.g[r-1][c])} / ${fmt(t.gmax)}.</p>`:''}</div>`}
   const bon=h.mode==='matchs'?h.bonus:null,same=bon&&bon.every(x=>x===bon[0]);
   return `<div class="bar"><label class="chk"><input type="checkbox" data-a="place" ${place?'checked':''}> Placer les élèves sur la grille</label><button class="btn" data-a="print">Imprimer ou PDF</button><span class="hint">Touchez une case pour voir ce qu’elle rapporte et ce qu’il faut pour progresser.</span></div>
-  <h2>${esc(t.nom)} : note sur ${fmt(t.gmax)}</h2>
+  <h2>${esc(t.nom)} : note sur ${fmt(t.gmax)} <small class="mute" style="font-size:15px">${isCol(e)?'attendus moteurs du cycle 4':'AFL1 et AFL2'}</small></h2>
   <div class="scroll"><table class="gt"><thead><tr><th class="corner">${esc(t.v.nom)} ↓<br>${esc(h.nom)} →</th>${h.cols.map(c=>`<th>${esc(c.l)}<small>${esc(c.d)}${c.d&&h.mode!=='choix'?' '+esc(h.nom.toLowerCase()):''}</small></th>`).join('')}</tr></thead>
   <tbody>${t.v.niv.map((rw,r)=>`<tr><th class="rh">${esc(rw.l)}</th>${h.cols.map((_,c)=>{const v=t.g[r][c],k=r+'|'+c;return `<td class="${sc(v,t.gmax)} ${S.ui.sim===k?'sel':''}" data-a="sim" data-x="${k}"><b>${fmt(v)}</b>${place&&pos[k]?`<span class="who">${pos[k].map(esc).join(', ')}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
   ${simTxt}
   <div class="cards">
+  ${afcCard(e)}
   ${placeCard(t)}
   <div class="card"><h3>Gagner des ${esc(h.nom.toLowerCase())}</h3>
   ${h.mode==='matchs'?`<table class="rt"><thead><tr><th>Résultat</th><th>Condition</th><th>${esc(h.nom)}</th></tr></thead><tbody>${['V','D'].map(k=>h.tiers[k].map((x,i)=>`<tr>${i===0?`<th rowspan="${h.tiers[k].length}">${k==='V'?'Victoire':'Défaite'}</th>`:''}<td>${tierTxt(x)}</td><td><b>${fmt(x.v)}</b></td></tr>`).join('')).join('')}</tbody></table><p class="hint">${h.nb} matchs · ${esc(h.nom.toLowerCase())} additionnés</p>`
@@ -506,17 +552,20 @@ function tSynth(e,st){
   const miss=rows.filter(x=>x.n.total==null);
   const rk=rows.filter(x=>x.n.total!=null).sort((a,b)=>b.n.total-a.n.total).concat(miss);
   const mx=a=>Math.max(1,...a.map(x=>x[1]));
+  const col=isCol(e),pm4=LVM.map((l,i)=>[l,st.ns.filter(n=>lvl4(t,n.col)===i).length,'s'+[0,1,3,4][i]]),pr4=LVM.map((l,i)=>[l,rows.filter(x=>roleLvl(t,x.r)===i).length,'s'+[0,1,3,4][i]]);
   return `<div class="bar"><button class="btn pri" data-a="print">Imprimer ou PDF</button><button class="btn" data-a="csv">Exporter les notes (CSV)</button><span class="hint">L’impression ne garde que la synthèse, en mode clair.</span></div>
   <div class="ptitle"><h1>${esc(t.nom)} · ${esc(c?c.nom:'')}</h1><p>${esc(e.titre||'')} · ${frDate(e.date)}</p></div>
   <div class="kpis"><div><b>${fmt(st.moy)}</b><span>moyenne /20</span></div><div><b>${fmt(median(T))}</b><span>médiane</span></div><div><b>${T.length?fmt(Math.min(...T))+' – '+fmt(Math.max(...T)):'–'}</b><span>note mini – maxi</span></div><div><b>${fmt(mean(st.ok.map(n=>n.grille)))} / ${fmt(t.gmax)}</b><span>grille (motricité)</span></div><div><b>${fmt(mean(st.ok.map(n=>n.roles)))} / ${fmt(rolesMax(t))}</b><span>rôles sociaux</span></div><div><b>${st.ok.length}/${st.L.length}</b><span>élèves notés</span></div></div>
   <div class="cards">
+  ${col?`<div class="card"><h3>Attendus moteurs : positionnement</h3>${hbars(pm4,mx(pm4))}<p class="hint">D’après le niveau de compétence (colonne de la grille).</p></div><div class="card"><h3>Attendus liés aux rôles : positionnement</h3>${hbars(pr4,mx(pr4))}<p class="hint">D’après les niveaux choisis dans les rôles.</p></div>`:''}
   <div class="card"><h3>Répartition des notes</h3>${hbars(bands,mx(bands))}<p class="hint">Borne basse incluse.</p></div>
   <div class="card"><h3>${esc(t.h.nom)} : niveaux de compétence</h3>${hbars(cc,mx(cc))}</div>
   <div class="card"><h3>${esc(t.v.nom)}</h3>${hbars(rr,mx(rr))}</div>
   ${EQ.length?`<div class="card"><h3>Moyenne par équipe</h3>${EQ.map(q=>{const m=mean(eqs[q]);return `<div class="hbar"><span>${esc(q)} <small class="mute">(${eqs[q].length})</small></span><div class="tr"><i class="${sc(m,20)}" style="width:${m/20*100}%"></i></div><b>${fmt(m)}</b></div>`}).join('')}</div>`:''}
   <div class="card"><h3>À compléter</h3>${miss.length?`<ul>${miss.map(x=>`<li><button class="link" data-a="edit" data-x="${x.s.id}">${esc(x.s.prenom)} ${esc(x.s.nom)}</button> : ${[x.n.ri==null?esc(t.v.nom.toLowerCase()):'',x.n.col==null?esc(t.h.nom.toLowerCase()):''].filter(Boolean).join(' et ')}</li>`).join('')}</ul>`:'<p>Tous les élèves ont une note.</p>'}</div>
-  <div class="card wide"><h3>Classement</h3><div class="scroll"><table class="list stack"><thead><tr><th class="num">Rang</th><th>Élève</th><th>Équipe</th><th>${esc(t.v.nom)}</th><th>${esc(t.h.nom)}</th><th class="num">Grille</th><th class="num">Rôles</th><th class="num">Note /20</th><th>Commentaire</th></tr></thead><tbody>
-  ${rk.map((x,i)=>`<tr><td class="num">${x.n.total!=null?i+1:'–'}</td><td><b>${esc(x.s.nom)}</b> ${esc(x.s.prenom)}</td><td>${esc(x.r.eq)}</td><td>${x.n.ri!=null?esc(t.v.niv[x.n.ri].l):'–'}</td><td>${x.n.col!=null?(x.n.tot!=null?'★ '+fmt(x.n.tot)+' · ':'')+esc(t.h.cols[x.n.col].l):'–'}</td><td class="num">${fmt(x.n.grille)}</td><td class="num">${fmt(x.n.roles)}</td><td class="num"><span class="note ${sc(x.n.total,20)}">${fmt(x.n.total)}</span></td><td>${esc(x.r.com)}</td></tr>`).join('')}</tbody></table></div></div>
+  ${afcCard(e)}
+  <div class="card wide"><h3>Classement</h3><div class="scroll"><table class="list stack"><thead><tr><th class="num">Rang</th><th>Élève</th><th>Équipe</th><th>${esc(t.v.nom)}</th><th>${esc(t.h.nom)}</th><th class="num">Grille</th><th class="num">Rôles</th><th class="num">Note /20</th>${col?'<th>Attendus moteurs</th><th>Attendus rôles</th>':''}<th>Commentaire</th></tr></thead><tbody>
+  ${rk.map((x,i)=>`<tr><td class="num">${x.n.total!=null?i+1:'–'}</td><td><b>${esc(x.s.nom)}</b> ${esc(x.s.prenom)}</td><td>${esc(x.r.eq)}</td><td>${x.n.ri!=null?esc(t.v.niv[x.n.ri].l):'–'}</td><td>${x.n.col!=null?(x.n.tot!=null?'★ '+fmt(x.n.tot)+' · ':'')+esc(t.h.cols[x.n.col].l):'–'}</td><td class="num">${fmt(x.n.grille)}</td><td class="num">${fmt(x.n.roles)}</td><td class="num"><span class="note ${sc(x.n.total,20)}">${fmt(x.n.total)}</span></td>${col?`<td>${x.n.col!=null?LVM[lvl4(t,x.n.col)]:'–'}</td><td>${roleLvl(t,x.r)!=null?LVM[roleLvl(t,x.r)]:'–'}</td>`:''}<td>${esc(x.r.com)}</td></tr>`).join('')}</tbody></table></div></div>
   </div>`;
 }
 function inp(f,v,type){return `<input ${type?'type="'+type+'" step="any" inputmode="decimal"':''} data-f="${f}" value="${esc(v??'')}">`}
@@ -534,6 +583,8 @@ function tReglages(e){
   ${h.mode==='essais'?`<div class="card"><h3>Résultats d’un essai</h3>${h.opts.map((o,i)=>`<div class="mini">${inp('opt.l.'+i,o.l)}${inp('opt.v.'+i,o.v,'number')}<span></span></div>`).join('')}</div>`:''}
   ${h.mode==='items'?`<div class="card"><h3>Critères (min, max)</h3>${h.items.map((o,i)=>`<div class="mini">${inp('item.l.'+i,o.l)}${inp('item.min.'+i,o.min,'number')}${inp('item.max.'+i,o.max,'number')}</div>`).join('')}</div>`:''}
   <div class="card"><h3>Rôles (${fmt(rolesMax(t))} points)</h3>${t.roles.map((ro,k)=>`<label>Rôle ${k+1} ${inp('role.'+k,ro.nom)}</label>${ro.niv.map((n,j)=>`<div class="mini">${inp('rl.l.'+k+'.'+j,n.l)}${inp('rl.a.'+k+'.'+j,n.a,'number')}${inp('rl.b.'+k+'.'+j,n.b,'number')}</div>`).join('')}`).join('')}<p class="hint">Pour chaque niveau : descripteur, points minimum et maximum.</p></div>
+  ${t.rec==='zones'?`<div class="card"><h3>Recaler les zones sur la classe</h3><p class="hint">Les zones de la ressource (8 à 14 s) sont calibrées pour le lycée. Recalez-les sur les performances de votre classe ; les notes de la grille ne changent pas.</p><div class="mini"><label>Début de la zone 1 (s)<input id="rzA" type="number" step="0.1" value="${esc(t.v.niv[0].min)}"></label><label>Largeur d’une zone (s)<input id="rzW" type="number" step="0.1" value="${esc(fmt(t.v.niv[0].max-t.v.niv[0].min)).replace(',','.')}"></label><span></span></div><div class="acts"><button class="btn" data-a="recProp">Proposer d’après les performances saisies</button><button class="btn pri" data-a="recZones">Appliquer</button></div></div>`:''}
+  ${t.rec==='cot'?`<div class="card"><h3>Recaler les cotations sur la classe</h3><p class="hint">Les cotations de la ressource (de 4B à 6A) visent le lycée. Décalez toutes les lignes d’un cran ; les notes de la grille ne changent pas.</p><div class="acts"><button class="btn" data-a="recCot" data-x="-1">Un cran plus facile</button><button class="btn" data-a="recCot" data-x="1">Un cran plus difficile</button></div></div>`:''}
   <div class="card"><h3>Modèles</h3><div class="acts"><button class="btn pri" data-a="savePerso">Enregistrer comme modèle</button><button class="btn" data-a="resetTpl">Revenir au barème d’origine</button></div>
   <details style="margin-top:12px"><summary>Édition avancée (ajouter des lignes, des colonnes, des rôles)</summary><textarea id="json" style="min-height:220px;font-family:monospace;font-size:13px">${esc(JSON.stringify(t,null,1))}</textarea><button class="btn" data-a="applyJson" style="margin-top:8px">Appliquer</button></details></div>
   </div>`;
@@ -550,7 +601,8 @@ function vAbout(){
   <div class="card"><h3>Des étoiles plutôt que des points</h3><p>Performance et compétences se comptent en étoiles, paniers, filets, volants, gants, claps, steps… selon le champ d’apprentissage. On évite ainsi la confusion avec la note et l’on reste dans une logique de compétences.</p></div>
   <div class="card"><h3>Points manière et bonus</h3><p>Les points manière récompensent la façon de répondre au projet de jeu ou d’action. Un nombre attendu de points manière déclenche un bonus, dont le seuil peut varier selon le niveau de l’élève dans la classe.</p></div>
   <div class="card"><h3>14 + 6</h3><p>Le croisement AFL1 et AFL2, au service de la motricité, est noté sur 14. Les 6 points restants vont aux rôles sociaux (arbitre, juge, coach, assureur, observateur…). En musculation, la ressource propose 16 + 4.</p></div>
-  <div class="card wide"><h3>Sources et usage</h3><ul><li>Principe des points manière : travaux de l’académie de Nancy-Metz, recontextualisés par l’académie de Dijon (décembre 2024) : <a href="https://eps.wp.ac-dijon.fr/2024/12/24/ressources-pour-une-evaluation-formative-et-sommative-explicite/" target="_blank" rel="noopener">ressources pour une évaluation formative et sommative explicite</a>.</li><li>Évaluation à dominante formative ; elle peut devenir sommative en seconde ou en première, mais n’est pas certificative au baccalauréat. Le format peut être repris au collège en l’associant aux domaines du socle et aux AFC.</li><li>Les barèmes proposés reprennent ceux de la ressource de Dijon ; quand elle était ambiguë, le choix retenu est signalé dans les repères de l’APSA. Tout est modifiable.</li><li>Outil inspiré de l’application EPS EVAL, créée par une équipe d’EPS de Bourgogne.</li></ul></div>
+  <div class="card wide"><h3>Au collège</h3><ul><li>Choisissez « Collège (cycle 4) » sur la page d’accueil ou à la création de l’évaluation : seuls les CA1 à CA4 sont proposés, et les attendus de fin de cycle 4 s’affichent dans la grille et la synthèse, avec un positionnement des élèves sur quatre niveaux de maîtrise.</li><li>Le programme d’EPS du cycle 4 en vigueur est celui de 2015, consolidé en 2020 ; une consultation sur un projet de nouveaux programmes a eu lieu en mai et juin 2026.</li><li>Au brevet, depuis la session 2026, le contrôle continu repose sur les moyennes annuelles de 3e : la note sur 20 de l’outil alimente directement la moyenne d’EPS.</li><li>Les performances de référence de la ressource visent le lycée : recalez les zones (relais) ou les cotations (escalade) dans les réglages, et abaissez les seuils de bonus si besoin.</li><li>Handball, football, ultimate, tennis de table et arts du cirque reprennent la structure des APSA que la ressource déclare adaptables ; leurs points manière sont des propositions à adapter.</li></ul></div>
+  <div class="card wide"><h3>Sources et usage</h3><ul><li>Ressources de l’académie de Nancy-Metz : <a href="https://sites.ac-nancy-metz.fr/eps/wp/archives/580" target="_blank" rel="noopener">ressources pour le lycée GT</a> (fiches par APSA, référentiels d’évaluation).</li><li>Principe des points manière : travaux de l’académie de Nancy-Metz, recontextualisés par l’académie de Dijon (décembre 2024) : <a href="https://eps.wp.ac-dijon.fr/2024/12/24/ressources-pour-une-evaluation-formative-et-sommative-explicite/" target="_blank" rel="noopener">ressources pour une évaluation formative et sommative explicite</a>.</li><li>Évaluation à dominante formative ; elle peut devenir sommative en seconde ou en première, mais n’est pas certificative au baccalauréat. Le format peut être repris au collège en l’associant aux domaines du socle et aux AFC.</li><li>Les barèmes proposés reprennent ceux de la ressource de Dijon ; quand elle était ambiguë, le choix retenu est signalé dans les repères de l’APSA. Tout est modifiable.</li><li>Outil inspiré de l’application EPS EVAL, créée par une équipe d’EPS de Bourgogne.</li></ul></div>
   </div></section>`;
 }
 
@@ -618,8 +670,8 @@ function addList(c,list){const have=new Set(c.eleves.map(key));let n=0,d=0;list.
 const csvq=v=>{const s=String(v??'');return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 const f2=v=>v==null?'':String(Math.round(v*100)/100).replace('.',',');
 function csvEval(e){const t=e.t,st=stats(e),c=cls(e.classeId);
-  const rows=[['Nom','Prénom','Équipe',t.v.nom,t.h.nom,'Niveau de compétence','Grille /'+t.gmax,'Rôles /'+rolesMax(t),'Ajustement','Note /20','Commentaire']];
-  st.L.forEach((s,i)=>{const n=st.ns[i],r=res(e,s.id);rows.push([s.nom,s.prenom,r.eq,n.ri!=null?t.v.niv[n.ri].l:'',f2(n.tot),n.col!=null?t.h.cols[n.col].l:'',f2(n.grille),f2(n.roles),f2(n.aj),f2(n.total),r.com])});
+  const col=isCol(e),rows=[['Nom','Prénom','Équipe',t.v.nom,t.h.nom,'Niveau de compétence','Grille /'+t.gmax,'Rôles /'+rolesMax(t),'Ajustement','Note /20'].concat(col?['Attendus moteurs','Attendus rôles']:[],['Commentaire'])];
+  st.L.forEach((s,i)=>{const n=st.ns[i],r=res(e,s.id),rl=roleLvl(t,r);rows.push([s.nom,s.prenom,r.eq,n.ri!=null?t.v.niv[n.ri].l:'',f2(n.tot),n.col!=null?t.h.cols[n.col].l:'',f2(n.grille),f2(n.roles),f2(n.aj),f2(n.total)].concat(col?[n.col!=null?LVM[lvl4(t,n.col)]:'',rl!=null?LVM[rl]:'']:[],[r.com]))});
   return{name:fname(`Notes ${t.nom} ${c?c.nom:''} ${frDate(e.date).replace(/\//g,'-')}`)+'.csv',txt:rows.map(r=>r.map(csvq).join(';')).join('\r\n')}}
 function importData(txt,replace){let d;try{d=JSON.parse(txt.replace(/^﻿/,''))}catch(e){toast('Sauvegarde illisible.');return}
   if(!d||!Array.isArray(d.classes)||!Array.isArray(d.evals)){toast('Ce fichier n’est pas une sauvegarde Étoiles EPS.');return}
@@ -745,10 +797,17 @@ const A={
  newClass:()=>modal(`<h2>Nouvelle classe</h2><label>Nom de la classe<input id="cn" placeholder="ex. 2nde 4"></label><label>Liste des élèves (une ligne par élève : NOM Prénom)<textarea id="cl" style="min-height:160px"></textarea></label><p class="hint">Pour un fichier de Pronote ou de l’ENT, préférez « Importer un fichier CSV ».</p><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn blu" data-a="impOpen">Importer un fichier CSV</button><button class="btn pri" data-a="mkClass">Créer la classe</button></div>`),
  mkClass:()=>{const nom=$('#cn').value.trim();if(!nom){toast('Donnez un nom à la classe.');return}const c={id:uid(),nom,eleves:[]};addList(c,parseList($('#cl').value));S.classes.push(c);closeModal();S.ui={...S.ui,view:'class',id:c.id};refresh()},
  newEval:()=>{if(!S.classes.length){impOpen(null);toast('Importez ou créez d’abord une classe.');return}
-   const g=[1,2,3,4,5,0].map(ca=>{const L=allTpl().filter(t=>t.ca==ca);return L.length?`<optgroup label="${ca?'Champ d’apprentissage '+ca:'Toutes APSA'}">${L.map(t=>`<option value="${esc(t.id)}">${esc(t.nom)}${t.perso?' (modèle perso)':''}</option>`).join('')}</optgroup>`:''}).join('');
-   modal(`<h2>Nouvelle évaluation</h2><label>Classe<select id="ec">${S.classes.map(c=>`<option value="${c.id}" ${S.ui.view==='class'&&S.ui.id===c.id?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></label><label>APSA et barème<select id="et">${g}</select></label><label>Intitulé<input id="en" value="Évaluation de fin de cycle"></label><label>Date<input id="ed" type="date" value="${today()}"></label><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn pri" data-a="mkEval">Créer</button></div>`)},
- mkEval:()=>{const tp=allTpl().find(t=>t.id===$('#et').value);if(!tp)return;const e={id:uid(),classeId:$('#ec').value,tplId:tp.id,t:clone(tp),titre:$('#en').value.trim(),date:$('#ed').value||today(),res:{}};delete e.t.perso;S.evals.push(e);closeModal();A.openEval(e.id)},
+   const nv=S.niv||'lycee',g=tplOptions(nv);
+   modal(`<h2>Nouvelle évaluation</h2><label>Classe<select id="ec">${S.classes.map(c=>`<option value="${c.id}" ${S.ui.view==='class'&&S.ui.id===c.id?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></label><label>Niveau<select id="eniv"><option value="lycee" ${nv==='lycee'?'selected':''}>Lycée</option><option value="college" ${nv==='college'?'selected':''}>Collège (cycle 4)</option></select></label><label>APSA et barème<select id="et">${g}</select></label><label>Intitulé<input id="en" value="Évaluation de fin de cycle"></label><label>Date<input id="ed" type="date" value="${today()}"></label><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn pri" data-a="mkEval">Créer</button></div>`)},
+ mkEval:()=>{const tp=allTpl().find(t=>t.id===$('#et').value);if(!tp)return;const e={id:uid(),classeId:$('#ec').value,niv:$('#eniv').value,tplId:tp.id,t:clone(tp),titre:$('#en').value.trim(),date:$('#ed').value||today(),res:{}};delete e.t.perso;S.evals.push(e);closeModal();A.openEval(e.id)},
  mClose:()=>closeModal(),
+ niv:x=>{S.niv=x;refresh();toast(x==='college'?'Mode collège : CA1 à CA4, attendus de fin de cycle 4 dans la grille et la synthèse.':'Mode lycée.')},
+ recZones:()=>{const e=cur(),a=parseFloat(String($('#rzA').value).replace(',','.')),w=parseFloat(String($('#rzW').value).replace(',','.'));if(!(a>0)||!(w>0)){toast('Indiquez un début et une largeur positifs.');return}
+   e.t.v.niv.forEach((n,i)=>{n.min=Math.round((a+i*w)*100)/100;n.max=Math.round((a+(i+1)*w)*100)/100;n.l=`Zone ${i+1} : ${fmt(n.min)} à ${fmt(n.max)} s`});refresh();toast('Zones recalées.')},
+ recProp:()=>{const e=cur(),c=cls(e.classeId),P=c.eleves.map(s=>parseFloat(res(e,s.id).perf)).filter(x=>x>0);if(P.length<3){toast('Saisissez d’abord au moins 3 performances (temps) dans les fiches des élèves.');return}
+   const mn=Math.min(...P),mx=Math.max(...P),a=Math.floor(mn*2)/2,w=Math.max(0.5,Math.ceil((mx-a)/e.t.v.niv.length*2)/2);$('#rzA').value=a;$('#rzW').value=w;toast(`Proposition : zone 1 à partir de ${fmt(a)} s, zones de ${fmt(w)} s. Vérifiez puis appliquez.`)},
+ recCot:x=>{const e=cur(),d=+x,re=/Filles (\w+) · Garçons (\w+)/;const ok=e.t.v.niv.every(n=>{const m=n.l.match(re);return m&&COT.indexOf(m[1])+d>=0&&COT.indexOf(m[2])+d<COT.length&&COT.indexOf(m[1])>=0&&COT.indexOf(m[2])>=0});
+   if(!ok){toast('Décalage impossible au-delà de l’échelle (3A à 7A).');return}e.t.v.niv.forEach(n=>{const m=n.l.match(re);n.l=`Filles ${COT[COT.indexOf(m[1])+d]} · Garçons ${COT[COT.indexOf(m[2])+d]}`});refresh();toast('Cotations décalées d’un cran.')},
  mOk:()=>{closeModal();resolver&&resolver(true);resolver=null},
  mNo:()=>{closeModal();resolver&&resolver(false);resolver=null},
  impOpen:x=>impOpen(x),
@@ -819,6 +878,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
 document.addEventListener('change',ev=>{const el=ev.target;
   if(el.id==='csvFile'&&el.files[0]){const f=el.files[0];if(/\.(xlsx?|ods)$/i.test(f.name)){toast('Enregistrez d’abord le tableur au format CSV (Fichier › Enregistrer sous › CSV).');return}const rd=new FileReader();rd.onload=()=>impStart(decodeBuf(rd.result),'Fichier « '+f.name+' »');rd.onerror=()=>toast('Lecture du fichier impossible.');rd.readAsArrayBuffer(f);return}
   if(el.id==='jsonFile'&&el.files[0]){el.files[0].text().then(t=>{const z=$('#impj');if(z)z.value=t;toast('Fichier chargé : choisissez « Ajouter » ou « Tout remplacer ».')});return}
+  if(el.id==='eniv'){const et=$('#et');if(et)et.innerHTML=tplOptions(el.value,et.value);return}
   if(impChange(el))return;
   const f=el.closest('[data-f]');if(!f)return;const again=setField(f.dataset.f,f);save();if(again)render()});
 document.addEventListener('input',ev=>{const f=ev.target.closest('[data-f="com"]');if(f){setField('com',f);save()}if(ev.target.id==='impName'&&imp)imp.name=ev.target.value});
