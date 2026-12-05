@@ -78,7 +78,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 37 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 45 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -502,7 +502,7 @@ function vHome(){const L=S.combos;
  <div class="acts"><button class="btn pri" data-a="newCombo">Nouveau combo</button><button class="btn" data-a="demo">Essayer avec un exemple</button></div></div>
  <div class="howto"><div><b>1. Contexte et vecteurs</b>Leçons, temps effectif, élèves : vous ciblez des priorités sur trois fils, le fil moteur restant le plus épais.</div><div><b>2. Indicateur et paliers</b>Quatre formats (indice 100, visuel, combinatoire, radar) et des seuils calibrés sur le temps de pratique réel.</div><div><b>3. Séquence et observation</b>Des passages par la situation complexe où les vecteurs comptés s’ajoutent un à un ; saisie au bord du terrain.</div><div><b>4. Aiguillage et bilan</b>Groupes par niveau ou par besoin vers vos situations d’apprentissage, synthèse de la classe, bilan du combo.</div></div>
  <h2 style="margin-top:26px">Mes combos</h2>
- ${L.length?L.map(cardCombo).join(''):`<div class="empty">Aucun combo pour le moment. Créez-en un à partir d’un modèle (volley-ball, tennis de table, demi-fond, les déménageurs) ou d’un modèle vierge, ou essayez l’exemple : une classe fictive et trois passages déjà observés.</div>`}
+ ${L.length?L.map(cardCombo).join(''):`<div class="empty">Aucun combo pour le moment. Créez-en un à partir d’un modèle (volley-ball, tennis de table, demi-fond, les déménageurs) ou d’un modèle vierge, ou essayez l’exemple : une classe fictive avec un combo de volley-ball et un combo de danse, trois passages déjà observés pour chacun.</div>`}
  </div></section>`}
 function cardCombo(c){const k=cls(c.classeId),ps=c.passages.filter(p=>Object.values(p.obs).some(hasObs)).sort((a,b)=>a.lecon-b.lecon),last=ps[ps.length-1];
  let dist='';if(last){const us=units(c),cnt=[0,0,0,0];us.forEach(u=>{const i=palier(c,last,last.obs[u.id]);if(i!=null)cnt[i]++});const t=cnt.reduce((a,b)=>a+b,0);if(t)dist=`<div class="hbar" style="grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);margin:6px 0 0"><span class="mute">Leçon ${last.lecon}</span><div class="tr" style="height:10px">${cnt.map((n,i)=>n?`<i style="width:${n/t*100}%;background:${palColor(i)}"></i>`:'').join('')}</div></div>`}
@@ -1001,7 +1001,14 @@ function seedDemo(){let r=7;const rnd=()=>{r=(r*16807)%2147483647;return(r-1)/21
  c.passages=[{id:uid(),lecon:3,date:'',note:'Premier passage : réception seule',actifs:[v1,v3],obs:{}},{id:uid(),lecon:6,date:'',note:'',actifs:[v1,v2,v3],obs:{}},{id:uid(),lecon:10,date:'',note:'Évaluation finale',actifs:[v1,v2,v3,v4],obs:{}}];
  k.eleves.forEach((s,i)=>{const lvl=0.15+0.55*(i%6)/5+rnd()*0.1;c.passages.forEach((p,pi)=>{const g=[lvl*0.8,lvl+0.25,lvl+0.42][pi];const taps=[];for(let t=0;t<12;t++){const q=g+(rnd()-0.5)*0.7;let ci=q<0.15?0:q<0.45?1:q<0.8?2:3;if(pi===0&&ci===3)ci=2;taps.push(cats[ci])}
   const pres={};if(rnd()<g)pres[v3]=true;if(pi===2&&rnd()<g)pres[v4]=true;p.obs[s.id]={t:Date.now(),taps,pres}})});
- S.combos.unshift(c);S.ui={...S.ui,view:'combo',id:c.id,tab:'synthese',pid:null,obs:null};refresh();scrollTo(0,0);toast('Exemple créé : une classe fictive de 12 élèves et trois passages observés.')}
+ const d=TPL.find(t=>t.id==='danse').make();d.nom='Danse · faire de l’effet sur le spectateur (exemple)';d.classeId=k.id;d.contexte.lecons=10;d.contexte.minutes=30;
+ const[e100,e10,e1]=d.vecteurs.map(v=>v.id);
+ d.passages=[{id:uid(),lecon:3,date:'',note:'Premier passage : effet et intention',actifs:[e10,e100],obs:{}},{id:uid(),lecon:6,date:'',note:'',actifs:[e10,e100,e1],obs:{}},{id:uid(),lecon:10,date:'',note:'Évaluation finale',actifs:[e10,e100,e1],obs:{}}];
+ const cl=x=>Math.max(0,Math.min(9,Math.round(x)));
+ k.eleves.forEach((s,i)=>{const lvl=((i*5)%12)/11,pf=i%3;d.passages.forEach((p,pi)=>{const cnt={},base=0.8+lvl*2+pi*0.9,nz=()=>(rnd()-0.5)*0.8;cnt[e100]=cl(base+(pf===0?-1.2:0.8)+nz());cnt[e10]=cl(base+(pf===1?-1.2:1.2)+nz());if(pi)cnt[e1]=cl(base+(pf===2?-1.2:1.4)+nz());
+  const hist=[];Object.keys(cnt).forEach(id=>{for(let n=0;n<cnt[id];n++)hist.push(id)});p.obs[s.id]={t:Date.now(),cnt,hist}})});
+ d.situations.push({id:uid(),nom:'Rendre l’intention lisible',desc:'Par deux : l’un danse un verbe d’action, l’autre doit le reconnaître ; amplifier jusqu’à ce qu’il soit reconnu du premier coup.',ct:'vec',cv:e10,aide:'auto'},{id:uid(),nom:'Respecter le cadre de composition',desc:'Fiche du cadre de composition affichée ; cocher chaque élément au fil de la création.',ct:'vec',cv:e1,aide:'res'});
+ S.combos.unshift(c);S.combos.unshift(d);S.ui={...S.ui,view:'home',pid:null,obs:null};refresh();scrollTo(0,0);toast('Exemples créés : une classe fictive de 12 élèves, un combo de volley-ball et un combo de danse, trois passages observés chacun.')}
 
 /* ---------- thème et plein écran ---------- */
 function applyTheme(t,store){document.documentElement.setAttribute('data-theme',t);
