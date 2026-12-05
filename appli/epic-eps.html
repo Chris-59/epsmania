@@ -78,7 +78,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 31 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 37 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -275,8 +275,8 @@ table{border-collapse:collapse;width:100%}
 .sheet{break-inside:avoid;border:1px solid #999;border-radius:8px;padding:10px 12px;margin:0 0 10px}
 .sheet h3{font-size:15px;margin:0 0 6px}.sheet h3 small{font:400 12px var(--body)}
 .sheet table{border-collapse:collapse;width:100%;margin:4px 0}.sheet th,.sheet td{border:1px solid #999;padding:5px;font-size:11px;vertical-align:top;text-align:left}
-.sheet td.tal{height:46px}.sheet td.bigbox{width:62%}.sheet td.bigbox .box{width:26px;height:26px;margin:2px 4px}.sheet p{margin:4px 0}.sleg{font-size:11px}
-.box{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:3px;margin:1px 2px;vertical-align:-2px}
+.sheet td.tal{height:46px}.sheet td.bigbox{width:62%}.sheet td.bigbox .cbox{width:26px;height:26px;margin:2px 4px}.sheet p{margin:4px 0}.sleg{font-size:11px}
+.cbox{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:3px;margin:1px 2px;vertical-align:-2px}
 .dig{display:inline-block;min-width:5em;border-bottom:1px solid #333;padding:0 4px;font-size:10px;color:#555;text-align:right}.dig.wide{min-width:10em}
 </style>
 <div id="md" role="dialog" aria-modal="true"><div class="box" id="mdb"></div></div>
@@ -386,14 +386,14 @@ const TPL=[
   c.comb={mult:true,n:5};c.palset='primaire';c.paliers={noms:PALS.primaire.n.slice(),seuils:[0,8,18,30]};
   c.dispositif={nom:'4 contre 1, maisons aux deux bouts',desc:'Un chasseur au centre ; chaque trajet réussi est noté avec les vecteurs réunis.'};
   return c}},
- {id:'esc',titre:'Escalade 6e · la sécurité d’abord',sous:'Indice à lecture par chiffres · inspiré de l’exposé du groupe EPIC (2024)',make(){const c=blank('indice');
+ {id:'esc',titre:'Escalade 6e · la sécurité d’abord',nouveau:true,sous:'Indice à lecture par chiffres · inspiré de l’exposé du groupe EPIC (2024)',make(){const c=blank('indice');
   Object.assign(c,{nom:'Escalade · assurer, contrôler, grimper',apsa:'Escalade',niveau:'college',source:'Inspiré de l’exposé du groupe EPIC à la Journée Jean Zoro 2024 (AE-EPS Paris Île-de-France) : en escalade en 6e, sur une première séquence, les 100 points vont au fil méthodologique (le permis d’assurer), puis au social, puis au moteur. Vecteurs : proposition EPS Mania.'});
   c.ordre=['methodo','social','moteur'];c.ind.mode='chiffres';
   c.vecteurs=[V('methodo','Assurer son partenaire en sécurité (permis d’assurer)','Avaler le mou, bloquer, descendre le grimpeur sans à-coup.',{place:100}),V('social','Contrôler son binôme avant de grimper','Vérifier le nœud, le baudrier et le mousqueton, en le disant.',{place:10}),V('moteur','Grimper la voie jusqu’au relais','Atteindre le relais en restant dans la voie.',{place:1})];
   c.palset='cycle';c.paliers={noms:PALS.cycle.n.slice(),seuils:[0,111,222,333]};
   c.dispositif={nom:'Cordées de trois : grimpeur, assureur, contre-assureur et contrôleur',desc:'Chaque rotation compte une montée.',roles:'Le contrôleur vérifie le binôme et relève chaque réussite sur la fiche ; les rôles tournent à chaque montée.'};
   return c}},
- {id:'danse',titre:'Danse 5e · indicateur 2.0 (1, 10, 100)',sous:'Indice à lecture par chiffres · inspiré de l’exposé de L. Lacoste (groupe EPIC, 2024)',make(){const c=blank('indice');
+ {id:'danse',titre:'Danse 5e · indicateur 2.0 (1, 10, 100)',nouveau:true,sous:'Indice à lecture par chiffres · inspiré de l’exposé de L. Lacoste (groupe EPIC, 2024)',make(){const c=blank('indice');
   Object.assign(c,{nom:'Danse · faire de l’effet sur le spectateur',apsa:'Danse de création',niveau:'college',source:'Inspiré de l’exposé de L. Lacoste (groupe EPIC, Journée Jean Zoro 2024) : en danse en 5e, les unités comptent les éléments du cadre de composition, les dizaines la lisibilité de l’intention, les centaines l’effet sur le spectateur ; un score de 124 se lit 1 effet, 2 intentions lisibles, 4 éléments du cadre. Rattachement aux fils et seuils : proposition EPS Mania, d’après une transcription automatique, à vérifier.'});
   c.ordre=['moteur','social','methodo'];c.ind.mode='chiffres';
   c.vecteurs=[V('social','Provoquer un effet sur le spectateur','Un moment fort que le public remarque.',{place:100}),V('moteur','Rendre l’intention lisible','Le spectateur reconnaît le verbe d’action dansé (se tordre, s’électrocuter…).',{place:10}),V('methodo','Respecter le cadre de composition','Les éléments imposés apparaissent dans la chorégraphie.',{place:1})];
@@ -401,7 +401,7 @@ const TPL=[
   c.dispositif={nom:'Présentation de la chorégraphie à un groupe spectateur',desc:'Thème issu d’un remue-méninges sur l’horreur, verbes d’action imposés.',roles:'Les spectateurs relèvent les effets, les intentions reconnues et les éléments du cadre.'};
   c.situations=[{id:uid(),nom:'Créer un moment fort',desc:'Scénario imposé, trajet dans l’espace et partie du corps qui initie le mouvement imposés ; inventer le bonus qui fait de l’effet.',ct:'vec',cv:c.vecteurs[0].id,aide:'res'}];
   return c}},
- {id:'nat',titre:'Savoir nager · s’engager ou renoncer',sous:'Radar d’auto-positionnement · inspiré de l’exposé de C. Albertini (groupe EPIC, 2024)',make(){const c=blank('radar');
+ {id:'nat',titre:'Savoir nager · s’engager ou renoncer',nouveau:true,sous:'Radar d’auto-positionnement · inspiré de l’exposé de C. Albertini (groupe EPIC, 2024)',make(){const c=blank('radar');
   Object.assign(c,{nom:'Sauvetage · décider de s’engager',apsa:'Natation (sauvetage)',niveau:'lycee',source:'Inspiré de l’exposé de C. Albertini (groupe EPIC, Journée Jean Zoro 2024) : après un scénario tiré au hasard, le nageur se positionne avec son binôme sur quatre axes (impact du scénario, mental, musculaire, respiratoire) pour décider de s’engager ou de renoncer. Descriptions des niveaux : proposition EPS Mania.'});
   c.vecteurs=[V('moteur','Impact du scénario','Ce que le scénario (clapot, distance, victime) a demandé.',{niv:['Le scénario m’a dépassé','J’ai dû beaucoup m’adapter','J’ai géré avec quelques difficultés','J’ai géré sans difficulté']}),V('methodo','État mental','',{niv:['Je panique','Je doute','Je reste concentré','Je suis serein']}),V('moteur','État musculaire','',{niv:['Je n’ai plus de force','Je suis très fatigué','Je suis fatigué mais efficace','Je suis frais']}),V('moteur','État respiratoire','',{niv:['Je suis essoufflé','Je récupère mal','Je récupère','Je respire calmement']})];
   c.palset='perso';c.paliers={noms:['Je renonce','Je m’engage avec une aide','Je peux m’engager, ça reste difficile','Je m’engage sereinement'],seuils:[0,1.8,2.6,3.3]};
@@ -746,14 +746,14 @@ function vAbout(){return `<section class="band"><div class="wrapmax"><h1>À prop
  </div></div></section>`}
 
 /* ---------- fiches papier ---------- */
-function sheetsHTML(c,p){const act=actSet(c,p),us=units(c),th=seuils(c,p),bx=n=>Array.from({length:n},()=>'<i class="box"></i>').join('');
+function sheetsHTML(c,p){const act=actSet(c,p),us=units(c),th=seuils(c,p),bx=n=>Array.from({length:n},()=>'<i class="cbox"></i>').join('');
  const rd=x=>fmt(c.format==='radar'?Math.round(x*10)/10:Math.round(x));const legend=`<p class="sleg">${[0,1,2,3].map(k=>`<b>${esc(c.paliers.noms[k])}</b> ${c.format==='radar'?'':k<3?rd(th[k])+' à '+rd(th[k+1]):rd(th[k])+' et plus'}`).join(' · ')}</p>`;
  let core='';const av=c.vecteurs.filter(v=>act.has(v.id));
  if(chif(c))core=`<table><tbody>${av.slice().sort((a,b)=>b.place-a.place).map(v=>`<tr><td><b>${esc(vname(v))}</b><br><small>${esc(FILS[v.fil].l)} · ${placeNom(v.place)}</small></td><td class="bigbox">${bx(9)}</td></tr>`).join('')}</tbody></table><p>Score lu chiffre par chiffre : ${av.slice().sort((a,b)=>b.place-a.place).map(v=>`<span class="dig">${esc(placeNom(v.place))}</span>`).join(' ')}</p>`;
- else if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act));core=`<table><thead><tr>${cats.map(k=>`<th>${esc(k.ic)} ${esc(k.l)}<br><b>${fmt0(k.p)} pt${k.p>1?'s':''}</b></th>`).join('')}</tr></thead><tbody><tr>${cats.map(()=>'<td class="tal"></td>').join('')}</tr></tbody></table>${unlinked(c).filter(v=>act.has(v.id)).map(v=>`<p><i class="box"></i> ${esc(vname(v))}</p>`).join('')}<p>${+c.ind.n?`Total des ${c.ind.n} meilleures actions`:'Total'} : <span class="dig wide">points</span></p>`}
- else if(c.format==='visuel')core=c.vis.reps.filter(r=>!r.v||act.has(r.v)).map(r=>`<p><i class="box"></i> ${esc(r.ic)} ${esc(r.l)}</p>`).join('')+`<p>Repères présents : <span class="dig">sur ${c.vis.reps.filter(r=>!r.v||act.has(r.v)).length}</span></p>`;
- else if(c.format==='combinatoire')core=`<table><thead><tr><th>Action</th>${av.map(v=>`<th>${esc(vname(v))}<br><small>${fmt(v.pts)} pt</small></th>`).join('')}<th>Points</th></tr></thead><tbody>${Array.from({length:8},(_,i)=>`<tr><td>${i+1}</td>${av.map(()=>'<td><i class="box"></i></td>').join('')}<td></td></tr>`).join('')}</tbody></table><p>${c.comb.mult?'Points de l’action = somme des vecteurs cochés × nombre de vecteurs cochés. ':''}${+c.comb.n?`Total des ${c.comb.n} meilleures actions`:'Total'} : <span class="dig wide">points</span></p>`;
- else core=`<table><tbody>${av.map(v=>`<tr><td><b>${esc(vname(v))}</b></td>${[0,1,2,3].map(k=>`<td><i class="box"></i> ${k+1}. ${esc(v.niv[k]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ else if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act));core=`<table><thead><tr>${cats.map(k=>`<th>${esc(k.ic)} ${esc(k.l)}<br><b>${fmt0(k.p)} pt${k.p>1?'s':''}</b></th>`).join('')}</tr></thead><tbody><tr>${cats.map(()=>'<td class="tal"></td>').join('')}</tr></tbody></table>${unlinked(c).filter(v=>act.has(v.id)).map(v=>`<p><i class="cbox"></i> ${esc(vname(v))}</p>`).join('')}<p>${+c.ind.n?`Total des ${c.ind.n} meilleures actions`:'Total'} : <span class="dig wide">points</span></p>`}
+ else if(c.format==='visuel')core=c.vis.reps.filter(r=>!r.v||act.has(r.v)).map(r=>`<p><i class="cbox"></i> ${esc(r.ic)} ${esc(r.l)}</p>`).join('')+`<p>Repères présents : <span class="dig">sur ${c.vis.reps.filter(r=>!r.v||act.has(r.v)).length}</span></p>`;
+ else if(c.format==='combinatoire')core=`<table><thead><tr><th>Action</th>${av.map(v=>`<th>${esc(vname(v))}<br><small>${fmt(v.pts)} pt</small></th>`).join('')}<th>Points</th></tr></thead><tbody>${Array.from({length:8},(_,i)=>`<tr><td>${i+1}</td>${av.map(()=>'<td><i class="cbox"></i></td>').join('')}<td></td></tr>`).join('')}</tbody></table><p>${c.comb.mult?'Points de l’action = somme des vecteurs cochés × nombre de vecteurs cochés. ':''}${+c.comb.n?`Total des ${c.comb.n} meilleures actions`:'Total'} : <span class="dig wide">points</span></p>`;
+ else core=`<table><tbody>${av.map(v=>`<tr><td><b>${esc(vname(v))}</b></td>${[0,1,2,3].map(k=>`<td><i class="cbox"></i> ${k+1}. ${esc(v.niv[k]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  return us.map(u=>`<section class="sheet"><h3>${esc(u.label)} <small>${esc(c.nom||'')} · leçon ${p.lecon} · observateur : ……………………</small></h3>${core}${legend}</section>`).join('')}
 
 /* ---------- projection ---------- */
@@ -813,7 +813,7 @@ const A={
  go:x=>{S.ui={...S.ui,view:x,obs:null};refresh();scrollTo(0,0)},
  theme:()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true),
  full:()=>{const el=document.documentElement;if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(soft){soft=false;fsUpdate()}else if(fsOk()){try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){soft=true;fsUpdate()}}else{soft=true;fsUpdate()}},
- newCombo:()=>modal(`<h2>Nouveau combo</h2><p class="hint">Partez d’un modèle et adaptez-le : tout se modifie.</p><div class="tplgrid">${TPL.map(t=>`<button data-a="fromTpl" data-x="${t.id}"><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small></button>`).join('')}</div><div class="acts"><button class="btn" data-a="mClose">Fermer</button></div>`),
+ newCombo:()=>modal(`<h2>Nouveau combo</h2><p class="hint">Partez d’un modèle et adaptez-le : tout se modifie.</p><div class="tplgrid">${TPL.map(t=>`<button data-a="fromTpl" data-x="${t.id}"><b>${esc(t.titre)}${t.nouveau?' <span class="chip" style="background:var(--or);color:var(--orink)">Nouveau</span>':''}</b><small>${esc(t.sous)}</small></button>`).join('')}</div><div class="acts"><button class="btn" data-a="mClose">Fermer</button></div>`),
  fromTpl:x=>{const t=TPL.find(t=>t.id===x);if(!t)return;const c=t.make();if(S.classes.length===1)c.classeId=S.classes[0].id;S.combos.unshift(c);closeModal();S.ui={...S.ui,view:'combo',id:c.id,tab:'concevoir',pid:null,obs:null};refresh();scrollTo(0,0)},
  openCombo:x=>{S.ui={...S.ui,view:'combo',id:x,tab:S.ui.id===x?(S.ui.tab||'concevoir'):'concevoir',pid:S.ui.id===x?S.ui.pid:null,obs:null};refresh();scrollTo(0,0)},
  tab:x=>{S.ui.tab=x;S.ui.obs=null;refresh();scrollTo(0,0)},
