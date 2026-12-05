@@ -78,7 +78,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 40 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 19 h 12 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -339,27 +339,29 @@ const placeNom=p=>({1:'unités',10:'dizaines',100:'centaines',1000:'milliers'})[
 
 const TPL=[
  {id:'vb-ind',titre:'Volley-ball · réception',sous:'Indice 100 individuel · d’après Testud (2022), classe de seconde',make(){const c=blank('indice');
-  Object.assign(c,{nom:'Volley-ball · qualité de réception',apsa:'Volley-ball',niveau:'lycee',source:'D’après E. Testud, « La construction d’un rapport au corps positif grâce à des indicateurs de compétence légitimes », Enseigner l’EPS n°288, septembre 2022 (indicateur individuel, classe de seconde). Vecteurs et situations : adaptation EPS Mania.'});
+  Object.assign(c,{nom:'Volley-ball · qualité de réception',apsa:'Volley-ball',niveau:'lycee',source:'D’après E. Testud, « La construction d’un rapport au corps positif grâce à des indicateurs de compétence légitimes », Enseigner l’EPS n°288, septembre 2022 (indicateur individuel, classe de seconde), et son barème complet en document complémentaire. Vecteurs méthodologiques et sociaux : éléments des AFL 2 et 3 de ce barème, relevés par leur présence. Situations : adaptation EPS Mania.'});
   const v1=V('moteur','Toucher la balle et la remonter vers le haut','Se placer sous la balle pour la rendre jouable par un partenaire.'),
         v2=V('moteur','Orienter la balle vers l’avant (réceptionneur) ou parallèlement au filet (passeur)','Donner à la balle une trajectoire qui sert l’attaque.'),
-        v3=V('methodo','Compter ses dix meilleures actions et se situer','Connaître les catégories de points et situer sa réception dans les paliers.'),
-        v4=V('social','Observer un camarade et lui rendre compte','Relever avec précision les actions d’un partenaire et lui proposer un objectif.');
-  c.vecteurs=[v1,v2,v3,v4];
+        v3=V('methodo','Mettre en relation constats de jeu, objectifs et progrès','Connaître les indicateurs de compétence, situer ses capacités au regard de ces indicateurs, connaître les trois ateliers de progression, gérer un entraînement personnel avec ces ateliers (AFL 2).'),
+        v4=V('social','Coacher un joueur','Rester concentré tout le match, observer un critère très précis, dire le résultat de son observation, formuler un objectif à court terme pour le joueur observé (AFL 3).'),
+        v5=V('methodo','Se préparer à l’effort','Installer le matériel, connaître les parties de l’échauffement, gérer chacune selon un temps fixé, utiliser des indices pour valider son échauffement (AFL 2).'),
+        v6=V('social','Arbitrer','Annoncer les points, faire respecter l’engagement au service, annoncer balle sortie ou dehors, indiquer les fautes de filet et les touches multiples (AFL 3).');
+  c.vecteurs=[v1,v2,v3,v4,v5,v6];
   c.ind={n:10,cats:[{id:uid(),ic:'⚪',l:'Balle non touchée',p:0,v:[]},{id:uid(),ic:'↗️',l:'Balle touchée mais non exploitable',p:1,v:[]},{id:uid(),ic:'⬆️',l:'Balle touchée et remontée vers le haut',p:10,v:[v1.id]},{id:uid(),ic:'🎯',l:'Balle remontée vers le haut et l’avant (réceptionneur) ou parallèle au filet (passeur)',p:100,v:[v1.id,v2.id]}]};
   c.palset='testud';c.paliers={noms:PALS.testud.n.slice(),seuils:[0,200,400,650]};
-  c.dispositif={nom:'Match à effectif réduit avec observateur',desc:'Un observateur par joueur relève chaque balle reçue dans sa catégorie ; seules les dix meilleures actions comptent.'};
+  c.dispositif={nom:'Match à effectif réduit avec observateur',desc:'Un observateur par joueur relève chaque balle reçue dans sa catégorie ; seules les dix meilleures actions comptent. Le résultat du match n’entre pas dans l’évaluation. Barème de Testud (AFL 1, premier élément, sur 8) : une action à 100 points donne 1 point, trois actions à 10 points donnent 1 point.'};
   c.situations=[{id:uid(),nom:'Atelier « sous la balle » : lanceur, réceptionneur, cible',desc:'Balles lancées à deux mains, cible au-dessus de la tête du passeur ; réussir 7 remontées sur 10.',ct:'vec',cv:v1.id},{id:uid(),nom:'Atelier « orienter » : réception vers une zone avant',desc:'Plots en zone avant ; la balle remontée doit retomber dans la zone.',ct:'vec',cv:v2.id},{id:uid(),nom:'Défi par trois : enchaîner réception, passe, renvoi',desc:'Compter les enchaînements à trois touches en une minute.',ct:'pal',cv:2}];
   return c}},
  {id:'vb-col',titre:'Volley-ball · circulation de la balle',sous:'Indice collectif · d’après Testud (2019, 2022)',make(){const c=blank('indice');
-  Object.assign(c,{nom:'Volley-ball · circulation collective de la balle',apsa:'Volley-ball',niveau:'lycee',echelle:'collectif',source:'D’après E. Testud, Enseigner l’EPS n°288, 2022 (indicateur collectif, classe de seconde), qui reprend son article de 2019. Vecteurs et situations : adaptation EPS Mania.'});
+  Object.assign(c,{nom:'Volley-ball · circulation collective de la balle',apsa:'Volley-ball',niveau:'lycee',echelle:'collectif',source:'D’après E. Testud, Enseigner l’EPS n°288, 2022 (indicateur collectif, classe de seconde), qui reprend son article de 2019, et son barème complet en document complémentaire. Vecteurs : adaptation EPS Mania.'});
   const v1=V('moteur','Utiliser un relais pour renvoyer depuis la zone avant','Faire passer la balle par un partenaire avant de la renvoyer.'),
         v2=V('moteur','Se placer en zone avant pour servir de relais','Le relais se place lui-même en zone avant pour attaquer.'),
         v3=V('methodo','Choisir selon le rapport de force','Analyser les forces et faiblesses en présence pour choisir où renvoyer.'),
         v4=V('social','S’organiser en équipe','Se répartir les rôles et les zones avant chaque engagement.');
   c.vecteurs=[v1,v2,v3,v4];
-  c.ind={n:0,cats:[{id:uid(),ic:'↪️',l:'Renvoi depuis la zone avant après utilisation d’un relais',p:5,v:[v1.id]},{id:uid(),ic:'🔁',l:'Renvoi depuis la zone avant, le relais étant lui-même placé en zone avant',p:10,v:[v1.id,v2.id]}]};
+  c.ind={n:0,cats:[{id:uid(),ic:'↪️',l:'Renvoi depuis la zone avant après utilisation d’un relais placé en zone arrière',p:5,v:[v1.id]},{id:uid(),ic:'🔁',l:'Renvoi depuis la zone avant, le relais étant lui-même placé en zone avant',p:10,v:[v1.id,v2.id]}]};
   c.palset='perso';c.paliers={noms:['Améliorez votre organisation','Ça progresse','Très bien','Super'],seuils:[0,150,200,250]};
-  c.dispositif={nom:'Match en 4 contre 4, terrain partagé en zone avant et zone arrière',desc:'Un observateur relève chaque action collective à 5 ou à 10 points.'};
+  c.dispositif={nom:'Match en 4 contre 4, terrain partagé en zone avant et zone arrière',desc:'Un observateur relève chaque action collective à 5 ou à 10 points ; toutes comptent. Barème de Testud (AFL 1, second élément, sur 4) : de 0,5 point (100 à 150 points, dont moins de 50 en actions à 10 points) à 4 points (plus de 300 points, dont au moins 250 en actions à 10 points).'};
   return c}},
  {id:'tt',titre:'Tennis de table · service',sous:'Visuel · d’après la grille proposée par Testud (2022), 4e',make(){const c=blank('visuel');
   Object.assign(c,{nom:'Tennis de table · le service',apsa:'Tennis de table',niveau:'college',source:'D’après la grille du service proposée par E. Testud, Enseigner l’EPS n°288, 2022 (classe de 4e, première séquence, environ 15 minutes par séance sur le service).'});
@@ -997,10 +999,10 @@ function seedDemo(){let r=7;const rnd=()=>{r=(r*16807)%2147483647;return(r-1)/21
  const N=[['MARTIN','Léa'],['BERNARD','Hugo'],['PETIT','Inès'],['ROBERT','Lucas'],['RICHARD','Chloé'],['DURAND','Nathan'],['MOREAU','Jade'],['LAURENT','Adam'],['SIMON','Manon'],['MICHEL','Yanis'],['GARCIA','Lina'],['ROUX','Théo']];
  const k={id:uid(),nom:'Seconde 3 (exemple)',eleves:N.map(([n,p])=>({id:uid(),nom:n,prenom:p}))};S.classes.push(k);
  const c=TPL.find(t=>t.id==='vb-ind').make();c.nom='Volley-ball · réception (exemple)';c.classeId=k.id;c.contexte.lecons=10;c.contexte.minutes=25;c.contexte.profil='Classe hétérogène : un tiers d’élèves licenciés en sports collectifs, plusieurs élèves en retrait au contact de la balle.';
- const[v1,v2,v3,v4]=c.vecteurs.map(v=>v.id);const cats=c.ind.cats.map(x=>x.id);
- c.passages=[{id:uid(),lecon:3,date:'',note:'Premier passage : réception seule',actifs:[v1,v3],obs:{}},{id:uid(),lecon:6,date:'',note:'',actifs:[v1,v2,v3],obs:{}},{id:uid(),lecon:10,date:'',note:'Évaluation finale',actifs:[v1,v2,v3,v4],obs:{}}];
+ const[v1,v2,v3,v4,v5,v6]=c.vecteurs.map(v=>v.id);const cats=c.ind.cats.map(x=>x.id);
+ c.passages=[{id:uid(),lecon:3,date:'',note:'Premier passage : réception seule',actifs:[v1,v3],obs:{}},{id:uid(),lecon:6,date:'',note:'',actifs:[v1,v2,v3,v5],obs:{}},{id:uid(),lecon:10,date:'',note:'Évaluation finale',actifs:[v1,v2,v3,v4,v5,v6],obs:{}}];
  k.eleves.forEach((s,i)=>{const lvl=0.15+0.55*(i%6)/5+rnd()*0.1;c.passages.forEach((p,pi)=>{const g=[lvl*0.8,lvl+0.25,lvl+0.42][pi];const taps=[];for(let t=0;t<12;t++){const q=g+(rnd()-0.5)*0.7;let ci=q<0.15?0:q<0.45?1:q<0.8?2:3;if(pi===0&&ci===3)ci=2;taps.push(cats[ci])}
-  const pres={};if(rnd()<g)pres[v3]=true;if(pi===2&&rnd()<g)pres[v4]=true;p.obs[s.id]={t:Date.now(),taps,pres}})});
+  const pres={};if(rnd()<g)pres[v3]=true;if(pi>0&&rnd()<g+0.2)pres[v5]=true;if(pi===2&&rnd()<g)pres[v4]=true;if(pi===2&&rnd()<g+0.1)pres[v6]=true;p.obs[s.id]={t:Date.now(),taps,pres}})});
  const d=TPL.find(t=>t.id==='danse').make();d.nom='Danse · faire de l’effet sur le spectateur (exemple)';d.classeId=k.id;d.contexte.lecons=10;d.contexte.minutes=30;
  const[e100,e10,e1]=d.vecteurs.map(v=>v.id);
  d.passages=[{id:uid(),lecon:3,date:'',note:'Premier passage : effet et intention',actifs:[e10,e100],obs:{}},{id:uid(),lecon:6,date:'',note:'',actifs:[e10,e100,e1],obs:{}},{id:uid(),lecon:10,date:'',note:'Évaluation finale',actifs:[e10,e100,e1],obs:{}}];
