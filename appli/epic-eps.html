@@ -78,7 +78,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 31 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -270,9 +270,18 @@ table{border-collapse:collapse;width:100%}
 .projgrid b{display:block;font:800 30px var(--display);margin-top:8px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1}
+#sheets{display:none}
+@media print{body.sheets>*:not(#sheets){display:none!important}body.sheets #sheets{display:block;color:#000;font-size:12px}}
+.sheet{break-inside:avoid;border:1px solid #999;border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.sheet h3{font-size:15px;margin:0 0 6px}.sheet h3 small{font:400 12px var(--body)}
+.sheet table{border-collapse:collapse;width:100%;margin:4px 0}.sheet th,.sheet td{border:1px solid #999;padding:5px;font-size:11px;vertical-align:top;text-align:left}
+.sheet td.tal{height:46px}.sheet td.bigbox{width:62%}.sheet td.bigbox .box{width:26px;height:26px;margin:2px 4px}.sheet p{margin:4px 0}.sleg{font-size:11px}
+.box{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:3px;margin:1px 2px;vertical-align:-2px}
+.dig{display:inline-block;min-width:5em;border-bottom:1px solid #333;padding:0 4px;font-size:10px;color:#555;text-align:right}.dig.wide{min-width:10em}
 </style>
 <div id="md" role="dialog" aria-modal="true"><div class="box" id="mdb"></div></div>
 <div id="toast" role="status"></div>
+<div id="sheets" aria-hidden="true"></div>
 <input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" hidden>
 <input type="file" id="jsonFile" accept=".json,application/json" hidden>
 <script>
@@ -310,6 +319,7 @@ const EMOJIS=['⚪','↗️','⬆️','🎯','✅','👣','🏓','🏐','🏀','
 let S={classes:[],combos:[],reg:{fils:'logo'},ui:{view:'home'}};
 try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.combos&&x.classes)S=Object.assign(S,x)}catch(e){}
 S.reg=S.reg||{fils:'logo'};S.ui=S.ui||{view:'home'};
+S.combos.forEach(c=>{c.ordre=c.ordre||['moteur','methodo','social'];c.ind.mode=c.ind.mode||'cat';c.dispositif.roles=c.dispositif.roles||'';c.situations.forEach(s=>{s.aide=s.aide||'auto'});c.vecteurs.forEach(v=>{if(v.place==null)v.place=1})});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const cls=id=>S.classes.find(c=>c.id===id);
 const cur=()=>S.combos.find(c=>c.id===S.ui.id);
@@ -319,11 +329,13 @@ const pas=(c,id)=>c.passages.find(p=>p.id===id);
 /* ---------- fabrique de combos ---------- */
 function blank(fmt){return{id:uid(),nom:'',apsa:'',niveau:'college',classeId:'',source:'',version:1,cree:today(),
  contexte:{lecons:10,minutes:null,installations:'',profil:'',besoins:''},
- dispositif:{nom:'',desc:''},format:fmt||'indice',echelle:'individuel',vecteurs:[],
- ind:{cats:[],n:10},vis:{reps:[]},comb:{mult:true,n:5},rad:{coef:{moteur:2,methodo:1,social:1}},
+ dispositif:{nom:'',desc:'',roles:''},ordre:FORD.slice(),format:fmt||'indice',echelle:'individuel',vecteurs:[],
+ ind:{cats:[],n:10,mode:'cat'},vis:{reps:[]},comb:{mult:true,n:5},rad:{coef:{moteur:2,methodo:1,social:1}},
  palset:'cycle',paliers:{noms:PALS.cycle.n.slice(),seuils:[0,0,0,0]},
  situations:[],equipes:[],passages:[],bilan:{ok:'',change:''}}}
-const V=(fil,nom,desc,extra)=>Object.assign({id:uid(),fil,nom,desc:desc||'',pts:1,niv:['','','','']},extra||{});
+const V=(fil,nom,desc,extra)=>Object.assign({id:uid(),fil,nom,desc:desc||'',pts:1,place:1,niv:['','','','']},extra||{});
+const PLACES=[[1,'Unités (1)'],[10,'Dizaines (10)'],[100,'Centaines (100)'],[1000,'Milliers (1 000)']];
+const placeNom=p=>({1:'unités',10:'dizaines',100:'centaines',1000:'milliers'})[p]||'';
 
 const TPL=[
  {id:'vb-ind',titre:'Volley-ball · réception',sous:'Indice 100 individuel · d’après Testud (2022), classe de seconde',make(){const c=blank('indice');
@@ -374,6 +386,27 @@ const TPL=[
   c.comb={mult:true,n:5};c.palset='primaire';c.paliers={noms:PALS.primaire.n.slice(),seuils:[0,8,18,30]};
   c.dispositif={nom:'4 contre 1, maisons aux deux bouts',desc:'Un chasseur au centre ; chaque trajet réussi est noté avec les vecteurs réunis.'};
   return c}},
+ {id:'esc',titre:'Escalade 6e · la sécurité d’abord',sous:'Indice à lecture par chiffres · inspiré de l’exposé du groupe EPIC (2024)',make(){const c=blank('indice');
+  Object.assign(c,{nom:'Escalade · assurer, contrôler, grimper',apsa:'Escalade',niveau:'college',source:'Inspiré de l’exposé du groupe EPIC à la Journée Jean Zoro 2024 (AE-EPS Paris Île-de-France) : en escalade en 6e, sur une première séquence, les 100 points vont au fil méthodologique (le permis d’assurer), puis au social, puis au moteur. Vecteurs : proposition EPS Mania.'});
+  c.ordre=['methodo','social','moteur'];c.ind.mode='chiffres';
+  c.vecteurs=[V('methodo','Assurer son partenaire en sécurité (permis d’assurer)','Avaler le mou, bloquer, descendre le grimpeur sans à-coup.',{place:100}),V('social','Contrôler son binôme avant de grimper','Vérifier le nœud, le baudrier et le mousqueton, en le disant.',{place:10}),V('moteur','Grimper la voie jusqu’au relais','Atteindre le relais en restant dans la voie.',{place:1})];
+  c.palset='cycle';c.paliers={noms:PALS.cycle.n.slice(),seuils:[0,111,222,333]};
+  c.dispositif={nom:'Cordées de trois : grimpeur, assureur, contre-assureur et contrôleur',desc:'Chaque rotation compte une montée.',roles:'Le contrôleur vérifie le binôme et relève chaque réussite sur la fiche ; les rôles tournent à chaque montée.'};
+  return c}},
+ {id:'danse',titre:'Danse 5e · indicateur 2.0 (1, 10, 100)',sous:'Indice à lecture par chiffres · inspiré de l’exposé de L. Lacoste (groupe EPIC, 2024)',make(){const c=blank('indice');
+  Object.assign(c,{nom:'Danse · faire de l’effet sur le spectateur',apsa:'Danse de création',niveau:'college',source:'Inspiré de l’exposé de L. Lacoste (groupe EPIC, Journée Jean Zoro 2024) : en danse en 5e, les unités comptent les éléments du cadre de composition, les dizaines la lisibilité de l’intention, les centaines l’effet sur le spectateur ; un score de 124 se lit 1 effet, 2 intentions lisibles, 4 éléments du cadre. Rattachement aux fils et seuils : proposition EPS Mania, d’après une transcription automatique, à vérifier.'});
+  c.ordre=['moteur','social','methodo'];c.ind.mode='chiffres';
+  c.vecteurs=[V('social','Provoquer un effet sur le spectateur','Un moment fort que le public remarque.',{place:100}),V('moteur','Rendre l’intention lisible','Le spectateur reconnaît le verbe d’action dansé (se tordre, s’électrocuter…).',{place:10}),V('methodo','Respecter le cadre de composition','Les éléments imposés apparaissent dans la chorégraphie.',{place:1})];
+  c.palset='cycle';c.paliers={noms:PALS.cycle.n.slice(),seuils:[0,120,230,340]};
+  c.dispositif={nom:'Présentation de la chorégraphie à un groupe spectateur',desc:'Thème issu d’un remue-méninges sur l’horreur, verbes d’action imposés.',roles:'Les spectateurs relèvent les effets, les intentions reconnues et les éléments du cadre.'};
+  c.situations=[{id:uid(),nom:'Créer un moment fort',desc:'Scénario imposé, trajet dans l’espace et partie du corps qui initie le mouvement imposés ; inventer le bonus qui fait de l’effet.',ct:'vec',cv:c.vecteurs[0].id,aide:'res'}];
+  return c}},
+ {id:'nat',titre:'Savoir nager · s’engager ou renoncer',sous:'Radar d’auto-positionnement · inspiré de l’exposé de C. Albertini (groupe EPIC, 2024)',make(){const c=blank('radar');
+  Object.assign(c,{nom:'Sauvetage · décider de s’engager',apsa:'Natation (sauvetage)',niveau:'lycee',source:'Inspiré de l’exposé de C. Albertini (groupe EPIC, Journée Jean Zoro 2024) : après un scénario tiré au hasard, le nageur se positionne avec son binôme sur quatre axes (impact du scénario, mental, musculaire, respiratoire) pour décider de s’engager ou de renoncer. Descriptions des niveaux : proposition EPS Mania.'});
+  c.vecteurs=[V('moteur','Impact du scénario','Ce que le scénario (clapot, distance, victime) a demandé.',{niv:['Le scénario m’a dépassé','J’ai dû beaucoup m’adapter','J’ai géré avec quelques difficultés','J’ai géré sans difficulté']}),V('methodo','État mental','',{niv:['Je panique','Je doute','Je reste concentré','Je suis serein']}),V('moteur','État musculaire','',{niv:['Je n’ai plus de force','Je suis très fatigué','Je suis fatigué mais efficace','Je suis frais']}),V('moteur','État respiratoire','',{niv:['Je suis essoufflé','Je récupère mal','Je récupère','Je respire calmement']})];
+  c.palset='perso';c.paliers={noms:['Je renonce','Je m’engage avec une aide','Je peux m’engager, ça reste difficile','Je m’engage sereinement'],seuils:[0,1.8,2.6,3.3]};
+  c.dispositif={nom:'Scénario de sauvetage tiré au hasard',desc:'Le nageur réalise le scénario puis se positionne avec son observateur.',roles:'Le binôme observe, aide le nageur à se situer sur chaque axe et lui fait formuler sa décision.'};
+  return c}},
  ...Object.keys(FORMATS).map(f=>({id:'vide-'+f,titre:'Modèle vierge · '+FORMATS[f].l,sous:FORMATS[f].d,vide:true,make(){const c=blank(f);c.vecteurs=[V('moteur',''),V('moteur',''),V('methodo',''),V('social','')];
   if(f==='indice'){c.ind.cats=[{id:uid(),ic:'⚪',l:'',p:0,v:[]},{id:uid(),ic:'↗️',l:'',p:1,v:[]},{id:uid(),ic:'⬆️',l:'',p:10,v:[c.vecteurs[0].id]},{id:uid(),ic:'🎯',l:'',p:100,v:[c.vecteurs[0].id,c.vecteurs[1].id]}];c.paliers.seuils=[0,200,400,650]}
   if(f==='visuel'){c.vis.reps=c.vecteurs.map(v=>({id:uid(),ic:'✅',l:'',v:v.id}));c.paliers.seuils=[0,1,2,3]}
@@ -384,23 +417,29 @@ const TPL=[
 /* ---------- calculs ---------- */
 const actSet=(c,p)=>new Set(p?p.actifs:c.vecteurs.map(v=>v.id));
 const catVisible=(cat,act)=>cat.v.every(id=>act.has(id));
-const unlinked=c=>c.vecteurs.filter(v=>!c.ind.cats.some(k=>k.v.includes(v.id)));
+const chif=c=>c.format==='indice'&&c.ind.mode==='chiffres';
+const unlinked=c=>chif(c)?[]:c.vecteurs.filter(v=>!c.ind.cats.some(k=>k.v.includes(v.id)));
+const ordRank=(c,v)=>{const o=c.ordre||FORD;return o.indexOf(v.fil)};
+const byOrd=(c,vs)=>vs.slice().sort((a,b)=>ordRank(c,a)-ordRank(c,b));
 function top(vals,n){vals=vals.slice().sort((a,b)=>b-a);return n>0?vals.slice(0,n):vals}
 function combVal(c,a,act){const ids=a.filter(id=>act.has(id)&&vec(c,id));const s=ids.reduce((t,id)=>t+(+vec(c,id).pts||0),0);return s*(c.comb.mult&&ids.length>1?ids.length:1)}
 function maxes(c,act){const all=actSet(c,null);
+ if(chif(c)){const m=a=>c.vecteurs.filter(v=>a.has(v.id)).reduce((t,v)=>t+(+v.place||0)*9,0);return{max:m(act),full:m(all)}}
  if(c.format==='indice'){const n=+c.ind.n||0,mv=a=>Math.max(0,...c.ind.cats.filter(k=>catVisible(k,a)).map(k=>+k.p||0));return{max:(n||1)*mv(act),full:(n||1)*mv(all)}}
  if(c.format==='visuel'){const cnt=a=>c.vis.reps.filter(r=>!r.v||a.has(r.v)).length;return{max:cnt(act),full:cnt(all)}}
  if(c.format==='combinatoire'){const n=+c.comb.n||0,m=a=>combVal(c,c.vecteurs.map(v=>v.id),a);return{max:(n||1)*m(act),full:(n||1)*m(all)}}
  return{max:4,full:4}}
 function hasObs(o){return !!(o&&o.t)}
 function score(c,p,o){if(!hasObs(o))return null;const act=actSet(c,p);
+ if(chif(c))return c.vecteurs.filter(v=>act.has(v.id)).reduce((t,v)=>t+(+v.place||0)*Math.min(9,(o.cnt&&o.cnt[v.id])||0),0);
  if(c.format==='indice'){const vals=(o.taps||[]).map(id=>c.ind.cats.find(k=>k.id===id)).filter(k=>k&&catVisible(k,act)).map(k=>+k.p||0);return top(vals,+c.ind.n||0).reduce((a,b)=>a+b,0)}
  if(c.format==='visuel')return c.vis.reps.filter(r=>(!r.v||act.has(r.v))&&o.rep&&o.rep[r.id]).length;
  if(c.format==='combinatoire'){const vals=(o.acts||[]).map(a=>combVal(c,a,act));return top(vals,+c.comb.n||0).reduce((a,b)=>a+b,0)}
  const W=c.rad.coef;let sw=0,s=0;c.vecteurs.forEach(v=>{if(!act.has(v.id))return;const n=o.niv&&o.niv[v.id];if(!n)return;const w=+W[v.fil]||1;sw+=w;s+=w*n});return sw?s/sw:null}
 function seuils(c,p){const s=c.paliers.seuils.map(x=>+x||0);if(c.format==='radar')return s;const m=maxes(c,actSet(c,p));const r=m.full?m.max/m.full:1;return s.map(x=>x*r)}
 function palier(c,p,o){const sc=score(c,p,o);if(sc==null)return null;const th=seuils(c,p);let i=0;for(let k=1;k<4;k++)if(sc>=th[k]-1e-9)i=k;return i}
-function besoin(c,p,o){if(!hasObs(o))return null;const act=actSet(c,p);const order=(ids)=>ids.map(id=>vec(c,id)).filter(Boolean).sort((a,b)=>FORD.indexOf(a.fil)-FORD.indexOf(b.fil));
+function besoin(c,p,o){if(!hasObs(o))return null;const act=actSet(c,p);const order=(ids)=>byOrd(c,ids.map(id=>vec(c,id)).filter(Boolean));
+ if(chif(c)){const vs=order(c.vecteurs.filter(v=>act.has(v.id)).map(v=>v.id));if(!vs.length)return null;const n=v=>Math.min(9,(o.cnt&&o.cnt[v.id])||0);const mn=Math.min(...vs.map(n));if(mn>=9)return null;return vs.find(v=>n(v)===mn).id}
  if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act)).sort((a,b)=>a.p-b.p);const got=new Set((o.taps||[]));let best=-1;cats.forEach((k,i)=>{if(got.has(k.id))best=i});
   for(let i=best+1;i<cats.length;i++){const have=best>=0?new Set(cats[best].v):new Set();const miss=order(cats[i].v.filter(id=>!have.has(id)));if(miss.length)return miss[0].id}
   const pm=unlinked(c).filter(v=>act.has(v.id)&&!(o.pres&&o.pres[v.id]));return pm.length?order(pm.map(v=>v.id))[0].id:null}
@@ -408,6 +447,15 @@ function besoin(c,p,o){if(!hasObs(o))return null;const act=actSet(c,p);const ord
  if(c.format==='combinatoire'){const ids=c.vecteurs.filter(v=>act.has(v.id));if(!ids.length)return null;const f={};ids.forEach(v=>f[v.id]=0);(o.acts||[]).forEach(a=>a.forEach(id=>{if(id in f)f[id]++}));
   const mn=Math.min(...Object.values(f));const tot=(o.acts||[]).length;if(tot&&mn>=tot)return null;return order(ids.filter(v=>f[v.id]===mn).map(v=>v.id))[0].id}
  const ids=c.vecteurs.filter(v=>act.has(v.id));let mn=5,res=null;order(ids.map(v=>v.id)).forEach(v=>{const n=(o.niv&&o.niv[v.id])||0;if(n<mn){mn=n;res=v.id}});return mn>=4?null:res}
+function force(c,p,o){if(!hasObs(o))return null;const act=actSet(c,p),vs=byOrd(c,c.vecteurs.filter(v=>act.has(v.id)));if(!vs.length)return null;
+ const pick=(n)=>{const mx=Math.max(...vs.map(n));if(!(mx>0))return null;const b=besoin(c,p,o);const v=vs.filter(v=>n(v)===mx).find(v=>v.id!==b);return v?v.id:null};
+ if(chif(c))return pick(v=>(o.cnt&&o.cnt[v.id])||0);
+ if(c.format==='indice'){const got=new Set(o.taps||[]);const cats=c.ind.cats.filter(k=>catVisible(k,act)&&got.has(k.id)&&k.v.length).sort((a,b)=>b.p-a.p);if(cats.length){const v=byOrd(c,cats[0].v.map(id=>vec(c,id)).filter(Boolean));return v.length?v[v.length-1].id:null}const pr=vs.find(v=>o.pres&&o.pres[v.id]);return pr?pr.id:null}
+ if(c.format==='visuel'){const r=c.vis.reps.filter(r=>r.v&&act.has(r.v)&&o.rep&&o.rep[r.id]);return r.length?byOrd(c,r.map(r=>vec(c,r.v)).filter(Boolean))[0].id:null}
+ if(c.format==='combinatoire')return pick(v=>(o.acts||[]).filter(a=>a.includes(v.id)).length);
+ return pick(v=>(o.niv&&o.niv[v.id])||0)}
+function generation(c){let vs;if(c.format==='indice')vs=chif(c)?c.vecteurs:c.vecteurs.filter(v=>c.ind.cats.some(k=>k.v.includes(v.id)));else if(c.format==='visuel')vs=c.vecteurs.filter(v=>c.vis.reps.some(r=>r.v===v.id));else vs=c.vecteurs;
+ const f=new Set(vs.map(v=>v.fil));if(f.size===3)return '2.0';if(f.size===2&&f.has('moteur')&&f.has('methodo'))return '1.0';return ''}
 function units(c){if(c.echelle==='collectif')return c.equipes.map(e=>({id:e.id,label:e.nom||'Équipe sans nom',sub:e.membres.map(id=>{const s=elv(c,id);return s?s.prenom:''}).filter(Boolean).join(', ')}));
  const k=cls(c.classeId);return k?k.eleves.map(s=>({id:s.id,label:s.prenom+' '+s.nom})):[]}
 const elv=(c,id)=>{const k=cls(c.classeId);return k?k.eleves.find(s=>s.id===id):null};
@@ -439,6 +487,8 @@ const seg=(items,on,a)=>`<div class="seg" role="group">${items.map(([v,l,dis])=>
 const mvBtns=(a,id,i,n)=>`<div class="mv"><button class="ico" data-a="${a}" data-x="${id}|-1" ${i===0?'disabled':''} aria-label="Monter">↑</button><button class="ico" data-a="${a}" data-x="${id}|1" ${i===n-1?'disabled':''} aria-label="Descendre">↓</button></div>`;
 const delBtn=(a,id,lab)=>`<button class="ico" data-a="${a}" data-x="${id}" aria-label="${esc(lab||'Supprimer')}" title="${esc(lab||'Supprimer')}">✕</button>`;
 const keptIdx=(arr,n)=>{const o=arr.slice().sort((a,b)=>b.v-a.v||a.ix-b.ix);return new Set((n>0?o.slice(0,n):o).map(x=>x.ix))};
+const AIDES={auto:'En autonomie',res:'Étayage : ressource (fiche, matériel, outil)',guid:'Guidage par l’enseignant'};
+const vLine=(c,id,lab)=>{const v=id&&vec(c,id);return v?`<div><span class="mute">${lab}</span> ${filChip(v)} ${esc(vname(v))}</div>`:''};
 const palColor=i=>['#C2541A','#F2A65A','#78A9EC','#2A73D6'][i];
 
 /* ---------- navigation ---------- */
@@ -473,7 +523,7 @@ function vClass(){const k=cls(S.ui.id);if(!k){S.ui.view='classes';return vClasse
 const TABS=[['concevoir','Concevoir'],['sequence','Séquence'],['observer','Observer'],['aiguiller','Aiguiller'],['synthese','Synthèse'],['bilan','Bilan']];
 function vCombo(){const c=cur();if(!c){S.ui.view='home';return vHome()}const k=cls(c.classeId),t=S.ui.tab||'concevoir';
  return `<section class="band" style="padding-bottom:0"><div class="wrapmax"><p class="crumb"><button class="link" data-a="home">Mes combos</button> › ${esc(c.nom||'Combo sans nom')}</p>
- <div class="head"><div><h1>${esc(c.nom||'Combo sans nom')}</h1><p class="lead">${FORMATS[c.format].ico} ${esc(FORMATS[c.format].l)} · ${c.echelle==='collectif'?'indicateur collectif':'indicateur individuel'}${c.apsa?' · '+esc(c.apsa):''} · ${k?esc(k.nom):'<b>aucune classe choisie</b>'}${c.version>1?' · version '+c.version:''}</p></div>
+ <div class="head"><div><h1>${esc(c.nom||'Combo sans nom')}</h1><p class="lead">${FORMATS[c.format].ico} ${esc(FORMATS[c.format].l)}${chif(c)?' (lecture par chiffres)':''}${generation(c)?' · indicateur '+generation(c):''} · ${c.echelle==='collectif'?'indicateur collectif':'indicateur individuel'}${c.apsa?' · '+esc(c.apsa):''} · ${k?esc(k.nom):'<b>aucune classe choisie</b>'}${c.version>1?' · version '+c.version:''}</p></div>
  <div class="acts noprint"><button class="btn" data-a="proj">Projeter l’indicateur</button><button class="btn" data-a="dupCombo">Dupliquer</button><button class="btn dgr" data-a="delCombo">Supprimer</button></div></div>
  <div class="tabs noprint" role="tablist">${TABS.map(([v,l])=>`<button class="tab ${v===t?'on':''}" role="tab" aria-selected="${v===t}" data-a="tab" data-x="${v}">${l}</button>`).join('')}</div></div></section>
  <section class="band"><div class="wrapmax"><h2 class="ptitle">${esc(c.nom)} · ${esc((TABS.find(x=>x[0]===t)||[])[1]||'')}</h2>${({concevoir:tConcevoir,sequence:tSequence,observer:tObserver,aiguiller:tAiguiller,synthese:tSynthese,bilan:tBilan}[t]||tConcevoir)(c)}</div></section>`}
@@ -481,9 +531,9 @@ function vCombo(){const c=cur();if(!c){S.ui.view='home';return vHome()}const k=c
 /* ----- Concevoir ----- */
 function tConcevoir(c){const locked=c.passages.some(p=>Object.values(p.obs).some(hasObs));
  const cnt={moteur:0,methodo:0,social:0};c.vecteurs.forEach(v=>cnt[v.fil]++);
- const warnsV=[];if(!cnt.moteur)warnsV.push('Aucun vecteur moteur : dans la démarche EPIC, les dimensions méthodologique et sociale sont toujours au service des progrès moteurs.');
- else if(cnt.moteur<Math.max(cnt.methodo,cnt.social))warnsV.push('Le fil moteur doit rester le plus épais : il y a ici plus de vecteurs d’un autre fil que de vecteurs moteurs.');
+ const warnsV=[];if(!c.vecteurs.length)warnsV.push('Aucun vecteur pour le moment.');
  if(c.vecteurs.some(v=>!v.nom.trim()))warnsV.push('Certains vecteurs n’ont pas encore de nom.');
+ const ord=c.ordre||FORD;
  const vOpts=c.vecteurs.map(v=>[v.id,FILS[v.fil].l+' · '+vname(v)]);
  return `<div class="cards" style="margin-top:0">
  <div class="card wide"><h2><span class="num">1</span>Contexte et priorités</h2><p class="hint">L’entrée se fait sur le terrain, avant la séquence : croisez l’activité de vos élèves et les éléments singuliers du contexte pour cibler des priorités, dans le cadre des programmes.</p>
@@ -494,22 +544,26 @@ function tConcevoir(c){const locked=c.passages.some(p=>Object.values(p.obs).some
  <label>Source ou référence${iT('source',c.source,'Article, ouvrage, collègue…')}</label></div>
 
  <div class="card wide"><h2><span class="num">2</span>Vecteurs sur les trois fils</h2><p class="hint">Les priorités deviennent des vecteurs, parce qu’ils viennent du terrain : fil moteur, fil méthodologique, fil social. L’indicateur doit permettre de les tresser.</p>
- <div class="tresse" aria-label="Épaisseur des fils">${FORD.map(f=>`<div><span>${esc(FILS[f].lf)}</span><i style="height:${Math.max(3,4+cnt[f]*5)}px;background:${FILS[f].c}"></i><b>${cnt[f]}</b></div>`).join('')}</div>
+ <h3>Hiérarchie des fils</h3><p class="hint">Pour le groupe EPIC, le fil moteur est en général le plus épais, mais la hiérarchie est locale : elle dépend de l’APSA, des élèves, de l’établissement, des programmes et de votre professionnalité, et elle peut changer d’une séquence à l’autre. En escalade en 6e, sur une première séquence, la sécurité (fil méthodologique) peut passer d’abord, puis le social, puis le moteur. Cet ordre décide de la ligne de faille travaillée en priorité et de l’ordre d’ajout des vecteurs aux passages.</p>
+ <div class="acts" style="margin:8px 0">${ord.map((f,i)=>`<span class="fil ${f}" style="font-size:14px;padding:6px 10px">${i+1}. ${esc(FILS[f].l)}</span><button class="ico" data-a="mvFil" data-x="${f}|-1" ${i?'':'disabled'} aria-label="Monter le ${esc(FILS[f].lf)}">↑</button>`).join('')}</div>
+ ${ord[0]!=='moteur'?`<div class="tip">Le ${esc(FILS[ord[0]].lf)} passe ici avant le fil moteur : un choix assumé, à justifier par le contexte.</div>`:''}
+ <div class="tresse" aria-label="Épaisseur des fils">${ord.map(f=>`<div><span>${esc(FILS[f].lf)}</span><i style="height:${Math.max(3,4+cnt[f]*5)}px;background:${FILS[f].c}"></i><b>${cnt[f]}</b></div>`).join('')}</div>
  ${warnsV.map(w=>`<div class="warn">${esc(w)}</div>`).join('')}
  <div class="ed">${c.vecteurs.map((v,i)=>`<div class="edrow" style="border-left:6px solid ${FILS[v.fil].c}">${mvBtns('mvVec',v.id,i,c.vecteurs.length)}<div class="body"><div class="line c2">${sel('vecteurs.'+i+'.fil',v.fil,FORD.map(f=>[f,FILS[f].l]))}${iT('vecteurs.'+i+'.nom',v.nom,'Nom du vecteur (ce que l’élève doit réussir)')}</div>${iT('vecteurs.'+i+'.desc',v.desc,'Ce qu’on voit chez l’élève qui réussit (facultatif)')}</div>${delBtn('delVec',v.id,'Supprimer ce vecteur')}</div>`).join('')}</div>
  <div class="acts mt">${FORD.map(f=>`<button class="btn sm" data-a="addVec" data-x="${f}">+ Vecteur ${FILS[f].l.toLowerCase()}</button>`).join('')}</div></div>
 
  <div class="card wide"><h2><span class="num">3</span>Indicateur</h2>
  <div class="bar">${seg(Object.keys(FORMATS).map(f=>[f,FORMATS[f].ico+' '+FORMATS[f].l,locked&&f!==c.format]),c.format,'setFormat')}${seg([['individuel','Individuel',locked&&c.echelle!=='individuel'],['collectif','Collectif (équipes)',locked&&c.echelle!=='collectif']],c.echelle,'setEch')}</div>
- <p class="hint">${esc(FORMATS[c.format].d)}${locked?' Des observations sont déjà saisies : pour changer de format ou d’échelle, dupliquez le combo.':''}</p>
+ ${generation(c)?`<p><span class="chip" style="font-size:14px">Indicateur ${generation(c)}</span> <span class="hint">${generation(c)==='2.0'?'Il tresse les trois fils dans le même indicateur.':'Il réunit les fils moteur et méthodologique.'}</span></p>`:''}
+ <p class="hint">${chif(c)?'':esc(FORMATS[c.format].d)}${locked?' Des observations sont déjà saisies : pour changer de format ou d’échelle, dupliquez le combo.':''}</p>
  ${edFormat(c,vOpts)}</div>
 
  <div class="card wide"><h2><span class="num">4</span>Paliers et calibrage</h2>${edPaliers(c)}</div>
 
  <div class="card wide"><h2><span class="num">5</span>Dispositif et situations d’apprentissage</h2><p class="hint">L’indicateur ne prend son sens qu’associé à un dispositif : une forme scolaire de pratique qui fait référence à l’APSA mais s’autorise des aménagements pour être accessible à tous. Dispositif, indicateur et contexte forment le combo.</p>
- <div class="f2"><label>Dispositif (situation complexe)${iT('dispositif.nom',c.dispositif.nom,'ex. Match à 4 contre 4 avec observateurs')}</label></div><label>Organisation, règles, aménagements${iA('dispositif.desc',c.dispositif.desc,'Terrain, effectifs, rôles, règles aménagées')}</label>
- <h3 style="margin-top:16px">Situations d’apprentissage vers lesquelles aiguiller</h3><p class="hint">Chaque situation vise un palier (groupes par niveau) ou un vecteur (groupes par besoin). L’onglet Aiguiller les propose aux bons élèves après chaque passage.</p>
- <div class="ed">${c.situations.map((s,i)=>`<div class="edrow"><div></div><div class="body"><div class="line c2">${sel('situations.'+i+'.cible',s.ct+':'+s.cv,[...c.paliers.noms.map((n,k)=>['pal:'+k,'Palier : '+n]),...c.vecteurs.map(v=>['vec:'+v.id,'Besoin : '+vname(v)])])}${iT('situations.'+i+'.nom',s.nom,'Nom de la situation')}</div>${iT('situations.'+i+'.desc',s.desc,'But, organisation, critère de réussite')}</div>${delBtn('delSit',s.id,'Supprimer cette situation')}</div>`).join('')||'<p class="mute">Aucune situation pour le moment.</p>'}</div>
+ <div class="f2"><label>Dispositif (situation complexe)${iT('dispositif.nom',c.dispositif.nom,'ex. Match à 4 contre 4 avec observateurs')}</label></div><label>Organisation, règles, aménagements${iA('dispositif.desc',c.dispositif.desc,'Terrain, effectifs, règles aménagées')}</label><label>Rôles des élèves pendant le passage (qui fait quoi, coévaluation)${iA('dispositif.roles',c.dispositif.roles,'ex. trinôme : un nageur, un chronométreur, un compteur de coups de bras')}</label>
+ <h3 style="margin-top:16px">Situations d’apprentissage vers lesquelles aiguiller</h3><p class="hint">Chaque situation vise un palier (groupes par niveau) ou un vecteur (groupes par besoin). L’aiguillage est un étayage : soit une ressource extérieure qui soutient provisoirement l’élève (fiche, matériel, outil), soit un guidage par l’enseignant, appelé à être dévolu aux élèves au fil du cursus. Une situation peut aussi être purement sociale, par exemple apprendre à arbitrer.</p>
+ <div class="ed">${c.situations.map((s,i)=>`<div class="edrow"><div></div><div class="body"><div class="line c2">${sel('situations.'+i+'.cible',s.ct+':'+s.cv,[...c.paliers.noms.map((n,k)=>['pal:'+k,'Palier : '+n]),...c.vecteurs.map(v=>['vec:'+v.id,'Besoin : '+vname(v)])])}${iT('situations.'+i+'.nom',s.nom,'Nom de la situation')}</div>${iT('situations.'+i+'.desc',s.desc,'But, organisation, critère de réussite')}${sel('situations.'+i+'.aide',s.aide||'auto',Object.entries(AIDES),false)}</div>${delBtn('delSit',s.id,'Supprimer cette situation')}</div>`).join('')||'<p class="mute">Aucune situation pour le moment.</p>'}</div>
  <div class="acts mt"><button class="btn sm" data-a="addSit">+ Situation d’apprentissage</button></div></div>
 
  ${c.echelle==='collectif'?edEquipes(c):''}
@@ -517,8 +571,13 @@ function tConcevoir(c){const locked=c.passages.some(p=>Object.values(p.obs).some
 
 function edFormat(c,vOpts){
  if(!c.vecteurs.length)return '<div class="tip">Ajoutez d’abord des vecteurs (étape 2).</div>';
+ if(c.format==='indice'&&chif(c)){const pl=c.vecteurs.map(v=>+v.place);const dup=pl.some((p,i)=>pl.indexOf(p)!==i);
+  return `${seg([['cat','Catégories d’actions (1, 10, 100…)'],['chiffres','Lecture par chiffres (1-10-100)']],'chiffres','indMode')}
+  <p class="hint">Chaque vecteur occupe un rang : unités, dizaines, centaines… À chaque réussite observée, son chiffre augmente de 1 (jusqu’à 9). Le score se lit chiffre par chiffre : en danse, 124 signifie 1 effet sur le spectateur, 2 intentions lisibles et 4 éléments du cadre de composition. Le plus petit chiffre révèle la ligne de faille, le plus grand la ligne de force. Mettez au rang le plus haut le vecteur qui compte le plus dans votre contexte.</p>
+  <div class="ed">${byOrd(c,c.vecteurs).sort((a,b)=>b.place-a.place).map(v=>{const i=c.vecteurs.indexOf(v);return `<div class="edrow" style="grid-template-columns:minmax(0,1fr) 12em;border-left:6px solid ${FILS[v.fil].c}"><div>${filChip(v)} <b>${esc(vname(v))}</b></div>${sel('vecteurs.'+i+'.place',v.place,PLACES)}</div>`}).join('')}</div>
+  ${dup?'<div class="warn">Deux vecteurs occupent le même rang : le score ne se lit plus chiffre par chiffre.</div>':''}`}
  if(c.format==='indice'){const ul=unlinked(c);
-  return `<div class="f2"><label>Nombre de meilleures actions retenues${iN('ind.n',c.ind.n,'10',0)}<span class="hint">0 = toutes les actions comptent (comme l’indicateur collectif de Testud).</span></label></div>
+  return `${seg([['cat','Catégories d’actions (1, 10, 100…)'],['chiffres','Lecture par chiffres (1-10-100)']],'cat','indMode')}<div class="f2"><label>Nombre de meilleures actions retenues${iN('ind.n',c.ind.n,'10',0)}<span class="hint">0 = toutes les actions comptent (comme l’indicateur collectif de Testud).</span></label></div>
   <h3>Catégories d’actions</h3><p class="hint">Du plus faible au plus fort. Cochez les vecteurs qu’une catégorie réunit : elle n’apparaît pendant l’observation que si tous ses vecteurs sont comptés à ce passage.</p>
   <div class="ed">${c.ind.cats.map((k,i)=>`<div class="edrow">${mvBtns('mvCat',k.id,i,c.ind.cats.length)}<div class="body"><div class="line c3">${iT('ind.cats.'+i+'.ic',k.ic,'🎯')}${iT('ind.cats.'+i+'.l',k.l,'Image de l’action (ex. balle remontée vers le haut)')}<input type="number" inputmode="decimal" data-b="ind.cats.${i}.p" value="${k.p??''}" step="any" data-r="1" aria-label="Points"></div><div class="vchips">${c.vecteurs.map(v=>`<label class="${k.v.includes(v.id)?'on':''}"><input type="checkbox" data-a="catVec" data-x="${k.id}|${v.id}" ${k.v.includes(v.id)?'checked':''}> ${filChip(v)} ${esc(vname(v))}</label>`).join('')}</div></div>${delBtn('delCat',k.id,'Supprimer cette catégorie')}</div>`).join('')}</div>
   <div class="acts mt"><button class="btn sm" data-a="addCat">+ Catégorie</button><button class="btn sm" data-a="pow10">Points 0, 1, 10, 100… dans l’ordre</button></div>
@@ -581,17 +640,22 @@ function tObserver(c){const us=units(c),p=curPass(c);
  if(!us.length)return `<div class="empty">${c.echelle==='collectif'?'Aucune équipe : composez-les dans Concevoir, étape 6.':'Aucun élève : choisissez une classe dans Concevoir, étape 1.'}</div>`;
  if(!p)return '<div class="empty">Aucun passage : ajoutez-en un dans l’onglet Séquence.</div>';
  const act=actSet(c,p),inact=c.vecteurs.filter(v=>!act.has(v.id));
- return `<div class="bar">${passSeg(c,p)}<button class="btn" data-a="proj">Projeter l’indicateur</button></div>
+ return `<div class="bar">${passSeg(c,p)}<button class="btn" data-a="proj">Projeter l’indicateur</button><button class="btn" data-a="sheets">Imprimer les fiches papier</button></div>
  <p><b>Comptés :</b> ${c.vecteurs.filter(v=>act.has(v.id)).map(v=>filChip(v)+' '+esc(vname(v))).join(' · ')||'aucun'}${inact.length?`<br><span class="mute"><b>Vécus mais non comptés :</b> ${inact.map(v=>esc(vname(v))).join(' · ')}</span>`:''}</p>
- <div class="list scroll"><table class="stack"><thead><tr><th>${c.echelle==='collectif'?'Équipe':'Élève'}</th><th class="num">Score</th><th>Palier</th><th>Vecteur prioritaire</th></tr></thead><tbody>
- ${us.map(u=>{const o=p.obs[u.id],sc=score(c,p,o),b=besoin(c,p,o),bv=b&&vec(c,b);return `<tr data-a="obs" data-x="${u.id}"><td data-l="${c.echelle==='collectif'?'Équipe':'Élève'}"><b>${esc(u.label)}</b>${u.sub?`<br><small class="mute">${esc(u.sub)}</small>`:''}</td><td class="num" data-l="Score">${scoreTxt(c,sc)}</td><td data-l="Palier">${palChip(c,palier(c,p,o))}</td><td data-l="Priorité">${hasObs(o)?(bv?filChip(bv)+' '+esc(vname(bv)):'<span class="mute">Consolider</span>'):''}</td></tr>`}).join('')}
+ <div class="list scroll"><table class="stack"><thead><tr><th>${c.echelle==='collectif'?'Équipe':'Élève'}</th><th class="num">Score</th><th>Palier</th><th>Ligne de force</th><th>Ligne de faille</th></tr></thead><tbody>
+ ${us.map(u=>{const o=p.obs[u.id],sc=score(c,p,o),b=besoin(c,p,o),bv=b&&vec(c,b),fo=force(c,p,o),fv=fo&&vec(c,fo);return `<tr data-a="obs" data-x="${u.id}"><td data-l="${c.echelle==='collectif'?'Équipe':'Élève'}"><b>${esc(u.label)}</b>${u.sub?`<br><small class="mute">${esc(u.sub)}</small>`:''}</td><td class="num" data-l="Score">${scoreTxt(c,sc)}</td><td data-l="Palier">${palChip(c,palier(c,p,o))}</td><td data-l="Force">${fv?filChip(fv)+' '+esc(vname(fv)):''}</td><td data-l="Faille">${hasObs(o)?(bv?filChip(bv)+' '+esc(vname(bv)):'<span class="mute">Consolider</span>'):''}</td></tr>`}).join('')}
  </tbody></table></div><p class="hint">Touchez une ligne pour observer. La saisie est enregistrée à chaque geste.</p>`}
 
 function drawer(){const d=$('#dr'),c=cur(),o0=S.ui.obs;if(!c||!o0){d.classList.remove('on');$('#scrim').classList.remove('on');d.innerHTML='';return}
  const p=pas(c,o0.pid),us=units(c),i=us.findIndex(u=>u.id===o0.u);if(!p||i<0){S.ui.obs=null;return drawer()}
  const u=us[i],o=p.obs[u.id]||{},act=actSet(c,p),sc=score(c,p,o),pi=palier(c,p,o),th=seuils(c,p),m=maxes(c,act);
  let body='';
- if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act)),cnt={};(o.taps||[]).forEach(id=>cnt[id]=(cnt[id]||0)+1);
+ if(chif(c)){const vs=c.vecteurs.filter(v=>act.has(v.id)).sort((a,b)=>b.place-a.place),off=c.vecteurs.filter(v=>!act.has(v.id));
+  body+=`<div class="sec"><h3>Chaque réussite observée <small>un chiffre par vecteur</small></h3><div style="display:flex;gap:6px;margin:4px 0 12px">${vs.map(v=>`<div style="flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-top:6px solid ${FILS[v.fil].c};border-radius:10px;padding:6px"><b style="font:800 34px/1 var(--display)">${Math.min(9,(o.cnt&&o.cnt[v.id])||0)}</b><br><small class="mute">${placeNom(v.place)}</small></div>`).join('')}</div>
+  <div class="taps">${vs.map(v=>`<button class="tapb" style="border-top-color:${FILS[v.fil].c}" data-a="dig" data-x="${v.id}" ${((o.cnt&&o.cnt[v.id])||0)>=9?'disabled':''}><span>${filChip(v)}</span><b>${esc(vname(v))}</b><span class="pts">+${fmt0(v.place)}</span><span class="cnt">× ${(o.cnt&&o.cnt[v.id])||0}</span></button>`).join('')}</div>
+  ${off.length?`<p class="hint">Vécus mais non comptés : ${off.map(v=>esc(vname(v))).join(' · ')}</p>`:''}
+  <div class="acts mt"><button class="btn sm" data-a="undo" ${(o.hist||[]).length?'':'disabled'}>Annuler la dernière réussite</button><button class="btn sm dgr" data-a="clrObs" ${hasObs(o)?'':'disabled'}>Effacer l’observation</button></div></div>`}
+ else if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act)),cnt={};(o.taps||[]).forEach(id=>cnt[id]=(cnt[id]||0)+1);
   const vals=(o.taps||[]).map((id,ix)=>({ix,k:c.ind.cats.find(k=>k.id===id)})).filter(x=>x.k&&catVisible(x.k,act));const kept=keptIdx(vals.map(x=>({ix:x.ix,v:+x.k.p||0})),+c.ind.n||0);
   body+=`<div class="sec"><h3>Chaque action observée <small>${+c.ind.n?c.ind.n+' meilleures retenues':'toutes comptent'}</small></h3><div class="taps">${cats.map((k,j)=>`<button class="tapb" style="border-top-color:${palColor(Math.min(3,Math.round(j*3/Math.max(1,cats.length-1))))}" data-a="tap" data-x="${k.id}"><span class="em">${esc(k.ic||'•')}</span><b>${esc(k.l||'Catégorie sans nom')}</b><span class="pts">${fmt0(k.p)} pt${k.p>1?'s':''}</span><span class="cnt">× ${cnt[k.id]||0}</span></button>`).join('')}</div>
   ${(o.taps||[]).length?`<div class="hist">${(o.taps||[]).map((id,ix)=>{const k=c.ind.cats.find(k=>k.id===id);return k?`<span class="${kept.has(ix)?'kept':''}" title="${esc(k.l)}">${esc(k.ic||'')} ${fmt0(k.p)}</span>`:''}).join('')}</div><p class="hint">En or : les actions retenues dans le score.</p>`:''}
@@ -608,9 +672,10 @@ function drawer(){const d=$('#dr'),c=cur(),o0=S.ui.obs;if(!c||!o0){d.classList.r
  if(c.format==='radar'){const av=c.vecteurs.filter(v=>act.has(v.id));
   body+=`<div class="sec">${av.map(v=>{const n=o.niv&&o.niv[v.id];return `<div class="vrow"><div>${filChip(v)} ${esc(vname(v))}</div><div class="lv4">${[1,2,3,4].map(k=>`<button class="${n===k?'on':''}" data-a="rad" data-x="${v.id}|${k}" aria-pressed="${n===k}"><b>${k}</b>${esc(v.niv[k-1]||'')}</button>`).join('')}</div></div>`}).join('')}
   <div class="radarbox">${radarSVG(c,[{vals:o.niv||{},col:'var(--bleu)'}],260)}</div><div class="acts mt"><button class="btn sm dgr" data-a="clrObs" ${hasObs(o)?'':'disabled'}>Effacer l’observation</button></div></div>`}
- const thTxt=c.format==='radar'?'':(m.full&&m.max!==m.full?` · seuils recalculés pour les vecteurs comptés : ${th.slice(1).map(x=>fmt(Math.round(x*10)/10)).join(' / ')}`:'');
+ const thTxt=c.format==='radar'?'':(m.full&&m.max!==m.full?` · seuils recalculés pour les vecteurs comptés : ${th.slice(1).map(x=>fmt(x>=10?Math.round(x):Math.round(x*10)/10)).join(' / ')}`:'');
  d.innerHTML=`<div class="dh"><h2>${esc(u.label)}</h2><div class="nav2"><button data-a="obsNav" data-x="-1" ${i?'':'disabled'} aria-label="Précédent">←</button><button data-a="obsNav" data-x="1" ${i<us.length-1?'':'disabled'} aria-label="Suivant">→</button><button data-a="close" aria-label="Fermer">✕</button></div>
- <div class="big"><span class="note ${pi==null?'s-':'s'+pi}">${esc(palNom(c,pi))}</span><span>${scoreTxt(c,sc)}${thTxt}</span></div></div>${body}
+ <div class="big"><span class="note ${pi==null?'s-':'s'+pi}">${esc(palNom(c,pi))}</span><span>${scoreTxt(c,sc)}${thTxt}</span></div></div>
+ ${hasObs(o)?`<div class="sec" style="font-size:14px;display:grid;gap:4px">${vLine(c,force(c,p,o),'Ligne de force :')||'<div class="mute">Ligne de force : pas encore</div>'}${vLine(c,besoin(c,p,o),'Ligne de faille :')||'<div class="mute">Ligne de faille : aucune, consolider</div>'}</div>`:''}${body}
  <div class="sec"><button class="btn blu" data-a="obsNav" data-x="1" ${i<us.length-1?'':'disabled'} style="width:100%">${i<us.length-1?'Suivant : '+esc(us[i+1].label):'Dernier de la liste'}</button></div>`;
  d.classList.add('on');$('#scrim').classList.add('on')}
 
@@ -623,9 +688,9 @@ function groupsOf(c,p,mode){const us=units(c),G=new Map(),none=[];
   const i=+k.slice(1);return{t:c.paliers.noms[i],sub:'Palier '+(i+1),col:palColor(i),L,sits:c.situations.filter(s=>s.ct==='pal'&&+s.cv===i)}});
  return{out,none}}
 function tAiguiller(c){const p=curPass(c);if(!p)return '<div class="empty">Aucun passage : ajoutez-en un dans l’onglet Séquence.</div>';const mode=S.ui.mode||'besoin',{out,none}=groupsOf(c,p,mode);
- return `<div class="bar">${passSeg(c,p)}${seg([['besoin','Groupes par besoin'],['niveau','Groupes par niveau']],mode,'mode')}<button class="btn" data-a="copyGroups">Copier les groupes</button><button class="btn" data-a="print">Imprimer</button></div>
- <p class="hint">${mode==='besoin'?'Chaque élève rejoint le vecteur prioritaire révélé par son score : la catégorie, le repère ou le niveau qui lui manque, en commençant par le fil moteur.':'Chaque élève rejoint le groupe de son palier.'} Les situations viennent de Concevoir, étape 5.</p>
- ${out.length?`<div class="groups">${out.map(g=>`<div class="grp" style="--c:${g.col}"><h3><span>${esc(g.t)}</span><span class="chip">${g.L.length}</span></h3><p class="hint" style="margin:0">${esc(g.sub)}</p><div class="names">${g.L.map(u=>`<span>${esc(u.label)}</span>`).join('')}</div>${g.sits.length?g.sits.map(s=>`<div class="sit"><b>${esc(s.nom||'Situation sans nom')}</b>${esc(s.desc)}</div>`).join(''):`<div class="sit mute">Aucune situation prévue pour ce groupe. <button class="link" data-a="tab" data-x="concevoir">En ajouter une</button></div>`}</div>`).join('')}</div>`:'<div class="empty">Aucune observation pour ce passage.</div>'}
+ return `<div class="bar">${passSeg(c,p)}${seg([['besoin','Groupes par besoin (lignes de faille)'],['niveau','Groupes par niveau']],mode,'mode')}<button class="btn" data-a="copyGroups">Copier les groupes</button><button class="btn" data-a="print">Imprimer</button></div>
+ <p class="hint">${mode==='besoin'?'Chaque élève rejoint la ligne de faille révélée par son score : la catégorie, le repère, le chiffre ou le niveau qui lui manque, dans l’ordre de votre hiérarchie des fils.':'Chaque élève rejoint le groupe de son palier.'} Les situations viennent de Concevoir, étape 5. Pendant que les groupes travaillent, vous circulez de l’un à l’autre pour réexpliquer, conseiller et guider.</p>
+ ${out.length?`<div class="groups">${out.map(g=>`<div class="grp" style="--c:${g.col}"><h3><span>${esc(g.t)}</span><span class="chip">${g.L.length}</span></h3><p class="hint" style="margin:0">${esc(g.sub)}</p><div class="names">${g.L.map(u=>`<span>${esc(u.label)}</span>`).join('')}</div>${g.sits.length?g.sits.map(s=>`<div class="sit"><b>${esc(s.nom||'Situation sans nom')}</b>${esc(s.desc)}<br><span class="chip">${esc(AIDES[s.aide||'auto'])}</span></div>`).join(''):`<div class="sit mute">Aucune situation prévue pour ce groupe. <button class="link" data-a="tab" data-x="concevoir">En ajouter une</button></div>`}</div>`).join('')}</div>`:'<div class="empty">Aucune observation pour ce passage.</div>'}
  ${none.length?`<p class="hint" style="margin-top:14px"><b>Non observés :</b> ${none.map(u=>esc(u.label)).join(', ')}</p>`:''}`}
 
 /* ----- Synthèse ----- */
@@ -645,7 +710,7 @@ function tSynthese(c){const us=units(c),ps=c.passages.slice().sort((a,b)=>a.leco
  </tbody></table></div>
  <p class="hint">Au passage semi-complexe, le palier porte sur les seuls vecteurs comptés : un palier qui baisse au passage suivant peut venir de l’ajout d’un vecteur, pas d’un recul.</p>
  <div class="cards"><div class="card"><h2>Répartition par palier</h2>${dist}<div class="legend" style="margin-top:8px">${c.paliers.noms.map((n,i)=>`<span><i style="background:${palColor(i)}"></i>${esc(n)}</span>`).join('')}</div></div>
- ${lastP?`<div class="card"><h2>Vecteurs prioritaires · leçon ${lastP.lecon}</h2><p class="hint">Nombre d’élèves dont le vecteur prioritaire est celui-ci.</p>${bes}</div>`:''}${rad}</div>`}
+ ${lastP?`<div class="card"><h2>Lignes de faille · leçon ${lastP.lecon}</h2><p class="hint">Nombre d’élèves dont la ligne de faille est ce vecteur.</p>${bes}</div>`:''}${rad}</div>`}
 
 /* ----- Bilan ----- */
 function tBilan(c){const us=units(c),ps=c.passages.filter(p=>us.some(u=>hasObs(p.obs[u.id]))).sort((a,b)=>a.lecon-b.lecon);
@@ -673,15 +738,28 @@ function vSave(){return `<section class="band"><div class="wrapmax"><h1>Sauvegar
 function vAbout(){return `<section class="band"><div class="wrapmax"><h1>À propos</h1><div class="cards">
  <div class="card wide"><h2>La démarche</h2><p>Cet outil s’appuie sur la démarche d’enseignement et d’évaluation du groupe ressource EPIC (Évaluation par indicateur de compétence) de l’AE-EPS. L’enseignant part du terrain : il croise l’activité de ses élèves et le contexte (nombre de leçons, temps de pratique effectif, installations, climat de classe) pour cibler des priorités, appelées vecteurs, sur trois fils : moteur, méthodologique et social. Il choisit un format d’indicateur et l’associe à un dispositif, une forme scolaire de pratique accessible à tous : avec le contexte, ils forment un combo.</p>
  <p>Dans la séquence, les élèves passent plusieurs fois par la situation complexe. Au premier passage, seuls deux vecteurs sont comptés ; les scores aiguillent vers des situations d’apprentissage par niveau ou par besoin, et chaque passage ajoute des vecteurs, jusqu’à l’évaluation finale. Le fil moteur reste le plus épais : les dimensions méthodologique et sociale servent les progrès moteurs.</p>
+ <p>Les scores laissent aux élèves des traces d’apprentissage : ils révèlent des lignes de force à exploiter et des lignes de faille à travailler, ce qui donne du sens aux situations vers lesquelles on les aiguille. Le groupe résume cette dynamique par « 3CP » : clarifier, comprendre, se confronter pour progresser. Le méthodologique et le social, outillés par l’observation, dynamisent le moteur : « moteur × méthodologique × social », un moteur au cube.</p>
  <p>L’indicateur se veut un miroir lucide et démocratique : des seuils que tout élève qui s’engage peut atteindre compte tenu du temps de pratique réel, un résultat brut (victoire, score du match, chrono) laissé hors de la note, et un grain assez fin pour voir les petits progrès, comme une carte au 1/25000e montre ce qu’une carte au 1/150000e cache.</p></div>
- <div class="card"><h2>Les quatre formats</h2><p>Le groupe EPIC présente quatre formats d’indicateur : indice 100 (parfois indice 1000), visuel, combinatoire et radar. Leurs définitions détaillées, avantages et inconvénients figurent dans son premier ouvrage. Leur mise en œuvre dans cet outil est une interprétation d’EPS Mania.</p></div>
- <div class="card"><h2>Sources</h2><ul><li>E. Testud, « La construction d’un rapport au corps positif grâce à des indicateurs de compétence légitimes », <i>Enseigner l’EPS</i> n°288, septembre 2022, et ses documents complémentaires (volley-ball, classe de seconde).</li><li>GR EPIC de l’AE-EPS, vidéo « Comprendre la démarche d’enseignement du GR EPIC », janvier 2026.</li><li>R. Fayaubost, J. Gibon, D. Rossi, <i>Une démarche EPIC pour apprendre et enseigner en EPS</i>, AE-EPS, 2021 (volume 1).</li><li>GR EPIC, <i>Des propositions EPIC pour évaluer, enseigner et apprendre en EPS</i>, AE-EPS (volume 2).</li></ul></div>
+ <div class="card"><h2>Les quatre formats</h2><p>Le groupe EPIC présente quatre formats d’indicateur : indice 100 (parfois indice 1000), visuel, combinatoire et radar. Il distingue aussi les indicateurs « 1.0 », qui réunissent surtout le moteur et le méthodologique, et les indicateurs « 2.0 », qui tressent les trois fils, comme l’indice 1-10-100 qui se lit chiffre par chiffre. Le support compte peu : fiche plastifiée et curseurs ou outil numérique, c’est le contexte qui décide. Leurs définitions détaillées, avantages et inconvénients figurent dans son premier ouvrage. Leur mise en œuvre dans cet outil est une interprétation d’EPS Mania.</p></div>
+ <div class="card"><h2>Sources</h2><ul><li>E. Testud, « La construction d’un rapport au corps positif grâce à des indicateurs de compétence légitimes », <i>Enseigner l’EPS</i> n°288, septembre 2022, et ses documents complémentaires (volley-ball, classe de seconde).</li><li>GR EPIC de l’AE-EPS, vidéo « Comprendre la démarche d’enseignement du GR EPIC », janvier 2026.</li><li>C. Albertini, J. Candat et L. Lacoste (groupe EPIC), « Une EPS et son évaluation, sources d’apprentissages : une démarche ÉPIC pour tenter d’y parvenir », Journée Jean Zoro 2024 « Quelle EPS voulons-nous ? », AE-EPS Paris Île-de-France, 23 novembre 2024 (vidéo).</li><li>R. Fayaubost, J. Gibon, D. Rossi, <i>Une démarche EPIC pour apprendre et enseigner en EPS</i>, AE-EPS, 2021 (volume 1).</li><li>GR EPIC, <i>Des propositions EPIC pour évaluer, enseigner et apprendre en EPS</i>, AE-EPS (volume 2).</li></ul></div>
  <div class="card"><h2>Un outil indépendant</h2><p>EPIC est un outil gratuit d’EPS Mania, réalisé par Christophe Honthaas. Il n’est ni produit ni validé par l’AE-EPS ou le groupe EPIC. Les modèles sont des points de départ à adapter à vos élèves.</p><p>Aucun compte : les données restent dans votre navigateur et ne sont jamais envoyées sur Internet.</p></div>
  </div></div></section>`}
 
+/* ---------- fiches papier ---------- */
+function sheetsHTML(c,p){const act=actSet(c,p),us=units(c),th=seuils(c,p),bx=n=>Array.from({length:n},()=>'<i class="box"></i>').join('');
+ const rd=x=>fmt(c.format==='radar'?Math.round(x*10)/10:Math.round(x));const legend=`<p class="sleg">${[0,1,2,3].map(k=>`<b>${esc(c.paliers.noms[k])}</b> ${c.format==='radar'?'':k<3?rd(th[k])+' à '+rd(th[k+1]):rd(th[k])+' et plus'}`).join(' · ')}</p>`;
+ let core='';const av=c.vecteurs.filter(v=>act.has(v.id));
+ if(chif(c))core=`<table><tbody>${av.slice().sort((a,b)=>b.place-a.place).map(v=>`<tr><td><b>${esc(vname(v))}</b><br><small>${esc(FILS[v.fil].l)} · ${placeNom(v.place)}</small></td><td class="bigbox">${bx(9)}</td></tr>`).join('')}</tbody></table><p>Score lu chiffre par chiffre : ${av.slice().sort((a,b)=>b.place-a.place).map(v=>`<span class="dig">${esc(placeNom(v.place))}</span>`).join(' ')}</p>`;
+ else if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act));core=`<table><thead><tr>${cats.map(k=>`<th>${esc(k.ic)} ${esc(k.l)}<br><b>${fmt0(k.p)} pt${k.p>1?'s':''}</b></th>`).join('')}</tr></thead><tbody><tr>${cats.map(()=>'<td class="tal"></td>').join('')}</tr></tbody></table>${unlinked(c).filter(v=>act.has(v.id)).map(v=>`<p><i class="box"></i> ${esc(vname(v))}</p>`).join('')}<p>${+c.ind.n?`Total des ${c.ind.n} meilleures actions`:'Total'} : <span class="dig wide">points</span></p>`}
+ else if(c.format==='visuel')core=c.vis.reps.filter(r=>!r.v||act.has(r.v)).map(r=>`<p><i class="box"></i> ${esc(r.ic)} ${esc(r.l)}</p>`).join('')+`<p>Repères présents : <span class="dig">sur ${c.vis.reps.filter(r=>!r.v||act.has(r.v)).length}</span></p>`;
+ else if(c.format==='combinatoire')core=`<table><thead><tr><th>Action</th>${av.map(v=>`<th>${esc(vname(v))}<br><small>${fmt(v.pts)} pt</small></th>`).join('')}<th>Points</th></tr></thead><tbody>${Array.from({length:8},(_,i)=>`<tr><td>${i+1}</td>${av.map(()=>'<td><i class="box"></i></td>').join('')}<td></td></tr>`).join('')}</tbody></table><p>${c.comb.mult?'Points de l’action = somme des vecteurs cochés × nombre de vecteurs cochés. ':''}${+c.comb.n?`Total des ${c.comb.n} meilleures actions`:'Total'} : <span class="dig wide">points</span></p>`;
+ else core=`<table><tbody>${av.map(v=>`<tr><td><b>${esc(vname(v))}</b></td>${[0,1,2,3].map(k=>`<td><i class="box"></i> ${k+1}. ${esc(v.niv[k]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ return us.map(u=>`<section class="sheet"><h3>${esc(u.label)} <small>${esc(c.nom||'')} · leçon ${p.lecon} · observateur : ……………………</small></h3>${core}${legend}</section>`).join('')}
+
 /* ---------- projection ---------- */
 function projHTML(c){let b='';
- if(c.format==='indice')b=`<p style="font-size:20px">${+c.ind.n?`On retient tes <b>${c.ind.n} meilleures actions</b>.`:'Toutes les actions de l’équipe comptent.'}</p><div class="projgrid">${c.ind.cats.map((k,j)=>`<div style="border-top-color:${palColor(Math.min(3,Math.round(j*3/Math.max(1,c.ind.cats.length-1))))}"><span class="em">${esc(k.ic)}</span>${esc(k.l)}<b>${fmt0(k.p)} point${k.p>1?'s':''}</b></div>`).join('')}</div>`;
+ if(chif(c))b=`<p style="font-size:20px">Chaque réussite ajoute 1 au chiffre de son vecteur (jusqu’à 9). Ton score se lit chiffre par chiffre.</p><div class="projgrid">${c.vecteurs.slice().sort((a,b)=>b.place-a.place).map(v=>`<div style="border-top-color:${FILS[v.fil].c}">${esc(vname(v))}<b>${placeNom(v.place)} · ${fmt0(v.place)}</b></div>`).join('')}</div>`;
+ else if(c.format==='indice')b=`<p style="font-size:20px">${+c.ind.n?`On retient tes <b>${c.ind.n} meilleures actions</b>.`:'Toutes les actions de l’équipe comptent.'}</p><div class="projgrid">${c.ind.cats.map((k,j)=>`<div style="border-top-color:${palColor(Math.min(3,Math.round(j*3/Math.max(1,c.ind.cats.length-1))))}"><span class="em">${esc(k.ic)}</span>${esc(k.l)}<b>${fmt0(k.p)} point${k.p>1?'s':''}</b></div>`).join('')}</div>`;
  else if(c.format==='visuel')b=`<div class="projgrid">${c.vis.reps.map(r=>`<div><span class="em">${esc(r.ic)}</span>${esc(r.l)}</div>`).join('')}</div>`;
  else if(c.format==='combinatoire')b=`<p style="font-size:20px">Chaque action vaut les points des vecteurs réunis${c.comb.mult?', multipliés par leur nombre':''}.${+c.comb.n?` On retient tes <b>${c.comb.n} meilleures actions</b>.`:''}</p><div class="projgrid">${c.vecteurs.map(v=>`<div style="border-top-color:${FILS[v.fil].c}">${esc(vname(v))}<b>${fmt(v.pts)} point${v.pts>1?'s':''}</b></div>`).join('')}</div>`;
  else b=`<div class="scroll"><table class="list" style="font-size:16px"><thead><tr><th>Vecteur</th>${[1,2,3,4].map(k=>`<th>Niveau ${k}</th>`).join('')}</tr></thead><tbody>${c.vecteurs.map(v=>`<tr><td>${filChip(v)} <b>${esc(vname(v))}</b></td>${v.niv.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -720,11 +798,12 @@ function defaultSeuils(c){const m=maxes(c,actSet(c,null));
 function ensureFormat(c){
  if(c.format==='indice'&&!c.ind.cats.length){const vs=c.vecteurs.filter(v=>v.fil==='moteur');c.ind.cats=[{id:uid(),ic:'⚪',l:'Action non réussie',p:0,v:[]},{id:uid(),ic:'↗️',l:'Action tentée',p:1,v:[]}];let acc=[];vs.slice(0,3).forEach((v,i)=>{acc=acc.concat(v.id);c.ind.cats.push({id:uid(),ic:['⬆️','🎯','🔥'][i],l:vname(v),p:Math.pow(10,i+1),v:acc.slice()})})}
  if(c.format==='visuel'&&!c.vis.reps.length)c.vis.reps=c.vecteurs.map(v=>({id:uid(),ic:'✅',l:vname(v),v:v.id}));
- c.vecteurs.forEach(v=>{if(!Array.isArray(v.niv))v.niv=['','','',''];if(v.pts==null)v.pts=1})}
+ c.vecteurs.forEach(v=>{if(!Array.isArray(v.niv))v.niv=['','','',''];if(v.pts==null)v.pts=1;if(v.place==null)v.place=1});
+ if(chif(c)){const pl=c.vecteurs.map(v=>+v.place);if(pl.some((x,i)=>pl.indexOf(x)!==i)){const vs=byOrd(c,c.vecteurs);vs.forEach((v,i)=>v.place=Math.pow(10,Math.max(0,Math.min(3,vs.length-1-i))))}}}
 function move(arr,id,d){const i=arr.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
 function planAuto(c){const L=Math.max(3,+c.contexte.lecons||10);const n=L>=10?4:L>=7?3:2;const first=Math.min(L-1,Math.max(2,Math.round(L*0.3)));
  const les=[];for(let i=0;i<n;i++)les.push(i===n-1?L:Math.round(first+(L-first)*i/(n-1)));
- const ord=c.vecteurs.slice().sort((a,b)=>FORD.indexOf(a.fil)-FORD.indexOf(b.fil)).map(v=>v.id);const V0=Math.min(2,ord.length);
+ const ord=byOrd(c,c.vecteurs).map(v=>v.id);const V0=Math.min(2,ord.length);
  return [...new Set(les)].map((l,i,a)=>{const k=i===a.length-1?ord.length:Math.round(V0+(ord.length-V0)*i/Math.max(1,a.length-1));return{id:uid(),lecon:l,date:'',note:'',actifs:ord.slice(0,Math.max(1,k)),obs:{}}})}
 const obsCtx=()=>{const c=cur(),o0=S.ui.obs;if(!c||!o0)return null;const p=pas(c,o0.pid);if(!p)return null;const o=p.obs[o0.u]||(p.obs[o0.u]={});o.t=Date.now();return{c,p,o}};
 
@@ -749,7 +828,7 @@ const A={
  addVec:f=>{const c=cur();c.vecteurs.push(V(f,''));refresh()},
  delVec:async id=>{const c=cur(),v=vec(c,id);const used=c.passages.some(p=>Object.keys(p.obs).length);if(used&&!await ask(`Supprimer le vecteur « ${vname(v)} » ? Les observations qui s’y rapportent seront modifiées.`,'Supprimer'))return;
   c.vecteurs=c.vecteurs.filter(x=>x.id!==id);c.ind.cats.forEach(k=>k.v=k.v.filter(x=>x!==id));c.vis.reps.forEach(r=>{if(r.v===id)r.v=''});c.situations=c.situations.filter(s=>!(s.ct==='vec'&&s.cv===id));
-  c.passages.forEach(p=>{p.actifs=p.actifs.filter(x=>x!==id);Object.values(p.obs).forEach(o=>{if(o.acts)o.acts=o.acts.map(a=>a.filter(x=>x!==id));if(o.niv)delete o.niv[id];if(o.pres)delete o.pres[id]})});refresh()},
+  c.passages.forEach(p=>{p.actifs=p.actifs.filter(x=>x!==id);Object.values(p.obs).forEach(o=>{if(o.acts)o.acts=o.acts.map(a=>a.filter(x=>x!==id));if(o.niv)delete o.niv[id];if(o.pres)delete o.pres[id];if(o.cnt)delete o.cnt[id];if(o.hist)o.hist=o.hist.filter(x=>x!==id)})});refresh()},
  mvVec:x=>{const[id,d]=x.split('|');move(cur().vecteurs,id,+d);refresh()},
  catVec:x=>{const c=cur(),[kid,vid]=x.split('|'),k=c.ind.cats.find(k=>k.id===kid);k.v=k.v.includes(vid)?k.v.filter(y=>y!==vid):k.v.concat(vid);refresh()},
  addCat:()=>{const c=cur();const mx=Math.max(0,...c.ind.cats.map(k=>+k.p||0));c.ind.cats.push({id:uid(),ic:'⭐',l:'',p:mx?mx*10:1,v:[]});refresh()},
@@ -767,7 +846,7 @@ const A={
  autoEq:()=>modal(`<h2>Former les équipes au hasard</h2><label>Nombre d’équipes<input type="number" id="nEq" min="2" value="${Math.max(2,cur().equipes.length||4)}"></label><p class="hint">Les équipes actuelles sont remplacées (les observations des équipes supprimées sont perdues).</p><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn pri" data-a="autoEqGo">Former</button></div>`),
  autoEqGo:()=>{const c=cur(),k=cls(c.classeId),n=Math.max(2,+($('#nEq')||{}).value||4);const ids=k.eleves.map(s=>s.id).sort(()=>Math.random()-.5);const old=c.equipes;c.equipes=Array.from({length:n},(_,i)=>({id:old[i]?old[i].id:uid(),nom:old[i]?old[i].nom:'Équipe '+(i+1),membres:[]}));ids.forEach((id,i)=>c.equipes[i%n].membres.push(id));closeModal();refresh()},
  addPass:()=>{const c=cur(),ps=c.passages,last=Math.max(0,...ps.map(p=>+p.lecon||0));const prev=ps.slice().sort((a,b)=>a.lecon-b.lecon).pop();
-  const ord=c.vecteurs.slice().sort((a,b)=>FORD.indexOf(a.fil)-FORD.indexOf(b.fil)).map(v=>v.id);let act=prev?prev.actifs.slice():ord.slice(0,2);if(prev){const nx=ord.find(id=>!act.includes(id));if(nx)act.push(nx)}
+  const ord=byOrd(c,c.vecteurs).map(v=>v.id);let act=prev?prev.actifs.slice():ord.slice(0,2);if(prev){const nx=ord.find(id=>!act.includes(id));if(nx)act.push(nx)}
   ps.push({id:uid(),lecon:last?Math.min(last+2,Math.max(last+1,+c.contexte.lecons||last+2)):Math.min(3,+c.contexte.lecons||3),date:'',note:'',actifs:act,obs:{}});refresh()},
  delPass:async id=>{const c=cur(),p=pas(c,id);if(Object.values(p.obs).some(hasObs)&&!await ask('Supprimer ce passage et ses observations ?','Supprimer'))return;c.passages=c.passages.filter(x=>x.id!==id);refresh()},
  plan:async()=>{const c=cur();if(!c.vecteurs.length){toast('Ajoutez d’abord des vecteurs.');return}if(c.passages.some(p=>Object.values(p.obs).some(hasObs))){toast('Des passages sont déjà observés : ajoutez ou modifiez les passages un à un.');return}
@@ -780,7 +859,11 @@ const A={
  obsNav:d=>{const c=cur(),us=units(c),i=us.findIndex(u=>u.id===S.ui.obs.u),j=i+(+d);if(j<0||j>=us.length)return;S.ui.obs.u=us[j].id;S.ui.cmb=[];refresh();$('#dr').scrollTop=0},
  close:()=>{S.ui.obs=null;refresh()},
  tap:id=>{const x=obsCtx();if(!x)return;(x.o.taps=x.o.taps||[]).push(id);refresh();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}},
- undo:()=>{const x=obsCtx();if(!x)return;if(x.c.format==='indice')(x.o.taps||[]).pop();else(x.o.acts||[]).pop();refresh()},
+ undo:()=>{const x=obsCtx();if(!x)return;if(chif(x.c)){const id=(x.o.hist||[]).pop();if(id&&x.o.cnt&&x.o.cnt[id])x.o.cnt[id]--}else if(x.c.format==='indice')(x.o.taps||[]).pop();else(x.o.acts||[]).pop();refresh()},
+ dig:id=>{const x=obsCtx();if(!x)return;x.o.cnt=x.o.cnt||{};if((x.o.cnt[id]||0)>=9)return;x.o.cnt[id]=(x.o.cnt[id]||0)+1;(x.o.hist=x.o.hist||[]).push(id);refresh();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}},
+ indMode:x=>{const c=cur();if(c.passages.some(p=>Object.values(p.obs).some(hasObs))&&c.ind.mode!==x){toast('Des observations sont déjà saisies : dupliquez le combo pour changer de mode.');return}c.ind.mode=x;ensureFormat(c);c.paliers.seuils=defaultSeuils(c);refresh()},
+ mvFil:x=>{const c=cur(),[f]=x.split('|');const o=c.ordre||FORD.slice(),i=o.indexOf(f);if(i>0){[o[i-1],o[i]]=[o[i],o[i-1]];c.ordre=o.slice()}refresh()},
+ sheets:()=>{const c=cur(),p=curPass(c);if(!p)return;$('#sheets').innerHTML=`<h2>${esc(c.nom||'')} · fiches d’observation · leçon ${p.lecon}</h2>`+sheetsHTML(c,p);document.body.classList.add('sheets');try{window.print()}catch(e){toast('Impression indisponible : utilisez le menu du navigateur.')}},
  clrObs:async()=>{if(!await ask('Effacer toute l’observation de ce passage ?','Effacer'))return;const c=cur(),p=pas(c,S.ui.obs.pid);delete p.obs[S.ui.obs.u];refresh()},
  pres:vid=>{const x=obsCtx();if(!x)return;x.o.pres=x.o.pres||{};x.o.pres[vid]=!x.o.pres[vid];refresh()},
  rep:rid=>{const x=obsCtx();if(!x)return;x.o.rep=x.o.rep||{};x.o.rep[rid]=!x.o.rep[rid];refresh()},
@@ -932,7 +1015,7 @@ function fsUpdate(){const on=fsOn()||soft;document.body.classList.toggle('immers
 document.addEventListener('fullscreenchange',fsUpdate);document.addEventListener('webkitfullscreenchange',fsUpdate);
 let themeAvant=null;
 window.addEventListener('beforeprint',()=>{themeAvant=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light')});
-window.addEventListener('afterprint',()=>{if(themeAvant)document.documentElement.setAttribute('data-theme',themeAvant);themeAvant=null});
+window.addEventListener('afterprint',()=>{document.body.classList.remove('sheets');if(themeAvant)document.documentElement.setAttribute('data-theme',themeAvant);themeAvant=null});
 
 /* ---------- évènements ---------- */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const a=A[el.dataset.a];if(!a)return;if(el.tagName!=='INPUT')e.preventDefault();a(el.dataset.x,el)});
