@@ -71,7 +71,7 @@ textarea{min-height:120px;resize:vertical}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 11 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 5 décembre 2026, 11 h 21 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -195,6 +195,18 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
 .rgrp{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
 .rgrp>div{flex:1 1 110px}
 .rgrp small{display:block;font-size:12px;color:var(--mute);margin-bottom:3px;min-height:2.4em}
+.rrole{margin-bottom:14px}.rrole .tot{display:flex;justify-content:space-between;gap:10px;margin:6px 0 8px}.rrole .tot b{font:800 18px var(--display);white-space:nowrap}
+.rlv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:460px){.rlv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rlv button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:72px;text-align:left;padding:8px 10px;border-radius:9px;border:1px solid var(--line);border-top:5px solid var(--c);background:var(--card);cursor:pointer}
+.rlv button:hover{border-color:var(--c)}
+.rlv button b{font-size:14px}.rlv button small{font-size:12px;line-height:1.25;color:var(--mute)}
+.rlv .pts{margin-top:auto;padding-top:4px;font:800 15px var(--display);white-space:nowrap}
+.rlv button.on{background:var(--c);color:var(--ci);border-color:var(--c)}.rlv button.on small{color:inherit;opacity:.9}
+.fine{display:flex;align-items:stretch;margin-top:6px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.fine span{display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--mute);background:var(--gris);white-space:nowrap}
+.fine button{flex:1;min-height:44px;border:0;border-left:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.fine button.on{background:var(--or);color:var(--orink)}
 .vals{display:flex;flex-wrap:wrap;gap:4px}
 .vals button{min-width:44px;min-height:40px;border-radius:7px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
 .vals button.on{background:var(--or);border-color:var(--or);color:var(--orink)}
@@ -543,6 +555,13 @@ function vAbout(){
 }
 
 /* ---------- tiroir de saisie ---------- */
+const RC=[['#C2541A','#fff'],['#F2A65A','#3A1E05'],['#78A9EC','#0E2440'],['#2A73D6','#fff']];
+const lvVals=lv=>{const vs=[];for(let v=lv.a;v<=lv.b+1e-9;v+=0.5)vs.push(Math.round(v*2)/2);return vs.length?vs:[lv.a]};
+const lvOf=(ro,v)=>v==null?-1:ro.niv.findIndex(lv=>v>=lv.a-1e-9&&v<=lv.b+1e-9);
+function rolesUI(t,r){return t.roles.map((ro,k)=>{const v=r.ro[k],j=lvOf(ro,v),vs=j>=0?lvVals(ro.niv[j]):[];
+  return `<div class="rrole"><p class="tot"><span>${esc(ro.nom)}</span><b>${v!=null?fmt(v)+' pt':'–'}</b></p>
+  <div class="rlv">${ro.niv.map((lv,i)=>`<button class="${i===j?'on':''}" style="--c:${RC[i][0]};--ci:${RC[i][1]}" data-a="rlev" data-x="${k}|${i}" aria-pressed="${i===j}"><b>${esc(LV[i])}</b>${lv.l!==LV[i]?`<small>${esc(lv.l)}</small>`:''}<span class="pts">${lv.a===lv.b?fmt(lv.a):fmt(lv.a)+' à '+fmt(lv.b)} pt</span></button>`).join('')}</div>
+  ${vs.length>1?`<div class="fine" role="group" aria-label="Ajuster dans la tranche"><span>Ajuster</span>${vs.map(x=>`<button class="${x===v?'on':''}" data-a="rval" data-x="${k}|${x}">${fmt(x)}</button>`).join('')}</div>`:''}</div>`}).join('')}
 function drawer(){
   const e=cur(),sid=S.ui.sid,d=$('#dr');
   if(!e||!sid){d.classList.remove('on');$('#scrim').classList.remove('on');return}
@@ -566,7 +585,7 @@ function drawer(){
   <div class="sec"><h3>${esc(t.v.nom)} <small>verticalité</small></h3>${num?`<label>Performance relevée${t.v.u?' ('+esc(t.v.u)+')':''}<input type="number" step="any" inputmode="decimal" data-f="perf" value="${esc(r.perf)}"></label><p class="hint">Le niveau se place seul ; vous pouvez aussi le choisir.</p>`:''}
   <div class="lvls">${t.v.niv.map((x,i)=>`<button class="${n.ri===i?'on':''}" data-a="setV" data-x="${i}">${esc(x.l)}${x.d&&(i===0||t.v.niv[i-1].d!==x.d)?`<small>${esc(x.d)}</small>`:''}</button>`).join('')}</div>${t.place?`<p class="hint">${esc(t.place)}</p>`:''}</div>
   <div class="sec"><h3>${esc(h.nom)} <small>horizontalité</small></h3>${comp}<p class="tot">${n.col!=null?`${n.tot!=null?'★ '+fmt(n.tot)+' · ':''}<span class="lv ${scCol(t,n.col)}">${esc(h.cols[n.col].l)}</span>`:'Aucune saisie'} </p>${next?`<p class="hint">${next}</p>`:''}</div>
-  <div class="sec"><h3>Rôles sociaux <small>${fmt(n.roles)} / ${fmt(rolesMax(t))}</small></h3>${t.roles.map((ro,k)=>`<p class="tot">${esc(ro.nom)}</p><div class="rgrp">${ro.niv.map((lv,j)=>{const vs=[];for(let v=lv.a;v<=lv.b+1e-9;v+=0.5)vs.push(Math.round(v*2)/2);if(!vs.length)vs.push(lv.a);return `<div><small>${esc(LV[j])}${lv.l!==LV[j]?' · '+esc(lv.l):''}</small><div class="vals">${vs.map(v=>`<button class="${r.ro[k]===v?'on':''}" data-a="role" data-x="${k}|${v}">${fmt(v)}</button>`).join('')}</div></div>`}).join('')}</div>`).join('')}</div>
+  <div class="sec"><h3>Rôles sociaux <small>${fmt(n.roles)} / ${fmt(rolesMax(t))}</small></h3>${rolesUI(t,r)}</div>
   <div class="sec"><h3>Ajustement et commentaire</h3><div class="step"><button data-a="aj" data-x="-0.5" aria-label="Retirer 0,5 point">−</button><b>${fmt(r.aj||0)}</b><button data-a="aj" data-x="0.5" aria-label="Ajouter 0,5 point">+</button></div>
   ${t.div2?`<label class="chk"><input type="checkbox" data-a="d2" ${r.d2?'checked':''}> ${esc(t.div2)}</label>`:''}<label>Commentaire<textarea data-f="com" placeholder="Observation, conseil, projet pour la suite…">${esc(r.com)}</textarea></label></div>
   <div class="sec acts"><button class="btn" data-a="clearStu">Effacer la saisie</button>${idx<L.length-1?'<button class="btn pri" data-a="mv" data-x="1">Élève suivant</button>':'<button class="btn pri" data-a="close">Terminer</button>'}</div>`;
@@ -763,6 +782,8 @@ const A={
  ess:x=>{const [i,j]=x.split('|').map(Number),r=res(cur(),S.ui.sid);r.e[i]=r.e[i]===j?null:j;refresh()},
  itm:x=>{const [i,v]=x.split('|').map(Number),r=res(cur(),S.ui.sid);r.it[i]=r.it[i]===v?null:v;refresh()},
  cho:x=>{const r=res(cur(),S.ui.sid);r.ch=r.ch===+x?null:+x;refresh()},
+ rlev:x=>{const [k,i]=x.split('|').map(Number),e=cur(),r=res(e,S.ui.sid),ro=e.t.roles[k];if(lvOf(ro,r.ro[k])===i)r.ro[k]=null;else{const vs=lvVals(ro.niv[i]);r.ro[k]=vs[Math.floor((vs.length-1)/2)]}refresh()},
+ rval:x=>{const [k,v]=x.split('|').map(Number);res(cur(),S.ui.sid).ro[k]=v;refresh()},
  role:x=>{const [k,v]=x.split('|').map(Number),r=res(cur(),S.ui.sid);r.ro[k]=r.ro[k]===v?null:v;refresh()},
  aj:x=>{const r=res(cur(),S.ui.sid);r.aj=Math.round(((+r.aj||0)+ +x)*2)/2;refresh()},
  d2:(x,b)=>{res(cur(),S.ui.sid).d2=b.checked;refresh()},
