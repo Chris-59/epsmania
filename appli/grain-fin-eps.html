@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grain fin EPS · évaluer par indicateurs de compétence | EPS Mania</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('epsmania-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de terrain pour l'enseignant d'EPS, lisible au bord du terrain et au vidéoprojecteur
+   IDEA: la carte au 1/25000e : voir les petits progrès grâce à des indicateurs à grain fin
+   PICTURE: la tresse des trois fils (moteur, méthodologique, social), la frise de la séquence, les gros boutons d'observation
+   COLOUR and TYPE: couleurs du logo EPS Mania (bleu, or, rouille, gris clair) ; Archivo et Atkinson Hyperlegible, comme les autres outils du site
+   LAYOUT: en-tête sombre, combos en cartes, onglets Concevoir, Séquence, Observer, Aiguiller, Synthèse, Bilan */
+:root{--bg:#F6F7F9;--card:#fff;--ink:#1B1D22;--mute:#5A606B;--line:#DFE2E8;--gris:#EEF1F5;--hov:#EAF2FC;--bleu:#2A73D6;--bleu2:#2A73D6;--or:#E9B411;--orink:#3D2E00;--rouille:#D9661A;--rouille2:#B9520F;--dark:#1B1D22;--shadow:0 1px 2px rgba(27,29,34,.06),0 4px 14px rgba(27,29,34,.06);--display:'Archivo','Arial Narrow',Arial,sans-serif;--body:'Atkinson Hyperlegible',Verdana,Geneva,sans-serif;color-scheme:light;
+--fm:#D9661A;--fb:#2A73D6;--fs:#E9B411;--fmi:#fff;--fbi:#fff;--fsi:#3D2E00}
+:root[data-theme=dark]{--bg:#14161A;--card:#1D2026;--ink:#F1F2F5;--mute:#A9AFBA;--line:#323742;--gris:#262A32;--hov:#27303D;--bleu:#3A82E0;--bleu2:#7DB2F7;--rouille2:#F39A55;--dark:#0C0D10;--shadow:none;color-scheme:dark}
+body.fils-epic{--fm:#D23A2E;--fb:#2A73D6;--fs:#2E9B57;--fsi:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-stretch:108%;font-weight:800;line-height:1.1;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,40px)}h2{font-size:22px}h3{font-size:18px}
+.band{padding:clamp(16px,2.6vw,30px) max(3.5vw,14px)}
+.wrapmax{max-width:1280px;margin:0 auto}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox]{width:20px;height:20px;padding:0}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--bleu)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pri{background:var(--or);border-color:var(--or);color:var(--orink)}
+.btn.blu{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.dgr{color:var(--rouille2);border-color:var(--rouille)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.ico{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.ico:hover{border-color:var(--bleu)}
+.link{background:none;border:0;padding:0;color:var(--bleu2);text-decoration:underline;cursor:pointer;font-weight:700}
+.s0{background:#C2541A;color:#fff}.s1{background:#F2A65A;color:#3A1E05}.s2{background:#78A9EC;color:#0E2440}.s3{background:#2A73D6;color:#fff}.s-{background:var(--gris);color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--dark);position:sticky;top:0;z-index:20;box-shadow:0 2px 16px rgba(0,0,0,.25)}
+.hw{max-width:1280px;margin:0 auto;padding:8px max(3.5vw,14px);display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;min-height:60px}
+.brand{margin-right:auto;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 0;text-align:left}
+.brand b{font:800 21px/1.05 var(--display);font-stretch:112%;display:block}
+.brand b span{color:var(--or)}
+.brand small{display:block;font-size:12px;color:#AEB4BF}
+.navt{display:flex;gap:4px;flex-wrap:wrap}
+.navt button{min-height:40px;background:none;border:0;color:#AEB4BF;padding:0 12px;border-radius:7px;cursor:pointer;font-weight:700;font-size:15px}
+.navt button:hover{background:rgba(255,255,255,.12);color:#fff}
+.navt button.on{background:rgba(255,255,255,.12);color:var(--or)}
+.tools{display:flex;gap:4px}
+.tool{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:7px;min-height:40px;min-width:40px;padding:0 10px;cursor:pointer;font-size:17px;line-height:1}
+.tool:hover{background:rgba(255,255,255,.2)}
+.tool[aria-pressed=true]{background:var(--or);color:var(--orink)}
+.majtop{max-width:1280px;margin:0 auto;padding:10px max(3.5vw,14px) 0;font-size:13px;color:var(--mute)}
+.majtop a{color:inherit}
+.immersif .majtop{display:none}
+</style>
+<header class="top"><div class="hw">
+  <button class="brand" data-a="home" aria-label="Accueil de Grain fin EPS">
+    <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#E9B411"/><path d="M9 15c6 0 7 7 13 7s7-7 13-7" stroke="#D9661A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 22c6 0 7 7 13 7s7-7 13-7" stroke="#1B1D22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 29c6 0 7-7 13-7s7 7 13 7" stroke="#2A73D6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <span><b>Grain fin <span>EPS</span></b><small>Évaluer par indicateurs de compétence · EPS Mania</small></span>
+  </button>
+  <nav class="navt" id="nav" aria-label="Rubriques"></nav>
+  <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
+</div></header>
+<p class="majtop">Mise à jour : 5 décembre 2026, 17 h 05 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.lead{max-width:75ch;margin:0;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.crumb{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.cards{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:stretch}
+.card{flex:1 1 320px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:16px}
+.card.wide{flex-basis:100%}
+.card h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--orink);font-size:16px;flex:none}
+.card ul{margin:0;padding-left:1.2em}.card li{margin:3px 0}
+.cbx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.cbx:hover{border-color:var(--or)}
+.cbx h3{margin:0}.cbx p{margin:0;font-size:14px;color:var(--mute)}
+.chip{display:inline-block;font:700 12px var(--body);border-radius:5px;padding:1px 7px;background:var(--gris);color:var(--mute);vertical-align:middle;white-space:nowrap}
+.fil{display:inline-block;font:700 12px var(--body);border-radius:5px;padding:1px 7px;white-space:nowrap;vertical-align:middle}
+.fil.moteur{background:var(--fm);color:var(--fmi)}.fil.methodo{background:var(--fb);color:var(--fbi)}.fil.social{background:var(--fs);color:var(--fsi)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--mute)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.howto b{font:800 19px var(--display);color:var(--bleu2);display:block}
+.row-btn{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:52px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:8px;cursor:pointer;text-align:left}
+.row-btn:hover{border-color:var(--or)}
+.row-btn span{color:var(--mute);font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpis div{flex:1 1 130px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:8px 14px}
+.kpis b{display:block;font:800 26px/1.1 var(--display)}
+.kpis span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding-top:0;padding-bottom:0;border-bottom:1px solid var(--line)}
+.tab{min-height:46px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:700;border-bottom:3px solid transparent;color:var(--mute)}
+.tab.on{color:var(--ink);border-color:var(--or)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{min-height:42px;min-width:44px;padding:0 12px;border:0;border-right:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--bleu);color:#fff}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:400}
+label{display:block;font-size:14px;font-weight:700;margin:8px 0}
+label input,label select,label textarea{margin-top:4px;font-weight:400}
+label.chk{display:inline-flex;margin:0 14px 0 0}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.warn{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rouille);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.ok{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bleu);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.tip{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--or);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+table{border-collapse:collapse;width:100%}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.list th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--gris)}
+.list td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.list tbody tr[data-a]{cursor:pointer}.list tbody tr:hover{background:var(--hov)}
+.num{text-align:right;white-space:nowrap}
+.note{display:inline-block;min-width:3.4em;text-align:center;border-radius:7px;padding:3px 8px;font:800 16px/1.2 var(--display);white-space:nowrap}
+.pal{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.elist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.elist div{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--gris);border-radius:8px;padding:6px 10px;min-height:44px}
+.hbar{display:grid;grid-template-columns:minmax(6em,auto) minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.hbar .tr{background:var(--gris);border-radius:6px;height:26px;overflow:hidden;display:flex}
+.hbar .tr i{display:block;height:100%}
+.hbar b{text-align:right}
+.ptitle{display:none}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media print{.top,.majtop,.tabs,.bar,.noprint,#dr,#scrim,#toast{display:none!important}body{background:#fff;color:#000}.band{padding:6px 0}.ptitle{display:block}.card,.list{box-shadow:none;break-inside:avoid}.note,.pal,.fil,.hbar i,.s0,.s1,.s2,.s3{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+<style>
+/* éditeur */
+.ed{display:grid;gap:8px}
+.edrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--gris);border-radius:10px;padding:10px}
+.edrow .mv{display:flex;flex-direction:column;gap:4px}
+.edrow .mv .ico{min-height:34px;min-width:36px}
+.edrow .body{display:grid;gap:6px}
+.edrow .line{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.edrow .line.c3{grid-template-columns:5em minmax(0,1fr) 7em}
+.edrow .line.c2{grid-template-columns:10em minmax(0,1fr)}
+@media(max-width:560px){.edrow .line.c3,.edrow .line.c2{grid-template-columns:minmax(0,1fr)}}
+.vchips{display:flex;flex-wrap:wrap;gap:6px}
+.vchips label{display:inline-flex;gap:6px;align-items:center;margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-weight:400;font-size:14px;cursor:pointer;min-height:36px}
+.vchips label.on{border-color:var(--bleu);box-shadow:inset 0 0 0 1px var(--bleu)}
+.niv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:700px){.niv4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.niv4 input{font-size:14px;padding:7px}
+.tresse{display:grid;gap:8px;margin:10px 0}
+.tresse div{display:grid;grid-template-columns:9em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.tresse i{display:block;border-radius:99px}
+.palbar{display:flex;border-radius:10px;overflow:hidden;margin:10px 0}
+.palbar div{flex:1;padding:8px 10px;font-size:14px;line-height:1.25}
+.palbar div b{display:block;font:800 15px var(--display)}
+/* frise */
+.frise{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:12px 0}
+.lec{overflow-wrap:anywhere;hyphens:auto;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px;min-height:86px;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.lec b{font:800 14px var(--display)}
+.lec.pre{background:var(--gris)}
+.lec.pass{border:2px solid var(--or);background:color-mix(in srgb,var(--or) 14%,var(--card))}
+.lec .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:auto}
+.lec .dots i{width:10px;height:10px;border-radius:50%;display:block}
+.pcard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--or);border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.pcard .ph{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.pcard .ph h3{margin:0}
+.pfields{display:grid;grid-template-columns:8em 11em minmax(0,1fr);gap:10px;align-items:end}
+@media(max-width:640px){.pfields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* aiguillage */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grp{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--line));border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.grp h3{display:flex;justify-content:space-between;gap:8px}
+.names{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.names span{background:var(--gris);border-radius:6px;padding:3px 8px;font-size:14px}
+.sit{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px;font-size:14px}
+.sit b{display:block;font-size:15px}
+/* synthèse */
+.syn td,.syn th{text-align:center}
+.syn td:first-child,.syn th:first-child{text-align:left}
+.syn td small{display:block;font-size:12px;color:var(--mute)}
+.radarbox{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.radarbox svg{max-width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+<main id="app"></main>
+
+<style>
+#scrim{position:fixed;inset:0;background:rgba(10,15,25,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#scrim.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--bg);box-shadow:-10px 0 30px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .22s;z-index:40;overflow-y:auto}
+#dr.on{transform:none}
+.dh{position:sticky;top:0;z-index:2;background:var(--dark);color:#fff;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.dh h2{margin:0;font-size:23px}
+.dh .nav2{display:flex;gap:6px}
+.dh button{min-height:44px;min-width:44px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;font-weight:700}
+.dh button:disabled{opacity:.35}
+.big{display:flex;align-items:center;gap:10px;grid-column:1/-1;flex-wrap:wrap}
+.big .note{font-size:24px;padding:4px 14px}
+.big span{font-size:14px;opacity:.9}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sec h3 small{font:400 14px var(--body);color:var(--mute)}
+.taps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tapb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);border-top:6px solid var(--bleu);background:var(--card);cursor:pointer;touch-action:manipulation}
+.tapb:active{transform:scale(.98)}
+.tapb .em{font-size:30px;line-height:1}
+.tapb b{font-size:15px;line-height:1.25}
+.tapb .pts{margin-top:auto;font:800 20px var(--display)}
+.tapb .cnt{align-self:flex-end;font:800 14px var(--display);background:var(--gris);border-radius:6px;padding:1px 8px}
+.hist{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.hist span{background:var(--gris);border-radius:6px;padding:2px 7px;font-size:13px;font-weight:700}
+.hist span.kept{background:var(--or);color:var(--orink)}
+.togs{display:grid;gap:8px}
+.tog{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;text-align:left;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tog .em{font-size:28px}
+.tog .st{font:800 14px var(--display);border-radius:6px;padding:2px 8px;background:var(--gris);color:var(--mute)}
+.tog.on{border-color:var(--bleu);box-shadow:inset 0 0 0 2px var(--bleu)}
+.tog.on .st{background:var(--bleu);color:#fff}
+.lv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:460px){.lv4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv4 button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;text-align:left;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;line-height:1.25}
+.lv4 button b{font:800 16px var(--display)}
+.lv4 button.on{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.vrow{margin-bottom:14px}
+.vrow>div:first-child{display:flex;gap:8px;align-items:baseline;margin-bottom:6px;font-weight:700}
+.off{opacity:.55}
+.acts.mt{margin-top:12px}
+.pres{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<div id="scrim" data-a="close"></div>
+<aside id="dr" aria-label="Observation"></aside>
+
+<style>
+#md{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,15,25,.5);z-index:60;padding:14px}
+#md.on{display:grid}
+#md .box{background:var(--bg);border-radius:14px;max-width:820px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+#md.proj .box{max-width:1200px}
+#md .acts{justify-content:flex-end;margin-top:14px}
+.imptab{font-size:13px;margin-top:10px}
+.imptab th,.imptab td{border:1px solid var(--line);padding:5px 7px;text-align:left}
+.imptab select{padding:5px;font-size:14px;min-width:120px}
+.imptab select.on{border-color:var(--bleu);font-weight:700}
+.imptab td.ign{color:var(--mute);opacity:.6}
+.impres{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--gris);font-size:15px}
+.impres.err{border-left:4px solid var(--rouille)}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tplgrid button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:120px}
+.tplgrid button:hover{border-color:var(--or)}
+.tplgrid button small{color:var(--mute);font-size:13px;line-height:1.35}
+.projgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.projgrid div{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--bleu);border-radius:12px;padding:14px;font-size:18px;line-height:1.3}
+.projgrid .em{font-size:44px;display:block}
+.projgrid b{display:block;font:800 30px var(--display);margin-top:8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<div id="md" role="dialog" aria-modal="true"><div class="box" id="mdb"></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="csvFile" accept=".csv,.txt,text/csv,text/plain" hidden>
+<input type="file" id="jsonFile" accept=".json,application/json" hidden>
+<script>
+{
+const K='grainFinEPS.v1';
+const $=s=>document.querySelector(s);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n==null||n===''||isNaN(n))?'–':String(Math.round(n*100)/100).replace('.',',');
+const fmt0=n=>(n==null||isNaN(n))?'–':String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const frDate=s=>{const p=(s||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:(s||'')};
+const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+const plural=(n,w,ws)=>n+' '+(n>1?(ws||w+'s'):w);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* ---------- référentiels ---------- */
+const FILS={moteur:{l:'Moteur',lf:'fil moteur',c:'var(--fm)'},methodo:{l:'Méthodologique',lf:'fil méthodologique',c:'var(--fb)'},social:{l:'Social',lf:'fil social',c:'var(--fs)'}};
+const FORD=['moteur','methodo','social'];
+const FORMATS={
+ indice:{l:'Indice 100',ico:'💯',d:'Chaque catégorie d’action vaut des points, souvent 0, 1, 10 et 100 : une action de qualité supérieure vaut dix actions du niveau en dessous. On retient les N meilleures actions, si bien que les échecs ne pèsent pas.'},
+ visuel:{l:'Visuel',ico:'👁️',d:'Des repères observables illustrés (pictogramme et phrase courte), cochés quand ils sont présents dans l’activité de l’élève. On relève ce qui est présent, pas ce qui manque.'},
+ combinatoire:{l:'Combinatoire',ico:'🧩',d:'Chaque action vaut les points des vecteurs qu’elle réunit ; réunir plusieurs vecteurs dans une même action multiplie sa valeur. L’indicateur récompense le fait de tresser.'},
+ radar:{l:'Radar',ico:'🕸️',d:'Chaque vecteur est situé sur quatre niveaux décrits ; le profil de l’élève se lit comme une toile, passage après passage. Le fil moteur pèse davantage.'}};
+const PALS={
+ testud:{l:'Messages aux élèves (d’après Testud)',n:['Applique-toi davantage','Ça progresse','Très bien','Super']},
+ cycle:{l:'Quatre degrés (insuffisant à très satisfaisant)',n:['Insuffisant','Fragile','Satisfaisant','Très satisfaisant']},
+ primaire:{l:'École : je débute à je maîtrise',n:['Je débute','Je progresse','Je réussis','Je maîtrise']}};
+const NIVEAUX={primaire:'École',college:'Collège',lycee:'Lycée',autre:'Autre'};
+const EMOJIS=['⚪','↗️','⬆️','🎯','✅','👣','🏓','🏐','🏀','⚽','🤾','🏃','🔁','↪️','🤝','👀','🗣️','📋','⏱️','💪','🧠','⭐','🔥','🛡️','🚀'];
+
+/* ---------- état ---------- */
+let S={classes:[],combos:[],reg:{fils:'logo'},ui:{view:'home'}};
+try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.combos&&x.classes)S=Object.assign(S,x)}catch(e){}
+S.reg=S.reg||{fils:'logo'};S.ui=S.ui||{view:'home'};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const cls=id=>S.classes.find(c=>c.id===id);
+const cur=()=>S.combos.find(c=>c.id===S.ui.id);
+const vec=(c,id)=>c.vecteurs.find(v=>v.id===id);
+const pas=(c,id)=>c.passages.find(p=>p.id===id);
+
+/* ---------- fabrique de combos ---------- */
+function blank(fmt){return{id:uid(),nom:'',apsa:'',niveau:'college',classeId:'',source:'',version:1,cree:today(),
+ contexte:{lecons:10,minutes:null,installations:'',profil:'',besoins:''},
+ dispositif:{nom:'',desc:''},format:fmt||'indice',echelle:'individuel',vecteurs:[],
+ ind:{cats:[],n:10},vis:{reps:[]},comb:{mult:true,n:5},rad:{coef:{moteur:2,methodo:1,social:1}},
+ palset:'cycle',paliers:{noms:PALS.cycle.n.slice(),seuils:[0,0,0,0]},
+ situations:[],equipes:[],passages:[],bilan:{ok:'',change:''}}}
+const V=(fil,nom,desc,extra)=>Object.assign({id:uid(),fil,nom,desc:desc||'',pts:1,niv:['','','','']},extra||{});
+
+const TPL=[
+ {id:'vb-ind',titre:'Volley-ball · réception',sous:'Indice 100 individuel · d’après Testud (2022), classe de seconde',make(){const c=blank('indice');
+  Object.assign(c,{nom:'Volley-ball · qualité de réception',apsa:'Volley-ball',niveau:'lycee',source:'D’après E. Testud, « La construction d’un rapport au corps positif grâce à des indicateurs de compétence légitimes », Enseigner l’EPS n°288, septembre 2022 (indicateur individuel, classe de seconde). Vecteurs et situations : adaptation EPS Mania.'});
+  const v1=V('moteur','Toucher la balle et la remonter vers le haut','Se placer sous la balle pour la rendre jouable par un partenaire.'),
+        v2=V('moteur','Orienter la balle vers l’avant (réceptionneur) ou parallèlement au filet (passeur)','Donner à la balle une trajectoire qui sert l’attaque.'),
+        v3=V('methodo','Compter ses dix meilleures actions et se situer','Connaître les catégories de points et situer sa réception dans les paliers.'),
+        v4=V('social','Observer un camarade et lui rendre compte','Relever avec précision les actions d’un partenaire et lui proposer un objectif.');
+  c.vecteurs=[v1,v2,v3,v4];
+  c.ind={n:10,cats:[{id:uid(),ic:'⚪',l:'Balle non touchée',p:0,v:[]},{id:uid(),ic:'↗️',l:'Balle touchée mais non exploitable',p:1,v:[]},{id:uid(),ic:'⬆️',l:'Balle touchée et remontée vers le haut',p:10,v:[v1.id]},{id:uid(),ic:'🎯',l:'Balle remontée vers le haut et l’avant (réceptionneur) ou parallèle au filet (passeur)',p:100,v:[v1.id,v2.id]}]};
+  c.palset='testud';c.paliers={noms:PALS.testud.n.slice(),seuils:[0,200,400,650]};
+  c.dispositif={nom:'Match à effectif réduit avec observateur',desc:'Un observateur par joueur relève chaque balle reçue dans sa catégorie ; seules les dix meilleures actions comptent.'};
+  c.situations=[{id:uid(),nom:'Atelier « sous la balle » : lanceur, réceptionneur, cible',desc:'Balles lancées à deux mains, cible au-dessus de la tête du passeur ; réussir 7 remontées sur 10.',ct:'vec',cv:v1.id},{id:uid(),nom:'Atelier « orienter » : réception vers une zone avant',desc:'Plots en zone avant ; la balle remontée doit retomber dans la zone.',ct:'vec',cv:v2.id},{id:uid(),nom:'Défi par trois : enchaîner réception, passe, renvoi',desc:'Compter les enchaînements à trois touches en une minute.',ct:'pal',cv:2}];
+  return c}},
+ {id:'vb-col',titre:'Volley-ball · circulation de la balle',sous:'Indice collectif · d’après Testud (2019, 2022)',make(){const c=blank('indice');
+  Object.assign(c,{nom:'Volley-ball · circulation collective de la balle',apsa:'Volley-ball',niveau:'lycee',echelle:'collectif',source:'D’après E. Testud, Enseigner l’EPS n°288, 2022 (indicateur collectif, classe de seconde), qui reprend son article de 2019. Vecteurs et situations : adaptation EPS Mania.'});
+  const v1=V('moteur','Utiliser un relais pour renvoyer depuis la zone avant','Faire passer la balle par un partenaire avant de la renvoyer.'),
+        v2=V('moteur','Se placer en zone avant pour servir de relais','Le relais se place lui-même en zone avant pour attaquer.'),
+        v3=V('methodo','Choisir selon le rapport de force','Analyser les forces et faiblesses en présence pour choisir où renvoyer.'),
+        v4=V('social','S’organiser en équipe','Se répartir les rôles et les zones avant chaque engagement.');
+  c.vecteurs=[v1,v2,v3,v4];
+  c.ind={n:0,cats:[{id:uid(),ic:'↪️',l:'Renvoi depuis la zone avant après utilisation d’un relais',p:5,v:[v1.id]},{id:uid(),ic:'🔁',l:'Renvoi depuis la zone avant, le relais étant lui-même placé en zone avant',p:10,v:[v1.id,v2.id]}]};
+  c.palset='perso';c.paliers={noms:['Améliorez votre organisation','Ça progresse','Très bien','Super'],seuils:[0,150,200,250]};
+  c.dispositif={nom:'Match en 4 contre 4, terrain partagé en zone avant et zone arrière',desc:'Un observateur relève chaque action collective à 5 ou à 10 points.'};
+  return c}},
+ {id:'tt',titre:'Tennis de table · service',sous:'Visuel · d’après la grille proposée par Testud (2022), 4e',make(){const c=blank('visuel');
+  Object.assign(c,{nom:'Tennis de table · le service',apsa:'Tennis de table',niveau:'college',source:'D’après la grille du service proposée par E. Testud, Enseigner l’EPS n°288, 2022 (classe de 4e, première séquence, environ 15 minutes par séance sur le service).'});
+  c.contexte.minutes=15;
+  const v1=V('moteur','Mettre la balle en jeu avec l’adaptation réglementaire','Balle tenue en main à la frappe.'),
+        v2=V('moteur','Servir réglementairement','Service conforme au règlement, qui permet de jouer.'),
+        v3=V('moteur','Servir pour déplacer l’adversaire','Le service oblige l’adversaire à se déplacer.');
+  c.vecteurs=[v1,v2,v3];
+  c.vis.reps=[{id:uid(),ic:'🏓',l:'L’adaptation réglementaire permet de jouer 4 fois sur 5',v:v1.id},{id:uid(),ic:'✅',l:'Le service réglementaire permet de jouer 4 fois sur 5',v:v2.id},{id:uid(),ic:'👣',l:'Le service oblige l’adversaire à se déplacer d’un pas 1 fois sur 3',v:v3.id}];
+  c.palset='cycle';c.paliers={noms:PALS.cycle.n.slice(),seuils:[0,1,2,3]};
+  return c}},
+ {id:'df',titre:'Demi-fond · courir contre un adversaire',sous:'Radar · exemple inspiré de l’article de Testud (2022)',make(){const c=blank('radar');
+  Object.assign(c,{nom:'Demi-fond · accrocher et revenir',apsa:'Demi-fond',niveau:'college',source:'Exemple EPS Mania inspiré du cas de « Benjamin » dans l’article d’E. Testud (Enseigner l’EPS n°288, 2022) : rester dans le peloton, revenir sur un adversaire direct. À adapter.'});
+  c.vecteurs=[V('moteur','Rester accroché au peloton ou à son adversaire direct','',{niv:['Décroche dès le premier tour','Reste au contact la moitié du parcours','Reste au contact jusqu’au dernier tour','Reste au contact et se replace dans le peloton']}),
+   V('moteur','Revenir sur son adversaire ou le contrer en fin de parcours','',{niv:['Ne change pas d’allure en fin de course','Accélère sur la dernière ligne droite','Revient sur son adversaire dans le dernier tour','Choisit le moment de l’attaque et la tient']}),
+   V('methodo','Construire et tenir un projet d’allure','',{niv:['Pas de projet d’allure','Projet annoncé, écarts importants','Projet tenu à plus ou moins 2 s par tour','Projet tenu et ajusté selon le pouls ou le ressenti']}),
+   V('social','Observer et conseiller son partenaire','',{niv:['Observe peu','Relève les temps sans les commenter','Relève et indique les écarts au projet','Relève, explique et propose un réglage']})];
+  c.palset='cycle';c.paliers={noms:PALS.cycle.n.slice(),seuils:[0,1.8,2.6,3.3]};
+  return c}},
+ {id:'dem',titre:'Les déménageurs · cycle 2',sous:'Combinatoire · proposition EPS Mania pour l’école',make(){const c=blank('combinatoire');
+  Object.assign(c,{nom:'Les déménageurs · transporter sans être touché',apsa:'Jeu collectif (les déménageurs)',niveau:'primaire',source:'Proposition EPS Mania pour le cycle 2 (CE2), à adapter à votre classe.'});
+  c.contexte.lecons=8;c.contexte.minutes=20;
+  c.vecteurs=[V('moteur','Transporter un objet jusqu’à la maison sans être touché','',{pts:1}),V('moteur','Choisir le bon moment pour partir','Partir quand le chasseur est loin ou occupé.',{pts:1}),V('social','Partir en même temps qu’un camarade','Partir à plusieurs pour gêner le chasseur.',{pts:1})];
+  c.comb={mult:true,n:5};c.palset='primaire';c.paliers={noms:PALS.primaire.n.slice(),seuils:[0,8,18,30]};
+  c.dispositif={nom:'4 contre 1, maisons aux deux bouts',desc:'Un chasseur au centre ; chaque trajet réussi est noté avec les vecteurs réunis.'};
+  return c}},
+ ...Object.keys(FORMATS).map(f=>({id:'vide-'+f,titre:'Modèle vierge · '+FORMATS[f].l,sous:FORMATS[f].d,vide:true,make(){const c=blank(f);c.vecteurs=[V('moteur',''),V('moteur',''),V('methodo',''),V('social','')];
+  if(f==='indice'){c.ind.cats=[{id:uid(),ic:'⚪',l:'',p:0,v:[]},{id:uid(),ic:'↗️',l:'',p:1,v:[]},{id:uid(),ic:'⬆️',l:'',p:10,v:[c.vecteurs[0].id]},{id:uid(),ic:'🎯',l:'',p:100,v:[c.vecteurs[0].id,c.vecteurs[1].id]}];c.paliers.seuils=[0,200,400,650]}
+  if(f==='visuel'){c.vis.reps=c.vecteurs.map(v=>({id:uid(),ic:'✅',l:'',v:v.id}));c.paliers.seuils=[0,1,2,3]}
+  if(f==='combinatoire')c.paliers.seuils=[0,10,25,40];
+  if(f==='radar')c.paliers.seuils=[0,1.8,2.6,3.3];
+  return c}}))];
+
+/* ---------- calculs ---------- */
+const actSet=(c,p)=>new Set(p?p.actifs:c.vecteurs.map(v=>v.id));
+const catVisible=(cat,act)=>cat.v.every(id=>act.has(id));
+const unlinked=c=>c.vecteurs.filter(v=>!c.ind.cats.some(k=>k.v.includes(v.id)));
+function top(vals,n){vals=vals.slice().sort((a,b)=>b-a);return n>0?vals.slice(0,n):vals}
+function combVal(c,a,act){const ids=a.filter(id=>act.has(id)&&vec(c,id));const s=ids.reduce((t,id)=>t+(+vec(c,id).pts||0),0);return s*(c.comb.mult&&ids.length>1?ids.length:1)}
+function maxes(c,act){const all=actSet(c,null);
+ if(c.format==='indice'){const n=+c.ind.n||0,mv=a=>Math.max(0,...c.ind.cats.filter(k=>catVisible(k,a)).map(k=>+k.p||0));return{max:(n||1)*mv(act),full:(n||1)*mv(all)}}
+ if(c.format==='visuel'){const cnt=a=>c.vis.reps.filter(r=>!r.v||a.has(r.v)).length;return{max:cnt(act),full:cnt(all)}}
+ if(c.format==='combinatoire'){const n=+c.comb.n||0,m=a=>combVal(c,c.vecteurs.map(v=>v.id),a);return{max:(n||1)*m(act),full:(n||1)*m(all)}}
+ return{max:4,full:4}}
+function hasObs(o){return !!(o&&o.t)}
+function score(c,p,o){if(!hasObs(o))return null;const act=actSet(c,p);
+ if(c.format==='indice'){const vals=(o.taps||[]).map(id=>c.ind.cats.find(k=>k.id===id)).filter(k=>k&&catVisible(k,act)).map(k=>+k.p||0);return top(vals,+c.ind.n||0).reduce((a,b)=>a+b,0)}
+ if(c.format==='visuel')return c.vis.reps.filter(r=>(!r.v||act.has(r.v))&&o.rep&&o.rep[r.id]).length;
+ if(c.format==='combinatoire'){const vals=(o.acts||[]).map(a=>combVal(c,a,act));return top(vals,+c.comb.n||0).reduce((a,b)=>a+b,0)}
+ const W=c.rad.coef;let sw=0,s=0;c.vecteurs.forEach(v=>{if(!act.has(v.id))return;const n=o.niv&&o.niv[v.id];if(!n)return;const w=+W[v.fil]||1;sw+=w;s+=w*n});return sw?s/sw:null}
+function seuils(c,p){const s=c.paliers.seuils.map(x=>+x||0);if(c.format==='radar')return s;const m=maxes(c,actSet(c,p));const r=m.full?m.max/m.full:1;return s.map(x=>x*r)}
+function palier(c,p,o){const sc=score(c,p,o);if(sc==null)return null;const th=seuils(c,p);let i=0;for(let k=1;k<4;k++)if(sc>=th[k]-1e-9)i=k;return i}
+function besoin(c,p,o){if(!hasObs(o))return null;const act=actSet(c,p);const order=(ids)=>ids.map(id=>vec(c,id)).filter(Boolean).sort((a,b)=>FORD.indexOf(a.fil)-FORD.indexOf(b.fil));
+ if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act)).sort((a,b)=>a.p-b.p);const got=new Set((o.taps||[]));let best=-1;cats.forEach((k,i)=>{if(got.has(k.id))best=i});
+  for(let i=best+1;i<cats.length;i++){const have=best>=0?new Set(cats[best].v):new Set();const miss=order(cats[i].v.filter(id=>!have.has(id)));if(miss.length)return miss[0].id}
+  const pm=unlinked(c).filter(v=>act.has(v.id)&&!(o.pres&&o.pres[v.id]));return pm.length?order(pm.map(v=>v.id))[0].id:null}
+ if(c.format==='visuel'){const r=c.vis.reps.find(r=>r.v&&act.has(r.v)&&!(o.rep&&o.rep[r.id]));return r?r.v:null}
+ if(c.format==='combinatoire'){const ids=c.vecteurs.filter(v=>act.has(v.id));if(!ids.length)return null;const f={};ids.forEach(v=>f[v.id]=0);(o.acts||[]).forEach(a=>a.forEach(id=>{if(id in f)f[id]++}));
+  const mn=Math.min(...Object.values(f));const tot=(o.acts||[]).length;if(tot&&mn>=tot)return null;return order(ids.filter(v=>f[v.id]===mn).map(v=>v.id))[0].id}
+ const ids=c.vecteurs.filter(v=>act.has(v.id));let mn=5,res=null;order(ids.map(v=>v.id)).forEach(v=>{const n=(o.niv&&o.niv[v.id])||0;if(n<mn){mn=n;res=v.id}});return mn>=4?null:res}
+function units(c){if(c.echelle==='collectif')return c.equipes.map(e=>({id:e.id,label:e.nom||'Équipe sans nom',sub:e.membres.map(id=>{const s=elv(c,id);return s?s.prenom:''}).filter(Boolean).join(', ')}));
+ const k=cls(c.classeId);return k?k.eleves.map(s=>({id:s.id,label:s.prenom+' '+s.nom})):[]}
+const elv=(c,id)=>{const k=cls(c.classeId);return k?k.eleves.find(s=>s.id===id):null};
+function obsFor(c,p,eid){if(c.echelle!=='collectif')return p.obs[eid];const e=c.equipes.find(e=>e.membres.includes(eid));return e?p.obs[e.id]:null}
+const unitLabel=(c,id)=>{const u=units(c).find(u=>u.id===id);return u?u.label:'?'};
+const palNom=(c,i)=>i==null?'Non observé':c.paliers.noms[i];
+const palChip=(c,i)=>i==null?'<span class="pal s-">Non observé</span>':`<span class="pal s${i}">${esc(c.paliers.noms[i])}</span>`;
+const unite=c=>c.format==='visuel'?'repères':c.format==='radar'?'sur 4':'points';
+const scoreTxt=(c,sc)=>sc==null?'–':c.format==='radar'?fmt(sc)+' / 4':c.format==='visuel'?plural(sc,'repère'):fmt0(sc)+' pts';
+const filChip=v=>`<span class="fil ${v.fil}">${esc(FILS[v.fil].l)}</span>`;
+const vname=v=>v.nom||'Vecteur sans nom';
+
+/* ---------- radar ---------- */
+function radarSVG(c,series,size){size=size||300;const vs=c.vecteurs;const n=vs.length;if(n<3)return '<p class="hint">Le radar demande au moins trois vecteurs.</p>';
+ const PX=80,cx=size/2,cy=size/2,R=size/2-46,ang=i=>-Math.PI/2+i*2*Math.PI/n,pt=(i,r)=>[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];
+ let g='';for(let k=1;k<=4;k++){g+=`<polygon points="${vs.map((_,i)=>pt(i,R*k/4).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`}
+ vs.forEach((v,i)=>{const[x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`;const[lx,ly]=pt(i,R+14);const anchor=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';
+  const words=vname(v).split(' ');let l1='',l2='';words.forEach(w=>{if((l1+' '+w).trim().length<=20&&!l2)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim()});if(l2.length>20)l2=l2.slice(0,19)+'…';
+  g+=`<circle cx="${x}" cy="${y}" r="5" fill="${FILS[v.fil].c}"/><text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="11" fill="var(--ink)"><tspan x="${lx}">${esc(l1)}</tspan>${l2?`<tspan x="${lx}" dy="13">${esc(l2)}</tspan>`:''}</text>`});
+ series.forEach(s=>{const pts=vs.map((v,i)=>pt(i,R*((s.vals[v.id]||0)/4)).join(','));g+=`<polygon points="${pts.join(' ')}" fill="${s.col}" fill-opacity="${s.op||.25}" stroke="${s.col}" stroke-width="2.5"/>`});
+ return `<svg viewBox="${-PX} 0 ${size+2*PX} ${size}" width="${size+2*PX}" height="${size}" role="img" aria-label="Profil radar">${g}</svg>`}
+
+/* ---------- petits gabarits ---------- */
+const iT=(path,val,ph,r)=>`<input data-b="${path}" value="${esc(val??'')}" placeholder="${esc(ph||'')}"${r?' data-r="1"':''}>`;
+const iN=(path,val,ph,min)=>`<input type="number" inputmode="decimal" data-b="${path}" value="${val??''}" placeholder="${esc(ph||'')}"${min!=null?` min="${min}"`:''} step="any" data-r="1">`;
+const iA=(path,val,ph)=>`<textarea data-b="${path}" placeholder="${esc(ph||'')}">${esc(val??'')}</textarea>`;
+const sel=(path,val,opts,r)=>`<select data-b="${path}"${r!==false?' data-r="1"':''}>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(val??'')?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const seg=(items,on,a)=>`<div class="seg" role="group">${items.map(([v,l,dis])=>`<button type="button" class="${v===on?'on':''}" data-a="${a}" data-x="${esc(v)}" aria-pressed="${v===on}"${dis?' disabled':''}>${l}</button>`).join('')}</div>`;
+const mvBtns=(a,id,i,n)=>`<div class="mv"><button class="ico" data-a="${a}" data-x="${id}|-1" ${i===0?'disabled':''} aria-label="Monter">↑</button><button class="ico" data-a="${a}" data-x="${id}|1" ${i===n-1?'disabled':''} aria-label="Descendre">↓</button></div>`;
+const delBtn=(a,id,lab)=>`<button class="ico" data-a="${a}" data-x="${id}" aria-label="${esc(lab||'Supprimer')}" title="${esc(lab||'Supprimer')}">✕</button>`;
+const keptIdx=(arr,n)=>{const o=arr.slice().sort((a,b)=>b.v-a.v||a.ix-b.ix);return new Set((n>0?o.slice(0,n):o).map(x=>x.ix))};
+const palColor=i=>['#C2541A','#F2A65A','#78A9EC','#2A73D6'][i];
+
+/* ---------- navigation ---------- */
+function nav(){const v=S.ui.view,items=[['home','Accueil'],['classes','Classes'],['save','Sauvegarde'],['about','À propos']];
+ $('#nav').innerHTML=items.map(([k,l])=>`<button type="button" data-a="go" data-x="${k}" class="${(v===k||(k==='home'&&v==='combo')||(k==='classes'&&v==='class'))?'on':''}">${l}</button>`).join('')}
+
+/* ---------- accueil ---------- */
+function vHome(){const L=S.combos;
+ return `<section class="band"><div class="wrapmax">
+ <div class="head"><div><h1>Grain fin EPS</h1><p class="lead">Évaluer par indicateurs de compétence, d’après la démarche du groupe ressource EPIC de l’AE-EPS : partir du contexte, cibler des vecteurs moteurs, méthodologiques et sociaux, les faire vivre dans un dispositif avec un indicateur à grain fin, puis aiguiller les élèves selon leurs scores tout au long d’une séquence longue.</p></div>
+ <div class="acts"><button class="btn pri" data-a="newCombo">Nouveau combo</button><button class="btn" data-a="demo">Essayer avec un exemple</button></div></div>
+ <div class="howto"><div><b>1. Contexte et vecteurs</b>Leçons, temps effectif, élèves : vous ciblez des priorités sur trois fils, le fil moteur restant le plus épais.</div><div><b>2. Indicateur et paliers</b>Quatre formats (indice 100, visuel, combinatoire, radar) et des seuils calibrés sur le temps de pratique réel.</div><div><b>3. Séquence et observation</b>Des passages par la situation complexe où les vecteurs comptés s’ajoutent un à un ; saisie au bord du terrain.</div><div><b>4. Aiguillage et bilan</b>Groupes par niveau ou par besoin vers vos situations d’apprentissage, synthèse de la classe, bilan du combo.</div></div>
+ <h2 style="margin-top:26px">Mes combos</h2>
+ ${L.length?L.map(cardCombo).join(''):`<div class="empty">Aucun combo pour le moment. Créez-en un à partir d’un modèle (volley-ball, tennis de table, demi-fond, les déménageurs) ou d’un modèle vierge, ou essayez l’exemple : une classe fictive et trois passages déjà observés.</div>`}
+ </div></section>`}
+function cardCombo(c){const k=cls(c.classeId),ps=c.passages.filter(p=>Object.values(p.obs).some(hasObs)).sort((a,b)=>a.lecon-b.lecon),last=ps[ps.length-1];
+ let dist='';if(last){const us=units(c),cnt=[0,0,0,0];us.forEach(u=>{const i=palier(c,last,last.obs[u.id]);if(i!=null)cnt[i]++});const t=cnt.reduce((a,b)=>a+b,0);if(t)dist=`<div class="hbar" style="grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);margin:6px 0 0"><span class="mute">Leçon ${last.lecon}</span><div class="tr" style="height:10px">${cnt.map((n,i)=>n?`<i style="width:${n/t*100}%;background:${palColor(i)}"></i>`:'').join('')}</div></div>`}
+ return `<button class="cbx" data-a="openCombo" data-x="${c.id}"><div><h3>${esc(c.nom||'Combo sans nom')}${c.version>1?` <span class="chip">version ${c.version}</span>`:''}</h3><p>${FORMATS[c.format].ico} ${esc(FORMATS[c.format].l)} · ${c.echelle==='collectif'?'collectif':'individuel'}${c.apsa?' · '+esc(c.apsa):''}${k?' · '+esc(k.nom):''} · ${plural(c.vecteurs.length,'vecteur')} · ${plural(c.passages.length,'passage')}</p></div><span class="chip">${esc(NIVEAUX[c.niveau]||'')}</span>${dist}</button>`}
+
+/* ---------- classes ---------- */
+function vClasses(){return `<section class="band"><div class="wrapmax"><div class="head"><div><h1>Classes</h1><p class="lead">Importez vos classes depuis un fichier CSV (Pronote, ENT, tableur) ou collez une liste. Une classe sert à plusieurs combos.</p></div><div class="acts"><button class="btn pri" data-a="imp">Importer un fichier CSV</button><button class="btn" data-a="newClass">Nouvelle classe</button></div></div>
+ ${S.classes.length?S.classes.map(k=>`<button class="row-btn" data-a="openClass" data-x="${k.id}"><b>${esc(k.nom)}</b><span>${plural(k.eleves.length,'élève')} · ${plural(S.combos.filter(c=>c.classeId===k.id).length,'combo')}</span></button>`).join(''):'<div class="empty">Aucune classe. Importez un fichier CSV ou créez une classe, puis collez la liste des élèves.</div>'}
+ </div></section>`}
+function vClass(){const k=cls(S.ui.id);if(!k){S.ui.view='classes';return vClasses()}
+ return `<section class="band"><div class="wrapmax"><p class="crumb"><button class="link" data-a="go" data-x="classes">Classes</button> › ${esc(k.nom)}</p>
+ <div class="head"><div><label>Nom de la classe<input data-k="${k.id}" data-kf="nom" value="${esc(k.nom)}"></label></div><div class="acts"><button class="btn" data-a="imp" data-x="${k.id}">Importer un CSV dans cette classe</button><button class="btn dgr" data-a="delClass" data-x="${k.id}">Supprimer la classe</button></div></div>
+ <div class="grid2"><div class="card"><h2>${plural(k.eleves.length,'élève')}</h2>${k.eleves.length?`<div class="elist">${k.eleves.map(s=>`<div><span>${esc(s.prenom)} ${esc(s.nom)}</span>${delBtn('delEleve',s.id,'Retirer '+s.prenom)}</div>`).join('')}</div>`:'<p class="mute">Aucun élève.</p>'}</div>
+ <div class="card"><h2>Ajouter des élèves</h2><label>Une ligne par élève (NOM Prénom, ou NOM;Prénom)<textarea id="addList" placeholder="MARTIN Léa&#10;DURAND;Hugo"></textarea></label><button class="btn pri" data-a="addEleves" data-x="${k.id}">Ajouter</button></div></div>
+ </div></section>`}
+
+/* ---------- combo ---------- */
+const TABS=[['concevoir','Concevoir'],['sequence','Séquence'],['observer','Observer'],['aiguiller','Aiguiller'],['synthese','Synthèse'],['bilan','Bilan']];
+function vCombo(){const c=cur();if(!c){S.ui.view='home';return vHome()}const k=cls(c.classeId),t=S.ui.tab||'concevoir';
+ return `<section class="band" style="padding-bottom:0"><div class="wrapmax"><p class="crumb"><button class="link" data-a="home">Mes combos</button> › ${esc(c.nom||'Combo sans nom')}</p>
+ <div class="head"><div><h1>${esc(c.nom||'Combo sans nom')}</h1><p class="lead">${FORMATS[c.format].ico} ${esc(FORMATS[c.format].l)} · ${c.echelle==='collectif'?'indicateur collectif':'indicateur individuel'}${c.apsa?' · '+esc(c.apsa):''} · ${k?esc(k.nom):'<b>aucune classe choisie</b>'}${c.version>1?' · version '+c.version:''}</p></div>
+ <div class="acts noprint"><button class="btn" data-a="proj">Projeter l’indicateur</button><button class="btn" data-a="dupCombo">Dupliquer</button><button class="btn dgr" data-a="delCombo">Supprimer</button></div></div>
+ <div class="tabs noprint" role="tablist">${TABS.map(([v,l])=>`<button class="tab ${v===t?'on':''}" role="tab" aria-selected="${v===t}" data-a="tab" data-x="${v}">${l}</button>`).join('')}</div></div></section>
+ <section class="band"><div class="wrapmax"><h2 class="ptitle">${esc(c.nom)} · ${esc((TABS.find(x=>x[0]===t)||[])[1]||'')}</h2>${({concevoir:tConcevoir,sequence:tSequence,observer:tObserver,aiguiller:tAiguiller,synthese:tSynthese,bilan:tBilan}[t]||tConcevoir)(c)}</div></section>`}
+
+/* ----- Concevoir ----- */
+function tConcevoir(c){const locked=c.passages.some(p=>Object.values(p.obs).some(hasObs));
+ const cnt={moteur:0,methodo:0,social:0};c.vecteurs.forEach(v=>cnt[v.fil]++);
+ const warnsV=[];if(!cnt.moteur)warnsV.push('Aucun vecteur moteur : dans la démarche EPIC, les dimensions méthodologique et sociale sont toujours au service des progrès moteurs.');
+ else if(cnt.moteur<Math.max(cnt.methodo,cnt.social))warnsV.push('Le fil moteur doit rester le plus épais : il y a ici plus de vecteurs d’un autre fil que de vecteurs moteurs.');
+ if(c.vecteurs.some(v=>!v.nom.trim()))warnsV.push('Certains vecteurs n’ont pas encore de nom.');
+ const vOpts=c.vecteurs.map(v=>[v.id,FILS[v.fil].l+' · '+vname(v)]);
+ return `<div class="cards" style="margin-top:0">
+ <div class="card wide"><h2><span class="num">1</span>Contexte et priorités</h2><p class="hint">L’entrée se fait sur le terrain, avant la séquence : croisez l’activité de vos élèves et les éléments singuliers du contexte pour cibler des priorités, dans le cadre des programmes.</p>
+ <div class="f2"><label>Nom du combo${iT('nom',c.nom,'ex. Volley-ball · réception',1)}</label><label>APSA${iT('apsa',c.apsa,'ex. Volley-ball',1)}</label><label>Niveau${sel('niveau',c.niveau,Object.entries(NIVEAUX))}</label>
+ <label>Classe${sel('classeId',c.classeId,[['','Aucune classe']].concat(S.classes.map(k=>[k.id,k.nom+' ('+k.eleves.length+')'])))}<span class="hint"><button class="link" data-a="go" data-x="classes">Créer ou importer une classe</button></span></label></div>
+ <div class="f2"><label>Nombre de leçons de la séquence${iN('contexte.lecons',c.contexte.lecons,'ex. 10',1)}</label><label>Temps de pratique effectif sur l’objet, par leçon (minutes)${iN('contexte.minutes',c.contexte.minutes,'ex. 25',0)}</label><label>Installations, matériel, climat de classe${iT('contexte.installations',c.contexte.installations,'ex. 3 terrains, 12 ballons')}</label></div>
+ <div class="f2"><label>Activité des élèves (niveaux de pratique, concentration, écoute, compréhension)${iA('contexte.profil',c.contexte.profil,'Ce que vous observez chez vos élèves')}</label><label>Besoins particuliers${iA('contexte.besoins',c.contexte.besoins,'Élèves à besoins éducatifs particuliers, aménagements')}</label></div>
+ <label>Source ou référence${iT('source',c.source,'Article, ouvrage, collègue…')}</label></div>
+
+ <div class="card wide"><h2><span class="num">2</span>Vecteurs sur les trois fils</h2><p class="hint">Les priorités deviennent des vecteurs, parce qu’ils viennent du terrain : fil moteur, fil méthodologique, fil social. L’indicateur doit permettre de les tresser.</p>
+ <div class="tresse" aria-label="Épaisseur des fils">${FORD.map(f=>`<div><span>${esc(FILS[f].lf)}</span><i style="height:${Math.max(3,4+cnt[f]*5)}px;background:${FILS[f].c}"></i><b>${cnt[f]}</b></div>`).join('')}</div>
+ ${warnsV.map(w=>`<div class="warn">${esc(w)}</div>`).join('')}
+ <div class="ed">${c.vecteurs.map((v,i)=>`<div class="edrow" style="border-left:6px solid ${FILS[v.fil].c}">${mvBtns('mvVec',v.id,i,c.vecteurs.length)}<div class="body"><div class="line c2">${sel('vecteurs.'+i+'.fil',v.fil,FORD.map(f=>[f,FILS[f].l]))}${iT('vecteurs.'+i+'.nom',v.nom,'Nom du vecteur (ce que l’élève doit réussir)')}</div>${iT('vecteurs.'+i+'.desc',v.desc,'Ce qu’on voit chez l’élève qui réussit (facultatif)')}</div>${delBtn('delVec',v.id,'Supprimer ce vecteur')}</div>`).join('')}</div>
+ <div class="acts mt">${FORD.map(f=>`<button class="btn sm" data-a="addVec" data-x="${f}">+ Vecteur ${FILS[f].l.toLowerCase()}</button>`).join('')}</div></div>
+
+ <div class="card wide"><h2><span class="num">3</span>Indicateur</h2>
+ <div class="bar">${seg(Object.keys(FORMATS).map(f=>[f,FORMATS[f].ico+' '+FORMATS[f].l,locked&&f!==c.format]),c.format,'setFormat')}${seg([['individuel','Individuel',locked&&c.echelle!=='individuel'],['collectif','Collectif (équipes)',locked&&c.echelle!=='collectif']],c.echelle,'setEch')}</div>
+ <p class="hint">${esc(FORMATS[c.format].d)}${locked?' Des observations sont déjà saisies : pour changer de format ou d’échelle, dupliquez le combo.':''}</p>
+ ${edFormat(c,vOpts)}</div>
+
+ <div class="card wide"><h2><span class="num">4</span>Paliers et calibrage</h2>${edPaliers(c)}</div>
+
+ <div class="card wide"><h2><span class="num">5</span>Dispositif et situations d’apprentissage</h2><p class="hint">L’indicateur ne prend son sens qu’associé à un dispositif : une forme scolaire de pratique qui fait référence à l’APSA mais s’autorise des aménagements pour être accessible à tous. Dispositif, indicateur et contexte forment le combo.</p>
+ <div class="f2"><label>Dispositif (situation complexe)${iT('dispositif.nom',c.dispositif.nom,'ex. Match à 4 contre 4 avec observateurs')}</label></div><label>Organisation, règles, aménagements${iA('dispositif.desc',c.dispositif.desc,'Terrain, effectifs, rôles, règles aménagées')}</label>
+ <h3 style="margin-top:16px">Situations d’apprentissage vers lesquelles aiguiller</h3><p class="hint">Chaque situation vise un palier (groupes par niveau) ou un vecteur (groupes par besoin). L’onglet Aiguiller les propose aux bons élèves après chaque passage.</p>
+ <div class="ed">${c.situations.map((s,i)=>`<div class="edrow"><div></div><div class="body"><div class="line c2">${sel('situations.'+i+'.cible',s.ct+':'+s.cv,[...c.paliers.noms.map((n,k)=>['pal:'+k,'Palier : '+n]),...c.vecteurs.map(v=>['vec:'+v.id,'Besoin : '+vname(v)])])}${iT('situations.'+i+'.nom',s.nom,'Nom de la situation')}</div>${iT('situations.'+i+'.desc',s.desc,'But, organisation, critère de réussite')}</div>${delBtn('delSit',s.id,'Supprimer cette situation')}</div>`).join('')||'<p class="mute">Aucune situation pour le moment.</p>'}</div>
+ <div class="acts mt"><button class="btn sm" data-a="addSit">+ Situation d’apprentissage</button></div></div>
+
+ ${c.echelle==='collectif'?edEquipes(c):''}
+ </div>`}
+
+function edFormat(c,vOpts){
+ if(!c.vecteurs.length)return '<div class="tip">Ajoutez d’abord des vecteurs (étape 2).</div>';
+ if(c.format==='indice'){const ul=unlinked(c);
+  return `<div class="f2"><label>Nombre de meilleures actions retenues${iN('ind.n',c.ind.n,'10',0)}<span class="hint">0 = toutes les actions comptent (comme l’indicateur collectif de Testud).</span></label></div>
+  <h3>Catégories d’actions</h3><p class="hint">Du plus faible au plus fort. Cochez les vecteurs qu’une catégorie réunit : elle n’apparaît pendant l’observation que si tous ses vecteurs sont comptés à ce passage.</p>
+  <div class="ed">${c.ind.cats.map((k,i)=>`<div class="edrow">${mvBtns('mvCat',k.id,i,c.ind.cats.length)}<div class="body"><div class="line c3">${iT('ind.cats.'+i+'.ic',k.ic,'🎯')}${iT('ind.cats.'+i+'.l',k.l,'Image de l’action (ex. balle remontée vers le haut)')}<input type="number" inputmode="decimal" data-b="ind.cats.${i}.p" value="${k.p??''}" step="any" data-r="1" aria-label="Points"></div><div class="vchips">${c.vecteurs.map(v=>`<label class="${k.v.includes(v.id)?'on':''}"><input type="checkbox" data-a="catVec" data-x="${k.id}|${v.id}" ${k.v.includes(v.id)?'checked':''}> ${filChip(v)} ${esc(vname(v))}</label>`).join('')}</div></div>${delBtn('delCat',k.id,'Supprimer cette catégorie')}</div>`).join('')}</div>
+  <div class="acts mt"><button class="btn sm" data-a="addCat">+ Catégorie</button><button class="btn sm" data-a="pow10">Points 0, 1, 10, 100… dans l’ordre</button></div>
+  ${ul.length?`<div class="tip"><b>Relevés en présence :</b> ${ul.map(v=>filChip(v)+' '+esc(vname(v))).join(' · ')}. Ces vecteurs ne sont réunis par aucune catégorie : ils se cochent quand ils sont présents pendant l’observation, hors score, comme les éléments méthodologiques et sociaux de la grille de Testud.</div>`:''}`}
+ if(c.format==='visuel')return `<h3>Repères observables</h3><p class="hint">Un pictogramme et une phrase courte que les élèves comprennent. Chaque repère se rattache à un vecteur.</p>
+  <div class="ed">${c.vis.reps.map((r,i)=>`<div class="edrow">${mvBtns('mvRep',r.id,i,c.vis.reps.length)}<div class="body"><div class="line c3" style="grid-template-columns:5em minmax(0,1fr)">${iT('vis.reps.'+i+'.ic',r.ic,'✅')}${iT('vis.reps.'+i+'.l',r.l,'Ce qu’on voit (ex. le service oblige à se déplacer)')}</div>${sel('vis.reps.'+i+'.v',r.v,[['','Aucun vecteur']].concat(vOpts))}</div>${delBtn('delRep',r.id,'Supprimer ce repère')}</div>`).join('')}</div>
+  <div class="acts mt"><button class="btn sm" data-a="addRep">+ Repère</button></div>`;
+ if(c.format==='combinatoire')return `<div class="f2"><label>Nombre de meilleures actions retenues${iN('comb.n',c.comb.n,'5',0)}<span class="hint">0 = toutes les actions comptent.</span></label><label class="chk" style="align-self:end"><input type="checkbox" data-b="comb.mult" data-r="1" ${c.comb.mult?'checked':''}> Multiplier la valeur d’une action par le nombre de vecteurs réunis</label></div>
+  <h3>Points de chaque vecteur</h3><div class="ed">${c.vecteurs.map((v,i)=>`<div class="edrow" style="grid-template-columns:minmax(0,1fr) 7em;border-left:6px solid ${FILS[v.fil].c}"><div>${filChip(v)} <b>${esc(vname(v))}</b></div><input type="number" inputmode="decimal" data-b="vecteurs.${i}.pts" value="${v.pts??1}" step="any" data-r="1" aria-label="Points"></div>`).join('')}</div>
+  <p class="hint">Exemple : une action qui réunit deux vecteurs à 1 point vaut ${c.comb.mult?'(1 + 1) × 2 = 4 points':'1 + 1 = 2 points'} ; une action qui en réunit trois vaut ${c.comb.mult?'(1 + 1 + 1) × 3 = 9 points':'3 points'}.</p>`;
+ return `<h3>Quatre niveaux décrits pour chaque vecteur</h3><p class="hint">Du niveau 1 (à gauche) au niveau 4 (à droite). Des descriptions observables, sans adjectif évaluatif.</p>
+  ${c.vecteurs.map((v,i)=>`<div class="vrow"><div>${filChip(v)} ${esc(vname(v))}</div><div class="niv4">${[0,1,2,3].map(k=>`<input data-b="vecteurs.${i}.niv.${k}" value="${esc(v.niv[k]||'')}" placeholder="Niveau ${k+1}">`).join('')}</div></div>`).join('')}
+  <h3>Poids de chaque fil dans le score</h3><div class="f2">${FORD.map(f=>`<label>${esc(FILS[f].lf)}${iN('rad.coef.'+f,c.rad.coef[f],'1',0)}</label>`).join('')}</div>`}
+
+function edPaliers(c){const m=maxes(c,actSet(c,null)),s=c.paliers.seuils,u=unite(c),nRule=(c.format==='indice'&&!(+c.ind.n))||(c.format==='combinatoire'&&!(+c.comb.n));
+ const msgs=[],L=+c.contexte.lecons||0,mn=+c.contexte.minutes||0;
+ if(!mn)msgs.push(['tip','Renseignez le temps de pratique effectif par leçon (étape 1) : c’est sur lui que se calibrent des seuils légitimes.']);
+ else msgs.push(['ok',`Temps de pratique effectif sur l’objet : ${L} × ${mn} min = ${L*mn} min, soit environ ${fmt(L*mn/60)} h sur la séquence.`]);
+ if(L&&L<6)msgs.push(['warn','Séquence courte : la démarche EPIC suppose une séquence longue, pour alterner passages par la situation complexe et situations d’apprentissage.']);
+ for(let k=1;k<4;k++)if(!(+s[k]>+s[k-1]))msgs.push(['warn',`Le seuil du palier « ${c.paliers.noms[k]} » doit être supérieur à celui du palier précédent.`]);
+ if(c.format!=='radar'&&!nRule&&m.full>0){const r=+s[3]/m.full;if(r>0.85)msgs.push(['warn',`Le seuil du palier le plus haut atteint ${Math.round(r*100)} % du maximum possible : est-il accessible en fin de séquence à un élève qui s’engage régulièrement, ou décrit-il un joueur de club ? Pour comparer, Testud fixe 650 points sur 1 000 en volley-ball.`]);else if(r<0.3)msgs.push(['tip',`Le seuil du palier le plus haut ne représente que ${Math.round(r*100)} % du maximum : vérifiez qu’il demande bien un progrès.`])}
+ if(c.format==='visuel'&&+s[3]>m.full)msgs.push(['warn','Le seuil le plus haut dépasse le nombre de repères.']);
+ if(c.format==='radar'&&+s[3]>3.6)msgs.push(['warn','Un seuil supérieur à 3,6 sur 4 exige presque le niveau 4 partout : est-ce réaliste ?']);
+ const ps=c.passages.filter(p=>Object.values(p.obs).some(hasObs)).sort((a,b)=>a.lecon-b.lecon);
+ if(ps.length){const d=p=>{const us=units(c);let t=0,h=0;us.forEach(x=>{const i=palier(c,p,p.obs[x.id]);if(i!=null){t++;if(i===3)h++}});return{t,h}};const f=d(ps[0]),l=d(ps[ps.length-1]);
+  if(f.t&&f.h/f.t>0.5)msgs.push(['warn',`Dès le passage de la leçon ${ps[0].lecon}, ${pct(f.h,f.t)} % des élèves sont au palier le plus haut : seuils trop bas ou objectif déjà acquis ?`]);
+  if(ps.length>1&&l.t&&l.h/l.t<0.25)msgs.push(['tip',`Au dernier passage (leçon ${ps[ps.length-1].lecon}), ${pct(l.h,l.t)} % des élèves seulement atteignent le palier le plus haut : seuils trop hauts pour le temps de pratique, ou séquence pas encore terminée ?`])}
+ return `<div class="f2"><label>Noms des paliers${sel('palset',c.palset,Object.entries(PALS).map(([k,v])=>[k,v.l]).concat([['perso','Personnalisés']]))}</label></div>
+ <div class="niv4">${[0,1,2,3].map(k=>`<label>Palier ${k+1}${iT('paliers.noms.'+k,c.paliers.noms[k],'',1)}</label>`).join('')}</div>
+ <div class="niv4">${[0,1,2,3].map(k=>`<label>À partir de (${u})${k?iN('paliers.seuils.'+k,s[k],'',0):`<input value="0" disabled>`}</label>`).join('')}</div>
+ <div class="palbar">${[0,1,2,3].map(k=>`<div class="s${k}"><b>${esc(c.paliers.noms[k])}</b>${k<3?`${fmt(s[k])} à ${fmt(s[k+1])}`:`${fmt(s[k])} et plus`}</div>`).join('')}</div>
+ <p class="hint">${c.format==='radar'?'Score : moyenne pondérée des niveaux (1 à 4) des vecteurs comptés.':nRule?'Toutes les actions comptent : il n’y a pas de maximum théorique.':`Maximum possible quand tous les vecteurs sont comptés : ${fmt(m.full)} ${u}.`} ${c.format!=='radar'?'Quand seuls quelques vecteurs sont comptés (situation semi-complexe), les seuils sont recalculés à proportion.':''}</p>
+ <h3 style="margin-top:14px">Calibrage</h3>${msgs.map(([k,t])=>`<div class="${k}">${esc(t)}</div>`).join('')}
+ <p class="hint">Ces repères de calibrage sont des aides d’EPS Mania, pas des règles du groupe EPIC.</p>`}
+
+function edEquipes(c){const k=cls(c.classeId);
+ return `<div class="card wide"><h2><span class="num">6</span>Équipes</h2>${!k?'<div class="tip">Choisissez une classe (étape 1) pour composer les équipes.</div>':`
+ <div class="ed">${c.equipes.map((e,i)=>`<div class="edrow"><div></div><div class="body">${iT('equipes.'+i+'.nom',e.nom,'Nom de l’équipe',1)}<div class="vchips">${k.eleves.map(s=>{const on=e.membres.includes(s.id),other=!on&&c.equipes.some(x=>x.membres.includes(s.id));return `<label class="${on?'on':''}${other?' off':''}"><input type="checkbox" data-a="eqMem" data-x="${e.id}|${s.id}" ${on?'checked':''}> ${esc(s.prenom)} ${esc(s.nom.charAt(0))}.</label>`}).join('')}</div></div>${delBtn('delEq',e.id,'Supprimer cette équipe')}</div>`).join('')||'<p class="mute">Aucune équipe.</p>'}</div>
+ <div class="acts mt"><button class="btn sm" data-a="addEq">+ Équipe</button><button class="btn sm" data-a="autoEq">Former les équipes au hasard</button></div><p class="hint">Un élève n’appartient qu’à une équipe : le cocher ailleurs le déplace.</p>`}</div>`}
+
+/* ----- Séquence ----- */
+function tSequence(c){const L=Math.max(+c.contexte.lecons||10,...c.passages.map(p=>+p.lecon||0));const ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon);const first=ps.length?ps[0].lecon:null;const us=units(c);
+ const fr=Array.from({length:L},(_,i)=>i+1).map(n=>{const p=ps.filter(x=>+x.lecon===n);
+  if(p.length)return `<div class="lec pass"><b>L${n}</b>Situation ${p[0].actifs.length<c.vecteurs.length?'semi-complexe':'complexe'}<div class="dots">${c.vecteurs.map(v=>`<i title="${esc(vname(v))}" style="background:${p[0].actifs.includes(v.id)?FILS[v.fil].c:'var(--line)'}"></i>`).join('')}</div></div>`;
+  if(first==null||n<first)return `<div class="lec pre"><b>L${n}</b>${first==null?'À planifier':'Prérequis, routines, règles de sécurité'}</div>`;
+  return `<div class="lec"><b>L${n}</b>Apprentissage, aiguillage</div>`}).join('');
+ return `<div class="tip">Les premières leçons installent les prérequis, les routines et les règles de sécurité. Vers la 3e ou la 4e leçon, les élèves vivent une première fois le dispositif : la situation est vécue en entier, mais seuls deux vecteurs sont comptés. Les scores aiguillent vers des situations d’apprentissage, puis chaque nouveau passage ajoute des vecteurs, jusqu’à l’évaluation finale où tous sont comptés.</div>
+ <div class="bar"><button class="btn pri" data-a="addPass">+ Passage par la situation complexe</button><button class="btn" data-a="plan">Proposer un calendrier</button><span class="legend">${c.vecteurs.map(v=>`<span><i style="background:${FILS[v.fil].c}"></i>${esc(vname(v))}</span>`).join('')}</span></div>
+ <div class="frise" aria-label="Frise de la séquence">${fr}</div>
+ ${ps.length?ps.map((p,i)=>{const nObs=us.filter(u=>hasObs(p.obs[u.id])).length;const full=p.actifs.length>=c.vecteurs.length;
+  return `<div class="pcard"><div class="ph"><h3>Passage ${i+1} · leçon ${p.lecon}</h3><span><span class="chip">${full?'Situation complexe : tous les vecteurs comptés':'Semi-complexe : '+p.actifs.length+' vecteur'+(p.actifs.length>1?'s':'')+' sur '+c.vecteurs.length+' comptés'}</span> <span class="chip">${nObs} / ${us.length} observés</span></span></div>
+  <div class="pfields"><label>Leçon<input type="number" min="1" data-p="${p.id}" data-pf="lecon" value="${p.lecon}" data-r="1"></label><label>Date<input type="date" data-p="${p.id}" data-pf="date" value="${esc(p.date||'')}"></label><label>Note${`<input data-p="${p.id}" data-pf="note" value="${esc(p.note||'')}" placeholder="ex. 3 terrains, observateurs volontaires">`}</label></div>
+  <p class="hint" style="margin-top:10px">Vecteurs comptés à ce passage :</p><div class="vchips">${c.vecteurs.map(v=>`<label class="${p.actifs.includes(v.id)?'on':''}"><input type="checkbox" data-a="pAct" data-x="${p.id}|${v.id}" ${p.actifs.includes(v.id)?'checked':''}> ${filChip(v)} ${esc(vname(v))}</label>`).join('')}</div>
+  <div class="acts mt"><button class="btn blu sm" data-a="goObs" data-x="${p.id}">Observer ce passage</button><button class="btn dgr sm" data-a="delPass" data-x="${p.id}">Supprimer</button></div></div>`}).join(''):'<div class="empty">Aucun passage. Ajoutez-en un, ou laissez l’outil proposer un calendrier à partir du nombre de leçons.</div>'}`}
+
+/* ----- Observer ----- */
+function curPass(c){const ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon);let p=ps.find(x=>x.id===S.ui.pid);if(!p){p=ps.filter(x=>Object.values(x.obs).some(hasObs)).pop()||ps[0];if(p)S.ui.pid=p.id}return p}
+function passSeg(c,p){const ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon);return seg(ps.map((x,i)=>[x.id,'P'+(i+1)+' · L'+x.lecon]),p&&p.id,'pickPass')}
+function tObserver(c){const us=units(c),p=curPass(c);
+ if(!us.length)return `<div class="empty">${c.echelle==='collectif'?'Aucune équipe : composez-les dans Concevoir, étape 6.':'Aucun élève : choisissez une classe dans Concevoir, étape 1.'}</div>`;
+ if(!p)return '<div class="empty">Aucun passage : ajoutez-en un dans l’onglet Séquence.</div>';
+ const act=actSet(c,p),inact=c.vecteurs.filter(v=>!act.has(v.id));
+ return `<div class="bar">${passSeg(c,p)}<button class="btn" data-a="proj">Projeter l’indicateur</button></div>
+ <p><b>Comptés :</b> ${c.vecteurs.filter(v=>act.has(v.id)).map(v=>filChip(v)+' '+esc(vname(v))).join(' · ')||'aucun'}${inact.length?`<br><span class="mute"><b>Vécus mais non comptés :</b> ${inact.map(v=>esc(vname(v))).join(' · ')}</span>`:''}</p>
+ <div class="list scroll"><table class="stack"><thead><tr><th>${c.echelle==='collectif'?'Équipe':'Élève'}</th><th class="num">Score</th><th>Palier</th><th>Vecteur prioritaire</th></tr></thead><tbody>
+ ${us.map(u=>{const o=p.obs[u.id],sc=score(c,p,o),b=besoin(c,p,o),bv=b&&vec(c,b);return `<tr data-a="obs" data-x="${u.id}"><td data-l="${c.echelle==='collectif'?'Équipe':'Élève'}"><b>${esc(u.label)}</b>${u.sub?`<br><small class="mute">${esc(u.sub)}</small>`:''}</td><td class="num" data-l="Score">${scoreTxt(c,sc)}</td><td data-l="Palier">${palChip(c,palier(c,p,o))}</td><td data-l="Priorité">${hasObs(o)?(bv?filChip(bv)+' '+esc(vname(bv)):'<span class="mute">Consolider</span>'):''}</td></tr>`}).join('')}
+ </tbody></table></div><p class="hint">Touchez une ligne pour observer. La saisie est enregistrée à chaque geste.</p>`}
+
+function drawer(){const d=$('#dr'),c=cur(),o0=S.ui.obs;if(!c||!o0){d.classList.remove('on');$('#scrim').classList.remove('on');d.innerHTML='';return}
+ const p=pas(c,o0.pid),us=units(c),i=us.findIndex(u=>u.id===o0.u);if(!p||i<0){S.ui.obs=null;return drawer()}
+ const u=us[i],o=p.obs[u.id]||{},act=actSet(c,p),sc=score(c,p,o),pi=palier(c,p,o),th=seuils(c,p),m=maxes(c,act);
+ let body='';
+ if(c.format==='indice'){const cats=c.ind.cats.filter(k=>catVisible(k,act)),cnt={};(o.taps||[]).forEach(id=>cnt[id]=(cnt[id]||0)+1);
+  const vals=(o.taps||[]).map((id,ix)=>({ix,k:c.ind.cats.find(k=>k.id===id)})).filter(x=>x.k&&catVisible(x.k,act));const kept=keptIdx(vals.map(x=>({ix:x.ix,v:+x.k.p||0})),+c.ind.n||0);
+  body+=`<div class="sec"><h3>Chaque action observée <small>${+c.ind.n?c.ind.n+' meilleures retenues':'toutes comptent'}</small></h3><div class="taps">${cats.map((k,j)=>`<button class="tapb" style="border-top-color:${palColor(Math.min(3,Math.round(j*3/Math.max(1,cats.length-1))))}" data-a="tap" data-x="${k.id}"><span class="em">${esc(k.ic||'•')}</span><b>${esc(k.l||'Catégorie sans nom')}</b><span class="pts">${fmt0(k.p)} pt${k.p>1?'s':''}</span><span class="cnt">× ${cnt[k.id]||0}</span></button>`).join('')}</div>
+  ${(o.taps||[]).length?`<div class="hist">${(o.taps||[]).map((id,ix)=>{const k=c.ind.cats.find(k=>k.id===id);return k?`<span class="${kept.has(ix)?'kept':''}" title="${esc(k.l)}">${esc(k.ic||'')} ${fmt0(k.p)}</span>`:''}).join('')}</div><p class="hint">En or : les actions retenues dans le score.</p>`:''}
+  <div class="acts mt"><button class="btn sm" data-a="undo" ${(o.taps||[]).length?'':'disabled'}>Annuler la dernière action</button><button class="btn sm dgr" data-a="clrObs" ${hasObs(o)?'':'disabled'}>Effacer l’observation</button></div></div>`;
+  const ul=unlinked(c).filter(v=>act.has(v.id));if(ul.length)body+=`<div class="sec"><h3>Présents dans l’activité <small>hors score</small></h3><div class="togs">${ul.map(v=>{const on=o.pres&&o.pres[v.id];return `<button class="tog ${on?'on':''}" data-a="pres" data-x="${v.id}" aria-pressed="${!!on}"><span>${filChip(v)}</span><span>${esc(vname(v))}</span><span class="st">${on?'Présent':'À relever'}</span></button>`}).join('')}</div></div>`}
+ if(c.format==='visuel'){const reps=c.vis.reps.filter(r=>!r.v||act.has(r.v)),off=c.vis.reps.filter(r=>r.v&&!act.has(r.v));
+  body+=`<div class="sec"><h3>Repères présents <small>${plural(reps.length,'repère compté','repères comptés')}</small></h3><div class="togs">${reps.map(r=>{const on=o.rep&&o.rep[r.id];return `<button class="tog ${on?'on':''}" data-a="rep" data-x="${r.id}" aria-pressed="${!!on}"><span class="em">${esc(r.ic||'•')}</span><span>${esc(r.l||'Repère sans nom')}</span><span class="st">${on?'Présent':'Pas encore'}</span></button>`}).join('')}</div>
+  ${off.length?`<p class="hint">Non comptés à ce passage : ${off.map(r=>esc(r.l)).join(' · ')}</p>`:''}<div class="acts mt">${hasObs(o)?'':'<button class="btn sm" data-a="markObs">Observé, aucun repère pour l’instant</button>'}<button class="btn sm dgr" data-a="clrObs" ${hasObs(o)?'':'disabled'}>Effacer l’observation</button></div></div>`}
+ if(c.format==='combinatoire'){const av=c.vecteurs.filter(v=>act.has(v.id)),sel0=(S.ui.cmb||[]).filter(id=>act.has(id)),val=combVal(c,sel0,act);
+  const vals=(o.acts||[]).map((a,ix)=>({ix,v:combVal(c,a,act)}));const kept=keptIdx(vals,+c.comb.n||0);
+  body+=`<div class="sec"><h3>Composer l’action <small>${+c.comb.n?c.comb.n+' meilleures retenues':'toutes comptent'}</small></h3><p class="hint">Cochez les vecteurs réunis dans l’action, puis validez.</p><div class="togs">${av.map(v=>{const on=sel0.includes(v.id);return `<button class="tog ${on?'on':''}" data-a="cTog" data-x="${v.id}" aria-pressed="${on}"><span>${filChip(v)}</span><span>${esc(vname(v))}</span><span class="st">${fmt(v.pts)} pt</span></button>`}).join('')}</div>
+  <div class="acts mt"><button class="btn pri" data-a="cAdd">Valider l’action · ${fmt(val)} pt${val>1?'s':''}</button><button class="btn sm" data-a="undo" ${(o.acts||[]).length?'':'disabled'}>Annuler la dernière</button><button class="btn sm dgr" data-a="clrObs" ${hasObs(o)?'':'disabled'}>Effacer</button></div>
+  ${(o.acts||[]).length?`<div class="hist">${vals.map(x=>`<span class="${kept.has(x.ix)?'kept':''}">${fmt(x.v)}</span>`).join('')}</div><p class="hint">${plural((o.acts||[]).length,'action')} · en or : les actions retenues dans le score.</p>`:''}</div>`}
+ if(c.format==='radar'){const av=c.vecteurs.filter(v=>act.has(v.id));
+  body+=`<div class="sec">${av.map(v=>{const n=o.niv&&o.niv[v.id];return `<div class="vrow"><div>${filChip(v)} ${esc(vname(v))}</div><div class="lv4">${[1,2,3,4].map(k=>`<button class="${n===k?'on':''}" data-a="rad" data-x="${v.id}|${k}" aria-pressed="${n===k}"><b>${k}</b>${esc(v.niv[k-1]||'')}</button>`).join('')}</div></div>`}).join('')}
+  <div class="radarbox">${radarSVG(c,[{vals:o.niv||{},col:'var(--bleu)'}],260)}</div><div class="acts mt"><button class="btn sm dgr" data-a="clrObs" ${hasObs(o)?'':'disabled'}>Effacer l’observation</button></div></div>`}
+ const thTxt=c.format==='radar'?'':(m.full&&m.max!==m.full?` · seuils recalculés pour les vecteurs comptés : ${th.slice(1).map(x=>fmt(Math.round(x*10)/10)).join(' / ')}`:'');
+ d.innerHTML=`<div class="dh"><h2>${esc(u.label)}</h2><div class="nav2"><button data-a="obsNav" data-x="-1" ${i?'':'disabled'} aria-label="Précédent">←</button><button data-a="obsNav" data-x="1" ${i<us.length-1?'':'disabled'} aria-label="Suivant">→</button><button data-a="close" aria-label="Fermer">✕</button></div>
+ <div class="big"><span class="note ${pi==null?'s-':'s'+pi}">${esc(palNom(c,pi))}</span><span>${scoreTxt(c,sc)}${thTxt}</span></div></div>${body}
+ <div class="sec"><button class="btn blu" data-a="obsNav" data-x="1" ${i<us.length-1?'':'disabled'} style="width:100%">${i<us.length-1?'Suivant : '+esc(us[i+1].label):'Dernier de la liste'}</button></div>`;
+ d.classList.add('on');$('#scrim').classList.add('on')}
+
+/* ----- Aiguiller ----- */
+function groupsOf(c,p,mode){const us=units(c),G=new Map(),none=[];
+ us.forEach(u=>{const o=p.obs[u.id];if(!hasObs(o)){none.push(u);return}const k=mode==='besoin'?(besoin(c,p,o)||'_ok'):'p'+palier(c,p,o);if(!G.has(k))G.set(k,[]);G.get(k).push(u)});
+ let keys=mode==='besoin'?c.vecteurs.map(v=>v.id).concat(['_ok']):['p0','p1','p2','p3'];
+ const out=keys.filter(k=>G.has(k)).map(k=>{const L=G.get(k);
+  if(mode==='besoin'){if(k==='_ok')return{t:'Tous les vecteurs comptés sont réunis',sub:'Consolider, viser le palier suivant',col:'var(--bleu)',L,sits:c.situations.filter(s=>s.ct==='pal'&&+s.cv===3)};const v=vec(c,k);return{t:vname(v),sub:FILS[v.fil].lf,col:FILS[v.fil].c,L,sits:c.situations.filter(s=>s.ct==='vec'&&s.cv===k)}}
+  const i=+k.slice(1);return{t:c.paliers.noms[i],sub:'Palier '+(i+1),col:palColor(i),L,sits:c.situations.filter(s=>s.ct==='pal'&&+s.cv===i)}});
+ return{out,none}}
+function tAiguiller(c){const p=curPass(c);if(!p)return '<div class="empty">Aucun passage : ajoutez-en un dans l’onglet Séquence.</div>';const mode=S.ui.mode||'besoin',{out,none}=groupsOf(c,p,mode);
+ return `<div class="bar">${passSeg(c,p)}${seg([['besoin','Groupes par besoin'],['niveau','Groupes par niveau']],mode,'mode')}<button class="btn" data-a="copyGroups">Copier les groupes</button><button class="btn" data-a="print">Imprimer</button></div>
+ <p class="hint">${mode==='besoin'?'Chaque élève rejoint le vecteur prioritaire révélé par son score : la catégorie, le repère ou le niveau qui lui manque, en commençant par le fil moteur.':'Chaque élève rejoint le groupe de son palier.'} Les situations viennent de Concevoir, étape 5.</p>
+ ${out.length?`<div class="groups">${out.map(g=>`<div class="grp" style="--c:${g.col}"><h3><span>${esc(g.t)}</span><span class="chip">${g.L.length}</span></h3><p class="hint" style="margin:0">${esc(g.sub)}</p><div class="names">${g.L.map(u=>`<span>${esc(u.label)}</span>`).join('')}</div>${g.sits.length?g.sits.map(s=>`<div class="sit"><b>${esc(s.nom||'Situation sans nom')}</b>${esc(s.desc)}</div>`).join(''):`<div class="sit mute">Aucune situation prévue pour ce groupe. <button class="link" data-a="tab" data-x="concevoir">En ajouter une</button></div>`}</div>`).join('')}</div>`:'<div class="empty">Aucune observation pour ce passage.</div>'}
+ ${none.length?`<p class="hint" style="margin-top:14px"><b>Non observés :</b> ${none.map(u=>esc(u.label)).join(', ')}</p>`:''}`}
+
+/* ----- Synthèse ----- */
+function tSynthese(c){const us=units(c),ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon);if(!ps.length||!us.length)return '<div class="empty">La synthèse apparaît dès qu’un passage est observé.</div>';
+ const lastP=[...ps].reverse().find(p=>us.some(u=>hasObs(p.obs[u.id])));
+ const nObs=ps.reduce((t,p)=>t+us.filter(u=>hasObs(p.obs[u.id])).length,0);
+ let topPct='–';if(lastP){let t=0,h=0;us.forEach(u=>{const i=palier(c,lastP,lastP.obs[u.id]);if(i!=null){t++;if(i===3)h++}});topPct=pct(h,t)+' %'}
+ const dist=ps.map(p=>{const cnt=[0,0,0,0];us.forEach(u=>{const i=palier(c,p,p.obs[u.id]);if(i!=null)cnt[i]++});const t=cnt.reduce((a,b)=>a+b,0);return `<div class="hbar"><span>Leçon ${p.lecon}</span><div class="tr">${t?cnt.map((n,i)=>n?`<i style="width:${n/t*100}%;background:${palColor(i)}" title="${esc(c.paliers.noms[i])} : ${n}"></i>`:'').join(''):''}</div><b>${t}</b></div>`}).join('');
+ const bes=lastP?(()=>{const f={};us.forEach(u=>{const b=besoin(c,lastP,lastP.obs[u.id]);if(b)f[b]=(f[b]||0)+1});const mx=Math.max(1,...Object.values(f));return c.vecteurs.map(v=>`<div class="hbar"><span>${filChip(v)}</span><div class="tr" title="${esc(vname(v))}"><i style="width:${(f[v.id]||0)/mx*100}%;background:${FILS[v.fil].c}"></i></div><b>${f[v.id]||0}</b></div><p class="hint" style="margin:-4px 0 8px">${esc(vname(v))}</p>`).join('')})():'';
+ let rad='';if(c.format==='radar'&&c.vecteurs.length>=3){const obsP=ps.filter(p=>us.some(u=>hasObs(p.obs[u.id])));const avg=p=>{const r={};c.vecteurs.forEach(v=>{let s=0,n=0;us.forEach(u=>{const x=p.obs[u.id]&&p.obs[u.id].niv&&p.obs[u.id].niv[v.id];if(x){s+=x;n++}});r[v.id]=n?s/n:0});return r};
+  if(obsP.length)rad=`<div class="card"><h2>Profil moyen de la classe</h2><div class="radarbox">${radarSVG(c,[obsP.length>1?{vals:avg(obsP[0]),col:'#F2A65A',op:.15}:null,{vals:avg(obsP[obsP.length-1]),col:'var(--bleu)'}].filter(Boolean),300)}</div><div class="legend">${obsP.length>1?`<span><i style="background:#F2A65A"></i>Leçon ${obsP[0].lecon}</span>`:''}<span><i style="background:var(--bleu)"></i>Leçon ${obsP[obsP.length-1].lecon}</span></div></div>`}
+ return `<div class="kpis"><div><b>${us.length}</b><span>${c.echelle==='collectif'?'équipes':'élèves'}</span></div><div><b>${ps.length}</b><span>passages</span></div><div><b>${nObs}</b><span>observations</span></div><div><b>${topPct}</b><span>au palier « ${esc(c.paliers.noms[3])} » au dernier passage</span></div></div>
+ <div class="bar noprint" style="margin-top:14px"><button class="btn" data-a="csv">Exporter en CSV</button><button class="btn" data-a="print">Imprimer ou PDF</button></div>
+ <div class="list scroll"><table class="syn"><thead><tr><th>${c.echelle==='collectif'?'Équipe':'Élève'}</th>${ps.map((p,i)=>`<th>P${i+1} · L${p.lecon}<br><small>${p.actifs.length}/${c.vecteurs.length} vecteurs</small></th>`).join('')}<th>Évolution</th></tr></thead><tbody>
+ ${us.map(u=>{const pis=ps.map(p=>palier(c,p,p.obs[u.id]));const ob=pis.filter(x=>x!=null);const ev=ob.length>1?ob[ob.length-1]-ob[0]:null;
+  return `<tr><td><b>${esc(u.label)}</b></td>${ps.map((p,k)=>`<td>${pis[k]==null?'<span class="mute">–</span>':`${palChip(c,pis[k])}<small>${scoreTxt(c,score(c,p,p.obs[u.id]))}</small>`}</td>`).join('')}<td>${ev==null?'<span class="mute">–</span>':ev>0?`<b style="color:var(--bleu2)">▲ +${ev}</b>`:ev<0?`<b style="color:var(--rouille2)">▼ ${ev}</b>`:'='}</td></tr>`}).join('')}
+ </tbody></table></div>
+ <p class="hint">Au passage semi-complexe, le palier porte sur les seuls vecteurs comptés : un palier qui baisse au passage suivant peut venir de l’ajout d’un vecteur, pas d’un recul.</p>
+ <div class="cards"><div class="card"><h2>Répartition par palier</h2>${dist}<div class="legend" style="margin-top:8px">${c.paliers.noms.map((n,i)=>`<span><i style="background:${palColor(i)}"></i>${esc(n)}</span>`).join('')}</div></div>
+ ${lastP?`<div class="card"><h2>Vecteurs prioritaires · leçon ${lastP.lecon}</h2><p class="hint">Nombre d’élèves dont le vecteur prioritaire est celui-ci.</p>${bes}</div>`:''}${rad}</div>`}
+
+/* ----- Bilan ----- */
+function tBilan(c){const us=units(c),ps=c.passages.filter(p=>us.some(u=>hasObs(p.obs[u.id]))).sort((a,b)=>a.lecon-b.lecon);
+ const hints=[];let stats='';
+ if(ps.length){const d=p=>{let t=0,h=0,s=0;us.forEach(u=>{const i=palier(c,p,p.obs[u.id]);if(i!=null){t++;s+=i;if(i===3)h++}});return{t,h,m:t?s/t:0}};const f=d(ps[0]),l=d(ps[ps.length-1]);
+  let prog=0,both=0;us.forEach(u=>{const a=palier(c,ps[0],ps[0].obs[u.id]),b=palier(c,ps[ps.length-1],ps[ps.length-1].obs[u.id]);if(a!=null&&b!=null){both++;if(b>a)prog++}});
+  const f2={};us.forEach(u=>{const b=besoin(c,ps[ps.length-1],ps[ps.length-1].obs[u.id]);if(b)f2[b]=(f2[b]||0)+1});const bk=Object.keys(f2).sort((a,b)=>f2[b]-f2[a])[0];
+  stats=`<div class="kpis"><div><b>${pct(f.h,f.t)} %</b><span>au palier le plus haut, leçon ${ps[0].lecon}</span></div><div><b>${pct(l.h,l.t)} %</b><span>au palier le plus haut, leçon ${ps[ps.length-1].lecon}</span></div><div><b>${ps.length>1?pct(prog,both)+' %':'–'}</b><span>ont gagné au moins un palier</span></div><div><b>${bk?f2[bk]:0}</b><span>élèves ont pour priorité « ${esc(bk?vname(vec(c,bk)):'aucun')} »</span></div></div>`;
+  if(f.t&&f.h/f.t>0.5)hints.push('Plus de la moitié des élèves sont au palier le plus haut dès le premier passage : seuils trop bas, ou objectif déjà acquis ?');
+  if(ps.length>1&&l.t&&l.h/l.t<0.25)hints.push('Moins d’un quart des élèves atteignent le palier le plus haut au dernier passage : seuils trop hauts pour le temps de pratique, ou vecteurs trop ambitieux ?');
+  if(bk&&l.t&&f2[bk]/l.t>=0.5)hints.push(`Le vecteur « ${vname(vec(c,bk))} » reste prioritaire pour au moins la moitié des élèves : situations d’apprentissage, temps qui lui est consacré ou formulation à revoir.`);
+  if(ps.length>1&&both&&prog/both<0.4)hints.push('Moins de 40 % des élèves ont gagné un palier : l’indicateur est-il assez fin pour montrer les progrès ? Une catégorie ou un repère intermédiaire aiderait peut-être.');
+  if(!hints.length)hints.push('Rien d’anormal dans les chiffres : complétez le bilan avec ce que vous avez vu pendant les leçons.')}
+ return `${ps.length?stats:'<div class="empty">Le bilan chiffré apparaît dès qu’un passage est observé.</div>'}
+ ${hints.map(h=>`<div class="tip">${esc(h)}</div>`).join('')}
+ <div class="cards"><div class="card"><h2>Ce qui a fonctionné</h2>${iA('bilan.ok',c.bilan.ok,'Vecteurs, catégories, situations, rôles…')}</div><div class="card"><h2>Ce que je change pour la prochaine fois</h2>${iA('bilan.change',c.bilan.change,'Seuils, vecteurs, format d’indicateur, dispositif…')}</div></div>
+ <div class="acts mt"><button class="btn pri" data-a="newVersion">Créer la version ${c.version+1} du combo</button></div><p class="hint">La nouvelle version reprend le contexte, les vecteurs, l’indicateur, les paliers, le dispositif et le bilan, sans les passages ni les observations.</p>`}
+
+/* ---------- sauvegarde, à propos ---------- */
+function vSave(){return `<section class="band"><div class="wrapmax"><h1>Sauvegarde et réglages</h1>
+ <div class="cards"><div class="card"><h2>Sauvegarder</h2><p>Les données restent dans ce navigateur. Exportez une sauvegarde pour changer d’appareil ou pour la garder.</p><div class="acts"><button class="btn pri" data-a="exportJ">Télécharger la sauvegarde</button><button class="btn" data-a="copyJ">Copier</button></div></div>
+ <div class="card"><h2>Restaurer</h2><p>Fusionner ajoute les classes et les combos absents ; remplacer efface tout avant d’importer.</p><div class="acts"><button class="btn" data-a="importJ" data-x="merge">Fusionner un fichier</button><button class="btn dgr" data-a="importJ" data-x="replace">Remplacer par un fichier</button></div></div>
+ <div class="card"><h2>Couleurs des trois fils</h2><p>Le groupe EPIC parle d’un fil rouge moteur, d’un fil bleu méthodologique et d’un fil vert social.</p>${seg([['logo','Couleurs EPS Mania (rouille, bleu, or)'],['epic','Code EPIC (rouge, bleu, vert)']],S.reg.fils,'fils')}</div>
+ <div class="card"><h2>Tout effacer</h2><p>Supprime toutes les classes et tous les combos de ce navigateur.</p><button class="btn dgr" data-a="reset">Tout effacer</button></div></div></div></section>`}
+function vAbout(){return `<section class="band"><div class="wrapmax"><h1>À propos</h1><div class="cards">
+ <div class="card wide"><h2>La démarche</h2><p>Grain fin EPS s’appuie sur la démarche d’enseignement et d’évaluation du groupe ressource EPIC (Évaluation par indicateur de compétence) de l’AE-EPS. L’enseignant part du terrain : il croise l’activité de ses élèves et le contexte (nombre de leçons, temps de pratique effectif, installations, climat de classe) pour cibler des priorités, appelées vecteurs, sur trois fils : moteur, méthodologique et social. Il choisit un format d’indicateur et l’associe à un dispositif, une forme scolaire de pratique accessible à tous : avec le contexte, ils forment un combo.</p>
+ <p>Dans la séquence, les élèves passent plusieurs fois par la situation complexe. Au premier passage, seuls deux vecteurs sont comptés ; les scores aiguillent vers des situations d’apprentissage par niveau ou par besoin, et chaque passage ajoute des vecteurs, jusqu’à l’évaluation finale. Le fil moteur reste le plus épais : les dimensions méthodologique et sociale servent les progrès moteurs.</p>
+ <p>L’indicateur se veut un miroir lucide et démocratique : des seuils que tout élève qui s’engage peut atteindre compte tenu du temps de pratique réel, un résultat brut (victoire, score du match, chrono) laissé hors de la note, et un grain assez fin pour voir les petits progrès, comme une carte au 1/25000e montre ce qu’une carte au 1/150000e cache.</p></div>
+ <div class="card"><h2>Les quatre formats</h2><p>Le groupe EPIC présente quatre formats d’indicateur : indice 100 (parfois indice 1000), visuel, combinatoire et radar. Leurs définitions détaillées, avantages et inconvénients figurent dans son premier ouvrage. Leur mise en œuvre dans cet outil est une interprétation d’EPS Mania.</p></div>
+ <div class="card"><h2>Sources</h2><ul><li>E. Testud, « La construction d’un rapport au corps positif grâce à des indicateurs de compétence légitimes », <i>Enseigner l’EPS</i> n°288, septembre 2022, et ses documents complémentaires (volley-ball, classe de seconde).</li><li>GR EPIC de l’AE-EPS, vidéo « Comprendre la démarche d’enseignement du GR EPIC », janvier 2026.</li><li>R. Fayaubost, J. Gibon, D. Rossi, <i>Une démarche EPIC pour apprendre et enseigner en EPS</i>, AE-EPS, 2021 (volume 1).</li><li>GR EPIC, <i>Des propositions EPIC pour évaluer, enseigner et apprendre en EPS</i>, AE-EPS (volume 2).</li></ul></div>
+ <div class="card"><h2>Un outil indépendant</h2><p>Grain fin EPS est un outil gratuit d’EPS Mania, réalisé par Christophe Honthaas. Il n’est ni produit ni validé par l’AE-EPS ou le groupe EPIC. Les modèles sont des points de départ à adapter à vos élèves.</p><p>Aucun compte : les données restent dans votre navigateur et ne sont jamais envoyées sur Internet.</p></div>
+ </div></div></section>`}
+
+/* ---------- projection ---------- */
+function projHTML(c){let b='';
+ if(c.format==='indice')b=`<p style="font-size:20px">${+c.ind.n?`On retient tes <b>${c.ind.n} meilleures actions</b>.`:'Toutes les actions de l’équipe comptent.'}</p><div class="projgrid">${c.ind.cats.map((k,j)=>`<div style="border-top-color:${palColor(Math.min(3,Math.round(j*3/Math.max(1,c.ind.cats.length-1))))}"><span class="em">${esc(k.ic)}</span>${esc(k.l)}<b>${fmt0(k.p)} point${k.p>1?'s':''}</b></div>`).join('')}</div>`;
+ else if(c.format==='visuel')b=`<div class="projgrid">${c.vis.reps.map(r=>`<div><span class="em">${esc(r.ic)}</span>${esc(r.l)}</div>`).join('')}</div>`;
+ else if(c.format==='combinatoire')b=`<p style="font-size:20px">Chaque action vaut les points des vecteurs réunis${c.comb.mult?', multipliés par leur nombre':''}.${+c.comb.n?` On retient tes <b>${c.comb.n} meilleures actions</b>.`:''}</p><div class="projgrid">${c.vecteurs.map(v=>`<div style="border-top-color:${FILS[v.fil].c}">${esc(vname(v))}<b>${fmt(v.pts)} point${v.pts>1?'s':''}</b></div>`).join('')}</div>`;
+ else b=`<div class="scroll"><table class="list" style="font-size:16px"><thead><tr><th>Vecteur</th>${[1,2,3,4].map(k=>`<th>Niveau ${k}</th>`).join('')}</tr></thead><tbody>${c.vecteurs.map(v=>`<tr><td>${filChip(v)} <b>${esc(vname(v))}</b></td>${v.niv.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ return `<h1>${esc(c.nom||'Indicateur')}</h1>${b}<div class="palbar" style="font-size:18px">${[0,1,2,3].map(k=>`<div class="s${k}"><b>${esc(c.paliers.noms[k])}</b>${c.format==='radar'?'':k<3?`${fmt(c.paliers.seuils[k])} à ${fmt(c.paliers.seuils[k+1])}`:`${fmt(c.paliers.seuils[k])} et plus`}</div>`).join('')}</div>${c.format!=='radar'?'<p class="hint">Seuils de la situation complète, quand tous les vecteurs sont comptés.</p>':''}<div class="acts"><button class="btn" data-a="mClose">Fermer</button></div>`}
+
+/* ---------- rendu ---------- */
+function render(){nav();document.body.classList.toggle('fils-epic',S.reg.fils==='epic');
+ const v=S.ui.view;$('#app').innerHTML=({home:vHome,classes:vClasses,class:vClass,combo:vCombo,save:vSave,about:vAbout}[v]||vHome)();drawer();save()}
+const refresh=render;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2800)}
+let resolver=null;
+function modal(html,proj){$('#mdb').innerHTML=html;$('#md').classList.toggle('proj',!!proj);$('#md').classList.add('on');const f=$('#mdb input,#mdb select,#mdb textarea');if(f)f.focus()}
+function closeModal(){$('#md').classList.remove('on');imp=null;if(resolver){resolver(false);resolver=null}}
+function ask(msg,ok){return new Promise(r=>{resolver=r;modal(`<h2>Confirmer</h2><p>${esc(msg)}</p><div class="acts"><button class="btn" data-a="mNo">Annuler</button><button class="btn dgr" data-a="mOk">${esc(ok||'Confirmer')}</button></div>`)})}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié dans le presse-papiers.')}catch(e){toast('Copie refusée par le navigateur.')}}
+function dl(name,txt,type,bom){try{const b=new Blob([(bom?'﻿':'')+txt],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('Fichier téléchargé : '+name)}catch(e){toast('Téléchargement impossible ici : utilisez Copier.')}}
+const fname=s=>s.replace(/[\\/:*?"<>|_()#&'’·]/g,' ').replace(/\s+/g,' ').trim();
+const csvq=v=>{const s=String(v??'');return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+
+/* ---------- liaison des champs ---------- */
+function setPath(o,path,val){const k=path.split('.');let x=o;for(let i=0;i<k.length-1;i++){x=x[/^\d+$/.test(k[i])?+k[i]:k[i]];if(x==null)return}x[/^\d+$/.test(k[k.length-1])?+k[k.length-1]:k[k.length-1]]=val}
+function readVal(el){if(el.type==='checkbox')return el.checked;if(el.type==='number')return el.value===''?null:+el.value;return el.value}
+function bind(el){const c=cur();if(!c)return;const path=el.dataset.b;let val=readVal(el);
+ let m=path.match(/^situations\.(\d+)\.cible$/);if(m){const s=c.situations[+m[1]];const[ct,cv]=String(val).split(':');s.ct=ct;s.cv=ct==='pal'?+cv:cv;return}
+ setPath(c,path,val);
+ if(path==='palset'&&PALS[val])c.paliers.noms=PALS[val].n.slice();
+ if(path.startsWith('paliers.noms.'))c.palset='perso';
+ if(path==='classeId'&&c.echelle==='collectif'){const k=cls(val);const ids=new Set(k?k.eleves.map(s=>s.id):[]);c.equipes.forEach(e=>e.membres=e.membres.filter(id=>ids.has(id)))}}
+function bindP(el){const c=cur();if(!c)return;const p=pas(c,el.dataset.p);if(!p)return;const v=readVal(el);p[el.dataset.pf]=el.dataset.pf==='lecon'?Math.max(1,Math.round(+v||1)):v}
+
+/* ---------- outils de combo ---------- */
+function defaultSeuils(c){const m=maxes(c,actSet(c,null));
+ if(c.format==='radar')return[0,1.8,2.6,3.3];
+ if(c.format==='visuel'){const n=Math.max(3,m.full);return[0,Math.round(n/3),Math.round(2*n/3),n]}
+ const f=m.full||100,r=x=>{const v=f*x;return v>=100?Math.round(v/10)*10:Math.round(v)};return[0,r(.2),r(.4),r(.65)]}
+function ensureFormat(c){
+ if(c.format==='indice'&&!c.ind.cats.length){const vs=c.vecteurs.filter(v=>v.fil==='moteur');c.ind.cats=[{id:uid(),ic:'⚪',l:'Action non réussie',p:0,v:[]},{id:uid(),ic:'↗️',l:'Action tentée',p:1,v:[]}];let acc=[];vs.slice(0,3).forEach((v,i)=>{acc=acc.concat(v.id);c.ind.cats.push({id:uid(),ic:['⬆️','🎯','🔥'][i],l:vname(v),p:Math.pow(10,i+1),v:acc.slice()})})}
+ if(c.format==='visuel'&&!c.vis.reps.length)c.vis.reps=c.vecteurs.map(v=>({id:uid(),ic:'✅',l:vname(v),v:v.id}));
+ c.vecteurs.forEach(v=>{if(!Array.isArray(v.niv))v.niv=['','','',''];if(v.pts==null)v.pts=1})}
+function move(arr,id,d){const i=arr.findIndex(x=>x.id===id),j=i+d;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
+function planAuto(c){const L=Math.max(3,+c.contexte.lecons||10);const n=L>=10?4:L>=7?3:2;const first=Math.min(L-1,Math.max(2,Math.round(L*0.3)));
+ const les=[];for(let i=0;i<n;i++)les.push(i===n-1?L:Math.round(first+(L-first)*i/(n-1)));
+ const ord=c.vecteurs.slice().sort((a,b)=>FORD.indexOf(a.fil)-FORD.indexOf(b.fil)).map(v=>v.id);const V0=Math.min(2,ord.length);
+ return [...new Set(les)].map((l,i,a)=>{const k=i===a.length-1?ord.length:Math.round(V0+(ord.length-V0)*i/Math.max(1,a.length-1));return{id:uid(),lecon:l,date:'',note:'',actifs:ord.slice(0,Math.max(1,k)),obs:{}}})}
+const obsCtx=()=>{const c=cur(),o0=S.ui.obs;if(!c||!o0)return null;const p=pas(c,o0.pid);if(!p)return null;const o=p.obs[o0.u]||(p.obs[o0.u]={});o.t=Date.now();return{c,p,o}};
+
+/* ---------- actions ---------- */
+const A={
+ home:()=>{S.ui={...S.ui,view:'home',obs:null};refresh();scrollTo(0,0)},
+ go:x=>{S.ui={...S.ui,view:x,obs:null};refresh();scrollTo(0,0)},
+ theme:()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true),
+ full:()=>{const el=document.documentElement;if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(soft){soft=false;fsUpdate()}else if(fsOk()){try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){soft=true;fsUpdate()}}else{soft=true;fsUpdate()}},
+ newCombo:()=>modal(`<h2>Nouveau combo</h2><p class="hint">Partez d’un modèle et adaptez-le : tout se modifie.</p><div class="tplgrid">${TPL.map(t=>`<button data-a="fromTpl" data-x="${t.id}"><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small></button>`).join('')}</div><div class="acts"><button class="btn" data-a="mClose">Fermer</button></div>`),
+ fromTpl:x=>{const t=TPL.find(t=>t.id===x);if(!t)return;const c=t.make();if(S.classes.length===1)c.classeId=S.classes[0].id;S.combos.unshift(c);closeModal();S.ui={...S.ui,view:'combo',id:c.id,tab:'concevoir',pid:null,obs:null};refresh();scrollTo(0,0)},
+ openCombo:x=>{S.ui={...S.ui,view:'combo',id:x,tab:S.ui.id===x?(S.ui.tab||'concevoir'):'concevoir',pid:S.ui.id===x?S.ui.pid:null,obs:null};refresh();scrollTo(0,0)},
+ tab:x=>{S.ui.tab=x;S.ui.obs=null;refresh();scrollTo(0,0)},
+ dupCombo:()=>{const c=clone(cur());c.id=uid();c.nom=(c.nom||'Combo')+' (copie)';c.passages=[];S.combos.unshift(c);S.ui.id=c.id;S.ui.tab='concevoir';refresh();toast('Combo dupliqué, sans les passages.')},
+ delCombo:async()=>{const c=cur();if(!await ask(`Supprimer le combo « ${c.nom||'sans nom'} » et ses observations ?`,'Supprimer'))return;S.combos=S.combos.filter(x=>x!==c);A.home()},
+ proj:()=>{const c=cur();if(c)modal(projHTML(c),true)},
+ mClose:()=>closeModal(),
+ mNo:()=>{const r=resolver;resolver=null;closeModal();r&&r(false)},
+ mOk:()=>{const r=resolver;resolver=null;closeModal();r&&r(true)},
+ setFormat:x=>{const c=cur();c.format=x;ensureFormat(c);c.paliers.seuils=defaultSeuils(c);refresh()},
+ setEch:x=>{const c=cur();c.echelle=x;if(x==='collectif'&&c.format==='indice'&&+c.ind.n===10)c.ind.n=0;refresh()},
+ addVec:f=>{const c=cur();c.vecteurs.push(V(f,''));refresh()},
+ delVec:async id=>{const c=cur(),v=vec(c,id);const used=c.passages.some(p=>Object.keys(p.obs).length);if(used&&!await ask(`Supprimer le vecteur « ${vname(v)} » ? Les observations qui s’y rapportent seront modifiées.`,'Supprimer'))return;
+  c.vecteurs=c.vecteurs.filter(x=>x.id!==id);c.ind.cats.forEach(k=>k.v=k.v.filter(x=>x!==id));c.vis.reps.forEach(r=>{if(r.v===id)r.v=''});c.situations=c.situations.filter(s=>!(s.ct==='vec'&&s.cv===id));
+  c.passages.forEach(p=>{p.actifs=p.actifs.filter(x=>x!==id);Object.values(p.obs).forEach(o=>{if(o.acts)o.acts=o.acts.map(a=>a.filter(x=>x!==id));if(o.niv)delete o.niv[id];if(o.pres)delete o.pres[id]})});refresh()},
+ mvVec:x=>{const[id,d]=x.split('|');move(cur().vecteurs,id,+d);refresh()},
+ catVec:x=>{const c=cur(),[kid,vid]=x.split('|'),k=c.ind.cats.find(k=>k.id===kid);k.v=k.v.includes(vid)?k.v.filter(y=>y!==vid):k.v.concat(vid);refresh()},
+ addCat:()=>{const c=cur();const mx=Math.max(0,...c.ind.cats.map(k=>+k.p||0));c.ind.cats.push({id:uid(),ic:'⭐',l:'',p:mx?mx*10:1,v:[]});refresh()},
+ delCat:id=>{const c=cur();c.ind.cats=c.ind.cats.filter(k=>k.id!==id);refresh()},
+ mvCat:x=>{const[id,d]=x.split('|');move(cur().ind.cats,id,+d);refresh()},
+ pow10:()=>{const c=cur();c.ind.cats.forEach((k,i)=>k.p=i===0?0:Math.pow(10,i-1));c.paliers.seuils=defaultSeuils(c);refresh();toast('Points recalculés, seuils proposés à partir du maximum.')},
+ addRep:()=>{const c=cur();c.vis.reps.push({id:uid(),ic:'✅',l:'',v:''});refresh()},
+ delRep:id=>{const c=cur();c.vis.reps=c.vis.reps.filter(r=>r.id!==id);refresh()},
+ mvRep:x=>{const[id,d]=x.split('|');move(cur().vis.reps,id,+d);refresh()},
+ addSit:()=>{const c=cur();c.situations.push({id:uid(),nom:'',desc:'',ct:c.vecteurs.length?'vec':'pal',cv:c.vecteurs.length?c.vecteurs[0].id:0});refresh()},
+ delSit:id=>{const c=cur();c.situations=c.situations.filter(s=>s.id!==id);refresh()},
+ addEq:()=>{const c=cur();c.equipes.push({id:uid(),nom:'Équipe '+(c.equipes.length+1),membres:[]});refresh()},
+ delEq:async id=>{const c=cur();if(c.passages.some(p=>hasObs(p.obs[id]))&&!await ask('Cette équipe a des observations. La supprimer quand même ?','Supprimer'))return;c.equipes=c.equipes.filter(e=>e.id!==id);refresh()},
+ eqMem:x=>{const c=cur(),[eid,sid]=x.split('|'),e=c.equipes.find(e=>e.id===eid);if(e.membres.includes(sid))e.membres=e.membres.filter(y=>y!==sid);else{c.equipes.forEach(o=>o.membres=o.membres.filter(y=>y!==sid));e.membres.push(sid)}refresh()},
+ autoEq:()=>modal(`<h2>Former les équipes au hasard</h2><label>Nombre d’équipes<input type="number" id="nEq" min="2" value="${Math.max(2,cur().equipes.length||4)}"></label><p class="hint">Les équipes actuelles sont remplacées (les observations des équipes supprimées sont perdues).</p><div class="acts"><button class="btn" data-a="mClose">Annuler</button><button class="btn pri" data-a="autoEqGo">Former</button></div>`),
+ autoEqGo:()=>{const c=cur(),k=cls(c.classeId),n=Math.max(2,+($('#nEq')||{}).value||4);const ids=k.eleves.map(s=>s.id).sort(()=>Math.random()-.5);const old=c.equipes;c.equipes=Array.from({length:n},(_,i)=>({id:old[i]?old[i].id:uid(),nom:old[i]?old[i].nom:'Équipe '+(i+1),membres:[]}));ids.forEach((id,i)=>c.equipes[i%n].membres.push(id));closeModal();refresh()},
+ addPass:()=>{const c=cur(),ps=c.passages,last=Math.max(0,...ps.map(p=>+p.lecon||0));const prev=ps.slice().sort((a,b)=>a.lecon-b.lecon).pop();
+  const ord=c.vecteurs.slice().sort((a,b)=>FORD.indexOf(a.fil)-FORD.indexOf(b.fil)).map(v=>v.id);let act=prev?prev.actifs.slice():ord.slice(0,2);if(prev){const nx=ord.find(id=>!act.includes(id));if(nx)act.push(nx)}
+  ps.push({id:uid(),lecon:last?Math.min(last+2,Math.max(last+1,+c.contexte.lecons||last+2)):Math.min(3,+c.contexte.lecons||3),date:'',note:'',actifs:act,obs:{}});refresh()},
+ delPass:async id=>{const c=cur(),p=pas(c,id);if(Object.values(p.obs).some(hasObs)&&!await ask('Supprimer ce passage et ses observations ?','Supprimer'))return;c.passages=c.passages.filter(x=>x.id!==id);refresh()},
+ plan:async()=>{const c=cur();if(!c.vecteurs.length){toast('Ajoutez d’abord des vecteurs.');return}if(c.passages.some(p=>Object.values(p.obs).some(hasObs))){toast('Des passages sont déjà observés : ajoutez ou modifiez les passages un à un.');return}
+  if(c.passages.length&&!await ask('Remplacer les passages actuels par un calendrier proposé ?','Remplacer'))return;c.passages=planAuto(c);refresh();toast(plural(c.passages.length,'passage')+' proposés : ajustez les leçons et les vecteurs comptés.')},
+ pAct:x=>{const c=cur(),[pid,vid]=x.split('|'),p=pas(c,pid);p.actifs=p.actifs.includes(vid)?p.actifs.filter(y=>y!==vid):c.vecteurs.map(v=>v.id).filter(id=>id===vid||p.actifs.includes(id));refresh()},
+ goObs:pid=>{S.ui.pid=pid;S.ui.tab='observer';refresh();scrollTo(0,0)},
+ pickPass:pid=>{S.ui.pid=pid;refresh()},
+ mode:x=>{S.ui.mode=x;refresh()},
+ obs:u=>{const c=cur(),p=curPass(c);if(!p)return;S.ui.obs={pid:p.id,u};S.ui.cmb=[];drawer();$('#dr').scrollTop=0},
+ obsNav:d=>{const c=cur(),us=units(c),i=us.findIndex(u=>u.id===S.ui.obs.u),j=i+(+d);if(j<0||j>=us.length)return;S.ui.obs.u=us[j].id;S.ui.cmb=[];refresh();$('#dr').scrollTop=0},
+ close:()=>{S.ui.obs=null;refresh()},
+ tap:id=>{const x=obsCtx();if(!x)return;(x.o.taps=x.o.taps||[]).push(id);refresh();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}},
+ undo:()=>{const x=obsCtx();if(!x)return;if(x.c.format==='indice')(x.o.taps||[]).pop();else(x.o.acts||[]).pop();refresh()},
+ clrObs:async()=>{if(!await ask('Effacer toute l’observation de ce passage ?','Effacer'))return;const c=cur(),p=pas(c,S.ui.obs.pid);delete p.obs[S.ui.obs.u];refresh()},
+ pres:vid=>{const x=obsCtx();if(!x)return;x.o.pres=x.o.pres||{};x.o.pres[vid]=!x.o.pres[vid];refresh()},
+ rep:rid=>{const x=obsCtx();if(!x)return;x.o.rep=x.o.rep||{};x.o.rep[rid]=!x.o.rep[rid];refresh()},
+ markObs:()=>{const x=obsCtx();if(!x)return;refresh()},
+ cTog:vid=>{const a=S.ui.cmb||[];S.ui.cmb=a.includes(vid)?a.filter(y=>y!==vid):a.concat(vid);drawer()},
+ cAdd:()=>{const x=obsCtx();if(!x)return;(x.o.acts=x.o.acts||[]).push((S.ui.cmb||[]).slice());S.ui.cmb=[];refresh();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}},
+ rad:v=>{const x=obsCtx();if(!x)return;const[vid,k]=v.split('|');x.o.niv=x.o.niv||{};x.o.niv[vid]=x.o.niv[vid]===+k?undefined:+k;if(x.o.niv[vid]===undefined)delete x.o.niv[vid];refresh()},
+ copyGroups:()=>{const c=cur(),p=curPass(c),{out,none}=groupsOf(c,p,S.ui.mode||'besoin');copy(`${c.nom} · leçon ${p.lecon}\n\n`+out.map(g=>`${g.t} (${g.L.length})\n${g.L.map(u=>u.label).join(', ')}${g.sits.length?'\n→ '+g.sits.map(s=>s.nom).join('\n→ '):''}`).join('\n\n')+(none.length?`\n\nNon observés : ${none.map(u=>u.label).join(', ')}`:''))},
+ print:()=>{try{window.print()}catch(e){toast('Impression indisponible : utilisez le menu du navigateur.')}},
+ csv:()=>{const c=cur(),us=units(c),ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon),col=c.echelle==='collectif';
+  const head=(col?['Équipe','Membres']:['Nom','Prénom']).concat(...ps.map(p=>['Leçon '+p.lecon+' score','Leçon '+p.lecon+' palier','Leçon '+p.lecon+' vecteur prioritaire']));
+  const rows=us.map(u=>{const s=col?null:elv(c,u.id);const base=col?[u.label,u.sub||'']:[s?s.nom:'',s?s.prenom:''];return base.concat(...ps.map(p=>{const o=p.obs[u.id],sc=score(c,p,o),b=besoin(c,p,o);return[sc==null?'':String(Math.round(sc*100)/100).replace('.',','),hasObs(o)?palNom(c,palier(c,p,o)):'',b?vname(vec(c,b)):'']}))});
+  const k=cls(c.classeId);dl(fname('Grain fin '+(c.nom||'combo')+' '+(k?k.nom:''))+'.csv',[head].concat(rows).map(r=>r.map(csvq).join(';')).join('\r\n'),'text/csv;charset=utf-8',true)},
+ newVersion:()=>{const c=cur(),n=clone(c);n.id=uid();n.version=(c.version||1)+1;n.passages=[];n.nom=(c.nom||'Combo').replace(/ · v\d+$/,'');n.cree=today();S.combos.unshift(n);S.ui.id=n.id;S.ui.tab='concevoir';S.ui.pid=null;refresh();scrollTo(0,0);toast('Version '+n.version+' créée.')},
+ exportJ:()=>dl('Grain fin EPS sauvegarde '+today()+'.json',JSON.stringify({app:'grain-fin-eps',v:1,classes:S.classes,combos:S.combos,reg:S.reg},null,1),'application/json'),
+ copyJ:()=>copy(JSON.stringify({app:'grain-fin-eps',v:1,classes:S.classes,combos:S.combos,reg:S.reg})),
+ importJ:x=>{jsonMode=x;$('#jsonFile').value='';$('#jsonFile').click()},
+ reset:async()=>{if(!await ask('Effacer toutes les classes et tous les combos de ce navigateur ?','Tout effacer'))return;S.classes=[];S.combos=[];S.ui={view:'home'};refresh()},
+ fils:x=>{S.reg.fils=x;refresh()},
+ /* classes */
+ newClass:()=>{const k={id:uid(),nom:'Nouvelle classe',eleves:[]};S.classes.push(k);S.ui={...S.ui,view:'class',id:k.id};refresh()},
+ openClass:x=>{closeModal();S.ui={...S.ui,view:'class',id:x};refresh();scrollTo(0,0)},
+ delClass:async x=>{const k=cls(x),n=S.combos.filter(c=>c.classeId===x).length;if(!await ask(`Supprimer la classe « ${k.nom} » ?${n?' '+plural(n,'combo')+' n’auront plus de classe.':''}`,'Supprimer'))return;S.classes=S.classes.filter(c=>c.id!==x);S.combos.forEach(c=>{if(c.classeId===x)c.classeId=''});S.ui={...S.ui,view:'classes'};refresh()},
+ delEleve:x=>{const k=cls(S.ui.id);k.eleves=k.eleves.filter(s=>s.id!==x);refresh()},
+ addEleves:x=>{const k=cls(x),t=($('#addList')||{}).value||'';const r=addList(k,parseList(t));refresh();toast(plural(r.n,'élève')+' ajouté'+(r.n>1?'s':'')+(r.d?` · ${r.d} déjà présent${r.d>1?'s':''}`:'')+'.')},
+ imp:x=>impOpen(x||null),
+ impFile:()=>{$('#csvFile').value='';$('#csvFile').click()},
+ impModel:()=>dl('Modele classe Grain fin EPS.csv','Nom;Prénom;Classe\r\nMARTIN;Léa;2nde 3\r\nDURAND;Hugo;2nde 3\r\n','text/csv;charset=utf-8',true),
+ impParse:()=>{const t=($('#impTxt')||{}).value||'';if(!t.trim()){toast('Collez d’abord une liste.');return}impStart(t,'Liste collée')},
+ impDo:()=>impDo(),
+ demo:()=>seedDemo()
+};
+
+/* ---------- classes : listes et import CSV ---------- */
+function parseList(txt){return lines(txt).map(l=>{let p=l.split(/[;\t,]/).map(x=>x.trim()).filter(Boolean);if(p.length>=2)return{nom:p[0].toUpperCase(),prenom:p.slice(1).join(' ')};return splitFull(l)}).filter(s=>s.nom)}
+function splitFull(l){const w=l.trim().split(/\s+/);let k=0;while(k<w.length-1&&w[k]===w[k].toUpperCase()&&/\p{L}/u.test(w[k]))k++;if(k===0)k=1;return{nom:w.slice(0,k).join(' ').toUpperCase(),prenom:w.slice(k).join(' ')}}
+const key=s=>(s.nom+'|'+s.prenom).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function addList(c,list){const have=new Set(c.eleves.map(key));let n=0,d=0;list.forEach(s=>{if(have.has(key(s))){d++;return}c.eleves.push({id:uid(),nom:s.nom,prenom:s.prenom});have.add(key(s));n++});return{n,d}}
+const ROLES=[['ignorer','Ignorer'],['nom','Nom'],['prenom','Prénom'],['complet','Nom complet'],['classe','Classe / groupe']];
+let imp=null,jsonMode='merge';
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function headerRole(cell){const t=norm(cell);if(!t)return null;
+ if(/^(prenom|prenoms|prenom usuel|first ?name|given name)$/.test(t))return 'prenom';
+ if(/^(nom|noms|nom de famille|nom d usage|nom de naissance|nom usuel|last ?name|surname|family name)$/.test(t))return 'nom';
+ if(/^(eleve|eleves|nom complet|nom et prenom|nom prenom|prenom nom|prenom et nom|identite|name|full name|nom de l eleve|etudiant|etudiants|apprenant|apprenants|participant)$/.test(t))return 'complet';
+ if(/^(classe|classes|groupe|groupes|division|div|groupe classe|section|class|group|niveau)$/.test(t))return 'classe';return null}
+function decodeBuf(buf){let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}return t.replace(/^﻿/,'')}
+function detectSep(text){const ls=text.split(/\r?\n/).filter(l=>l.trim()).slice(0,15);let best='',bs=0;
+ for(const sep of [';','\t',',']){const counts=ls.map(l=>{let n=0,q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q)n++}return n});const w=counts.filter(x=>x>0).length;if(!w)continue;const score=w/ls.length*10+Math.min(...counts.filter(x=>x>0))/100;if(score>bs){bs=score;best=sep}}
+ return bs>=5?best:''}
+function parseCSV(text,sep){const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch}
+  else if(ch==='"'&&cell.trim()===''){q=true;cell=''}
+  else if(sep&&ch===sep){row.push(cell);cell=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}
+  else cell+=ch}
+ row.push(cell);rows.push(row);
+ return rows.map(r=>r.map(x=>x.replace(/\s+/g,' ').trim())).filter(r=>r.some(x=>x!==''))}
+function guessRoles(rows,header){const nc=Math.max(...rows.map(r=>r.length));
+ if(header){const roles=[],used=new Set();for(let c=0;c<nc;c++){const r=headerRole(rows[0][c]);roles.push(r&&!used.has(r)?r:'ignorer');if(r)used.add(r)}return roles}
+ const data=rows.slice(0,40),col=c=>data.map(r=>r[c]||'').filter(Boolean);
+ const isCode=v=>/^[\p{L}\p{N}°\- ]{1,8}$/u.test(v)&&/\d/.test(v),isWord=v=>/^[\p{L}][\p{L}'’\- ]*$/u.test(v);
+ const roles=Array(nc).fill('ignorer'),nameCols=[];
+ for(let c=0;c<nc;c++){const v=col(c);if(!v.length)continue;if(v.every(x=>x.includes('@'))||v.every(x=>/^\d+([.,]\d+)?$/.test(x)))continue;
+  if(v.filter(isCode).length>=v.length*.8){if(!roles.includes('classe'))roles[c]='classe';continue}
+  if(v.filter(isWord).length>=v.length*.8)nameCols.push(c)}
+ if(nameCols.length===1)roles[nameCols[0]]='complet';
+ else if(nameCols.length>=2){const [a,b]=nameCols,caps=c=>col(c).filter(x=>x===x.toUpperCase()&&/\p{Lu}/u.test(x)).length;
+  if(caps(b)>caps(a)){roles[b]='nom';roles[a]='prenom'}else{roles[a]='nom';roles[b]='prenom'}
+  const sp=c=>col(c).filter(x=>x.includes(' ')).length>col(c).length*.6;if(sp(a)&&!sp(b)){roles[a]='complet';roles[b]='ignorer'}}
+ if(!roles.some(r=>r!=='ignorer')&&nc)roles[0]='complet';return roles}
+const capW=s=>s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+function rowName(r,roles){const g=k=>{const i=roles.indexOf(k);return i>=0?(r[i]||'').trim():''};let nom=g('nom'),prenom=g('prenom');const full=g('complet');
+ if(!nom&&!prenom&&full)return splitFull(full);if(!nom&&!prenom)return null;
+ return{nom:nom.toUpperCase(),prenom:prenom&&prenom===prenom.toUpperCase()?capW(prenom):prenom}}
+function impOpen(target){imp={target:target||null};
+ modal(`<h2>Importer des élèves</h2><p class="hint">Fichier CSV exporté de Pronote, de l’ENT ou d’un tableur (Excel, LibreOffice : Enregistrer sous › CSV), ou liste collée. Les colonnes sont reconnues automatiquement et restent modifiables.</p>
+ <div class="acts" style="justify-content:flex-start"><button class="btn pri" data-a="impFile">Choisir un fichier CSV</button><button class="btn" data-a="impModel">Modèle de fichier CSV</button></div>
+ <label>Ou collez la liste (copiée d’un tableur ou d’une page)<textarea id="impTxt" placeholder="Nom;Prénom;Classe&#10;MARTIN;Léa;2nde 3"></textarea></label><button class="btn" data-a="impParse">Analyser la liste collée</button>
+ <div id="impPrev"></div><div class="acts"><button class="btn" data-a="mClose">Fermer</button></div>`)}
+function impStart(text,source){const sep=detectSep(text),rows=parseCSV(text,sep);if(!rows.length){toast('Aucune ligne lisible.');return}
+ const header=rows.length>1&&rows[0].some(c=>headerRole(c));Object.assign(imp,{rows,source,header,sep,roles:guessRoles(rows,header)});
+ if(!imp.dest)imp.dest=imp.target?'add':'new';imp.name=imp.name||'';impRender()}
+function impCompute(){const rows=imp.header?imp.rows.slice(1):imp.rows,ci=imp.roles.indexOf('classe');
+ const list=[];rows.forEach(r=>{const s=rowName(r,imp.roles);if(s&&s.nom)list.push({...s,cl:ci>=0?(r[ci]||'').trim():''})});
+ const classes=ci>=0?[...new Set(list.map(x=>x.cl).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})):[];
+ return{list,classes}}
+function impRender(){const box=$('#impPrev');if(!box||!imp||!imp.rows)return;
+ const nc=Math.max(...imp.rows.map(r=>r.length)),shown=imp.rows.slice(imp.header?1:0,(imp.header?1:0)+6),{list,classes}=impCompute();
+ const sepName={';':'point-virgule','\t':'tabulation',',':'virgule','':'une colonne'}[imp.sep];
+ const tc=imp.target?cls(imp.target):null;
+ const dests=tc?[['add','Ajouter à « '+tc.nom+' »'],['rep','Remplacer la liste de « '+tc.nom+' »']]:[['new','Créer une nouvelle classe']];
+ if(classes.length)dests.push(['split',`Une classe par valeur de la colonne Classe (${classes.length} : ${classes.slice(0,4).join(', ')}${classes.length>4?'…':''})`]);
+ if(!dests.some(d=>d[0]===imp.dest))imp.dest=dests[0][0];
+ const okCols=imp.roles.some(r=>['nom','prenom','complet'].includes(r));
+ let msg;
+ if(!okCols)msg='<div class="impres err">Choisissez au moins une colonne <b>Nom</b>, <b>Prénom</b> ou <b>Nom complet</b>.</div>';
+ else{let nNew=list.length,dup=0;
+  if(imp.dest==='add'&&tc){const have=new Set(tc.eleves.map(key));nNew=list.filter(s=>!have.has(key(s))).length;dup=list.length-nNew}
+  msg=`<div class="impres${list.length?'':' err'}"><b>${plural(nNew,'élève')}</b> à importer${imp.dest==='split'?' dans '+plural(classes.length,'classe'):''}${dup?` · ${dup} déjà présent${dup>1?'s':''}, ignoré${dup>1?'s':''}`:''}${imp.dest==='rep'?' · la liste actuelle sera remplacée (les élèves retirés perdent leurs observations)':''}.<br><small>${esc(list.slice(0,10).map(s=>s.prenom+' '+s.nom).join(' · '))}${list.length>10?' …':''}</small></div>`}
+ box.innerHTML=`<p class="hint">${esc(imp.source)} · ${plural(imp.rows.length,'ligne')} · séparateur : ${sepName}.</p>
+ <label class="chk"><input type="checkbox" id="impHead" ${imp.header?'checked':''}> La première ligne contient les intitulés des colonnes</label>
+ <div class="scroll"><table class="imptab"><thead><tr>${Array.from({length:nc},(_,c)=>{const r=imp.roles[c]||'ignorer';return `<th><select class="impRole ${r!=='ignorer'?'on':''}" data-col="${c}" aria-label="Rôle de la colonne ${c+1}">${ROLES.map(([v,l])=>`<option value="${v}" ${v===r?'selected':''}>${l}</option>`).join('')}</select>${imp.header?`<div class="mute" style="font-weight:400">${esc(imp.rows[0][c]||'')}</div>`:''}</th>`}).join('')}</tr></thead>
+ <tbody>${shown.map(r=>`<tr>${Array.from({length:nc},(_,c)=>`<td class="${(imp.roles[c]||'ignorer')==='ignorer'?'ign':''}">${esc(r[c]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <label>Destination<select id="impDest">${dests.map(([v,l])=>`<option value="${v}" ${v===imp.dest?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+ ${imp.dest==='new'?`<label>Nom de la nouvelle classe<input id="impName" value="${esc(imp.name||(classes.length===1?classes[0]:''))}" placeholder="ex. 2nde 4"></label>`:''}
+ ${msg}<div class="acts"><button class="btn pri" data-a="impDo" ${okCols&&list.length?'':'disabled'}>Importer</button></div>`}
+function impDo(){const{list,classes}=impCompute();if(!list.length)return;let goto=null,n=0,d=0;
+ const add=(c,l)=>{const r=addList(c,l);n+=r.n;d+=r.d};
+ if(imp.dest==='split'){classes.forEach(cn=>{let c=S.classes.find(x=>x.nom===cn);if(!c){c={id:uid(),nom:cn,eleves:[]};S.classes.push(c)}add(c,list.filter(s=>s.cl===cn));goto=goto||c.id});
+  const sans=list.filter(s=>!s.cl);if(sans.length){const c={id:uid(),nom:'Sans classe',eleves:[]};S.classes.push(c);add(c,sans)}
+  if(classes.length>1)goto=null}
+ else if(imp.dest==='new'){const nm=(($('#impName')||{}).value||'').trim()||(classes.length===1?classes[0]:'Nouvelle classe');const c={id:uid(),nom:nm,eleves:[]};S.classes.push(c);add(c,list);goto=c.id}
+ else{const c=cls(imp.target);if(imp.dest==='rep'){const keep=new Map(c.eleves.map(s=>[key(s),s]));c.eleves=[];list.forEach(s=>{const k=key(s);if(keep.has(k)&&!c.eleves.includes(keep.get(k)))c.eleves.push(keep.get(k));else if(!c.eleves.some(x=>key(x)===k))c.eleves.push({id:uid(),nom:s.nom,prenom:s.prenom})});n=c.eleves.length}else add(c,list);goto=c.id}
+ closeModal();S.ui={...S.ui,view:goto?'class':'classes',id:goto};refresh();toast(plural(n,'élève')+' importé'+(n>1?'s':'')+(d?` · ${d} déjà présent${d>1?'s':''}`:'')+'.')}
+function impChange(el){if(!imp||!imp.rows)return false;
+ if(el.id==='impHead'){imp.header=el.checked;imp.roles=guessRoles(imp.rows,imp.header);impRender();return true}
+ if(el.id==='impDest'){imp.dest=el.value;impRender();return true}
+ if(el.id==='impName'){imp.name=el.value;return true}
+ if(el.classList.contains('impRole')){const c=+el.dataset.col,v=el.value;if(v!=='ignorer')imp.roles=imp.roles.map((r,i)=>i!==c&&r===v?'ignorer':r);imp.roles[c]=v;impRender();return true}
+ return false}
+function importData(txt,replace){let d;try{d=JSON.parse(txt.replace(/^﻿/,''))}catch(e){toast('Sauvegarde illisible.');return}
+ if(!d||!Array.isArray(d.classes)||!Array.isArray(d.combos)){toast('Ce fichier n’est pas une sauvegarde Grain fin EPS.');return}
+ if(replace){S.classes=d.classes;S.combos=d.combos;if(d.reg)S.reg=d.reg}
+ else{const has=(arr,x)=>arr.some(y=>y.id===x.id);d.classes.forEach(x=>{if(!has(S.classes,x))S.classes.push(x)});d.combos.forEach(x=>{if(!has(S.combos,x))S.combos.push(x)})}
+ S.ui={view:'home'};refresh();toast('Import terminé.')}
+
+/* ---------- exemple ---------- */
+function seedDemo(){let r=7;const rnd=()=>{r=(r*16807)%2147483647;return(r-1)/2147483646};
+ const N=[['MARTIN','Léa'],['BERNARD','Hugo'],['PETIT','Inès'],['ROBERT','Lucas'],['RICHARD','Chloé'],['DURAND','Nathan'],['MOREAU','Jade'],['LAURENT','Adam'],['SIMON','Manon'],['MICHEL','Yanis'],['GARCIA','Lina'],['ROUX','Théo']];
+ const k={id:uid(),nom:'Seconde 3 (exemple)',eleves:N.map(([n,p])=>({id:uid(),nom:n,prenom:p}))};S.classes.push(k);
+ const c=TPL.find(t=>t.id==='vb-ind').make();c.nom='Volley-ball · réception (exemple)';c.classeId=k.id;c.contexte.lecons=10;c.contexte.minutes=25;c.contexte.profil='Classe hétérogène : un tiers d’élèves licenciés en sports collectifs, plusieurs élèves en retrait au contact de la balle.';
+ const[v1,v2,v3,v4]=c.vecteurs.map(v=>v.id);const cats=c.ind.cats.map(x=>x.id);
+ c.passages=[{id:uid(),lecon:3,date:'',note:'Premier passage : réception seule',actifs:[v1,v3],obs:{}},{id:uid(),lecon:6,date:'',note:'',actifs:[v1,v2,v3],obs:{}},{id:uid(),lecon:10,date:'',note:'Évaluation finale',actifs:[v1,v2,v3,v4],obs:{}}];
+ k.eleves.forEach((s,i)=>{const lvl=0.15+0.55*(i%6)/5+rnd()*0.1;c.passages.forEach((p,pi)=>{const g=[lvl*0.8,lvl+0.25,lvl+0.42][pi];const taps=[];for(let t=0;t<12;t++){const q=g+(rnd()-0.5)*0.7;let ci=q<0.15?0:q<0.45?1:q<0.8?2:3;if(pi===0&&ci===3)ci=2;taps.push(cats[ci])}
+  const pres={};if(rnd()<g)pres[v3]=true;if(pi===2&&rnd()<g)pres[v4]=true;p.obs[s.id]={t:Date.now(),taps,pres}})});
+ S.combos.unshift(c);S.ui={...S.ui,view:'combo',id:c.id,tab:'synthese',pid:null,obs:null};refresh();scrollTo(0,0);toast('Exemple créé : une classe fictive de 12 élèves et trois passages observés.')}
+
+/* ---------- thème et plein écran ---------- */
+function applyTheme(t,store){document.documentElement.setAttribute('data-theme',t);
+ if(store){try{localStorage.setItem('epsmania-theme',t)}catch(e){}try{if(parent!==window)parent.document.documentElement.setAttribute('data-theme',t)}catch(e){}}
+ const b=$('#btnTheme'),d=t==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Passer en mode clair':'Passer en mode sombre');b.title=d?'Mode clair':'Mode sombre'}
+window.addEventListener('storage',e=>{if(e.key==='epsmania-theme'&&(e.newValue==='dark'||e.newValue==='light'))applyTheme(e.newValue,false)});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('epsmania-theme')}catch(x){}if(s!=='dark'&&s!=='light')applyTheme(e.matches?'dark':'light',false)})}catch(e){}
+let soft=false;
+const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),fsOk=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+function fsUpdate(){const on=fsOn()||soft;document.body.classList.toggle('immersif',on);const b=$('#btnFull');b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.title=on?'Quitter le plein écran':'Plein écran'}
+document.addEventListener('fullscreenchange',fsUpdate);document.addEventListener('webkitfullscreenchange',fsUpdate);
+let themeAvant=null;
+window.addEventListener('beforeprint',()=>{themeAvant=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light')});
+window.addEventListener('afterprint',()=>{if(themeAvant)document.documentElement.setAttribute('data-theme',themeAvant);themeAvant=null});
+
+/* ---------- évènements ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const a=A[el.dataset.a];if(!a)return;if(el.tagName!=='INPUT')e.preventDefault();a(el.dataset.x,el)});
+document.addEventListener('input',e=>{const el=e.target;if(impChange(el))return;
+ if(el.dataset.b&&el.type!=='checkbox'&&el.tagName!=='SELECT'&&el.type!=='number'){bind(el);save()}
+ else if(el.dataset.p&&el.type!=='number'){bindP(el);save()}
+ else if(el.dataset.k){const k=cls(el.dataset.k);if(k){k[el.dataset.kf]=el.value;save()}}});
+document.addEventListener('change',e=>{const el=e.target;if(el.closest('#md')&&impChange(el))return;
+ if(el.dataset.b){bind(el);save();if(el.dataset.r)refresh()}
+ else if(el.dataset.p){bindP(el);save();if(el.dataset.r)refresh()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#md').classList.contains('on'))closeModal();else if(S.ui.obs)A.close()}});
+$('#csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const t=decodeBuf(await f.arrayBuffer());if(!imp)impOpen(null);impStart(t,f.name)}catch(x){toast('Fichier illisible.')}});
+$('#jsonFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();if(jsonMode==='replace'&&!await ask('Remplacer toutes les données de ce navigateur par ce fichier ?','Remplacer'))return;importData(t,jsonMode==='replace')});
+
+applyTheme(document.documentElement.getAttribute('data-theme')||'light',false);fsUpdate();
+if(S.ui.view==='combo'&&!cur())S.ui.view='home';S.ui.obs=null;
+render();
+}
+</script>
+</body>
+</html>
