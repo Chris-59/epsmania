@@ -36,6 +36,7 @@ header{background:#1f2328;color:#f3f1ec;border-bottom:4px solid var(--ru)}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo svg{width:46px;height:46px;flex:none}
 .logo h1{font-size:30px}
+.logo .auth{margin:1px 0 2px;font-size:15px;font-weight:700;color:#d9a21b;letter-spacing:.02em}
 .logo small{display:block;font-size:13px;color:#c9c5bd}
 .hsel{display:flex;gap:8px;align-items:center}
 .hsel select{background:#2c3137;border:1px solid #4a5058;border-radius:10px;padding:9px 10px;min-height:44px;max-width:220px;color:#f3f1ec}
@@ -48,14 +49,14 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="wrap hd">
   <div class="logo">
    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="30" rx="4" fill="#f3f1ec"/><rect x="3" y="9" width="42" height="10" rx="3" fill="#2f8a52"/><rect x="3" y="29" width="42" height="10" rx="3" fill="#2f8a52"/><rect x="3" y="19" width="42" height="10" fill="#c0392b" opacity=".85"/><path d="M24 9v30" stroke="#1f2328" stroke-width="2"/><circle cx="34" cy="14" r="3" fill="#d9a21b"/></svg>
-   <div><h1>Gagner ou perdre avec la manière</h1><small>Badminton · formes de pratique de N. Mascret · outil enseignant</small></div>
+   <div><h1>Gagner ou perdre avec la manière</h1><p class="auth">Une proposition de Christophe Honthaas</p><small>Badminton · formes de pratique de N. Mascret · outil enseignant</small></div>
   </div>
   <div class="hsel"><label for="clsSel" class="sm" style="color:#c9c5bd">Classe</label><select id="clsSel"></select>
    <button class="ib" data-act="tabenter" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette" style="width:auto;padding:0 12px;font-weight:700">Mode tablette</button><button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button></div>
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 45 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -698,7 +699,7 @@ const FCSS=`.fp{font:12px/1.35 Barlow,Arial,sans-serif;color:#111}
 .fcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fck{display:inline-block;width:10px;height:10px;border:1px solid #333;margin:0 3px 0 8px;vertical-align:-1px}
 .fsvg{width:100%;max-width:520px;display:block;margin:4px auto}`;
-function fHead(title,sub,o){return `<div class="ftop"><div><h1>${title}</h1><small>${sub}</small></div><small>Gagner ou perdre avec la manière · EPS Mania</small></div>`}
+function fHead(title,sub,o){return `<div class="ftop"><div><h1>${title}</h1><small>${sub}</small></div><small>Gagner ou perdre avec la manière · proposition de Christophe Honthaas · EPS Mania</small></div>`}
 function barTab(mode){const B=S.set.bar[mode];const rows=mode==="vr"?[["Victoire en entrant dans la zone verte",B.wg],["Victoire en entrant dans la zone rouge",B.wr],["Défaite en entrant dans la zone verte",B.lg],["Défaite sans zone, autant ou plus de vert que de rouge",B.l1],["Tous les autres cas",B.l0]]:mode==="x11"?[["Gagné avec la manière",B.wm],["Gagné sans la manière",B.w],["Perdu avec la manière",B.lm],["Perdu sans la manière",B.l]]:[["Victoire en 5 points",B.w5],["Victoire par mort subite directe",B.wd],["Victoire par 2 points touchés",B.wt],["Défaite",B.l]];
  return `<table class="fbar"><tbody>${rows.map(([n,p])=>`<tr><td>${n}</td><td>${p}</td></tr>`).join("")}</tbody></table>`}
 const mk=(o,k)=>o.mark==="cocher"?`<span class="fbx"></span><i>${k}</i>`:o.mark==="croix"?"":k;
