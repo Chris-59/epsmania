@@ -59,7 +59,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 6 décembre 2026, 15 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -231,7 +231,8 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--l
 .court{width:100%;height:auto;display:block;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .court .zd{fill:var(--zvb);stroke:var(--zv);stroke-width:2}
 .court .zc{fill:var(--zrb);stroke:var(--zr);stroke-width:2}
-.court .ln{stroke:var(--ink)}.court .net{stroke:var(--ink)}.court .post{fill:var(--ink)}
+.court .ln{stroke:var(--ink)}
+.court line,.court .post,.court text,.court circle{pointer-events:none}.court .net{stroke:var(--ink)}.court .post{fill:var(--ink)}
 .court .zl{font:700 32px Barlow,sans-serif;fill:var(--ink);opacity:.75;pointer-events:none}
 .court.inter .zl{font:800 38px "Barlow Condensed",sans-serif;opacity:.8}
 .court .cl{font:800 42px "Barlow Condensed",sans-serif;fill:var(--ink)}
@@ -269,6 +270,7 @@ table.qt{border-collapse:collapse;width:100%;font-size:15px}
 body.tabmode>header,body.tabmode>main{display:none}
 body.tabmode #tabv{display:block}
 .tabh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#1f2328;color:#f3f1ec;padding:10px max(3vw,12px);border-bottom:4px solid var(--ru)}
+.tabh .btn.gh{color:#f3f1ec;border-color:#5a6068}
 .tabh b{font:800 28px "Barlow Condensed",sans-serif}.tabh span{color:#c9c5bd}
 .tabbar{display:flex;gap:6px;overflow-x:auto;padding:8px max(3vw,12px);background:var(--sf);border-bottom:1px solid var(--ln);align-items:center}
 .tb{flex:none;border:2px solid var(--ln);background:var(--sf);border-radius:12px;padding:6px 10px;font-weight:800;min-height:46px;text-align:left}
