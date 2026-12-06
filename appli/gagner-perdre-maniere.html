@@ -52,11 +52,11 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
    <div><h1>Gagner ou perdre avec la manière</h1><p class="auth">Une proposition de Christophe Honthaas</p><small>Badminton · formes de pratique de N. Mascret · outil enseignant</small></div>
   </div>
   <div class="hsel"><label for="clsSel" class="sm" style="color:#c9c5bd">Classe</label><select id="clsSel"></select>
-   <button class="ib" data-act="tabenter" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette" style="width:auto;padding:0 12px;font-weight:700">Mode tablette</button><button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button></div>
+   <button class="ib" data-act="tabenter" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette" style="width:auto;padding:0 12px;font-weight:700">Mode tablette</button><button class="ib fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button></div>
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 48 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -241,6 +241,7 @@ table.qt{border-collapse:collapse;width:100%;font-size:15px}
 .ib2.on{background:var(--ink);color:var(--bg)}
 .sm2 button{width:30px;height:32px;font-size:16px}.sm2 output{min-width:28px;font-size:15px}
 .qx .cq{margin:2px 0}.qmore{margin-top:8px;justify-content:space-between}
+.btn.fsb{padding:0 12px;display:inline-grid;place-items:center}
 #tabv{display:none}
 body.tabmode>header,body.tabmode>main{display:none}
 body.tabmode #tabv{display:block}
@@ -648,7 +649,7 @@ const saveTB=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(e){}};
 function tabStart(cfg){TB={cfg,cur:0};if(cfg.m==="ms")TB.grp={q:cfg.q.slice(),ms:[]};else TB.ms=cfg.mt.map(x=>({a:x[0],b:x[1],ref:x[2]>=0?[x[2]]:[],G:x[3],Ga:x[3],Gb:x[4],ch:x[5],ra:newR(),rb:newR(),time:false}));saveTB();enterTab()}
 function tabCtl(){const c=TB.cfg;return {kind:"tab",T:c.T,mode:c.m,man:c.mn||{crit:["zone"],n:3,touch:"all",perso:""},neg:c.ct==="neg",m:()=>TB.ms[TB.cur],grp:()=>TB.grp,name:i=>c.n[i]??"?",refs:()=>c.m==="ms"?[]:(TB.ms[TB.cur].ref||[]).map(i=>c.n[i]),save:saveTB}}
 function enterTab(){if(!TB)return;document.body.classList.add("tabmode");const c=TB.cfg;S.set.zone={av:c.z[0],ar:c.z[1]};if(c.zc){S.set.zc={d:c.zc[0],c:c.zc[1]};applyZC()}S.set.pause=!!c.pa;S.set.ctype=c.ct;PC=tabCtl();PS={flip:false,stack:[],paused:false,pend:null,ms:null};
- document.getElementById("tabv").innerHTML=`<div class="tabh"><div><b>${c.m==="ms"?"Terrain":"Poule"} ${c.g+1}</b> <span>· ${esc(c.c)} · ${esc(MODES[c.m].n)}</span></div><div class="row"><button class="btn" data-act="tabres">Résultats</button><button class="btn gh" data-act="tabquit">Quitter</button></div></div><div id="tabbar" class="tabbar"></div><div id="tabpanel" class="wrap" style="padding-block:10px 40px"></div>`;pRender()}
+ document.getElementById("tabv").innerHTML=`<div class="tabh"><div><b>${c.m==="ms"?"Terrain":"Poule"} ${c.g+1}</b> <span>· ${esc(c.c)} · ${esc(MODES[c.m].n)}</span></div><div class="row"><button class="btn" data-act="tabres">Résultats</button><button class="btn gh fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn gh" data-act="tabquit">Quitter</button></div></div><div id="tabbar" class="tabbar"></div><div id="tabpanel" class="wrap" style="padding-block:10px 40px"></div>`;fsSync();pRender()}
 function renderTabBar(){const el=document.getElementById("tabbar");if(!el)return;const c=TB.cfg;
  if(c.m==="ms"){el.innerHTML=`<span class="sm">${TB.grp.ms.length} match${TB.grp.ms.length>1?"s":""} joué${TB.grp.ms.length>1?"s":""}</span>`;return}
  el.innerHTML=TB.ms.map((m,i)=>{const r=zr({T:c.T,mode:c.m},m);return `<button class="tb ${i===TB.cur?"on":""} ${r.done?"ok":""}" data-act="tabgo" data-i="${i}">M${i+1}${r.done?" ✓":""}<small>${esc(c.n[m.a])} – ${esc(c.n[m.b])}</small></button>`}).join("")+(TB.ms.every(m=>zr({T:c.T,mode:c.m},m).done)?`<span class="ban" style="margin:0">Poule terminée : touchez « Résultats » et montrez le QR à l'enseignant.</span>`:"")}
@@ -659,6 +660,7 @@ Object.assign(A2,{
  tabres(){const done=TB.cfg.m==="ms"?TB.grp.ms.length:TB.ms.filter(m=>zr({T:TB.cfg.T,mode:TB.cfg.m},m).done).length;showQR("Résultats de la tablette",resCode(),`${done} match${done>1?"s":""} terminé${done>1?"s":""}. Sur l'appareil de l'enseignant : Matchs, « Récupérer les résultats », puis visez ce QR. Vous pouvez le remontrer plus tard : il contient toujours tous les résultats.`)},
  tabquit(e){if(!tabArm){tabArm=true;e.textContent="Confirmer : quitter";setTimeout(()=>{tabArm=false;if(e.isConnected)e.textContent="Quitter"},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(x){}document.body.classList.remove("tabmode");PC=null;hdr();go(S.view)},
  tabenter(){openScan("cfg")},
+ fs(){const d=document.documentElement;if(fsOn()){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)x.call(document);return}const r=d.requestFullscreen||d.webkitRequestFullscreen;if(!r){toast("Ce navigateur ne permet pas le plein écran. Sur iPad ou iPhone : Partager, puis « Sur l'écran d'accueil ».");return}try{const q=r.call(d);if(q&&q.catch)q.catch(()=>toast("Plein écran refusé ici : ouvrez l'application dans son propre onglet (epsmania.com)."))}catch(x){toast("Plein écran refusé ici : ouvrez l'application dans son propre onglet (epsmania.com).")}},
  qrcfg(e){const ses=cur(),gi=+e.dataset.g;showQR(`QR du ${ses.mode==="ms"?"terrain":"terrain de la poule"} ${gi+1}`,cfgCode(ses,gi),"Sur la tablette du terrain : bouton « Mode tablette » en haut de l'application, puis visez ce QR. La tablette reçoit les noms, l'ordre des matchs, les arbitres, le contrat et la taille des zones.")},
  scanres(){lastCode="";openScan("res")},
  codeok(e){const v=document.getElementById("codein").value;const ok=handleCode(v,e.dataset.p);if(ok&&e.dataset.p==="cfg"){closeOv()}},
@@ -955,6 +957,9 @@ document.addEventListener("focusout",e=>{const t=e.target;if(!t.classList||!t.cl
 document.addEventListener("keydown",e=>{if(e.target.classList&&e.target.classList.contains("qi")&&e.key==="Enter"){e.preventDefault();qNext(e.target);return}
  if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.act==="tz"){e.preventDefault();A.tz(e.target);return}if(e.key==="Escape"&&document.getElementById("ov").classList.contains("on"))closeOv()});
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b){e.stopPropagation();go(b.dataset.v)}});
+function fsOn(){return document.fullscreenElement||document.webkitFullscreenElement}
+function fsSync(){const on=!!fsOn();document.body.classList.toggle("fson",on);document.querySelectorAll(".fsb").forEach(b=>{b.title=b.ariaLabel=on?"Quitter le plein écran":"Plein écran";const pth=b.querySelector(".fsi path");if(pth)pth.setAttribute("d",on?"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5":"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5")})}
+document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 document.getElementById("themeBtn").addEventListener("click",e=>{e.stopPropagation();const c=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");S.dark=c!=="dark";save();document.documentElement.dataset.theme=S.dark?"dark":"light";try{localStorage.setItem("epsmania-theme",S.dark?"dark":"light")}catch(x){}});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
 hdr();const h0=location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"seance"));if(TB&&TB.cfg)enterTab();
