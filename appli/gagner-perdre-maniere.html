@@ -8,6 +8,7 @@
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
 <script>try{var t=localStorage.getItem("epsmania-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var de=document.documentElement;if(!(de.requestFullscreen||de.webkitRequestFullscreen))de.classList.add("nofs")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
@@ -40,9 +41,11 @@ header{background:#1f2328;color:#f3f1ec;border-bottom:4px solid var(--ru)}
 .logo small{display:block;font-size:13px;color:#c9c5bd}
 .hsel{display:flex;gap:8px;align-items:center}
 .hsel select{background:#2c3137;border:1px solid #4a5058;border-radius:10px;padding:9px 10px;min-height:44px;max-width:220px;color:#f3f1ec}
+@media(max-width:700px){.fsb{display:none!important}.logo h1{font-size:25px}.logo svg{width:38px;height:38px}.hsel{width:100%}.hsel>label{display:none}.hsel select{flex:1;max-width:none}.hd{gap:10px;padding-block:8px}}
+.nofs .fsb{display:none!important}
 .ib{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #4a5058;background:#2c3137;color:#f3f1ec;display:grid;place-items:center}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.tabs button{flex:none;background:none;border:0;color:#c9c5bd;padding:12px 14px;font-weight:600;border-bottom:4px solid transparent;margin-bottom:-4px;font-size:16px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:none;border:0;color:#c9c5bd;padding:12px 14px;font-weight:600;border-bottom:4px solid transparent;font-size:16px}
 nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
 </style>
 <header>
@@ -56,7 +59,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
