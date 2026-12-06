@@ -324,3 +324,41 @@ div.card a { color: var(--ct, var(--c)); font-weight: 700; }
   .top > .wrap > .btn.cafe.small .cafe-lib { display: none; }
   .brand { padding-right: 120px; }
 }
+
+/* Rubrique Applications : la brique de l'accueil et la page applications.html */
+section.applis { background: var(--surface); border-top: 6px solid var(--red); border-bottom: 1px solid var(--line); }
+.surtitre { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+.applis .head p.surtitre { color: var(--red); margin-top: 0; }
+.appli-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.appli-grille.deux { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.applis .card.appli { background: var(--paper); }
+.card.appli { gap: 6px; }
+.card.appli .vig { margin-bottom: 6px; }
+.card.appli .genre { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--c); }
+.card.appli .ouvrir { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--c); }
+.card.appli .ouvrir::after { content: " \2192"; }
+.card.appli:hover .ouvrir { text-decoration: underline; text-underline-offset: 3px; }
+.atouts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.atouts li { font-size: 0.82rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.applis-pied { margin-top: 20px; color: var(--muted); }
+.applis-pied a { font-weight: 700; color: var(--ink); }
+.forces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.forces > div { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--red); border-radius: 10px; padding: 16px 18px; }
+.forces h3 { margin-bottom: 4px; }
+.forces p { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.bloc-applis h2 { margin-bottom: 14px; }
+.bloc-applis > p { color: var(--muted); margin: -6px 0 16px; max-width: 46em; }
+@media (max-width: 960px) { .appli-grille { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .appli-grille, .appli-grille.deux, .forces { grid-template-columns: 1fr; } }
+/* Six rubriques dans le menu : le bouton café garde seulement sa tasse sur grand écran,
+   et le menu passe sur une seconde ligne jusqu'à 1040 px */
+@media (min-width: 961px) { .top .btn.cafe .cafe-lib { display: none; } }
+@media (min-width: 961px) and (max-width: 1040px) {
+  .top .wrap { flex-wrap: wrap; }
+  .top .btn.small { order: 1; }
+  .top .btn.small:not(.cafe) { margin-left: auto; }
+  .theme-btn { order: 2; }
+  .nav { order: 3; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; }
+}
+section.bloc-applis { padding: 8px 0 0; }
+.applis .head .surtitre { max-width: none; }
