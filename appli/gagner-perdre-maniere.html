@@ -57,14 +57,22 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
   <div class="hsel"><label for="clsSel" class="sm" style="color:#c9c5bd">Classe</label><select id="clsSel"></select>
    <button class="ib" data-act="tabenter" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette" style="width:auto;padding:0 12px;font-weight:700">Mode tablette</button><button class="ib fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button></div>
  </div>
- <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button></nav>
+ <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button><button data-v="tuto">Tutoriel vidéo</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 15 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 6 décembre 2026, 19 h 07 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
 main{padding-block:22px 80px}
 .view{display:none}.view.on{display:block}
+.tuto video{width:100%;max-height:72vh;border-radius:14px;background:#14171b;display:block}
+.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.chap button{text-align:left;border:2px solid var(--ln);background:var(--sf);border-radius:10px;padding:8px 12px;font-size:15px;min-height:44px}
+.chap button b{color:var(--ru);margin-right:6px;font-variant-numeric:tabular-nums}
+.tutoban{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.tutoban .tbp{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ru);display:grid;place-items:center}
+.tutoban .tbp::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.tutoban b{font-size:17px}.tutoban span.mut{font-size:14px}.tutoban .sp{flex:1 1 200px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px}
@@ -134,6 +142,7 @@ main{padding-block:22px 80px}
 <section class="view" id="v-suivi"></section>
 <section class="view" id="v-principe"></section>
 <section class="view" id="v-eleves"></section>
+<section class="view" id="v-tuto"></section>
 </main>
 
 <style>
@@ -436,8 +445,8 @@ function sesStats(list){const P={};const P0=id=>P[id]||(P[id]={id,mj:0,v:0,vm:0,
  }}return P}
 
 /* ---------- navigation ---------- */
-const V=["seance","matchs","suivi","principe","eleves"];const R={};
-function go(v){if(!V.includes(v))v="seance";S.view=v;save();document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));R[v]();window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
+const V=["seance","matchs","suivi","principe","eleves","tuto"];const R={};
+function go(v){if(!V.includes(v))v="seance";document.querySelectorAll(".view video").forEach(x=>{try{x.pause()}catch(e){}});S.view=v;save();document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));R[v]();window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
 const ZCP=[["Vert et rouge","#2f8a52","#c0392b"],["Bleu et orange (daltonisme)","#2f6690","#d9822b"],["Couleurs EPS Mania","#2f6690","#b4532a"],["Violet et jaune","#6b4fa0","#b8860b"]];
 const zc=()=>S.set.zc||{d:"#2f8a52",c:"#c0392b"};
 function applyZC(){const r=document.documentElement.style;r.setProperty("--zdc",zc().d);r.setProperty("--zcc",zc().c)}
@@ -453,7 +462,7 @@ R.seance=()=>{const st=S.set,c=cls(),pres=c.students.filter(s=>s.pr).length,mode
  const B=st.bar[mode];
  const barRows=mode==="vr"?[["wg","Victoire en entrant dans la zone verte"],["wr","Victoire en entrant dans la zone rouge"],["lg","Défaite en entrant dans la zone verte"],["l1","Défaite sans entrer dans une zone, avec autant ou plus de points en zone verte qu'en zone rouge"],["l0","Défaite dans tous les autres cas"]]:mode==="x11"?[["wm","Match gagné avec la manière"],["w","Match gagné sans la manière"],["lm","Match perdu avec la manière"],["l","Match perdu sans la manière"]]:[["w5","Victoire en arrivant le premier à 5 points"],["wd","Victoire par mort subite directe (point direct en zone avant ou arrière)"],["wt","Victoire par mort subite différée (2 points touchés en zone avant ou arrière)"],["l","Défaite"]];
  const phase="Phase "+st.phase+(st.phase===1?" · entrer par la réussite":st.phase===2?" · différencier":" · identifier l'apprentissage");
- document.getElementById("v-seance").innerHTML=`<div class="grid2"><div>
+ document.getElementById("v-seance").innerHTML=`${S.set.noTuto?"":`<div class="tutoban"><span class="tbp" aria-hidden="true"></span><div class="sp"><b>Découvrir l'application en 3 minutes</b><br><span class="mut">Tutoriel vidéo commenté et sous-titré</span></div><button class="btn pri" data-act="tutogo">Voir le tutoriel</button><button class="btn gh" data-act="tutohide" aria-label="Masquer ce bandeau">Masquer</button></div>`}<div class="grid2"><div>
  <div class="box"><h2>Forme de pratique</h2><div class="opts">${Object.entries(MODES).map(([k,m])=>`<button class="opt" data-act="mode" data-k="${k}" aria-pressed="${mode===k}"><b>${m.n}</b><span>${m.d}</span><span style="display:block;margin-top:4px;font-style:italic">${m.src}</span></button>`).join("")}</div></div>
  <div class="box"><h2>La manière</h2><p class="sm mut" style="margin:0 0 8px">Ce qui fait marquer un point « avec la manière ». Chez N. Mascret, ce sont les zones avant et arrière ; vous pouvez choisir un ou plusieurs autres critères. ${mode==="ms"?"En mort subite, un point de la manière non touché arrête le match, touché il donne un plot (deux plots : fin du match), comme dans la variante smash de Mascret.":"Ces points remplissent la ligne verte de la fiche, les autres la ligne rouge."}</p>
  ${manPick(st)}
@@ -688,6 +697,9 @@ Object.assign(A2,{
  tabres(){const done=TB.cfg.m==="ms"?TB.grp.ms.length:TB.ms.filter(m=>zr({T:TB.cfg.T,mode:TB.cfg.m},m).done).length;showQR("Résultats de la tablette",resCode(),`${done} match${done>1?"s":""} terminé${done>1?"s":""}. Sur l'appareil de l'enseignant : Matchs, « Récupérer les résultats », puis visez ce QR. Vous pouvez le remontrer plus tard : il contient toujours tous les résultats.`)},
  tabquit(e){if(!tabArm){tabArm=true;e.textContent="Confirmer : quitter";setTimeout(()=>{tabArm=false;if(e.isConnected)e.textContent="Quitter"},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(x){}document.body.classList.remove("tabmode");PC=null;hdr();go(S.view)},
  tabenter(){openScan("cfg")},
+ tutogo(){go("tuto")},
+ tutohide(){S.set.noTuto=true;save();R.seance();toast("Le tutoriel reste dans l’onglet « Tutoriel vidéo ».")},
+ tutoat(e){const v=document.getElementById("tutov");if(!v)return;try{v.currentTime=+e.dataset.t;v.play()}catch(x){}},
  fs(){const d=document.documentElement;if(fsOn()){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)x.call(document);return}const r=d.requestFullscreen||d.webkitRequestFullscreen;if(!r){toast("Ce navigateur ne permet pas le plein écran. Sur iPad ou iPhone : Partager, puis « Sur l'écran d'accueil ».");return}try{const q=r.call(d);if(q&&q.catch)q.catch(()=>toast("Plein écran refusé ici : ouvrez l'application dans son propre onglet (epsmania.com)."))}catch(x){toast("Plein écran refusé ici : ouvrez l'application dans son propre onglet (epsmania.com).")}},
  qrcfg(e){const ses=cur(),gi=+e.dataset.g;showQR(`QR du ${ses.mode==="ms"?"terrain":"terrain de la poule"} ${gi+1}`,cfgCode(ses,gi),"Sur la tablette du terrain : bouton « Mode tablette » en haut de l'application, puis visez ce QR. La tablette reçoit les noms, l'ordre des matchs, les arbitres, le contrat et la taille des zones.")},
  scanres(){lastCode="";openScan("res")},
@@ -842,6 +854,11 @@ function csv(){const mine=S.sessions.filter(s=>s.cls===S.cls);const list=scope==
 function backup(){return `<div class="box"><h2>Sauvegarde</h2><p class="sm mut" style="margin:0 0 8px">Les données restent dans ce navigateur. Copiez une sauvegarde pour changer d'appareil, puis collez-la ici pour la restaurer.</p><div class="row"><button class="btn" data-act="bkcp">Copier la sauvegarde</button><button class="btn gh" data-act="bkdl">Télécharger</button></div><textarea id="bkin" placeholder="Collez ici une sauvegarde" style="margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="bkin">Restaurer</button><button class="del" data-act="wipe">Effacer les séances de la classe</button></div></div>`}
 
 /* ---------- Le principe ---------- */
+R.tuto=()=>{const CH=[[0,"Présentation"],[15.0,"La forme de pratique"],[24.9,"La manière"],[41.1,"Le contrat"],[56.7,"Le terrain et les zones"],[65.6,"Avec ou sans tablette"],[73.6,"Élèves et poules"],[88.1,"Lancer la séance"],[94.4,"La fiche d’observation"],[109.1,"Le mode tablette et les QR codes"],[140.1,"La saisie des résultats"],[151.4,"Le suivi et la synthèse"],[169.6,"S’approprier l’outil"]];const mm=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+ document.getElementById("v-tuto").innerHTML=`<div class="box tuto"><h2>Tutoriel vidéo · l'application en 3 minutes</h2><p class="mut" style="margin:0 0 12px">Une présentation commentée, avec sous-titres : du réglage de la manière jusqu'au suivi de la classe.</p>
+ <video id="tutov" controls playsinline preload="metadata" poster="/assets/video/gagner-perdre-maniere.jpg"><source src="/assets/video/gagner-perdre-maniere.mp4" type="video/mp4">Votre navigateur ne lit pas cette vidéo : <a href="/assets/video/gagner-perdre-maniere.mp4" target="_blank" rel="noopener">l'ouvrir dans un nouvel onglet</a>.</video>
+ <h3 style="margin:16px 0 8px;font-size:18px">Aller directement à</h3><div class="chap">${CH.map(([t,n])=>`<button data-act="tutoat" data-t="${t}"><b>${mm(t)}</b> ${n}</button>`).join("")}</div>
+ <p class="sm mut" style="margin:14px 0 0">La vidéo est hébergée sur epsmania.com : il faut une connexion pour la regarder.</p></div>`};
 R.principe=()=>{document.getElementById("v-principe").innerHTML=`<div class="grid2 prin"><div>
  <div class="box"><h2>Pourquoi « avec la manière » ?</h2>
  <p>En sport de raquette, chaque match fait un gagnant et un perdant. L'élève peut alors confondre le résultat de la compétition et ce qu'il a appris : « j'ai perdu, donc je suis nul ». N. Mascret propose d'utiliser le score autrement, pour que le match lui-même dise si l'élève a acquis la compétence visée.</p>
