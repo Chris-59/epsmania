@@ -59,7 +59,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button><button data-v="tuto">Tutoriel vidéo</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 19 h 07 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 6 décembre 2026, 20 h 38 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -676,9 +676,9 @@ function handleCode(code,purpose){code=code.trim();if(code===lastCode&&purpose==
  toast("Code illisible.");return null}
 function importRes(d){const ses=S.sessions.find(s=>s.id===d.s);if(!ses)return "Séance introuvable sur cet appareil.";const g=ses.groups&&ses.groups[d.g];if(!g)return "Terrain introuvable.";
  if(d.ms){g.ms=d.ms.map(x=>({id:uid(),a:g.ids[x[0]],b:g.ids[x[1]],ref:x[2]>=0?[g.ids[x[2]]]:[],w:x[3],how:x[4]}));g.q=d.q.map(i=>g.ids[i])}
- else d.r.forEach((x,i)=>{const m=g.matches[i];if(!m)return;m.ra={av:x[0],ar:x[1],c:x[2],d:x[3]};m.rb={av:x[4],ar:x[5],c:x[6],d:x[7]};m.time=!!x[8];m.Ga=x[9];m.Gb=x[10];m.G=x[9]});
+ else d.r.forEach((x,i)=>{const m=g.matches[i];if(!m)return;m.ra={av:x[0],ar:x[1],c:x[2],d:x[3],k:Object.assign({},x[11]||{})};m.rb={av:x[4],ar:x[5],c:x[6],d:x[7],k:Object.assign({},x[12]||{})};m.time=!!x[8];m.Ga=x[9];m.Gb=x[10];m.G=x[9]});
  save();if(S.view==="matchs"&&S.cur===ses.id)R.matchs();
- const n=d.ms?d.ms.length:d.r.filter(x=>x.slice(0,8).some(v=>v)).length;return `${ses.mode==="ms"?"Terrain":"Poule"} ${d.g+1} : ${n} match${n>1?"s":""} récupéré${n>1?"s":""}.`}
+ const n=d.ms?d.ms.length:d.r.filter(x=>x.slice(0,8).some(v=>v)||Object.values(x[11]||{}).some(v=>v)||Object.values(x[12]||{}).some(v=>v)).length;return `${ses.mode==="ms"?"Terrain":"Poule"} ${d.g+1} : ${n} match${n>1?"s":""} récupéré${n>1?"s":""}.`}
 
 /* ---------- mode tablette ---------- */
 const TKEY="gpm-tablette";let TB=null;try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(e){}
@@ -690,7 +690,7 @@ function enterTab(){if(!TB)return;document.body.classList.add("tabmode");const c
 function renderTabBar(){const el=document.getElementById("tabbar");if(!el)return;const c=TB.cfg;
  if(c.m==="ms"){el.innerHTML=`<span class="sm">${TB.grp.ms.length} match${TB.grp.ms.length>1?"s":""} joué${TB.grp.ms.length>1?"s":""}</span>`;return}
  el.innerHTML=TB.ms.map((m,i)=>{const r=zr({T:c.T,mode:c.m},m);return `<button class="tb ${i===TB.cur?"on":""} ${r.done?"ok":""}" data-act="tabgo" data-i="${i}">M${i+1}${r.done?" ✓":""}<small>${esc(c.n[m.a])} – ${esc(c.n[m.b])}</small></button>`}).join("")+(TB.ms.every(m=>zr({T:c.T,mode:c.m},m).done)?`<span class="ban" style="margin:0">Poule terminée : touchez « Résultats » et montrez le QR à l'enseignant.</span>`:"")}
-function resCode(){const c=TB.cfg;const d={s:c.s,g:c.g};if(c.m==="ms"){d.ms=TB.grp.ms.map(m=>[m.a,m.b,m.ref.length?m.ref[0]:-1,m.w,m.how]);d.q=TB.grp.q}else d.r=TB.ms.map(m=>[m.ra.av,m.ra.ar,m.ra.c,m.ra.d,m.rb.av,m.rb.ar,m.rb.c,m.rb.d,m.time?1:0,m.Ga??m.G,m.Gb??m.G]);return "GPM1R"+b64e(JSON.stringify(d))}
+function resCode(){const c=TB.cfg;const d={s:c.s,g:c.g};if(c.m==="ms"){d.ms=TB.grp.ms.map(m=>[m.a,m.b,m.ref.length?m.ref[0]:-1,m.w,m.how]);d.q=TB.grp.q}else d.r=TB.ms.map(m=>[m.ra.av,m.ra.ar,m.ra.c,m.ra.d,m.rb.av,m.rb.ar,m.rb.c,m.rb.d,m.time?1:0,m.Ga??m.G,m.Gb??m.G,m.ra.k||{},m.rb.k||{}]);return "GPM1R"+b64e(JSON.stringify(d))}
 let tabArm=false;
 Object.assign(A2,{
  tabgo(e){TB.cur=+e.dataset.i;PS={flip:PS.flip,stack:[],paused:false,pend:null,ms:null};saveTB();pRender()},
