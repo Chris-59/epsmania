@@ -56,7 +56,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 48 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 6 décembre 2026, 14 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -90,6 +90,26 @@ main{padding-block:22px 80px}
 .note{background:var(--sf2);border-radius:12px;padding:10px 14px;font-size:15px}
 .chip{border:2px solid var(--ln);background:var(--sf);border-radius:999px;padding:7px 13px;min-height:42px;font-weight:600}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--sf2)}
+.msum{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;background:var(--sf2);border-left:4px solid var(--ru);border-radius:8px;padding:8px 12px;margin:4px 0 6px}
+.msum span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}.msum b{font-size:16px}
+.mgrp{margin-top:12px}.mgrp h3{font-size:15px;font-family:Barlow,sans-serif;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.mt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--ln);border-radius:12px;background:var(--sf);padding:9px 11px;min-height:58px}
+.mt b{display:block;font-size:16px;line-height:1.2}.mt small{display:block;font-size:13px;color:var(--mu);line-height:1.25;margin-top:2px}
+.mck{flex:none;width:22px;height:22px;border:2px solid var(--ln);border-radius:6px;margin-top:1px;display:grid;place-items:center;font-style:normal}
+.mt[aria-pressed=true]{border-color:var(--ru);background:color-mix(in srgb,var(--ru) 8%,var(--sf))}
+.mt[aria-pressed=true] .mck{background:var(--ru);border-color:var(--ru)}.mt[aria-pressed=true] .mck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.mdet{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--sf2)}.mdet>span,.mdet>label{font-weight:600}
+.mdet .seg button{padding:7px 12px;min-height:40px}
+.zcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zcb{border:2px solid var(--ln);border-radius:12px;background:var(--sf);padding:8px;text-align:left;position:relative}
+.zcb .zpv{display:grid;grid-template-columns:1fr 1fr 1fr;height:30px;border-radius:6px;overflow:hidden;border:1px solid rgba(0,0,0,.2);margin-bottom:6px}
+.zcb b{display:block;font-size:14px;line-height:1.2}.zcb small{display:block;font-size:12px;color:var(--mu)}
+.zcb[aria-pressed=true]{border-color:var(--ru);background:color-mix(in srgb,var(--ru) 8%,var(--sf))}
+.zcb[aria-pressed=true]::after{content:"✓";position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--ru);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.zcu{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}.zcu>span{font-weight:600}
+.cpk{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ln);border-radius:10px;padding:4px 10px 4px 4px;background:var(--sf);cursor:pointer}
+.cpk input[type=color]{width:34px;height:30px;border:0;padding:0;border-radius:6px;background:none}
 /* fiche */
 .fiche{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--sf)}
 .fr{display:grid;grid-template-columns:7.5em repeat(var(--t),minmax(0,1fr));border-top:1px solid var(--ln)}
@@ -314,6 +334,12 @@ let tt;function toast(m){const t=document.getElementById("toast");t.textContent=
 /* ---------- calculs ---------- */
 const dOf=r=>r.av+r.ar+r.d+Object.values(r.k||{}).reduce((a,b)=>a+b,0);
 const MCR=["zone","smash","amorti","degage","ace","revers","nt","frappes","perso"];
+const MGR=[["Où le point est marqué",[["zone","Zones avant et arrière","Le critère de N. Mascret"]]],["Avec quel coup",[["smash","Smash","Frappe puissante vers le bas"],["amorti","Amorti","Volant court derrière le filet"],["degage","Dégagé au fond","Volant haut au fond du terrain"],["ace","Service","Point gagné sur le service"],["revers","Coup en revers","Point gagné côté revers"]]],["Comment le point est gagné",[["nt","Coup non touché","L'adversaire ne touche pas le volant"],["frappes","Point rapide","Gagné en peu de frappes, service compris"],["perso","Critère personnalisé","Vous l'écrivez vous-même"]]]];
+function manPick(st){const M=st.man,on=k=>M.crit.includes(k),tile=([k,n,d])=>`<button class="mt" data-act="mcrit" data-k="${k}" aria-pressed="${on(k)}"><i class="mck" aria-hidden="true"></i><span><b>${n}</b><small>${d}</small></span></button>`;
+ const coups=M.crit.some(k=>["smash","amorti","degage","ace","revers"].includes(k));
+ const det=g=>g===1&&coups?`<div class="mdet"><span>Ces coups comptent</span><div class="seg">${[["all","s'ils gagnent le point"],["nt","seulement non touchés"]].map(([k,n])=>`<button data-act="mtouch" data-k="${k}" aria-pressed="${M.touch===k}">${n}</button>`).join("")}</div></div>`
+  :g===2?(on("frappes")?`<div class="mdet"><span>Gagné en</span><div class="step"><button data-act="mn" data-d="-1" aria-label="Moins">−</button><output>${M.n}</output><button data-act="mn" data-d="1" aria-label="Plus">+</button></div><span>frappe${M.n>1?"s":""} ou moins</span></div>`:"")+(on("perso")?`<div class="mdet"><label for="mperso">Votre critère</label><input class="inp" id="mperso" value="${esc(M.perso)}" placeholder="Par exemple : point construit (déplacer puis conclure)" style="flex:1 1 240px" maxlength="60"></div>`:""):"";
+ return `<div class="msum"><span>Avec la manière</span><b>${esc(manName(M))}</b></div>`+MGR.map(([t,l],g)=>`<div class="mgrp"><h3>${t}</h3><div class="mgrid">${l.map(tile).join("")}</div>${det(g)}</div>`).join("")}
 const manOf=ses=>(ses&&ses.man)||S.set.man;
 function critLbl(k,man){man=man||S.set.man;const nt=man.touch==="nt";if(k==="zone")return "Zone avant ou arrière";if(k==="frappes")return `Point en ${man.n} frappe${man.n>1?"s":""} ou moins`;if(k==="perso")return man.perso||"Critère personnalisé";if(k==="nt")return "Coup non touché";if(k==="ace")return nt?"Service non touché":"Service gagnant";return {smash:"Smash",amorti:"Amorti",degage:"Dégagé au fond",revers:"Coup en revers"}[k]+(nt?" non touché":" gagnant")}
 function critShort(k,man){man=man||S.set.man;return k==="frappes"?`≤ ${man.n} frappes`:k==="perso"?(man.perso||"Perso").slice(0,12):{zone:"Zones",smash:"Smash",amorti:"Amorti",degage:"Dégagé",ace:"Service",revers:"Revers",nt:"Non touché"}[k]}
@@ -425,11 +451,8 @@ R.seance=()=>{const st=S.set,c=cls(),pres=c.students.filter(s=>s.pr).length,mode
  document.getElementById("v-seance").innerHTML=`<div class="grid2"><div>
  <div class="box"><h2>Forme de pratique</h2><div class="opts">${Object.entries(MODES).map(([k,m])=>`<button class="opt" data-act="mode" data-k="${k}" aria-pressed="${mode===k}"><b>${m.n}</b><span>${m.d}</span><span style="display:block;margin-top:4px;font-style:italic">${m.src}</span></button>`).join("")}</div></div>
  <div class="box"><h2>La manière</h2><p class="sm mut" style="margin:0 0 8px">Ce qui fait marquer un point « avec la manière ». Chez N. Mascret, ce sont les zones avant et arrière ; vous pouvez choisir un ou plusieurs autres critères. ${mode==="ms"?"En mort subite, un point de la manière non touché arrête le match, touché il donne un plot (deux plots : fin du match), comme dans la variante smash de Mascret.":"Ces points remplissent la ligne verte de la fiche, les autres la ligne rouge."}</p>
- <div class="row">${MCR.map(k=>`<button class="chip" data-act="mcrit" data-k="${k}" aria-pressed="${st.man.crit.includes(k)}">${esc(k==="perso"?(st.man.perso||"Critère personnalisé"):critLbl(k,st.man))}</button>`).join("")}</div>
- ${st.man.crit.some(k=>["smash","amorti","degage","ace","revers"].includes(k))?`<span class="lbl">Les coups comptent</span><div class="seg">${[["all","S'ils font gagner le point (touchés ou non)"],["nt","Seulement s'ils ne sont pas touchés"]].map(([k,n])=>`<button data-act="mtouch" data-k="${k}" aria-pressed="${st.man.touch===k}">${n}</button>`).join("")}</div>`:""}
- ${st.man.crit.includes("frappes")?`<div class="row" style="margin-top:10px"><span>Point gagné en</span><div class="step"><button data-act="mn" data-d="-1" aria-label="Moins">−</button><output>${st.man.n}</output><button data-act="mn" data-d="1" aria-label="Plus">+</button></div><span>frappe${st.man.n>1?"s":""} de volant ou moins (le service compte comme une frappe)</span></div>`:""}
- ${st.man.crit.includes("perso")?`<div class="row" style="margin-top:10px"><label for="mperso" class="sm" style="font-weight:700">Votre critère</label><input class="inp" id="mperso" value="${esc(st.man.perso)}" placeholder="Par exemple : point construit (déplacer puis conclure)" style="flex:1 1 260px" maxlength="60"></div>`:""}
- ${pureZ(st.man)?"":`<p class="note" style="margin:10px 0 0">Avec la manière : ${esc(manName(st.man))}.${hasZ(st.man)?" Sur la tablette, l'arbitre touche la zone, ou le bouton du coup s'il s'agit d'un coup de la manière.":" Sur la tablette, l'arbitre touche le bouton du coup, ou « Autre point »."}</p>`}
+ ${manPick(st)}
+ ${pureZ(st.man)?"":`<p class="note" style="margin:10px 0 0">${hasZ(st.man)?"Sur la tablette, l'arbitre touche la zone, ou le bouton du coup s'il s'agit d'un coup de la manière.":" Sur la tablette, l'arbitre touche le bouton du coup, ou « Autre point »."}</p>`}
  ${pureZ(st.man)?"":`<div class="row" style="margin-top:8px"><button class="btn gh" data-act="mreset">Revenir aux zones de Mascret</button></div>`}</div>
  ${mode!=="ms"?`<div class="box"><h2>Le contrat</h2>
  <div class="row" style="gap:18px"><div><span class="lbl">Match en</span><div class="step"><button data-act="T" data-d="-1" aria-label="Moins">−</button><output>${T}</output><button data-act="T" data-d="1" aria-label="Plus">+</button></div> <span class="mut">points</span></div>
@@ -456,8 +479,8 @@ R.seance=()=>{const st=S.set,c=cls(),pres=c.students.filter(s=>s.pr).length,mode
  <div class="box"><h2>Le terrain et les zones</h2>${courtSVG({dim:true})}
  <span class="lbl">Taille des zones</span><div class="opts">${ZP.map(([k,n,av,ar])=>`<button class="opt" data-act="zp" data-av="${av}" data-ar="${ar}" aria-pressed="${zg().av===av&&zg().ar===ar}"><b>${n}</b><span>Avant ${fm(av)} · arrière ${fm(ar)}</span></button>`).join("")}</div>
  <div class="row" style="margin-top:10px;gap:14px"><span>Zone avant</span><div class="step"><button data-act="zs" data-k="av" data-d="-25" aria-label="Réduire la zone avant">−</button><output>${fm(zg().av)}</output><button data-act="zs" data-k="av" data-d="25" aria-label="Agrandir la zone avant">+</button></div><span>Zone arrière</span><div class="step"><button data-act="zs" data-k="ar" data-d="-25" aria-label="Réduire la zone arrière">−</button><output>${fm(zg().ar)}</output><button data-act="zs" data-k="ar" data-d="25" aria-label="Agrandir la zone arrière">+</button></div></div>
- <span class="lbl">Couleurs des zones</span><div class="row">${ZCP.map(([n,d,c])=>`<button class="chip" data-act="zcp" data-d="${d}" data-c="${c}" aria-pressed="${zc().d===d&&zc().c===c}"><span class="dot2" style="background:${d}"></span><span class="dot2" style="background:${c}"></span>${n}</button>`).join("")}</div>
- <div class="row" style="margin-top:8px;gap:14px"><label class="row" style="gap:6px">Zones dangereuses <input type="color" id="zcd" value="${zc().d}" aria-label="Couleur des zones dangereuses"></label><label class="row" style="gap:6px">Zone centrale <input type="color" id="zcc" value="${zc().c}" aria-label="Couleur de la zone centrale"></label></div>
+ <span class="lbl">Couleurs des zones</span><div class="zcg">${ZCP.map(([n,d,c])=>{const sub=n.match(/\((.*)\)/);return `<button class="zcb" data-act="zcp" data-d="${d}" data-c="${c}" aria-pressed="${zc().d===d&&zc().c===c}"><span class="zpv" aria-hidden="true"><i style="background:${d}"></i><i style="background:${c}"></i><i style="background:${d}"></i></span><b>${n.replace(/\s*\(.*\)/,"")}</b>${sub?`<small>${sub[1].replace(/^./,x=>x.toUpperCase())}</small>`:""}</button>`}).join("")}</div>
+ <div class="zcu"><span>Personnaliser${ZCP.some(([,d,c])=>zc().d===d&&zc().c===c)?"":" (couleurs personnelles en cours)"}</span><label class="cpk"><input type="color" id="zcd" value="${zc().d}" aria-label="Couleur des zones dangereuses">Zones dangereuses</label><label class="cpk"><input type="color" id="zcc" value="${zc().c}" aria-label="Couleur de la zone centrale">Zone centrale</label></div>
  <p class="sm mut" style="margin:8px 0 0">N. Mascret conseille de garder la taille des zones fixe pendant un premier cycle et de faire évoluer le contrat ; on rétrécit les zones dans un cycle suivant pour gagner en précision.</p></div>
  ${mode!=="ms"?`<div class="box"><h2>Options de la fiche</h2> <div class="tg" style="border-top:0"><button class="sw" data-act="tog" data-k="split" aria-pressed="${st.split}" aria-label="Distinguer avant et arrière"></button><div><b>${pureZ(st.man)?"Distinguer zone avant et zone arrière":"Détailler la manière (une colonne par coup)"}</b><div class="sm mut">${pureZ(st.man)?"Sur la fiche papier (cercle ou croix) et dans la saisie. Sur tablette, l'arbitre touche toujours la zone exacte.":"Sur la fiche papier, une ligne par coup ; dans la saisie, une colonne par coup."}</div></div></div>
  <div class="tg"><button class="sw" data-act="tog" data-k="pause" aria-pressed="${st.pause}" aria-label="Pause à 8 points"></button><div><b>Pause à 8 points</b><div class="sm mut">Dès qu'un joueur atteint 8 points, les joueurs vont voir la fiche pour savoir où ils en sont.</div></div></div>
