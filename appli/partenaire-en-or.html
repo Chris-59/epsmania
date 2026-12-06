@@ -173,6 +173,14 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .niveau-btn.n3{background:var(--n3);border-color:var(--n3)}
 .niveau-btn:hover:not(:disabled){transform:scale(1.15)}
 .niveau-btn:disabled{opacity:.3;cursor:not-allowed}
+.niveau-btn.sc{width:auto;min-width:36px;padding:0 .45rem;border-radius:16px;font-size:.85rem}
+.niveau-btn.nd{background:var(--row-hover);border-color:var(--bleu);color:var(--noir)}
+.niveau-btn.n0.sc{font-size:1rem}
+#pop-score{padding:0 1rem .6rem}
+#pop-score label{display:block;font-size:.78rem;font-weight:700;color:var(--gris);margin-bottom:.3rem}
+#pop-score .stp{display:flex;gap:.4rem}
+#pop-score .stp button{width:46px;min-height:46px;border:0;border-radius:9px;background:var(--sunk);color:var(--noir);font-size:1.4rem;font-weight:700;cursor:pointer}
+#pop-score .stp input{flex:1;min-width:0;text-align:center;font-size:1.3rem;font-weight:800;border:2px solid var(--bleu);border-radius:9px;background:var(--blanc);color:var(--noir);min-height:46px}
 .niveau-btn.n0.nx{border-color:var(--or);box-shadow:0 0 0 2px rgba(233,180,17,.35)}
 .legende .niveau-btn{width:22px;height:22px;font-size:.7rem;cursor:default}
 .legende .niveau-btn:hover{transform:none}
@@ -313,7 +321,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 6 décembre 2026, 21 h 04 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 6 décembre 2026, 21 h 53 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -386,21 +394,31 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
         <div class="fields">
           <div class="field"><label for="cfg-sport">Activité</label>
             <select id="cfg-sport"><option value="tt">Tennis de table</option><option value="bad">Badminton</option><option value="autre">Autre activité…</option></select></div>
-          <div class="field"><label for="cfg-nbniv">Nombre de niveaux</label><select id="cfg-nbniv"><option value="1">1 niveau</option><option value="2">2 niveaux</option><option value="3">3 niveaux</option></select></div>
+          <div class="field"><label for="cfg-saisie">Saisie des résultats</label><select id="cfg-saisie"><option value="niveaux">Niveaux : je valide le niveau 1, 2 ou 3 réussi</option><option value="brut">Score brut : je note un nombre (échanges…)</option></select></div>
+          <div class="field" id="nbniv-box"><label for="cfg-nbniv">Nombre de niveaux</label><select id="cfg-nbniv"><option value="1">1 niveau</option><option value="2">2 niveaux</option><option value="3">3 niveaux</option></select></div>
           <div class="field"><label for="cfg-rejouer">Rejouer avec le même partenaire</label><select id="cfg-rejouer"><option value="niveau">Non : une seule fois par niveau</option><option value="jamais">Non : une seule fois, quel que soit le niveau</option><option value="oui">Oui : autorisé</option></select></div>
           <div class="field"><label for="cfg-recip">Réciprocité</label><select id="cfg-recip"><option value="oui">Oui : le partenaire est noté automatiquement aussi</option><option value="non">Non : je note chaque élève séparément</option></select></div>
           <div class="field" id="sport-nom-box" hidden><label for="cfg-sport-nom">Nom de l'activité</label><input type="text" id="cfg-sport-nom" maxlength="40" placeholder="ex. Volley-ball"></div>
           <div class="field"><label for="cfg-nbgrp">Groupes dans la classe</label><select id="cfg-nbgrp"><option value="1">Aucun : tout le monde peut jouer ensemble</option><option value="2">2 groupes</option><option value="3">3 groupes</option><option value="4">4 groupes</option></select></div>
           <div class="field" id="grpmode-box" hidden><label for="cfg-grpmode">Partenaires autorisés</label><select id="cfg-grpmode"><option value="autre">Uniquement un élève d'un autre groupe</option><option value="meme">Uniquement un élève du même groupe</option></select></div>
         </div>
-        <p class="note" style="margin:.9rem 0 .6rem">Définissez les niveaux (1 à 3) : nom, points et critère de réussite. Vous pouvez les modifier à tout moment, les points se recalculent sur les résultats déjà saisis.</p>
+        <div class="fields" id="brut-box" hidden style="margin-top:.9rem">
+          <div class="field"><label for="cfg-unite">Ce qui est compté</label><input type="text" id="cfg-unite" maxlength="20" placeholder="ex. échanges"></div>
+          <div class="field"><label for="cfg-calcul">Calcul du score final de l'élève</label><select id="cfg-calcul"><option value="somme">Somme de tous ses défis</option><option value="meilleur">Meilleur défi</option><option value="moyenne">Moyenne de ses défis</option><option value="topn">Somme de ses N meilleurs défis</option></select></div>
+          <div class="field" id="topn-box"><label for="cfg-topn">N (meilleurs défis retenus)</label><input type="number" id="cfg-topn" min="1" max="40" value="5"></div>
+          <div class="field"><label for="cfg-ref20">Valeur qui vaut 20/20 (facultatif)</label><input type="number" id="cfg-ref20" min="0" step="any" placeholder="vide : pas de note sur 20"></div>
+          <div class="field"><label for="cfg-seuils">Déduire un niveau 1-2-3 du score</label><select id="cfg-seuils"><option value="non">Non : seulement le score</option><option value="oui">Oui : avec des seuils que je fixe</option></select></div>
+        </div>
+        <div id="niv-wrap">
+        <p class="note" id="niv-note" style="margin:.9rem 0 .6rem">Définissez les niveaux (1 à 3) : nom, points et critère de réussite. Vous pouvez les modifier à tout moment, les points se recalculent sur les résultats déjà saisis.</p>
         <div id="niv-edit">
-          <div class="niv-row" id="niv-row-1"><span class="niv-dot d1">1</span><div class="field"><label for="niv-nom-1">Nom</label><input type="text" id="niv-nom-1" maxlength="24"></div><div class="field"><label for="niv-pts-1">Points</label><input type="number" id="niv-pts-1" min="0" max="20" step="0.5"></div><div class="field niv-desc"><label for="niv-desc-1">Critère de réussite</label><input type="text" id="niv-desc-1" maxlength="80" placeholder="ex. 3 échanges"></div></div>
-          <div class="niv-row" id="niv-row-2"><span class="niv-dot d2">2</span><div class="field"><label for="niv-nom-2">Nom</label><input type="text" id="niv-nom-2" maxlength="24"></div><div class="field"><label for="niv-pts-2">Points</label><input type="number" id="niv-pts-2" min="0" max="20" step="0.5"></div><div class="field niv-desc"><label for="niv-desc-2">Critère de réussite</label><input type="text" id="niv-desc-2" maxlength="80" placeholder="ex. 5 échanges"></div></div>
-          <div class="niv-row" id="niv-row-3"><span class="niv-dot d3">3</span><div class="field"><label for="niv-nom-3">Nom</label><input type="text" id="niv-nom-3" maxlength="24"></div><div class="field"><label for="niv-pts-3">Points</label><input type="number" id="niv-pts-3" min="0" max="20" step="0.5"></div><div class="field niv-desc"><label for="niv-desc-3">Critère de réussite</label><input type="text" id="niv-desc-3" maxlength="80" placeholder="ex. alternance coup droit et revers"></div></div>
+          <div class="niv-row" id="niv-row-1"><span class="niv-dot d1">1</span><div class="field"><label for="niv-nom-1">Nom</label><input type="text" id="niv-nom-1" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-1">Points</label><input type="number" id="niv-pts-1" min="0" max="20" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-1">Seuil (≥)</label><input type="number" id="niv-seuil-1" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-1">Critère de réussite</label><input type="text" id="niv-desc-1" maxlength="80" placeholder="ex. 3 échanges"></div></div>
+          <div class="niv-row" id="niv-row-2"><span class="niv-dot d2">2</span><div class="field"><label for="niv-nom-2">Nom</label><input type="text" id="niv-nom-2" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-2">Points</label><input type="number" id="niv-pts-2" min="0" max="20" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-2">Seuil (≥)</label><input type="number" id="niv-seuil-2" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-2">Critère de réussite</label><input type="text" id="niv-desc-2" maxlength="80" placeholder="ex. 5 échanges"></div></div>
+          <div class="niv-row" id="niv-row-3"><span class="niv-dot d3">3</span><div class="field"><label for="niv-nom-3">Nom</label><input type="text" id="niv-nom-3" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-3">Points</label><input type="number" id="niv-pts-3" min="0" max="20" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-3">Seuil (≥)</label><input type="number" id="niv-seuil-3" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-3">Critère de réussite</label><input type="text" id="niv-desc-3" maxlength="80" placeholder="ex. alternance coup droit et revers"></div></div>
+        </div>
         </div>
         <div class="field"><label for="cfg-regle">Règle de rotation ou consigne (facultatif)</label><input type="text" id="cfg-regle" maxlength="160" placeholder="ex. 3 essais par duo, puis changement de partenaire"></div>
-        <div class="btn-row"><button class="btn btn-ghost btn-sm" id="btn-niv-defaut" type="button">↺ Rétablir les niveaux proposés pour cette activité</button></div>
+        <div class="btn-row" id="niv-defaut-row"><button class="btn btn-ghost btn-sm" id="btn-niv-defaut" type="button">↺ Rétablir les niveaux proposés pour cette activité</button></div>
       </div>
 
       <div class="btn-row" style="margin-top:0">
@@ -445,15 +463,16 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
     <div class="stats-grid" id="kpi-grid"></div>
     <div class="synth-grid">
       <div class="card">
-        <div class="card-title">🏆 Classement par points</div>
+        <div class="card-title" id="rank-title">🏆 Classement par points</div>
         <div class="classement-list" id="classement-list"></div>
       </div>
       <div class="card">
-        <div class="card-title">📈 Répartition des niveaux</div>
+        <div class="card-title" id="rep-title">📈 Répartition des niveaux</div>
         <div class="niveau-repartition" id="niv-repartition" style="margin-bottom:1rem"></div>
         <div class="chart-wrap"><canvas id="chart-niv" aria-label="Points des dix premiers élèves"></canvas></div>
       </div>
     </div>
+    <div class="card" id="duos-card" style="margin-top:1.25rem" hidden><div class="card-title">🤝 Meilleurs duos</div><div id="duos-list"></div></div>
     <div class="card" style="margin-top:1.25rem">
       <div class="card-title">📋 Détail par élève</div>
       <div class="obs-table-wrapper"><table class="heat-table" id="heat-table"></table></div>
@@ -500,7 +519,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 
 </main>
 
-<div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-clear">Effacer</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
+<div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-score" hidden><label for="pop-val" id="pop-val-l"></label><div class="stp"><button type="button" id="pop-minus" aria-label="Moins un">−</button><input type="number" id="pop-val" inputmode="decimal" min="0" step="any"><button type="button" id="pop-plus" aria-label="Plus un">+</button></div></div><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-clear">Effacer</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -518,10 +537,12 @@ const PRESETS = {
   autre: { nom: "", emo: "🎯", regle: "",
     niveaux: [{ nom: "N1", pts: 1, desc: "" }, { nom: "N2", pts: 2, desc: "" }, { nom: "N3", pts: 3, desc: "" }] }
 };
+const SEUILS = { tt: [3, 5, 8], bad: [5, 10, 15], autre: [1, 2, 3] };
+Object.keys(PRESETS).forEach(k => PRESETS[k].niveaux.forEach((n, i) => { n.seuil = SEUILS[k][i]; }));
 const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
-  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {},
+  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {}, saisie: "niveaux", unite: "échanges", calcul: "somme", topN: 5, ref20: 0, seuilsOn: false, raw: {},
     eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
@@ -535,10 +556,11 @@ const clampDefis = v => Math.max(1, Math.min(40, parseInt(v, 10) || 14));
 function normNiveaux(arr, fb) {
   return [0, 1, 2].map(i => {
     const x = (Array.isArray(arr) && arr[i] && typeof arr[i] === "object") ? arr[i] : {};
-    const p = parseFloat(x.pts);
+    const p = parseFloat(x.pts), sv = parseFloat(x.seuil);
     return { nom: String(x.nom == null ? fb[i].nom : x.nom).trim().slice(0, 24) || "N" + (i + 1),
              pts: isFinite(p) ? Math.max(0, Math.min(20, Math.round(p * 100) / 100)) : fb[i].pts,
-             desc: String(x.desc == null ? fb[i].desc : x.desc).slice(0, 80) };
+             desc: String(x.desc == null ? fb[i].desc : x.desc).slice(0, 80),
+             seuil: isFinite(sv) ? Math.max(0, Math.round(sv * 100) / 100) : (fb[i].seuil || 0) };
   });
 }
 function readSetup(d, into) { // activité, niveaux, règle : lus dans l'état enregistré ou dans une sauvegarde
@@ -550,6 +572,12 @@ function readSetup(d, into) { // activité, niveaux, règle : lus dans l'état e
   into.reciproque = d.reciproque !== false;
   into.nbGrp = Math.max(1, Math.min(4, parseInt(d.nbGrp, 10) || 1));
   into.grpMode = d.grpMode === "meme" ? "meme" : "autre";
+  into.saisie = d.saisie === "brut" ? "brut" : "niveaux";
+  into.unite = String(d.unite == null ? "échanges" : d.unite).trim().slice(0, 20) || "échanges";
+  into.calcul = ["somme", "meilleur", "moyenne", "topn"].includes(d.calcul) ? d.calcul : "somme";
+  into.topN = Math.max(1, Math.min(40, parseInt(d.topN, 10) || 5));
+  into.ref20 = Math.max(0, Math.min(100000, parseFloat(d.ref20) || 0));
+  into.seuilsOn = d.seuilsOn === true;
   into.rejouer = (d.rejouer === true || d.rejouer === "oui") ? "oui" : d.rejouer === "jamais" ? "jamais" : "niveau";
   into.regle = typeof d.regle === "string" ? d.regle.slice(0, 160) : PRESETS[sp].regle;
 }
@@ -564,6 +592,7 @@ function load() {
       state.scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
       state.partners = (d.partners && typeof d.partners === "object") ? d.partners : {};
       state.grp = (d.grp && typeof d.grp === "object") ? d.grp : {};
+      state.raw = (d.raw && typeof d.raw === "object") ? d.raw : {};
       readSetup(d, state);
     }
   } catch (e) {}
@@ -572,6 +601,23 @@ const hasResults = () => Object.values(state.scores).some(a => Array.isArray(a) 
 const plural = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
 const fmtN = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2)).replace(".", ",");
 const ptsTxt = p => fmtN(p) + " pt" + (p >= 2 ? "s" : "");
+/* score brut : le nombre saisi (échanges…) est l'information ; le niveau n'en est déduit que si des seuils sont définis */
+const BRUT = () => state.saisie === "brut";
+const rawOf = (nom, d) => (state.raw[nom] || [])[d];
+const lvlRaw = v => { if (!state.seuilsOn || v == null) return 0; let k = 0; LV().forEach(l => { if (v >= state.niveaux[l - 1].seuil) k = l; }); return k; };
+function calcFinal(vals) {
+  if (!vals.length) return 0;
+  let r;
+  if (state.calcul === "meilleur") r = Math.max(...vals);
+  else if (state.calcul === "moyenne") r = sum(vals) / vals.length;
+  else if (state.calcul === "topn") r = sum(vals.slice().sort((a, b) => b - a).slice(0, state.topN));
+  else r = sum(vals);
+  if (state.ref20 > 0) r = r / state.ref20 * 20;
+  return Math.round(r * 100) / 100;
+}
+const scoreUnit = () => !BRUT() ? "pts" : state.ref20 > 0 ? "/ 20" : state.unite;
+const scoreHead = () => !BRUT() ? "Pts" : state.ref20 > 0 ? "/20" : "Score";
+const calculTxt = () => ({ somme: "somme de tous les défis", meilleur: "meilleur défi", moyenne: "moyenne des défis", topn: "somme des " + state.topN + " meilleurs défis" }[state.calcul]) + (state.ref20 > 0 ? ", ramenée sur 20 (" + fmtN(state.ref20) + " " + state.unite + " = 20/20)" : "");
 /* groupes : A à D, avec règle « autre groupe » ou « même groupe » */
 const GL = "ABCD";
 const grpOf = nom => Math.max(0, Math.min(state.nbGrp - 1, parseInt(state.grp[nom], 10) || 0));
@@ -662,10 +708,23 @@ function fillSetup() {
   $("#cfg-sport").value = state.sport;
   $("#sport-nom-box").hidden = state.sport !== "autre";
   $("#cfg-sport-nom").value = state.sport === "autre" ? state.sportNom : "";
-  state.niveaux.forEach((n, i) => { $("#niv-nom-" + (i + 1)).value = n.nom; $("#niv-pts-" + (i + 1)).value = n.pts; $("#niv-desc-" + (i + 1)).value = n.desc; });
+  state.niveaux.forEach((n, i) => { $("#niv-seuil-" + (i + 1)).value = n.seuil; $("#niv-nom-" + (i + 1)).value = n.nom; $("#niv-pts-" + (i + 1)).value = n.pts; $("#niv-desc-" + (i + 1)).value = n.desc; });
   $("#cfg-regle").value = state.regle;
   $("#cfg-nbniv").value = state.nbNiv;
-  $("#cfg-rejouer").value = state.rejouer;
+  const br = BRUT(), lvVis = !br || state.seuilsOn;
+  $("#cfg-saisie").value = state.saisie;
+  $("#brut-box").hidden = !br;
+  $("#cfg-unite").value = state.unite; $("#cfg-calcul").value = state.calcul; $("#cfg-topn").value = state.topN;
+  $("#topn-box").hidden = state.calcul !== "topn";
+  $("#cfg-ref20").value = state.ref20 > 0 ? state.ref20 : "";
+  $("#cfg-seuils").value = state.seuilsOn ? "oui" : "non";
+  $("#niv-wrap").hidden = !lvVis; $("#nbniv-box").hidden = !lvVis; $("#niv-defaut-row").hidden = !lvVis;
+  document.querySelectorAll(".f-pts").forEach(e => { e.hidden = br; });
+  document.querySelectorAll(".f-seuil").forEach(e => { e.hidden = !br; });
+  $("#niv-note").textContent = br ? "Définissez les niveaux (1 à 3) : nom, seuil du score à atteindre (≥) et libellé. Le niveau est déduit automatiquement du score saisi." : "Définissez les niveaux (1 à 3) : nom, points et critère de réussite. Vous pouvez les modifier à tout moment, les points se recalculent sur les résultats déjà saisis.";
+  $("#cfg-rejouer").options[0].textContent = br ? "Non : une seule fois" : "Non : une seule fois par niveau";
+  $("#cfg-rejouer").options[1].hidden = br;
+  $("#cfg-rejouer").value = (br && state.rejouer === "jamais") ? "niveau" : state.rejouer;
   $("#cfg-recip").value = state.reciproque ? "oui" : "non";
   $("#cfg-nbgrp").value = state.nbGrp;
   $("#cfg-grpmode").value = state.grpMode;
@@ -674,7 +733,7 @@ function fillSetup() {
   [1, 2, 3].forEach(k => $("#niv-row-" + k).hidden = k > state.nbNiv);
   applySport();
 }
-const sameNiv = (a, b) => a.every((n, i) => n.nom === b[i].nom && n.pts === b[i].pts && n.desc === b[i].desc);
+const sameNiv = (a, b) => a.every((n, i) => n.nom === b[i].nom && n.pts === b[i].pts && n.desc === b[i].desc && n.seuil === b[i].seuil);
 $("#cfg-sport").addEventListener("change", e => {
   const k = e.target.value, cur = PRESETS[state.sport];
   if (k === "autre") {
@@ -696,6 +755,21 @@ $("#cfg-nbniv").addEventListener("change", e => {
   save(); fillSetup();
 });
 $("#cfg-rejouer").addEventListener("change", e => { state.rejouer = e.target.value; save(); });
+$("#cfg-saisie").addEventListener("change", e => {
+  const v = e.target.value;
+  if (hasResults() && !confirm("Le score brut et les niveaux ne se convertissent pas : les résultats déjà saisis seront effacés. Continuer ?")) { e.target.value = state.saisie; return; }
+  if (hasResults()) { state.scores = {}; state.partners = {}; state.raw = {}; }
+  state.saisie = v; save(); fillSetup();
+});
+$("#cfg-unite").addEventListener("input", e => { state.unite = e.target.value.trim().slice(0, 20) || "échanges"; save(); });
+$("#cfg-calcul").addEventListener("change", e => { state.calcul = e.target.value; save(); fillSetup(); });
+const readTopN = e => { state.topN = Math.max(1, Math.min(40, parseInt(e.target.value, 10) || 5)); save(); };
+$("#cfg-topn").addEventListener("input", readTopN);
+$("#cfg-topn").addEventListener("change", e => { readTopN(e); e.target.value = state.topN; });
+const readRef20 = e => { state.ref20 = Math.max(0, parseFloat(String(e.target.value).replace(",", ".")) || 0); save(); };
+$("#cfg-ref20").addEventListener("input", readRef20);
+$("#cfg-ref20").addEventListener("change", e => { readRef20(e); e.target.value = state.ref20 > 0 ? state.ref20 : ""; });
+$("#cfg-seuils").addEventListener("change", e => { state.seuilsOn = e.target.value === "oui"; save(); fillSetup(); });
 $("#cfg-recip").addEventListener("change", e => { state.reciproque = e.target.value === "oui"; save(); });
 $("#cfg-grpmode").addEventListener("change", e => { state.grpMode = e.target.value; save(); renderEleveList(); });
 $("#cfg-nbgrp").addEventListener("change", e => {
@@ -712,14 +786,15 @@ function readNiveaux() {
   state.niveaux = state.niveaux.map((old, i) => {
     const nom = $("#niv-nom-" + (i + 1)).value.trim().slice(0, 24) || "N" + (i + 1);
     const p = parseFloat(String($("#niv-pts-" + (i + 1)).value).replace(",", "."));
-    return { nom, pts: isFinite(p) ? Math.max(0, Math.min(20, Math.round(p * 100) / 100)) : old.pts, desc: $("#niv-desc-" + (i + 1)).value.slice(0, 80) };
+    const sv = parseFloat(String($("#niv-seuil-" + (i + 1)).value).replace(",", "."));
+    return { nom, pts: isFinite(p) ? Math.max(0, Math.min(20, Math.round(p * 100) / 100)) : old.pts, desc: $("#niv-desc-" + (i + 1)).value.slice(0, 80), seuil: isFinite(sv) ? Math.max(0, Math.round(sv * 100) / 100) : old.seuil };
   });
   state.regle = $("#cfg-regle").value.slice(0, 160);
   save();
 }
-["nom", "pts", "desc"].forEach(k => [1, 2, 3].forEach(i => $("#niv-" + k + "-" + i).addEventListener("input", readNiveaux)));
+["nom", "pts", "desc", "seuil"].forEach(k => [1, 2, 3].forEach(i => $("#niv-" + k + "-" + i).addEventListener("input", readNiveaux)));
 $("#cfg-regle").addEventListener("input", readNiveaux);
-[1, 2, 3].forEach(i => ["nom", "pts"].forEach(k => $("#niv-" + k + "-" + i).addEventListener("blur", () => { $("#niv-nom-" + i).value = state.niveaux[i - 1].nom; $("#niv-pts-" + i).value = state.niveaux[i - 1].pts; })));
+[1, 2, 3].forEach(i => ["nom", "pts", "seuil"].forEach(k => $("#niv-" + k + "-" + i).addEventListener("blur", () => { $("#niv-nom-" + i).value = state.niveaux[i - 1].nom; $("#niv-pts-" + i).value = state.niveaux[i - 1].pts; $("#niv-seuil-" + i).value = state.niveaux[i - 1].seuil; })));
 $("#btn-niv-defaut").addEventListener("click", () => {
   state.niveaux = clone(PRESETS[state.sport].niveaux); state.regle = PRESETS[state.sport].regle; save(); fillSetup(); toast("Niveaux proposés rétablis");
 });
@@ -747,6 +822,7 @@ $("#eleve-list").addEventListener("change", e => {
   state.eleves[i] = nv;
   if (state.scores[old] && !state.scores[nv]) { state.scores[nv] = state.scores[old]; delete state.scores[old]; }
   if (state.partners[old]) { state.partners[nv] = state.partners[old]; delete state.partners[old]; }
+  if (state.raw[old]) { state.raw[nv] = state.raw[old]; delete state.raw[old]; }
   if (old in state.grp) { state.grp[nv] = state.grp[old]; delete state.grp[old]; }
   Object.values(state.partners).forEach(a => a.forEach((x, k) => { if (x === old) a[k] = nv; }));
   save();
@@ -757,7 +833,7 @@ $("#eleve-list").addEventListener("click", e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
   const i = +b.dataset.del, nom = state.eleves[i];
   if (state.scores[nom] && state.scores[nom].some(v => v > 0) && !confirm(nom + " a déjà des résultats. Le retirer quand même ?")) return;
-  state.eleves.splice(i, 1); delete state.scores[nom]; delete state.partners[nom]; delete state.grp[nom];
+  state.eleves.splice(i, 1); delete state.scores[nom]; delete state.partners[nom]; delete state.raw[nom]; delete state.grp[nom];
   Object.values(state.partners).forEach(a => a.forEach((x, k) => { if (x === nom) a[k] = ""; }));
   save(); renderEleveList();
 });
@@ -771,12 +847,12 @@ $("#btn-add").addEventListener("click", () => {
 $("#btn-exemple").addEventListener("click", () => {
   if (state.eleves.length && !confirm("Remplacer la liste actuelle par 15 élèves fictifs ?")) return;
   state.eleves = ["Alice", "Baptiste", "Camille", "David", "Emma", "Florian", "Gaëlle", "Hugo", "Inès", "Jules", "Karim", "Léa", "Mathieu", "Nina", "Oscar"];
-  state.scores = {}; state.partners = {}; state.grp = {}; save(); renderEleveList(); toast("15 élèves fictifs chargés");
+  state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; save(); renderEleveList(); toast("15 élèves fictifs chargés");
 });
 $("#btn-vider").addEventListener("click", () => {
   if (!state.eleves.length) return;
   if (!confirm("Vider la liste des élèves" + (hasResults() ? " et effacer les résultats saisis" : "") + " ?")) return;
-  state.eleves = []; state.scores = {}; state.partners = {}; state.grp = {}; save(); renderEleveList(); toast("Liste vidée");
+  state.eleves = []; state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; save(); renderEleveList(); toast("Liste vidée");
 });
 $("#btn-modele").addEventListener("click", () => {
   download("Modele liste eleves Partenaire en Or.csv", "Nom;Prénom;Classe\r\nMARTIN;Léa;3e B\r\nDURAND;Hugo;3e B\r\nBENALI;Inès;3e B\r\n", "text/csv;charset=utf-8");
@@ -812,6 +888,14 @@ function fitScores() {
     pk[nom] = a;
   });
   state.partners = pk;
+  const rk = {};
+  state.eleves.forEach(nom => {
+    const a = Array.isArray(state.raw[nom]) ? state.raw[nom].slice(0, n).map(v => (v === null || v === "" || !isFinite(+v) || +v < 0) ? null : +v) : [];
+    while (a.length < n) a.push(null);
+    rk[nom] = a;
+    if (BRUT()) state.scores[nom] = state.scores[nom].map((v, d) => a[d] != null ? 1 : 0);
+  });
+  state.raw = rk;
   assignNew();
   state.eleves.forEach(compact);
 }
@@ -821,7 +905,7 @@ $("#btn-start").addEventListener("click", () => {
   if (!state.eleves.length) { toast("Ajoutez ou importez au moins un élève.", true); return; }
   if (hasResults()) {
     const effacer = confirm("Des résultats sont déjà saisis.\n\nOK : les effacer et démarrer une nouvelle séance.\nAnnuler : garder les résultats et reprendre la séance.");
-    if (effacer) { state.scores = {}; state.partners = {}; }
+    if (effacer) { state.scores = {}; state.partners = {}; state.raw = {}; }
   }
   const avant = hasResults();
   fitScores(); save();
@@ -1068,7 +1152,7 @@ $("#imp-cancel").addEventListener("click", closeImport);
 $("#imp-ok").addEventListener("click", () => {
   const res = computeImport(); if (!res || !res.names.length) return;
   if (res.mode === "remplacer" && hasResults() && !confirm("Remplacer la liste efface les résultats déjà saisis. Continuer ?")) return;
-  if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; state.partners = {}; state.grp = {}; }
+  if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; }
   else state.eleves = state.eleves.concat(res.names).slice(0, MAX_ELEVES);
   const filtre = !$("#imp-classe-box").hidden ? $("#imp-classe").value : "";
   const cl = filtre || (res.classes.length === 1 ? res.classes[0] : "");
@@ -1078,11 +1162,20 @@ $("#imp-ok").addEventListener("click", () => {
 });
 
 /* ================= SAISIE ================= */
-const HINT = "Toucher une pastille ouvre la liste des partenaires (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert.";
+function hint() {
+  return BRUT() ? "Toucher une case ouvre la fenêtre : entrez le score du duo, puis choisissez le partenaire (les partenaires déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre."
+    : "Toucher une pastille ouvre la liste des partenaires (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert.";
+}
 function renderLegende() {
-  $("#legende").innerHTML = '<span><span class="niveau-btn n0">–</span> Non réalisé</span>' +
-    state.niveaux.slice(0, NB()).map((n, i) => `<span><span class="niveau-btn n${i + 1}">${i + 1}</span> ${esc(n.nom)} · ${esc(ptsTxt(n.pts))}${n.desc ? " · " + esc(n.desc) : ""}</span>`).join("") +
-    `<span>· ${HINT}</span>` + (state.regle ? `<span>· ${esc(state.regle)}</span>` : "");
+  let h;
+  if (BRUT()) {
+    h = '<span><span class="niveau-btn n0">+</span> Case à remplir</span>' + `<span>Score en ${esc(state.unite)} · ${esc(calculTxt())}</span>` +
+      (state.seuilsOn ? state.niveaux.slice(0, NB()).map((n, i) => `<span><span class="niveau-btn n${i + 1}">${i + 1}</span> ${esc(n.nom)} · à partir de ${esc(fmtN(n.seuil))}${n.desc ? " · " + esc(n.desc) : ""}</span>`).join("") : "");
+  } else {
+    h = '<span><span class="niveau-btn n0">–</span> Non réalisé</span>' +
+      state.niveaux.slice(0, NB()).map((n, i) => `<span><span class="niveau-btn n${i + 1}">${i + 1}</span> ${esc(n.nom)} · ${esc(ptsTxt(n.pts))}${n.desc ? " · " + esc(n.desc) : ""}</span>`).join("");
+  }
+  $("#legende").innerHTML = h + `<span>· ${hint()}</span>` + (state.regle ? `<span>· ${esc(state.regle)}</span>` : "");
 }
 function renderSaisie() {
   const tb = $("#obs-tbody"), th = $("#obs-thead");
@@ -1099,18 +1192,22 @@ function renderSaisie() {
   const n = state.nbDefis;
   let head = "<tr><th>Élève</th>";
   for (let d = 0; d < n; d++) head += `<th class="th-defi">D${d + 1}</th>`;
-  head += '<th class="th-total">Pts</th><th class="th-total">Défis</th></tr>';
+  head += `<th class="th-total">${scoreHead()}</th><th class="th-total">Défis</th></tr>`;
   th.innerHTML = head;
   tb.innerHTML = state.eleves.map((nom, i) => rowHTML(nom, i)).join("");
 }
 function cellHTML(v, i, d, ff) {
   const lock = v === 0 && d > ff, nx = v === 0 && d === ff;
   const p = v > 0 ? (state.partners[state.eleves[i]] || [])[d] : "";
+  if (BRUT()) {
+    const r = rawOf(state.eleves[i], d), lv = v > 0 ? lvlRaw(r) : 0;
+    return `<div class="defi-cell"><button class="niveau-btn sc ${v > 0 ? (lv ? "n" + lv : "nd") : "n0"}${v > 0 && p ? " wp" : ""}${nx ? " nx" : ""}"${lock ? " disabled" : ""} data-i="${i}" data-d="${d}" data-n="1" title="Défi ${d + 1}${v > 0 ? " · " + fmtN(r) + " " + esc(state.unite) + (p ? " · avec " + esc(p) : "") : " · score à saisir"}">${v > 0 ? fmtN(r) : "+"}</button></div>`;
+  }
   return `<div class="defi-cell">${LV().map(k => `<button class="niveau-btn ${v === k ? "n" + k : "n0"}${v === k && p ? " wp" : ""}${nx ? " nx" : ""}"${lock ? " disabled" : ""} data-i="${i}" data-d="${d}" data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}${v === k && p ? " · avec " + esc(p) : ""}">${LABELS[k]}</button>`).join("")}</div>`;
 }
 function rowHTML(nom, i) {
   const sc = state.scores[nom], n = state.nbDefis;
-  const pts = sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length, ff = sc.findIndex(v => !v);
+  const pts = BRUT() ? calcFinal(sc.map((v, d) => v > 0 ? rawOf(nom, d) : null).filter(x => x != null)) : sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length, ff = sc.findIndex(v => !v);
   let h = `<tr data-row="${i}"><td>${badge(nom)}${esc(nom)}</td>`;
   for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d, ff < 0 ? n : ff)}</td>`;
   return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
@@ -1121,13 +1218,16 @@ function openPartnerPop(b) {
   const i = +b.dataset.i, d = +b.dataset.d, k = +b.dataset.n, nom = state.eleves[i];
   if (!state.scores[nom]) return;
   popCtx = { i, d, k };
+  const AN = BRUT() ? "" : " à ce niveau";
   const sc = state.scores[nom], pa = state.partners[nom], cur = state.scores[nom][d] === k ? pa[d] : "";
   const used = new Set(sc.map((x, j) => (j !== d && (state.rejouer === "jamais" ? x > 0 : x === k) && pa[j]) ? pa[j] : null).filter(Boolean));
-  $("#pop-t").textContent = nom + " · défi " + (d + 1) + " · " + state.niveaux[k - 1].nom + " : avec qui ?";
+  $("#pop-t").textContent = nom + " · défi " + (d + 1) + (BRUT() ? " : score et partenaire" : " · " + state.niveaux[k - 1].nom + " : avec qui ?");
+  $("#pop-score").hidden = !BRUT();
+  if (BRUT()) { $("#pop-val-l").textContent = "Score du duo (" + state.unite + ")"; const r0 = rawOf(nom, d); $("#pop-val").value = state.scores[nom][d] > 0 && r0 != null ? r0 : ""; setTimeout(() => $("#pop-val").focus(), 60); }
   const elig = state.eleves.filter(e => canPlay(nom, e));
   const dispo = elig.filter(e => state.rejouer === "oui" || !used.has(e));
-  $("#pop-list").innerHTML = dispo.length ? dispo.map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${badge(e)}${esc(e)}${state.rejouer === "oui" && used.has(e) ? " <small>✓ déjà joué à ce niveau</small>" : ""}</button>`).join("") : `<p class="note" style="padding:.5rem">${elig.length ? "Cet élève a déjà joué avec tous les partenaires possibles" + (state.rejouer === "jamais" ? "" : " à ce niveau") : "Aucun partenaire possible : " + (state.grpMode === "autre" ? "personne dans un autre groupe." : "personne d'autre dans son groupe.")}</p>`;
-  $("#pop-t").textContent += " (" + plural(dispo.length, "partenaire possible", "partenaires possibles") + (state.nbGrp > 1 ? (state.grpMode === "autre" ? ", d'un autre groupe" : ", du même groupe") : "") + (state.rejouer === "oui" ? "" : state.rejouer === "jamais" ? ", jamais rencontrés" : " à ce niveau") + ")";
+  $("#pop-list").innerHTML = dispo.length ? dispo.map(e => `<button type="button" data-p="${esc(e)}"${e === cur ? ' class="cur"' : ""}>${badge(e)}${esc(e)}${state.rejouer === "oui" && used.has(e) ? " <small>✓ déjà joué${AN}</small>" : ""}</button>`).join("") : `<p class="note" style="padding:.5rem">${elig.length ? "Cet élève a déjà joué avec tous les partenaires possibles" + (state.rejouer === "jamais" ? "" : AN) : "Aucun partenaire possible : " + (state.grpMode === "autre" ? "personne dans un autre groupe." : "personne d'autre dans son groupe.")}</p>`;
+  $("#pop-t").textContent += " (" + plural(dispo.length, "partenaire possible", "partenaires possibles") + (state.nbGrp > 1 ? (state.grpMode === "autre" ? ", d'un autre groupe" : ", du même groupe") : "") + (state.rejouer === "oui" ? "" : state.rejouer === "jamais" ? ", jamais rencontrés" : AN) + ")";
   $("#pop-clear").hidden = state.scores[nom][d] !== k;
   $("#pop-bg").hidden = false;
 }
@@ -1135,36 +1235,45 @@ function closePop() { $("#pop-bg").hidden = true; popCtx = null; }
 /* les défis notés restent toujours groupés au début de la ligne : pas de trou entre deux défis */
 function compact(nom) {
   const sc = state.scores[nom], pa = state.partners[nom]; if (!sc || !pa) return;
-  const idx = sc.map((v, i) => i).filter(i => sc[i] > 0), ns = idx.map(i => sc[i]), np = idx.map(i => pa[i] || "");
-  while (ns.length < sc.length) { ns.push(0); np.push(""); }
-  state.scores[nom] = ns; state.partners[nom] = np;
+  const ra = state.raw[nom] || sc.map(() => null);
+  const idx = sc.map((v, i) => i).filter(i => sc[i] > 0), ns = idx.map(i => sc[i]), np = idx.map(i => pa[i] || ""), nr = idx.map(i => ra[i] == null ? null : ra[i]);
+  while (ns.length < sc.length) { ns.push(0); np.push(""); nr.push(null); }
+  state.scores[nom] = ns; state.partners[nom] = np; state.raw[nom] = nr;
 }
 /* réciprocité : si A réussit avec B, B réussit avec A (même niveau, toujours la première case libre de B) */
 function unmirror(nom, d) {
-  const k = state.scores[nom][d], P = state.partners[nom][d];
+  const k = state.scores[nom][d], P = state.partners[nom][d], r = rawOf(nom, d);
   if (!state.reciproque || !(k > 0) || !P || !state.scores[P]) return null;
-  let x = (state.scores[P][d] === k && state.partners[P][d] === nom) ? d : state.scores[P].findIndex((v, y) => v === k && state.partners[P][y] === nom);
+  const same = y => state.scores[P][y] === k && state.partners[P][y] === nom && (!BRUT() || rawOf(P, y) === r);
+  let x = same(d) ? d : state.scores[P].findIndex((v, y) => same(y));
   if (x < 0) return null;
-  state.scores[P][x] = 0; state.partners[P][x] = ""; return P;
+  state.scores[P][x] = 0; state.partners[P][x] = ""; if (state.raw[P]) state.raw[P][x] = null; return P;
 }
-function mirror(nom, d, k, P) {
+function mirror(nom, d, k, P, val) {
   if (!state.reciproque || !P || !state.scores[P]) return null;
   const sc = state.scores[P], pa = state.partners[P];
-  if (sc.some((v, y) => v === k && pa[y] === nom)) return null; // déjà noté chez le partenaire
+  if (sc.some((v, y) => v === k && pa[y] === nom && (!BRUT() || rawOf(P, y) === val))) return null; // déjà noté chez le partenaire
   const free = y => sc[y] === 0 && !pa[y];
   const x = sc.findIndex((v, y) => free(y)); // toujours la première case libre
   if (x < 0) { toast(P + " n'a plus de défi libre : le défi n'est noté que pour " + nom + ".", true); return null; }
-  sc[x] = k; pa[x] = nom; toast(P + " : défi " + (x + 1) + " noté avec " + nom); return P;
+  sc[x] = k; pa[x] = nom; if (BRUT()) state.raw[P][x] = val; toast(P + " : défi " + (x + 1) + " noté avec " + nom); return P;
 }
 function refreshRows(names) {
   new Set(names.filter(Boolean)).forEach(n => { const i = state.eleves.indexOf(n); const tr = document.querySelector(`#obs-tbody tr[data-row="${i}"]`); if (tr) tr.outerHTML = rowHTML(n, i); });
 }
 function popChoose(name) {
   if (!popCtx) return;
-  const nom = state.eleves[popCtx.i], d = popCtx.d, k = popCtx.k;
+  const nom = state.eleves[popCtx.i], d = popCtx.d, k = BRUT() ? 1 : popCtx.k;
+  let val = null;
+  if (BRUT()) {
+    const t = String($("#pop-val").value).replace(",", ".").trim();
+    val = t === "" ? NaN : parseFloat(t);
+    if (!isFinite(val) || val < 0) { toast("Entrez d'abord le score (un nombre positif ou nul).", true); $("#pop-val").focus(); return; }
+    val = Math.round(val * 100) / 100;
+  }
   const a = unmirror(nom, d); if (a) compact(a);
-  state.scores[nom][d] = k; state.partners[nom][d] = name;
-  const b = mirror(nom, d, k, name);
+  state.scores[nom][d] = k; state.partners[nom][d] = name; if (BRUT()) state.raw[nom][d] = val;
+  const b = mirror(nom, d, k, name, val);
   save(); refreshRows([nom, a, b]); closePop();
   if (name && !b) toast(nom + " : défi validé avec " + name);
 }
@@ -1174,11 +1283,14 @@ $("#pop-clear").addEventListener("click", () => {
   if (!popCtx) return;
   const nom = state.eleves[popCtx.i], d = popCtx.d;
   const a = unmirror(nom, d);
-  state.scores[nom][d] = 0; state.partners[nom][d] = "";
+  state.scores[nom][d] = 0; state.partners[nom][d] = ""; if (state.raw[nom]) state.raw[nom][d] = null;
   compact(nom); if (a) compact(a); save();
   refreshRows([nom, a]); closePop();
 });
 $("#pop-cancel").addEventListener("click", closePop);
+const popStep = dlt => { const v = parseFloat(String($("#pop-val").value).replace(",", ".")) || 0; $("#pop-val").value = Math.max(0, Math.round((v + dlt) * 100) / 100); };
+$("#pop-minus").addEventListener("click", () => popStep(-1));
+$("#pop-plus").addEventListener("click", () => popStep(1));
 $("#pop-bg").addEventListener("click", e => { if (e.target.id === "pop-bg") closePop(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pop-bg").hidden) closePop(); });
 $("#obs-tbody").addEventListener("click", e => {
@@ -1192,19 +1304,41 @@ const nbPartners = nom => new Set(partnersOf(nom)).size;
 function getStats() {
   return state.eleves.filter(e => state.scores[e]).map(nom => {
     const sc = state.scores[nom];
+    if (BRUT()) {
+      const vals = sc.map((v, d) => v > 0 ? rawOf(nom, d) : null).filter(x => x != null), lv = k => vals.filter(x => lvlRaw(x) === k).length;
+      return { nom, sc, pts: calcFinal(vals), def: vals.length, n1: lv(1), n2: lv(2), n3: lv(3), par: nbPartners(nom), best: vals.length ? Math.max(...vals) : 0, tot: sum(vals) };
+    }
     return { nom, sc, pts: sum(sc.map(ptsOf)), def: sc.filter(v => v > 0).length, n1: sc.filter(v => v === 1).length, n2: sc.filter(v => v === 2).length, n3: sc.filter(v => v === 3).length, par: nbPartners(nom) };
   }).sort((a, b) => b.pts - a.pts || b.def - a.def || a.nom.localeCompare(b.nom, "fr"));
 }
 const fr1 = x => x.toFixed(1).replace(".", ",");
+function duosTop() { // meilleur score de chaque duo (le score est partagé grâce à la réciprocité)
+  const m = new Map();
+  state.eleves.forEach(nom => (state.scores[nom] || []).forEach((v, d) => {
+    const P = (state.partners[nom] || [])[d], r = rawOf(nom, d);
+    if (!(v > 0) || !P || r == null) return;
+    const key = [nom, P].sort((a, b) => a.localeCompare(b, "fr")).join(" + ");
+    if (!m.has(key) || m.get(key) < r) m.set(key, r);
+  }));
+  return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr")).slice(0, 5);
+}
 function renderSynthese() {
   fitScores();
   const data = getStats();
   const vide = !data.length || !Object.keys(state.scores).length;
   $("#synth-content").hidden = vide; $("#synth-empty").hidden = !vide;
   if (vide) return;
+  const br = BRUT(), U = scoreUnit();
   const tot = k => data.reduce((s, d) => s + d[k], 0);
   const totalPts = sum(data.map(d => d.pts)), totalDef = tot("def"), maxPts = data[0].pts;
-  const kpis = [
+  const kpis = br ? [
+    { v: data.length, l: "Élèves", c: "var(--noir)" },
+    { v: totalDef, l: "Défis réalisés", c: "var(--bleu-t)" },
+    { v: fr1(totalPts / data.length), l: "Score moyen par élève (" + U + ")", c: "var(--or-t)" },
+    { v: fmtN(maxPts), l: "Meilleur score (" + U + ")", c: "var(--bleu-t)" },
+    { v: fmtN(Math.max(...data.map(d => d.best))), l: "Meilleur défi (" + state.unite + ")", c: "var(--rouille-t)" },
+    { v: fmtN(sum(data.map(d => d.tot))), l: "Total cumulé des élèves (" + state.unite + ")", c: "var(--gris)" }
+  ] : [
     { v: data.length, l: "Élèves", c: "var(--noir)" },
     { v: totalDef, l: "Défis réalisés", c: "var(--bleu-t)" },
     { v: fmtN(totalPts), l: "Points cumulés", c: "var(--rouille-t)" },
@@ -1214,14 +1348,21 @@ function renderSynthese() {
   ];
   if (data.some(d => d.par > 0)) kpis.splice(5, 0, { v: fr1(tot("par") / data.length), l: "Partenaires différents par élève", c: "var(--gris)" });
   $("#kpi-grid").innerHTML = kpis.map(k => `<div class="stat-card"><div class="stat-value" style="color:${k.c}">${k.v}</div><div class="stat-label">${k.l}</div></div>`).join("");
+  $("#rank-title").textContent = br ? "🏆 Classement par score" : "🏆 Classement par points";
   $("#classement-list").innerHTML = data.map(d => {
     const rank = data.findIndex(x => x.pts === d.pts && x.def === d.def); // ex aequo : même rang
     const cls = rank === 0 ? "rank-1" : rank === 1 ? "rank-2" : rank === 2 ? "rank-3" : "rank-n";
     const pct = maxPts > 0 ? Math.round(d.pts / maxPts * 100) : 0;
     const col = d.pts >= maxPts * .66 ? "var(--bleu)" : d.pts >= maxPts * .33 ? "var(--or)" : "var(--rouille)";
-    return `<div class="classement-row"><div class="rank-badge ${cls}">${rank + 1}</div><div class="rank-name">${esc(d.nom)}</div><div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${col}"></div></div><div class="rank-pts">${fmtN(d.pts)} pts</div><div class="rank-defis">${plural(d.def, "défi")}</div></div>`;
+    return `<div class="classement-row"><div class="rank-badge ${cls}">${rank + 1}</div><div class="rank-name">${badge(d.nom)}${esc(d.nom)}</div><div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%;background:${col}"></div></div><div class="rank-pts">${fmtN(d.pts)} ${esc(U)}</div><div class="rank-defis">${plural(d.def, "défi")}</div></div>`;
   }).join("");
-  $("#niv-repartition").innerHTML = state.niveaux.slice(0, NB()).map((n, i) => `<div class="niv-block n${i + 1}bg"><div class="nb">${tot("n" + (i + 1))}</div><div class="nl">${esc(n.nom)} · ${esc(ptsTxt(n.pts))}</div>${n.desc ? `<div class="nd">${esc(n.desc)}</div>` : ""}</div>`).join("");
+  const niv = !br || state.seuilsOn;
+  $("#niv-repartition").hidden = !niv;
+  $("#rep-title").textContent = niv ? "📈 Répartition des niveaux" : "📈 Les dix meilleurs scores";
+  $("#niv-repartition").innerHTML = niv ? state.niveaux.slice(0, NB()).map((n, i) => `<div class="niv-block n${i + 1}bg"><div class="nb">${tot("n" + (i + 1))}</div><div class="nl">${esc(n.nom)} · ${esc(br ? "à partir de " + fmtN(n.seuil) : ptsTxt(n.pts))}</div>${n.desc ? `<div class="nd">${esc(n.desc)}</div>` : ""}</div>`).join("") : "";
+  const duos = br ? duosTop() : [];
+  $("#duos-card").hidden = !duos.length;
+  $("#duos-list").innerHTML = duos.map(([k, r], i) => `<div class="classement-row" style="margin-bottom:.4rem"><div class="rank-badge ${i === 0 ? "rank-1" : i === 1 ? "rank-2" : i === 2 ? "rank-3" : "rank-n"}">${i + 1}</div><div class="rank-name" style="flex:1">${esc(k)}</div><div class="rank-pts">${fmtN(r)} ${esc(state.unite)}</div></div>`).join("");
   drawBarChart(data.slice(0, 10), maxPts);
   renderHeatTable(data);
 }
@@ -1240,7 +1381,7 @@ function drawBarChart(data, maxVal) {
   const cInk = css("--noir") || "#1B1D22", cTrack = css("--n0-bg") || "#EEF1F5", cBlue = css("--bleu") || "#2A73D6", cOr = css("--or") || "#E9B411", cPts = css("--bleu-t") || "#2A73D6";
   ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif";
   const PAD_L = Math.min(130, Math.max(70, Math.ceil(Math.max(...data.map(d => ctx.measureText(d.nom).width))) + 10));
-  const maxW = Math.max(40, W - PAD_L - 64);
+  const maxW = Math.max(40, W - PAD_L - (BRUT() && state.ref20 <= 0 ? 104 : 64));
   const step = (H - PAD * 2) / data.length, bh = Math.min(30, Math.max(BAR_H, step - GAP));
   const rr = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); };
   data.forEach((d, i) => {
@@ -1251,19 +1392,25 @@ function drawBarChart(data, maxVal) {
     ctx.fillStyle = cInk; ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
     ctx.fillText(d.nom, PAD_L - 6, y + bh / 2);
     ctx.fillStyle = cPts; ctx.font = "800 12px Archivo, sans-serif"; ctx.textAlign = "left";
-    ctx.fillText(fmtN(d.pts) + " pts", PAD_L + maxW + 6, y + bh / 2);
+    ctx.fillText(fmtN(d.pts) + " " + scoreUnit(), PAD_L + maxW + 6, y + bh / 2);
   });
 }
 function renderHeatTable(data) {
-  const n = state.nbDefis;
+  const n = state.nbDefis, br = BRUT();
   let h = "<thead><tr><th>Élève</th>";
   for (let d = 0; d < n; d++) h += `<th>D${d + 1}</th>`;
-  h += '<th class="tot">Pts</th><th class="tot">Défis</th></tr></thead><tbody>';
+  h += `<th class="tot">${scoreHead()}</th><th class="tot">Défis</th></tr></thead><tbody>`;
   data.forEach(d => {
-    h += `<tr><td>${esc(d.nom)}</td>`;
+    h += `<tr><td>${badge(d.nom)}${esc(d.nom)}</td>`;
     d.sc.forEach((v, k) => {
-      const bg = v === 1 ? "var(--n1)" : v === 2 ? "var(--n2)" : v === 3 ? "var(--n3)" : "var(--n0-bg)";
       const w = v ? (state.partners[d.nom] || [])[k] : "";
+      if (br) {
+        const r = rawOf(d.nom, k), lv = v ? lvlRaw(r) : 0;
+        const bg = !v ? "var(--n0-bg)" : lv ? "var(--n" + lv + ")" : (state.seuilsOn ? "var(--gris)" : "var(--bleu)");
+        h += `<td><span class="heat-dot" style="background:${bg};min-width:20px;width:auto;padding:0 5px;border-radius:10px;${lv === 2 ? "color:var(--or-ink)" : ""}"${w ? ` title="avec ${esc(w)}"` : ""}>${v ? fmtN(r) : ""}</span></td>`;
+        return;
+      }
+      const bg = v === 1 ? "var(--n1)" : v === 2 ? "var(--n2)" : v === 3 ? "var(--n3)" : "var(--n0-bg)";
       h += `<td><span class="heat-dot" style="background:${bg};${v === 2 ? "color:var(--or-ink)" : ""}"${w ? ` title="avec ${esc(w)}"` : ""}>${v ? LABELS[v] : ""}</span></td>`;
     });
     h += `<td style="font-weight:800;color:var(--bleu-t)">${fmtN(d.pts)}</td><td style="color:var(--gris);font-weight:700">${d.def}</td></tr>`;
@@ -1279,10 +1426,12 @@ window.addEventListener("afterprint", () => { if (themeAvantImpression) document
 const csvCell = v => { const s = String(v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const fileStem = () => ["Partenaire en Or", sportLabel(), state.classe, state.date].filter(Boolean).join(" ").replace(/[\\/:*?"<>|_#&']+/g, " ").replace(/\s+/g, " ").trim();
 function csvLines(withExtra) {
-  const data = getStats(), n = state.nbDefis;
-  const wp = withExtra && data.some(d => d.par > 0);
-  const head = ["Élève", ...Array.from({ length: n }, (_, i) => "D" + (i + 1)), "Points", "Défis"].concat(withExtra ? state.niveaux.slice(0, NB()).map(x => x.nom) : [], wp ? ["Partenaires différents", ...Array.from({ length: n }, (_, i) => "D" + (i + 1) + " avec")] : [], state.nbGrp > 1 ? ["Groupe"] : []);
-  const row = d => [d.nom, ...d.sc, fmtN(d.pts), d.def].concat(withExtra ? [d.n1, d.n2, d.n3].slice(0, NB()) : [], wp ? [d.par, ...d.sc.map((v, k) => v > 0 ? ((state.partners[d.nom] || [])[k] || "") : "")] : [], state.nbGrp > 1 ? [GL[grpOf(d.nom)]] : []);
+  const data = getStats(), n = state.nbDefis, br = BRUT();
+  const wp = withExtra && data.some(d => d.par > 0), lv = !br || state.seuilsOn;
+  const sHead = br ? (state.ref20 > 0 ? "Note /20" : "Score (" + calculTxt() + ")") : "Points";
+  const head = ["Élève", ...Array.from({ length: n }, (_, i) => "D" + (i + 1)), sHead, "Défis"].concat(withExtra ? (lv ? state.niveaux.slice(0, NB()).map(x => x.nom) : []).concat(br ? ["Meilleur défi"] : []) : [], wp ? ["Partenaires différents", ...Array.from({ length: n }, (_, i) => "D" + (i + 1) + " avec")] : [], state.nbGrp > 1 ? ["Groupe"] : []);
+  const cells = d => br ? d.sc.map((v, k) => v > 0 ? rawOf(d.nom, k) : "") : d.sc;
+  const row = d => [d.nom, ...cells(d), fmtN(d.pts), d.def].concat(withExtra ? (lv ? [d.n1, d.n2, d.n3].slice(0, NB()) : []).concat(br ? [d.best] : []) : [], wp ? [d.par, ...d.sc.map((v, k) => v > 0 ? ((state.partners[d.nom] || [])[k] || "") : "")] : [], state.nbGrp > 1 ? [GL[grpOf(d.nom)]] : []);
   return { data, lines: [head.map(csvCell).join(";")].concat(data.map(d => row(d).map(csvCell).join(";"))) };
 }
 function renderExportPreview() {
@@ -1296,17 +1445,17 @@ $("#btn-csv").addEventListener("click", () => {
   if (!data.length || !Object.keys(state.scores).length) { toast("Aucune donnée à exporter", true); return; }
   const n = state.nbDefis, totalPts = sum(data.map(d => d.pts)), totalDef = data.reduce((s, d) => s + d.def, 0);
   const vide = Array(n).fill("");
-  const bareme = "Niveaux : " + state.niveaux.slice(0, NB()).map((x, i) => (i + 1) + " = " + x.nom + " (" + ptsTxt(x.pts) + (x.desc ? ", " + x.desc : "") + ")").join(" ; ");
+  const bareme = BRUT() ? "Score brut en " + state.unite + " · Calcul : " + calculTxt() + (state.seuilsOn ? " · Niveaux : " + state.niveaux.slice(0, NB()).map((x, i) => (i + 1) + " = " + x.nom + " (à partir de " + fmtN(x.seuil) + ")").join(" ; ") : "") : "Niveaux : " + state.niveaux.slice(0, NB()).map((x, i) => (i + 1) + " = " + x.nom + " (" + ptsTxt(x.pts) + (x.desc ? ", " + x.desc : "") + ")").join(" ; ");
   const out = [csvCell("Partenaire en Or · " + [sportLabel(), state.classe || "Classe", state.date].filter(Boolean).join(" · ")), csvCell(bareme)].concat(lines, [""],
-    [["TOTAL", ...vide, fmtN(totalPts), totalDef].join(";"), ["Moyenne", ...vide, fr1(totalPts / data.length), fr1(totalDef / data.length)].join(";")]);
+    (BRUT() ? [] : [["TOTAL", ...vide, fmtN(totalPts), totalDef].join(";")]).concat([["Moyenne", ...vide, fr1(totalPts / data.length), fr1(totalDef / data.length)].join(";")]));
   download(fileStem() + ".csv", out.join("\r\n"), "text/csv;charset=utf-8");
   toast("CSV téléchargé");
 });
 $("#btn-json").addEventListener("click", () => {
   fitScores();
   const payload = {
-    meta: { outil: "Partenaire en Or (EPS Mania)", sport: state.sport, sportNom: state.sportNom, niveaux: state.niveaux, nbNiv: state.nbNiv, rejouer: state.rejouer, reciproque: state.reciproque, nbGrp: state.nbGrp, grpMode: state.grpMode, regle: state.regle, classe: state.classe, date: state.date, nbDefis: state.nbDefis, exportedAt: new Date().toISOString() },
-    eleves: state.eleves, scores: state.scores, partenaires: state.partners, groupes: state.grp,
+    meta: { outil: "Partenaire en Or (EPS Mania)", sport: state.sport, sportNom: state.sportNom, niveaux: state.niveaux, nbNiv: state.nbNiv, rejouer: state.rejouer, reciproque: state.reciproque, saisie: state.saisie, unite: state.unite, calcul: state.calcul, topN: state.topN, ref20: state.ref20, seuilsOn: state.seuilsOn, nbGrp: state.nbGrp, grpMode: state.grpMode, regle: state.regle, classe: state.classe, date: state.date, nbDefis: state.nbDefis, exportedAt: new Date().toISOString() },
+    eleves: state.eleves, scores: state.scores, partenaires: state.partners, groupes: state.grp, bruts: state.raw,
     synthese: getStats().map(d => ({ nom: d.nom, pts: d.pts, def: d.def, n1: d.n1, n2: d.n2, n3: d.n3, partenaires: d.par }))
   };
   download(fileStem() + ".json", JSON.stringify(payload, null, 2), "application/json");
@@ -1326,6 +1475,7 @@ $("#json-file").addEventListener("change", e => {
       state.scores = d.scores && typeof d.scores === "object" ? d.scores : {};
       state.partners = d.partenaires && typeof d.partenaires === "object" ? d.partenaires : {};
       state.grp = d.groupes && typeof d.groupes === "object" ? d.groupes : {};
+      state.raw = d.bruts && typeof d.bruts === "object" ? d.bruts : {};
       state.classe = m.classe || "";
       state.date = m.date || today();
       state.nbDefis = clampDefis(m.nbDefis);
