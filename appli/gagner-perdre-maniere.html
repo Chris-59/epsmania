@@ -59,7 +59,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button><button data-v="tuto">Tutoriel vidéo</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 7 décembre 2026, 9 h 49 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 7 décembre 2026, 9 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -234,6 +234,8 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--l
 .msl .msn{font-weight:600;font-size:16px}.msl .msn.win{font-weight:800;color:var(--ru)}
 .msl .mss{font:800 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .msl em{flex-basis:100%;font-style:normal;font-size:14px;color:var(--mu)}
+.zpop{display:grid;gap:8px}.zrow{display:grid;grid-template-columns:minmax(70px,auto) 1fr 1fr;gap:8px;align-items:center}.zrow .btn{min-height:52px}.zrow span{font-weight:800}
+@media(max-width:520px){.zrow{grid-template-columns:1fr 1fr}.zrow span{grid-column:1/-1}}
 .msh2{margin:10px 0 2px}
 .msend{display:grid;gap:6px;padding:16px;border:2px solid var(--ru)}.msend .mset{font:800 32px/1 "Barlow Condensed",sans-serif}.msend .btn{justify-self:start;min-height:52px}
 .ban{margin-top:10px;padding:12px 14px;border-radius:12px;font-weight:700;background:var(--go);color:#1c1e21}
@@ -564,7 +566,7 @@ function msPanelHTML(){const g=PC.grp(),T=5,a=g.q[0],b=g.q[1],man=PC.man,zone=ha
  return `<div class="sb"><div class="sbp"><span>${esc(PC.name(id[lk]))} ${cones(lk)}</span><b>${st.s[lk]}</b></div><span class="sbx">–</span><div class="sbp r"><b>${st.s[rk]}</b><span>${cones(rk)} ${esc(PC.name(id[rk]))}</span></div></div>
  <div class="mut" style="text-align:center">Mort subite · match de 5 points${g.q[2]!=null?" · arbitre : "+esc(PC.name(g.q[2])):""} · ${g.ms.length} match${g.ms.length>1?"s":""} joué${g.ms.length>1?"s":""}</div>
  ${st.w?`<div class="ban msend"><div class="mset">Match terminé : ${st.s[lk]} – ${st.s[rk]}</div><div>${esc(PC.name(id[st.w]))} gagne ${st.how==="5"?"en arrivant à 5 points":st.how==="direct"?"par mort subite directe":"par mort subite (2 points touchés)"}.</div><div>Le gagnant reste sur le terrain, ${esc(PC.name(id[st.w==="a"?"b":"a"]))} sort${g.q[2]!=null?" et "+esc(PC.name(g.q[2]))+" entre":""}.</div><button class="btn pri" data-act="msnext">Valider et passer au match suivant</button></div>`:""}
- ${PS.pend&&!st.w?`<div class="ban">Point en zone ${PS.pend.z==="av"?"avant":"arrière"} pour ${esc(PC.name(id[PS.pend.k]))} : ${ot.length?`<div class="row" style="margin:8px 0 4px"><span>Avec quel coup ?</span>${ot.map(c=>`<button class="chip" data-act="mspc" data-c="${c}" aria-pressed="${PS.pend.c===c}">${esc(critLbl(c,{...man,touch:"all"}).replace(" gagnant",""))}</button>`).join("")}<button class="chip" data-act="mspc" data-c="" aria-pressed="${!PS.pend.c}">Autre coup</button></div>`:""}<button class="btn" data-act="msp" data-v="direct">Non touché : mort subite</button> <button class="btn" data-act="msp" data-v="touch">Touché : plot</button> <button class="btn gh" data-act="msp" data-v="x">Annuler</button></div>`:""}
+ ${PS.pend&&!st.w?`<div class="ban zpop">Point en zone ${PS.pend.z==="av"?"avant":"arrière"} pour ${esc(PC.name(id[PS.pend.k]))} :${[""].concat(ot.filter(c=>c!=="amorti"||PS.pend.z==="av")).map(c=>`<div class="zrow"><span>${c?esc(critLbl(c,{...man,touch:"all"}).replace(" gagnant","")):(ot.length?"Zone seule":"")}</span><button class="btn" data-act="msp" data-v="direct" data-c="${c}">Non touché : fin du match</button><button class="btn" data-act="msp" data-v="touch" data-c="${c}">Touché : plot</button></div>`).join("")}<button class="btn gh" data-act="msp" data-v="x">Annuler</button></div>`:""}
  ${st.w?"":msList(g,n=>PC.name(n),3)}
  <p class="hint">${zone?"Touchez la zone où le volant est tombé : le point va au joueur d'en face. Zone avant ou arrière : précisez si l'adversaire a touché le volant.":"Touchez le bouton du joueur qui marque."}</p>
  ${zone?`<div class="${st.w?"locked":""}">${courtSVG({inter:true,left:"Camp de "+PC.name(id[lk]),right:"Camp de "+PC.name(id[rk])})}</div>`:""}${btns}
@@ -586,13 +588,12 @@ const A2={
  pundo(){const x=PS.stack.pop();if(x){const r=PC.m()["r"+x[0]];if(x[1].startsWith("k:"))r.k[x[1].slice(2)]--;else r[x[1]]--;PC.save()}pRender()},
  pfs(e){const k=e.dataset.k==="a"?"b":"a";const m=PC.m(),f=hasZ(PC.man)?"d":"c";m["r"+k][f]++;PS.stack.push([k,f]);if(pcRes().err){m["r"+k][f]--;PS.stack.pop()}PC.save();pRender()},
  pk(e){const k=e.dataset.k,c=e.dataset.c,m=PC.m(),r=m["r"+k];if(pcRes().done)return;let f;if(c==="c"){r.c++;f="c"}else{r.k=r.k||{};r.k[c]=(r.k[c]||0)+1;f="k:"+c}PS.stack.push([k,f]);if(pcRes().err){A2.pundo();toast("Score maximum atteint.");return}PC.save();pRender();if(navigator.vibrate)try{navigator.vibrate(30)}catch(x){}},
- mspc(e){if(PS.pend){PS.pend.c=e.dataset.c||null;pRender()}},
  msk(e){PS.pend={k:e.dataset.k,z:"x"};A2.msp({dataset:{v:e.dataset.v}})},
  msc(e){const st=PS.ms,k=e.dataset.k;if(st.w)return;st.s[k]++;if(st.s[k]>=5){st.w=k;st.how="5"}pRender()},
  pflip(){PS.flip=!PS.flip;pRender()},ppause(){PS.paused=true;pRender()},
  ptime(){const m=PC.m();m.time=!m.time;PC.save();pRender()},
  png(e){const m=PC.m();const v=Math.max(1,Math.min(PC.T,(m.Ga??m.G)+ +e.dataset.d));m.G=m.Ga=m.Gb=v;PC.save();pRender()},
- msp(e){const st=PS.ms,p=PS.pend;PS.pend=null;if(e.dataset.v==="x"){pRender();return}const k=p.k;if(p.c){st.k[k]=st.k[k]||{};st.k[k][p.c]=(st.k[k][p.c]||0)+1}st.s[k]++;if(e.dataset.v==="direct"){st.w=k;st.how="direct"}else{st.t[k]++;if(st.t[k]>=2){st.w=k;st.how="touch"}else if(st.s[k]>=5){st.w=k;st.how="5"}}pRender()},
+ msp(e){const st=PS.ms,p=PS.pend;PS.pend=null;if(e.dataset.v==="x"){pRender();return}const k=p.k,cc=e.dataset.c;if(cc){st.k[k]=st.k[k]||{};st.k[k][cc]=(st.k[k][cc]||0)+1}st.s[k]++;if(e.dataset.v==="direct"){st.w=k;st.how="direct"}else{st.t[k]++;if(st.t[k]>=2){st.w=k;st.how="touch"}else if(st.s[k]>=5){st.w=k;st.how="5"}}pRender()},
  msnext(){const st=PS.ms;msRec(PC.grp(),st.w,st.how,st.s,st.k);PS.ms=null;PS.pend=null;PC.save();pRender();toast("Match enregistré : le gagnant reste, l'arbitre entre.")},
  msback(){msUndo(PC.grp());PS.ms=null;PC.save();pRender()}
 };
