@@ -58,7 +58,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
   <button data-v="seance">Séance</button><button data-v="terrains">Terrains</button><button data-v="suivi">Suivi et évolutions</button><button data-v="cartes">Cartes et situations</button><button data-v="eleves">Élèves</button>
  </nav>
 </header>
-<p class="wrap majtop">Mise à jour : 7 décembre 2026, 13 h 08 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 7 décembre 2026, 17 h 22 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -76,6 +76,13 @@ main{padding-block:22px 80px}
 .chip{border:2px solid var(--ln);background:var(--sf);border-radius:999px;padding:9px 14px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .chip .dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--sf2)}
+.thg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.thx{position:relative;text-align:left;border:3px solid transparent;border-radius:14px;padding:12px 14px;min-height:64px;background:var(--c);color:#1f2328;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.thx b{font-size:16px;font-weight:700;padding-right:22px}
+.thx[aria-pressed=false]{opacity:.78}
+.thx[aria-pressed=true]{border-color:#1f2328;box-shadow:0 0 0 2px var(--sf)}
+.thx .ck{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:#1f2328;color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
+
 .seg{display:inline-flex;border:2px solid var(--ln);border-radius:12px;overflow:hidden;flex-wrap:wrap}
 .seg button{border:0;background:var(--sf);padding:9px 14px;min-height:44px;font-weight:600}
 .seg button+button{border-left:2px solid var(--ln)}
@@ -432,7 +439,8 @@ R.seance=()=>{
  <li>À la fin du tour : rotation, nouveau tirage, et le suivi propose des évolutions et des situations d'apprentissage.</li></ol>
  <p class="sm mut">Tout se fait sur l'appareil de l'enseignant : pas de QR code, pas de téléphone élève. Vous pouvez projeter les cartes pour la classe.</p></details>
  <span class="lbl">Thème travaillé</span>
- <div class="row"><button class="chip" data-act="thall" aria-pressed="${all}">Toutes les cartes</button>${TK.map(k=>`<button class="chip" data-act="th" data-t="${k}" aria-pressed="${st.th.includes(k)}"><span class="dot" style="background:${TH[k].c}"></span>${TH[k].n}</button>`).join("")}</div>
+ <div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="chip" data-act="thall" aria-pressed="${all}">Toutes les cartes (${CARDS.length})</button></div>
+ <div class="thg">${TK.map(k=>{const on=st.th.includes(k),nb=CARDS.filter(c=>c.t===k).length;return `<button class="thx" data-act="th" data-t="${k}" aria-pressed="${on}" style="--c:${TH[k].c};--hi:${TH[k].hi}">${on?'<i class="ck" aria-hidden="true">✓</i>':""}<b>${esc(TH[k].n)}</b><span>${nb} carte${nb>1?"s":""}</span></button>`}).join("")}</div>
  <p class="sm mut" style="margin:6px 0 0">${np} carte${np>1?"s":""} dans le paquet${st.excl.length?` · ${st.excl.length} exclue${st.excl.length>1?"s":""}`:""}${st.forced?` · carte imposée : <b>${esc(byId(st.forced)?.n)}</b>`:""}</p>
  <span class="lbl">Nombre de terrains</span>
  <div class="row"><div class="step"><button data-act="courts" data-d="-1" aria-label="Moins">−</button><output>${st.courts}</output><button data-act="courts" data-d="1" aria-label="Plus">+</button></div>
