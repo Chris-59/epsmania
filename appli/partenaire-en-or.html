@@ -321,7 +321,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 6 décembre 2026, 21 h 53 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 7 décembre 2026, 7 h 31 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -412,9 +412,9 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
         <div id="niv-wrap">
         <p class="note" id="niv-note" style="margin:.9rem 0 .6rem">Définissez les niveaux (1 à 3) : nom, points et critère de réussite. Vous pouvez les modifier à tout moment, les points se recalculent sur les résultats déjà saisis.</p>
         <div id="niv-edit">
-          <div class="niv-row" id="niv-row-1"><span class="niv-dot d1">1</span><div class="field"><label for="niv-nom-1">Nom</label><input type="text" id="niv-nom-1" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-1">Points</label><input type="number" id="niv-pts-1" min="0" max="20" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-1">Seuil (≥)</label><input type="number" id="niv-seuil-1" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-1">Critère de réussite</label><input type="text" id="niv-desc-1" maxlength="80" placeholder="ex. 3 échanges"></div></div>
-          <div class="niv-row" id="niv-row-2"><span class="niv-dot d2">2</span><div class="field"><label for="niv-nom-2">Nom</label><input type="text" id="niv-nom-2" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-2">Points</label><input type="number" id="niv-pts-2" min="0" max="20" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-2">Seuil (≥)</label><input type="number" id="niv-seuil-2" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-2">Critère de réussite</label><input type="text" id="niv-desc-2" maxlength="80" placeholder="ex. 5 échanges"></div></div>
-          <div class="niv-row" id="niv-row-3"><span class="niv-dot d3">3</span><div class="field"><label for="niv-nom-3">Nom</label><input type="text" id="niv-nom-3" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-3">Points</label><input type="number" id="niv-pts-3" min="0" max="20" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-3">Seuil (≥)</label><input type="number" id="niv-seuil-3" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-3">Critère de réussite</label><input type="text" id="niv-desc-3" maxlength="80" placeholder="ex. alternance coup droit et revers"></div></div>
+          <div class="niv-row" id="niv-row-1"><span class="niv-dot d1">1</span><div class="field"><label for="niv-nom-1">Nom</label><input type="text" id="niv-nom-1" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-1">Points</label><input type="number" id="niv-pts-1" min="0" max="1000" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-1">Seuil (≥)</label><input type="number" id="niv-seuil-1" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-1">Critère de réussite</label><input type="text" id="niv-desc-1" maxlength="80" placeholder="ex. 3 échanges"></div></div>
+          <div class="niv-row" id="niv-row-2"><span class="niv-dot d2">2</span><div class="field"><label for="niv-nom-2">Nom</label><input type="text" id="niv-nom-2" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-2">Points</label><input type="number" id="niv-pts-2" min="0" max="1000" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-2">Seuil (≥)</label><input type="number" id="niv-seuil-2" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-2">Critère de réussite</label><input type="text" id="niv-desc-2" maxlength="80" placeholder="ex. 5 échanges"></div></div>
+          <div class="niv-row" id="niv-row-3"><span class="niv-dot d3">3</span><div class="field"><label for="niv-nom-3">Nom</label><input type="text" id="niv-nom-3" maxlength="24"></div><div class="field f-pts"><label for="niv-pts-3">Points</label><input type="number" id="niv-pts-3" min="0" max="1000" step="0.5"></div><div class="field f-seuil" hidden><label for="niv-seuil-3">Seuil (≥)</label><input type="number" id="niv-seuil-3" min="0" step="any"></div><div class="field niv-desc"><label for="niv-desc-3">Critère de réussite</label><input type="text" id="niv-desc-3" maxlength="80" placeholder="ex. alternance coup droit et revers"></div></div>
         </div>
         </div>
         <div class="field"><label for="cfg-regle">Règle de rotation ou consigne (facultatif)</label><input type="text" id="cfg-regle" maxlength="160" placeholder="ex. 3 essais par duo, puis changement de partenaire"></div>
@@ -558,7 +558,7 @@ function normNiveaux(arr, fb) {
     const x = (Array.isArray(arr) && arr[i] && typeof arr[i] === "object") ? arr[i] : {};
     const p = parseFloat(x.pts), sv = parseFloat(x.seuil);
     return { nom: String(x.nom == null ? fb[i].nom : x.nom).trim().slice(0, 24) || "N" + (i + 1),
-             pts: isFinite(p) ? Math.max(0, Math.min(20, Math.round(p * 100) / 100)) : fb[i].pts,
+             pts: isFinite(p) ? Math.max(0, Math.min(1000, Math.round(p * 100) / 100)) : fb[i].pts,
              desc: String(x.desc == null ? fb[i].desc : x.desc).slice(0, 80),
              seuil: isFinite(sv) ? Math.max(0, Math.round(sv * 100) / 100) : (fb[i].seuil || 0) };
   });
@@ -787,7 +787,7 @@ function readNiveaux() {
     const nom = $("#niv-nom-" + (i + 1)).value.trim().slice(0, 24) || "N" + (i + 1);
     const p = parseFloat(String($("#niv-pts-" + (i + 1)).value).replace(",", "."));
     const sv = parseFloat(String($("#niv-seuil-" + (i + 1)).value).replace(",", "."));
-    return { nom, pts: isFinite(p) ? Math.max(0, Math.min(20, Math.round(p * 100) / 100)) : old.pts, desc: $("#niv-desc-" + (i + 1)).value.slice(0, 80), seuil: isFinite(sv) ? Math.max(0, Math.round(sv * 100) / 100) : old.seuil };
+    return { nom, pts: isFinite(p) ? Math.max(0, Math.min(1000, Math.round(p * 100) / 100)) : old.pts, desc: $("#niv-desc-" + (i + 1)).value.slice(0, 80), seuil: isFinite(sv) ? Math.max(0, Math.round(sv * 100) / 100) : old.seuil };
   });
   state.regle = $("#cfg-regle").value.slice(0, 160);
   save();
