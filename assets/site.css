@@ -362,3 +362,8 @@ section.applis { background: var(--surface); border-top: 6px solid var(--red); b
 }
 section.bloc-applis { padding: 8px 0 0; }
 .applis .head .surtitre { max-width: none; }
+
+/* Accueil : applications sur une seule ligne déroulante */
+.appli-grille.ligne { display: flex; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; gap: 16px; padding: 4px 4px 16px; margin: 0 -4px; -webkit-overflow-scrolling: touch; }
+.appli-grille.ligne > .card { flex: 0 0 clamp(250px, 23.5%, 310px); scroll-snap-align: start; }
+@media (max-width: 640px) { .appli-grille.ligne > .card { flex-basis: 78%; } }
