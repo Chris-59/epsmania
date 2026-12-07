@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are U Bad | EPS Mania</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
+<script>try{var t=localStorage.getItem("epsmania-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: outil de bord de terrain, direct, lisible au gymnase, gros boutons
+   IDEA: le paquet de cartes Are U Bad posé sur la table du prof, un terrain par carte
+   PICTURE: les cartes elles-mêmes, aux couleurs de leur thème, sur les terrains
+   COLOUR and TYPE: anthracite et gris clair, rouille EPS Mania en accent, or et bleu en appui ; Barlow Condensed + Barlow
+   LAYOUT: barre d'onglets, colonne de réglages, grille de terrains qui s'étire */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#15171a);--sf:light-dark(#fff,#1f2226);--sf2:light-dark(#e9e6df,#2a2e33);--ink:light-dark(#1c1e21,#ecebe7);--mu:light-dark(#5b6067,#a4a8ae);--ln:light-dark(#d8d3ca,#3a3f46);--ru:#b4532a;--ruk:light-dark(#9c4421,#ec9370);--bl:light-dark(#2f6690,#86b8de);--go:#d9a21b;--gok:light-dark(#8a6500,#f0c55a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px)}
+.mut{color:var(--mu)}.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#1f2328;color:#f3f1ec;border-bottom:4px solid var(--ru)}
+.hd{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo svg{width:44px;height:44px;flex:none}
+.logo h1{font-size:34px;letter-spacing:.5px}
+.logo small{display:block;font-size:13px;color:#c9c5bd}
+.hsel{display:flex;gap:8px;align-items:center}
+.hsel select{background:#2c3137;border:1px solid #4a5058;border-radius:10px;padding:9px 10px;min-height:44px;max-width:220px;color:#f3f1ec}
+.ib{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #4a5058;background:#2c3137;color:#f3f1ec;display:grid;place-items:center}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;background:none;border:0;color:#c9c5bd;padding:12px 14px;font-weight:600;border-bottom:4px solid transparent;margin-bottom:-4px;font-size:16px}
+nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
+</style>
+<header>
+ <div class="wrap hd">
+  <div class="logo">
+   <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="26" height="36" rx="5" fill="#4A9BF0" transform="rotate(-12 22 23)"/><rect x="13" y="7" width="26" height="36" rx="5" fill="#F0B73E" transform="rotate(8 26 25)"/><g transform="rotate(8 26 25)"><path d="M26 16 l-6 12 h12 z" fill="#fff" opacity=".95"/><path d="M23 22 h6 M22 25 h8" stroke="#1f2328" stroke-width="1.2"/><circle cx="26" cy="31" r="3.4" fill="#b4532a"/></g></svg>
+   <div><h1>Are U Bad</h1><small>Badminton · jeu de cartes · outil enseignant</small></div>
+  </div>
+  <div class="hsel"><label for="clsSel" class="sm" style="color:#c9c5bd">Classe</label><select id="clsSel"></select>
+   <button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button></div>
+ </div>
+ <nav class="wrap tabs" id="tabs">
+  <button data-v="seance">Séance</button><button data-v="terrains">Terrains</button><button data-v="suivi">Suivi et évolutions</button><button data-v="cartes">Cartes et situations</button><button data-v="eleves">Élèves</button>
+ </nav>
+</header>
+<p class="wrap majtop">Mise à jour : 7 décembre 2026, 12 h 51 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+
+<style>
+.majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
+main{padding-block:22px 80px}
+.view{display:none}.view.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.box+.box{margin-top:16px}
+.box h2{font-size:26px;margin-bottom:10px}
+.box h3{font-size:20px;margin:16px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-weight:700;margin:14px 0 6px;display:block}
+.lbl:first-child{margin-top:0}
+.chip{border:2px solid var(--ln);background:var(--sf);border-radius:999px;padding:9px 14px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.chip .dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--sf2)}
+.seg{display:inline-flex;border:2px solid var(--ln);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--sf);padding:9px 14px;min-height:44px;font-weight:600}
+.seg button+button{border-left:2px solid var(--ln)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.step{display:inline-flex;align-items:center;border:2px solid var(--ln);border-radius:12px;overflow:hidden}
+.step button{width:44px;height:44px;border:0;background:var(--sf2);font-size:22px;font-weight:700}
+.step output{min-width:52px;text-align:center;font-weight:800;font-size:20px}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;background:var(--sf2);color:var(--ink)}
+.btn.pri{background:var(--ru);color:#fff}
+.btn.big{font-size:19px;padding:14px 22px;width:100%}
+.btn.gh{background:none;border:2px solid var(--ln)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 210px;border:2px solid var(--ln);border-radius:14px;padding:11px 13px;background:var(--sf);text-align:left}
+.opt b{display:block;font-size:17px}.opt span{font-size:14px;color:var(--mu)}
+.opt[aria-pressed=true]{border-color:var(--ru);box-shadow:inset 0 0 0 1px var(--ru)}
+.tg{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}
+.tg:first-of-type{border-top:0}
+.sw{flex:none;width:52px;height:30px;border-radius:99px;border:0;background:var(--ln);position:relative;margin-top:2px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-pressed=true]{background:var(--ru)}.sw[aria-pressed=true]::after{left:25px}
+.note{background:var(--sf2);border-radius:12px;padding:10px 14px;font-size:15px}
+.stars{color:var(--go);letter-spacing:1px;white-space:nowrap}
+details.how summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.how ol{margin:6px 0 0;padding-left:22px}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-seance"></section>
+<section class="view" id="v-terrains"></section>
+<section class="view" id="v-suivi"></section>
+<section class="view" id="v-cartes"></section>
+<section class="view" id="v-eleves"></section>
+
+</main>
+
+<style>
+/* cartes */
+.crd{container-type:inline-size;--c:#ccc;--hi:#1c1e21;background:var(--c);border-radius:16px;padding:9px;color:#1c1e21;box-shadow:0 2px 0 rgba(0,0,0,.18);position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;border:0;width:100%}
+.crd .cn{background:#fff;border-radius:999px;padding:5px 12px;font:700 19px/1.15 "Barlow Condensed",sans-serif;text-align:center;border:2px solid #1c1e21}
+.crd .ct{font-size:12px;font-weight:700;color:var(--hi);text-transform:none;display:flex;justify-content:space-between;gap:6px}
+.crd .bq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;background:rgba(255,255,255,.9);border-radius:10px;padding:8px;font-size:14px;line-height:1.3}
+.crd .bq i{font:800 11px/1 "Barlow Condensed",sans-serif;font-style:normal;background:#1c1e21;color:#fff;border-radius:99px;padding:5px 7px;align-self:start;text-align:center;min-width:52px}
+@container (max-width:210px){.crd .bq{grid-template-columns:minmax(0,1fr)}.crd .bq i{justify-self:start}.crd .cn{font-size:17px}}
+.crd.back{background:repeating-linear-gradient(45deg,#2a2f35 0 10px,#232729 10px 20px);color:#fff;min-height:150px;align-items:center;justify-content:center;font:800 26px "Barlow Condensed",sans-serif}
+.crd.perdu{--c:#6c7077}
+.flip{animation:fl .45s ease-out}
+@keyframes fl{0%{transform:rotateY(90deg) scale(.95);opacity:.2}100%{transform:none;opacity:1}}
+/* terrains */
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tbar h2{font-size:30px}
+.courts{display:flex;flex-wrap:wrap;gap:14px}
+.courts.camp .court{flex-basis:460px}
+.court{flex:1 1 330px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ch h3{font-size:24px}
+.lv{display:inline-flex;gap:2px}
+.lv button{border:2px solid var(--ln);background:var(--sf);border-radius:9px;min-width:44px;min-height:40px;font-size:13px;color:var(--gok);font-weight:800}
+.lv button[aria-pressed=true]{background:var(--ink);color:var(--go);border-color:var(--ink)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.side{display:flex;flex-direction:column;gap:4px}
+.pl{border:2px solid var(--ln);background:var(--sf2);border-radius:10px;padding:7px 9px;min-height:42px;font-weight:600;text-align:left;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.pl small{color:var(--gok);font-weight:800}
+.pl.sel{border-color:var(--ru);background:color-mix(in srgb,var(--ru) 18%,var(--sf))}
+.vsx{font:800 18px "Barlow Condensed",sans-serif;color:var(--mu)}
+.refs{font-size:14px;color:var(--mu);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.refs .pl{min-height:36px;padding:4px 8px;font-size:14px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+.cact{display:flex;gap:6px;margin-top:2px}
+.cact button{flex:1;border:0;border-radius:9px;background:rgba(255,255,255,.85);min-height:38px;font-weight:700;font-size:14px;color:#1c1e21}
+.jk{font-size:14px;background:var(--sf2);border-radius:10px;padding:6px 10px;border:0;text-align:left;min-height:40px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start;border-top:1px dashed var(--ln);padding-top:10px}
+.sc{display:flex;align-items:center;justify-content:center;gap:4px}
+.sc button{width:40px;height:44px;border-radius:10px;border:0;background:var(--sf2);font-size:20px;font-weight:800}
+.sc input{width:54px;height:44px;text-align:center;font-size:20px;font-weight:800;border:2px solid var(--ln);border-radius:10px;background:var(--sf)}
+.okb{margin-top:6px;width:100%;border:2px solid var(--ln);border-radius:10px;background:var(--sf);min-height:40px;font-size:14px;font-weight:700}
+.okb[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#1c1e21}
+.endbar{position:sticky;bottom:0;margin-top:16px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.endbar select{min-height:46px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);padding:0 10px;flex:1 1 220px}
+.empty{text-align:center;padding:40px 16px}
+.empty .crd{max-width:220px;margin:0 auto 18px;transform:rotate(-4deg)}
+</style>
+
+<style>
+/* tableaux, suivi */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mu);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.bar{height:10px;border-radius:99px;background:var(--sf2);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--ru)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.kpi{flex:1 1 140px;background:var(--sf2);border-radius:14px;padding:12px}
+.kpi b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif}
+.kpi span{font-size:14px;color:var(--mu)}
+.sug{display:flex;flex-wrap:wrap;gap:10px}
+.sg{flex:1 1 240px;border:2px solid var(--ln);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--sf)}
+.sg b{font-size:17px}
+.sg p{margin:0;font-size:15px;color:var(--mu)}
+.sg .btn{align-self:flex-start;min-height:42px;padding:8px 14px}
+ul.syn{margin:0;padding-left:20px}ul.syn li{margin:4px 0}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.libc{display:flex;flex-direction:column;gap:6px}
+.libc .row{gap:6px}
+.libc>button{flex:1 1 auto!important;display:flex!important}.libc>button>.crd{height:100%}
+.libc .btn{min-height:40px;padding:6px 10px;font-size:14px;flex:1}
+.libc.off .crd{opacity:.45;filter:grayscale(.6)}
+.srch{min-height:46px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);padding:0 12px;font-size:16px;flex:1 1 220px}
+textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);padding:10px;font-size:16px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--ln)}
+.st input{border:0;background:none;font-weight:600;font-size:16px;padding:6px 4px;border-radius:8px;width:100%}
+.st input:focus{background:var(--sf2)}
+.st.abs input{text-decoration:line-through;color:var(--mu)}
+.del{border:2px solid var(--ln);background:var(--sf);border-radius:10px;min-width:44px;min-height:40px;font-weight:700}
+.btn.arm{background:var(--ru);color:#fff}
+.del.arm{background:var(--ru);color:#fff;border-color:var(--ru)}
+.pres{border:2px solid var(--ln);border-radius:10px;background:var(--sf);min-height:40px;padding:0 10px;font-size:14px;font-weight:700}
+.pres[aria-pressed=true]{background:var(--sf2);border-color:var(--bl)}
+.inp{min-height:46px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);padding:0 12px;font-size:16px}
+.mtab td input{width:64px;min-height:40px;border-radius:10px;border:2px solid var(--ln);background:var(--sf);text-align:center;font-weight:800;font-size:17px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+</style>
+
+<style>
+/* calques */
+.ov{position:fixed;inset:0;background:rgba(10,12,14,.72);display:none;z-index:50;overflow-y:auto;padding:max(3vh,12px) 12px}
+.ov.on{display:block}
+.ovb{max-width:920px;margin:0 auto;background:var(--sf);border-radius:20px;padding:16px;position:relative}
+.x{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:12px;border:0;background:var(--sf2);font-size:24px;font-weight:700}
+.big{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px}
+@media(max-width:700px){.big{grid-template-columns:minmax(0,1fr)}}
+.big .crd .cn{font-size:26px}
+.big .crd .bq{font-size:16px}
+.lvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.lvtabs button{flex:1 1 90px;border:2px solid var(--ln);background:var(--sf);border-radius:12px;min-height:50px;font-weight:800;color:var(--gok);font-size:15px}
+.lvtabs button[aria-pressed=true]{background:var(--ink);color:var(--go);border-color:var(--ink)}
+.cons{margin:0;padding-left:22px;font-size:18px}.cons li{margin:6px 0}
+.sit{border-top:2px solid var(--ln);margin-top:16px;padding-top:12px}
+.sit h3{font-size:22px;margin:14px 0 6px}
+.sit table td:first-child{width:58%}
+.proj{background:#121416;color:#fff;max-width:none;min-height:94vh}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:50px}
+.pc h3{font-size:28px;margin-bottom:6px}
+.pc .nm{font-size:18px;margin-bottom:8px;color:#d8d5cf}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f2328;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none}
+.toast.on{display:block}
+@media print{header,.endbar,.x,.noprint,.majtop{display:none!important}.ov{position:static;background:none;padding:0}.ovb{box-shadow:none}body:has(.ov.on) main{display:none}.obs{break-after:page}.obs:last-child{break-after:auto}}
+.msl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 12px;margin:6px 0;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);border-left:5px solid var(--ln)}
+.msl .msn{font-weight:600;font-size:16px}.msl .msn.win{font-weight:800;color:var(--ruk)}
+.msl .mss{font:800 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.msl em{flex-basis:100%;font-style:normal;font-size:14px;color:var(--mu)}
+details.prev summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:18px}
+.allc{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center;margin-bottom:14px}
+@media(max-width:700px){.allc{grid-template-columns:minmax(0,1fr)}}
+.allref{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid var(--ln);border-radius:12px;padding:8px 10px;background:var(--sf2)}
+.allref .btn{min-height:40px}
+.pcard{max-width:420px;margin:50px auto 0}.pcard+.pgrid{margin-top:20px}
+.obs{border:2px solid var(--ln);border-radius:14px;padding:14px;margin:12px 0;background:var(--sf)}
+.obs h2{font-size:28px}.obs table{width:100%;border-collapse:collapse;margin:8px 0}.obs th,.obs td{border:1px solid var(--ln);padding:8px;text-align:left}.obs td.n,.obs th.n{text-align:center;width:22%}
+.obs .obc{background:var(--sf2);border-radius:10px;padding:8px 12px;margin:8px 0}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="ovb" id="ovb"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CARDS0=[{"id":"cp4","t":"cp","n":"Tête de pioche !","o":["Redonner une occasion au joueur de se remettre dans son match","Prendre du recul et analyser son début de match"],"q":"Le joueur mené par 2 points et plus pioche une carte et gagne un point.","w":"p","d":"Valable une fois","l":[["Faire en sorte que le joueur qui utilise cette carte prenne quelques instants pour faire un point sur son jeu et celui de son adversaire :","Quelle est ma stratégie ?","Où se trouve le point faible de mon adversaire ?","Ai-je joué sur le point faible de mon adversaire ?"],["Faire en sorte que le joueur qui utilise cette carte prenne quelques instants pour faire un point sur son jeu et celui de son adversaire :","Quelle est ma stratégie ?","Où se trouve le point faible de mon adversaire ?","Ai-je joué sur le point faible de mon adversaire ?"],["Faire en sorte que le joueur qui utilise cette carte prenne quelques instants pour faire un point sur son jeu et celui de son adversaire :","Quelle est ma stratégie ?","Où se trouve le point faible de mon adversaire ?","Ai-je joué sur le point faible de mon adversaire ?","Si je suis énervé ou frustré = faire deux cycles de respiration ventrale"]]},{"id":"cp5","t":"cp","n":"On l'aime !","o":["Maintenir la pression sur son adversaire","Améliorer le rapport de force"],"q":"+1 point pour le joueur dès lors qu'il est mené par plus de 2 pts.","w":"p","d":"Valable deux fois","l":[["Le joueur peut utiliser deux fois sa carte dans le même match. À chaque utilisation du bonus, le joueur doit faire un bilan","Quelle est ma stratégie ?","Où se trouve le point faible de mon adversaire ?","Ai-je joué sur le point faible de mon adversaire ?"],["Le joueur peut utiliser deux fois sa carte dans le même match. À chaque utilisation du bonus, le joueur doit faire un bilan","Quelle est ma stratégie ?","Où se trouve le point faible de mon adversaire ?","Ai-je joué sur le point faible de mon adversaire ?"],["Le joueur peut utiliser deux fois sa carte dans le même match. À chaque utilisation du bonus, le joueur doit faire un bilan","Quelle est ma stratégie ?","Où se trouve le point faible de mon adversaire ?","Ai-je joué sur le point faible de mon adversaire ?","Si je suis énervé ou frustré = faire deux cycles de respiration ventrale"]]},{"id":"sr8","t":"sr","n":"Vade retro !","o":["Augmenter la mise en activité du relanceur et limiter l’espace arrière","Créer des espaces pour le serveur"],"q":"Le relanceur recule d'un pas à chaque fois qu'il perd un point (dans les limites du terrain).","w":"d","d":"Pendant les 3 premiers points de service des 2 joueurs","l":[["Limiter le recul à 3 pas en arrière","Le serveur annonce s’il tente un service court ou long"],["Limiter le recul à la zone arrière","Obligation d’alterner les services : court, tendu et long"],["Le relanceur commence de dos et se retourne au signal du serveur (juste avant la frappe du serveur)","Le relanceur commence en position accroupie"]]},{"id":"sr9","t":"sr","n":"Le retour du Jedi !","o":["Mettre la pression sur le serveur et le contraindre à varier","Amener le relanceur à jouer avec une intention de jeu"],"q":"Un retour de service non touché rapporte 3 pts, un retour gagnant vaut 2 pts.","w":"p","d":"Pendant 5 points en retour","l":[["Le serveur réalise le même type de service deux fois de suite","Les services se font en revers"],["Le relanceur a le bonus seulement si son retour est dans le ½ terrain revers adverse","Le relanceur commence en position avancée ou reculée"],["Pour avoir le bonus, le relanceur doit faire un retour identique au service. Exemple : retour court sur service court","Pour avoir le bonus, le relanceur doit jouer avec la même face de la raquette que le serveur. Exemple : avec un service revers bonus seulement pour un retour revers"]]},{"id":"sr10","t":"sr","n":"À votre service !","o":["Prendre des risques sur le service","Permettre au serveur de tester différents services"],"q":"Le joueur possède 2 volants de service.","w":"p","d":"Pour les 4 premiers points de service du joueur","l":[["Demander à tester les services en revers","Possibilité de faire un envoi « tennis » en cas de double faute"],["Si 2d service, le serveur ne peut plus marquer le point mais seulement empêcher l’adversaire de marquer","Pas de 2d service si faute latérale sur le 1er service"],["Le 2d service se fait avec la face opposée (si coup-droit en 1er essai = servir en revers pour la 2ème chance)","Le 2d service doit forcément être différent de la 1ère tentative (si service court en 1ère tentative = le 2d est tendu ou long)"]]},{"id":"sr11","t":"sr","n":"Service commandé !","o":["Prendre des risques sur le service","Surprendre son adversaire"],"q":"Un ace vaut 3 pts et un service gagnant rapporte 2 pts.","w":"p","d":"Pendant tout le jeu","l":[["Demander à tester les services en revers","Avancer ou reculer la position de départ du relanceur"],["Si j’enchaîne 2 fautes au service, la carte n’est plus active","Le serveur doit alterner ses services. Exemple : si service court réalisé, le suivant peut seulement être tendu ou long..."],["Quand je sers et perds le point, mon prochain point de service se fera avec l’autre face (si coup droit, alors revers)","Le relanceur possède le même bonus : 3pts pour un retour non touché et 2pts pour une faute provoquée par le retour"]]},{"id":"sr12","t":"sr","n":"Ça fait mal !","o":["Prendre des risques sur le service","Surprendre son adversaire"],"q":"Toute faute provoquée ou ace sur un service court vaut 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["3 services en revers à réaliser sur le match","Reculer la position de départ du relanceur, d’un pas, à chaque point perdu par le serveur (maximum zone arrière)"],["Si j’enchaîne 2 fautes au service, la carte n’est plus active","Le relanceur commence en position légèrement reculée"],["Quand je sers et perds le point, mon prochain point de service se fera avec l’autre face (si coup droit, alors revers)","Le relanceur possède le même bonus : 3pts pour un retour court non touché ou sur une faute provoquée en retour court"]]},{"id":"sr13","t":"sr","n":"Tous aux abris !","o":["Prendre des risques sur le service","Surprendre son adversaire","Travailler la vigilance du relanceur"],"q":"Toute faute provoquée par un service au corps vaut 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["Maximum 2 services en coup droit à réaliser sur le match","Le relanceur commence de dos et se retourne au signal du serveur (juste avant la frappe de ce dernier)"],["Si j’enchaîne 3 fautes au service, la carte n’est plus active","Le relanceur commence en position légèrement avancée"],["2 pts de bonus pour le relanceur dans le cas d’une faute provoquée grâce à un retour sur le corps du serveur","3 pts de bonus pour le relanceur sur un retour Drive (tendu) non touché"]]},{"id":"sr14","t":"sr","n":"Service haut !","o":["Prendre des risques sur le service","Surprendre son adversaire"],"q":"Tout point marqué sur un service haut et long vaut 2 pts.","w":"p","d":"Pendant tout le jeu","l":[["La zone arrière est agrandie d’un mètre avec une bandelette","Avancer la position de départ du relanceur, d’un pas, à chaque point perdu par le serveur (maximum la rivière)"],["Le relanceur commence en position accroupie","Le relanceur commence en position légèrement avancée"],["Quand je sers et perds le point, mon prochain point de service se fera avec l’autre face (si coup droit, alors revers)","Même bonus au relanceur : 3pts pour un retour long gagnant"]]},{"id":"sr15","t":"sr","n":"Court ou long ?","o":["Prendre l’avantage sur un service neutre","Surprendre son adversaire"],"q":"2 pts pour une faute adverse sur un retour amorti ou dans la zone du fond.","w":"p","d":"Pendant tout le jeu","l":[["2 positions à alterner pour le serveur : servir à partir de derrière la rivière et/ou servir devant la zone arrière","Annonce du type de service à l’avance (long, tendu ou court)"],["Le serveur ne peut pas servir 2 fois de la même façon","Deux fautes directes en retour = Bonus +1 au serveur"],["La carte est applicable pour les 2 joueurs","Si le serveur gagne le point sur sa 1ère frappe après son service = Bonus + 1 car cela veut dire que le retour n’a pas été suffisamment bon"]]},{"id":"sr16","t":"sr","n":"Reculez-vous !","o":["Prendre l’avantage sur un service neutre","Donner l’occasion au relanceur d’avoir un volant plus simple à jouer"],"q":"Le joueur doit servir en se plaçant au milieu du terrain.","w":"a","d":"Pendant 4 retours de service","l":[["Le serveur ne réalise que des services hauts et longs","Annonce du type de service à l’avance (long, tendu ou court)"],["Le serveur ne peut pas servir 2 fois de la même façon","Deux fautes directes en retour = Bonus +1 au serveur"],["2 positions à alterner pour le relanceur : collé à la rivière ou avoir les pieds sur la ligne de la zone de fond","Si le serveur gagne le point sur sa 1ère frappe après son service = Bonus + 1 car cela veut dire que le retour n’a pas été suffisamment bon"]]},{"id":"sr17","t":"sr","n":"3/2/1 !","o":["Jouer avec des intentions de jeu","Surprendre son adversaire et jouer de manière stratégique"],"q":"Ace = 3 pts, retour non touché = 2 pts, tout le reste vaut 1 pt.","w":"p","d":"Pendant tout le jeu","l":[["2 volants de service autorisés (aide au serveur)","Annonce du type de service à l’avance (aide au relanceur)"],["Le serveur ne peut pas servir 2 fois de la même façon","Deux fautes directes enchainées en service et/ou en retour = Bonus +1 pour l’adversaire"],["Le retour gagnant, avec faute provoquée, vaut +2pts","Si le serveur gagne le point sur sa 1ère frappe après service = Bonus + 1 car le retour n’a pas été suffisamment bon"]]},{"id":"sr18","t":"sr","n":"Service revers !","o":["Augmenter le répertoire technique du serveur","Surprendre son adversaire en variant au service la forme et les zones"],"q":"Le service se fait forcément en revers.","w":"d","d":"Pendant tout le jeu","l":[["2 volants de service autorisés avec possibilité de faire le 2d en coup droit","Dans 1er temps, une frappe légèrement au dessus du bassin est autorisée au service"],["Le serveur ne peut pas servir 2 fois de suite la même zone","Le service gagnant et/ou ace en amorti = Bonus +1pt"],["Le retour gagnant et/ou non touché = Bonus + 1pt","2 services gagnants et/ou ace de suite = Bonus + 1pt"]]},{"id":"sr19","t":"sr","n":"À dézonner !","o":["Augmenter le répertoire technique du serveur","Surprendre son adversaire en variant au service la forme et les zones"],"q":"3 zones au service : le serveur ne peut pas servir 2 fois de suite dans la même zone.","w":"d","d":"Pendant tout le jeu","l":[["Si le serveur joue deux fois de suite dans la même zone, le point continue mais ne peut plus être gagné par le serveur","Le relanceur s’avance ou recule afin de laisser une ouverture"],["Le serveur alterne les services en coup droit et en revers","Le service gagnant et/ou ace = Bonus +1pt"],["Le retour gagnant et/ou non touché = Bonus + 1pt","2 services gagnants et/ou ace de suite = Bonus + 1pt"]]},{"id":"fc22","t":"fc","n":"Ça va décaler !","o":["Jouer avec son coup fort","Gagner en mobilité et intention de jeu"],"q":"Tout coup droit gagnant frappé dans son ½ terrain revers vaut 3 pts.","w":"p","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Les services se font obligatoirement dans la diagonale revers"],["La carte est valable pour les 2 joueurs pour tout le match","1 seul revers main haute autorisé par point (amorti OK)"],["La carte est valable pour les 2 joueurs pour tout le match","1 seul revers autorisé par point"]]},{"id":"fc23","t":"fc","n":"Attention aux crocos !","o":["Travailler sa qualité de main","Améliorer son amorti"],"q":"Les joueurs n'ont pas le droit de mettre les 2 pieds dans la rivière.","w":"d","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Le service se fait haut et long","1 fois avec les 2 pieds dans la zone / joueur / point"],["La carte est valable pour les 2 joueurs pour tout le match","1 pt de Bonus pour un amorti non touché dans la rivière"],["La carte est valable pour les 2 joueurs pour tout le match","1 pt de Bonus pour un volant qui tombe dans la zone du fond"]]},{"id":"fc24","t":"fc","n":"Aïe mon revers !","o":["Jouer avec une intention","Jouer sur le point faible de l’adversaire"],"q":"Tout point marqué sur une faute de revers ou tombant dans le ½ terrain revers vaut 2 pts.","w":"p","d":"Pendant tout le jeu","l":[["Le match se joue dans la diagonale de gauche (revers)","Le relanceur « ouvre » un peu son côté revers"],["La carte est valable pour les 2 joueurs pour tout le match","Tout revers gagnant ou non touché = Bonus + 1"],["La carte est valable pour les 2 joueurs pour tout le match","Le service se fait avec le revers","Tout revers non touché = Bonus + 1"]]},{"id":"fc25","t":"fc","n":"À l'attaque !","o":["Jouer avec une intention","Développer des schémas de jeu simples à partir du service"],"q":"Le point gagnant sur la frappe après son service compte double.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","2 volants de service pour celui qui est concerné par la carte"],["La carte est valable pour les 2 joueurs pour tout le match","Bonus +1 si le joueur enchaîne deux points gagnants bonifiés"],["La carte est valable pour les 2 joueurs pour tout le match","Interdit de marquer 2 points de suite dans la même zone (court, médiane, longue)","2 services gagnants de suite = Bonus + 1pt"]]},{"id":"fc26","t":"fc","n":"Force de frappe !","o":["Jouer avec une intention","Travail de l’agressivité et du jeu offensif"],"q":"Le joueur doit attaquer en continu. Prise de risque maximale : un amorti est une attaque.","w":"a","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Calmer le jeu pour 1 point quand j’enchaîne 2 fautes directes"],["La carte est valable pour les 2 joueurs pour tout le match","La zone du fond est interdite"],["La carte est valable pour les 2 joueurs pour tout le match","Interdit de marquer 2 points de suite dans le même ½ terrain (coup droit / revers)"]]},{"id":"fc27","t":"fc","n":"Le métronome !","o":["Jouer avec une intention de régularité","Repousser l’adversaire"],"q":"Match en 21 pts. Le nombre de frappes du joueur qui gagne le point indique son nombre de points.","w":"d","d":"Jusqu'à ce qu'un joueur ait 11 pts","l":[["Le nombre de frappes des 2 joueurs est comptabilisé","La carte est valable pour tout le match"],["Chaque frappe de revers adverse est comptée comme 1 frappe et s’ajoute à nos frappes","Interdit de marquer 2 fois de suite dans la même zone"],["Chaque frappe de l’adversaire avec 1 pied dans la zone du fond est comptée comme 1 frappe et s’ajoute à nos frappes","La carte est valable pour tout le match MAIS ne fonctionne plus dès lors qu’un joueur marque 6 pts ou plus en 1 fois"]]},{"id":"fc28","t":"fc","n":"Le revers de la médaille !","o":["Jouer avec une intention","S’améliorer en revers"],"q":"Une frappe en revers que mon adversaire ne touche pas = 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Le point se joue dans la diagonale revers jusqu’à ce qu’un des 2 joueurs fasse un revers = jeu terrain normal"],["La carte est valable pour les 2 joueurs pour tout le match","Service revers et jeu dans la diagonale revers jusqu’à ce qu’un des 2 joueurs fasse un revers = jeu terrain normal"],["La carte est valable pour les 2 joueurs pour tout le match","Un volant non touché sur une frappe suivant un revers adverse = Bonus + 2pts"]]},{"id":"fc29","t":"fc","n":"Haut, dégage !","o":["Améliorer son dégagé haut","Repousser son adversaire"],"q":"Un dégagé haut non touché dans le ½ terrain revers adverse vaut 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","La zone avant est interdite"],["La carte est valable pour les 2 joueurs","Un volant non touché en zone arrière = Bonus +1pt"],["La carte est valable pour les 2 joueurs","Un revers gagnant ou non touché = Bonus + 1pt"]]},{"id":"fc30","t":"fc","n":"Précision !","o":["Faire bouger son adversaire","Varier son jeu"],"q":"À la fin du match, les joueurs ajoutent au score le nombre de zones touchées (max 6).","w":"d","d":"Valable tout le jeu","l":[["Le match se termine quand un joueur a atteint les 3 zones côté revers (court, médiane et longue)","Les 3 zones côté revers comptent pour 2 zones"],["Match sur un terrain complet + 1 couloir (au choix)","Les joueurs choisissent 1 zone préférentielle en dehors du centre côté coup droit adverse = elle vaut 2"],["Le terrain s’agrandit et les 2 couloirs de double comptent","Une septième zone : les pieds de mon adversaire"]]},{"id":"fc31","t":"fc","n":"Et ton revers ?","o":["Être précis","Fixer son adversaire sur le revers"],"q":"Tout point marqué alors que l'adversaire n'a joué que des revers rapporte 2 pts.","w":"p","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Bonus accordé dès lors que mon adversaire a fait 1 revers"],["La carte est valable pour les 2 joueurs pendant tout le match","Si je gagne 1 point, j’ajoute à mon score le nombre de revers fait par mon adversaire lors du point (ex : 2 revers = +2pts)","Bonus + 1pt pour un enchaînement = jeu sur le revers puis finition dans le ½ terrain coup droit"],["La carte est valable pour les 2 joueurs","Le terrain est normal + couloir revers pour les 2 joueurs","Un revers gagnant ou non touché = Bonus + 2pts"]]},{"id":"fc32","t":"fc","n":"Comment va ton rein ?","o":["Surprendre son adversaire","Jouer dans son replacement"],"q":"Tout point gagné par un coup à contre-pied vaut 2 pts.","w":"p","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Les 2 joueurs se replacent à la languette de replacement entre chacune des frappes effectuées après un déplacement latéral"],["La carte est valable pour les 2 joueurs","Volant non touché en zones avant et arrière = Bonus + 1pt"],["La carte est valable pour les 2 joueurs","Contre-pied amorti = bonus +1pt si gagnant ou non touché"]]},{"id":"fc33","t":"fc","n":"La bête !","o":["Repousser son adversaire pour obtenir un volant court favorable","Être agressif"],"q":"Toute attaque non touchée sur un volant joué dans notre rivière vaut 3 pts (kill, amorti, rush).","w":"p","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Volant non touché en zones avant et arrière = Bonus +1pt","Bonus +1 pt si mon adversaire met 1 pied en zone arrière"],["La carte est valable pour les 2 joueurs pendant tout le jeu","Volant non touché en zone arrière = Bonus + 1pt"],["La carte est valable pour les 2 joueurs pendant tout le jeu","Service court gagnant ou non touché = Bonus +1pt"]]},{"id":"fc34","t":"fc","n":"Ça défend sévère !","o":["Améliorer son déplacement vers l’avant","Développer des stratégies"],"q":"Le lob et le contre-amorti non touchés valent 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","2 volants pour faire un service court obligatoire"],["La carte est valable pour les 2 joueurs pendant tout le jeu","Smash non touché sur lob = Bonus +1pt"],["La carte est valable pour les 2 joueurs pendant tout le jeu","Kill non touché sur contre-amorti = Bonus +1pt"]]},{"id":"fc35","t":"fc","n":"Je te tiens, tu me tiens !","o":["Être régulier","Enchainer efficacement les points"],"q":"2 pts de bonus dès que j'enchaîne 2 points de suite gagnés à plus de 4 échanges.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Jeu sur un ½ terrain + 1 couloir"],["La carte est valable pour les 2 joueurs","Volant non touché à partir de ma 5ème frappe = Bonus +1pt"],["La carte est valable pour les 2 joueurs","Bonus + 3pts si enchaînement de 3 points à + de 4 frappes"]]},{"id":"fc36","t":"fc","n":"Ça rase !","o":["Chercher à prendre de vitesse son adversaire par un coup rasant","Réagir vite à partir d’une attitude dynamique"],"q":"2 pts de bonus pour un drive gagnant.","w":"d","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Service sur le corps obligatoire = 2 essais possibles","Jeu sur un ½ terrain"],["Le service doit être alterné entre au corps, court et long","Smash non touché par l’adversaire = Bonus +1pt"],["Zones avant et arrière sont interdites, seul le centre compte","Carte valable pour toute la durée du jeu"]]},{"id":"fc37","t":"fc","n":"Par ici la sortie !","o":["Être agressif et se battre pour toucher tous les volants","Enchainer efficacement les points"],"q":"Deux coups non touchés sur deux points de suite donnent un bonus de 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","2 volants de service = prise de risque souhaitée"],["La carte est valable pour les 2 joueurs","Jeu sur un terrain complet + 1 couloir au choix"],["La carte est valable pour les 2 joueurs","Jeu sur terrain de double"]]},{"id":"fc38","t":"fc","n":"On se croise !","o":["Fixer le point faible de l’adversaire","Développer une stratégie de jeu"],"q":"Toute faute provoquée dans la diagonale revers vaut 2 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Les points se jouent dans la diagonale revers + le couloir"],["La carte est valable pour les 2 joueurs","Jeu sur un terrain complet + 1 couloir côté revers"],["La carte est valable pour les 2 joueurs","Décalage coup droit non touché (réalisé dans son ½ terrain revers) = Bonus +1pt"]]},{"id":"fc39","t":"fc","n":"Mes pauvres jambes !","o":["Améliorer son déplacement vers l’avant","Développer des stratégies"],"q":"Une faute provoquée sur un amorti vaut 2 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","La zone arrière est interdite"],["La carte est valable pour les 2 joueurs","Service court gagnant = Bonus +1pt","Volant non touché en zone arrière = Bonus +1pt"],["La carte est valable pour les 2 joueurs","Pas 2 fois de suite le même service (court/long/corps)","Kill non touché sur amorti = Bonus +1pt"]]},{"id":"fc40","t":"fc","n":"La diagonale du fou !","o":["Être patient et régulier","Développer une stratégie de jeu"],"q":"Le jeu se joue seulement dans la diagonale décidée par le retour de service.","w":"d","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Les points se jouent dans la diagonale + le couloir","Retour grand terrain quand un revers est réalisé"],["Retour grand terrain 1 des joueurs met 1 pied en zone arrière","Volant non touché en zone arrière = Bonus +1pt"],["Coup non touché = Bonus +1pt","Pas jouer 2 fois de suite la même zone (court/centre/long)"]]},{"id":"fc41","t":"fc","n":"Bouge de là !","o":["Faire bouger son adversaire avec précision","Développer une stratégie de jeu"],"q":"Le joueur ne peut pas jouer deux fois de suite dans la même zone (6 zones en tout).","w":"d","d":"Pour tout le jeu","l":[["Jeu en ½ terrain + couloir = 3 zones à éliminer pour gagner","Je peux « acheter » la dernière zone si je gagne 5pts"],["2 fautes de suite de mon adversaire dans la même zone valident la zone.","Un point non touché sur un revers permet d’acheter une zone"],["7 zones (6 + les pieds de mon adversaire) à éliminer","Je peux « acheter » la dernière zone si je gagne 3 points de suite"]]},{"id":"fc42","t":"fc","n":"Pas se noyer !","o":["Faire bouger son adversaire d’avant en arrière","Développer une stratégie de jeu"],"q":"Si votre adversaire met un pied dans la rivière et que vous gagnez le point : 2 pts.","w":"a","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Amorti non touché = Bonus +1pt"],["La carte est valable pour les 2 joueurs","Point gagné sur 1 coup non touché en zones avant ou arrière = Bonus + 1pt"],["La carte est valable pour les 2 joueurs","Amorti croisé non touché = Bonus + 1pt"]]},{"id":"fc43","t":"fc","n":"Smash attaque !","o":["Développer un jeu agressif","Prendre l’initiative dans le jeu"],"q":"Le coup non touché frappé en smash rapporte 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Jeu sur ½ terrain + couloir"],["La carte est valable pour les 2 joueurs","Jeu sur grand terrain sans la zone arrière"],["La carte est valable pour les 2 joueurs","Jeu sur grand terrain sans les zones avant et arrière"]]},{"id":"jf46","t":"jf","n":"Au filet !","o":["Travailler « sa main »","Surprendre son adversaire"],"q":"Un amorti main haute non touché vaut 3 pts, 5 pts s'il est joué à contre-pied.","w":"d","d":"Pendant tout le jeu","l":[["Le serveur commence toujours par un service haut et long","Le relanceur commence en position légèrement reculée avec la raquette haute en attitude"],["Le serveur alterne service haut et long avec service court","Un dégagé haut gagnant = Bonus + 1pt"],["Contre-amorti main basse = Bonus + 1pt pour l’adversaire","Kill sur l’amorti main haute = Bonus + 1pt pour l’adversaire"]]},{"id":"jf47","t":"jf","n":"C'est court !","o":["Travailler « sa main » côté revers","Élargir sa palette technique"],"q":"Le joueur est obligé d'amortir dès qu'il effectue un revers.","w":"r","d":"Pendant tout le jeu","l":[["Le serveur commence toujours par un service haut et long idéalement vers le revers","L’obligation d’amortir en revers est valable seulement pour un volant dans la rivière"],["La carte est valable pour les 2 joueurs","Un dégagé haut gagnant et/ou non touché dans le ½ terrain revers adverse = Bonus + 1pt"],["Contre-amorti main basse gagnant ou non touché sur amorti revers adverse = Bonus + 1pt","Kill gagnant sur l’amorti revers = Bonus + 1pt"]]},{"id":"jf48","t":"jf","n":"Un peu de pression ?","o":["Devenir un expert du jeu au filet","Valoriser les tentatives de jeu court"],"q":"Toute faute provoquée par un amorti vaut 2 pts.","w":"p","d":"Pendant tout le jeu","l":[["Le serveur commence toujours par un service court","Le jeu se déroule sans la zone arrière"],["La carte est valable pour les 2 joueurs","Un service court non touché (ace) = Bonus + 1pt","Un dégagé haut non touché = Bonus + 1pt"],["Contre-amorti gagnant ou non touché = Bonus + 1pt","Kill (ou rush) gagnant sur l’amorti = Bonus + 1pt","La carte est valable pour les 2 joueurs"]]},{"id":"jf49","t":"jf","n":"À géométrie variable !","o":["Devenir un expert du jeu au filet","Valoriser les tentatives de jeu court"],"q":"2 pts de bonus dès que le joueur provoque la faute sur un amorti croisé, 3 pts s'il n'est pas touché.","w":"p","d":"Pendant tout le jeu","l":[["Le serveur commence toujours par un service court","Le jeu se déroule sans la zone arrière"],["La carte est valable pour les 2 joueurs","Un service court non touché (ace) = Bonus + 1pt","Un lob (coup haut et long joué sur un amorti) gagnant ou non touché = Bonus + 1pt"],["La carte est valable pour les 2 joueurs","Contre-amorti croisé gagnant ou non touché = Bonus + 1pt","Kill (ou rush) gagnant sur l’amorti = Bonus + 1pt"]]},{"id":"jf50","t":"jf","n":"Kill !","o":["Devenir un expert du jeu au filet","Réagir vite et attaquer un volant court mal dosé"],"q":"Kill non touché : 3 pts. Faute provoquée sur un kill : 2 pts.","w":"p","d":"Pendant tout le jeu","l":[["Le serveur commence toujours par un service haut et long","Le jeu se déroule sans la zone arrière"],["La carte est valable pour les 2 joueurs","Volant qui tombe dans la zone arrière = Bonus + 1pt","Amorti gagnant ou non touché = Bonus + 1 pt"],["La carte est valable pour les 2 joueurs","Point gagné sur un kill réalisé par l’adversaire = Bonus + 1pt","Amorti non touché = Bonus + 1pt"]]},{"id":"fo54","t":"fo","n":"À la folie !","o":["Le badminton est un JEU et j’aime jouer ;-)"],"q":"Coup dos au filet, coup entre les jambes, smash de revers : 5 points si gagnant ou non touché.","w":"p","d":"Pendant tout le jeu","l":[["Se faire plaisir"],["Se faire plaisir"],["Se faire plaisir"]]},{"id":"fo55","t":"fo","n":"Un cerveau ?","o":["Avoir un jeu agressif","Dicter l’échange"],"q":"Le joueur a 3 frappes pour marquer un point non touché. C'est terminé s'il touche le volant une 4e fois.","w":"a","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Le serveur annonce son type de service (court, long, corps)","Les revers ne sont pas comptés comme frappe"],["La carte est valable pour les 2 joueurs","À chaque fois qu’un joueur touche le volant en revers cela redonne 3 nouvelles frappes"],["La carte est valable pour les 2 joueurs et pour tout le match","La zone où tombe directement le volant est éliminée (6 zones = courte, médiane, longue et séparées par le centre)"]]},{"id":"fo56","t":"fo","n":"Un problème ?","o":["Prendre des risques au service","Toujours croire à la victoire"],"q":"Inversion du score possible si je fais un ace.","w":"p","d":"Valable une seule fois","l":[["Le serveur peut demander 1 seule fois au relanceur de se placer plus avancé ou reculé (rivière ou zone du fond)","Le serveur a une fois dans le match 2 volants de service"],["La carte est valable pour les 2 joueurs","1 seule fois dans le match et à la demande du serveur : le relanceur se place de dos et se retourne au signal du serveur (juste avant la frappe)"],["La carte est valable pour les 2 joueurs","Le serveur ne peut pas servir deux fois de suite dans la même zone (court, long et au corps)","La carte est valable 2 fois"]]},{"id":"mt60","t":"mt","n":"On ne lâche rien !","o":["Rester concentré sur l’instant","Miser sur la persévérance"],"q":"Pour marquer un point, les joueurs doivent en marquer 2 de suite.","w":"d","d":"Pendant les 4 premiers points","l":[["La carte n’est plus active dès qu’un joueur arrive à 3 pts","Un coup non touché vaut 1 point direct"],["La carte n’est plus active dès qu’un joueur arrive à 5 pts","Le jeu se déroule sans la zone arrière","Amorti gagnant ou non touché = + 1 pt direct"],["La carte est valable pour toute la durée du match","Chaque joueur choisit un couloir à ajouter : terrain plus large"]]},{"id":"mt61","t":"mt","n":"Crions notre joie !","o":["Être investi dans ses frappes","Se libérer de son stress"],"q":"Obligation de crier à chaque frappe.","w":"d","d":"Pendant 4 points","l":[["Possibilité de souffler à la frappe plutôt que de crier","Bonus de 1 pt pour tout coup non touché"],["La carte est active jusqu’à ce qu’un joueur arrive à 5 pts","Le jeu se déroule sans la zone avant","Smash en zone centrale ou arrière = Bonus + 1 pt"],["La carte est valable pour toute la durée du match","Le jeu se déroule sans les zones avant et arrière","Volant qui touche directement le sol = Bonus + 1pt"]]},{"id":"mt62","t":"mt","n":"Silence !","o":["Rester concentré sur soi","Ne pas se disperser"],"q":"Le point est perdu quand un joueur parle. Silence absolu.","w":"d","d":"Pendant tout le jeu","l":[["Possibilité de « râler » une seule fois dans le match","L’annonce du score est autorisée"],["Chaque joueur a le droit de demander un temps mort de 30s","L’annonce du score est interdite, les joueurs doivent le savoir"],["Dès qu’un point est perdu, le joueur doit faire son rituel de concentration (toucher son cordage, se mettre de dos, sautiller...). Si non respecté : Bonus +1pt pour l’adversaire","Développer un langage corporel : encouragement silencieux (avec le poing...) et attitude positive avec les épaules droites. En cas d’attitude négative = Bonus de 1pt pour l’adversaire"]]},{"id":"mt63","t":"mt","n":"Touché, pas coulé !","o":["La lecture du jeu","L’abnégation"],"q":"Si le joueur a touché tous les volants durant le jeu, il ajoute 3 pts à son score.","w":"p","d":"Pendant tout le jeu","l":[["La zone longue est supprimée chez le possesseur de la carte","Un coup non touché « rachète » un volant tombé chez nous"],["La carte est valable pour les 2 joueurs","Les joueurs ajoutent un couloir, le terrain s’élargit"],["La carte est valable pour les 2 joueurs","Le jeu se déroule sur un terrain de double"]]},{"id":"mt64","t":"mt","n":"Prix citron !","o":["S’éloigner des lignes","Rester concentré"],"q":"Un volant qui touche une ligne extérieure est faute.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Les lignes de fond de terrain sont valables"],["La carte est valable pour les 2 joueurs","Le jeu se passe sans la zone avant ou la zone arrière (choix)"],["La carte est valable pour les 2 joueurs","Le jeu se passe sur un terrain sans les zones avant et arrière"]]},{"id":"mt65","t":"mt","n":"L'amour du risque !","o":["Aimer la prise de risque","Éloigner les volants de l’adversaire"],"q":"Tout point gagnant qui tombe sur une ligne de sortie vaut 3 pts.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","La zone de fond est considérée comme une ligne de sortie"],["La carte est valable pour les 2 joueurs","Les joueurs éliminent chacun une ligne de sortie latérale"],["La carte est valable pour les 2 joueurs","Le Bonus = que pour des coups joués en Smash ou Drive"]]},{"id":"mt66","t":"mt","n":"Faites le mur !","o":["Se « battre » sur tous les points","Être régulier en faisant bouger son adversaire"],"q":"1 point bonus à chaque fois que l'adversaire enchaîne 2 points perdus de suite.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Le Bonus = + 2pts quand 2 points sont marqués à la suite dans le ½ terrain revers adverse (touchés ou non)"],["La carte est valable pour les 2 joueurs","Le Bonus = 2 coups non touchés de suite"],["La carte est valable pour les 2 joueurs","Le Bonus = 2 coups non touchés de suite avec 2 zones différentes (avant, centre ou long)"]]},{"id":"mt67","t":"mt","n":"En avant !","o":["Dominer l’échange pour être dans le terrain","Faire reculer son adversaire et le surprendre"],"q":"Le joueur n'a pas le droit de reculer dans la zone arrière.","w":"a","d":"Jusqu'à ce qu'un joueur ait 5 pts","l":[["Le service est obligatoirement court ou sur le corps","Bonus +1pt si un volant tombe en zone arrière"],["La carte est valable pour les 2 joueurs jusqu’à ce qu’un joueur ait 5pts","Bonus +1pt pour un volant amorti non touché"],["La carte est valable pour les 2 joueurs pour tout le match","Bonus + 1pt si le volant tombe en zone longue côté revers"]]},{"id":"mt68","t":"mt","n":"Il craque, je le vois !","o":["Avoir une bonne attitude","Développer un langage corporel positif"],"q":"Le joueur adverse s'énerve, baisse les épaules, a un geste de mauvaise humeur : +1 pt.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Possibilité de « râler » une seule fois dans le match"],["La carte est valable pour les 2 joueurs","Chaque joueur peut demander une fois 1 temps mort de 45s","L’annonce du score est à haute voix avant chaque point"],["La carte est valable pour les 2 joueurs","Dès qu’un point est perdu, le joueur doit faire son rituel de concentration (toucher son cordage, se mettre de dos, sautiller...). Si non respecté : Bonus +1pt pour l’adversaire"]]},{"id":"mt69","t":"mt","n":"Ça s'annonce !","o":["Reconnaître une situation favorable","Varier les rythmes et les trajectoires"],"q":"Le coup non touché annoncé (« BINGO ») rapporte 3 pts. Une seule annonce par point ; −1 pt si le point est perdu.","w":"p","d":"Pendant tout le jeu","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Une seule annonce de « Bingo » par point mais sans le -1pt"],["La carte est valable pour les 2 joueurs","Le match est gagné avec 2 « Bingo », quel que soit le score"],["La carte est valable pour les 2 joueurs","Le « Bingo » n’est valable que pour un type de coup (smash / amorti / Kill / Drive) annoncé en début de match"]]},{"id":"mt70","t":"mt","n":"Une belle fin !","o":["Gérer une situation de stress","Savoir saisir sa chance"],"q":"Le volant de match vaut 3 pts au lieu d'1.","w":"d","d":"Pour les volants de match","l":[["La carte est valable seulement une fois","Le serveur possède 2 chances au service"],["Le Bonus est valable sur une zone décidée à l’avance (courte, médiane, longue)","Dès qu’une balle de match est perdue = temps mort de 30s"],["Le Bonus est valable seulement sur un coup joué dans le ½ terrain revers adverse (coup gagnant ou non touché)","Dès qu’une balle de match est perdue = rituel de concentration (toucher son cordage, se mettre de dos, sautiller...). Si non respecté : Bonus +1pt pour l’adversaire"]]},{"id":"mt71","t":"mt","n":"Tout au début !","o":["Marquer son « territoire »","Entrer dans son match"],"q":"Le premier point vaut 3 pts.","w":"d","d":"Valable pour le premier point","l":[["La carte est valable pour les 2 premiers points","Prendre un temps de réflexion au début du match pour établir un plan de jeu (mon point fort / son point faible)"],["Le Bonus est valable sur une zone décidée à l’avance (courte, médiane, longue)","Tirage au sort pour savoir si la carte est valable pour le 2d pt"],["Le Bonus est valable seulement sur un coup joué dans le ½ terrain revers adverse (coup gagnant ou non touché)","Le gagnant du 1er point a le choix de prolonger l’effet de la carte pour un second point"]]},{"id":"mt72","t":"mt","n":"On grandit ensemble !","o":["Développer sa stratégie en ouvrant les angles","Lecture de jeu et couverture du terrain"],"q":"Le match se joue sur le terrain normal + 1 couloir de son choix.","w":"d","d":"Pendant tout le jeu","l":[["Le jeu se joue sur un ½ terrain + le couloir","Tout volant non touché dans le couloir = Bonus + 1pt"],["Seul le vainqueur du point précédent défend un couloir","Bonus + 1pt si je gagne le point alors que mon adversaire a mis au moins un pied dans le couloir choisi durant le point"],["Le plus fort des 2 joueurs a les 2 couloirs à défendre","Bonus + 1 pt pour un volant non touché qui tombe dans le(s) couloir(s) choisi(s)"]]},{"id":"mt73","t":"mt","n":"À la suite !","o":["Gagner en constance","Avoir une stratégie adaptative"],"q":"2 pts gagnés de suite = +1 pt ; 3 de suite = +2 pts ; 4 de suite = +3 pts…","w":"d","d":"Pendant tout le jeu","l":[["Le nombre de ses frappes de volant indique le nombre de points si je gagne le point (ex : j’ai frappé 3 fois = + 3pts)","Le serveur possède 2 chances au service"],["Le Bonus est valable sur une zone décidée à l’avance (courte, médiane, longue)","Le point ne peut pas être gagné 2 fois de suite dans la même zone (courte, médiane, longue)"],["Le point ne peut pas être marqué 2 fois de suite dans le même ½ terrain (gagnant ou non touché)","Le Bonus s’applique dans la limite de 3 points de suite (+2)"]]},{"id":"mt74","t":"mt","n":"Un peu fou ?","o":["Gérer une situation de stress","Savoir saisir sa chance et faire preuve d’audace"],"q":"Avant de jouer un point, le joueur peut dire « quitte ou double » : s'il le gagne, son score est multiplié par 2 ; s'il le perd, retour à 0.","w":"p","d":"Valable une seule fois","l":[["Dès qu’un joueur arrive à 5pts = changement de rôle","Le « quitte ou double » peut se tenter 2 fois / personne"],["La carte est valable pour les 2 joueurs","Bonus valable seulement à partir d’un point où je sers"],["La carte est valable pour les 2 joueurs","Bonus valable seulement à partir d’un point où je relance"]]},{"id":"mt75","t":"mt","n":"Même pas peur !","o":["Gérer une situation de stress","Savoir saisir sa chance"],"q":"Dès que le joueur est à 2 pts du match, le volant vaut 2 pts.","w":"p","d":"Volant de match","l":[["La carte est valable seulement une fois","Le serveur possède 2 chances au service"],["La carte est valable pour les 2 joueurs","Le Bonus est valable sur une zone décidée à l’avance (courte, médiane, longue)"],["La carte est valable pour les 2 joueurs","Le Bonus est valable seulement sur un coup joué dans le ½ terrain revers adverse (coup gagnant ou non touché)"]]}];
+const TH={
+ cp:{n:"Consignes particulières",s:"Coups de pouce",c:"#F0B73E",hi:"#5a3c00",
+  in:"Se remettre dans le match : prendre du recul, analyser son jeu et celui de l'adversaire, maintenir la pression.",
+  ob:["Moment où la carte est utilisée (écart au score)","Changement de stratégie après le bilan","Évolution de l'écart après l'utilisation"],
+  rg:["Quelle est ta stratégie ? A-t-elle changé après la carte ?","Où se trouve le point faible de ton adversaire ?","As-tu joué sur ce point faible ?"]},
+ sr:{n:"Service – retour",c:"#4A9BF0",hi:"#0d2f57",
+  in:"Prendre l'initiative dès le premier coup : varier les services (court, long, tendu, au corps), surprendre, et exploiter un retour faible.",
+  ob:["Type de service (court, long, tendu, au corps)","Zone visée au service","Qualité du retour : faute, neutre ou gagnant","Point gagné sur la frappe qui suit le service"],
+  rg:["Quel service met ton adversaire le plus en difficulté ? Pourquoi ?","Où se place le relanceur, et quel espace laisse-t-il libre ?","Comment ton retour peut-il te donner l'avantage dès la frappe suivante ?"]},
+ fc:{n:"Fond de court",c:"#7FE3D8",hi:"#0b4a44",
+  in:"Déplacer l'adversaire depuis le fond de court : viser les espaces libres et le revers, alterner long et court pour créer la rupture.",
+  ob:["Zones de chute (avant, centre, arrière ; côté revers)","Coups joués en revers par l'adversaire","Points gagnés sur un coup non touché","Replacement après la frappe"],
+  rg:["Où sont les espaces libres chez ton adversaire ?","Quand cherches-tu son revers, et que se passe-t-il ensuite ?","Quel coup te donne un volant favorable pour attaquer ?"]},
+ jf:{n:"Jeu au filet",c:"#E066A6",hi:"#5c0a35",
+  in:"Gagner au filet : qualité de main (amorti, contre-amorti) et attaque du volant court mal dosé (kill, rush).",
+  ob:["Amortis et contre-amortis tentés et réussis","Kills ou rushs réussis","Hauteur du volant au-dessus du filet","Fautes au filet"],
+  rg:["Comment faire tomber le volant le plus près possible du filet ?","À quel moment peux-tu attaquer un volant court ?","Que fais-tu quand ton adversaire est collé au filet ?"]},
+ cu:{n:"Mes cartes",c:"#C9C5BD",hi:"#1c1e21",in:"Cartes créées par l'enseignant pour son cycle ou sa classe.",ob:["Ce que vous avez choisi d'observer pour cette carte"],rg:["Qu'as-tu fait avec cette carte ?","Qu'est-ce qui a marché, qu'est-ce qui a manqué ?","Que changerais-tu au prochain match ?"]},
+ fo:{n:"Folie",c:"#D9412F",hi:"#fff",
+  in:"Prendre plaisir et oser : coups créatifs, prise de risque maîtrisée, jeu offensif.",
+  ob:["Coups « folie » tentés et réussis","Prise de risque au service","Réaction après un point perdu"],
+  rg:["Quel risque vaut la peine d'être pris, et à quel moment du match ?","Comment rester lucide quand le jeu s'emballe ?","Qu'as-tu osé aujourd'hui que tu n'osais pas avant ?"]},
+ mt:{n:"Mental",c:"#F5EA5A",hi:"#4d4500",
+  in:"Développer le mental : concentration, gestion du stress et des émotions, persévérance, attitude positive.",
+  ob:["Réaction après une faute (attitude, langage corporel)","Respect des rituels de concentration","Points joués avec une intention annoncée","Gestion des volants de match"],
+  rg:["Que fais-tu juste après un point perdu ?","Qu'est-ce qui t'aide à rester concentré sur le point à jouer ?","Comment as-tu géré le moment où le score était serré ?"]}
+};
+let CARDS=CARDS0.slice();let TK=Object.keys(TH);
+function syncCards(){CARDS=CARDS0.concat((typeof S!=="undefined"&&S&&S.custom)||[]);TK=Object.keys(TH).filter(k=>k!=="cu"||CARDS.some(c=>c.t==="cu"))}
+const LV=[
+ {s:"★",n:"Niveau 1",t:"Je découvre",d:"La carte est aménagée : annonces, aides, espace réduit, pour que le bonus soit accessible.",cr:"Obtenir le bonus au moins 1 fois dans le match.",j:"Je renvoie le volant et je commence à viser les espaces libres."},
+ {s:"★★",n:"Niveau 2",t:"Je m'organise",d:"Les contraintes se partagent : la carte vaut souvent pour les deux joueurs, il faut s'adapter au jeu adverse.",cr:"Obtenir le bonus au moins 2 fois dans le match.",j:"Je déplace mon adversaire avec une intention (zones, revers)."},
+ {s:"★★★",n:"Niveau 3",t:"Je construis",d:"Contraintes fortes, proches du vrai match : le bonus se gagne en construisant le point.",cr:"Obtenir le bonus 3 fois, ou gagner le match grâce à la carte.",j:"Je construis le point : je varie trajectoires et rythmes pour conclure."}
+];
+const QUI={p:"Le possesseur de la carte",d:"Les deux joueurs",a:"L'adversaire",r:"À réaliser pour les points du relanceur"};
+const COMPO=[
+ {k:"alea",n:"Aléatoire",d:"Tirage complet au hasard."},
+ {k:"aleaniv",n:"Aléatoire par niveau",d:"Hasard à l'intérieur de chaque niveau : un terrain réunit des joueurs du même niveau."},
+ {k:"niv",n:"Par niveau",d:"Terrains rangés du plus fort (terrain 1) au plus faible, selon niveau et résultats."},
+ {k:"homo",n:"Homogène",d:"Oppositions serrées : adversaires de force proche (niveau + résultats), équipes équilibrées en double."},
+ {k:"hetero",n:"Hétérogène",d:"Niveaux mélangés : un joueur fort et un joueur moins avancé sur chaque terrain, binômes mixtes en double."}
+];
+const SAMPLE=["Léa","Hugo","Inès","Nathan","Chloé","Yanis","Manon","Lucas","Sarah","Adam","Jade","Rayan","Zoé","Noah","Camille","Mathis","Lina","Tom"];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byId=id=>CARDS.find(c=>c.id===id);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const frDate=s=>{const [y,m,d]=s.split("-");return d+"/"+m+"/"+y};
+const KEY="areubad-v1";
+function fresh(){const c={id:uid(),name:"Classe exemple",sample:true,students:SAMPLE.map((n,i)=>({id:uid(),name:n,lv:[2,3,1,2,2,3,1,1,2,3,2,1,3,2,1,2,3,1][i],pr:true}))};
+ return {cls:c.id,classes:[c],set:{th:["sr"],courts:4,fmt:"simple",draw:"terrain",lvl:"auto",compo:"alea",jok:false,perdu:0,norep:true,excl:[],forced:null,mt:"temps",mv:6,bar:{w:3,n:2,l:1}},ses:null,hist:[],custom:[],dark:null,view:"seance"}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.classes||!S.classes.length)S=fresh();
+S.set=Object.assign(fresh().set,S.set||{});S.custom=S.custom||[];syncCards();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cls=()=>S.classes.find(c=>c.id===S.cls)||S.classes[0];
+const stu=id=>{for(const c of S.classes){const s=c.students.find(x=>x.id===id);if(s)return s}return {name:"?",lv:1,id}};
+let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)}
+
+/* ---------- cartes : rendu ---------- */
+function cardHTML(c,opt={}){
+ if(!c)return "";
+ if(c.id==="perdu")return `<div class="crd perdu ${opt.fl?"flip":""}" style="--c:#6c7077;--hi:#fff"><div class="ct" style="color:#fff"><span>Pas de carte</span></div><div class="cn">Perdu !</div><div class="bq"><span style="grid-column:1/-1">Pas de bonus pour ce match : jouer avec les règles habituelles.</span></div>${opt.act||""}</div>`;
+ const t=TH[c.t];
+ return `<div class="crd ${opt.fl?"flip":""}" style="--c:${t.c};--hi:${t.hi}"><div class="ct"><span>${esc(t.n)}</span>${opt.lv!=null?`<span>${LV[opt.lv].s}</span>`:""}</div><div class="cn">${esc(c.n)}</div><div class="bq"><i>QUOI ?</i><span>${esc(c.q)}</span><i>QUI ?</i><span>${esc(QUI[c.w]||c.w)}</span><i>QUAND ?</i><span>${esc(c.d)}</span></div>${opt.act||""}</div>`;
+}
+/* ---------- pool et tirage ---------- */
+function pool(){const st=S.set;let p=CARDS.filter(c=>st.th.includes(c.t)&&!st.excl.includes(c.id));return p}
+function drawN(n,avoid=[]){
+ const st=S.set;
+ if(st.forced&&byId(st.forced))return Array(n).fill(st.forced);
+ let p=pool().map(c=>c.id);
+ if(!p.length){toast("Aucune carte disponible : vérifiez les thèmes et les cartes exclues.");return Array(n).fill(null)}
+ const ses=S.ses;let avail=p.filter(id=>!avoid.includes(id));
+ if(st.norep&&ses){avail=avail.filter(id=>!ses.used.includes(id));
+  if(avail.length<n){ses.used=ses.used.filter(id=>!p.includes(id));avail=p.filter(id=>!avoid.includes(id));toast("Toutes les cartes du paquet ont été jouées : le paquet est remélangé.")}}
+ let deck=shuf(avail);for(let i=0;i<st.perdu;i++)deck.splice(Math.floor(Math.random()*(deck.length+1)),0,"perdu");
+ while(deck.length<n)deck=deck.concat(shuf(p));
+ const out=deck.slice(0,n);if(ses)out.forEach(id=>{if(id!=="perdu"&&!ses.used.includes(id))ses.used.push(id)});
+ return out;
+}
+const cardOf=id=>id==="perdu"?{id:"perdu"}:byId(id);
+function courtLv(ct){if(S.set.lvl!=="auto")return +S.set.lvl;const ids=[...ct.a,...ct.b];if(!ids.length)return 0;const m=ids.reduce((s,i)=>s+stu(i).lv,0)/ids.length;return Math.max(0,Math.min(2,Math.round(m)-1))}
+function drawRound(courts,keep){
+ if(S.set.draw==="all"){const d=drawN(1)[0],jk=CARDS.filter(c=>c.t==="cp");courts.forEach(ct=>{ct.ca=ct.cb=d;ct.jk=S.set.jok&&jk.length?shuf(jk)[0].id:null;ct.fl=true;if(!keep)ct.lvl=courtLv(ct)})}
+ else courts.forEach(ct=>{const l=ct.lvl;drawCourt(ct);if(keep&&l!=null)ct.lvl=l})}
+function drawCourt(ct){
+ const n=S.set.draw==="camp"?2:1;const d=drawN(n);
+ ct.ca=d[0];ct.cb=n===2?d[1]:d[0];
+ const jk=CARDS.filter(c=>c.t==="cp");ct.jk=S.set.jok?shuf(jk)[0].id:null;
+ ct.lvl=courtLv(ct);ct.fl=true;
+}
+/* ---------- statistiques ---------- */
+function histFor(scope){return S.hist.filter(h=>h.cls===S.cls&&(scope!=="ses"||(S.ses&&h.ses===S.ses.id)))}
+function stats(scope){
+ const H=histFor(scope),P={},C={};const b=S.set.bar;
+ const P0=id=>P[id]||(P[id]={id,mj:0,v:0,d:0,n:0,pts:0,pm:0,pc:0,bon:0});
+ for(const h of H){
+  const sides=[["a",h.a,h.sa,h.sb],["b",h.b,h.sb,h.sa]];
+  for(const [k,ids,me,op] of sides){
+   const win=me>op,draw=me===op;
+   for(const id of ids){const p=P0(id);p.mj++;p.pm+=me;p.pc+=op;if(h.ok[k])p.bon++;
+    if(draw){p.n++;p.pts+=b.n}else if(win){p.v++;p.pts+=b.w}else{p.d++;p.pts+=b.l}}
+   const cid=k==="a"?h.ca:h.cb;if(cid&&cid!=="perdu"){const c=C[cid]||(C[cid]={id:cid,tr:0,ok:0,w:0});c.tr++;if(h.ok[k])c.ok++;if(win)c.w++}
+  }
+ }
+ return {P,C,H};
+}
+function refCount(id){if(!S.ses)return 0;let n=S.hist.filter(h=>h.ses===S.ses.id&&(h.ref||[]).includes(id)).length;return n}
+function playCount(id){if(!S.ses)return 0;return S.hist.filter(h=>h.ses===S.ses.id&&(h.a.includes(id)||h.b.includes(id))).length}
+function perf(id){const {P}=statsCache||(statsCache=stats("all"));const p=P[id];if(!p||!p.mj)return 0;return ((p.v+p.n/2)/p.mj-.5)*.8}
+let statsCache=null;
+
+/* ---------- composition ---------- */
+function compose(){
+ statsCache=null;
+ const st=S.set,cap=st.fmt==="double"?4:2;
+ const pres=cls().students.filter(s=>s.pr).map(s=>s.id);
+ if(pres.length<2){toast("Il faut au moins 2 élèves présents.");return null}
+ let nC=Math.min(st.courts,Math.floor(pres.length/cap));let capU=cap;
+ if(nC<1){nC=1;capU=pres.length>=4&&cap===4?4:2}
+ const nPlay=nC*capU,nRef=pres.length-nPlay;
+ const order=shuf(pres).sort((x,y)=>(playCount(y)-refCount(y))-(playCount(x)-refCount(x)));
+ const refs=nRef>0?order.slice(0,nRef):[];
+ let pl=pres.filter(id=>!refs.includes(id));
+ const sc=id=>stu(id).lv+perf(id);
+ const mode=st.compo;
+ if(mode==="alea")pl=shuf(pl);
+ else if(mode==="aleaniv")pl=[3,2,1].flatMap(l=>shuf(pl.filter(id=>stu(id).lv===l)));
+ else if(mode==="niv")pl=shuf(pl).sort((x,y)=>sc(y)-sc(x));
+ else if(mode==="homo")pl=pl.map(id=>[id,sc(id)+(Math.random()-.5)*.5]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+ const courts=[];
+ if(mode==="hetero"){
+  const s=shuf(pl).sort((x,y)=>sc(y)-sc(x));
+  if(capU===2){const H=shuf(s.slice(0,nC)),L=shuf(s.slice(nC));for(let i=0;i<nC;i++)courts.push({a:[H[i]],b:[L[i]]})}
+  else{const q=[0,1,2,3].map(k=>shuf(s.slice(k*nC,(k+1)*nC)));for(let i=0;i<nC;i++)courts.push({a:[q[0][i],q[3][i]],b:[q[1][i],q[2][i]]})}
+ }else{
+  for(let i=0;i<nC;i++){const g=pl.slice(i*capU,(i+1)*capU);
+   if(capU===2)courts.push(Math.random()<.5?{a:[g[0]],b:[g[1]]}:{a:[g[1]],b:[g[0]]});
+   else if(mode==="alea"||mode==="aleaniv"){const r=shuf(g);courts.push({a:[r[0],r[1]],b:[r[2],r[3]]})}
+   else courts.push({a:[g[0],g[3]],b:[g[1],g[2]]})}
+  if(mode==="aleaniv"){const o=shuf(courts);courts.length=0;courts.push(...o)}
+ }
+ courts.forEach(c=>c.ref=[]);refs.forEach((id,i)=>courts[i%nC].ref.push(id));
+ return courts;
+}
+function newRes(){return {sa:"",sb:"",ok:{a:false,b:false}}}
+function startSession(){
+ const courts=compose();if(!courts)return;
+ S.ses={id:uid(),date:today(),round:1,used:[],courts:[]};
+ courts.forEach(c=>{Object.assign(c,{res:newRes()})});drawRound(courts);S.ses.courts=courts;
+ save();go("terrains");toast("Terrains composés et cartes tirées.");
+}
+function rotate(mode){
+ const ses=S.ses,cs=ses.courts;
+ if(mode==="new"){const courts=compose();if(!courts)return;courts.forEach(c=>c.res=newRes());ses.courts=courts}
+ else{cs.forEach(c=>c.res=newRes())}
+ ses.round++;drawRound(ses.courts);
+}
+/* ---------- navigation ---------- */
+const V=["seance","terrains","suivi","cartes","eleves"];
+function go(v){if(!V.includes(v))v="seance";S.view=v;save();
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ R[v]();window.scrollTo(0,0);try{if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}catch(e){}}
+const R={};
+function hdr(){const s=document.getElementById("clsSel");s.innerHTML=S.classes.map(c=>`<option value="${c.id}" ${c.id===S.cls?"selected":""}>${esc(c.name)}</option>`).join("");
+ document.documentElement.dataset.theme=S.dark===true?"dark":S.dark===false?"light":(document.documentElement.dataset.theme||"")}
+
+/* ---------- vue Séance ---------- */
+R.seance=()=>{
+ const st=S.set,c=cls(),pres=c.students.filter(s=>s.pr).length,cap=st.fmt==="double"?4:2;
+ const nC=Math.max(1,Math.min(st.courts,Math.floor(pres/cap)));const nRef=Math.max(0,pres-nC*cap);
+ const all=TK.every(k=>st.th.includes(k));
+ const np=pool().length;
+ document.getElementById("v-seance").innerHTML=`<div class="grid2"><div>
+ <div class="box"><h2>Préparer la séance</h2>
+ <details class="how"><summary>Comment fonctionne Are U Bad ?</summary><ol class="sm">
+ <li>Choisissez le thème travaillé (ou toutes les cartes) et le nombre de terrains.</li>
+ <li>L'application compose les terrains et tire une carte par terrain (ou par camp).</li>
+ <li>Chaque carte donne un bonus : <b>QUOI</b> (ce qui rapporte), <b>QUI</b> (qui en profite), <b>QUAND</b> (pendant combien de temps). Le niveau ★ fixe les consignes particulières du match.</li>
+ <li>Pendant le jeu, vous saisissez les scores et les bonus obtenus.</li>
+ <li>À la fin du tour : rotation, nouveau tirage, et le suivi propose des évolutions et des situations d'apprentissage.</li></ol>
+ <p class="sm mut">Tout se fait sur l'appareil de l'enseignant : pas de QR code, pas de téléphone élève. Vous pouvez projeter les cartes pour la classe.</p></details>
+ <span class="lbl">Thème travaillé</span>
+ <div class="row"><button class="chip" data-act="thall" aria-pressed="${all}">Toutes les cartes</button>${TK.map(k=>`<button class="chip" data-act="th" data-t="${k}" aria-pressed="${st.th.includes(k)}"><span class="dot" style="background:${TH[k].c}"></span>${TH[k].n}</button>`).join("")}</div>
+ <p class="sm mut" style="margin:6px 0 0">${np} carte${np>1?"s":""} dans le paquet${st.excl.length?` · ${st.excl.length} exclue${st.excl.length>1?"s":""}`:""}${st.forced?` · carte imposée : <b>${esc(byId(st.forced)?.n)}</b>`:""}</p>
+ <span class="lbl">Nombre de terrains</span>
+ <div class="row"><div class="step"><button data-act="courts" data-d="-1" aria-label="Moins">−</button><output>${st.courts}</output><button data-act="courts" data-d="1" aria-label="Plus">+</button></div>
+ <span class="sm mut">${pres} élève${pres>1?"s":""} présent${pres>1?"s":""} → ${nC} terrain${nC>1?"s":""} utilisé${nC>1?"s":""}${nRef?`, ${nRef} arbitre${nRef>1?"s":""}-observateur${nRef>1?"s":""}`:""}</span></div>
+ ${nRef>nC&&st.courts<Math.floor(pres/cap)?`<p class="note" style="margin:8px 0 0">Plus d'arbitres que de terrains : avec ${Math.floor(pres/cap)} terrains, tout le monde joue (les arbitres tournent à chaque tour).</p>`:""}
+ <span class="lbl">Format</span>
+ <div class="seg">${[["simple","Simple (1 contre 1)"],["double","Double (2 contre 2)"]].map(([k,n])=>`<button data-act="set" data-k="fmt" data-val="${k}" aria-pressed="${st.fmt===k}">${n}</button>`).join("")}</div>
+ <span class="lbl">Tirage des cartes</span>
+ <div class="seg">${[["terrain","1 carte par terrain"],["camp","1 carte par camp"],["all","1 carte pour tous les matchs"]].map(([k,n])=>`<button data-act="set" data-k="draw" data-val="${k}" aria-pressed="${st.draw===k}">${n}</button>`).join("")}</div>
+ ${st.draw==="all"?`<p class="sm mut" style="margin:6px 0 0">Une seule carte pour toute la classe : tous les terrains jouent le même bonus. Le niveau ★ reste réglable terrain par terrain.</p>`:""}
+ <span class="lbl">Niveau des consignes</span>
+ <div class="seg">${[["auto","Auto (selon les joueurs)"],["0","★"],["1","★★"],["2","★★★"]].map(([k,n])=>`<button data-act="set" data-k="lvl" data-val="${k}" aria-pressed="${String(st.lvl)===k}">${n}</button>`).join("")}</div>
+ <span class="lbl">Match</span>
+ <div class="row"><div class="seg">${[["temps","En temps"],["points","En points"]].map(([k,n])=>`<button data-act="set" data-k="mt" data-val="${k}" aria-pressed="${st.mt===k}">${n}</button>`).join("")}</div>
+ <div class="step"><button data-act="mv" data-d="-1" aria-label="Moins">−</button><output>${st.mv}</output><button data-act="mv" data-d="1" aria-label="Plus">+</button></div><span class="mut">${st.mt==="temps"?"minutes":"points"}</span></div>
+ </div>
+ <div class="box">${S.ses?`<p style="margin:0 0 10px">Séance en cours du ${frDate(S.ses.date)}, tour ${S.ses.round}.</p><div class="row"><button class="btn pri" data-act="goT" style="flex:1">Reprendre les terrains</button><button class="btn gh" data-act="start" style="flex:1">Nouvelle séance</button></div>`:`<button class="btn pri big" data-act="start">Composer et tirer les cartes</button>`}</div>
+ </div><div>
+ <div class="box"><h2>Composer les équipes</h2><div class="opts">${COMPO.map(o=>`<button class="opt" data-act="set" data-k="compo" data-val="${o.k}" aria-pressed="${st.compo===o.k}"><b>${o.n}</b><span>${o.d}</span></button>`).join("")}</div>
+ <p class="sm mut" style="margin:10px 0 0">Après le tirage, touchez deux joueurs pour les échanger (composition manuelle).</p></div>
+ <div class="box"><h2>Options du jeu</h2>
+ ${tg("norep","Tirage sans remise","Une carte déjà jouée dans la séance ne revient qu'une fois le paquet épuisé.")}
+ ${tg("jok","Coups de pouce","Une carte Consignes particulières (Tête de pioche, On l'aime) par terrain, pour le joueur mené au score.")}
+ <div class="tg"><div class="step"><button data-act="perdu" data-d="-1" aria-label="Moins">−</button><output>${st.perdu}</output><button data-act="perdu" data-d="1" aria-label="Plus">+</button></div><div><b>Cartes « Perdu »</b><div class="sm mut">Cartes sans bonus glissées dans le paquet, comme dans le diaporama d'origine.</div></div></div>
+ </div>
+ </div></div>`;
+};
+function tg(k,n,d){return `<div class="tg"><button class="sw" data-act="tog" data-k="${k}" aria-pressed="${!!S.set[k]}" aria-label="${n}"></button><div><b>${n}</b><div class="sm mut">${d}</div></div></div>`}
+
+/* ---------- vue Terrains ---------- */
+let sel=null;
+R.terrains=()=>{
+ const el=document.getElementById("v-terrains"),ses=S.ses;
+ if(!ses){el.innerHTML=`<div class="box empty"><div class="crd back">Are U Bad</div><h2>Aucun terrain pour l'instant</h2><p class="mut">Préparez la séance puis lancez le tirage.</p><button class="btn pri" data-act="goS">Préparer la séance</button></div>`;return}
+ const nm=ids=>ids.map(id=>esc(stu(id).name)).join(" et ");
+ const prevBox=ses.prev&&ses.prev.rows.length?`<details class="box prev"><summary><b>Résultats du tour ${ses.prev.round}</b>&nbsp;<span class="mut sm">(${ses.prev.rows.length} match${ses.prev.rows.length>1?"s":""}, touchez pour voir)</span></summary>${ses.prev.rows.map(r=>{const wa=r.sa>r.sb,wb=r.sb>r.sa;return `<div class="msl"><span class="msn ${wa?"win":""}">${wa?"✓ ":""}${nm(r.a)}</span><b class="mss">${r.sa} – ${r.sb}</b><span class="msn ${wb?"win":""}">${wb?"✓ ":""}${nm(r.b)}</span><em>Terrain ${r.i}${r.sa===r.sb?" · égalité":""}${r.ok.a||r.ok.b?" · bonus obtenu : "+[r.ok.a?"camp A":"",r.ok.b?"camp B":""].filter(Boolean).join(" et "):""}</em></div>`}).join("")}</details>`:"";
+ const al=S.set.draw==="all"&&ses.courts[0];
+ const allBox=al?`<div class="box allc"><div>${cardHTML(cardOf(al.ca),{fl:al.fl})}</div><div><h2>Une carte pour tous les terrains</h2><p class="mut" style="margin:6px 0 12px">Tous les matchs jouent la même carte. Le niveau ★ se règle terrain par terrain.</p><div class="row"><button class="btn" data-act="openid" data-id="${al.ca}">Voir la carte et ses consignes</button><button class="btn" data-act="redraw" data-i="0" data-s="a">↻ Retirer la carte</button></div></div></div>`:"";
+ const thn=TK.every(k=>S.set.th.includes(k))?"Toutes les cartes":S.set.th.map(k=>TH[k].n).join(", ");
+ el.innerHTML=`<div class="tbar"><div><h2>Tour ${ses.round}</h2><div class="mut sm">${esc(thn)} · ${ses.courts.length} terrain${ses.courts.length>1?"s":""} · match ${S.set.mt==="temps"?S.set.mv+" min":"en "+S.set.mv+" pts"}</div></div>
+ <div class="row"><button class="btn gh" data-act="redrawAll">Retirer toutes les cartes</button><button class="btn gh" data-act="recompose">Recomposer</button><button class="btn" data-act="obs">Fiches d'observation</button><button class="btn" data-act="proj">Projeter pour la classe</button></div></div>
+ ${prevBox}${allBox}<div class="courts ${S.set.draw==="camp"?"camp":""}">${ses.courts.map((c,i)=>courtHTML(c,i)).join("")}</div>
+ <div class="endbar"><label for="rot" class="sm" style="font-weight:700">Après validation</label><select id="rot"><option value="new">Nouvelle composition (${esc(COMPO.find(o=>o.k===S.set.compo).n.toLowerCase())})</option><option value="same">Mêmes oppositions, nouvelles cartes</option><option value="stop">Terminer la séance</option></select><button class="btn pri" data-act="validate">Valider les résultats</button></div>`;
+ ses.courts.forEach(c=>delete c.fl);
+};
+function plBtn(id,i,s,j){const p=stu(id);const on=sel&&sel.i===i&&sel.s===s&&sel.j===j;return `<button class="pl ${on?"sel":""}" data-act="pick" data-i="${i}" data-s="${s}" data-j="${j}">${esc(p.name)}<small>${LV[p.lv-1]?.s||""}</small></button>`}
+function courtHTML(c,i){
+ const r=c.res,lvl=c.lvl??0;
+ const act=(side)=>`<div class="cact"><button data-act="open" data-i="${i}" data-s="${side}">Voir</button><button data-act="redraw" data-i="${i}" data-s="${side}">↻ Retirer</button></div>`;
+ const cards=S.set.draw==="all"?`<div class="allref"><span><b>${esc(cardOf(c.ca)?.n||"Perdu !")}</b> · consignes ${LV[lvl].s}</span><button class="btn" data-act="open" data-i="${i}" data-s="a">Voir les consignes</button></div>`:S.set.draw==="camp"?`<div class="cards2"><div><div class="sm mut">Camp A</div>${cardHTML(cardOf(c.ca),{lv:lvl,fl:c.fl,act:act("a")})}</div><div><div class="sm mut">Camp B</div>${cardHTML(cardOf(c.cb),{lv:lvl,fl:c.fl,act:act("b")})}</div></div>`:cardHTML(cardOf(c.ca),{lv:lvl,fl:c.fl,act:act("a")});
+ const all=[...c.a.map(id=>[id,"a"]),...c.b.map(id=>[id,"b"])];
+ const sa=r.sa===""?"":+r.sa,sb=r.sb===""?"":+r.sb;
+ return `<article class="court"><div class="ch"><h3>Terrain ${i+1}</h3><div class="lv" role="group" aria-label="Niveau du terrain">${LV.map((l,k)=>`<button data-act="clv" data-i="${i}" data-k="${k}" aria-pressed="${lvl===k}" title="${l.n} : ${l.t}">${l.s}</button>`).join("")}</div></div>
+ <div class="vs"><div class="side">${c.a.map((id,j)=>plBtn(id,i,"a",j)).join("")}</div><span class="vsx">contre</span><div class="side">${c.b.map((id,j)=>plBtn(id,i,"b",j)).join("")}</div></div>
+ ${c.ref&&c.ref.length?`<div class="refs">Arbitre-observateur : ${c.ref.map((id,j)=>plBtn(id,i,"ref",j)).join("")}</div>`:""}
+ ${cards}
+ ${c.jk?`<button class="jk" data-act="openid" data-id="${c.jk}" data-i="${i}">Coup de pouce pour le joueur mené : <b>${esc(byId(c.jk).n)}</b></button>`:""}
+ <div class="res"><div><div class="sc"><button data-act="sc" data-i="${i}" data-s="sa" data-d="-1" aria-label="Retirer un point au camp A">−</button><input inputmode="numeric" type="number" min="0" data-f="sa" data-i="${i}" value="${esc(r.sa)}" aria-label="Score camp A"><button data-act="sc" data-i="${i}" data-s="sa" data-d="1" aria-label="Ajouter un point au camp A">+</button></div><button class="okb" data-act="ok" data-i="${i}" data-s="a" aria-pressed="${r.ok.a}">Bonus obtenu ${S.set.draw==="camp"?"(A)":"A"}</button></div>
+ <span class="vsx" style="padding-top:10px">–</span>
+ <div><div class="sc"><button data-act="sc" data-i="${i}" data-s="sb" data-d="-1" aria-label="Retirer un point au camp B">−</button><input inputmode="numeric" type="number" min="0" data-f="sb" data-i="${i}" value="${esc(r.sb)}" aria-label="Score camp B"><button data-act="sc" data-i="${i}" data-s="sb" data-d="1" aria-label="Ajouter un point au camp B">+</button></div><button class="okb" data-act="ok" data-i="${i}" data-s="b" aria-pressed="${r.ok.b}">Bonus obtenu ${S.set.draw==="camp"?"(B)":"B"}</button></div></div></article>`;
+}
+function validate(){
+ const ses=S.ses,mode=document.getElementById("rot").value;let n=0,miss=0;
+ const prev=[];
+ ses.courts.forEach((c,i)=>{const r=c.res;if(r.sa===""||r.sb===""){miss++;return}
+  prev.push({i:i+1,a:c.a.slice(),b:c.b.slice(),sa:+r.sa,sb:+r.sb,ok:{...r.ok}});
+  S.hist.push({ses:ses.id,date:ses.date,cls:S.cls,round:ses.round,court:i+1,lvl:c.lvl,th:S.set.th.slice(),a:c.a.slice(),b:c.b.slice(),ref:(c.ref||[]).slice(),ca:c.ca,cb:c.cb,sa:+r.sa,sb:+r.sb,ok:{...r.ok}});n++});
+ if(!n){toast("Saisissez au moins un score avant de valider.");return}
+ ses.prev={round:ses.round,rows:prev};
+ if(mode==="stop"){S.ses=null;save();go("suivi");toast(`${n} match${n>1?"s":""} enregistré${n>1?"s":""}. Séance terminée : voici la synthèse.`);return}
+ rotate(mode);save();R.terrains();window.scrollTo({top:0,behavior:"smooth"});
+ toast(`${n} match${n>1?"s":""} enregistré${n>1?"s":""}${miss?` (${miss} terrain${miss>1?"s":""} sans score ignoré${miss>1?"s":""})`:""}. Tour ${ses.round} prêt.`);
+}
+
+/* ---------- calque carte + situation ---------- */
+let ovCtx=null;
+function openCard(id,ctx={}){
+ const c=cardOf(id);if(!c)return;ovCtx={id,...ctx};const lv=ctx.lv??0;
+ const ovb=document.getElementById("ovb");
+ if(id==="perdu"){ovb.innerHTML=`<button class="x" data-act="close" aria-label="Fermer">×</button><div style="max-width:320px">${cardHTML(c)}</div>`;showOv();return}
+ const t=TH[c.t];
+ ovb.className="ovb";
+ ovb.innerHTML=`<button class="x noprint" data-act="close" aria-label="Fermer">×</button>
+ <div class="big"><div>${cardHTML(c,{lv})}</div><div>
+ <h2 style="font-size:34px;padding-right:50px">${esc(c.n)}</h2><div class="mut">${esc(t.n)}</div>
+ <h3 style="font-size:19px;margin:12px 0 4px">Objectifs</h3><ul style="margin:0;padding-left:20px">${c.o.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>
+ <div class="lvtabs noprint" role="group" aria-label="Niveau">${LV.map((l,k)=>`<button data-act="olv" data-k="${k}" aria-pressed="${lv===k}">${l.s} ${l.t}</button>`).join("")}</div>
+ <div class="note" style="margin-bottom:8px"><b>${LV[lv].n} · ${LV[lv].t}.</b> ${LV[lv].d}</div>
+ <ul class="cons">${c.l[lv].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <div class="row noprint" style="margin-top:12px"><button class="btn" data-act="speak">Lire à voix haute</button><button class="btn" data-act="sit">${ctx.sit?"Masquer":"Situation d'apprentissage"}</button>${ctx.i!=null&&!ctx.jk?`<button class="btn gh" data-act="ovredraw">↻ Retirer cette carte</button>`:""}</div>
+ </div></div>${ctx.sit?sitHTML(c,lv):""}`;
+ showOv();
+}
+function showOv(){document.getElementById("ov").classList.add("on");document.body.style.overflow="hidden"}
+function closeOv(){document.getElementById("ov").classList.remove("on");document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}ovCtx=null}
+function sitData(c,lv){const t=TH[c.t],st=S.set;
+ return {titre:`${c.n} — ${t.n}`,but:c.q,obj:c.o,org:[`1 terrain, ${st.fmt==="double"?"2 contre 2":"1 contre 1"}, plus 1 arbitre-observateur qui change à chaque match.`,`Match ${st.mt==="temps"?"de "+st.mv+" minutes":"en "+st.mv+" points"}.`,`Bénéficiaire du bonus : ${(QUI[c.w]||c.w).toLowerCase()}. Durée : ${c.d.charAt(0).toLowerCase()+c.d.slice(1)}.`],
+ cons:c.l[lv],cr:LV[lv].cr,
+ simp:lv>0?c.l[lv-1]:["Rester au niveau 1 en accordant le bonus dès la première tentative réussie.","Jouer un match plus court pour multiplier les essais."],
+ comp:lv<2?c.l[lv+1]:["Rester au niveau 3 en ne comptant le bonus que sur un coup non touché.","Limiter la carte à une seule utilisation dans le match."],
+ ob:t.ob,rg:t.rg,int:t.in}}
+function sitHTML(c,lv){const d=sitData(c,lv);const li=a=>`<ul style="margin:0;padding-left:20px">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ return `<div class="sit"><div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Situation d'apprentissage · ${LV[lv].s}</h2><div class="row noprint"><button class="btn" data-act="copysit">Copier la fiche</button><button class="btn" data-act="print">Imprimer</button></div></div>
+ <p class="mut" style="margin:6px 0 0">${esc(d.int)}</p>
+ <h3>But pour l'élève</h3><p style="margin:0">${esc(d.but)}</p>
+ <h3>Organisation</h3>${li(d.org)}
+ <h3>Consignes (${LV[lv].n})</h3>${li(d.cons)}
+ <h3>Critère de réussite</h3><p style="margin:0">${esc(d.cr)}</p>
+ <div class="grid2" style="margin-top:4px"><div><h3>Pour simplifier</h3>${li(d.simp)}</div><div><h3>Pour complexifier</h3>${li(d.comp)}</div></div>
+ <h3>Fiche de l'observateur</h3><div class="scroll"><table><thead><tr><th>À observer</th><th class="n">Tentatives</th><th class="n">Réussites</th></tr></thead><tbody>${d.ob.map(o=>`<tr><td>${esc(o)}</td><td class="n">………</td><td class="n">………</td></tr>`).join("")}<tr><td>Bonus de la carte : ${esc(c.n)}</td><td class="n">………</td><td class="n">………</td></tr></tbody></table></div>
+ <h3>Questions pour réguler</h3>${li(d.rg)}</div>`}
+function sitText(c,lv){const d=sitData(c,lv);const L=a=>a.map(x=>"- "+x).join("\n");
+ return `SITUATION D'APPRENTISSAGE — ${d.titre} (${LV[lv].n})\n${d.int}\n\nBut pour l'élève\n${d.but}\n\nObjectifs\n${L(d.obj)}\n\nOrganisation\n${L(d.org)}\n\nConsignes\n${L(d.cons)}\n\nCritère de réussite\n${d.cr}\n\nPour simplifier\n${L(d.simp)}\n\nPour complexifier\n${L(d.comp)}\n\nÀ observer\n${L(d.ob)}\n\nQuestions pour réguler\n${L(d.rg)}\n\nAre U Bad · EPS Mania`}
+function copy(txt,ok){try{navigator.clipboard.writeText(txt).then(()=>toast(ok),()=>fallbackCopy(txt,ok))}catch(e){fallbackCopy(txt,ok)}}
+function fallbackCopy(txt,ok){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(ok)}catch(e){toast("Copie impossible ici.")}ta.remove()}
+let DLNS=null;try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(n=>{DLNS=n}).catch(()=>{})}catch(e){}
+function dl(name,txt,type){if(DLNS){DLNS.save({filename:name,data:"\ufeff"+txt}).then(()=>toast("Fichier enregistré : "+name),()=>toast("Téléchargement annulé : vous pouvez utiliser Copier."));return}
+ if(window.claude){toast("Téléchargement indisponible ici : utilisez Copier.");return}
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Fichier téléchargé : "+name+" (sinon utilisez Copier).")}catch(e){toast("Téléchargement indisponible ici : utilisez Copier.")}}
+
+/* ---------- fiches d'observation ---------- */
+function obsSheets(){const ses=S.ses;if(!ses)return;const ovb=document.getElementById("ovb");ovb.className="ovb";
+ const nm=ids=>ids.length?ids.map(id=>esc(stu(id).name)).reduce((t,x,i,r)=>t+(i?(i===r.length-1?" et ":", "):"")+x,""):"………";
+ const dots="………………";
+ const sheet=(c,i)=>{const ids=[...new Set(S.set.draw==="camp"?[c.ca,c.cb]:[c.ca])],cards=ids.map(cardOf).filter(x=>x&&x.t);const lv=c.lvl??0;
+  const rows=[...new Set(cards.flatMap(x=>TH[x.t].ob))];
+  return `<section class="obs"><h2>Are U Bad · tour ${ses.round} · Terrain ${i+1}</h2>
+  <p style="margin:4px 0"><b>Camp A :</b> ${nm(c.a)} &nbsp; <b>Camp B :</b> ${nm(c.b)}<br><b>Arbitre-observateur :</b> ${nm(c.ref||[])} · match ${S.set.mt==="temps"?S.set.mv+" minutes":"en "+S.set.mv+" points"} · niveau ${LV[lv].s}</p>
+  ${ids.map(id=>{const x=cardOf(id);if(!x)return"";if(!x.t)return `<div class="obc"><b>Perdu !</b> Pas de bonus pour ce match : jeu habituel.</div>`;return `<div class="obc"><b>${S.set.draw==="camp"?(id===c.ca?"Camp A : ":"Camp B : "):"Carte : "}${esc(x.n)}</b> (${esc(TH[x.t].n)})<br><b>QUOI ?</b> ${esc(x.q)} · <b>QUI ?</b> ${esc(QUI[x.w]||x.w)} · <b>QUAND ?</b> ${esc(x.d)}<br><b>Consignes ${LV[lv].s} :</b> ${x.l[lv].map(esc).join(" ; ")}</div>`}).join("")}
+  <table><thead><tr><th>À observer</th><th class="n">Camp A</th><th class="n">Camp B</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o)}</td><td class="n">${dots}</td><td class="n">${dots}</td></tr>`).join("")}<tr><td><b>Bonus de la carte obtenu</b></td><td class="n">☐ oui &nbsp; ☐ non</td><td class="n">☐ oui &nbsp; ☐ non</td></tr><tr><td><b>Score final</b></td><td class="n">${dots}</td><td class="n">${dots}</td></tr></tbody></table>
+  <p style="margin:4px 0"><b>Ce que j'ai remarqué (à dire aux joueurs) :</b> ${dots}${dots}${dots}</p></section>`};
+ ovb.innerHTML=`<button class="x noprint" data-act="close" aria-label="Fermer">×</button><div class="row noprint" style="justify-content:space-between;padding-right:50px"><h2 style="font-size:30px">Fiches d'observation du tour ${ses.round}</h2><button class="btn pri" data-act="print">Imprimer (une fiche par terrain)</button></div><p class="sm mut noprint">Une fiche par terrain, à donner à l'arbitre-observateur : joueurs, carte, consignes et grille d'observation.</p>${ses.courts.map(sheet).join("")}`;
+ showOv()}
+/* ---------- créer sa carte ---------- */
+let ced=null;
+function cardForm(c0){const c=c0||{n:"",t:"cu",q:"",w:"p",d:"Valable une fois",o:[],l:[[],[],[]]};
+ const ovb=document.getElementById("ovb");ovb.className="ovb";
+ const ta=(id,lab,arr,ph)=>`<label class="lbl" for="${id}">${lab}</label><textarea id="${id}" rows="3" placeholder="${esc(ph||"Une consigne par ligne")}">${esc((arr||[]).join("\n"))}</textarea>`;
+ ced=c0&&c0.id&&String(c0.id)[0]==="u"?c0.id:null;
+ ovb.innerHTML=`<button class="x noprint" data-act="close" aria-label="Fermer">×</button><h2 style="font-size:30px;padding-right:50px">${ced?"Modifier ma carte":"Créer ma carte"}</h2>
+ <p class="sm mut">Une carte = un bonus. Les consignes sont écrites pour chaque niveau ★ : si vous laissez ★★ ou ★★★ vide, la carte reprend les consignes du niveau précédent.</p>
+ <div class="grid2"><div>
+ <label class="lbl" for="ce-n">Nom de la carte</label><input class="inp" id="ce-n" value="${esc(c.n)}" style="width:100%" maxlength="40">
+ <label class="lbl" for="ce-t">Thème (couleur de la carte)</label><select class="inp" id="ce-t" style="width:100%">${Object.keys(TH).map(k=>`<option value="${k}" ${c.t===k?"selected":""}>${esc(TH[k].n)}</option>`).join("")}</select>
+ <label class="lbl" for="ce-q">QUOI ? Ce qui rapporte le bonus</label><textarea id="ce-q" rows="3">${esc(c.q)}</textarea>
+ <label class="lbl" for="ce-w">QUI ? Qui en profite</label><select class="inp" id="ce-w" style="width:100%">${Object.entries(QUI).map(([k,v])=>`<option value="${k}" ${c.w===k?"selected":""}>${esc(v)}</option>`).join("")}</select>
+ <label class="lbl" for="ce-d">QUAND ? Pendant combien de temps</label><input class="inp" id="ce-d" value="${esc(c.d)}" style="width:100%" maxlength="60">
+ </div><div>${ta("ce-o","Objectifs",c.o,"Un objectif par ligne")}${LV.map((l,k)=>ta("ce-l"+k,`Consignes ${l.s} ${l.t}`,c.l[k])).join("")}</div></div>
+ <div class="row" style="margin-top:14px"><button class="btn pri" data-act="csave">Enregistrer la carte</button><button class="btn gh" data-act="close">Annuler</button></div>`;
+ showOv()}
+function saveCardForm(){const g=id=>document.getElementById(id).value.trim(),L=id=>g(id).split("\n").map(x=>x.trim()).filter(Boolean);
+ const n=g("ce-n"),q=g("ce-q");if(!n||!q){toast("Donnez un nom à la carte et dites ce qui rapporte le bonus (QUOI ?).");return}
+ const l0=L("ce-l0");if(!l0.length){toast("Écrivez au moins une consigne pour le niveau ★.");return}
+ let l1=L("ce-l1"),l2=L("ce-l2");if(!l1.length)l1=l0.slice();if(!l2.length)l2=l1.slice();const o=L("ce-o");
+ const card={id:ced||"u"+uid(),t:g("ce-t")||"cu",n,o:o.length?o:["Obtenir le bonus de la carte"],q,w:g("ce-w")||"p",d:g("ce-d")||"Valable une fois",l:[l0,l1,l2]};
+ const all=TK.every(k=>S.set.th.includes(k));
+ const i=S.custom.findIndex(x=>x.id===card.id);if(i>-1)S.custom[i]=card;else S.custom.push(card);
+ syncCards();let add="";if(all||!S.set.th.includes(card.t)){if(!S.set.th.includes(card.t)){S.set.th.push(card.t);add=" Le thème « "+TH[card.t].n+" » est ajouté au paquet."}}
+ closeOv();ced=null;save();if(S.view==="cartes"){cf="all";R.cartes()}else if(S.view==="seance")R.seance();toast("Carte enregistrée."+add)}
+/* ---------- projection ---------- */
+function proj(){const ses=S.ses;if(!ses)return;const ovb=document.getElementById("ovb");ovb.className="ovb proj";
+ ovb.innerHTML=`<button class="x" data-act="close" aria-label="Fermer">×</button><h2 style="font-size:36px">Are U Bad · tour ${ses.round}</h2>${S.set.draw==="all"&&ses.courts[0]?`<div class="pcard">${cardHTML(cardOf(ses.courts[0].ca),{})}</div>`:""}<div class="pgrid">${ses.courts.map((c,i)=>`<div class="pc"><h3>Terrain ${i+1}</h3><div class="nm">${c.a.map(id=>esc(stu(id).name)).join(" et ")} <span style="color:#8b9096">contre</span> ${c.b.map(id=>esc(stu(id).name)).join(" et ")}</div>${S.set.draw==="camp"?`<div class="cards2">${cardHTML(cardOf(c.ca),{lv:c.lvl})}${cardHTML(cardOf(c.cb),{lv:c.lvl})}</div>`:(S.set.draw==="all"?`<div class="sm" style="color:#c9c5bd">Niveau ${LV[c.lvl||0].s}</div>`:cardHTML(cardOf(c.ca),{lv:c.lvl}))}</div>`).join("")}</div>`;
+ showOv();try{document.getElementById("ov").requestFullscreen?.().catch(()=>{})}catch(e){}}
+
+/* ---------- vue Suivi ---------- */
+let scope="ses";
+R.suivi=()=>{
+ const el=document.getElementById("v-suivi");
+ const hasSes=S.hist.some(h=>h.cls===S.cls&&S.ses&&h.ses===S.ses.id);
+ const lastSes=[...S.hist].reverse().find(h=>h.cls===S.cls)?.ses;
+ if(scope==="ses"&&!hasSes&&lastSes)scope="last";
+ const H0=S.hist.filter(h=>h.cls===S.cls);
+ const H=scope==="all"?H0:H0.filter(h=>h.ses===(scope==="ses"&&S.ses?S.ses.id:lastSes));
+ const {P,C}=statsFromHist(H);
+ const ps=Object.values(P).map(p=>({...p,s:stu(p.id)})).sort((x,y)=>y.pts-x.pts||y.pm-y.pc-(x.pm-x.pc));
+ const cs=Object.values(C).map(c=>({...c,c:byId(c.id),r:c.tr?c.ok/c.tr:0})).filter(c=>c.c).sort((x,y)=>y.tr-x.tr);
+ const tr=cs.reduce((s,c)=>s+c.tr,0),okn=cs.reduce((s,c)=>s+c.ok,0);
+ const scopeBtns=`<div class="seg">${[["ses","Dernière séance"],["all","Tout le cycle"]].map(([k,n])=>`<button data-act="scope" data-k="${k}" aria-pressed="${(scope==="all")===(k==="all")}">${n}</button>`).join("")}</div>`;
+ if(!H.length){el.innerHTML=`<div class="tbar"><h2 style="font-size:30px">Suivi et évolutions</h2>${scopeBtns}</div><div class="box empty"><h2>Pas encore de résultats</h2><p class="mut">Saisissez les scores sur les terrains puis validez un tour : le classement, la synthèse et les propositions d'évolution apparaîtront ici.</p><button class="btn pri" data-act="goT">Aller aux terrains</button></div>${backupBox()}`;return}
+ const hard=cs.filter(c=>c.tr>=2&&c.r<.34),easy=cs.filter(c=>c.tr>=2&&c.r>.75);
+ const up=ps.filter(p=>p.mj>=3&&(p.v+p.n/2)/p.mj>=.75&&p.s.lv<3),down=ps.filter(p=>p.mj>=3&&(p.v+p.n/2)/p.mj<=.25&&p.s.lv>1);
+ const best=cs.filter(c=>c.tr>=2).sort((x,y)=>y.r-x.r)[0],worst=cs.filter(c=>c.tr>=2).sort((x,y)=>x.r-y.r)[0];
+ const syn=[`${H.length} match${H.length>1?"s":""} joué${H.length>1?"s":""} par ${ps.length} élève${ps.length>1?"s":""}, ${new Set(H.map(h=>h.ses+"-"+h.round)).size} tour${new Set(H.map(h=>h.ses+"-"+h.round)).size>1?"s":""}.`,
+  tr?`Bonus des cartes obtenus ${Math.round(okn/tr*100)} % du temps (${okn} sur ${tr} cartes jouées).`:"",
+  best&&worst&&best.id!==worst.id?`Carte la mieux réussie : ${best.c.n} (${Math.round(best.r*100)} %). Carte la plus difficile : ${worst.c.n} (${Math.round(worst.r*100)} %).`:"",
+  up.length?`À faire monter de niveau : ${up.map(p=>p.s.name).join(", ")}.`:"",down.length?`À accompagner (niveau inférieur proposé) : ${down.map(p=>p.s.name).join(", ")}.`:"",
+  hard.length?`Prochaine séance : retravailler ${hard.slice(0,3).map(c=>c.c.n).join(", ")} sous forme de situation d'apprentissage, au niveau inférieur.`:(tr&&okn/tr>.6?"Prochaine séance : les bonus sont bien réussis, montez le niveau des consignes ou changez de thème.":"Prochaine séance : poursuivre le même thème pour stabiliser les acquis.")].filter(Boolean);
+ const evo=[];
+ if(hard.length)evo.push(["Rejouer les cartes à retravailler",`Le paquet ne garde que ${hard.length} carte${hard.length>1?"s":""} peu réussie${hard.length>1?"s":""}.`,"evoHard"]);
+ if(easy.length)evo.push(["Retirer les cartes maîtrisées",`${easy.map(c=>c.c.n).join(", ")} : réussite supérieure à 75 %.`,"evoEasy"]);
+ if(worst)evo.push(["Une carte pour toute la classe",`Tous les terrains jouent « ${worst.c.n} » pour en faire un temps fort collectif.`,"evoForce"]);
+ evo.push(S.set.lvl==="auto"?["Monter le niveau des consignes","Tous les terrains passent en ★★ (vous pourrez ajuster terrain par terrain).","evoLv"]:["Revenir au niveau automatique","Le niveau ★ de chaque terrain suit à nouveau le niveau de ses joueurs.","evoLvAuto"]);
+ evo.push(S.set.draw==="terrain"?["Une carte par camp","Chaque joueur (ou binôme) a sa propre carte : le rapport de force change.","evoCamp"]:["Une carte par terrain","Les deux camps jouent la même carte : plus simple à arbitrer.","evoTerr"]);
+ if(!S.set.jok)evo.push(["Ajouter les coups de pouce","Tête de pioche et On l'aime pour aider le joueur mené à revenir dans le match.","evoJok"]);
+ if(S.set.excl.length||S.set.forced)evo.push(["Remettre toutes les cartes","Annule les exclusions et la carte imposée.","evoReset"]);
+ const thTry={};H.forEach(h=>{});
+ evo.push(["Changer de composition",S.set.compo==="niv"?"Passer en hétérogène pour faire jouer forts et moins avancés ensemble.":"Passer « par niveau » : les joueurs de même niveau sont regroupés sur chaque terrain.","evoCompo"]);
+ el.innerHTML=`<div class="tbar"><h2 style="font-size:30px">Suivi et évolutions</h2>${scopeBtns}</div>
+ <div class="box"><h2>Synthèse</h2><div class="kpis"><div class="kpi"><b>${H.length}</b><span>matchs</span></div><div class="kpi"><b>${tr?Math.round(okn/tr*100):0} %</b><span>bonus obtenus</span></div><div class="kpi"><b>${ps.length}</b><span>élèves</span></div><div class="kpi"><b>${cs.length}</b><span>cartes jouées</span></div></div>
+ <ul class="syn">${syn.map(s=>`<li>${esc(s)}</li>`).join("")}</ul><div class="row" style="margin-top:10px"><button class="btn" data-act="copysyn">Copier la synthèse</button></div></div>
+ <div class="box"><h2>Propositions d'évolution</h2><div class="sug">${evo.map(([t,d,a])=>`<div class="sg"><b>${esc(t)}</b><p>${esc(d)}</p><button class="btn" data-act="${a}">Appliquer</button></div>`).join("")}</div>
+ ${up.length||down.length?`<h3>Niveaux des élèves</h3><div class="sug">${[...up.map(p=>[p,1]),...down.map(p=>[p,-1])].map(([p,d])=>`<div class="sg"><b>${esc(p.s.name)} : ${LV[p.s.lv-1].s} → ${LV[p.s.lv-1+d].s}</b><p>${p.v} victoire${p.v>1?"s":""} sur ${p.mj} match${p.mj>1?"s":""}.</p><button class="btn" data-act="setlv" data-id="${p.id}" data-d="${d}">Valider</button></div>`).join("")}</div>`:""}
+ ${hard.length?`<h3>Situations d'apprentissage proposées</h3><div class="sug">${hard.slice().sort((x,y)=>x.r-y.r||y.tr-x.tr).slice(0,4).map(c=>`<div class="sg"><b>${esc(c.c.n)}</b><p>${esc(TH[c.c.t].n)} · bonus obtenu ${c.ok} fois sur ${c.tr}. Travailler cette carte en situation, au niveau ${LV[Math.max(0,(lvOf(c.id,H))-1)].s}.</p><button class="btn" data-act="openid" data-id="${c.id}" data-lv="${Math.max(0,lvOf(c.id,H)-1)}" data-sit="1">Voir la situation</button></div>`).join("")}</div>`:""}</div>
+ <div class="box"><div class="row" style="justify-content:space-between"><h2>Classement</h2><div class="row"><button class="btn" data-act="csvdl">Télécharger CSV</button><button class="btn gh" data-act="csvcp">Copier</button></div></div>
+ <p class="sm mut" style="margin:0 0 8px">Barème : victoire ${S.set.bar.w} points, égalité ${S.set.bar.n}, défaite ${S.set.bar.l}.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Élève</th><th>Niveau</th><th class="n">Matchs</th><th class="n">V</th><th class="n">D</th><th class="n">Points</th><th class="n">Écart</th><th class="n">Bonus</th></tr></thead><tbody>${ps.map(p=>`<tr><td><b>${esc(p.s.name)}</b></td><td class="stars">${LV[p.s.lv-1]?.s||""}</td><td class="n">${p.mj}</td><td class="n">${p.v}</td><td class="n">${p.d}</td><td class="n"><b>${p.pts}</b></td><td class="n">${p.pm-p.pc>0?"+":""}${p.pm-p.pc}</td><td class="n">${p.bon}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h2>Cartes jouées</h2><div class="scroll"><table class="stack"><thead><tr><th>Carte</th><th>Thème</th><th class="n">Jouée</th><th>Bonus obtenu</th><th>Proposition</th></tr></thead><tbody>${cs.map(c=>`<tr><td><b>${esc(c.c.n)}</b></td><td>${esc(TH[c.c.t].n)}</td><td class="n">${c.tr}</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${Math.round(c.r*100)}%"></i></div><span class="n" style="min-width:42px;text-align:right">${Math.round(c.r*100)} %</span></div></td><td class="sm">${c.tr<2?"À rejouer pour juger":c.r<.34?"Niveau inférieur ou situation d'apprentissage":c.r>.75?"Niveau supérieur ou retirer du tirage":"Garder au même niveau"}</td></tr>`).join("")}</tbody></table></div></div>
+ ${backupBox()}`;
+};
+function lvOf(id,H){const h=[...H].reverse().find(x=>x.ca===id||x.cb===id);return h?h.lvl||0:0}
+function statsFromHist(H){const save=S.hist;const tmp={P:{},C:{}};const b=S.set.bar;
+ for(const h of H){for(const [k,ids,me,op] of [["a",h.a,h.sa,h.sb],["b",h.b,h.sb,h.sa]]){const win=me>op,draw=me===op;
+  for(const id of ids){const p=tmp.P[id]||(tmp.P[id]={id,mj:0,v:0,d:0,n:0,pts:0,pm:0,pc:0,bon:0});p.mj++;p.pm+=me;p.pc+=op;if(h.ok[k])p.bon++;if(draw){p.n++;p.pts+=b.n}else if(win){p.v++;p.pts+=b.w}else{p.d++;p.pts+=b.l}}
+  const cid=k==="a"?h.ca:h.cb;if(cid&&cid!=="perdu"){const c=tmp.C[cid]||(tmp.C[cid]={id:cid,tr:0,ok:0,w:0});c.tr++;if(h.ok[k])c.ok++;if(win)c.w++}}}
+ return tmp}
+function curH(){const H0=S.hist.filter(h=>h.cls===S.cls);if(scope==="all")return H0;const last=S.ses&&H0.some(h=>h.ses===S.ses.id)?S.ses.id:[...H0].reverse()[0]?.ses;return H0.filter(h=>h.ses===last)}
+function csv(){const {P}=statsFromHist(curH());const rows=[["Élève","Niveau","Matchs","Victoires","Égalités","Défaites","Points","Points marqués","Points encaissés","Bonus obtenus"]];
+ Object.values(P).map(p=>({...p,s:stu(p.id)})).sort((x,y)=>y.pts-x.pts).forEach(p=>rows.push([p.s.name,p.s.lv,p.mj,p.v,p.n,p.d,p.pts,p.pm,p.pc,p.bon]));
+ return rows.map(r=>r.map(x=>/[;"\n]/.test(String(x))?`"${String(x).replace(/"/g,'""')}"`:x).join(";")).join("\n")}
+function backupBox(){return `<div class="box"><h2>Sauvegarde</h2><p class="sm mut" style="margin:0 0 8px">Les données restent dans ce navigateur. Copiez une sauvegarde pour changer d'appareil ou la garder en sécurité, puis collez-la ici pour la restaurer.</p>
+ <div class="row"><button class="btn" data-act="bkcp">Copier la sauvegarde</button><button class="btn gh" data-act="bkdl">Télécharger la sauvegarde</button></div>
+ <textarea id="bkin" placeholder="Collez ici une sauvegarde Are U Bad" style="margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="bkin">Restaurer</button><button class="del" data-act="wipe" style="padding:0 12px">Effacer tous les résultats</button></div></div>`}
+
+/* ---------- vue Cartes ---------- */
+let cf="all",cq="";
+R.cartes=()=>{
+ const el=document.getElementById("v-cartes");
+ const list=CARDS.filter(c=>(cf==="all"||c.t===cf)&&(!cq||(c.n+" "+c.q+" "+c.o.join(" ")).toLowerCase().includes(cq.toLowerCase())));
+ el.innerHTML=`<div class="tbar"><div><h2 style="font-size:30px">Cartes et situations</h2><div class="mut sm">${CARDS.length} cartes, 3 niveaux chacune. Exclure une carte la retire du tirage ; l'imposer la donne à tous les terrains. Vous pouvez aussi créer vos propres cartes.</div></div><button class="btn pri" data-act="cnewc">Créer ma carte</button></div>
+ <div class="box" style="margin-bottom:14px"><div class="row"><button class="chip" data-act="cf" data-t="all" aria-pressed="${cf==="all"}">Toutes</button>${TK.map(k=>`<button class="chip" data-act="cf" data-t="${k}" aria-pressed="${cf===k}"><span class="dot" style="background:${TH[k].c}"></span>${TH[k].n} (${CARDS.filter(c=>c.t===k).length})</button>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><input class="srch" id="cq" placeholder="Rechercher une carte, un coup (revers, amorti, smash…)" value="${esc(cq)}" aria-label="Rechercher"></div>
+ ${cf!=="all"?`<p style="margin:12px 0 0"><b>${esc(TH[cf].n)}.</b> ${esc(TH[cf].in)}</p>`:""}</div>
+ <div class="lib">${list.map(c=>{const off=S.set.excl.includes(c.id),fo=S.set.forced===c.id;return `<div class="libc ${off?"off":""}"><button style="all:unset;cursor:pointer;display:block" data-act="openid" data-id="${c.id}" aria-label="Ouvrir ${esc(c.n)}">${cardHTML(c)}</button><div class="row"><button class="btn" data-act="openid" data-id="${c.id}" data-sit="1">Situation</button><button class="btn ${off?"pri":""}" data-act="excl" data-id="${c.id}">${off?"Exclue":"Exclure"}</button><button class="btn ${fo?"pri":""}" data-act="force" data-id="${c.id}">${fo?"Imposée":"Imposer"}</button></div><div class="row">${String(c.id)[0]==="u"?`<button class="btn" data-act="cedit" data-id="${c.id}">Modifier</button><button class="btn ${armed===c.id?"arm":""}" data-act="cdelc" data-id="${c.id}">${armed===c.id?"Confirmer":"Supprimer"}</button>`:`<button class="btn gh" data-act="ccopy" data-id="${c.id}">Copier et modifier</button>`}</div></div>`}).join("")||`<p class="mut">Aucune carte ne correspond.</p>`}</div>`;
+};
+
+/* ---------- vue Élèves ---------- */
+let armed=null;
+R.eleves=()=>{
+ const el=document.getElementById("v-eleves"),c=cls();
+ const st=c.students;
+ el.innerHTML=`<div class="grid2"><div class="box"><div class="row" style="justify-content:space-between"><h2>${esc(c.name)}</h2><span class="mut">${st.filter(s=>s.pr).length} présent${st.filter(s=>s.pr).length>1?"s":""} sur ${st.length}</span></div>
+ ${c.sample?`<p class="note">Classe d'exemple pour essayer l'application : importez votre classe à droite pour la remplacer.</p>`:""}
+ <div class="row" style="margin:6px 0 10px"><button class="btn gh" data-act="allpr">Tous présents</button><span class="sm mut">Niveau : touchez les étoiles. ${LV.map(l=>`${l.s} ${l.t}`).join(" · ")}</span></div>
+ ${st.map(s=>`<div class="st ${s.pr?"":"abs"}"><input value="${esc(s.name)}" data-f="sname" data-id="${s.id}" aria-label="Nom"><div class="lv">${LV.map((l,k)=>`<button data-act="slv" data-id="${s.id}" data-k="${k+1}" aria-pressed="${s.lv===k+1}" title="${l.n} : ${l.j}">${l.s}</button>`).join("")}</div><button class="pres" data-act="pr" data-id="${s.id}" aria-pressed="${s.pr}">${s.pr?"Présent":"Absent"}</button><button class="del ${armed===s.id?"arm":""}" data-act="sdel" data-id="${s.id}" aria-label="Supprimer">${armed===s.id?"Sûr ?":"×"}</button></div>`).join("")||`<p class="mut">Aucun élève : ajoutez-en ou importez un fichier.</p>`}
+ <form class="row" id="addf" style="margin-top:12px"><input class="inp" id="addn" placeholder="Prénom Nom" style="flex:1 1 180px" aria-label="Nouvel élève"><button class="btn pri">Ajouter</button></form>
+ <h3>Niveaux de compétence</h3>${LV.map(l=>`<p style="margin:6px 0"><span class="stars">${l.s}</span> <b>${l.t}</b> : ${esc(l.j)}</p>`).join("")}
+ </div><div><div class="box"><h2>Importer la classe (CSV)</h2>
+ <p class="sm mut" style="margin:0 0 8px">Un élève par ligne : nom, prénom et niveau (1, 2 ou 3), séparés par des points-virgules, virgules ou tabulations. Le niveau est facultatif (2 par défaut). Exemple : <code>Martin;Léa;2</code></p>
+ <input type="file" id="csvf" accept=".csv,.txt,text/csv" class="inp" style="width:100%;padding:8px" aria-label="Fichier CSV">
+ <textarea id="csvt" placeholder="Ou collez la liste ici" style="margin-top:8px"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pri" data-act="imp" data-m="new">Créer une nouvelle classe</button><button class="btn" data-act="imp" data-m="add">Ajouter à cette classe</button></div></div>
+ <div class="box"><h2>Classes</h2><div class="row"><input class="inp" id="cname" value="${esc(c.name)}" style="flex:1 1 200px" aria-label="Nom de la classe"><button class="btn" data-act="crename">Renommer</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn gh" data-act="cnew">Nouvelle classe vide</button><button class="del ${armed==="cls"?"arm":""}" data-act="cdel" style="padding:0 12px">${armed==="cls"?"Confirmer la suppression":"Supprimer cette classe"}</button></div></div></div></div>`;
+};
+function parseCSV(txt){const out=[];for(const line of txt.split(/\r?\n/)){const l=line.trim();if(!l)continue;const cells=l.split(/[;\t,]/).map(x=>x.trim().replace(/^"|"$/g,"")).filter(Boolean);
+ if(!cells.length)continue;if(/^(nom|élève|eleve|name|prénom|prenom)$/i.test(cells[0]))continue;
+ let lv=2,names=[];for(const c of cells){const m=c.match(/^(?:niveau\s*)?([1-3])$/i);const st=(c.match(/★/g)||[]).length;if(m)lv=+m[1];else if(st)lv=Math.min(3,st);else names.push(c)}
+ if(names.length)out.push({id:uid(),name:names.join(" "),lv,pr:true})}return out}
+
+
+/* ---------- événements ---------- */
+const A={
+ thall(){const all=TK.every(k=>S.set.th.includes(k));S.set.th=all?["sr"]:TK.slice();R.seance()},
+ th(e){const t=e.dataset.t,a=S.set.th;S.set.th=a.includes(t)?(a.length>1?a.filter(x=>x!==t):a):[...a,t];R.seance()},
+ courts(e){S.set.courts=Math.max(1,Math.min(16,S.set.courts+ +e.dataset.d));R.seance()},
+ mv(e){S.set.mv=Math.max(1,Math.min(40,S.set.mv+ +e.dataset.d));R.seance()},
+ perdu(e){S.set.perdu=Math.max(0,Math.min(5,S.set.perdu+ +e.dataset.d));R.seance()},
+ set(e){S.set[e.dataset.k]=e.dataset.val;if(e.dataset.k==="draw"&&e.dataset.val==="all"&&S.ses&&S.ses.courts.length){const c0=S.ses.courts[0].ca;S.ses.courts.forEach(x=>{x.ca=x.cb=c0})};if(e.dataset.k==="lvl"&&S.ses)S.ses.courts.forEach(c=>c.lvl=courtLv(c));R.seance()},
+ tog(e){S.set[e.dataset.k]=!S.set[e.dataset.k];R.seance()},
+ start(){startSession()},goT(){go("terrains")},goS(){go("seance")},
+ pick(e){const p={i:+e.dataset.i,s:e.dataset.s,j:+e.dataset.j};
+  if(!sel){sel=p;R.terrains();return}
+  if(sel.i===p.i&&sel.s===p.s&&sel.j===p.j){sel=null;R.terrains();return}
+  const cs=S.ses.courts,g=q=>q.s==="ref"?cs[q.i].ref:cs[q.i][q.s];const A1=g(sel),B1=g(p);[A1[sel.j],B1[p.j]]=[B1[p.j],A1[sel.j]];
+  [sel.i,p.i].forEach(i=>cs[i].lvl=S.set.lvl==="auto"?courtLv(cs[i]):cs[i].lvl);sel=null;R.terrains();toast("Joueurs échangés.")},
+ clv(e){S.ses.courts[+e.dataset.i].lvl=+e.dataset.k;R.terrains()},
+ redraw(e){const c=S.ses.courts[+e.dataset.i];const s=e.dataset.s;const d=drawN(1,[c.ca,c.cb])[0];if(S.set.draw==="camp"){c["c"+s]=d;c.fl=true}else if(S.set.draw==="all"){S.ses.courts.forEach(x=>{x.ca=x.cb=d;x.fl=true})}else{c.ca=c.cb=d;c.fl=true}R.terrains()},
+ redrawAll(){drawRound(S.ses.courts,true);R.terrains();toast("Nouvelles cartes tirées.")},
+ recompose(){const courts=compose();if(!courts)return;courts.forEach(c=>{c.res=newRes()});drawRound(courts);S.ses.courts=courts;R.terrains();toast("Terrains recomposés.")},
+ sc(e){const r=S.ses.courts[+e.dataset.i].res,k=e.dataset.s;r[k]=Math.max(0,(+r[k]||0)+ +e.dataset.d);R.terrains()},
+ ok(e){const r=S.ses.courts[+e.dataset.i].res;r.ok[e.dataset.s]=!r.ok[e.dataset.s];R.terrains()},
+ validate(){validate()},
+ open(e){const c=S.ses.courts[+e.dataset.i];openCard(e.dataset.s==="b"?c.cb:c.ca,{i:+e.dataset.i,s:e.dataset.s,lv:c.lvl})},
+ openid(e){const i=e.dataset.i!=null?+e.dataset.i:null;openCard(e.dataset.id,{lv:e.dataset.lv!=null?+e.dataset.lv:(i!=null?S.ses.courts[i].lvl:0),sit:!!e.dataset.sit,jk:i!=null,i})},
+ olv(e){openCard(ovCtx.id,{...ovCtx,lv:+e.dataset.k})},
+ sit(){openCard(ovCtx.id,{...ovCtx,sit:!ovCtx.sit})},
+ ovredraw(){const x=ovCtx;A.redraw({dataset:{i:x.i,s:x.s}});const c=S.ses.courts[x.i];openCard(x.s==="b"?c.cb:c.ca,{...x})},
+ close(){closeOv();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}},
+ speak(){const c=byId(ovCtx.id);if(!c)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${c.n}. Quoi : ${c.q} Qui : ${QUI[c.w]}. Quand : ${c.d}. Consignes : ${c.l[ovCtx.lv??0].join(". ")}`);u.lang="fr-FR";speechSynthesis.speak(u)}catch(e){toast("Lecture vocale indisponible sur cet appareil.")}},
+ copysit(){copy(sitText(byId(ovCtx.id),ovCtx.lv??0),"Fiche copiée.")},
+ print(){try{window.print()}catch(e){toast("Impression indisponible ici : utilisez Copier la fiche.")}},
+ proj(){proj()},
+ scope(e){scope=e.dataset.k==="all"?"all":"ses";R.suivi()},
+ copysyn(){copy([...document.querySelectorAll("#v-suivi ul.syn li")].map(l=>"- "+l.textContent).join("\n"),"Synthèse copiée.")},
+ csvdl(){dl("Are U Bad classement "+cls().name+".csv",csv(),"text/csv")},csvcp(){copy(csv(),"Classement copié (collez-le dans un tableur).")},
+ bkcp(){copy(JSON.stringify(S),"Sauvegarde copiée.")},bkdl(){dl("Are U Bad sauvegarde "+today()+".json",JSON.stringify(S),"application/json")},
+ bkin(){try{const d=JSON.parse(document.getElementById("bkin").value);if(!d.classes)throw 0;S=d;S.set=Object.assign(fresh().set,S.set||{});S.custom=S.custom||[];syncCards();save();hdr();go(S.view);toast("Sauvegarde restaurée.")}catch(e){toast("Sauvegarde illisible.")}},
+ wipe(e){if(armed!=="wipe"){armed="wipe";e.textContent="Confirmer : tout effacer";e.classList.add("arm");return}armed=null;S.hist=S.hist.filter(h=>h.cls!==S.cls);save();R.suivi();toast("Résultats de la classe effacés.")},
+ setlv(e){const s=stu(e.dataset.id);s.lv=Math.max(1,Math.min(3,s.lv+ +e.dataset.d));R.suivi();toast(`${s.name} passe au ${LV[s.lv-1].n}.`)},
+ evoHard(){const {C}=statsFromHist(curH());const hard=Object.values(C).filter(c=>c.tr>=2&&c.ok/c.tr<.34).map(c=>c.id);S.set.th=[...new Set(hard.map(id=>byId(id).t))];S.set.excl=CARDS.filter(c=>S.set.th.includes(c.t)&&!hard.includes(c.id)).map(c=>c.id);S.set.forced=null;doneEvo("Le paquet ne contient plus que les cartes à retravailler.")},
+ evoEasy(){const {C}=statsFromHist(curH());Object.values(C).filter(c=>c.tr>=2&&c.ok/c.tr>.75).forEach(c=>{if(!S.set.excl.includes(c.id))S.set.excl.push(c.id)});doneEvo("Cartes maîtrisées retirées du tirage.")},
+ evoForce(){const {C}=statsFromHist(curH());const w=Object.values(C).filter(c=>c.tr>=2).sort((x,y)=>x.ok/x.tr-y.ok/y.tr)[0]||Object.values(C)[0];if(w)S.set.forced=w.id;doneEvo("Carte imposée à tous les terrains.")},
+ evoLv(){S.set.lvl="1";doneEvo("Niveau ★★ pour tous les terrains.")},evoLvAuto(){S.set.lvl="auto";doneEvo("Niveau automatique rétabli.")},
+ evoCamp(){S.set.draw="camp";doneEvo("Une carte par camp au prochain tirage.")},evoTerr(){S.set.draw="terrain";doneEvo("Une carte par terrain au prochain tirage.")},
+ evoJok(){S.set.jok=true;doneEvo("Coups de pouce ajoutés.")},evoReset(){S.set.excl=[];S.set.forced=null;doneEvo("Toutes les cartes sont de retour.")},
+ evoCompo(){S.set.compo=S.set.compo==="niv"?"hetero":"niv";doneEvo("Composition changée pour le prochain tour.")},
+ obs(){obsSheets()},
+ cnewc(){cardForm()},csave(){saveCardForm()},
+ ccopy(e){const c=byId(e.dataset.id);if(!c)return;const d=JSON.parse(JSON.stringify(c));d.id=null;d.n=c.n+" (ma version)";cardForm(d)},
+ cedit(e){const c=byId(e.dataset.id);if(c)cardForm(c)},
+ cdelc(e){const id=e.dataset.id;if(armed!==id){armed=id;R.cartes();return}armed=null;S.custom=S.custom.filter(c=>c.id!==id);S.set.excl=S.set.excl.filter(x=>x!==id);if(S.set.forced===id)S.set.forced=null;syncCards();S.set.th=S.set.th.filter(k=>TH[k]&&TK.includes(k));if(!S.set.th.length)S.set.th=["sr"];R.cartes();toast("Carte supprimée.")},
+ cf(e){cf=e.dataset.t;R.cartes()},
+ excl(e){const id=e.dataset.id,x=S.set.excl;const j=x.indexOf(id);j>-1?x.splice(j,1):x.push(id);if(S.set.forced===id)S.set.forced=null;R.cartes()},
+ force(e){const id=e.dataset.id;S.set.forced=S.set.forced===id?null:id;if(S.set.forced){S.set.excl=S.set.excl.filter(x=>x!==id);toast("« "+byId(id).n+" » sera donnée à tous les terrains.")}R.cartes()},
+ slv(e){stu(e.dataset.id).lv=+e.dataset.k;R.eleves()},
+ pr(e){const s=stu(e.dataset.id);s.pr=!s.pr;R.eleves()},
+ allpr(){cls().students.forEach(s=>s.pr=true);R.eleves()},
+ sdel(e){const id=e.dataset.id;if(armed!==id){armed=id;R.eleves();return}armed=null;const c=cls();c.students=c.students.filter(s=>s.id!==id);R.eleves()},
+ imp(e){const t=document.getElementById("csvt").value;const list=parseCSV(t);if(!list.length){toast("Aucun élève reconnu : un élève par ligne.");return}
+  if(e.dataset.m==="new"){const c={id:uid(),name:"Nouvelle classe",students:list};S.classes.push(c);S.cls=c.id;S.ses=null;S.classes=S.classes.filter(x=>!(x.sample&&x.id!==c.id&&!S.hist.some(h=>h.cls===x.id)))}
+  else{const c=cls();c.students.push(...list);delete c.sample}
+  save();hdr();R.eleves();toast(`${list.length} élève${list.length>1?"s":""} importé${list.length>1?"s":""}. Pensez à renommer la classe.`)},
+ crename(){const n=document.getElementById("cname").value.trim();if(n){cls().name=n;delete cls().sample;hdr();R.eleves()}},
+ cnew(){const c={id:uid(),name:"Classe "+(S.classes.length+1),students:[]};S.classes.push(c);S.cls=c.id;S.ses=null;hdr();R.eleves()},
+ cdel(){if(armed!=="cls"){armed="cls";R.eleves();return}armed=null;if(S.classes.length<2){toast("Il faut garder au moins une classe.");R.eleves();return}const id=S.cls;S.classes=S.classes.filter(c=>c.id!==id);S.hist=S.hist.filter(h=>h.cls!==id);S.cls=S.classes[0].id;S.ses=null;hdr();R.eleves()}
+};
+function doneEvo(m){save();toast(m+" Lancez un nouveau tour pour l'appliquer.");R.suivi()}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-act]");
+ if(e.target.id==="ov"){A.close();return}
+ if(!t)return;const f=A[t.dataset.act];if(!f)return;
+ if(t.dataset.act!=="sdel"&&t.dataset.act!=="cdel"&&t.dataset.act!=="cdelc"&&t.dataset.act!=="wipe"&&armed){armed=null}
+ f(t);save();
+});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.f==="sa"||t.dataset.f==="sb"){const r=S.ses.courts[+t.dataset.i].res;r[t.dataset.f]=t.value===""?"":Math.max(0,+t.value);save()}
+ else if(t.dataset.f==="sname"){stu(t.dataset.id).name=t.value;save()}
+ else if(t.id==="cq"){cq=t.value;const pos=t.selectionStart;R.cartes();const n=document.getElementById("cq");n.focus();n.setSelectionRange(pos,pos)}
+});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id==="clsSel"){S.cls=t.value;if(S.ses&&!S.hist.some(h=>h.ses===S.ses.id&&h.cls===S.cls)){const ids=new Set(cls().students.map(s=>s.id));if(!S.ses.courts.some(c=>c.a.some(id=>ids.has(id))))S.ses=null}save();go(S.view)}
+ if(t.id==="csvf"&&t.files[0]){const fr=new FileReader();fr.onload=()=>{document.getElementById("csvt").value=fr.result;toast("Fichier chargé : vérifiez puis importez.")};fr.readAsText(t.files[0])}
+});
+document.addEventListener("submit",e=>{if(e.target.id==="addf"){e.preventDefault();const n=document.getElementById("addn").value.trim();if(!n)return;cls().students.push({id:uid(),name:n,lv:2,pr:true});save();R.eleves();document.getElementById("addn").focus()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("ov").classList.contains("on"))A.close()});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b){e.stopPropagation();sel=null;go(b.dataset.v)}});
+document.getElementById("themeBtn").addEventListener("click",e=>{e.stopPropagation();const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");S.dark=cur!=="dark";save();document.documentElement.dataset.theme=S.dark?"dark":"light";try{localStorage.setItem("epsmania-theme",S.dark?"dark":"light")}catch(x){}});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
+hdr();
+const h0=location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"seance"));
+}
+</script>
+</body>
+</html>
