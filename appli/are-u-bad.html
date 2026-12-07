@@ -58,7 +58,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
   <button data-v="seance">Séance</button><button data-v="terrains">Terrains</button><button data-v="suivi">Suivi et évolutions</button><button data-v="cartes">Cartes et situations</button><button data-v="eleves">Élèves</button>
  </nav>
 </header>
-<p class="wrap majtop">Mise à jour : 7 décembre 2026, 12 h 51 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 7 décembre 2026, 13 h 08 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -231,7 +231,8 @@ details.prev summary{cursor:pointer;min-height:40px;display:flex;align-items:cen
 .allc{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center;margin-bottom:14px}
 @media(max-width:700px){.allc{grid-template-columns:minmax(0,1fr)}}
 .allref{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid var(--ln);border-radius:12px;padding:8px 10px;background:var(--sf2)}
-.allref .btn{min-height:40px}
+.allref .btn{min-height:40px;background:var(--sf);border:2px solid var(--ln)}
+.seg.w{display:flex;width:100%}.seg.w button{flex:1 1 45%}
 .pcard{max-width:420px;margin:50px auto 0}.pcard+.pgrid{margin-top:20px}
 .obs{border:2px solid var(--ln);border-radius:14px;padding:14px;margin:12px 0;background:var(--sf)}
 .obs h2{font-size:28px}.obs table{width:100%;border-collapse:collapse;margin:8px 0}.obs th,.obs td{border:1px solid var(--ln);padding:8px;text-align:left}.obs td.n,.obs th.n{text-align:center;width:22%}
@@ -278,6 +279,8 @@ const LV=[
  {s:"★★★",n:"Niveau 3",t:"Je construis",d:"Contraintes fortes, proches du vrai match : le bonus se gagne en construisant le point.",cr:"Obtenir le bonus 3 fois, ou gagner le match grâce à la carte.",j:"Je construis le point : je varie trajectoires et rythmes pour conclure."}
 ];
 const QUI={p:"Le possesseur de la carte",d:"Les deux joueurs",a:"L'adversaire",r:"À réaliser pour les points du relanceur"};
+const QUI2={p:"Chaque joueur peut en profiter",d:"Les deux joueurs",a:"Les deux joueurs : la contrainte s'applique à chacun",r:"Le relanceur (chaque joueur à son tour)"};
+function quiTxt(c){const w=c.w;if(S.set.draw==="camp")return QUI[w]||w;return QUI2[w]||QUI[w]||w}
 const COMPO=[
  {k:"alea",n:"Aléatoire",d:"Tirage complet au hasard."},
  {k:"aleaniv",n:"Aléatoire par niveau",d:"Hasard à l'intérieur de chaque niveau : un terrain réunit des joueurs du même niveau."},
@@ -308,7 +311,7 @@ function cardHTML(c,opt={}){
  if(!c)return "";
  if(c.id==="perdu")return `<div class="crd perdu ${opt.fl?"flip":""}" style="--c:#6c7077;--hi:#fff"><div class="ct" style="color:#fff"><span>Pas de carte</span></div><div class="cn">Perdu !</div><div class="bq"><span style="grid-column:1/-1">Pas de bonus pour ce match : jouer avec les règles habituelles.</span></div>${opt.act||""}</div>`;
  const t=TH[c.t];
- return `<div class="crd ${opt.fl?"flip":""}" style="--c:${t.c};--hi:${t.hi}"><div class="ct"><span>${esc(t.n)}</span>${opt.lv!=null?`<span>${LV[opt.lv].s}</span>`:""}</div><div class="cn">${esc(c.n)}</div><div class="bq"><i>QUOI ?</i><span>${esc(c.q)}</span><i>QUI ?</i><span>${esc(QUI[c.w]||c.w)}</span><i>QUAND ?</i><span>${esc(c.d)}</span></div>${opt.act||""}</div>`;
+ return `<div class="crd ${opt.fl?"flip":""}" style="--c:${t.c};--hi:${t.hi}"><div class="ct"><span>${esc(t.n)}</span>${opt.lv!=null?`<span>${LV[opt.lv].s}</span>`:""}</div><div class="cn">${esc(c.n)}</div><div class="bq"><i>QUOI ?</i><span>${esc(c.q)}</span><i>QUI ?</i><span>${esc(quiTxt(c))}</span><i>QUAND ?</i><span>${esc(c.d)}</span></div>${opt.act||""}</div>`;
 }
 /* ---------- pool et tirage ---------- */
 function pool(){const st=S.set;let p=CARDS.filter(c=>st.th.includes(c.t)&&!st.excl.includes(c.id));return p}
@@ -424,7 +427,7 @@ R.seance=()=>{
  <details class="how"><summary>Comment fonctionne Are U Bad ?</summary><ol class="sm">
  <li>Choisissez le thème travaillé (ou toutes les cartes) et le nombre de terrains.</li>
  <li>L'application compose les terrains et tire une carte par terrain (ou par camp).</li>
- <li>Chaque carte donne un bonus : <b>QUOI</b> (ce qui rapporte), <b>QUI</b> (qui en profite), <b>QUAND</b> (pendant combien de temps). Le niveau ★ fixe les consignes particulières du match.</li>
+ <li>Chaque carte donne un bonus : <b>QUOI</b> (ce qui rapporte), <b>QUI</b> (qui en profite : avec une carte commune, chaque joueur ; avec une carte par camp, le possesseur ou son adversaire), <b>QUAND</b> (pendant combien de temps). Le niveau ★ fixe les consignes particulières du match.</li>
  <li>Pendant le jeu, vous saisissez les scores et les bonus obtenus.</li>
  <li>À la fin du tour : rotation, nouveau tirage, et le suivi propose des évolutions et des situations d'apprentissage.</li></ol>
  <p class="sm mut">Tout se fait sur l'appareil de l'enseignant : pas de QR code, pas de téléphone élève. Vous pouvez projeter les cartes pour la classe.</p></details>
@@ -438,7 +441,7 @@ R.seance=()=>{
  <span class="lbl">Format</span>
  <div class="seg">${[["simple","Simple (1 contre 1)"],["double","Double (2 contre 2)"]].map(([k,n])=>`<button data-act="set" data-k="fmt" data-val="${k}" aria-pressed="${st.fmt===k}">${n}</button>`).join("")}</div>
  <span class="lbl">Tirage des cartes</span>
- <div class="seg">${[["terrain","1 carte par terrain"],["camp","1 carte par camp"],["all","1 carte pour tous les matchs"]].map(([k,n])=>`<button data-act="set" data-k="draw" data-val="${k}" aria-pressed="${st.draw===k}">${n}</button>`).join("")}</div>
+ <div class="seg w">${[["terrain","1 carte par terrain"],["camp","1 carte par camp"],["all","1 carte pour tous les matchs"]].map(([k,n])=>`<button data-act="set" data-k="draw" data-val="${k}" aria-pressed="${st.draw===k}">${n}</button>`).join("")}</div>
  ${st.draw==="all"?`<p class="sm mut" style="margin:6px 0 0">Une seule carte pour toute la classe : tous les terrains jouent le même bonus. Le niveau ★ reste réglable terrain par terrain.</p>`:""}
  <span class="lbl">Niveau des consignes</span>
  <div class="seg">${[["auto","Auto (selon les joueurs)"],["0","★"],["1","★★"],["2","★★★"]].map(([k,n])=>`<button data-act="set" data-k="lvl" data-val="${k}" aria-pressed="${String(st.lvl)===k}">${n}</button>`).join("")}</div>
@@ -479,7 +482,7 @@ function plBtn(id,i,s,j){const p=stu(id);const on=sel&&sel.i===i&&sel.s===s&&sel
 function courtHTML(c,i){
  const r=c.res,lvl=c.lvl??0;
  const act=(side)=>`<div class="cact"><button data-act="open" data-i="${i}" data-s="${side}">Voir</button><button data-act="redraw" data-i="${i}" data-s="${side}">↻ Retirer</button></div>`;
- const cards=S.set.draw==="all"?`<div class="allref"><span><b>${esc(cardOf(c.ca)?.n||"Perdu !")}</b> · consignes ${LV[lvl].s}</span><button class="btn" data-act="open" data-i="${i}" data-s="a">Voir les consignes</button></div>`:S.set.draw==="camp"?`<div class="cards2"><div><div class="sm mut">Camp A</div>${cardHTML(cardOf(c.ca),{lv:lvl,fl:c.fl,act:act("a")})}</div><div><div class="sm mut">Camp B</div>${cardHTML(cardOf(c.cb),{lv:lvl,fl:c.fl,act:act("b")})}</div></div>`:cardHTML(cardOf(c.ca),{lv:lvl,fl:c.fl,act:act("a")});
+ const cards=S.set.draw==="all"?`<div class="allref"><span><b>${esc(cardOf(c.ca)?.n||"Perdu !")}</b> · consignes ${LV[lvl].s}</span><button class="btn" data-act="open" data-i="${i}" data-s="a">Voir les consignes</button></div>`:S.set.draw==="camp"?`<div class="cards2"><div><div class="sm mut">Camp A · ${c.a.map(id=>esc(stu(id).name)).join(" et ")}</div>${cardHTML(cardOf(c.ca),{lv:lvl,fl:c.fl,act:act("a")})}</div><div><div class="sm mut">Camp B · ${c.b.map(id=>esc(stu(id).name)).join(" et ")}</div>${cardHTML(cardOf(c.cb),{lv:lvl,fl:c.fl,act:act("b")})}</div></div>`:cardHTML(cardOf(c.ca),{lv:lvl,fl:c.fl,act:act("a")});
  const all=[...c.a.map(id=>[id,"a"]),...c.b.map(id=>[id,"b"])];
  const sa=r.sa===""?"":+r.sa,sb=r.sb===""?"":+r.sb;
  return `<article class="court"><div class="ch"><h3>Terrain ${i+1}</h3><div class="lv" role="group" aria-label="Niveau du terrain">${LV.map((l,k)=>`<button data-act="clv" data-i="${i}" data-k="${k}" aria-pressed="${lvl===k}" title="${l.n} : ${l.t}">${l.s}</button>`).join("")}</div></div>
@@ -526,7 +529,7 @@ function openCard(id,ctx={}){
 function showOv(){document.getElementById("ov").classList.add("on");document.body.style.overflow="hidden"}
 function closeOv(){document.getElementById("ov").classList.remove("on");document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}ovCtx=null}
 function sitData(c,lv){const t=TH[c.t],st=S.set;
- return {titre:`${c.n} — ${t.n}`,but:c.q,obj:c.o,org:[`1 terrain, ${st.fmt==="double"?"2 contre 2":"1 contre 1"}, plus 1 arbitre-observateur qui change à chaque match.`,`Match ${st.mt==="temps"?"de "+st.mv+" minutes":"en "+st.mv+" points"}.`,`Bénéficiaire du bonus : ${(QUI[c.w]||c.w).toLowerCase()}. Durée : ${c.d.charAt(0).toLowerCase()+c.d.slice(1)}.`],
+ return {titre:`${c.n} — ${t.n}`,but:c.q,obj:c.o,org:[`1 terrain, ${st.fmt==="double"?"2 contre 2":"1 contre 1"}, plus 1 arbitre-observateur qui change à chaque match.`,`Match ${st.mt==="temps"?"de "+st.mv+" minutes":"en "+st.mv+" points"}.`,`Bénéficiaire du bonus : ${quiTxt(c).toLowerCase()}. Durée : ${c.d.charAt(0).toLowerCase()+c.d.slice(1)}.`],
  cons:c.l[lv],cr:LV[lv].cr,
  simp:lv>0?c.l[lv-1]:["Rester au niveau 1 en accordant le bonus dès la première tentative réussie.","Jouer un match plus court pour multiplier les essais."],
  comp:lv<2?c.l[lv+1]:["Rester au niveau 3 en ne comptant le bonus que sur un coup non touché.","Limiter la carte à une seule utilisation dans le match."],
@@ -558,7 +561,7 @@ function obsSheets(){const ses=S.ses;if(!ses)return;const ovb=document.getElemen
   const rows=[...new Set(cards.flatMap(x=>TH[x.t].ob))];
   return `<section class="obs"><h2>Are U Bad · tour ${ses.round} · Terrain ${i+1}</h2>
   <p style="margin:4px 0"><b>Camp A :</b> ${nm(c.a)} &nbsp; <b>Camp B :</b> ${nm(c.b)}<br><b>Arbitre-observateur :</b> ${nm(c.ref||[])} · match ${S.set.mt==="temps"?S.set.mv+" minutes":"en "+S.set.mv+" points"} · niveau ${LV[lv].s}</p>
-  ${ids.map(id=>{const x=cardOf(id);if(!x)return"";if(!x.t)return `<div class="obc"><b>Perdu !</b> Pas de bonus pour ce match : jeu habituel.</div>`;return `<div class="obc"><b>${S.set.draw==="camp"?(id===c.ca?"Camp A : ":"Camp B : "):"Carte : "}${esc(x.n)}</b> (${esc(TH[x.t].n)})<br><b>QUOI ?</b> ${esc(x.q)} · <b>QUI ?</b> ${esc(QUI[x.w]||x.w)} · <b>QUAND ?</b> ${esc(x.d)}<br><b>Consignes ${LV[lv].s} :</b> ${x.l[lv].map(esc).join(" ; ")}</div>`}).join("")}
+  ${ids.map(id=>{const x=cardOf(id);if(!x)return"";if(!x.t)return `<div class="obc"><b>Perdu !</b> Pas de bonus pour ce match : jeu habituel.</div>`;return `<div class="obc"><b>${S.set.draw==="camp"?(id===c.ca?"Camp A : ":"Camp B : "):"Carte : "}${esc(x.n)}</b> (${esc(TH[x.t].n)})<br><b>QUOI ?</b> ${esc(x.q)} · <b>QUI ?</b> ${esc(quiTxt(x))} · <b>QUAND ?</b> ${esc(x.d)}<br><b>Consignes ${LV[lv].s} :</b> ${x.l[lv].map(esc).join(" ; ")}</div>`}).join("")}
   <table><thead><tr><th>À observer</th><th class="n">Camp A</th><th class="n">Camp B</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o)}</td><td class="n">${dots}</td><td class="n">${dots}</td></tr>`).join("")}<tr><td><b>Bonus de la carte obtenu</b></td><td class="n">☐ oui &nbsp; ☐ non</td><td class="n">☐ oui &nbsp; ☐ non</td></tr><tr><td><b>Score final</b></td><td class="n">${dots}</td><td class="n">${dots}</td></tr></tbody></table>
   <p style="margin:4px 0"><b>Ce que j'ai remarqué (à dire aux joueurs) :</b> ${dots}${dots}${dots}</p></section>`};
  ovb.innerHTML=`<button class="x noprint" data-act="close" aria-label="Fermer">×</button><div class="row noprint" style="justify-content:space-between;padding-right:50px"><h2 style="font-size:30px">Fiches d'observation du tour ${ses.round}</h2><button class="btn pri" data-act="print">Imprimer (une fiche par terrain)</button></div><p class="sm mut noprint">Une fiche par terrain, à donner à l'arbitre-observateur : joueurs, carte, consignes et grille d'observation.</p>${ses.courts.map(sheet).join("")}`;
@@ -718,7 +721,7 @@ const A={
  sit(){openCard(ovCtx.id,{...ovCtx,sit:!ovCtx.sit})},
  ovredraw(){const x=ovCtx;A.redraw({dataset:{i:x.i,s:x.s}});const c=S.ses.courts[x.i];openCard(x.s==="b"?c.cb:c.ca,{...x})},
  close(){closeOv();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}},
- speak(){const c=byId(ovCtx.id);if(!c)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${c.n}. Quoi : ${c.q} Qui : ${QUI[c.w]}. Quand : ${c.d}. Consignes : ${c.l[ovCtx.lv??0].join(". ")}`);u.lang="fr-FR";speechSynthesis.speak(u)}catch(e){toast("Lecture vocale indisponible sur cet appareil.")}},
+ speak(){const c=byId(ovCtx.id);if(!c)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${c.n}. Quoi : ${c.q} Qui : ${quiTxt(c)}. Quand : ${c.d}. Consignes : ${c.l[ovCtx.lv??0].join(". ")}`);u.lang="fr-FR";speechSynthesis.speak(u)}catch(e){toast("Lecture vocale indisponible sur cet appareil.")}},
  copysit(){copy(sitText(byId(ovCtx.id),ovCtx.lv??0),"Fiche copiée.")},
  print(){try{window.print()}catch(e){toast("Impression indisponible ici : utilisez Copier la fiche.")}},
  proj(){proj()},
