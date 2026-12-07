@@ -59,7 +59,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  </div>
  <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button><button data-v="tuto">Tutoriel vidéo</button></nav>
 </header>
-<p class="wrap majtop">Mise à jour : 6 décembre 2026, 20 h 38 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 7 décembre 2026, 9 h 37 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -229,6 +229,13 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--l
 .lb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
 .lb button{min-height:64px;border-radius:14px;border:0;font-weight:800;font-size:17px;color:#fff}
 .lb .bc{background:var(--zr)}.lb .bd{background:var(--zv)}.lb .bf{background:var(--sf2);color:var(--ink);font-size:14px}
+.msl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 12px;margin:6px 0;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);border-left:5px solid var(--ln)}
+.msl.last{border:2px solid var(--ru);border-left-width:6px}
+.msl .msn{font-weight:600;font-size:16px}.msl .msn.win{font-weight:800;color:var(--ru)}
+.msl .mss{font:800 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.msl em{flex-basis:100%;font-style:normal;font-size:14px;color:var(--mu)}
+.msh2{margin:10px 0 2px}
+.msend{display:grid;gap:6px;padding:16px;border:2px solid var(--ru)}.msend .mset{font:800 32px/1 "Barlow Condensed",sans-serif}.msend .btn{justify-self:start;min-height:52px}
 .ban{margin-top:10px;padding:12px 14px;border-radius:12px;font-weight:700;background:var(--go);color:#1c1e21}
 .cones{display:flex;gap:6px;min-height:30px}
 .cones i{width:26px;height:28px;background:var(--go);clip-path:polygon(50% 0,100% 100%,0 100%)}
@@ -556,12 +563,16 @@ function msPanelHTML(){const g=PC.grp(),T=5,a=g.q[0],b=g.q[1],man=PC.man,zone=ha
  const btns=(!zone||ot.length)?`<div class="pbt ${st.w?"locked":""}">${[lk,rk].map(k=>`<div class="pbc"><div class="krn">Point pour ${esc(PC.name(id[k]))}</div>${ot.map(c=>`<div class="row" style="gap:6px"><button class="pkb m" style="flex:1" data-act="msk" data-k="${k}" data-v="direct">${esc(critLbl(c,{...man,touch:"nt"}))} : fin du match</button><button class="pkb m2" style="flex:1" data-act="msk" data-k="${k}" data-v="touch">${esc(critLbl(c,{...man,touch:"all"}).replace(" gagnant",""))} touché : plot</button></div>`).join("")}${zone?"":`<button class="pkb o" data-act="msc" data-k="${k}">+1 point</button>`}</div>`).join("")}</div>`:"";
  return `<div class="sb"><div class="sbp"><span>${esc(PC.name(id[lk]))} ${cones(lk)}</span><b>${st.s[lk]}</b></div><span class="sbx">–</span><div class="sbp r"><b>${st.s[rk]}</b><span>${cones(rk)} ${esc(PC.name(id[rk]))}</span></div></div>
  <div class="mut" style="text-align:center">Mort subite · match de 5 points${g.q[2]!=null?" · arbitre : "+esc(PC.name(g.q[2])):""} · ${g.ms.length} match${g.ms.length>1?"s":""} joué${g.ms.length>1?"s":""}</div>
- ${st.w?`<div class="ban">${esc(PC.name(id[st.w]))} gagne ${st.how==="5"?"en arrivant à 5 points":st.how==="direct"?"par mort subite directe":"par mort subite (2 points touchés)"}. <button class="btn pri" data-act="msnext">Match suivant</button></div>`:""}
+ ${st.w?`<div class="ban msend"><div class="mset">Match terminé : ${st.s[lk]} – ${st.s[rk]}</div><div>${esc(PC.name(id[st.w]))} gagne ${st.how==="5"?"en arrivant à 5 points":st.how==="direct"?"par mort subite directe":"par mort subite (2 points touchés)"}.</div><div>Le gagnant reste sur le terrain, ${esc(PC.name(id[st.w==="a"?"b":"a"]))} sort${g.q[2]!=null?" et "+esc(PC.name(g.q[2]))+" entre":""}.</div><button class="btn pri" data-act="msnext">Valider et passer au match suivant</button></div>`:""}
  ${PS.pend&&!st.w?`<div class="ban">Point en zone ${PS.pend.z==="av"?"avant":"arrière"} pour ${esc(PC.name(id[PS.pend.k]))} : <button class="btn" data-act="msp" data-v="direct">Non touché : mort subite</button> <button class="btn" data-act="msp" data-v="touch">Touché : plot</button> <button class="btn gh" data-act="msp" data-v="x">Annuler</button></div>`:""}
+ ${st.w?"":msList(g,n=>PC.name(n),3)}
  <p class="hint">${zone?"Touchez la zone où le volant est tombé : le point va au joueur d'en face. Zone avant ou arrière : précisez si l'adversaire a touché le volant.":"Touchez le bouton du joueur qui marque."}</p>
  ${zone?`<div class="${st.w?"locked":""}">${courtSVG({inter:true,left:"Camp de "+PC.name(id[lk]),right:"Camp de "+PC.name(id[rk])})}</div>`:""}${btns}
  <div class="pa"><button class="btn gh" data-act="pflip">⇄ Changer de côté</button>${g.ms.length?`<button class="btn gh" data-act="msback">↶ Annuler le dernier match</button>`:""}</div>`}
-function msRec(g,k,how){const q=g.q,a=q[0],b=q[1];g.ms.push({id:uid(),a,b,ref:q.slice(2,3),w:k,how});const win=k==="a"?a:b,los=k==="a"?b:a,rest=q.slice(2);g.q=rest.length?[win,rest[0],...rest.slice(1),los]:[win,los]}
+function msLine(m,N,last){const r=msr(m),wa=m.w==="a",how=m.how==="5"?"en arrivant à 5 points":m.how==="direct"?"par mort subite directe":"par mort subite (2 points touchés)",pl=n=>n+" pt"+(n>1?"s":"");
+ return `<div class="msl${last?" last":""}"><span class="msn${wa?" win":""}">${wa?"✓ ":""}${esc(N(m.a))}</span>${m.s?`<b class="mss">${m.s.a} – ${m.s.b}</b>`:`<span class="mut">contre</span>`}<span class="msn${!wa?" win":""}">${!wa?"✓ ":""}${esc(N(m.b))}</span><em>${esc(N(wa?m.a:m.b))} gagne ${how} · ${pl(r.A.p)} / ${pl(r.B.p)}</em></div>`}
+function msList(g,N,max){if(!g.ms.length)return"";const L=g.ms.slice(-max).reverse();return `<div class="msh2"><b>${g.ms.length===1?"Match joué":"Matchs joués"} sur ce terrain</b> <span class="sm mut">(le plus récent en premier)</span></div>${L.map((m,i)=>msLine(m,N,i===0)).join("")}`}
+function msRec(g,k,how,sc){const q=g.q,a=q[0],b=q[1];g.ms.push({id:uid(),a,b,ref:q.slice(2,3),w:k,how,...(sc?{s:{a:sc.a,b:sc.b}}:{})});const win=k==="a"?a:b,los=k==="a"?b:a,rest=q.slice(2);g.q=rest.length?[win,rest[0],...rest.slice(1),los]:[win,los]}
 function msUndo(g){const m=g.ms.pop();if(m){const rest=g.q.filter(id=>id!==m.a&&id!==m.b&&!m.ref.includes(id));g.q=[m.a,m.b,...m.ref,...rest]}}
 function pRender(){const el=PC.kind==="tab"?document.getElementById("tabpanel"):document.getElementById("ovb");
  if(PC.kind==="live"){el.className="ovb";el.innerHTML=`<button class="x" data-act="close" aria-label="Fermer">×</button><h2 style="font-size:26px;padding-right:56px">Arbitrer en direct</h2>${panelHTML()}<div class="pa"><button class="btn pri" data-act="close">Terminé</button></div>`;document.getElementById("ov").classList.add("on");document.body.style.overflow="hidden"}
@@ -580,7 +591,7 @@ const A2={
  ptime(){const m=PC.m();m.time=!m.time;PC.save();pRender()},
  png(e){const m=PC.m();const v=Math.max(1,Math.min(PC.T,(m.Ga??m.G)+ +e.dataset.d));m.G=m.Ga=m.Gb=v;PC.save();pRender()},
  msp(e){const st=PS.ms,p=PS.pend;PS.pend=null;if(e.dataset.v==="x"){pRender();return}const k=p.k;st.s[k]++;if(e.dataset.v==="direct"){st.w=k;st.how="direct"}else{st.t[k]++;if(st.t[k]>=2){st.w=k;st.how="touch"}else if(st.s[k]>=5){st.w=k;st.how="5"}}pRender()},
- msnext(){const st=PS.ms;msRec(PC.grp(),st.w,st.how);PS.ms=null;PS.pend=null;PC.save();pRender();toast("Match enregistré : le gagnant reste, l'arbitre entre.")},
+ msnext(){const st=PS.ms;msRec(PC.grp(),st.w,st.how,st.s);PS.ms=null;PS.pend=null;PC.save();pRender();toast("Match enregistré : le gagnant reste, l'arbitre entre.")},
  msback(){msUndo(PC.grp());PS.ms=null;PC.save();pRender()}
 };
 function liveCtl(ses,m){return {kind:"live",T:ses.T,mode:ses.mode,man:manOf(ses),neg:true,m:()=>m,name:id=>stu(id).name,refs:()=>(m.ref||[]).map(id=>stu(id).name),save:()=>save()}}
@@ -631,6 +642,7 @@ function msHTML(ses,g,gi,tab){const q=g.q,a=q[0],b=q[1],refs=q.slice(2);const P=
  const rk=g.ids.map(id=>P[id].p).sort((x,y)=>y-x);
  return `<article class="pl"><div class="mh"><h3>Terrain ${gi+1}${g.round?` <span class="sm mut">· tour ${g.round}</span>`:""}</h3><span class="sm mut">${g.ms.length} match${g.ms.length>1?"s":""}</span></div>
  <div class="row"><span style="flex:1"></span>${tab?`<button class="btn pri" data-act="qrcfg" data-g="${gi}">QR du terrain</button>`:""}<button class="btn" data-act="mslive" data-g="${gi}">Arbitrer en direct</button><button class="btn gh" data-act="fiche" data-g="${gi}">Fiche</button></div>
+ ${msList(g,nm,20)}
  ${b?`<div class="mt"><div class="mh"><b>Match en cours : ${nm(a)} contre ${nm(b)}</b><span class="sm mut">${refs.length?"Arbitre : "+nm(refs[0]):""}</span></div><p class="sm mut" style="margin:4px 0 8px">Saisie depuis la fiche : qui a gagné, et comment ?</p>
  <div class="msb">${[["a",a],["b",b]].map(([k,id])=>`<button class="btn" data-act="msw" data-g="${gi}" data-k="${k}" data-h="5">${nm(id)} : 5 points</button><button class="btn" data-act="msw" data-g="${gi}" data-k="${k}" data-h="direct">${nm(id)} : mort subite directe</button><button class="btn" data-act="msw" data-g="${gi}" data-k="${k}" data-h="touch">${nm(id)} : 2 points touchés</button>`).join("")}</div>
  ${g.ms.length?`<div class="ma"><button class="btn gh" data-act="msundo" data-g="${gi}">Annuler le dernier match</button></div>`:""}</div>`:`<p class="mut">Il faut au moins deux joueurs sur ce terrain.</p>`}
