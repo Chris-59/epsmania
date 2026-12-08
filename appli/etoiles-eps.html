@@ -79,7 +79,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" data-a="tabenter" type="button" aria-label="Mode tablette : cet appareil devient la tablette d’un observateur" title="Mode tablette (observateur)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 59 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 23 h 05 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -275,7 +275,14 @@ body.tabmode>*:not(#tabv):not(#md):not(#toast){display:none!important}
 .tres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tres button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 24px var(--display);cursor:pointer;touch-action:manipulation}
 .tres button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tunit{font-size:17px;margin:10px 0}.tact{margin:4px 0 8px}
+.tunit{font-size:17px;margin:10px 0}
+.tsc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tsp{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.tsl{font-weight:700;font-size:15px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsv{font:800 60px/1 var(--display)}
+.tsb{display:flex;gap:6px;justify-content:center}
+.tsb button{min-height:60px;border-radius:12px;font:800 24px var(--display);cursor:pointer;touch-action:manipulation;border:2px solid var(--ink);background:var(--ink);color:var(--bg);flex:1}
+.tsb .tsm{flex:0 0 52px;background:var(--card);color:var(--ink);border-color:var(--line)}.tsb button:disabled{opacity:.4}.tact{margin:4px 0 8px}
 .ban{background:var(--gris);border-left:4px solid var(--or);padding:10px 12px;border-radius:8px;font-weight:600}
 .camw{background:#000;border-radius:12px;overflow:hidden;margin:10px 0;text-align:center}
 .camw video{width:100%;max-height:50vh;display:block}.camw p{color:#ddd;margin:6px}
@@ -1036,7 +1043,7 @@ function drawer(){
     const nm=nbOf(t,r),PO=POULE(t),ppv=nm+1;
     comp=(PO?`<div class="ppbox"><span class="tot" style="margin:0">Joueurs dans sa poule</span><div class="seg" role="group">${[2,3,4,5,6,7,8].map(k=>`<button class="${ppv===k?'on':''}" data-a="ppset" data-x="${k}" aria-pressed="${ppv===k}">${k}</button>`).join('')}</div>${r.ppm?'<button class="link" data-a="ppset" data-x="auto">Revenir au réglage automatique</button>':''}<p class="hint">${r.ppm?'Choisi à la main.':(r.pp?'D’après sa poule « '+esc(r.eq)+' » ('+r.pp+' élèves).':'Réglage par défaut de l’évaluation (poule de '+ppDef(t)+'). Indiquez sa poule dans « Équipe ou groupe » pour l’ajuster seul.')} ${nm} match${nm>1?'s':''}${nm!==refOf(t)?` : total ramené à ${refOf(t)} matchs (× ${refOf(t)} ÷ ${nm}) pour lire la grille`:''}.</p></div>`:'')+`<p class="hint">Bonus dès <b>${fmt(sb)}</b> points manière dans le match${n.ri!=null?' (niveau '+esc(t.v.niv[n.ri].l)+')':''}.</p>`+Array.from({length:nm},(_,i)=>{const m=r.m[i]||{},u=unitMatch(t,m,n.ri);
       return `<div class="match"><span>Match ${i+1}</span><div class="seg"><button class="${m.res==='V'?'on':''}" data-a="mres" data-x="${i}|V">Victoire</button><button class="${m.res==='D'?'on':''}" data-a="mres" data-x="${i}|D">Défaite</button></div>
-      <div class="step" title="Points manière"><button data-a="mpm" data-x="${i}|-1" aria-label="Retirer un point manière">−</button><b>${m.pm||0}</b><button data-a="mpm" data-x="${i}|1" aria-label="Ajouter un point manière">+</button></div><span class="unit">${u?(u.b?'<em>BONUS</em>':'')+'+'+fmt(u.v):'—'}</span></div>`}).join('')+
+      <div class="step" title="Points manière"><button data-a="mpm" data-x="${i}|-1" aria-label="Retirer un point manière">−</button><b>${m.pm||0}</b><button data-a="mpm" data-x="${i}|1" aria-label="Ajouter un point manière">+</button></div>${m.sc?`<span class="mute" title="Score relevé par l’observateur">${m.sc[0]}–${m.sc[1]}</span>`:''}<span class="unit">${u?(u.b?'<em>BONUS</em>':'')+'+'+fmt(u.v):'—'}</span></div>`}).join('')+
       `<p class="hint">Le compteur central = points manière du match.</p>${r.eq&&!PO?`<button class="btn" data-a="team">Reporter ces matchs à toute l’équipe « ${esc(r.eq)} »</button>`:''}`}
   else if(h.mode==='essais')comp=Array.from({length:h.nb},(_,i)=>`<p class="tot">Essai ${i+1}</p><div class="vals">${h.opts.map((o,j)=>`<button class="${r.e[i]===j?'on':''}" data-a="ess" data-x="${i}|${j}">${esc(o.l)} (${fmt(o.v)})</button>`).join('')}</div>`).join('');
   else if(h.mode==='items')comp=h.items.map((o,i)=>`<p class="tot">${esc(o.l)}</p><div class="vals">${Array.from({length:o.max-o.min+1},(_,k)=>o.min+k).map(v=>`<button class="${r.it[i]===v?'on':''}" data-a="itm" data-x="${i}|${v}">${v}</button>`).join('')}</div>`).join('');
@@ -1307,30 +1314,31 @@ const tSeuils=(c,en)=>[...new Set(en.v.map(v=>c.b[v??0]??c.b[0]??0))].sort((a,b)
 function tierVal(c,r,pm,s){for(const x of c.ti[r]||[]){if(x.c==='b'){if(pm>=s)return{v:x.v,b:true}}else if(pm>=x.c)return{v:x.v}}return{v:0}}
 function enterTab(){if(!TB)return;document.body.classList.add('tabmode');let v=$('#tabv');if(!v){v=document.createElement('div');v.id='tabv';document.body.appendChild(v)}tRender()}
 function tRender(){const v=$('#tabv');if(!v||!TB)return;
-  const c=TB.cfg,en=c.E[TB.ent],mm=TB.d[TB.ent][TB.m],pmN=c.pm&&c.pm.length?c.pm:['Point manière'],tot=mm.p.length,ss=tSeuils(c,en),s0=ss[0],sM=ss[ss.length-1],N=Math.max(12,sM+3,tot+1);
+  const c=TB.cfg,en=c.E[TB.ent],mm=TB.d[TB.ent][TB.m];if(!mm.s)mm.s=[0,0];const sA=mm.s[0],sB=mm.s[1],pmN=c.pm&&c.pm.length?c.pm:['Point manière'],tot=mm.p.length,ss=tSeuils(c,en),s0=ss[0],sM=ss[ss.length-1],N=Math.max(12,sM+3,tot+1);
   const cnt=pmN.map((_,i)=>mm.p.filter(x=>x===i).length),u=c.u.toLowerCase();
   const allDone=TB.d.every(ms=>ms.every(m=>m.res));
   const units=mm.res?ss.map(s=>{const r=tierVal(c,mm.res,tot,s);return (ss.length>1?'Niveaux bonus dès '+s+' : ':'')+'<b>'+(r.b?'BONUS · ':'')+'+'+fmt(r.v)+' '+esc(u)+'</b>'}).join(' · '):'Touchez Victoire ou Défaite à la fin du match.';
   v.innerHTML=`<div class="tabh"><div><b>${esc(c.a)} · ${esc(c.g)}</b><span> · ${esc(c.c)} · observateur</span></div><div class="tabt"><button class="btn" data-a="tabres">Résultats</button><button class="btn" data-a="tabquit">Quitter</button></div></div>
   ${c.E.length>1?`<div class="tabbar" aria-label="Joueur observé">${c.E.map((x,i)=>{const k=TB.d[i].filter(m=>m.res).length;return `<button class="tb ${i===TB.ent?'on':''} ${k===c.nb?'ok':''}" data-a="tabent" data-x="${i}">${esc(x.n)}<small>${k}/${c.nb} match${c.nb>1?'s':''}</small></button>`}).join('')}</div>`:''}
-  <div class="tabbar" aria-label="Match">${TB.d[TB.ent].map((x,i)=>`<button class="tb ${i===TB.m?'on':''} ${x.res?'ok':''}" data-a="tabm" data-x="${i}">Match ${i+1}${x.res?' ✓':''}<small>${x.res?(x.res==='V'?'Victoire':'Défaite')+' · ':''}${x.p.length} pt${x.p.length>1?'s':''} manière</small></button>`).join('')}</div>
+  <div class="tabbar" aria-label="Match">${TB.d[TB.ent].map((x,i)=>`<button class="tb ${i===TB.m?'on':''} ${x.res?'ok':''}" data-a="tabm" data-x="${i}">Match ${i+1}${x.res?' ✓':''}<small>${x.s&&(x.s[0]||x.s[1])?x.s[0]+'–'+x.s[1]+' · ':''}${x.res?(x.res==='V'?'V':'D')+' · ':''}${x.p.length} pt${x.p.length>1?'s':''} manière</small></button>`).join('')}</div>
   <div class="tabw">
    <h2>Match ${TB.m+1} · ${esc(en.n)}</h2>${en.m&&en.m.length?`<p class="mute" style="margin:0">${en.m.map(esc).join(', ')}</p>`:''}
-   <div class="ttot"><span class="tn ${tot>=s0?'ok':''}">${tot}</span><div><b>point${tot>1?'s':''} manière</b><span>tous types confondus · bonus dès ${ss.join(' ou ')}${ss.length>1?' selon le niveau':''}</span></div></div>
+   <h3>Score du match</h3><div class="tsc">${[[0,esc(en.n)],[1,'Adversaire']].map(([k,l])=>`<div class="tsp"><span class="tsl">${l}</span><span class="tsv">${mm.s[k]}</span><div class="tsb"><button class="tsm" data-a="tabsc" data-x="${k}|-1" aria-label="Retirer un point à ${l}" ${mm.s[k]?'':'disabled'}>−</button><button class="tsplus" data-a="tabsc" data-x="${k}|1" aria-label="Ajouter un point à ${l}">+1</button>${c.u==='Paniers'?`<button class="tsplus" data-a="tabsc" data-x="${k}|2">+2</button><button class="tsplus" data-a="tabsc" data-x="${k}|3">+3</button>`:''}</div></div>`).join('')}</div>
+   <h3>Points manière</h3><div class="ttot"><span class="tn ${tot>=s0?'ok':''}">${tot}</span><div><b>point${tot>1?'s':''} manière</b><span>tous types confondus · bonus dès ${ss.join(' ou ')}${ss.length>1?' selon le niveau':''}</span></div></div>
    <div class="tcells" aria-hidden="true">${Array.from({length:N},(_,i)=>`<i class="${i<tot?'f':''}${i+1>=s0?' g':''}">${i+1}</i>`).join('')}</div>
    ${tot>=sM?'<p class="tbon">★ Bonus atteint</p>':tot>=s0?'<p class="tbon">★ Bonus atteint pour les niveaux dont le seuil est '+s0+'</p>':`<p class="mute">Encore ${s0-tot} point${s0-tot>1?'s':''} manière pour le bonus.</p>`}
    <div class="tbtns">${pmN.map((p,i)=>`<button class="tpm" data-a="tabpm" data-x="${i}"><span class="tk">${pmN.length>1?i+1:'+'}</span><b>${esc(p)}</b><span class="tc">${cnt[i]}</span></button>`).join('')}</div>
-   <div class="tact"><button class="btn" data-a="tabundo" ${tot?'':'disabled'}>↶ Annuler le dernier point</button></div>
-   <h3>Résultat du match</h3>
+   <div class="tact"><button class="btn" data-a="tabundo" ${tot?'':'disabled'}>↶ Annuler le dernier point manière</button></div>
+   <h3>Résultat du match</h3>${sA!==sB&&!mm.rm?`<p class="hint" style="margin:0 0 6px">Proposé d’après le score (${sA} – ${sB}) : touchez l’autre bouton pour corriger.</p>`:''}
    <div class="tres"><button class="${mm.res==='V'?'on':''}" data-a="tabr" data-x="V" aria-pressed="${mm.res==='V'}">Victoire</button><button class="${mm.res==='D'?'on':''}" data-a="tabr" data-x="D" aria-pressed="${mm.res==='D'}">Défaite</button></div>
    <p class="tunit">${units}</p>
    ${allDone?'<p class="ban">Tous les matchs sont saisis : touchez « Résultats » et montrez le QR à l’enseignant.</p>':TB.m<c.nb-1?`<button class="btn pri" data-a="tabm" data-x="${TB.m+1}">Match suivant ›</button>`:TB.ent<c.E.length-1?`<button class="btn pri" data-a="tabent" data-x="${TB.ent+1}">Joueur suivant ›</button>`:''}
    <p class="hint">Les saisies restent sur cet appareil, même s’il se met en veille. « Quitter » les efface : montrez d’abord le QR des résultats.</p>
   </div>`}
-function resCode(){const c=TB.cfg,k=c.pm&&c.pm.length?c.pm.length:1;return 'EE1R'+b64e(JSON.stringify({e:c.e,g:c.g,r:c.E.map((en,i)=>[en.ids,TB.d[i].map(m=>[m.res,m.p.length,Array.from({length:k},(_,j)=>m.p.filter(x=>x===j).length)])])}))}
+function resCode(){const c=TB.cfg,k=c.pm&&c.pm.length?c.pm.length:1;return 'EE1R'+b64e(JSON.stringify({e:c.e,g:c.g,r:c.E.map((en,i)=>[en.ids,TB.d[i].map(m=>[m.res,m.p.length,m.s||[0,0],Array.from({length:k},(_,j)=>m.p.filter(x=>x===j).length)])])}))}
 function importRes(d){const e=S.evals.find(x=>x.id===d.e);if(!e)return 'Évaluation introuvable sur cet appareil : scannez depuis l’appareil qui a créé le QR du terrain.';
   let nm=0;const st=new Set();
-  d.r.forEach(([ids,ms])=>{nm+=ms.filter(m=>m[0]).length;ids.forEach(id=>{if(!cls(e.classeId)||!cls(e.classeId).eleves.some(s=>s.id===id))return;const r=res(e,id);ms.forEach((m,i)=>{if(!m[0]&&!m[1])return;r.m[i]={res:m[0]||undefined,pm:m[1],pt:m[2]};st.add(id)})})});
+  d.r.forEach(([ids,ms])=>{nm+=ms.filter(m=>m[0]).length;ids.forEach(id=>{if(!cls(e.classeId)||!cls(e.classeId).eleves.some(s=>s.id===id))return;const r=res(e,id);ms.forEach((m,i)=>{const sc=Array.isArray(m[2])&&m.length>3?m[2]:null,pt=sc?m[3]:m[2];if(!m[0]&&!m[1]&&!(sc&&(sc[0]||sc[1])))return;r.m[i]={res:m[0]||undefined,pm:m[1],pt,sc:sc&&(sc[0]||sc[1])?sc:undefined};st.add(id)})})});
   save();if(S.ui.view==='eval'&&S.ui.id===e.id)render();
   return `${d.g} : ${nm} match${nm>1?'s':''} récupéré${nm>1?'s':''}, ${st.size} élève${st.size>1?'s':''} mis à jour.`}
 function showQR(title,code,note){const svg=qrSVG(code);
@@ -1357,14 +1365,14 @@ function handleCode(code,p){code=(code||'').trim().replace(/\s+/g,'');if(p==='re
     if(code.startsWith('EE1R')){if(p!=='res'){toast('C’est un QR de résultats : à scanner depuis l’appareil de l’enseignant (onglet Tablettes).');return null}const r=importRes(JSON.parse(b64d(code.slice(4))));lastCode=code;toast(r);return r}}catch(x){}
   toast('Code illisible.');return null}
 function tTablettes(e){const t=e.t,h=t.h,G=groupsOf(e),gn=Object.keys(G);
-  return `<p class="lead">Une tablette ou un téléphone par terrain : l’observateur touche le type de chaque point manière au moment où il est marqué. Le total et la zone de bonus s’affichent seuls, puis il indique victoire ou défaite. En fin de séance, la tablette affiche un QR des résultats que vous scannez ici : les matchs sont reportés dans l’onglet Élèves.</p>
+  return `<p class="lead">Une tablette ou un téléphone par terrain : l’observateur tient le score du match et touche le type de chaque point manière au moment où il est marqué. Le total et la zone de bonus s’affichent seuls, puis il indique victoire ou défaite. En fin de séance, la tablette affiche un QR des résultats que vous scannez ici : les matchs sont reportés dans l’onglet Élèves.</p>
   <div class="tgrid">
   <div class="card"><h3>1. Donner son terrain à chaque tablette</h3>${gn.length?`<p class="hint">Sur la tablette : ouvrez Étoiles EPS, bouton <b>Mode tablette</b> en haut (icône tablette), puis visez le QR. ${TEAMT(t)?'Une tablette observe une équipe.':'Une tablette observe tous les joueurs du groupe, chacun à son tour.'}</p>
    <div class="tlist">${gn.map(g=>`<div class="tli"><div><b>${esc(g)}</b><span class="mute">${G[g].map(x=>esc(x.n)).join(', ')}</span></div><button class="btn pri" data-a="qrcfg" data-x="${esc(g)}">QR du terrain</button></div>`).join('')}</div>`
    :`<p>Aucune équipe ni aucun groupe pour l’instant. Dans l’onglet Élèves, remplissez le champ « Équipe ou groupe » de chaque élève${TEAMT(t)?'':' (par exemple sa poule)'} : un QR sera proposé pour chacun.</p><button class="btn" data-a="tab" data-x="eleves">Aller à l’onglet Élèves</button>`}</div>
   <div class="card"><h3>2. Récupérer les résultats</h3><p class="hint">Sur la tablette : « Résultats » affiche un QR. Scannez les tablettes les unes après les autres, depuis cet appareil. Un nouveau scan remplace les matchs déjà reportés pour ces élèves.</p><div class="acts" style="justify-content:flex-start"><button class="btn pri" data-a="scanres">Scanner les résultats</button></div>
    <p class="hint">Pas de caméra ? Chaque QR propose aussi un code texte à copier-coller. Le niveau de chaque élève (et donc son seuil de bonus) est pris dans l’onglet Élèves : saisissez-le avant de créer les QR.</p></div>
-  <div class="card"><h3>Ce que voit l’observateur</h3><ul><li>Un gros bouton par type de point manière : ${t.pm.length?t.pm.map(esc).join(' ; '):'point manière'}.</li><li>Le total, tous types confondus, avec la zone verte du bonus (${esc(seuilTxt(t))}).</li><li>Victoire ou défaite, et les ${esc(h.nom.toLowerCase())} gagnés.</li><li>Un bouton pour annuler le dernier point. Les saisies restent sur la tablette jusqu’à « Quitter ».</li></ul></div></div>`}
+  <div class="card"><h3>Ce que voit l’observateur</h3><ul><li>Un gros bouton par type de point manière : ${t.pm.length?t.pm.map(esc).join(' ; '):'point manière'}.</li><li>Le total, tous types confondus, avec la zone verte du bonus (${esc(seuilTxt(t))}).</li><li>Le score du match, avec des boutons +1 et −${t.id==='basket'?' (et +2, +3 au basket)':''} pour chaque camp : victoire ou défaite est proposée d’après le score et reste modifiable.</li><li>Victoire ou défaite, et les ${esc(h.nom.toLowerCase())} gagnés.</li><li>Un bouton pour annuler le dernier point. Les saisies restent sur la tablette jusqu’à « Quitter ».</li></ul></div></div>`}
 Object.assign(A,{
  tabenter:()=>{if(TB){enterTab();return}openScan('cfg')},
  qrcfg:g=>{const e=cur();if(!e)return;showQR('QR du terrain · '+g,cfgCode(e,g),'Sur la tablette de ce terrain : bouton « Mode tablette » en haut d’Étoiles EPS, puis visez ce QR. La tablette reçoit les noms, les types de points manière, les seuils de bonus et le barème.')},
@@ -1375,7 +1383,8 @@ Object.assign(A,{
  tabm:x=>{TB.m=+x;saveTB();tRender();window.scrollTo(0,0)},
  tabpm:x=>{TB.d[TB.ent][TB.m].p.push(+x);saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(15)}catch(y){}},
  tabundo:()=>{TB.d[TB.ent][TB.m].p.pop();saveTB();tRender()},
- tabr:x=>{const m=TB.d[TB.ent][TB.m];m.res=m.res===x?'':x;saveTB();tRender()},
+ tabr:x=>{const m=TB.d[TB.ent][TB.m];m.res=m.res===x?'':x;m.rm=true;saveTB();tRender()},
+ tabsc:x=>{const [k,d]=x.split('|').map(Number),m=TB.d[TB.ent][TB.m];if(!m.s)m.s=[0,0];m.s[k]=Math.max(0,m.s[k]+d);if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':'';saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(10)}catch(y){}},
  tabres:()=>{const c=TB.cfg,n=TB.d.reduce((a,ms)=>a+ms.filter(m=>m.res).length,0);showQR('Résultats · '+c.g,resCode(),`${n} match${n>1?'s':''} terminé${n>1?'s':''}. Sur l’appareil de l’enseignant : onglet « Tablettes » de l’évaluation, « Scanner les résultats », puis visez ce QR. Vous pouvez le remontrer plus tard : il contient toujours tous les résultats.`)},
  tabquit:(x,b)=>{if(!tabArm){tabArm=true;b.textContent='Confirmer : effacer et quitter';setTimeout(()=>{tabArm=false;if(b.isConnected)b.textContent='Quitter'},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(y){}document.body.classList.remove('tabmode');const v=$('#tabv');if(v)v.innerHTML='';render()}
 });
