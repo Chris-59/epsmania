@@ -79,7 +79,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" data-a="tabenter" type="button" aria-label="Mode tablette : cet appareil devient la tablette d’un observateur" title="Mode tablette (observateur)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 23 h 16 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 23 h 21 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -285,6 +285,8 @@ body.tabmode>*:not(#tabv):not(#md):not(#toast){display:none!important}
 .dsc button{min-height:64px;border-radius:12px;font:800 24px var(--display);cursor:pointer;touch-action:manipulation;border:2px solid var(--ink);background:var(--ink);color:var(--bg);min-width:84px}
 .dsc .tsm{min-width:48px;background:var(--card);color:var(--ink);border-color:var(--line)}.dsc button:disabled{opacity:.4}
 .dpm{display:flex;align-items:center;gap:10px}.dpm .tn{font:800 40px/1 var(--display);padding:4px 12px;border-radius:12px;background:var(--gris)}.dpm .tn.ok{background:#cfe9d6;color:#14532d}.dpm small{color:var(--mute)}
+.tpm.tnorm{border-color:var(--mute);border-style:dashed;background:var(--gris)}.tpm.tnorm .tk{background:var(--mute)}.tpm b small{display:block;font-weight:500;font-size:12px;color:var(--mute)}.tpm:disabled{opacity:.45}
+.dsc .tsl{font-weight:700;color:var(--mute)}
 .tcells.sm i{width:26px;height:26px;font-size:12px}
 .dbtns{display:grid;gap:8px;margin-top:8px}.dbtns .tpm{min-height:64px;font-size:15px;padding:8px 10px;gap:8px}.dbtns .tpm .tk{width:32px;height:32px;font-size:18px}.dbtns .tpm .tc{font-size:28px}
 @media(max-width:600px){.duel{gap:6px}.dcol{padding:6px}.dname{font-size:19px}.dsc{gap:4px}.dsc button{min-width:56px}.dsc .tsm{min-width:36px}.dsc .tsv{font-size:48px}.dbtns .tpm{font-size:13px}.dbtns .tpm .tk{display:none}.tcells.sm i{width:22px;height:22px}}
@@ -1317,22 +1319,23 @@ function rrPairs(n,nb){const P=[...Array(n).keys()];if(n%2)P.push(-1);const m=P.
   const C=Array(n).fill(0),out=[];R.forEach(([x,y])=>{if(C[x]<nb&&C[y]<nb){out.push([x,y]);C[x]++;C[y]++}});return out}
 function duelStart(cfg){const pr=rrPairs(cfg.E.length,cfg.nb);if(!pr.length)throw 0;TB={cfg,duel:1,m:0,ms:pr.map(([a,b])=>({a,b,s:[0,0],p:[[],[]],w:'',rm:false,st:[]}))};saveTB();enterTab();toast('Tablette prête : '+cfg.g+' · '+pr.length+' matchs.')}
 function dSeuil(c,i){const v=c.E[i].v[0];return c.b[v??0]??c.b[0]??0}
-function tRenderDuel(){const v=$('#tabv'),c=TB.cfg,M=TB.ms[TB.m],pmN=c.pm&&c.pm.length?c.pm:['Point manière'],u=c.u.toLowerCase(),nm=i=>esc(c.E[i].n);
+function dSync(M){M.n=M.n||[0,0];M.s=[M.n[0]+M.p[0].length,M.n[1]+M.p[1].length]}
+function tRenderDuel(){const v=$('#tabv'),c=TB.cfg,M=TB.ms[TB.m];if(!M.n)M.n=[Math.max(0,M.s[0]-M.p[0].length),Math.max(0,M.s[1]-M.p[1].length)];dSync(M);const pmN=c.pm&&c.pm.length?c.pm:['Point manière'],u=c.u.toLowerCase(),nm=i=>esc(c.E[i].n);
   const mx=c.mx||0,fin=mx&&(M.s[0]>=mx||M.s[1]>=mx),allDone=TB.ms.every(m=>m.w),side=k=>{const i=k?M.b:M.a,tot=M.p[k].length,s=dSeuil(c,i),N=Math.max(c.u==='Volants'?11:10,s+3,tot+1),cnt=pmN.map((_,j)=>M.p[k].filter(x=>x===j).length);
     const res=M.w?(M.w===(k?'b':'a')?'V':'D'):'',r=res?tierVal(c,res,tot,s):null;
     return `<div class="dcol"><div class="dname">${nm(i)}</div>
-    <div class="dsc"><button class="tsm" data-a="tdsc" data-x="${k}|-1" ${M.s[k]?'':'disabled'} aria-label="Retirer un point à ${nm(i)}">−</button><span class="tsv">${M.s[k]}</span><button class="tsplus" data-a="tdsc" data-x="${k}|1" aria-label="Point pour ${nm(i)}" ${fin?'disabled':''}>+1</button></div>
+    <div class="dsc"><span class="tsl">Score</span><span class="tsv">${M.s[k]}</span></div>
     <div class="dpm"><span class="tn ${tot>=s?'ok':''}">${tot}</span><span>point${tot>1?'s':''} manière<br><small>bonus dès ${s}</small></span></div>
     <div class="tcells sm" aria-hidden="true">${Array.from({length:N},(_,j)=>`<i class="${j<tot?'f':''}${j+1>=s?' g':''}">${j+1}</i>`).join('')}</div>
     ${tot>=s?'<p class="tbon">★ Bonus</p>':''}
-    <div class="dbtns">${pmN.map((p,j)=>`<button class="tpm" data-a="tdpm" data-x="${k}|${j}" ${mx&&tot>=mx?'disabled':''}><span class="tk">${pmN.length>1?j+1:'+'}</span><b>${esc(p)}</b><span class="tc">${cnt[j]}</span></button>`).join('')}</div>
+    <div class="dbtns"><button class="tpm tnorm" data-a="tdn" data-x="${k}" ${fin?'disabled':''}><span class="tk">+1</span><b>${esc(c.nl)}<small>sans manière${c.nl==='Point normal'?' (faute adverse…)':''}</small></b><span class="tc">${M.n[k]}</span></button>${pmN.map((p,j)=>`<button class="tpm" data-a="tdpm" data-x="${k}|${j}" ${fin?'disabled':''}><span class="tk">${pmN.length>1?j+1:'+'}</span><b>${esc(p)}</b><span class="tc">${cnt[j]}</span></button>`).join('')}</div>
     ${r?`<p class="tunit">${res==='V'?'Victoire':'Défaite'} · <b>${r.b?'BONUS · ':''}+${fmt(r.v)} ${esc(u)}</b></p>`:''}</div>`};
   const rest=c.E.map((_,i)=>i).filter(i=>i!==M.a&&i!==M.b);
   v.innerHTML=`<div class="tabh"><div><b>${esc(c.a)} · ${esc(c.g)}</b><span> · ${esc(c.c)} · observateur</span></div><div class="tabt"><button class="btn" data-a="tabres">Résultats</button><button class="btn" data-a="tabquit">Quitter</button></div></div>
   <div class="tabbar" aria-label="Match">${TB.ms.map((m,i)=>`<button class="tb ${i===TB.m?'on':''} ${m.w?'ok':''}" data-a="tdm" data-x="${i}">Match ${i+1}${m.w?' ✓':''}<small>${nm(m.a)} – ${nm(m.b)}${m.s[0]||m.s[1]?' · '+m.s[0]+'–'+m.s[1]:''}</small></button>`).join('')}</div>
   <div class="tabw wide">
    <h2>Match ${TB.m+1} sur ${TB.ms.length}</h2>${rest.length?`<p class="mute" style="margin:0">Ne jouent pas ce match : ${rest.map(nm).join(', ')}${c.u==='Volants'?' (arbitrage, observation)':''}.</p>`:''}
-   ${fin?`<p class="ban">Match terminé : ${mx} points atteints par ${nm(M.s[0]>=mx?M.a:M.b)}. Corrigez avec − si le score est faux.</p>`:''}<p class="hint">Chaque point : touchez +1 sous le joueur qui le marque. S’il est marqué avec la manière, touchez aussi son type sous ce joueur.</p>
+   ${fin?`<p class="ban">Match terminé : ${mx} points atteints par ${nm(M.s[0]>=mx?M.a:M.b)}. Corrigez avec « Annuler » si le score est faux.</p>`:''}<p class="hint">Chaque point : touchez le bouton du joueur qui le marque, sur le cadre gris s’il est « normal » (faute adverse…), sur un cadre orangé s’il est marqué avec la manière. Chaque appui ajoute 1 au score.</p>
    <div class="duel">${side(0)}${side(1)}</div>
    <div class="tact"><button class="btn" data-a="tdundo" ${M.st.length?'':'disabled'}>↶ Annuler la dernière saisie</button></div>
    <h3>Vainqueur</h3>${M.s[0]!==M.s[1]&&!M.rm?`<p class="hint" style="margin:0 0 6px">Proposé d’après le score : touchez l’autre joueur pour corriger.</p>`:''}
@@ -1346,9 +1349,9 @@ function resCodeDuel(){const c=TB.cfg,k=c.pm&&c.pm.length?c.pm.length:1;
 const dAuto=M=>{if(!M.rm)M.w=M.s[0]>M.s[1]?'a':M.s[0]<M.s[1]?'b':''};
 Object.assign(A,{
  tdm:x=>{TB.m=+x;saveTB();tRender();window.scrollTo(0,0)},
- tdsc:x=>{const [k,d]=x.split('|').map(Number),M=TB.ms[TB.m],mx=TB.cfg.mx||0;if(d<0&&!M.s[k])return;if(d>0&&mx&&(M.s[0]>=mx||M.s[1]>=mx))return;M.s[k]+=d;if(d>0)M.st.push(['s',k]);else{const j=M.st.map(String).lastIndexOf('s,'+k);if(j>=0)M.st.splice(j,1)}dAuto(M);saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(10)}catch(y){}},
- tdpm:x=>{const [k,j]=x.split('|').map(Number),M=TB.ms[TB.m],mx=TB.cfg.mx||0;if(mx&&M.p[k].length>=mx)return;M.p[k].push(j);M.st.push(['p',k]);saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(15)}catch(y){}},
- tdundo:()=>{const M=TB.ms[TB.m],a=M.st.pop();if(!a)return;if(a[0]==='s')M.s[a[1]]=Math.max(0,M.s[a[1]]-1);else M.p[a[1]].pop();dAuto(M);saveTB();tRender()},
+ tdn:x=>{const k=+x,M=TB.ms[TB.m],mx=TB.cfg.mx||0;dSync(M);if(mx&&(M.s[0]>=mx||M.s[1]>=mx))return;M.n[k]++;M.st.push(['n',k]);dSync(M);dAuto(M);saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(10)}catch(y){}},
+ tdpm:x=>{const [k,j]=x.split('|').map(Number),M=TB.ms[TB.m],mx=TB.cfg.mx||0;dSync(M);if(mx&&(M.s[0]>=mx||M.s[1]>=mx))return;M.p[k].push(j);M.st.push(['p',k]);dSync(M);dAuto(M);saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(15)}catch(y){}},
+ tdundo:()=>{const M=TB.ms[TB.m],a=M.st.pop();if(!a)return;if(a[0]==='n')M.n[a[1]]--;else M.p[a[1]].pop();dSync(M);dAuto(M);saveTB();tRender()},
  tdw:x=>{const M=TB.ms[TB.m];M.w=M.w===x?'':x;M.rm=true;saveTB();tRender()}
 });
 
@@ -1359,7 +1362,7 @@ function groupsOf(e){const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):
   L.forEach(s=>{const r=e.res&&e.res[s.id]||{},k=(r.eq||'').trim();if(!k)return;(M[k]=M[k]||[]).push({id:s.id,n:s.prenom+' '+s.nom,p:s.prenom,v:r.v!=null&&r.v!==''?+r.v:null})});return M}
 function cfgCode(e,g){const t=e.t,h=t.h,M=groupsOf(e)[g]||[],c=cls(e.classeId);
   const E=TEAMT(t)?[{n:g,ids:M.map(x=>x.id),v:M.map(x=>x.v),m:M.map(x=>x.p)}]:M.map(x=>({n:x.n,ids:[x.id],v:[x.v]}));const nb=POULE(t)&&M.length>=2?M.length-1:h.nb;
-  return 'EE1T'+b64e(JSON.stringify({e:e.id,c:c?c.nom:'',a:t.nom,g,u:h.nom,nb,mx:t.id==='bad'?11:0,b:h.bonus,ti:h.tiers,pm:t.pm,tm:TEAMT(t)?1:0,E}))}
+  return 'EE1T'+b64e(JSON.stringify({e:e.id,c:c?c.nom:'',a:t.nom,g,u:h.nom,nb,mx:t.id==='bad'?11:0,sp:(t.id==='bad'||t.id==='volley'||t.id==='savate')?1:0,nl:t.id==='savate'?'Touche normale':'Point normal',b:h.bonus,ti:h.tiers,pm:t.pm,tm:TEAMT(t)?1:0,E}))}
 const TKEY='etoilesEPS.tablette';let TB=null,tabArm=false;try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(x){}
 const saveTB=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(x){}};
 function tabStart(cfg){if(!cfg||!cfg.E||!cfg.E.length)throw 0;if(!cfg.tm){if(cfg.E.length<2){toast('Il faut au moins 2 joueurs dans le groupe.');throw 0}return duelStart(cfg)}TB={cfg,ent:0,m:0,d:cfg.E.map(()=>Array.from({length:cfg.nb},()=>({res:'',p:[]})))};saveTB();enterTab();toast('Tablette prête : '+cfg.g+'.')}
@@ -1376,12 +1379,12 @@ function tRender(){const v=$('#tabv');if(!v||!TB)return;if(TB.duel)return tRende
   <div class="tabbar" aria-label="Match">${TB.d[TB.ent].map((x,i)=>`<button class="tb ${i===TB.m?'on':''} ${x.res?'ok':''}" data-a="tabm" data-x="${i}">Match ${i+1}${x.res?' ✓':''}<small>${x.s&&(x.s[0]||x.s[1])?x.s[0]+'–'+x.s[1]+' · ':''}${x.res?(x.res==='V'?'V':'D')+' · ':''}${x.p.length} pt${x.p.length>1?'s':''} manière</small></button>`).join('')}</div>
   <div class="tabw">
    <h2>Match ${TB.m+1} · ${esc(en.n)}</h2>${en.m&&en.m.length?`<p class="mute" style="margin:0">${en.m.map(esc).join(', ')}</p>`:''}
-   <h3>Score du match</h3><div class="tsc">${[[0,esc(en.n)],[1,'Adversaire']].map(([k,l])=>`<div class="tsp"><span class="tsl">${l}</span><span class="tsv">${mm.s[k]}</span><div class="tsb"><button class="tsm" data-a="tabsc" data-x="${k}|-1" aria-label="Retirer un point à ${l}" ${mm.s[k]?'':'disabled'}>−</button><button class="tsplus" data-a="tabsc" data-x="${k}|1" aria-label="Ajouter un point à ${l}">+1</button>${c.u==='Paniers'?`<button class="tsplus" data-a="tabsc" data-x="${k}|2">+2</button><button class="tsplus" data-a="tabsc" data-x="${k}|3">+3</button>`:''}</div></div>`).join('')}</div>
-   <h3>Points manière</h3><div class="ttot"><span class="tn ${tot>=s0?'ok':''}">${tot}</span><div><b>point${tot>1?'s':''} manière</b><span>tous types confondus · bonus dès ${ss.join(' ou ')}${ss.length>1?' selon le niveau':''}</span></div></div>
+   ${c.sp?`<h3>Score du match</h3><div class="tsc"><div class="tsp"><span class="tsl">${esc(en.n)}</span><span class="tsv">${mm.s[0]}</span><span class="hint" style="margin:0">+1 à chaque point ci-dessous</span></div><div class="tsp"><span class="tsl">Adversaire</span><span class="tsv">${mm.s[1]}</span><div class="tsb"><button class="tsplus" data-a="tabsc" data-x="1|1">+1 adversaire</button></div></div></div>`:`<h3>Score du match</h3><div class="tsc">${[[0,esc(en.n)],[1,'Adversaire']].map(([k,l])=>`<div class="tsp"><span class="tsl">${l}</span><span class="tsv">${mm.s[k]}</span><div class="tsb"><button class="tsm" data-a="tabsc" data-x="${k}|-1" aria-label="Retirer un point à ${l}" ${mm.s[k]?'':'disabled'}>−</button><button class="tsplus" data-a="tabsc" data-x="${k}|1" aria-label="Ajouter un point à ${l}">+1</button>${c.u==='Paniers'?`<button class="tsplus" data-a="tabsc" data-x="${k}|2">+2</button><button class="tsplus" data-a="tabsc" data-x="${k}|3">+3</button>`:''}</div></div>`).join('')}</div>`}
+   <h3>${c.sp?'Points de l’équipe':'Points manière'}</h3><div class="ttot"><span class="tn ${tot>=s0?'ok':''}">${tot}</span><div><b>point${tot>1?'s':''} manière</b><span>tous types confondus · bonus dès ${ss.join(' ou ')}${ss.length>1?' selon le niveau':''}</span></div></div>
    <div class="tcells" aria-hidden="true">${Array.from({length:N},(_,i)=>`<i class="${i<tot?'f':''}${i+1>=s0?' g':''}">${i+1}</i>`).join('')}</div>
    ${tot>=sM?'<p class="tbon">★ Bonus atteint</p>':tot>=s0?'<p class="tbon">★ Bonus atteint pour les niveaux dont le seuil est '+s0+'</p>':`<p class="mute">Encore ${s0-tot} point${s0-tot>1?'s':''} manière pour le bonus.</p>`}
-   <div class="tbtns">${pmN.map((p,i)=>`<button class="tpm" data-a="tabpm" data-x="${i}"><span class="tk">${pmN.length>1?i+1:'+'}</span><b>${esc(p)}</b><span class="tc">${cnt[i]}</span></button>`).join('')}</div>
-   <div class="tact"><button class="btn" data-a="tabundo" ${tot?'':'disabled'}>↶ Annuler le dernier point manière</button></div>
+   <div class="tbtns">${c.sp?`<button class="tpm tnorm" data-a="tabn"><span class="tk">+1</span><b>${esc(c.nl)}<small>sans manière (faute adverse…)</small></b><span class="tc">${mm.n||0}</span></button>`:''}${pmN.map((p,i)=>`<button class="tpm" data-a="tabpm" data-x="${i}"><span class="tk">${pmN.length>1?i+1:'+'}</span><b>${esc(p)}</b><span class="tc">${cnt[i]}</span></button>`).join('')}</div>
+   <div class="tact"><button class="btn" data-a="tabundo" ${(c.sp?(mm.st||[]).length:tot)?'':'disabled'}>↶ Annuler ${c.sp?'la dernière saisie':'le dernier point manière'}</button></div>
    <h3>Résultat du match</h3>${sA!==sB&&!mm.rm?`<p class="hint" style="margin:0 0 6px">Proposé d’après le score (${sA} – ${sB}) : touchez l’autre bouton pour corriger.</p>`:''}
    <div class="tres"><button class="${mm.res==='V'?'on':''}" data-a="tabr" data-x="V" aria-pressed="${mm.res==='V'}">Victoire</button><button class="${mm.res==='D'?'on':''}" data-a="tabr" data-x="D" aria-pressed="${mm.res==='D'}">Défaite</button></div>
    <p class="tunit">${units}</p>
@@ -1426,7 +1429,7 @@ function tTablettes(e){const t=e.t,h=t.h,G=groupsOf(e),gn=Object.keys(G);
    :`<p>Aucune équipe ni aucun groupe pour l’instant. Dans l’onglet Élèves, remplissez le champ « Équipe ou groupe » de chaque élève${TEAMT(t)?'':' (par exemple sa poule)'} : un QR sera proposé pour chacun.</p><button class="btn" data-a="tab" data-x="eleves">Aller à l’onglet Élèves</button>`}</div>
   <div class="card"><h3>2. Récupérer les résultats</h3><p class="hint">Sur la tablette : « Résultats » affiche un QR. Scannez les tablettes les unes après les autres, depuis cet appareil. Un nouveau scan remplace les matchs déjà reportés pour ces élèves.</p><div class="acts" style="justify-content:flex-start"><button class="btn pri" data-a="scanres">Scanner les résultats</button></div>
    <p class="hint">Pas de caméra ? Chaque QR propose aussi un code texte à copier-coller. Le niveau de chaque élève (et donc son seuil de bonus) est pris dans l’onglet Élèves : saisissez-le avant de créer les QR.</p></div>
-  <div class="card"><h3>Ce que voit l’observateur</h3><ul>${TEAMT(t)?'':'<li>Un match à la fois : les deux joueurs côte à côte, chacun avec son score et ses boutons de points manière.</li>'}<li>Un gros bouton par type de point manière : ${t.pm.length?t.pm.map(esc).join(' ; '):'point manière'}.</li><li>Le total, tous types confondus, avec la zone verte du bonus (${esc(seuilTxt(t))}).</li><li>Le score du match, avec des boutons +1 et −${t.id==='basket'?' (et +2, +3 au basket)':''} pour chaque camp : victoire ou défaite est proposée d’après le score et reste modifiable.</li><li>Victoire ou défaite, et les ${esc(h.nom.toLowerCase())} gagnés.</li><li>Un bouton pour annuler le dernier point. Les saisies restent sur la tablette jusqu’à « Quitter ».</li></ul></div></div>`}
+  <div class="card"><h3>Ce que voit l’observateur</h3><ul>${TEAMT(t)?'':'<li>Un match à la fois : les deux joueurs côte à côte, chacun avec son score et ses boutons de points manière.</li>'}<li>Un gros bouton par type de point manière : ${t.pm.length?t.pm.map(esc).join(' ; '):'point manière'}.</li><li>Le total, tous types confondus, avec la zone verte du bonus (${esc(seuilTxt(t))}).</li>${t.id==='basket'?'<li>Le score du match, avec des boutons +1, +2, +3 pour chaque camp : victoire ou défaite est proposée d’après le score et reste modifiable.</li>':'<li>Le score se compte avec les mêmes boutons : un point « normal » (cadre gris, faute adverse…) ou un point manière (cadre orangé). Chaque appui ajoute 1 au score ; victoire ou défaite est proposée d’après le score.</li>'}<li>Victoire ou défaite, et les ${esc(h.nom.toLowerCase())} gagnés.</li><li>Un bouton pour annuler le dernier point. Les saisies restent sur la tablette jusqu’à « Quitter ».</li></ul></div></div>`}
 Object.assign(A,{
  tabenter:()=>{if(TB){enterTab();return}openScan('cfg')},
  qrcfg:g=>{const e=cur();if(!e)return;showQR('QR du terrain · '+g,cfgCode(e,g),'Sur la tablette de ce terrain : bouton « Mode tablette » en haut d’Étoiles EPS, puis visez ce QR. La tablette reçoit les noms, les types de points manière, les seuils de bonus et le barème.')},
@@ -1435,10 +1438,11 @@ Object.assign(A,{
  copycode:(x,b)=>{const c=b.dataset.c,fb=()=>{const ta=$('#mdb textarea');if(ta){ta.select();try{document.execCommand('copy');toast('Code copié.')}catch(y){}}};if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>toast('Code copié.'),fb);else fb()},
  tabent:x=>{TB.ent=+x;TB.m=0;saveTB();tRender();window.scrollTo(0,0)},
  tabm:x=>{TB.m=+x;saveTB();tRender();window.scrollTo(0,0)},
- tabpm:x=>{TB.d[TB.ent][TB.m].p.push(+x);saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(15)}catch(y){}},
- tabundo:()=>{TB.d[TB.ent][TB.m].p.pop();saveTB();tRender()},
+ tabn:()=>{const m=TB.d[TB.ent][TB.m];m.n=(m.n||0)+1;(m.st=m.st||[]).push('n');m.s=m.s||[0,0];m.s[0]=m.n+m.p.length;if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':'';saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(10)}catch(y){}},
+ tabpm:x=>{const m=TB.d[TB.ent][TB.m];m.p.push(+x);if(TB.cfg.sp){(m.st=m.st||[]).push('p');m.s=m.s||[0,0];m.s[0]=(m.n||0)+m.p.length;if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':''}saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(15)}catch(y){}},
+ tabundo:()=>{const m=TB.d[TB.ent][TB.m];if(TB.cfg.sp){const a=(m.st||[]).pop();if(!a)return;if(a==='n')m.n--;else if(a==='p')m.p.pop();else if(a==='o')m.s[1]=Math.max(0,m.s[1]-1);m.s[0]=(m.n||0)+m.p.length;if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':''}else m.p.pop();saveTB();tRender()},
  tabr:x=>{const m=TB.d[TB.ent][TB.m];m.res=m.res===x?'':x;m.rm=true;saveTB();tRender()},
- tabsc:x=>{const [k,d]=x.split('|').map(Number),m=TB.d[TB.ent][TB.m];if(!m.s)m.s=[0,0];m.s[k]=Math.max(0,m.s[k]+d);if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':'';saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(10)}catch(y){}},
+ tabsc:x=>{const [k,d]=x.split('|').map(Number),m=TB.d[TB.ent][TB.m];if(!m.s)m.s=[0,0];if(TB.cfg.sp&&d>0)(m.st=m.st||[]).push('o');m.s[k]=Math.max(0,m.s[k]+d);if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':'';saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(10)}catch(y){}},
  tabres:()=>{const c=TB.cfg,n=TB.duel?TB.ms.filter(m=>m.w).length:TB.d.reduce((a,ms)=>a+ms.filter(m=>m.res).length,0);showQR('Résultats · '+c.g,resCode(),`${n} match${n>1?'s':''} terminé${n>1?'s':''}. Sur l’appareil de l’enseignant : onglet « Tablettes » de l’évaluation, « Scanner les résultats », puis visez ce QR. Vous pouvez le remontrer plus tard : il contient toujours tous les résultats.`)},
  tabquit:(x,b)=>{if(!tabArm){tabArm=true;b.textContent='Confirmer : effacer et quitter';setTimeout(()=>{tabArm=false;if(b.isConnected)b.textContent='Quitter'},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(y){}document.body.classList.remove('tabmode');const v=$('#tabv');if(v)v.innerHTML='';render()}
 });
