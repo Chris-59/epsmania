@@ -71,7 +71,7 @@ textarea{min-height:120px;resize:vertical}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 11 h 58 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 21 h 59 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -367,6 +367,309 @@ M({id:'modele',nom:'Autre APSA (modèle général)',ca:0,
  roles:[R('Rôle 1',[1,2,3,4]),R('Rôle 2',[0.5,1,1.5,2])]})
 ];
 
+const PG=[
+ 'Choix des 14 points (motricité) et des 6 points (rôles sociaux) laissé aux équipes EPS.',
+ 'Les items, les indicateurs et les étoiles peuvent varier en nombre ou en qualité selon les priorités travaillées dans la séquence ; les élèves peuvent aussi en proposer.',
+ 'Les thématiques des bonus se proposent selon le niveau de la classe et doivent avoir été travaillées ; le seuil de points manière se règle par niveau (c’est ce qui différencie le bonus dans la classe).',
+ 'Évaluation à dominante formative ; elle peut devenir sommative en seconde ou en première, mais elle n’est pas certificative au baccalauréat (un recueil de données fait par un élève n’est pas recevable pour une certification nationale).',
+ 'La performance et les compétences ne s’expriment pas en points mais en zones, étoiles, relais, paniers, steps, claps, volants… pour ne pas les confondre avec la note.'];
+const PROTO={
+relais:{but:'Produire la meilleure performance de vitesse en relais à deux, puis la stabiliser en atteignant ou dépassant une performance cible que l’élève a lui-même établie.',s:[
+ ['Organisation',['Épreuve « relais sur une distance » : un 2 × 30 m (ou 2 × 50 m). L’objectif est le meilleur temps.','Épreuve « relais sur un temps » (variante) : relais à deux sur 12 s ou 24 s. L’objectif est la plus grande distance.','On constitue des triplettes (A, B, C). Chaque élève court 4 fois, avec deux partenaires différents et dans les deux rôles à chaque fois, donneur et receveur : AB, BC, CA.','Zone de transmission : 30 m (entre le 10e et le 40e mètre pour le 2 × 30 m, entre le 30e et le 60e mètre pour le 2 × 50 m). Pour le relais de 12 s : entre le 10e et le 40e mètre ; pour le relais de 24 s : entre le 40e et le 70e mètre.']],
+ ['Performance cible (relais sur une distance)',['Cible du binôme = addition des performances de chacun sur 30 m (ou 50 m), départ arrêté puis départ lancé.','Départ lancé : 10 m d’élan, le chronomètre se déclenche au passage de la ligne de départ.','Exemple : 5 s 5 départ arrêté + 5 s départ lancé = cible de 10 s 5 sur 2 × 30 m. Elle correspond à la vitesse maximale auto-référée du binôme.','À chaque course, l’élève compte ses relais : cible atteinte ou dépassée = 4 relais ; écart de 0,5 s = 3 relais ; écart de 1 s = 2 relais ; écart de 1,5 s = 1 relais.']],
+ ['Performance cible (relais sur un temps)',['Cible = addition des performances sur 6 s (ou 12 s) départ arrêté puis lancé. Elle correspond à la distance maximale du binôme, comptée en plots.','Points marqués à chaque course : cible atteinte ou dépassée = 4 relais ; écart inférieur à 1 plot = 3 ; inférieur à 2 plots = 2 ; inférieur à 3 plots = 1.','Autre calcul possible, en km/h : moyenne des deux performances. Exemple : 26 km/h départ arrêté et 28 km/h départ lancé = cible moyenne de 27 km/h.','Aménagement du terrain. Relais de 12 s : premier plot de la cible à 50 m du départ (15 km/h), puis un plot tous les 3,33 m (+ 1 km/h). Relais de 24 s : premier plot à 100 m (15 km/h), puis un plot tous les 6,66 m (+ 1 km/h).']],
+ ['Lire la note',['Verticalité : la zone de temps (6 zones de 1 s, de 8 à 14 s pour le 2 × 30 m). Horizontalité : le total de relais gagnés sur les 4 courses, de 0 à 16 (insuffisant moins de 4, fragile 4 à 7, satisfaisant 8 à 11, très bon 12 à 16).','Les zones de la ressource visent le lycée : recalez-les sur votre classe dans les Réglages, sans toucher aux notes.']],
+ ['Ce qui est évalué',['AFL 1 et 2 : produire une performance maximale ET atteindre ou dépasser une performance cible (vitesse maximale auto-référée, donc ajustement des vitesses) de manière stable, ce qui relève de l’entraînement.','AFL 3 : donner un conseil utile à l’amélioration de la performance et assurer le jugement d’une course (starter, chronométreur, juge de transmission).']],
+ ['Rôles (6 points)',['Juge (4 points) : jugement absent = 1 ; imprécis = 2 ; précis dans un rôle = 3 ; précis dans au moins deux rôles = 4.','Coach (2 points) : course 2 moins bonne que la course 1 = 0,5 ; égale = 1 ; meilleure = 1,5 ; courses 1 et 2 à la cible ou au-delà = 2.']]]},
+combine:{but:'Réaliser, seul et en temps contraint, un combiné de trois épreuves de familles athlétiques différentes (course, lancer, saut) et cumuler des plots.',s:[
+ ['Organisation',['Le nombre d’essais est limité à 8 pour l’ensemble des concours, en incluant l’échauffement, la préparation de chaque épreuve et le jugement des performances par un groupe de juges.','5 rotations : 10 minutes d’échauffement pour tous, puis 4 × 10 minutes dans les ateliers (saut, lancer, course, juges). Une dernière période de 10 minutes permet de revenir sur l’un des concours.']],
+ ['Les trois épreuves et leurs plots',['Course de 6 s : un plot tous les 1,66 m. Performance brute moyenne : garçons 21 km/h, filles 17 km/h. Exemple : plot à 19 km/h pour une fille = + 2 plots.','Lancer de poids (3 à 4 kg) : un plot tous les 20 cm. Moyenne : garçons 8 m, filles 6 m. Exemple : plot à 7,20 m pour une fille = + 6 plots.','Multibond de 5 foulées, réception dans le sable : un plot tous les 40 cm. Moyenne : garçons 9,5 m, filles 8 m. Exemple : plot à 8,80 m pour une fille = + 2 plots. Total de l’exemple : + 10 plots.']],
+ ['Deux mesures à chaque tentative',['Une mesure donne l’écart avec le plot de la performance brute moyenne, barémée (par exemple à partir des performances d’une classe).','L’autre donne l’écart avec le plot cible, qui correspond à une performance auto-référée. Cible atteinte = 1 plot.','Course : la performance réalisée en 5 s départ lancé est la cible d’une course de 6 s départ arrêté (exemple : plot cible à 19 km/h pour une fille = 1 plot).','Lancer : la performance de face sans élan × 1,5 est la cible d’un lancer en poussée, de profil, avec une prise d’élan limitée (un pas chassé ou croisé). Exemple : plot cible à 7,40 m pour une fille = − 1 plot.','Multibond : la performance de 7 foulées bondissantes sans élan est la cible de 5 foulées bondissantes avec élan, réception pieds joints. Exemple : plot cible à 8,40 m pour une fille = + 1 plot.']],
+ ['Bonus d’enchaînement (4 plots au plus)',['Il récompense la capacité de l’athlète à tirer le meilleur parti de la combinaison de ses tentatives.','Épreuves isolées : 1 plot. Juxtaposées : 2 plots. Enchaînées : 3 plots. Combinées : 4 plots.']],
+ ['Lire la note',['Verticalité : le total des plots de performance brute (de + 20 à − 10). Horizontalité : les plots de performance cible (moins de 0 ; 0 à 1 ; 2 à 4 ; 5 et plus).']],
+ ['Ce qui est évalué',['AFL 1 et 2 : produire des performances maximales et atteindre ou dépasser des performances cibles (performance maximale auto-référée : création, conservation et transmission de la vitesse) de manière stable, ce qui relève de l’entraînement.','AFL 3 (6 points) : assurer la gestion d’un concours (starter, chronométreur, accesseur, juge). Passif spectateur = 1 ; chef commentateur = 2 ; technicien appliqué = 4 ; technicien communiquant = 6.']]]},
+escalade:{but:'Réaliser en sécurité deux voies différentes, l’une choisie et l’autre imposée, au meilleur niveau de difficulté, avec des appuis de qualité (ou, au premier cycle, stabiliser un niveau sur cinq voies).',s:[
+ ['Principe de l’épreuve (deux voies)',['L’élève réalise 2 voies différentes, plus ou moins connues, si possible sur 2 supports différents (dalle, dévers, dièdre…).','La première est connue et choisie par l’élève. La seconde est choisie par l’enseignant, dans une cotation définie par l’élève.']],
+ ['Performance : la cotation',['On retient la plus haute difficulté des deux voies réalisées, en référence à une cotation (de 4 à 6A).','Voie terminée = points de la cotation. Voie non terminée mais atteinte dans son dernier tiers (matérialisé) = points de la cotation inférieure. Voie non terminée sans atteindre le dernier tiers = voie invalidée (aucun point).']],
+ ['Compétence : la qualité des appuis (variante à 2 voies)',['Trois indicateurs de bons appuis : adhérence ; utilisation des pointes sur les carres externe et interne (appuis peu bruyants) ; transfert du poids du corps (poser, charger, pousser).','On établit le rapport entre le nombre de bons appuis et le nombre total d’appuis des pieds pour grimper la voie. Le nombre d’étoiles est la moyenne des deux voies.','Pourcentages indicatifs, à adapter à la classe : 4 étoiles = plus de 70 % ; 3 étoiles = 40 à 60 % ; 2 étoiles = 20 à 40 % ; 1 étoile = moins de 20 %. La ressource laisse un vide entre 60 et 70 % et ses bornes se recoupent à 20 et 40 % : à trancher par l’équipe.','Voie « maîtrisée » ou « performée » : c’est un choix didactique indicatif. On peut s’en tenir à 4 niveaux d’étoiles sans distinguer. Si on les distingue, 1 étoile sur voie performée équivaut à 2 sur voie maîtrisée, 2 à 3, 3 à 4. Les notes sont celles de la grille (7, 8,5, 10, 11,5, 14 pour la ligne 5C/6A).']],
+ ['Premier cycle : 5 voies (grille de l’appli)',['L’élève réalise 5 voies différentes dans le même degré de difficulté (par exemple 5 voies cotées 5A), sur des supports variés si la structure le permet.','Pour simplifier une voie, on autorise une ou deux prises d’une autre couleur ; pour la compliquer, on en neutralise une ou deux (post-it sur la prise) : on passe ainsi d’une 5A à une 5B, ou l’inverse.','Compétence = nombre de voies différentes réussies dans la même cotation (maximum fixé à 5, on peut le baisser) : 1 voie = 1 étoile, jusqu’à 5 voies = 5 étoiles. Elle traduit une motricité stabilisée et donc de l’entraînement (AFL 2).']],
+ ['Sécurité',['Cordées de deux (grimpeur, assureur) et un troisième élève fait un nœud de sécurité (corde nouée en double, « queue de vache ») sous le système frein, à proximité, dès que les mains du grimpeur dépassent environ 4 m. L’enseignant contrôle ce nœud.','Le nœud « magique » ou fusible évalue la capacité à assurer en sécurité sans tracter le grimpeur.']],
+ ['Rôles (6 points)',['Assureur (4 points) : corde mal saisie, assure en tractant, nœud défait = 1 ; assure tendu, nœud défait = 2 ; laisse libre le grimpeur, nœud tenu = 3 ; anticipe l’évolution du grimpeur, nœud tenu = 4.','Coach / observateur (2 points) : aucun conseil = 0 ; conseils génériques = 1 ; conseils fiables sur la qualité des appuis = 1,5 ; conseils fiables sur les appuis, leur placement et l’identification des bons appuis = 2. Les valeurs retenues dans l’appli sont modifiables.']]]},
+co:{but:'Réaliser un parcours évolutif sur quatre niveaux, de 900 à 3 000 m, en choisissant son niveau, en gérant son temps et en se mettant en projet dès le départ.',s:[
+ ['Organisation',['Parcours évolutif sur quatre niveaux, de 900 à 3 000 m. L’élève réalise un circuit de son choix, de douze postes au plus.','Il dispose de 45 minutes, d’une montre ou d’un chronomètre. Le jour de l’épreuve, le tracé des parcours est différent de celui vu pendant la séquence.','À chaque changement de niveau, deux possibilités : finir le niveau engagé ou passer sur un parcours de niveau supérieur.','On tient compte du nombre de postes trouvés dans l’ordre imposé et du temps réalisé (relation entre niveau technique et engagement physique).']],
+ ['Les quatre parcours',['Parcours noir (12 balises) = 4 balises ; rouge (10 balises) = 3 ; bleu (8 balises) = 2 ; vert (6 balises) = 1.']],
+ ['Pénalités',['Retard supérieur à 4 minutes : la note sur 14 est divisée par deux.','Toute balise fausse ou manquante : pénalité de 1 point.']],
+ ['Les deux temps de l’épreuve',['Individuel, sur 14 points : AFL 1 (efficacité du déplacement) et AFL 2 (faire des choix en courant, gérer son temps, se mettre en projet).','En binôme (élèves de niveaux hétérogènes), sur 6 points, parcours à réaliser en 45 minutes. Si le temps est dépassé, la note est divisée par deux. Points selon le parcours : vert = 2 ; bleu = 4 ; rouge = 5 ; noir = 6.']],
+ ['Lire la note',['Verticalité : la gestion du temps (45 min ou moins ; retard de 2, 3 ou 4 min). Horizontalité : le parcours réalisé (de vert à noir).']]]},
+danse:{but:'Concevoir et réaliser en groupe une chorégraphie qui suscite une réaction du public, avec un engagement moteur et émotionnel au service d’un propos artistique.',s:[
+ ['Épreuve et attendus',['Groupes de 3 à 6 élèves. Chorégraphie collective de 1 min 30 à 2 min 30, en lien avec un thème et dans le respect d’exigences.','Plan individuel : engagement moteur combiné à un engagement émotionnel, au service d’un propos.','Plan collectif : un thème choisi par le groupe ou imposé, un titre, une trace écrite de l’intention chorégraphique, l’exploitation des paramètres du mouvement (espace, temps, énergie, relations entre les interprètes).']],
+ ['Efficacité individuelle : le danseur interprète (coups de chapeau)',['Deux items, notés chacun de 1 à 4 coups de chapeau : engagement moteur et engagement émotionnel. Total de 2 à 8.','Moteur : 1 motricité simple, proche du mime ; 2 motricité plus complexe mais mal maîtrisée ; 3 motricité complexe (dissociation, déséquilibres, virtuosité), maîtrisée en partie ; 4 motricité fine, stylisée et personnalisée.','Émotionnel : 1 pas d’engagement, regard fuyant (« le non-danseur ») ; 2 danseur appliqué, concentré sur son activité motrice ; 3 interprétation parfois hésitante, présence intermittente (« danseur impliqué ») ; 4 interprétation captivante, présence marquée tout au long.','Niveaux : récite, raconte, exprime, respire. Cet outil est adaptable en arts du cirque.']],
+ ['Efficacité collective : le chorégraphe (claps)',['Sur l’ensemble de la prestation, chaque groupe totalise de 3 à 12 claps : 3 items notés de 1 à 4.','Traitement du propos, thème : 1 projet peu défini ; 2 plus précis, thème lisible irrégulièrement ; 3 abouti, thème exploité et lisible ; 4 original, thème traité et identifiable.','Fluidité : 1 ruptures fréquentes ; 2 un ou deux temps morts ; 3 quelques moments de décrochage ; 4 fluidité.','Éléments de composition : moins de 8 étoiles = 1 clap ; 9 à 11 = 2 ; 12 à 13 = 3 ; 14 = 4.']],
+ ['Les 14 étoiles possibles (au choix des équipes)',['Début et fin lisibles : 2 étoiles.','3 formations spatiales (ligne, carré, diagonale, V…) : 2 étoiles.','3 procédés de composition (unisson, cascade, écho…) : 2 étoiles.','2 énergies différentes (saccadée, continue, lente, rapide…) : 2 étoiles.','3 formes de relations entre danseurs (duo, trio, un + groupe…) : 2 étoiles.','1 effet de surprise créé par un choix de paramètre (espace, temps, énergie, relation) : 2 étoiles.','1 paramètre du mouvement supplémentaire au choix : 1 étoile ; 2 paramètres supplémentaires : 2 étoiles.','Relecteurs : les étoiles se choisissent selon le travail effectué pendant les séquences, les élèves peuvent aussi les choisir ; les indicateurs sont laissés aux équipes EPS.']],
+ ['Lire la note',['Verticalité : coups de chapeau (de 2 à 8). Horizontalité : claps (moins de 4 ; 4 à 6 ; 7 à 9 ; 10 à 12).']],
+ ['Spectateur (6 points)',['Observation et conseil (4 points) : repère les étoiles et conseille sur les composantes du mouvement (espace, temps, énergie, relation aux autres). 1 point : repère 4 étoiles, conseille sur 1 composante ; 2 points : 5 à 8 étoiles, 2 composantes ; 3 points : 9 à 12 étoiles, 3 composantes ; 4 points : 12 à 14 étoiles, 4 composantes.','Appréciation (2 points) : répondre en argumentant à « qu’est-ce qui m’a ému, étonné, interpellé ? ». Binaire = 0 ; partielle = 1 ; argumentée = 1,5 ; argumentée et personnalisée = 2.']]]},
+acro:{but:'Composer et présenter à plusieurs (4 à 6) un enchaînement de figures collectives et d’éléments de liaison, sur un support sonore, destiné à être jugé.',s:[
+ ['Protocole',['Rôles : voltigeur, porteur, pareur, juge, chorégraphe. Juger consiste à valider les figures selon les critères de stabilité et de sécurité.','Chaque gymnaste participe au minimum à 4 figures différentes et codifiées (duos, trios, quatuors ou plus) issues d’un référentiel commun.','Chaque élève propose 3 éléments de liaison gymniques différents et codifiés, dont 2 sont choisis pour évaluer sa performance individuelle.','L’évaluation s’appuie sur une vidéo pour analyser l’enchaînement.']],
+ ['Performance individuelle : 24 acros possibles',['Dans chaque figure (4 figures) : 3 critères = alignement segmentaire, maintien de la figure, montage et démontage en sécurité. 1 critère présent = 1 acro ; 2 = 2 ; 3 = 3. La difficulté des figures est comptée dans la partie collective.','Dans chaque élément de liaison choisi (2 éléments) : niveau de difficulté A = 1 acro, B = 2, C ou D = 3 ; puis 3 critères (tonicité, amplitude, alignement) : 1, 2 ou 3 acros selon le nombre de critères présents.','Total : 4 figures × 3 + 2 éléments × (3 + 3) = 24.']],
+ ['Compétence collective : 15 étoiles possibles (5 items, 1 à 3 étoiles)',['Respect du protocole collectif (4 figures au moins et 3 éléments de liaison par gymnaste, soit 7 éléments exigés) : 2 éléments manquants = 1 étoile ; 1 manquant = 2 ; tous présents = 3.','Niveau de difficulté de l’enchaînement (A = 1 point, B = 2, C = 3, D = 3,5) : moins de 7 points = 1 étoile ; 7 à 10 = 2 ; 11 à 14 = 3.','Fluidité et mémorisation : non mémorisé, nombreux temps morts = 1 ; quelques temps morts ou gestes parasites = 2 ; fluide sans arrêt = 3.','Rythme : monotonie et lenteur = 1 ; soutenu mais irrégulier = 2 ; soutenu et régulier = 3.','Qualité des procédés de composition (unisson, cascade) : présents mais maladroits = 1 ; 2 procédés dont un seul bien réalisé = 2 ; 2 procédés bien réalisés = 3.','Relecteurs : les items peuvent varier en nombre ou en qualité selon les priorités de la séquence.']],
+ ['Lire la note',['Verticalité : les acros (21 à 24, 17 à 20, 13 à 16, 9 à 12, moins de 9). Horizontalité : les étoiles collectives (moins de 6 ; 6 à 8 ; 9 à 11 ; 12 à 15).']],
+ ['Rôles (6 points)',['Observateur / juge (3 points) : peu d’intérêt, fiche incomplète, ne justifie pas = 1 ; repère quelques figures et fautes de stabilité = 1,5 ; identifie les fautes de stabilité et une de sécurité = 2 ; identifie les types de figures, valide la stabilité et la sécurité, justifie sa note = 3.','Autres rôles, voltigeur, porteur, pareur, chorégraphe (3 points dans la ressource) : centré sur sa prestation = 0,5 ; peu engagé, subit les choix = 1 ; engagé dans certains rôles, donne son avis = 1,5 ; membre actif, propose des idées de composition, régule, utilise des supports numériques = 2. Le total des deux lignes fait 5 points : à ajuster dans les Réglages.']]]},
+basket:{but:'Gagner des matchs en 3 contre 3 ou 4 contre 4 en mettant en œuvre un projet de jeu (points manière), en lisant le rapport de force avec son vis-à-vis. Adaptable en football, rugby, hockey, handball, ultimate.',s:[
+ ['Organisation',['Équipes de 3 à 4 joueurs (3 sur un terrain de 7 × 5 m), homogènes entre elles et hétérogènes en leur sein. À l’intérieur de chaque équipe, les joueurs se classent de A à F.','Après un échauffement en autonomie, poules de 3 équipes : 2 matchs joués et 1 match observé. On joue en 4 × 3 minutes. Les poules se croisent pour établir un classement général.','Défense individuelle stricte, ½ terrain, voire zone si elle a été travaillée. Rotations imposées, rapports de force a priori équivalents. Les joueurs se placent par niveau (A défend sur A, B sur B…).','Pas de lancer franc, les paniers valent 2 points. Un joueur à 3 fautes est retiré du match et perd 1 point sur sa note finale.','Égalité à la fin du match : on joue jusqu’au premier panier (panier en or).','L’équipe qui ne joue pas désigne 1 ou 2 arbitres ; les autres sont assistants : feuille de marque (score et fautes), scoreur du terrain, fiches de score et de bonus.']],
+ ['Les trois bonus possibles',['Bonus 1 « contre-attaque » : l’équipe réalise 5 contre-attaques collectives dans un match, aboutissant à un surnombre 1 contre 0 ou 2 contre 1 (sans obligation de tir marqué). Projet de jeu rapide pour arriver seul sous la cible. Seuil indicatif, à adapter.','Bonus 2 « initiative du tir » : 2 tentatives de tir cadré par joueur et par match. L’équipe travaille pour que tous soient en position de tir favorable. Seuil indicatif.','Bonus 3 « interception » : 4 interceptions par match.','Relecteurs : les thématiques de bonus se proposent selon le niveau de la classe et doivent avoir été travaillées ; l’équipe évaluée peut choisir ses propres manières. Le curseur du nombre de points manière se personnalise selon les groupes (besoin, niveau, hétérogénéité) ou les objets d’enseignement.']],
+ ['Paniers gagnés par match',['Barème à un seul bonus de 5 points manière (réglé dans l’appli). Victoire : avec bonus 8 paniers ; sans bonus mais 3 ou 4 points manière 7 ; 2 ou 3 points manière 6 ; sans bonus ni point manière 5. Défaite : avec bonus 4 ; sans bonus mais 3 ou 4 points manière 3 ; 1 ou 2 points manière 2 ; aucun 1.','Barème à trois bonus (autre version de la ressource) : victoire avec 3, 2 ou 1 bonus = 8, 7, 6 paniers, sans bonus = 5 ; défaite avec 3, 2 ou 1 bonus = 4, 3, 2 paniers, sans bonus = 1. Le panier cumulé sur les matchs donne la colonne de la grille.']],
+ ['Placer les élèves',['La colonne (efficacité du projet de jeu : contre-attaque, initiative du tir, récupération de balle) est donnée par les paniers cumulés. La ligne est la classe de joueur A à F, déterminée par le profil observé (A et B organisateurs, C et D impliqués et lucides, E et F passifs).','Si un duel reste déséquilibré pendant la séquence, ajuster le classement.']],
+ ['Rôles (6 points)',['Arbitre ou OTM (officiels de table de marque) : 0 à 1 point si non fiable ; 1,5 à 3 si hésitant ; 3,5 à 4 si fiable ; 4,5 à 6 si efficace, patron du terrain, fiches remplies sans erreur et en synchro.','Partenaire d’entraînement : individualiste, joue avec certains partenaires, coéquipier au service du collectif, coach au service du collectif (à intégrer dans la même ligne).']]]},
+volley:{but:'Gagner des matchs en jeu en relais, en accélérant la balle ou en attaquant la zone arrière depuis l’espace de marque favorable.',s:[
+ ['Organisation',['Équipes de 3 ou 4 joueurs, homogènes entre elles et hétérogènes en leur sein ; chaque joueur est classé de A à F.','Après un échauffement en autonomie, poules de 3 : 2 matchs joués (en 25 points) et 1 match arbitré. Les poules se croisent pour un classement général : 4 matchs au total par équipe.']],
+ ['Le bonus',['Point bonus « attaque intentionnelle en zone arrière ou accélérée » depuis l’espace de marque favorable : l’équipe gagne l’échange en atteignant la zone arrière ou en accélérant la balle (balle directement au sol ou faute directe du défenseur).','Il est fixé à 9 points manière pour toute la classe et traduit la compétence à mettre en place un projet tactique de jeu en relais.']],
+ ['Filets gagnés par match',['Victoire avec bonus = 4 filets ; victoire sans bonus = 3. Défaite avec bonus = 2 ; défaite sans bonus mais avec 6 à 9 points manière = 1 ; défaite sans bonus avec 0 à 5 points manière = 0.']],
+ ['Lire la note',['Colonne : filets cumulés sur les matchs (0 à 3, 4 à 7, 8 à 11, 12 à 16). Ligne : classe de joueur A à F selon l’efficacité du projet de jeu.','A et B : organisateurs, en anticipation (ils agissent avant que la balle soit jouée). C et D : impliqués et lucides, en action. E et F : passifs, en réaction.']],
+ ['Rôles (6 points)',['Arbitre (6 points) : peu concentré = 1 ; concentré mais parfois en difficulté sur le règlement, annonce timide = 2 ; concentré, annonce claire, fiches parfaitement remplies = 4 ; communicant, annonce du score et des points bonus claire, règlement précis même quand il est adapté = 6.']]]},
+bad:{but:'Gagner une rencontre en jouant placé ou accéléré pour rompre l’échange, en faisant des choix pertinents face au rapport de force. Adaptable aux autres APSA de duel.',s:[
+ ['Organisation',['Matchs en 11 points dans des poules homogènes de 4 joueurs. La poule 1 est la plus performante, la poule 7 la moins performante. On peut aussi évaluer la performance par le classement dans la poule.','Tous les joueurs de la poule se rencontrent : 3 matchs par joueur.']],
+ ['Les points manière',['Ils évaluent la compétence à gagner ou perdre avec la manière (efficacité dans la rupture de l’échange). Exemple de thème : volant placé ou accéléré. Le thème varie selon l’objet d’enseignement du cycle.','Bonus fixé à 5 points manière pour toute la classe (zone verte de la fiche de score) : l’élève joue placé ou accéléré pour faire basculer le rapport de force. La barre peut s’adapter au niveau.','L’élève peut choisir sa zone cible bonus sur un ou plusieurs des 3 matchs. Exemples de fiche : point marqué en moins de 5 touches ; point direct ; point dans une zone cible dangereuse ; point choisi par l’élève.']],
+ ['Volants gagnés par match',['Victoire avec bonus = 4 volants ; sans bonus = 3. Défaite avec bonus = 2 ; sans bonus mais 3 ou 4 points manière = 1,5 ; sans bonus avec 0, 1 ou 2 points manière = 1.']],
+ ['Lire la note',['Colonne : volants cumulés (0 à 2, 3 à 5, 6 à 9, 10 à 12). Ligne : poule de 1 à 7, ou classement dans la poule. La ressource donne une fourchette dans la colonne insuffisant (6 à 7 en poule 1…) : la borne basse est retenue.']],
+ ['Rôles (6 points)',['Arbitre / secrétaire : peu concentré, fiche erronée = 0 à 1 ; concentration intermittente, annonce timide = 1,5 à 3 ; concentré, fiche sans erreur = 3,5 à 4 ; annonce le score du serveur en premier, annonce chaque point et chaque point manière, fiche correcte = 4,5 à 6.']]]},
+savate:{but:'Gagner des assauts par un projet tactique : toucher sans être touché, ou ne pas être touché puis toucher, et se remettre à distance. Premier cycle lycée.',s:[
+ ['Organisation',['Poules de 3 à 4 tireurs de niveaux et de gabarits identiques. Chaque tireur effectue 2 assauts. Deux poules sont regroupées pour la bonne marche des assauts : 2 tireurs, 1 arbitre, 1 juge coin bleu, 1 juge coin rouge, 1 secrétaire-chronométreur.','Un assaut = 3 reprises de 1 min 30, avec 1 minute de repos. Reprise 1 : A a l’initiative, B riposte. Reprise 2 : B a l’initiative, A riposte. Reprise 3 : libre.','Deux coups consécutifs au maximum, puis les tireurs se remettent à distance de pied avec un pas de retrait, sans arrêter la confrontation. Sinon l’arbitre annonce « distance » avec la gestuelle adaptée.','Les armes et les cibles sont indiquées par l’enseignant avant l’évaluation.']],
+ ['Jugement et bonus',['Les juges comptent les touches valides de leur tireur et les touches bonifiées (toucher sans être touché ; ne pas être touché puis toucher). L’arbitre dirige l’assaut et, après chaque reprise, fait le bilan pour désigner le vainqueur et l’atteinte du bonus.','Avant l’assaut, les tireurs choisissent la reprise (1 ou 2) pendant laquelle les touches bonifiées comptent double.','Bonus : 10 touches (seuil indicatif, à adapter à la classe), qui traduisent la compétence à toucher (attaque ou contre-attaque) puis à se remettre à distance.','Égalité à la fin d’une reprise : l’arbitre désigne le vainqueur, le tireur le plus « propre ».']],
+ ['Gants gagnés par assaut',['Victoire avec bonus = 5 gants ; sans bonus = 4. Défaite avec bonus = 3 ; sans bonus mais avec au moins 6 touches bonifiées = 2 ; sans bonus = 1.','Colonne : gants cumulés sur les 2 assauts (2 ou 3 ; 4 à 5 ; 6 à 8 ; 9 à 10). Ligne : poule 1 à 6.']],
+ ['Rôles (6 points)',['Arbitre, juge, partenaire (6 points) : subit (0 à 1) ; cadre (1,5 à 3) ; maîtrise, différencie touches valides et non valides, double scoring (3,5 à 4) ; dirige, jugement fin même quand les deux tireurs sont très proches, dynamise le travail collaboratif (4,5 à 6).']]]},
+step:{but:'Atteindre une fréquence cardiaque cible individualisée en réalisant un enchaînement de blocs modifiés sur un tempo imposé, puis analyser les effets sur soi. Cette fiche suit la proposition 2 de la ressource.',s:[
+ ['Organisation (proposition 2)',['L’élève choisit une forme de pratique, low step ou body step, et participe à l’élaboration d’un enchaînement de 2 blocs imposés (1 bloc = 4 × 8 temps) et 1 bloc créé. Les 3 blocs sont réalisés en boucle, par groupes de 4, sur un tempo imposé (BPM) et des durées d’effort définies.','Les 2 blocs imposés doivent être modifiés avec des paramètres biomécaniques (ajout de bras simples, d’impulsions, pas au sol, changement de structure, changement d’orientation) et bioénergétiques (lests, step surélevé, puisque le tempo et les temps d’effort sont imposés). Le choix est libre ; certains paramètres sont à privilégier selon la forme de pratique.']],
+ ['Les deux formes de pratique',['Low step : endurance fondamentale, effort long de faible intensité, 4 × 4 min de travail (22 min au total avec 2 min de récupération), 135 à 140 BPM, intensité cible entre 50 % et 65 %.','Body step : puissance aérobie, effort court de forte intensité, 6 × 2 min (récupération 2 min), 140 à 145 BPM, intensité supérieure à 85 %.']],
+ ['Calculer la FC cible',['FC cible = FC repos + (FC de réserve × % d’intensité cible). FC de réserve = FC max − FC repos.','FC max = 226 − âge (filles) ; 220 − âge (garçons).','FC repos : prise chez soi, au repos total ; ou en classe, avec − 10 si la FC est mesurée assis et − 6 si couché.','Tolérance de ± 10 pulsations par minute. Changer de structure : un basic (monte, monte, descend, descend) devient un knee up (monte, lève le genou, descend, descend). Changer d’orientation : un basic (départ face, arrivée face) devient un L step (départ face, arrivée profil).']],
+ ['Les 14 points : performance et compétence',['Performance : FC cible atteinte dans 4, 3, 2 ou 1 séries sur 4 mesurées.','Compétence : nombre de steps, de 1 à 4 par critère. Continuité (nombreuses hésitations ou arrêts ; quelques hésitations ; mouvement continu et fluide). Rythme (décalage permanent ; fréquent ; parfois ; en phase avec le tempo). Modification, complexification (blocs non entièrement modifiés ; 1 modification par phrase de 8 temps ; 2 ; plus de 2). Qualité d’exécution : tonicité, amplitude, sécurité (absents ; deux critères font défaut ; l’un fait défaut ; présence des trois).','Sécurité : alignements ; pose des pieds à plat, au centre ; ne pas descendre vers l’avant ni sauter en arrière ; sens de rotation (pose gauche tourne à droite, pose droite tourne à gauche).','Tout élève qui ne respecte pas le protocole (bloc absent ou non modifié) ne peut obtenir plus de 4 steps.']],
+ ['Le carnet d’entraînement (6 points)',['Le carnet fait le lien entre les paramètres choisis et l’atteinte ou non de la FC cible. Il se remplit au long de la séquence ; le jour de l’épreuve, l’élève analyse son effort sans le carnet.','Concevoir (3 points) : carnet non rendu = 0 ; incomplet, il manque des séances = 1 ; toutes les séances mais paramètres non explicités = 2 ; complet (forme de pratique choisie, chaque paramètre modifié, ressentis exprimés à chaque séance) et élève actif dans son groupe = 3.','Analyser (3 points) : pas d’analyse des ressentis = 0 ; ressentis cités = 1 ; justification au regard de 3 éléments (rythme, continuité, complexité, exécution) = 2 ; justification sur 4 éléments, ressentis élaborés = 3.']],
+ ['Proposition 1',['La proposition 1 de la ressource (trois thèmes d’entraînement : puissance aérobie, capacité aérobie, endurance fondamentale) correspond au modèle « Step (thèmes d’entraînement) ».']]]},
+muscu:{but:'Réaliser un parcours de renforcement musculaire en duo, avec sécurité et qualité d’exécution, et justifier ses choix d’entraînement dans un cahier. Classe de seconde, premier cycle.',s:[
+ ['Organisation',['Les élèves forment des duos d’entraînement. Parcours imposé de 6 exercices : 2 pour le haut du corps, 2 pour le bas du corps, 2 en super-séries pour les abdominaux et les lombaires.','Ils s’organisent dans le temps imparti : mise en place de l’atelier et rangement, alternance réalisation et récupération, sécurité du partenaire, observation et coaching.','Une capsule vidéo de 3 répétitions est filmée dans la dernière série de chaque exercice (BYOD) et envoyée au professeur. La conception, l’analyse et la régulation de la séance sont consignées dans un cahier d’entraînement qui retrace les séances du cycle.']],
+ ['Les 30 poids',['Chaque exercice peut rapporter 5 poids, un par critère : sécurité et organisation (récupération comprise) ; placement (appuis, genoux, dos, regard) ; amplitude ; rythme ; respiration. Total : jusqu’à 30 poids, évalués sur les capsules vidéo.']],
+ ['Les 10 haltères (cahier d’entraînement)',['Cinq critères notés de 0 à 2 : connaissances (groupes musculaires, exercices ; lacunes, floues, précises) ; tenue du cahier (non complété, partiel, complet) ; conception (nom du groupe musculaire, exercice, échauffement spécifique, séries, répétitions, intensité, récupération ; paramètres manquants, quelques erreurs, adaptés au mobile) ; analyse (ressentis, bilans ; peu d’analyse, aléatoire, précise) ; adaptation et personnalisation (flèche d’adaptation, modification des paramètres selon le ressenti ; peu, incohérente, cohérente).']],
+ ['Lire la note',['Ligne : les poids de réalisation (26 à 30, 21 à 25, 16 à 20, 11 à 15, 6 à 10, 0 à 5). Colonne : les haltères (1 à 2, 3 à 5, 6 à 8, 9 à 10). Note de 16 points pour la réalisation individuelle (AFL 1 et 2).']],
+ ['Travail coopératif du duo (4 points)',['Observation, aide matérielle, guidage, corrections, coaching vidéo, persévérance. Passif (peu d’implication, observations peu pertinentes) = 0 à 0,5 ; suiveur (implication irrégulière) = 1 à 1,5 ; acteur (implication régulière, observation pertinente) = 2 à 3 ; moteur (travail collaboratif important et efficace) = 3,5 à 4.']]]},
+step1:{but:'Obtenir l’effet recherché sur soi en choisissant un thème d’entraînement (puissance aérobie, capacité aérobie ou endurance fondamentale), en modifiant un enchaînement de trois blocs sur un tempo imposé, puis en analysant les effets dans un carnet. Proposition 1 de la ressource.',s:[
+ ['Organisation',['Modifier un enchaînement de trois blocs en jouant sur les paramètres de modification chorégraphique, et le réaliser seul ou collectivement pour atteindre un thème d’entraînement défini.','L’enchaînement est répété en boucle, à droite puis à gauche, sur un tempo imposé de 135 à 145 BPM, sur des durées d’effort qui dépendent du thème.','Thème 1 : puissance aérobie, effort bref et intense, 4 séries de 4 min. Thème 2 : capacité aérobie, effort long et soutenu, 3 séries de 8 min. Thème 3 : endurance fondamentale, effort long et modéré, 2 séries de 14 min.','Nature des paramètres : pas autour du step issus de l’aérobic, bras (nombreux mais simples, symétriques), variété des orientations, impulsions (pas sautés), lests, hauteur des steps.']],
+ ['Performance et compétence',['Performance (14 points) : être le plus souvent proche de la fourchette de FC cible, 4 niveaux. FC dans la fourchette à la fin de l’épreuve = niveau 1 ; proche (± 5 puls/min) = niveau 2 ; éloignée = niveau 3 ; hors fourchette toute l’épreuve = niveau 4 (voir la grille).','Compétence : produire un enchaînement sécurisé, continu, tonique, ample et complexe. 5 critères notés de 1 à 4 steps : jusqu’à 20 steps. Insuffisant : moins de 7 ; fragile : 7 à 10 ; satisfaisant : 11 à 15 ; très bon : 16 à 20 (la ressource écrit « fragile : 6 à 10 », le fragile commence ici à 7).']],
+ ['Les 5 critères',['Sécurité : échauffement et récupération (absents, inappropriés, partiels, appropriés) ; pose de pied et alignement (erreurs permanentes, fréquentes, ponctuelles, aucune erreur).','Rythme : décalages permanents, fréquents, ponctuels, aucun (dans le tempo).','Tonicité et amplitude : majoritairement absentes ; sur la moitié de l’effort ; dégradation en fin d’effort ; permanentes.','Complexification (énergétique ou biomécanique) : aucune ; un seul paramètre ; 2 paramètres ; 2 paramètres dans plusieurs blocs.','Continuité : arrêt sans reprise ; arrêt avec reprise ; quelques hésitations ; fluidité.']],
+ ['Carnet d’entraînement (6 points)',['Il relie les paramètres choisis et l’atteinte de la FC cible, il se remplit pendant la séquence ; le jour de l’épreuve l’élève analyse son effort sans le carnet.','Concevoir : thème annoncé uniquement = 0 ; thème juste ou argumentation aléatoire = 1 ; thème adapté mais peu argumenté = 2 ; thème adapté et bien argumenté = 3.','Analyser : ne croise pas la charge de travail et les effets, aucun choix ou choix incohérents = 0 ; paramètres cohérents mais bilan peu développé = 1 ; croise ponctuellement, régulations et bilans complets = 2 ; croise régulièrement, évolutions cohérentes = 3. Les points par niveau ne figurent pas dans la ressource : valeurs de l’appli modifiables.']]]},
+modele:{but:'Construire sa propre épreuve sur le modèle commun : croiser une performance individuelle (verticalité) et des compétences (horizontalité) pour une note sur 14, plus 6 points de rôles sociaux.',s:[
+ ['Tableau vierge de la ressource',['Verticalité : la performance individuelle, en zones, relais, paniers, steps, claps, volants, dégaines… Horizontalité : la compétence (stabilisation, efficacité collective, projet de jeu, de course, de scénario).','Les valeurs de l’exemple vont de 5, 8, 11, 14 sur la première ligne à 0,5, 1, 4, 7 sur la sixième.','Un nombre attendu de points manière définit un bonus, qui se différencie selon le niveau dans la classe. Les points manière sont la façon de répondre à un projet de jeu, de course, de scénario, de parcours ou d’entraînement ; les élèves peuvent aussi les proposer.']],
+ ['Comment construire',['Renommez les lignes et les colonnes, choisissez l’unité et réglez les seuils dans les Réglages de l’APSA, puis enregistrez le résultat comme modèle.','Les compétences engagent souvent une dimension collective (éducation au choix, enjeu collectif).']]]}
+};
+
+/* ===== Protocole et fiches d’observation ===== */
+const FCSS=`.fiche{background:#fff;color:#000;border:1px solid #bbb;border-radius:10px;padding:16px 20px;margin:14px auto;max-width:900px;font-size:13px;line-height:1.35;text-align:left}
+.fiche *{color:#000}.fiche h3{font-size:15px;margin:12px 0 6px}.fiche p{margin:4px 0}
+.fiche .fh{border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px}.fiche .fh div{margin:2px 0}.fiche .ft0{font-size:16px}
+.fiche table{border-collapse:collapse;width:100%;margin:6px 0}.fiche td,.fiche th{border:1px solid #444;padding:5px 6px;vertical-align:top;font-size:12.5px;text-align:left;background:#fff}
+.fiche th{background:#eee}.fiche td.c,.fiche th.c{text-align:center}.fiche td.big{height:30px}
+.fiche .bx{display:inline-block;width:14px;height:14px;border:1.5px solid #000;border-radius:3px;margin:0 4px -2px 2px;background:#fff}
+.fiche .cn{display:inline-block;min-width:23px;text-align:center;border:1px solid #000;margin:1px;padding:2px 0;font-size:12px;background:#fff}
+.fiche .cn.hi{background:#a6e3ae;font-weight:700;border-width:2px}
+.fiche .ln{display:inline-block;border-bottom:1px solid #000;height:1.1em;vertical-align:bottom}
+.fiche .mute{color:#444;font-size:12px}.fiche .box{border:1px solid #000;border-radius:6px;padding:6px 8px;margin:6px 0}
+.fiche .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media print{.fiche{border:0;border-radius:0;padding:0;margin:0;max-width:none;break-after:page;page-break-after:always}.fiche:last-child{break-after:auto;page-break-after:auto}.fiche .cn.hi,.fiche th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+{const st=document.createElement('style');st.textContent=FCSS;document.head.appendChild(st)}
+const bx=(n)=>'<i class="bx"></i>'.repeat(n||1);
+const ln=w=>`<span class="ln" style="min-width:${w||8}em"></span>`;
+const cn=(n,hi)=>Array.from({length:n},(_,i)=>`<span class="cn${hi===i+1?' hi':''}">${i+1}</span>`).join('');
+const rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<span class="cn">${a+i}</span>`).join('');
+const opt=(l)=>`${bx()}${esc(l)}`;
+const procRows=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)).join('');
+
+function protoOf(t){return PROTO[t.id]||null}
+function tProtocole(e){
+  const t=e.t,P=protoOf(t),aucun=!P;
+  const but=P?P.but:'APSA ajoutée ou modifiée par vos soins : le protocole est à rédiger par l’équipe EPS. Les repères affichés aux élèves se règlent dans les Réglages de l’APSA.';
+  const secs=P?P.s:[];
+  return `<p class="lead">Mode d’emploi complet de l’épreuve, d’après la ressource de l’académie de Dijon (travaux de Nancy-Metz). ${aucun?'':'Les valeurs de chaque section reprennent la ressource ; ce qui est réglable dans l’appli l’est dans l’onglet « Réglages de l’APSA ».'}</p>
+  <div class="bar"><button class="btn" data-a="print">Imprimer ou PDF</button></div>
+  <div class="cards"><div class="card wide"><h3>Ce que l’élève doit réussir</h3><p>${esc(but)}</p></div>
+  ${secs.map(([ti,l])=>`<div class="card"><h3>${esc(ti)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+  ${t.aide.length?`<div class="card"><h3>Repères affichés dans cette évaluation</h3><ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}
+  <div class="card wide"><h3>Ce qui est laissé aux équipes EPS</h3><ul>${PG.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+}
+
+/* ---------- fiches ---------- */
+function fkinds(t){
+  const id=t.id,m=t.h.mode,R=['roles','Fiche d’observation des rôles sociaux'];
+  if(id==='relais')return [['perf','Fiche du coureur (courses, cible, relais)'],R];
+  if(id==='combine')return [['perf','Fiche de l’athlète (3 épreuves, plots)'],R];
+  if(id==='escalade')return [['perf','Fiche du grimpeur (voies, appuis, étoiles)'],R];
+  if(id==='co')return [['perf','Fiche de l’orienteur (parcours, temps, balises)'],R];
+  if(id==='danse')return [['groupe','Fiche du groupe (coups de chapeau, claps, 14 étoiles)'],R];
+  if(id==='acro')return [['gym','Fiche du gymnaste (figures et liaisons)'],['collectif','Fiche collective (étoiles de composition)'],R];
+  if(id==='savate')return [['assaut','Fiche d’assaut (arbitre, juges)'],R];
+  if(m==='matchs')return [['match',id==='bad'?'Feuille de score et de points manière (1 à 11)':'Feuille de score et de points manière'],R];
+  if(id==='step'||id==='step1')return [['perf','Fiche de l’élève (FC cible, séries, steps)'],['carnet','Carnet d’entraînement'],R];
+  if(id==='muscu')return [['perf','Fiche de réalisation (30 poids, 10 haltères)'],['carnet','Cahier d’entraînement'],R];
+  return [['perf','Fiche de performance'],R];
+}
+const GROUPK=['groupe','collectif','match','assaut'];
+function fHead(e,t,titre,who,extra){
+  const c=cls(e.classeId);
+  return `<div class="fh"><div class="ft0"><b>${esc(t.nom)}</b> · ${esc(titre)}</div><div>${esc(e.titre||'Évaluation')} · ${frDate(e.date)} · Classe : ${c?esc(c.nom):ln(6)}</div>${who===false?'':`<div>Nom, prénom : ${who?'<b>'+esc(who)+'</b>':ln(18)}${extra||''}</div>`}</div>`;
+}
+const tot=(l,sur)=>`<p><b>${l}</b> ${ln(4)}${sur?' / '+sur:''}</p>`;
+const th=a=>`<tr>${a.map(x=>`<th${/^\*/.test(x)?' class="c"':''}>${esc(String(x).replace(/^\*/,''))}</th>`).join('')}</tr>`;
+function conv(t){const h=t.h;if(h.mode!=='matchs')return '';return ['V','D'].map(k=>`<p class="mute"><b>${k==='V'?'Victoire':'Défaite'}</b> : ${h.tiers[k].map(x=>tierTxt(x)+' = '+fmt(x.v)+' '+esc(h.nom.toLowerCase())).join(' ; ')}</p>`).join('')}
+function seuilTxt(t){const b=t.h.bonus,same=b.every(x=>x===b[0]);return same?`Bonus dès ${fmt(b[0])} points manière`:'Bonus selon le niveau : '+t.v.niv.map((n,i)=>n.l+' '+fmt(b[i])).join(' ; ')}
+
+function fRoles(e,t,who){
+  return fHead(e,t,'Observation des rôles sociaux (AFL 3)',who)+
+  `<p class="mute">Entourer ou cocher le niveau observé, reporter les points. Total des rôles : ${fmt(rolesMax(t))} points.</p>`+
+  t.roles.map(ro=>`<table><thead>${th([ro.nom,...ro.niv.map((n,j)=>LV[j])])}</thead><tbody><tr><td class="c">Observé</td>${ro.niv.map(n=>`<td>${bx()}<b>${n.a===n.b?fmt(n.a):fmt(n.a)+' à '+fmt(n.b)} pt</b><br>${esc(n.l!==LV[ro.niv.indexOf(n)]?n.l:'')}</td>`).join('')}</tr></tbody></table>`).join('')+
+  `<p><b>Points retenus :</b> ${t.roles.map(ro=>esc(ro.nom)+' '+ln(3)).join(' · ')}</p><p>Observations : ${ln(40)}</p><p>${ln(54)}</p>`;
+}
+
+function fPerf(e,t,who){
+  const id=t.id,h=t.h;
+  if(id==='relais'){
+    return fHead(e,t,'Fiche du coureur',who)+
+    `<div class="box"><b>Performance cible du binôme</b> : départ arrêté ${ln(4)} + départ lancé ${ln(4)} = cible ${ln(5)} <span class="mute">(2 × 30 m en secondes ; relais sur un temps : en plots)</span></div>
+    <table><thead>${th(['Course','Partenaire','Rôle','Temps ou plots','Écart à la cible','*Relais gagnés'])}</thead><tbody>${procRows(h.nb,i=>`<tr><td class="c big">${i}</td><td></td><td>${bx()}Donneur ${bx()}Receveur</td><td></td><td></td><td class="c">${h.opts.map(o=>`<span class="mute">${bx()}${fmt(o.v)}</span>`).join(' ')}</td></tr>`)}</tbody></table>
+    <p class="mute">${h.opts.map(o=>esc(o.l)+' = '+fmt(o.v)).join(' ; ')}</p>${tot('Total de relais',h.opts[0].v*h.nb)}
+    <p>Zone de temps (performance maximale) : ${ln(6)} · Coach : course 2 par rapport à la course 1 : ${bx()}moins bonne ${bx()}égale ${bx()}meilleure ${bx()}cible atteinte aux deux</p>`;
+  }
+  if(id==='combine'){
+    const R=[['Course (6 s)','1,66 m','21 km/h','17 km/h'],['Lancer de poids','20 cm','8 m','6 m'],['Multibond (5 foulées)','40 cm','9,5 m','8 m']];
+    return fHead(e,t,'Fiche de l’athlète',who,' · Fille '+bx()+' Garçon '+bx())+
+    `<p class="mute">8 essais au total pour l’ensemble des concours (échauffement, préparation et jugement compris). Cocher l’essai utilisé : ${rg(1,8)}</p>
+    <table><thead>${th(['Épreuve','1 plot =','Moyenne G / F','Essai 1','Essai 2','Écart brut (plots)','Perf cible','Écart cible (plots)'])}</thead><tbody>${R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]} / ${r[3]}</td><td class="big"></td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>
+    <p class="mute">Cible : course = perf. en 5 s départ lancé ; lancer = perf. de face sans élan × 1,5 ; multibond = perf. de 7 foulées sans élan.</p>
+    <p><b>Bonus d’enchaînement :</b> ${bx()}Épreuves isolées (1) ${bx()}Juxtaposées (2) ${bx()}Enchaînées (3) ${bx()}Combinées (4)</p>
+    <p><b>Total plots de performance brute</b> ${ln(4)} · <b>Plots de performance cible</b> ${ln(4)} · <b>Note sur ${fmt(t.gmax)}</b> ${ln(4)}</p>`;
+  }
+  if(id==='escalade'){
+    const n=h.cols.length;
+    return fHead(e,t,'Fiche du grimpeur',who,' · Cotation visée '+ln(5))+
+    `<p class="mute">Voie terminée = cotation ; dernier tiers atteint = cotation inférieure ; sinon voie invalidée. Bons appuis : adhérence, pointes sur carres, transfert du poids du corps.</p>
+    <table><thead>${th(['N°','Support, couleur','Cotation','Résultat','Appuis (total)','Bons appuis','% bons appuis','*Étoile'])}</thead><tbody>${procRows(n,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td>${bx()}Terminée<br>${bx()}Dernier tiers<br>${bx()}Invalidée</td><td></td><td></td><td></td><td class="c">${bx()}</td></tr>`)}</tbody></table>
+    <p>Voies réussies dans la même cotation : ${ln(3)} / ${n} = <b>étoiles</b> ${ln(3)} · Nœud de sécurité contrôlé : ${bx()}oui</p>
+    <p class="mute">Variante à 2 voies : étoiles de bons appuis = moyenne des 2 voies (1 étoile moins de 20 % ; 2 : 20 à 40 % ; 3 : 40 à 60 % ; 4 : plus de 70 %).</p>
+    ${tot('Cotation retenue')}${tot('Note sur '+fmt(t.gmax))}`;
+  }
+  if(id==='co'){
+    return fHead(e,t,'Fiche de l’orienteur',who)+
+    `<div class="box"><b>Parcours engagé</b> (le niveau peut changer en cours d’épreuve) : ${bx()}Vert · 6 balises ${bx()}Bleu · 8 balises ${bx()}Rouge · 10 balises ${bx()}Noir · 12 balises</div>
+    <table><tbody><tr><th>Heure de départ</th><td class="big"></td><th>Heure d’arrivée</th><td></td></tr><tr><th>Temps total</th><td class="big"></td><th>Retard sur 45 min</th><td>${bx()}aucun ${bx()}≤ 2 min ${bx()}≤ 3 min ${bx()}≤ 4 min ${bx()}> 4 min</td></tr><tr><th>Balises trouvées dans l’ordre</th><td class="big"></td><th>Balises fausses ou manquantes</th><td></td></tr></tbody></table>
+    <p class="mute">Chaque balise fausse ou manquante : − 1 point. Retard de plus de 4 min : note sur 14 divisée par 2.</p>
+    <table><thead>${th(['Poste','1','2','3','4','5','6','7','8','9','10','11','12'])}</thead><tbody><tr><td>Code relevé</td>${procRows(12,()=>'<td class="big"></td>')}</tr><tr><td>Valide</td>${procRows(12,()=>'<td class="c">'+bx()+'</td>')}</tr></tbody></table>
+    <p><b>Binôme (6 points) :</b> parcours ${bx()}Vert (2) ${bx()}Bleu (4) ${bx()}Rouge (5) ${bx()}Noir (6) · Dans les 45 min : ${bx()}oui ${bx()}non (note divisée par 2)</p>
+    ${tot('Note individuelle sur '+fmt(t.gmax))}`;
+  }
+  if(id==='step'||id==='step1'){
+    const nbs=id==='step'?4:4;
+    return fHead(e,t,'Fiche de l’élève',who)+
+    `<div class="box"><b>Forme de pratique</b> ${bx()}Low step (50 à 65 %) ${bx()}Body step (> 85 %) · Thème : ${ln(10)}<br>FC repos ${ln(3)} · Âge ${ln(2)} · FC max ${ln(3)} (226 − âge filles, 220 − âge garçons) · FC réserve ${ln(3)}<br>Intensité cible ${ln(3)} % · <b>FC cible</b> = FC repos + (FC réserve × %) = ${ln(4)} · Fourchette (± 10 puls/min) : ${ln(3)} à ${ln(3)}</div>
+    <table><thead>${th(['Série','FC en fin de série','*Dans la fourchette'])}</thead><tbody>${procRows(nbs,i=>`<tr><td class="c big">${i}</td><td></td><td class="c">${bx()}</td></tr>`)}</tbody></table>
+    ${tot('Séries à la FC cible',nbs)}
+    <table><thead>${th(['Critère','Niveau observé','*Steps'])}</thead><tbody>${h.items.map(it=>`<tr><td>${esc(it.l)}</td><td>${rg(it.min,it.max)}</td><td class="c"></td></tr>`).join('')}</tbody></table>
+    ${tot('Total de steps')}<p class="mute">Protocole non respecté (bloc absent ou non modifié) : 4 steps au plus.</p>`;
+  }
+  if(id==='muscu'){
+    const C=['Sécurité, organisation','Placement','Amplitude','Rythme','Respiration'];
+    return fHead(e,t,'Fiche de réalisation',who,' · Partenaire : '+ln(10))+
+    `<p class="mute">Cocher chaque critère validé sur la capsule vidéo (3 répétitions, dernière série). 5 poids au plus par exercice.</p>
+    <table><thead>${th(['Exercice',...C,'*Poids'])}</thead><tbody>${procRows(6,i=>`<tr><td class="big">${i}. ${i<3?'Haut du corps':i<5?'Bas du corps':'Super-série abdos, lombaires'} : ${ln(5)}</td>${C.map(()=>'<td class="c">'+bx()+'</td>').join('')}<td class="c"></td></tr>`)}</tbody></table>
+    ${tot('Total de poids',30)}
+    <table><thead>${th(['Cahier','Niveau observé','*Haltères'])}</thead><tbody>${h.items.map(it=>`<tr><td>${esc(it.l)}</td><td>${rg(it.min,it.max)}</td><td class="c"></td></tr>`).join('')}</tbody></table>${tot('Total d’haltères',10)}${tot('Note sur '+fmt(t.gmax))}`;
+  }
+  /* modèle général, APSA personnalisées */
+  const items=h.mode==='items'?`<table><thead>${th(['Critère','Niveau observé','*Total'])}</thead><tbody>${h.items.map(it=>`<tr><td>${esc(it.l)}</td><td>${rg(it.min,it.max)}</td><td class="c"></td></tr>`).join('')}</tbody></table>`:`<table><thead>${th(['Essai ou épreuve','Résultat',h.nom])}</thead><tbody>${procRows(h.mode==='essais'||h.mode==='matchs'?h.nb||4:6,i=>`<tr><td class="c big">${i}</td><td></td><td class="c"></td></tr>`)}</tbody></table>`;
+  return fHead(e,t,'Fiche de performance',who)+`<div class="box">${esc(t.v.nom)} : ${ln(8)}</div>${items}${tot(h.nom+' (total)')}${tot('Note sur '+fmt(t.gmax))}`;
+}
+
+function fCarnet(e,t,who){
+  const mu=t.id==='muscu';
+  return fHead(e,t,mu?'Cahier d’entraînement':'Carnet d’entraînement',who)+
+  `<p class="mute">${mu?'Conception : groupe musculaire, exercice, échauffement spécifique, séries, répétitions, intensité, récupération. Analyse : régulations, ressenti. Adaptation : flèche d’adaptation.':'Relier les paramètres choisis à l’atteinte ou non de la FC cible. Le jour de l’épreuve, l’analyse se fait sans le carnet.'}</p>
+  <table><thead>${th(mu?['Séance','Groupe, exercice','Séries × répétitions','Intensité','Récupération','Ressenti (échelle)','Adaptation (↑ → ↓)']:['Séance','Forme de pratique, thème','Paramètres modifiés','FC mesurée','Ressenti','Régulation pour la séance suivante'])}</thead><tbody>${procRows(8,i=>`<tr><td class="c big">${i}</td>${(mu?Array(6):Array(5)).fill('<td></td>').join('')}</tr>`)}</tbody></table>
+  <p><b>Bilan :</b> ${ln(50)}</p><p>${ln(54)}</p>`;
+}
+
+function fGroupe(e,t){
+  const D=[['Début et fin lisibles',2],['3 formations spatiales',2],['3 procédés de composition',2],['2 énergies différentes',2],['3 formes de relations entre danseurs',2],['1 effet de surprise',2],['1 paramètre supplémentaire (1 étoile) ou 2 (2 étoiles)',2]];
+  const it=t.h.items;
+  return fHead(e,t,'Fiche du groupe',false)+
+  `<div class="box">Groupe ${ln(6)} · Titre : ${ln(12)} · Thème : ${ln(12)} · Durée ${ln(3)} (1 min 30 à 2 min 30)</div>
+  <h3>Efficacité individuelle : coups de chapeau (1 à 4 par item)</h3>
+  <table><thead>${th(['Danseur','Engagement moteur (1 à 4)','Engagement émotionnel (1 à 4)','*Total (2 à 8)'])}</thead><tbody>${procRows(6,i=>`<tr><td class="big">${i}. ${ln(10)}</td><td class="c">${rg(1,4)}</td><td class="c">${rg(1,4)}</td><td></td></tr>`)}</tbody></table>
+  <p class="mute">Niveaux : 1 récite · 2 raconte · 3 exprime · 4 respire.</p>
+  <h3>Efficacité collective : claps</h3>
+  <table><thead>${th(['Item','Niveau observé','*Claps'])}</thead><tbody>${it.map(x=>`<tr><td>${esc(x.l)}</td><td>${rg(x.min,x.max)}</td><td></td></tr>`).join('')}</tbody></table>
+  <p class="mute">Éléments de composition : moins de 8 étoiles = 1 clap ; 9 à 11 = 2 ; 12 à 13 = 3 ; 14 = 4. Total de claps (3 à 12) : ${ln(3)}</p>
+  <h3>Les 14 étoiles de composition (au choix des équipes)</h3>
+  <table><tbody>${D.map(d=>`<tr><td>${d[0]}</td><td>${bx(d[1]===2?2:1)} <span class="mute">${d[1]} étoiles</span></td></tr>`).join('')}</tbody></table>${tot('Total d’étoiles',14)}`;
+}
+function fGym(e,t,who){
+  const C=['Alignement segmentaire','Maintien de la figure','Montage, démontage en sécurité'],L=['Tonicité','Amplitude','Alignement'];
+  return fHead(e,t,'Fiche du gymnaste',who,' · Groupe '+ln(5)+' · Rôles tenus : '+ln(10))+
+  `<table><thead>${th(['Figure',...C,'*Acros'])}</thead><tbody>${procRows(4,i=>`<tr><td class="big">Figure ${i} : ${ln(5)}</td>${C.map(()=>'<td class="c">'+bx()+'</td>').join('')}<td class="c"></td></tr>`)}</tbody></table>
+  <table><thead>${th(['Élément de liaison','Difficulté (A = 1, B = 2, C ou D = 3)',...L,'*Acros'])}</thead><tbody>${procRows(2,i=>`<tr><td class="big">Liaison ${i} : ${ln(5)}</td><td>${bx()}A ${bx()}B ${bx()}C ${bx()}D</td>${L.map(()=>'<td class="c">'+bx()+'</td>').join('')}<td class="c"></td></tr>`)}</tbody></table>
+  <p class="mute">Troisième liaison proposée (non évaluée) : ${ln(10)}</p>${tot('Total d’acros',24)}`;
+}
+function fCollectif(e,t){
+  const I=[['Respect du protocole (7 éléments exigés)','2 manquants','1 manquant','tous présents'],['Difficulté de l’enchaînement (A = 1, B = 2, C = 3, D = 3,5)','moins de 7 points','7 à 10 points','11 à 14 points'],['Fluidité, mémorisation','non mémorisé, temps morts','quelques temps morts ou gestes parasites','fluide'],['Rythme','monotonie, lenteur','soutenu mais irrégulier','soutenu et régulier'],['Procédés de composition (unisson, cascade)','maladroits','2 procédés, un seul bien réalisé','2 procédés bien réalisés']];
+  return fHead(e,t,'Fiche collective',false)+
+  `<div class="box">Groupe ${ln(6)} · Gymnastes : ${ln(30)} · Musique : ${ln(8)}</div>
+  <table><thead>${th(['Item','1 étoile','2 étoiles','3 étoiles'])}</thead><tbody>${I.map(r=>`<tr><td><b>${r[0]}</b></td><td>${bx()}${r[1]}</td><td>${bx()}${r[2]}</td><td>${bx()}${r[3]}</td></tr>`).join('')}</tbody></table>
+  ${tot('Total d’étoiles (5 items)',15)}
+  <table><thead>${th(['Points de difficulté','A (1)','B (2)','C (3)','D (3,5)','*Total'])}</thead><tbody><tr><td>Nombre d’éléments</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <p><b>Rôles :</b> juge, observateur, chorégraphe. Fiche juge remplie : ${bx()}oui</p>`;
+}
+function fAssaut(e,t){
+  const s=t.h.bonus[0];
+  return fHead(e,t,'Fiche d’assaut',false)+
+  `<div class="box">Tireur coin rouge : ${ln(10)} · Tireur coin bleu : ${ln(10)} · Poule ${ln(3)} · Assaut ${bx()}1 ${bx()}2<br>Arbitre ${ln(8)} · Juge rouge ${ln(8)} · Juge bleu ${ln(8)} · Secrétaire, chronométreur ${ln(8)}</div>
+  <p class="mute">Reprises de 1 min 30, repos 1 min. Reprise 1 : rouge a l’initiative, bleu riposte ; reprise 2 : l’inverse ; reprise 3 : libre. Deux coups consécutifs au plus, puis retour à distance de pied. Touche bonifiée : toucher sans être touché, ou ne pas être touché puis toucher. Les touches bonifiées comptent double dans la reprise choisie (1 ou 2) : ${bx()}reprise 1 ${bx()}reprise 2.</p>
+  <table><thead>${th(['Reprise','Touches valides rouge','Touches valides bleu','Touches bonifiées rouge','Touches bonifiées bleu','*Vainqueur'])}</thead><tbody>${procRows(3,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td></td><td></td><td class="c">${bx()}R ${bx()}B</td></tr>`)}</tbody></table>
+  <table><tbody><tr><th>Total touches bonifiées</th><td>Rouge ${ln(3)}</td><td>Bleu ${ln(3)}</td></tr><tr><th>Bonus atteint (${esc(seuilTxt(t))}, ${fmt(s)} touches)</th><td>${bx()}oui ${bx()}non</td><td>${bx()}oui ${bx()}non</td></tr><tr><th>Vainqueur de l’assaut</th><td>${bx()}</td><td>${bx()}</td></tr><tr><th>Gants gagnés</th><td>${ln(3)}</td><td>${ln(3)}</td></tr></tbody></table>
+  ${conv(t)}<p class="mute">Égalité d’une reprise : l’arbitre désigne le tireur le plus « propre ».</p>`;
+}
+function fMatch(e,t){
+  const h=t.h,bad=t.id==='bad',per=Math.min(2,h.nb),hi=h.bonus[0];
+  const pmN=bad?11:Math.max(6,hi+3);
+  const pms=t.pm.length?t.pm:['Point manière'];
+  const unit=h.nom.toLowerCase();
+  const block=i=>bad?
+   `<div class="box"><b>Match ${i}</b> · 1<sup>er</sup> à 11 points
+    ${[1,2].map(j=>`<p>Joueur ${j} : ${ln(14)} · Poule ${ln(3)}</p><p>Score : ${cn(11)}</p>${pms.slice(0,2).map(p=>`<p class="mute">${esc(p)} :</p><p>${cn(11,hi)}</p>`).join('')}`).join('')}
+    <p>${bx()}Joueur 1 vainqueur ${bx()}Joueur 2 vainqueur · Bonus : ${bx()}J1 ${bx()}J2</p></div>`:
+   `<div class="box"><b>Match ${i}</b> · Équipe A : ${ln(10)} contre équipe B : ${ln(10)}
+    <table><thead>${th(['','Score','Victoire ou défaite',...pms.map((p,k)=>'Point manière '+(k+1)),'Total, bonus'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td>${bx()}V ${bx()}D</td>${pms.map(()=>'<td>'+cn(pmN)+'</td>').join('')}<td>Total ${ln(2)}<br>${bx()}Bonus</td></tr>`).join('')}</tbody></table>
+    <p class="mute">${pms.map((p,k)=>'Point manière '+(k+1)+' : '+esc(p)).join(' · ')}</p></div>`;
+  return fHead(e,t,'Feuille de score et de points manière',false)+
+  `<p class="mute"><b>${esc(seuilTxt(t))}</b>${bad?' (case verte)':' dans le match, toutes manières confondues'}. Barrer un numéro à chaque point manière réalisé${bad?'':', puis additionner les lignes'}. ${h.nb} matchs au total.</p>`+
+  procRows(per,block)+conv(t)+(bad?'<p class="mute">Le seuil et le thème du point manière peuvent être choisis par l’élève sur un ou plusieurs matchs.</p>':'');
+}
+
+function sheetsOf(e){
+  const t=e.t,q=S.ui.fq||{},kinds=fkinds(t),k=kinds.some(x=>x[0]===q.k)?q.k:kinds[0][0],g=GROUPK.includes(k),n=Math.max(1,Math.min(60,parseInt(q.n)||(g?4:2)));
+  const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[];
+  const who=(q.m==='vierge'||!L.length)?null:L.map(s=>s.nom+' '+s.prenom);
+  const fn={perf:fPerf,carnet:fCarnet,roles:fRoles,groupe:fGroupe,gym:fGym,collectif:fCollectif,assaut:fAssaut,match:fMatch}[k];
+  let out=[];
+  if(g)for(let i=0;i<n;i++)out.push(fn(e,t));
+  else if(who)who.forEach(w=>out.push(fn(e,t,w)));
+  else for(let i=0;i<n;i++)out.push(fn(e,t,null));
+  return {out,k,kinds,g,n,nl:L.length,who:!!who};
+}
+function tFiches(e){
+  const q=S.ui.fq||{},S2=sheetsOf(e),t=e.t;
+  const optsK=S2.kinds.map(([k,l])=>`<option value="${k}" ${k===S2.k?'selected':''}>${esc(l)}</option>`).join('');
+  return `<p class="lead noprint">Fiches d’observation prêtes à imprimer, générées avec les réglages de cette évaluation (seuils de bonus, points manière, niveaux de rôles). Choisissez une fiche, puis imprimez-la (une fiche par page).</p>
+  <div class="bar fqctl"><label style="margin:0">Fiche <select data-f="fq.k">${optsK}</select></label>
+  ${S2.g?`<label style="margin:0">Nombre d’exemplaires <input type="number" min="1" max="60" value="${S2.n}" data-f="fq.n" style="width:5em"></label>`:`<label style="margin:0">Élèves <select data-f="fq.m"><option value="classe" ${S2.who?'selected':''}>Un exemplaire par élève de la classe (${S2.nl})</option><option value="vierge" ${!S2.who?'selected':''}>Exemplaires vierges</option></select></label>${S2.who?'':`<label style="margin:0">Nombre <input type="number" min="1" max="60" value="${S2.n}" data-f="fq.n" style="width:5em"></label>`}`}
+  <button class="btn pri" data-a="print">Imprimer ou PDF</button><button class="btn" data-a="dlFiches">Télécharger (page à imprimer)</button></div>
+  <p class="hint noprint">${S2.out.length} fiche${S2.out.length>1?'s':''} · ${S2.g?'Fiche collective ou de match : elle ne porte pas de nom d’élève, notez les équipes à la main.':S2.who?'Les noms de la classe sont préremplis.':'Exemplaires sans nom.'} Les tableaux ne contiennent aucune note : l’enseignant reporte ensuite les résultats dans l’onglet Élèves.</p>
+  <div id="fiches">${S2.out.map(h=>`<section class="fiche">${h}</section>`).join('')}</div>`;
+}
+
 const AFC={1:{m:['Gérer son effort, faire des choix pour réaliser la meilleure performance dans au moins deux familles athlétiques et/ou au moins de deux styles de nages','Planifier et réaliser une épreuve combinée'],r:['Aider ses camarades et assumer différents rôles sociaux'],a:['S’engager dans un programme de préparation individuel ou collectif','S’échauffer avant un effort']},
  2:{m:['Réussir un déplacement planifié dans un milieu naturel aménagé ou artificiellement recréé plus ou moins connu','Gérer ses ressources pour réaliser en totalité un parcours sécurisé'],r:['Assurer la sécurité de son camarade','Respecter et faire respecter les règles de sécurité'],a:[]},
  3:{m:['Mobiliser les capacités expressives du corps pour imaginer composer et interpréter une séquence artistique ou acrobatique','Participer activement au sein d’un groupe, à l’élaboration et à la formalisation d’un projet artistique'],r:['Apprécier des prestations en utilisant différents supports d’observation et d’analyse'],a:[]},
@@ -477,10 +780,10 @@ function vClass(c){
 }
 function vEval(e){
   const c=cls(e.classeId),t=e.t,st=stats(e),tab=S.ui.tab||'eleves';
-  const body={eleves:tEleves,grille:tGrille,synthese:tSynth,reglages:tReglages}[tab]||tEleves;
-  return `<section class="band head wrapmax"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › <button class="link" data-a="openClass" data-x="${e.classeId}">${esc(c?c.nom:'Classe supprimée')}</button></p><h1>${esc(t.nom)} <span class="ca">${caTxt(t)}</span> <span class="ca" style="background:var(--rouille)">${nivTxt(e)}</span></h1><p class="lead">${esc(e.titre||'Évaluation')} · ${frDate(e.date)}</p></div>
+  const body={eleves:tEleves,grille:tGrille,protocole:tProtocole,fiches:tFiches,synthese:tSynth,reglages:tReglages}[tab]||tEleves;
+  return `<section class="band head wrapmax${tab==='fiches'?' noprint':''}"><div><p class="crumb"><button class="link" data-a="home">Accueil</button> › <button class="link" data-a="openClass" data-x="${e.classeId}">${esc(c?c.nom:'Classe supprimée')}</button></p><h1>${esc(t.nom)} <span class="ca">${caTxt(t)}</span> <span class="ca" style="background:var(--rouille)">${nivTxt(e)}</span></h1><p class="lead">${esc(e.titre||'Évaluation')} · ${frDate(e.date)}</p></div>
   <div class="kpis"><div><b>${st.ok.length}/${st.L.length}</b><span>élèves notés</span></div><div><b>${fmt(st.moy)}</b><span>moyenne sur 20</span></div><div><b>${fmt(t.gmax)} + ${fmt(rolesMax(t))}</b><span>grille + rôles</span></div></div></section>
-  <nav class="tabs band wrapmax">${[['eleves','Élèves'],['grille','Grille à projeter'],['synthese','Synthèse'],['reglages','Réglages de l’APSA']].map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-a="tab" data-x="${k}">${l}</button>`).join('')}</nav>
+  <nav class="tabs band wrapmax">${[['eleves','Élèves'],['grille','Grille à projeter'],['protocole','Protocole'],['fiches','Fiches d’observation'],['synthese','Synthèse'],['reglages','Réglages de l’APSA']].map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-a="tab" data-x="${k}">${l}</button>`).join('')}</nav>
   <section class="band wrapmax">${body(e,st)}</section>`;
 }
 function tEleves(e,st){
@@ -775,6 +1078,7 @@ const A={
  hide:(x,b)=>{S.ui.hide=b.checked;refresh()},
  place:(x,b)=>{S.ui.place=b.checked;refresh()},
  sim:x=>{S.ui.sim=S.ui.sim===x?null:x;refresh()},
+ dlFiches:()=>{const e=cur();if(!e)return;const ht=sheetsOf(e).out.map(h=>`<section class="fiche">${h}</section>`).join('');dl(fname('Fiches '+e.t.nom+' '+(e.titre||''))+'.html','<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiches d’observation</title><style>body{font-family:system-ui,Arial,sans-serif;background:#eee;margin:0;padding:10px}'+FCSS+'</style></head><body>'+ht+'</body></html>','text/html')},
  print:()=>{try{window.print()}catch(e){toast('Impression indisponible : utilisez le menu du navigateur.')}},
  theme:()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true),
  full:()=>{const el=document.documentElement;if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}if(soft){soft=false;fsUpdate();return}
@@ -842,6 +1146,7 @@ const A={
 function setField(f,el){
   const e=cur(),val=el.value,num=parseFloat(String(val).replace(',','.')),N=isNaN(num)?0:num;
   if(!e)return false;
+  if(f.startsWith('fq.')){S.ui.fq=S.ui.fq||{};S.ui.fq[f.slice(3)]=val;if(f==='fq.k')S.ui.fq.n='';return true}
   if(['perf','n','eq','com'].includes(f)&&S.ui.sid){const r=res(e,S.ui.sid);r[f]=(f==='eq'||f==='com')?val:(val===''?'':num);return f!=='com'}
   const t=e.t,h=t.h,p=f.split('.');
   switch(p[0]){
