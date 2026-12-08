@@ -78,7 +78,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 21 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 26 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -610,8 +610,8 @@ function fPerf(e,t,who){
     const nbs=id==='step'?4:4;
     return fHead(e,t,'Fiche de l’élève',who)+
     `<div class="box"><b>Forme de pratique</b> ${bx()}Low step (50 à 65 %) ${bx()}Body step (> 85 %) · Thème : ${ln(10)}<br>FC repos ${ln(3)} · Âge ${ln(2)} · FC max ${ln(3)} (226 − âge filles, 220 − âge garçons) · FC réserve ${ln(3)}<br>Intensité cible ${ln(3)} % · <b>FC cible</b> = FC repos + (FC réserve × %) = ${ln(4)} · Fourchette (± 10 puls/min) : ${ln(3)} à ${ln(3)}</div>
-    <table><thead>${th(['Série','FC en fin de série','*Dans la fourchette'])}</thead><tbody>${procRows(nbs,i=>`<tr><td class="c big">${i}</td><td></td><td class="c">${bx()}</td></tr>`)}</tbody></table>
-    ${tot('Séries à la FC cible',nbs)}
+    ${id==='step1'?`<table><tbody><tr><th>Thème retenu</th><td>${bx()}1 puissance aérobie (4 × 4 min) ${bx()}2 capacité aérobie (3 × 8 min) ${bx()}3 endurance fondamentale (2 × 14 min)</td></tr><tr><th>FC en fin d’épreuve</th><td class="big"></td></tr><tr><th>Position par rapport à la fourchette</th><td>${bx()}dans la fourchette ${bx()}proche (± 5 puls/min) ${bx()}éloignée ${bx()}hors fourchette toute l’épreuve</td></tr></tbody></table>`:`<table><thead>${th(['Série','FC en fin de série','*Dans la fourchette'])}</thead><tbody>${procRows(nbs,i=>`<tr><td class="c big">${i}</td><td></td><td class="c">${bx()}</td></tr>`)}</tbody></table>
+    ${tot('Séries à la FC cible',nbs)}`}
     <table><thead>${th(['Critère','Niveau observé','*Steps'])}</thead><tbody>${h.items.map(it=>`<tr><td>${esc(it.l)}</td><td>${rg(it.min,it.max)}</td><td class="c"></td></tr>`).join('')}</tbody></table>
     ${tot('Total de steps')}<p class="mute">Protocole non respecté (bloc absent ou non modifié) : 4 steps au plus.</p>`;
   }
@@ -676,19 +676,20 @@ function fAssaut(e,t){
   ${conv(t)}<p class="mute">Égalité d’une reprise : l’arbitre désigne le tireur le plus « propre ».</p>`;
 }
 function fMatch(e,t){
-  const h=t.h,bad=t.id==='bad',hi=h.bonus[0],pms=t.pm.length?t.pm:['Point manière'],f=CUR,unit=h.nom;
-  const pmN=bad?11:Math.max(6,hi+3),per=h.nb;
-  const nameA=bad?(f.who||''):(f.team||''),pms2=bad?pms.slice(0,2):pms;
+  const h=t.h,bad=t.id==='bad',pms=t.pm.length?t.pm:['Point manière'],f=CUR,unit=h.nom,mk=fo().mark;
+  const same=h.bonus.every(x=>x===h.bonus[0]),hi=same?h.bonus[0]:(f.idx!=null&&f.idx!==''&&h.bonus[f.idx]!=null?h.bonus[f.idx]:0);
+  const pmN=bad?11:Math.max(6,(hi||h.bonus[0])+3),nameA=bad?(f.who||''):(f.team||'');
+  const sh=p=>{p=p.split(' (')[0];return p.length>26?p.slice(0,25).trim()+'…':p};const detail=pms.length>1?`<span class="mute">Dont : ${pms.map(p=>esc(sh(p))+' '+ln(2)).join(' · ')}</span>`:`<span class="mute">${esc(pms[0])}</span>`;
   const block=i=>bad?
    `<div class="fm"><div class="fmh">Match ${i} · premier à 11 points · Poule ${f.niveau?'<b>'+esc(f.niveau)+'</b>':ln(3)}</div><div style="padding:4px 7px">
-    ${[1,2].map(j=>`<p><b>Joueur ${j}</b> : ${j===1&&nameA?'<b>'+esc(nameA)+'</b>':ln(14)} · Score : ${cn(11,0)}</p>${pms2.map(p=>`<p class="mute">${esc(p)} :</p><p>${cn(11,hi)}</p>`).join('')}`).join('')}
-    <p>${bx()}Joueur 1 vainqueur ${bx()}Joueur 2 vainqueur · Bonus : ${bx()}J1 ${bx()}J2 · ${esc(unit)} gagnés : J1 ${ln(2)} J2 ${ln(2)}</p></div></div>`:
-   `<div class="fm"><div class="fmh">Match ${i} · ${nameA?'<b>'+esc(nameA)+'</b>':'Équipe A '+ln(9)} contre ${'Équipe B '+ln(9)}</div>
-    <table><thead>${th(['','Score','Résultat',...pms2.map((p,k)=>'Point manière '+(k+1)),'Bonus ?'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td class="nw">${bx()}V ${bx()}D</td>${pms2.map(()=>'<td>'+cn(pmN,hi)+'</td>').join('')}<td>Total ${ln(2)}<br>${bx()}oui ${bx()}non</td></tr>`).join('')}</tbody></table></div>`;
-  const rec=`<h3>Récapitulatif ${bad?'du joueur':'de l’équipe'}</h3><table><thead>${th(['Match','Adversaire','Score','V ou D','Points manière','Bonus','*'+unit])}</thead><tbody>${procRows(h.nb,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td class="c">${bx()}V ${bx()}D</td><td></td><td class="c">${bx()}</td><td></td></tr>`)}</tbody></table><p><b>Total de ${esc(unit.toLowerCase())}</b> ${ln(4)} → colonne de la grille : ${h.cols.map(c=>esc(c.l)+(c.d?' ('+esc(c.d)+')':'')).join(' · ')}</p>`;
+    ${[1,2].map(j=>`<p><b>Joueur ${j}</b> : ${j===1&&nameA?'<b>'+esc(nameA)+'</b>':ln(14)}</p><p>Score : ${cn(11,0)}</p><p>Points manière, tous types confondus (bonus dès ${fmt(hi||h.bonus[0])}) :</p><p>${cn(pmN,hi)}</p><p>${detail}</p>`).join('')}
+    <p>${bx()}Joueur 1 vainqueur ${bx()}Joueur 2 vainqueur · Bonus atteint : ${bx()}J1 ${bx()}J2 · ${esc(unit)} gagnés : J1 ${ln(2)} J2 ${ln(2)}</p></div></div>`:
+   `<div class="fm"><div class="fmh">Match ${i} · ${nameA?'<b>'+esc(nameA)+'</b>':'Équipe A '+ln(9)} contre Équipe B ${ln(9)}</div>
+    <table><thead>${th(['','Score','Résultat','Points manière, tous types confondus (bonus dès '+fmt(hi||h.bonus[0])+')','Bonus ?'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td class="nw">${bx()}V ${bx()}D</td><td>${cn(pmN,hi)}<br>${detail}</td><td class="nw">${bx()}oui ${bx()}non</td></tr>`).join('')}</tbody></table></div>`;
+  const rec=`<h3>Récapitulatif ${bad?'du joueur':'de l’équipe'}</h3><table><thead>${th(['Match','Adversaire','Score','V ou D','Total points manière','Bonus',unit+' gagnés'])}</thead><tbody>${procRows(h.nb,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td class="nw">${bx()}V ${bx()}D</td><td></td><td class="c">${bx()}</td><td></td></tr>`)}</tbody></table><p><b>Total de ${esc(unit.toLowerCase())}</b> ${ln(4)} → colonne de la grille : ${h.cols.map(c=>esc(c.l)+(c.d?' ('+esc(c.d)+')':'')).join(' · ')}</p>`;
   return fHead(e,t,bad?'Feuille de score et de points manière':'Feuille de match et de points manière',false)+
-  fLeg([markTxt(),'<i></i>Zone verte : seuil de bonus atteint ('+esc(seuilTxt(t))+')',pms.map((p,k)=>'Point manière '+(k+1)+' : '+esc(p)).join(' · '),bad?'Le thème ou le seuil peut être choisi par l’élève sur un ou plusieurs matchs.':'Additionnez les lignes pour savoir si le bonus est atteint.'])+
-  procRows(per,block)+rec;
+  fLeg([markTxt(),'<i></i>Zone verte : le bonus est atteint quand le <b>total</b> des points manière, tous types confondus, arrive dans la zone verte ('+esc(seuilTxt(t))+')',pms.length>1?'Types de points manière : '+pms.map((p,k)=>(k+1)+'. '+esc(p)).join(' · ')+'. Barrez une case de la ligne à chaque point manière, quel que soit son type, et notez le détail par type à droite.':'Point manière : '+esc(pms[0]),bad?'Le thème ou le seuil peut être choisi par l’élève sur un ou plusieurs matchs.':''])+
+  procRows(h.nb,block)+rec;
 }
 
 function teamsOf(e){
@@ -710,7 +711,7 @@ function sheetsOf(e){
       if(named&&tn.length){teamMode=true;const sel=q.t&&T[q.t]?[q.t]:tn;sel.forEach(n=>add({team:n,members:T[n],who:null,niveau:''}))}
       else for(let i=0;i<nbl;i++)add({},null);
     }else if(named){
-      L.forEach(s=>{const r=e.res&&e.res[s.id]||{},lv=r.v!=null&&r.v!==''&&t.v.niv[r.v]?t.v.niv[r.v].l:'';add({niveau:lv,who:s.prenom+' '+s.nom},s.nom+' '+s.prenom)});
+      L.forEach(s=>{const r=e.res&&e.res[s.id]||{},lv=r.v!=null&&r.v!==''&&t.v.niv[r.v]?t.v.niv[r.v].l:'';add({niveau:lv,idx:r.v,who:s.prenom+' '+s.nom},s.nom+' '+s.prenom)});
     }else for(let i=0;i<nbl;i++)add({},null);
   });
   CUR={};
