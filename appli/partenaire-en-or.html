@@ -176,6 +176,24 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .niveau-btn.sc{width:auto;min-width:36px;padding:0 .45rem;border-radius:16px;font-size:.85rem}
 .niveau-btn.nd{background:var(--row-hover);border-color:var(--bleu);color:var(--noir)}
 .niveau-btn.n0.sc{font-size:1rem}
+.saisie-tools{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.2rem 0 .8rem}
+.saisie-tools input[type=search]{flex:1 1 260px;min-width:0;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.5rem .75rem;font-size:.95rem;background:var(--blanc);color:var(--noir);min-height:40px;outline:none}
+.saisie-tools input[type=search]:focus{border-color:var(--bleu)}
+.tri-bar{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;font-size:.82rem;font-weight:700;color:var(--gris)}
+#srch-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.6rem;margin-bottom:.9rem}
+.rest-box{background:var(--blanc);border:1px solid var(--gris-clair);border-radius:10px;padding:.7rem .85rem;font-size:.88rem;line-height:1.45}
+.rest-box h4{font-family:var(--display);font-size:.98rem;margin-bottom:.3rem;cursor:pointer}
+.rest-box p{margin:.25rem 0}
+.rest-box .ok{color:var(--bleu-t);font-weight:700}
+td.nm{cursor:pointer}
+tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
+#tip{position:fixed;z-index:600;max-width:340px;background:var(--blanc);color:var(--noir);border:1px solid var(--gris-clair);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:.2rem;pointer-events:none}
+#tip .rest-box{border:0;background:none}
+#inf-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}
+#inf{background:var(--blanc);color:var(--noir);border:1px solid var(--gris-clair);border-radius:14px;width:min(420px,100%);max-height:80vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#inf-body{overflow-y:auto;padding:.2rem .5rem}
+#inf-foot{padding:.6rem}
+#inf-foot button{width:100%;border:0;border-radius:9px;background:var(--sunk);color:var(--noir);padding:.6rem;font-size:.98rem;font-weight:700;cursor:pointer;min-height:44px}
 #pop-score{padding:0 1rem .6rem}
 #pop-score label{display:block;font-size:.78rem;font-weight:700;color:var(--gris);margin-bottom:.3rem}
 #pop-score .stp{display:flex;gap:.4rem}
@@ -321,7 +339,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 7 décembre 2026, 7 h 31 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 12 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -342,6 +360,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
           <button class="btn btn-ghost btn-sm" id="btn-exemple">Exemple fictif (15 élèves)</button>
           <button class="btn btn-ghost btn-sm" id="btn-vider">Vider la liste</button>
         </div>
+        <div class="btn-row"><span class="note" style="margin:0 .2rem 0 0;align-self:center">Trier la liste :</span><button class="btn btn-outline btn-sm" data-tri="prenom" type="button">Par prénom</button><button class="btn btn-outline btn-sm" data-tri="nom" type="button">Par nom</button><button class="btn btn-outline btn-sm tri-g" data-tri="groupe" type="button" hidden>Par groupe</button></div>
         <input type="file" id="csv-file" accept=".csv,.txt,text/csv,text/plain" hidden>
       </div>
 
@@ -443,6 +462,8 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
     </div>
   </div>
   <div class="legende" id="legende"></div>
+  <div class="saisie-tools"><input type="search" id="srch" placeholder="🔍 Chercher un prénom : avec qui doit-il encore jouer ?" autocomplete="off" aria-label="Chercher un élève"><div class="tri-bar">Trier : <button class="btn btn-outline btn-sm" data-tri="prenom" type="button">Prénom</button><button class="btn btn-outline btn-sm" data-tri="nom" type="button">Nom</button><button class="btn btn-outline btn-sm tri-g" data-tri="groupe" type="button" hidden>Groupe</button></div></div>
+  <div id="srch-res"></div>
     <div class="card" id="table-card" style="padding:0;overflow:hidden">
     <div class="obs-table-wrapper">
       <table class="obs-table"><thead id="obs-thead"></thead><tbody id="obs-tbody"></tbody></table>
@@ -520,6 +541,8 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 </main>
 
 <div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-score" hidden><label for="pop-val" id="pop-val-l"></label><div class="stp"><button type="button" id="pop-minus" aria-label="Moins un">−</button><input type="number" id="pop-val" inputmode="decimal" min="0" step="any"><button type="button" id="pop-plus" aria-label="Plus un">+</button></div></div><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-clear">Effacer</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
+<div id="tip" hidden></div>
+<div id="inf-bg" hidden><div id="inf" role="dialog" aria-modal="true" aria-labelledby="inf-t"><h3 id="inf-t" style="font-family:var(--display);font-size:1.02rem;padding:.9rem 1rem .4rem"></h3><div id="inf-body"></div><div id="inf-foot"><button type="button" id="inf-close">Fermer</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -542,7 +565,7 @@ Object.keys(PRESETS).forEach(k => PRESETS[k].niveaux.forEach((n, i) => { n.seuil
 const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
-  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {}, saisie: "niveaux", unite: "échanges", calcul: "somme", topN: 5, ref20: 0, seuilsOn: false, raw: {},
+  return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {}, ident: {}, saisie: "niveaux", unite: "échanges", calcul: "somme", topN: 5, ref20: 0, seuilsOn: false, raw: {},
     eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
@@ -593,6 +616,7 @@ function load() {
       state.partners = (d.partners && typeof d.partners === "object") ? d.partners : {};
       state.grp = (d.grp && typeof d.grp === "object") ? d.grp : {};
       state.raw = (d.raw && typeof d.raw === "object") ? d.raw : {};
+      state.ident = (d.ident && typeof d.ident === "object") ? d.ident : {};
       readSetup(d, state);
     }
   } catch (e) {}
@@ -729,6 +753,7 @@ function fillSetup() {
   $("#cfg-nbgrp").value = state.nbGrp;
   $("#cfg-grpmode").value = state.grpMode;
   $("#grpmode-box").hidden = state.nbGrp < 2;
+  document.querySelectorAll(".tri-g").forEach(b => { b.hidden = state.nbGrp < 2; });
   $("#btn-defis-auto").textContent = state.nbGrp > 1 ? "= nombre de partenaires possibles" : "= nombre d'élèves − 1";
   [1, 2, 3].forEach(k => $("#niv-row-" + k).hidden = k > state.nbNiv);
   applySport();
@@ -809,6 +834,7 @@ function renderEleveList() {
     return;
   }
   assignNew();
+  document.querySelectorAll(".tri-g").forEach(b => { b.hidden = state.nbGrp < 2; });
   $("#grp-tools").hidden = state.nbGrp < 2;
   if (state.nbGrp > 1) $("#grp-cnt").innerHTML = Array.from({ length: state.nbGrp }, (_, g) => `<span><span class="gb s g${g}">${GL[g]}</span> ${state.eleves.filter(n => grpOf(n) === g).length}</span>`).join("") + `<span class="note" style="margin:0;font-weight:400">${state.grpMode === "autre" ? "jouent avec un autre groupe" : "jouent dans leur groupe"}</span>`;
   el.innerHTML = state.eleves.map((nom, i) => `<div class="eleve-row"><span class="num">${i + 1}</span><input type="text" value="${esc(nom)}" data-i="${i}" maxlength="60" aria-label="Élève ${i + 1}">${state.nbGrp > 1 ? `<button type="button" class="gb g${grpOf(nom)}" data-g="${i}" title="Groupe ${GL[grpOf(nom)]} : toucher pour changer" aria-label="${esc(nom)} : groupe ${GL[grpOf(nom)]}, toucher pour changer">${GL[grpOf(nom)]}</button>` : ""}<button class="del-btn" data-del="${i}" aria-label="Retirer ${esc(nom)}">×</button></div>`).join("");
@@ -823,6 +849,7 @@ $("#eleve-list").addEventListener("change", e => {
   if (state.scores[old] && !state.scores[nv]) { state.scores[nv] = state.scores[old]; delete state.scores[old]; }
   if (state.partners[old]) { state.partners[nv] = state.partners[old]; delete state.partners[old]; }
   if (state.raw[old]) { state.raw[nv] = state.raw[old]; delete state.raw[old]; }
+  delete state.ident[old];
   if (old in state.grp) { state.grp[nv] = state.grp[old]; delete state.grp[old]; }
   Object.values(state.partners).forEach(a => a.forEach((x, k) => { if (x === old) a[k] = nv; }));
   save();
@@ -833,7 +860,7 @@ $("#eleve-list").addEventListener("click", e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
   const i = +b.dataset.del, nom = state.eleves[i];
   if (state.scores[nom] && state.scores[nom].some(v => v > 0) && !confirm(nom + " a déjà des résultats. Le retirer quand même ?")) return;
-  state.eleves.splice(i, 1); delete state.scores[nom]; delete state.partners[nom]; delete state.raw[nom]; delete state.grp[nom];
+  state.eleves.splice(i, 1); delete state.scores[nom]; delete state.partners[nom]; delete state.raw[nom]; delete state.grp[nom]; delete state.ident[nom];
   Object.values(state.partners).forEach(a => a.forEach((x, k) => { if (x === nom) a[k] = ""; }));
   save(); renderEleveList();
 });
@@ -847,15 +874,15 @@ $("#btn-add").addEventListener("click", () => {
 $("#btn-exemple").addEventListener("click", () => {
   if (state.eleves.length && !confirm("Remplacer la liste actuelle par 15 élèves fictifs ?")) return;
   state.eleves = ["Alice", "Baptiste", "Camille", "David", "Emma", "Florian", "Gaëlle", "Hugo", "Inès", "Jules", "Karim", "Léa", "Mathieu", "Nina", "Oscar"];
-  state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; save(); renderEleveList(); toast("15 élèves fictifs chargés");
+  state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; state.ident = {}; save(); renderEleveList(); toast("15 élèves fictifs chargés");
 });
 $("#btn-vider").addEventListener("click", () => {
   if (!state.eleves.length) return;
   if (!confirm("Vider la liste des élèves" + (hasResults() ? " et effacer les résultats saisis" : "") + " ?")) return;
-  state.eleves = []; state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; save(); renderEleveList(); toast("Liste vidée");
+  state.eleves = []; state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; state.ident = {}; save(); renderEleveList(); toast("Liste vidée");
 });
 $("#btn-modele").addEventListener("click", () => {
-  download("Modele liste eleves Partenaire en Or.csv", "Nom;Prénom;Classe\r\nMARTIN;Léa;3e B\r\nDURAND;Hugo;3e B\r\nBENALI;Inès;3e B\r\n", "text/csv;charset=utf-8");
+  download("Modele liste eleves Partenaire en Or.csv", "Nom;Prénom;Classe;Groupe\r\nMARTIN;Léa;3e B;A\r\nDURAND;Hugo;3e B;B\r\nBENALI;Inès;3e B;A\r\n", "text/csv;charset=utf-8");
   toast("Modèle téléchargé : remplissez-le puis importez-le");
 });
 ["cfg-classe", "cfg-date", "cfg-defis"].forEach(id => $("#" + id).addEventListener("change", readConfig));
@@ -919,7 +946,7 @@ $("#btn-reset").addEventListener("click", () => {
 });
 
 /* ================= IMPORT CSV ================= */
-const ROLES = [["ignorer", "Ignorer"], ["nom", "Nom"], ["prenom", "Prénom"], ["complet", "Nom complet"], ["classe", "Classe / groupe"]];
+const ROLES = [["ignorer", "Ignorer"], ["nom", "Nom"], ["prenom", "Prénom"], ["complet", "Nom complet"], ["classe", "Classe"], ["grp", "Groupe de jeu (A, B…)"]];
 let imp = null; // { rows, roles, header, source }
 
 const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -929,6 +956,7 @@ function headerRole(cell) {
   if (/^(prenom|prenoms|prenom usuel|first ?name|given name)$/.test(t)) return "prenom";
   if (/^(nom|noms|nom de famille|nom d usage|nom de naissance|nom usuel|last ?name|surname|family name)$/.test(t)) return "nom";
   if (/^(eleve|eleves|nom complet|nom et prenom|nom prenom|prenom nom|prenom et nom|identite|name|full name|nom de l eleve|etudiant|etudiants|apprenant|apprenants|participant)$/.test(t)) return "complet";
+  if (/^(groupe de jeu|groupe jeu|equipe|equipes|chasuble|team|groupe ab|groupe a b)$/.test(t)) return "grp";
   if (/^(classe|classes|groupe|groupes|division|div|groupe classe|section|class|group|niveau)$/.test(t)) return "classe";
   return null;
 }
@@ -969,7 +997,8 @@ function guessRoles(rows, header) {
   const nc = Math.max(...rows.map(r => r.length));
   if (header) {
     const roles = []; const used = new Set();
-    for (let c = 0; c < nc; c++) { const r = headerRole(rows[0][c]); roles.push(r && !used.has(r) ? r : "ignorer"); if (r) used.add(r); }
+    const looksGrp = c => { const v = rows.slice(1).map(r => r[c] || "").filter(Boolean); return v.length > 0 && v.every(x => /^((groupe|equipe) )?[A-Da-d1-4]$/i.test(x)); };
+    for (let c = 0; c < nc; c++) { let r = headerRole(rows[0][c]); if (r === "classe" && looksGrp(c)) r = "grp"; roles.push(r && !used.has(r) ? r : "ignorer"); if (r && !used.has(r)) used.add(r); }
     return roles;
   }
   const data = rows.slice(0, 40);
@@ -1011,6 +1040,12 @@ function buildName(r, roles, fmt) {
   if (fmt === "p") return prenom;
   return prenom + " " + nomAff;
 }
+function mapGroups(vals) { // lettres A à D, chiffres 1 à 4, ou au plus 4 libellés différents (classés par ordre alphabétique)
+  if (vals.every(x => !x || /^((groupe|equipe) )?[A-Da-d1-4]$/i.test(x))) return vals.map(x => { if (!x) return null; const c = x.trim().slice(-1).toUpperCase(); return /\d/.test(c) ? +c - 1 : "ABCD".indexOf(c); });
+  const dist = [...new Set(vals.filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", { numeric: true }));
+  if (dist.length > 4) return null;
+  return vals.map(x => x ? dist.indexOf(x) : null);
+}
 const impMode = () => $("#imp-mode [aria-pressed='true']").dataset.mode;
 function computeImport() {
   if (!imp) return null;
@@ -1021,7 +1056,7 @@ function computeImport() {
   const fmt = $("#imp-format").value;
   const mode = impMode();
   const base = mode === "ajouter" ? state.eleves.slice() : [];
-  const names = [], deja = [], homonymes = [];
+  const names = [], deja = [], homonymes = [], gvals = [], idents = [], gi = imp.roles.indexOf("grp");
   let horsClasse = 0;
   const seen = new Set(base);
   const fresh = new Map();
@@ -1036,10 +1071,13 @@ function computeImport() {
       let alt = n + " (" + k + ")"; while (seen.has(alt)) alt += "'";
       n = alt;
     } else fresh.set(n, 1);
-    seen.add(n); names.push(n);
+    seen.add(n); names.push(n); gvals.push(gi >= 0 ? (r[gi] || "") : "");
+    const gp = imp.roles.indexOf("prenom") >= 0 ? (r[imp.roles.indexOf("prenom")] || "").trim() : "", gn = imp.roles.indexOf("nom") >= 0 ? (r[imp.roles.indexOf("nom")] || "").trim() : "";
+    idents.push(gp && gn ? { p: gp, n: gn === gn.toUpperCase() ? cap(gn) : gn } : null);
   });
+  const grp = gi >= 0 ? mapGroups(gvals) : null, grpTrop = gi >= 0 && grp === null;
   const classes = ci >= 0 ? [...new Set(rows.map(r => r[ci] || "").filter(Boolean))] : [];
-  return { names, deja, homonymes, horsClasse, classes, mode, total: base.length + names.length };
+  return { names, deja, homonymes, horsClasse, classes, mode, total: base.length + names.length, grp, grpTrop, idents };
 }
 function openImport(mode) {
   $("#import-card").hidden = false;
@@ -1112,6 +1150,8 @@ function updateImportResult() {
   if (res.deja.length) html += ` ${plural(res.deja.length, "nom")} déjà ${res.deja.length > 1 ? "présents" : "présent"}, ${res.deja.length > 1 ? "ignorés" : "ignoré"}.`;
   if (res.homonymes.length) html += ` ⚠ Homonymes numérotés : ${esc([...new Set(res.homonymes)].join(", "))} (choisissez « Prénom Nom » pour les distinguer).`;
   if (res.total > MAX_ELEVES) html += ` ⚠ Au-delà de ${MAX_ELEVES} élèves, la liste est coupée.`;
+  if (res.grp) { const c = [0, 1, 2, 3].map(g => res.grp.filter(x => x === g).length); html += ` Groupes de jeu lus dans le fichier : ${c.map((k, g) => k ? GL[g] + " (" + k + ")" : "").filter(Boolean).join(", ")}.`; }
+  if (res.grpTrop) html += " ⚠ La colonne « Groupe de jeu » contient plus de 4 valeurs différentes : elle est ignorée.";
   if (n) html += `<span class="names">${esc(res.names.slice(0, 12).join(" · "))}${n > 12 ? " …" : ""}</span>`;
   box.className = "imp-result" + (n ? "" : " err"); box.innerHTML = html;
   $("#imp-ok").disabled = !n;
@@ -1152,13 +1192,91 @@ $("#imp-cancel").addEventListener("click", closeImport);
 $("#imp-ok").addEventListener("click", () => {
   const res = computeImport(); if (!res || !res.names.length) return;
   if (res.mode === "remplacer" && hasResults() && !confirm("Remplacer la liste efface les résultats déjà saisis. Continuer ?")) return;
-  if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; }
+  if (res.mode === "remplacer") { state.eleves = res.names.slice(0, MAX_ELEVES); state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; state.ident = {}; }
   else state.eleves = state.eleves.concat(res.names).slice(0, MAX_ELEVES);
+  res.names.forEach((n, i) => { if (res.idents[i]) state.ident[n] = res.idents[i]; });
+  if (res.grp) {
+    const need = Math.max(2, ...res.grp.filter(x => x != null).map(x => x + 1));
+    if (state.nbGrp < need) state.nbGrp = need;
+    res.names.forEach((n, i) => { if (res.grp[i] != null) state.grp[n] = res.grp[i]; });
+  }
   const filtre = !$("#imp-classe-box").hidden ? $("#imp-classe").value : "";
   const cl = filtre || (res.classes.length === 1 ? res.classes[0] : "");
   if (cl && !$("#cfg-classe").value.trim()) { $("#cfg-classe").value = cl; }
-  readConfig(); save(); renderEleveList(); closeImport();
+  readConfig(); save(); fillSetup(); renderEleveList(); closeImport();
   toast(plural(res.names.length, "élève") + (res.names.length > 1 ? " importés" : " importé"));
+});
+
+/* ================= TRI, RESTE À JOUER, RECHERCHE ================= */
+const collFr = new Intl.Collator("fr", { sensitivity: "base", numeric: true });
+function splitName(nom) { // prénom / nom : repris de l'import quand il est connu, sinon deviné
+  const id = state.ident[nom]; if (id && typeof id === "object") return { p: String(id.p || ""), n: String(id.n || "") };
+  const t = nom.split(" ").filter(Boolean);
+  if (t.length < 2) return { p: nom, n: "" };
+  const up = x => /^[\p{Lu}'’\-]{2,}$/u.test(x);
+  if (up(t[0]) && !up(t[t.length - 1])) { let k = 0; while (k < t.length - 1 && up(t[k])) k++; return { p: t.slice(k).join(" "), n: t.slice(0, k).join(" ") }; }
+  return { p: t[0], n: t.slice(1).join(" ") };
+}
+function sortEleves(mode) {
+  const key = nom => { const x = splitName(nom); return mode === "nom" ? [x.n, x.p] : [x.p, x.n]; };
+  state.eleves = state.eleves.map((n, i) => ({ n, i })).sort((a, b) => {
+    if (mode === "groupe") { const g = grpOf(a.n) - grpOf(b.n); if (g) return g; }
+    const ka = key(a.n), kb = key(b.n);
+    return collFr.compare(ka[0], kb[0]) || collFr.compare(ka[1], kb[1]) || a.i - b.i;
+  }).map(o => o.n);
+  save(); renderEleveList();
+  if ($("#view-saisie").classList.contains("active")) renderSaisie();
+  toast(mode === "nom" ? "Liste triée par nom" : mode === "groupe" ? "Liste triée par groupe, puis par prénom" : "Liste triée par prénom");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-tri]"); if (b) sortEleves(b.dataset.tri); });
+function restants(nom) { // avec qui l'élève n'a pas encore joué (selon la règle « rejouer »)
+  const sc = state.scores[nom] || [], pa = state.partners[nom] || [];
+  const elig = state.eleves.filter(e => canPlay(nom, e));
+  const met = k => new Set(pa.filter((x, j) => x && sc[j] > 0 && (k === 0 || sc[j] === k)));
+  const m0 = met(0), jamais = elig.filter(e => !m0.has(e));
+  if (BRUT() || state.rejouer !== "niveau" || NB() < 2) return { elig: elig.length, lignes: [{ lab: state.rejouer === "oui" ? "Pas encore joué avec" : "Reste à jouer avec", names: jamais }] };
+  return { elig: elig.length, lignes: LV().map(k => { const mk = met(k); return { lab: "Reste à jouer en " + state.niveaux[k - 1].nom, names: elig.filter(e => !mk.has(e)) }; }) };
+}
+function restantsHTML(nom, titre) {
+  const r = restants(nom), nbDef = (state.scores[nom] || []).filter(v => v > 0).length;
+  let h = `<div class="rest-box">${titre ? `<h4 data-goto="${esc(nom)}">${badge(nom)}${esc(nom)}</h4>` : ""}<p style="color:var(--gris);margin:0 0 .2rem">${plural(nbDef, "défi")} réalisé${nbDef > 1 ? "s" : ""}${state.nbGrp > 1 ? " · " + plural(r.elig, "partenaire possible", "partenaires possibles") : ""}</p>`;
+  r.lignes.forEach(l => { h += l.names.length ? `<p><b>${esc(l.lab)}</b> (${l.names.length}) : ${esc(l.names.join(", "))}</p>` : `<p class="ok">✓ ${esc(l.lab)} : personne, tout est joué</p>`; });
+  return h + "</div>";
+}
+/* infobulle au survol du nom, fenêtre au toucher */
+const tip = $("#tip");
+function showTip(td) {
+  const nom = state.eleves[+td.parentElement.dataset.row]; if (!nom || !state.scores[nom]) return;
+  tip.innerHTML = `<div class="rest-box"><h4 style="cursor:default">${badge(nom)}${esc(nom)}</h4></div>` + restantsHTML(nom, false);
+  tip.hidden = false;
+  const r = td.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right + 8)) + "px";
+  tip.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.top - 8)) + "px";
+}
+$("#obs-tbody").addEventListener("mouseover", e => { if (!matchMedia("(hover:hover)").matches) return; const td = e.target.closest("td.nm"); if (td) showTip(td); });
+$("#obs-tbody").addEventListener("mouseout", e => { if (e.target.closest("td.nm")) tip.hidden = true; });
+$("#obs-tbody").addEventListener("click", e => {
+  const td = e.target.closest("td.nm"); if (!td) return;
+  const nom = state.eleves[+td.parentElement.dataset.row]; if (!nom || !state.scores[nom]) return;
+  tip.hidden = true;
+  $("#inf-t").innerHTML = `${badge(nom)}${esc(nom)} : avec qui doit-il encore jouer ?`;
+  $("#inf-body").innerHTML = restantsHTML(nom, false);
+  $("#inf-bg").hidden = false;
+});
+$("#inf-close").addEventListener("click", () => { $("#inf-bg").hidden = true; });
+$("#inf-bg").addEventListener("click", e => { if (e.target.id === "inf-bg") $("#inf-bg").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#inf-bg").hidden = true; });
+/* recherche par prénom */
+$("#srch").addEventListener("input", () => {
+  const q = norm($("#srch").value), box = $("#srch-res");
+  if (!q) { box.innerHTML = ""; return; }
+  const hits = state.eleves.filter(n => state.scores[n] && norm(n).split(" ").some(w => w.startsWith(q)) || state.scores[n] && norm(n).includes(q)).slice(0, 6);
+  box.innerHTML = hits.length ? hits.map(n => restantsHTML(n, true)).join("") : '<div class="rest-box">Aucun élève ne correspond.</div>';
+});
+$("#srch-res").addEventListener("click", e => {
+  const h = e.target.closest("[data-goto]"); if (!h) return;
+  const i = state.eleves.indexOf(h.dataset.goto), tr = document.querySelector(`#obs-tbody tr[data-row="${i}"]`);
+  if (tr) { tr.scrollIntoView({ behavior: "smooth", block: "center" }); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 1800); }
 });
 
 /* ================= SAISIE ================= */
@@ -1208,7 +1326,7 @@ function cellHTML(v, i, d, ff) {
 function rowHTML(nom, i) {
   const sc = state.scores[nom], n = state.nbDefis;
   const pts = BRUT() ? calcFinal(sc.map((v, d) => v > 0 ? rawOf(nom, d) : null).filter(x => x != null)) : sum(sc.map(ptsOf)), def = sc.filter(v => v > 0).length, ff = sc.findIndex(v => !v);
-  let h = `<tr data-row="${i}"><td>${badge(nom)}${esc(nom)}</td>`;
+  let h = `<tr data-row="${i}"><td class="nm" title="Survolez ou touchez : avec qui doit-il encore jouer ?">${badge(nom)}${esc(nom)}</td>`;
   for (let d = 0; d < n; d++) h += `<td class="td-defi">${cellHTML(sc[d] || 0, i, d, ff < 0 ? n : ff)}</td>`;
   return h + `<td class="td-pts">${fmtN(pts)}</td><td class="td-defis">${def}</td></tr>`;
 }
@@ -1455,7 +1573,7 @@ $("#btn-json").addEventListener("click", () => {
   fitScores();
   const payload = {
     meta: { outil: "Partenaire en Or (EPS Mania)", sport: state.sport, sportNom: state.sportNom, niveaux: state.niveaux, nbNiv: state.nbNiv, rejouer: state.rejouer, reciproque: state.reciproque, saisie: state.saisie, unite: state.unite, calcul: state.calcul, topN: state.topN, ref20: state.ref20, seuilsOn: state.seuilsOn, nbGrp: state.nbGrp, grpMode: state.grpMode, regle: state.regle, classe: state.classe, date: state.date, nbDefis: state.nbDefis, exportedAt: new Date().toISOString() },
-    eleves: state.eleves, scores: state.scores, partenaires: state.partners, groupes: state.grp, bruts: state.raw,
+    eleves: state.eleves, scores: state.scores, partenaires: state.partners, groupes: state.grp, bruts: state.raw, identites: state.ident,
     synthese: getStats().map(d => ({ nom: d.nom, pts: d.pts, def: d.def, n1: d.n1, n2: d.n2, n3: d.n3, partenaires: d.par }))
   };
   download(fileStem() + ".json", JSON.stringify(payload, null, 2), "application/json");
@@ -1476,6 +1594,7 @@ $("#json-file").addEventListener("change", e => {
       state.partners = d.partenaires && typeof d.partenaires === "object" ? d.partenaires : {};
       state.grp = d.groupes && typeof d.groupes === "object" ? d.groupes : {};
       state.raw = d.bruts && typeof d.bruts === "object" ? d.bruts : {};
+      state.ident = d.identites && typeof d.identites === "object" ? d.identites : {};
       state.classe = m.classe || "";
       state.date = m.date || today();
       state.nbDefis = clampDefis(m.nbDefis);
