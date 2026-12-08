@@ -78,7 +78,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 26 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 33 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -679,7 +679,7 @@ function fMatch(e,t){
   const h=t.h,bad=t.id==='bad',pms=t.pm.length?t.pm:['Point manière'],f=CUR,unit=h.nom,mk=fo().mark;
   const same=h.bonus.every(x=>x===h.bonus[0]),hi=same?h.bonus[0]:(f.idx!=null&&f.idx!==''&&h.bonus[f.idx]!=null?h.bonus[f.idx]:0);
   const pmN=bad?11:Math.max(6,(hi||h.bonus[0])+3),nameA=bad?(f.who||''):(f.team||'');
-  const sh=p=>{p=p.split(' (')[0];return p.length>26?p.slice(0,25).trim()+'…':p};const detail=pms.length>1?`<span class="mute">Dont : ${pms.map(p=>esc(sh(p))+' '+ln(2)).join(' · ')}</span>`:`<span class="mute">${esc(pms[0])}</span>`;
+  const sh=p=>{p=p.split(' (')[0];return p.length>26?p.slice(0,25).trim()+'…':p};const detail=pms.length>1?`<span class="mute">Dont (types de la légende) : ${pms.map((p,i)=>'<b>n°'+(i+1)+'</b> '+ln(2)).join(' &nbsp; ')}</span>`:`<span class="mute">${esc(pms[0])}</span>`;
   const block=i=>bad?
    `<div class="fm"><div class="fmh">Match ${i} · premier à 11 points · Poule ${f.niveau?'<b>'+esc(f.niveau)+'</b>':ln(3)}</div><div style="padding:4px 7px">
     ${[1,2].map(j=>`<p><b>Joueur ${j}</b> : ${j===1&&nameA?'<b>'+esc(nameA)+'</b>':ln(14)}</p><p>Score : ${cn(11,0)}</p><p>Points manière, tous types confondus (bonus dès ${fmt(hi||h.bonus[0])}) :</p><p>${cn(pmN,hi)}</p><p>${detail}</p>`).join('')}
@@ -688,7 +688,7 @@ function fMatch(e,t){
     <table><thead>${th(['','Score','Résultat','Points manière, tous types confondus (bonus dès '+fmt(hi||h.bonus[0])+')','Bonus ?'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td class="nw">${bx()}V ${bx()}D</td><td>${cn(pmN,hi)}<br>${detail}</td><td class="nw">${bx()}oui ${bx()}non</td></tr>`).join('')}</tbody></table></div>`;
   const rec=`<h3>Récapitulatif ${bad?'du joueur':'de l’équipe'}</h3><table><thead>${th(['Match','Adversaire','Score','V ou D','Total points manière','Bonus',unit+' gagnés'])}</thead><tbody>${procRows(h.nb,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td class="nw">${bx()}V ${bx()}D</td><td></td><td class="c">${bx()}</td><td></td></tr>`)}</tbody></table><p><b>Total de ${esc(unit.toLowerCase())}</b> ${ln(4)} → colonne de la grille : ${h.cols.map(c=>esc(c.l)+(c.d?' ('+esc(c.d)+')':'')).join(' · ')}</p>`;
   return fHead(e,t,bad?'Feuille de score et de points manière':'Feuille de match et de points manière',false)+
-  fLeg([markTxt(),'<i></i>Zone verte : le bonus est atteint quand le <b>total</b> des points manière, tous types confondus, arrive dans la zone verte ('+esc(seuilTxt(t))+')',pms.length>1?'Types de points manière : '+pms.map((p,k)=>(k+1)+'. '+esc(p)).join(' · ')+'. Barrez une case de la ligne à chaque point manière, quel que soit son type, et notez le détail par type à droite.':'Point manière : '+esc(pms[0]),bad?'Le thème ou le seuil peut être choisi par l’élève sur un ou plusieurs matchs.':''])+
+  fLeg([markTxt(),'<i></i>Zone verte : le bonus est atteint quand le <b>total</b> des points manière, tous types confondus, arrive dans la zone verte ('+esc(seuilTxt(t))+')',pms.length>1?'Types de points manière : '+pms.map((p,k)=>(k+1)+'. '+esc(p)).join(' · ')+'. Barrez une case de la ligne à chaque point manière, quel que soit son type, et notez dessous le détail par type (n°1, n°2…).':'Point manière : '+esc(pms[0]),bad?'Le thème ou le seuil peut être choisi par l’élève sur un ou plusieurs matchs.':''])+
   procRows(h.nb,block)+rec;
 }
 
