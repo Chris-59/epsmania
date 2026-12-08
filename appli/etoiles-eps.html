@@ -46,24 +46,25 @@ textarea{min-height:120px;resize:vertical}
 
 <style>
 .top{background:var(--dark);color:#F3F1EC;border-bottom:4px solid var(--rouille);position:sticky;top:0;z-index:20}
-.hw{max-width:1280px;margin:0 auto;padding:10px max(3.5vw,14px) 0;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
-.brand{margin-right:auto;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:0;text-align:left}
-.brand svg{width:46px;height:46px;flex:none}
-.brand b{font:700 30px/1.05 var(--display);display:block}
+.hw{max-width:1280px;margin:0 auto;padding:6px max(3.5vw,14px);display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.brand{order:0;margin-right:10px;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:0;text-align:left}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font:700 26px/1 var(--display);display:block}
 .brand b span{color:var(--or)}
-.brand .auth{display:block;margin:1px 0 2px;font-size:15px;font-weight:700;color:#D9A21B;letter-spacing:.02em}
-.brand small{display:block;font-size:13px;color:#C9C5BD}
-.hsel{display:flex;gap:8px;align-items:center;font-size:14px;color:#C9C5BD}
-.hsel select{background:#2C3137;border:1px solid #4A5058;border-radius:10px;padding:9px 10px;min-height:44px;max-width:220px;color:#F3F1EC;width:auto}
-.tools{display:flex;gap:8px}
+.brand .auth{display:block;margin:1px 0 0;font-size:14px;font-weight:700;color:#D9A21B;letter-spacing:.02em;line-height:1.2}
+.brand small{display:none}
+.navt{order:1;margin-right:auto;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.navt::-webkit-scrollbar{display:none}
+.navt button{flex:none;background:none;border:0;color:#C9C5BD;padding:0 13px;min-height:44px;font-weight:600;font-size:16px;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.navt button:hover{color:#fff}
+.navt button.on{color:#fff;box-shadow:inset 0 -3px 0 var(--or)}
+.hsel{order:2;display:flex;gap:8px;align-items:center;font-size:14px;color:#C9C5BD}
+.hsel select{background:#2C3137;border:1px solid #4A5058;border-radius:10px;padding:8px 10px;min-height:44px;max-width:220px;color:#F3F1EC;width:auto}
+.tools{order:3;display:flex;gap:8px}
 .tool{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #4A5058;background:#2C3137;color:#F3F1EC;display:grid;place-items:center;cursor:pointer;font-size:18px;line-height:1;padding:0}
 .tool:hover{background:#3a4047}
 .tool[aria-pressed=true]{background:var(--or);color:var(--orink);border-color:var(--or)}
-.navt{flex:1 0 100%;display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.navt::-webkit-scrollbar{display:none}
-.navt button{flex:none;background:none;border:0;border-bottom:4px solid transparent;color:#C9C5BD;padding:12px 14px;font-weight:600;font-size:16px;cursor:pointer}
-.navt button:hover{color:#fff}
-.navt button.on{color:#fff;border-bottom-color:var(--or)}
-@media(max-width:700px){.brand b{font-size:25px}.brand svg{width:38px;height:38px}.hsel{flex:1 1 0}.hsel label{display:none}.hsel select{flex:1;max-width:none}.tool.fsb{display:none}}
+@media(max-width:1020px){.navt{order:4;flex:1 0 100%;margin:0}.brand{margin-right:auto}}
+@media(max-width:700px){.brand{flex:1 0 100%}.brand b{font-size:24px}.brand svg{width:36px;height:36px}.hsel{flex:1 1 0}.hsel label{display:none}.hsel select{flex:1;max-width:none;width:100%}.tool.fsb{display:none}}
 .majtop{max-width:1280px;margin:0 auto;padding:8px max(3.5vw,14px) 0;font-size:13px;color:var(--mute)}
 .majtop a{color:inherit}
 .immersif .majtop{display:none}
@@ -77,7 +78,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 17 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 21 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
