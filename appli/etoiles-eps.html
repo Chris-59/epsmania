@@ -79,7 +79,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" data-a="tabenter" type="button" aria-label="Mode tablette : cet appareil devient la tablette d’un observateur" title="Mode tablette (observateur)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 49 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 59 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -218,6 +218,7 @@ label input,label select,label textarea{margin-top:4px;font-weight:400}
 .fine button.on{background:var(--or);color:var(--orink)}
 .vals{display:flex;flex-wrap:wrap;gap:4px}
 .vals button{min-width:44px;min-height:40px;border-radius:7px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.ppbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.ppbox .seg{margin:6px 0}
 .vals button.on{background:var(--or);border-color:var(--or);color:var(--orink)}
 </style>
 <div id="scrim" data-a="close"></div>
@@ -378,11 +379,11 @@ M({id:'volley',nom:'Volley-ball',ca:4,
  roles:[R('Arbitre',[1,2,4,6],['Peu concentré, en difficulté','Concentré, parfois en difficulté sur le règlement','Concentré, annonce claire, fiches justes','Communicant et précis, annonce les bonus'])]}),
 M({id:'bad',nom:'Badminton',ca:4,
  v:{nom:'Poule',niv:lab(['Poule 1 (la plus forte)','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6','Poule 7'])},
- h:{nom:'Volants',mode:'matchs',nb:3,bonus:5,tiers:{V:[{c:'b',v:4},{c:0,v:3}],D:[{c:'b',v:2},{c:3,v:1.5},{c:0,v:1}]},cols:cols([0,3,6,10],['0 à 2','3 à 5','6 à 9','10 à 12'])},
+ h:{nom:'Volants',mode:'matchs',nb:3,pp:4,ref:3,bonus:5,tiers:{V:[{c:'b',v:4},{c:0,v:3}],D:[{c:'b',v:2},{c:3,v:1.5},{c:0,v:1}]},cols:cols([0,3,6,10],['0 à 2','3 à 5','6 à 9','10 à 12'])},
  g:[[6,9,12,14],[5,8,10,12],[4.5,7,8,10],[4,6,7,9],[3,5,6,8],[2,4,5,7.5],[1,3,4,7]],
  place:'Poules homogènes de 4 joueurs, de la poule 1 (la plus performante) à la poule 7 ; variante : situer l’élève par son classement dans sa poule.',
  pm:['Point marqué en moins de 5 touches','Point direct','Point marqué dans une zone cible dangereuse','Point choisi par l’élève'],
- aide:['Matchs en 11 points ; chaque joueur rencontre les 3 autres joueurs de sa poule','Bonus : 5 points manière pour toute la classe (seuil adaptable)','Colonne Insuffisant : la ressource donne une fourchette (6 à 7 en poule 1…) ; la borne basse est retenue'],
+ aide:['Matchs en 11 points ; chaque joueur rencontre tous les autres joueurs de sa poule (3 matchs en poule de 4)','Poules de taille variable possibles : le total de volants est ramené à 3 matchs (× 3 ÷ nombre de matchs joués) pour lire la grille','Bonus : 5 points manière pour toute la classe (seuil adaptable)','Colonne Insuffisant : la ressource donne une fourchette (6 à 7 en poule 1…) ; la borne basse est retenue'],
  roles:[R('Arbitre / secrétaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Peu concentré, fiche erronée','Concentration intermittente','Concentré, fiche sans erreur','Annonce chaque point et chaque point manière'])]}),
 M({id:'savate',nom:'Savate boxe française',ca:4,
  v:{nom:'Poule',niv:lab(['Poule 1 (la plus forte)','Poule 2','Poule 3','Poule 4','Poule 5','Poule 6'])},
@@ -482,7 +483,7 @@ volley:{but:'Gagner des matchs en jeu en relais, en accélérant la balle ou en 
  ['Lire la note',['Colonne : filets cumulés sur les matchs (0 à 3, 4 à 7, 8 à 11, 12 à 16). Ligne : classe de joueur A à F selon l’efficacité du projet de jeu.','A et B : organisateurs, en anticipation (ils agissent avant que la balle soit jouée). C et D : impliqués et lucides, en action. E et F : passifs, en réaction.']],
  ['Rôles (6 points)',['Arbitre (6 points) : peu concentré = 1 ; concentré mais parfois en difficulté sur le règlement, annonce timide = 2 ; concentré, annonce claire, fiches parfaitement remplies = 4 ; communicant, annonce du score et des points bonus claire, règlement précis même quand il est adapté = 6.']]]},
 bad:{but:'Gagner une rencontre en jouant placé ou accéléré pour rompre l’échange, en faisant des choix pertinents face au rapport de force. Adaptable aux autres APSA de duel.',s:[
- ['Organisation',['Matchs en 11 points dans des poules homogènes de 4 joueurs. La poule 1 est la plus performante, la poule 7 la moins performante. On peut aussi évaluer la performance par le classement dans la poule.','Tous les joueurs de la poule se rencontrent : 3 matchs par joueur.']],
+ ['Organisation',['Matchs en 11 points dans des poules homogènes de 4 joueurs. La poule 1 est la plus performante, la poule 7 la moins performante. On peut aussi évaluer la performance par le classement dans la poule.','Tous les joueurs de la poule se rencontrent : 3 matchs par joueur.','Si l’effectif ne permet pas des poules de 4, l’application accepte des poules de 2 à 8 joueurs (réglage par défaut dans « Réglages de l’APSA », poule de chaque élève d’après le champ « Équipe ou groupe »). Le total de volants est alors ramené à 3 matchs, la base du barème : × 3 ÷ nombre de matchs. Exemple en poule de 3 : 2 matchs, 7 volants → 7 × 3 ÷ 2 = 10,5 volants.']],
  ['Les points manière',['Ils évaluent la compétence à gagner ou perdre avec la manière (efficacité dans la rupture de l’échange). Exemple de thème : volant placé ou accéléré. Le thème varie selon l’objet d’enseignement du cycle.','Bonus fixé à 5 points manière pour toute la classe (zone verte de la fiche de score) : l’élève joue placé ou accéléré pour faire basculer le rapport de force. La barre peut s’adapter au niveau.','L’élève peut choisir sa zone cible bonus sur un ou plusieurs des 3 matchs. Exemples de fiche : point marqué en moins de 5 touches ; point direct ; point dans une zone cible dangereuse ; point choisi par l’élève.']],
  ['Volants gagnés par match',['Victoire avec bonus = 4 volants ; sans bonus = 3. Défaite avec bonus = 2 ; sans bonus mais 3 ou 4 points manière = 1,5 ; sans bonus avec 0, 1 ou 2 points manière = 1.']],
  ['Lire la note',['Colonne : volants cumulés (0 à 2, 3 à 5, 6 à 9, 10 à 12). Ligne : poule de 1 à 7, ou classement dans la poule. La ressource donne une fourchette dans la colonne insuffisant (6 à 7 en poule 1…) : la borne basse est retenue.']],
@@ -728,18 +729,18 @@ function fAssaut(e,t){
 function fMatch(e,t){
   const h=t.h,bad=t.id==='bad',pms=t.pm.length?t.pm:['Point manière'],f=CUR,unit=h.nom,mk=fo().mark;
   const same=h.bonus.every(x=>x===h.bonus[0]),hi=same?h.bonus[0]:(f.idx!=null&&f.idx!==''&&h.bonus[f.idx]!=null?h.bonus[f.idx]:0);
-  const pmN=bad?11:Math.max(6,(hi||h.bonus[0])+3),nameA=bad?(f.who||''):(f.team||'');
+  const pmN=bad?11:Math.max(6,(hi||h.bonus[0])+3),nameA=bad?(f.who||''):(f.team||''),PO=POULE(t),NB=PO?Math.max(1,(+f.pp||ppDef(t))-1):h.nb,REF=refOf(t);
   const sh=p=>{p=p.split(' (')[0];return p.length>26?p.slice(0,25).trim()+'…':p};const detail=pms.length>1?`<span class="mute">Après avoir marqué le numéro, entourez dessous le type du point : ${pms.map((p,i)=>'<b>'+(i+1)+'</b>').join(' ou ')}</span>`:`<span class="mute">${esc(pms[0])}</span>`;
   const block=i=>bad?
-   `<div class="fm"><div class="fmh">Match ${i} · premier à 11 points · Poule ${f.niveau?'<b>'+esc(f.niveau)+'</b>':ln(3)}</div><div style="padding:4px 7px">
+   `<div class="fm"><div class="fmh">Match ${i} sur ${NB} · premier à 11 points · ${f.niveau?'<b>'+esc(f.niveau)+'</b>':'Poule '+ln(3)}${f.eq?' · '+esc(f.eq):''} · poule de ${NB+1}</div><div style="padding:4px 7px">
     ${[1,2].map(j=>`<p><b>Joueur ${j}</b> : ${j===1&&nameA?'<b>'+esc(nameA)+'</b>':ln(14)}</p><p>Score : ${cn(11,0)}</p><p>Points manière, tous types confondus (bonus dès ${fmt(hi||h.bonus[0])}) :</p><p>${cnT(pmN,hi,pms.length)}</p><p>${detail}</p>`).join('')}
     <p>${bx()}Joueur 1 vainqueur ${bx()}Joueur 2 vainqueur · Bonus atteint : ${bx()}J1 ${bx()}J2 · ${esc(unit)} gagnés : J1 ${ln(2)} J2 ${ln(2)}</p></div></div>`:
    `<div class="fm"><div class="fmh">Match ${i} · ${nameA?'<b>'+esc(nameA)+'</b>':'Équipe A '+ln(9)} contre Équipe B ${ln(9)}</div>
     <table><thead>${th(['','Score','Résultat','Points manière, tous types confondus (bonus dès '+fmt(hi||h.bonus[0])+')','Bonus ?'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td class="nw">${bx()}V ${bx()}D</td><td>${cnT(pmN,hi,pms.length)}<br>${detail}</td><td class="nw">${bx()}oui ${bx()}non</td></tr>`).join('')}</tbody></table></div>`;
-  const rec=`<h3>Récapitulatif ${bad?'du joueur':'de l’équipe'}</h3><table><thead>${th(['Match','Adversaire','Score','V ou D','Total points manière','Bonus',unit+' gagnés'])}</thead><tbody>${procRows(h.nb,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td class="nw">${bx()}V ${bx()}D</td><td></td><td class="c">${bx()}</td><td></td></tr>`)}</tbody></table><p><b>Total de ${esc(unit.toLowerCase())}</b> ${ln(4)} → colonne de la grille : ${h.cols.map(c=>esc(c.l)+(c.d?' ('+esc(c.d)+')':'')).join(' · ')}</p>`;
+  const rec=`<h3>Récapitulatif ${bad?'du joueur':'de l’équipe'}</h3><table><thead>${th(['Match','Adversaire','Score','V ou D','Total points manière','Bonus',unit+' gagnés'])}</thead><tbody>${procRows(NB,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td class="nw">${bx()}V ${bx()}D</td><td></td><td class="c">${bx()}</td><td></td></tr>`)}</tbody></table><p><b>Total de ${esc(unit.toLowerCase())}</b> ${ln(4)}${PO&&NB!==REF?` sur ${NB} matchs → ramené à ${REF} matchs : total × ${REF} ÷ ${NB} = ${ln(4)}`:''} → colonne de la grille : ${h.cols.map(c=>esc(c.l)+(c.d?' ('+esc(c.d)+')':'')).join(' · ')}</p>`;
   return fHead(e,t,bad?'Feuille de score et de points manière':'Feuille de match et de points manière',false)+
   fLeg([markTxt(),'<i></i>Zone verte : le bonus est atteint quand le <b>total</b> des points manière, tous types confondus, arrive dans la zone verte ('+esc(seuilTxt(t))+')',pms.length>1?'Types de points manière : '+pms.map((p,k)=>(k+1)+'. '+esc(p)).join(' · ')+'. À chaque point manière, marquez le numéro suivant puis entourez dessous son type (1, 2…) : le détail par type se relit ensuite sans rien retenir.':'Point manière : '+esc(pms[0]),bad?'Le thème ou le seuil peut être choisi par l’élève sur un ou plusieurs matchs.':''])+
-  procRows(h.nb,block)+rec;
+  procRows(NB,block)+rec;
 }
 
 function teamsOf(e){
@@ -761,7 +762,7 @@ function sheetsOf(e){
       if(named&&tn.length){teamMode=true;const sel=q.t&&T[q.t]?[q.t]:tn;sel.forEach(n=>add({team:n,members:T[n],who:null,niveau:''}))}
       else for(let i=0;i<nbl;i++)add({},null);
     }else if(named){
-      L.forEach(s=>{const r=e.res&&e.res[s.id]||{},lv=r.v!=null&&r.v!==''&&t.v.niv[r.v]?t.v.niv[r.v].l:'';add({niveau:lv,idx:r.v,who:s.prenom+' '+s.nom},s.nom+' '+s.prenom)});
+      L.forEach(s=>{const r=e.res&&e.res[s.id]||{},lv=r.v!=null&&r.v!==''&&t.v.niv[r.v]?t.v.niv[r.v].l:'';add({niveau:lv,idx:r.v,who:s.prenom+' '+s.nom,pp:r.pp,eq:r.eq},s.nom+' '+s.prenom)});
     }else for(let i=0;i<nbl;i++)add({},null);
   });
   CUR={};
@@ -779,7 +780,7 @@ function tFiches(e){
   <div class="card noprint" style="margin-bottom:14px"><h3>Réglages de la fiche</h3><div class="bar" style="gap:18px;align-items:flex-end">
   ${nameOpt}${lab('Noter un point',seg('mark',[['rayer','Rayer le numéro'],['cocher','Cocher une case'],['croix','Croix dans une case vide']]))}
   ${lab('Feuille',seg('land',[[false,'A4 portrait'],[true,'A4 paysage']]))}
-  ${lab('Rappel du barème',seg('bar',[[true,'Oui'],[false,'Non']]))}${teamSel}${cnt}</div>
+  ${lab('Rappel du barème',seg('bar',[[true,'Oui'],[false,'Non']]))}${POULE(t)&&t.h.mode==='matchs'?lab('Joueurs par poule (fiches vierges et élèves sans poule)',`<div class="seg" role="group">${[2,3,4,5,6,7,8].map(k=>`<button class="${ppDef(t)===k?'on':''}" data-a="hpp" data-x="${k}">${k}</button>`).join('')}</div>`):''}${teamSel}${cnt}</div>
   <div class="acts"><button class="btn pri" data-a="print">Imprimer ou PDF</button><button class="btn" data-a="dlFiches">Télécharger la fiche</button></div>
   <p class="hint">${S2.out.length} page${S2.out.length>1?'s':''} · ${S2.who?(S2.g?(S2.teamMode?'une fiche par équipe ou groupe, saisis dans l’onglet Élèves (champ équipe)':'aucune équipe saisie : fiches vierges'):'une fiche par élève, niveau prérempli s’il est saisi'):'exemplaires sans nom'}. Le fichier téléchargé s’ouvre dans le navigateur et s’imprime tel quel. Aucune note n’y figure : reportez ensuite les résultats dans l’onglet Élèves.</p></div>
   <style media="print">@page{size:A4 ${q.land?'landscape':'portrait'};margin:8mm}</style>
@@ -834,22 +835,28 @@ function res(e,sid){return e.res[sid]||(e.res[sid]={v:null,perf:'',m:[],e:[],it:
 function seuil(t,ri){const b=t.h.bonus||[];return b[ri??0]??b[0]??0}
 function unitMatch(t,m,ri){if(!m||!m.res)return null;const pm=m.pm||0,bo=pm>=seuil(t,ri);for(const x of t.h.tiers[m.res]){if(x.c==='b'){if(bo)return{v:x.v,b:true}}else if(pm>=x.c)return{v:x.v}}return{v:0}}
 function rowOf(t,r){if(r.perf!==''&&r.perf!=null&&t.v.niv.some(n=>n.min!=null)){const x=+r.perf,i=t.v.niv.findIndex(n=>n.min!=null&&x>=n.min&&x<n.max);if(i>=0)return i}return r.v??null}
+const POULE=t=>t.id==='bad'||t.h.pp!=null;
+const ppDef=t=>t.h.pp||t.h.nb+1;
+const nbOf=(t,r)=>POULE(t)?Math.max(1,(+(r&&r.pp)||ppDef(t))-1):t.h.nb;
+const refOf=t=>t.h.ref||3;
+function syncPP(e){if(!e||!e.t||!POULE(e.t))return;const c=cls(e.classeId);if(!c)return;const C={};c.eleves.forEach(s=>{const k=((e.res[s.id]||{}).eq||'').trim();if(k)C[k]=(C[k]||0)+1});
+  c.eleves.forEach(s=>{const r=e.res[s.id];if(!r||r.ppm)return;const k=(r.eq||'').trim();if(k&&C[k]>=2&&C[k]<=8)r.pp=C[k];else delete r.pp})}
 function note(t,r){
-  const ri=rowOf(t,r),h=t.h;let tot=null,col=null;
+  const ri=rowOf(t,r),h=t.h;let tot=null,col=null,brut=null;
   if(h.mode==='choix'){col=r.ch??null}
   else{
     let vals=[];
-    if(h.mode==='matchs')vals=(r.m||[]).slice(0,h.nb).map(m=>unitMatch(t,m,ri)).filter(Boolean).map(u=>u.v);
+    if(h.mode==='matchs')vals=(r.m||[]).slice(0,nbOf(t,r)).map(m=>unitMatch(t,m,ri)).filter(Boolean).map(u=>u.v);
     else if(h.mode==='essais')vals=(r.e||[]).slice(0,h.nb).filter(x=>x!=null).map(i=>h.opts[i]?h.opts[i].v:0);
     else if(h.mode==='items')vals=(r.it||[]).slice(0,h.items.length).filter(x=>x!=null);
     else if(r.n!==''&&r.n!=null&&!isNaN(r.n))vals=[+r.n];
-    if(vals.length){tot=vals.reduce((a,b)=>a+b,0);col=0;h.cols.forEach((c,i)=>{if(tot>=c.min)col=i})}
+    if(vals.length){tot=vals.reduce((a,b)=>a+b,0);if(h.mode==='matchs'&&POULE(t)){brut=tot;const nm=nbOf(t,r);if(nm!==refOf(t))tot=tot*refOf(t)/nm}col=0;h.cols.forEach((c,i)=>{if(tot>=c.min)col=i})}
   }
   const grille=(ri!=null&&col!=null&&t.g[ri])?t.g[ri][col]:null;
   const roles=t.roles.reduce((a,_,k)=>a+(r.ro[k]!=null?r.ro[k]:0),0);
   const aj=+r.aj||0;let total=null;
   if(grille!=null){total=grille+roles+aj;if(r.d2)total/=2;total=Math.max(0,Math.min(20,total))}
-  return{ri,col,tot,grille,roles,aj,total};
+  return{ri,col,tot,brut,grille,roles,aj,total};
 }
 function stats(e){const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[];const ns=L.map(s=>note(e.t,res(e,s.id)));const ok=ns.filter(n=>n.total!=null);return{L,ns,ok,moy:ok.length?ok.reduce((a,n)=>a+n.total,0)/ok.length:null}}
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
@@ -978,7 +985,7 @@ function tReglages(e){
   return `<p class="lead">Les modifications ne concernent que cette évaluation et se recalculent aussitôt. Enregistrez-les comme modèle pour les réutiliser.</p>
   <div class="cards">
   <div class="card"><h3>Identité</h3><label>Nom de l’APSA ${inp('t.nom',t.nom)}</label><label>Champ d’apprentissage <select data-f="t.ca">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${t.ca==n?'selected':''}>${n||'Toutes APSA'}</option>`).join('')}</select></label><label>Axe vertical (performance) ${inp('t.vnom',t.v.nom)}</label><label>Unité horizontale (compétences) ${inp('t.hnom',h.nom)}</label><label>Note maximale de la grille ${inp('t.gmax',t.gmax,'number')}</label>
-  ${h.mode==='matchs'||h.mode==='essais'?`<label>Nombre de ${h.mode==='matchs'?'matchs':'essais'} ${inp('h.nb',h.nb,'number')}</label>`:''}</div>
+  ${POULE(t)&&h.mode==='matchs'?`<div><span class="tot" style="margin:0 0 4px;display:block">Joueurs par poule (par défaut)</span><div class="seg" role="group">${[2,3,4,5,6,7,8].map(k=>`<button class="${ppDef(t)===k?'on':''}" data-a="hpp" data-x="${k}">${k}</button>`).join('')}</div><p class="hint">Chaque élève joue contre tous les autres de sa poule : ${ppDef(t)-1} match${ppDef(t)>2?'s':''}. La poule de chaque élève est prise dans le champ « Équipe ou groupe » de l’onglet Élèves, ou se règle dans sa fiche. Le total de volants est ramené à ${refOf(t)} matchs, la base du barème.</p></div>`:h.mode==='matchs'||h.mode==='essais'?`<label>Nombre de ${h.mode==='matchs'?'matchs':'essais'} ${inp('h.nb',h.nb,'number')}</label>`:''}</div>
   <div class="card"><h3>Points manière et repères</h3><label>Points manière (un par ligne)<textarea data-f="t.pm">${esc(t.pm.join('\n'))}</textarea></label><label>Repères affichés aux élèves (un par ligne)<textarea data-f="t.aide">${esc(t.aide.join('\n'))}</textarea></label></div>
   <div class="card wide"><h3>Grille de notation</h3><div class="scroll"><table class="edit"><thead><tr><th>Niveau</th>${num?'<th>Min</th><th>Max</th>':''}${h.cols.map((c,j)=>`<th>${inp('col.l.'+j,c.l)}${inp('col.d.'+j,c.d)}${h.mode!=='choix'?inp('col.min.'+j,c.min,'number'):''}</th>`).join('')}${h.mode==='matchs'?'<th>Seuil bonus</th>':''}</tr></thead>
   <tbody>${t.v.niv.map((rw,i)=>`<tr><td class="rl">${inp('row.l.'+i,rw.l)}</td>${num?`<td>${inp('row.min.'+i,rw.min,'number')}</td><td>${inp('row.max.'+i,rw.max,'number')}</td>`:''}${t.g[i].map((v,j)=>`<td>${inp('g.'+i+'.'+j,v,'number')}</td>`).join('')}${h.mode==='matchs'?`<td>${inp('bonus.'+i,h.bonus[i],'number')}</td>`:''}</tr>`).join('')}</tbody></table></div>
@@ -1026,10 +1033,11 @@ function drawer(){
   const t=e.t,h=t.h,r=res(e,sid),n=note(t,r),num=t.v.niv.some(x=>x.min!=null);
   let comp='';
   if(h.mode==='matchs'){const sb=seuil(t,n.ri);
-    comp=`<p class="hint">Bonus dès <b>${fmt(sb)}</b> points manière dans le match${n.ri!=null?' (niveau '+esc(t.v.niv[n.ri].l)+')':''}.</p>`+Array.from({length:h.nb},(_,i)=>{const m=r.m[i]||{},u=unitMatch(t,m,n.ri);
+    const nm=nbOf(t,r),PO=POULE(t),ppv=nm+1;
+    comp=(PO?`<div class="ppbox"><span class="tot" style="margin:0">Joueurs dans sa poule</span><div class="seg" role="group">${[2,3,4,5,6,7,8].map(k=>`<button class="${ppv===k?'on':''}" data-a="ppset" data-x="${k}" aria-pressed="${ppv===k}">${k}</button>`).join('')}</div>${r.ppm?'<button class="link" data-a="ppset" data-x="auto">Revenir au réglage automatique</button>':''}<p class="hint">${r.ppm?'Choisi à la main.':(r.pp?'D’après sa poule « '+esc(r.eq)+' » ('+r.pp+' élèves).':'Réglage par défaut de l’évaluation (poule de '+ppDef(t)+'). Indiquez sa poule dans « Équipe ou groupe » pour l’ajuster seul.')} ${nm} match${nm>1?'s':''}${nm!==refOf(t)?` : total ramené à ${refOf(t)} matchs (× ${refOf(t)} ÷ ${nm}) pour lire la grille`:''}.</p></div>`:'')+`<p class="hint">Bonus dès <b>${fmt(sb)}</b> points manière dans le match${n.ri!=null?' (niveau '+esc(t.v.niv[n.ri].l)+')':''}.</p>`+Array.from({length:nm},(_,i)=>{const m=r.m[i]||{},u=unitMatch(t,m,n.ri);
       return `<div class="match"><span>Match ${i+1}</span><div class="seg"><button class="${m.res==='V'?'on':''}" data-a="mres" data-x="${i}|V">Victoire</button><button class="${m.res==='D'?'on':''}" data-a="mres" data-x="${i}|D">Défaite</button></div>
       <div class="step" title="Points manière"><button data-a="mpm" data-x="${i}|-1" aria-label="Retirer un point manière">−</button><b>${m.pm||0}</b><button data-a="mpm" data-x="${i}|1" aria-label="Ajouter un point manière">+</button></div><span class="unit">${u?(u.b?'<em>BONUS</em>':'')+'+'+fmt(u.v):'—'}</span></div>`}).join('')+
-      `<p class="hint">Le compteur central = points manière du match.</p>${r.eq?`<button class="btn" data-a="team">Reporter ces matchs à toute l’équipe « ${esc(r.eq)} »</button>`:''}`}
+      `<p class="hint">Le compteur central = points manière du match.</p>${r.eq&&!PO?`<button class="btn" data-a="team">Reporter ces matchs à toute l’équipe « ${esc(r.eq)} »</button>`:''}`}
   else if(h.mode==='essais')comp=Array.from({length:h.nb},(_,i)=>`<p class="tot">Essai ${i+1}</p><div class="vals">${h.opts.map((o,j)=>`<button class="${r.e[i]===j?'on':''}" data-a="ess" data-x="${i}|${j}">${esc(o.l)} (${fmt(o.v)})</button>`).join('')}</div>`).join('');
   else if(h.mode==='items')comp=h.items.map((o,i)=>`<p class="tot">${esc(o.l)}</p><div class="vals">${Array.from({length:o.max-o.min+1},(_,k)=>o.min+k).map(v=>`<button class="${r.it[i]===v?'on':''}" data-a="itm" data-x="${i}|${v}">${v}</button>`).join('')}</div>`).join('');
   else if(h.mode==='choix')comp=`<div class="lvls">${h.cols.map((cc,j)=>`<button class="${r.ch===j?'on':''}" data-a="cho" data-x="${j}">${esc(cc.l)} <span class="mute">${esc(cc.d)}</span></button>`).join('')}</div>`;
@@ -1040,7 +1048,7 @@ function drawer(){
   <div class="sec"><label>Équipe ou groupe<input data-f="eq" value="${esc(r.eq)}" placeholder="ex. Équipe 2"></label></div>
   <div class="sec"><h3>${esc(t.v.nom)} <small>verticalité</small></h3>${num?`<label>Performance relevée${t.v.u?' ('+esc(t.v.u)+')':''}<input type="number" step="any" inputmode="decimal" data-f="perf" value="${esc(r.perf)}"></label><p class="hint">Le niveau se place seul ; vous pouvez aussi le choisir.</p>`:''}
   <div class="lvls">${t.v.niv.map((x,i)=>`<button class="${n.ri===i?'on':''}" data-a="setV" data-x="${i}">${esc(x.l)}${x.d&&(i===0||t.v.niv[i-1].d!==x.d)?`<small>${esc(x.d)}</small>`:''}</button>`).join('')}</div>${t.place?`<p class="hint">${esc(t.place)}</p>`:''}</div>
-  <div class="sec"><h3>${esc(h.nom)} <small>horizontalité</small></h3>${comp}<p class="tot">${n.col!=null?`${n.tot!=null?'★ '+fmt(n.tot)+' · ':''}<span class="lv ${scCol(t,n.col)}">${esc(h.cols[n.col].l)}</span>`:'Aucune saisie'} </p>${next?`<p class="hint">${next}</p>`:''}</div>
+  <div class="sec"><h3>${esc(h.nom)} <small>horizontalité</small></h3>${comp}<p class="tot">${n.col!=null?`${n.tot!=null?'★ '+(n.brut!=null&&n.brut!==n.tot?fmt(n.brut)+' sur '+nbOf(t,r)+' matchs → '+fmt(n.tot)+' ramené à '+refOf(t):fmt(n.tot))+' · ':''}<span class="lv ${scCol(t,n.col)}">${esc(h.cols[n.col].l)}</span>`:'Aucune saisie'} </p>${next?`<p class="hint">${next}</p>`:''}</div>
   <div class="sec"><h3>Rôles sociaux <small>${fmt(n.roles)} / ${fmt(rolesMax(t))}</small></h3>${rolesUI(t,r)}</div>
   <div class="sec"><h3>Ajustement et commentaire</h3><div class="step"><button data-a="aj" data-x="-0.5" aria-label="Retirer 0,5 point">−</button><b>${fmt(r.aj||0)}</b><button data-a="aj" data-x="0.5" aria-label="Ajouter 0,5 point">+</button></div>
   ${t.div2?`<label class="chk"><input type="checkbox" data-a="d2" ${r.d2?'checked':''}> ${esc(t.div2)}</label>`:''}<label>Commentaire<textarea data-f="com" placeholder="Observation, conseil, projet pour la suite…">${esc(r.com)}</textarea></label></div>
@@ -1050,7 +1058,7 @@ function drawer(){
 
 /* ---------- rendu ---------- */
 function render(){
-  nav();const v=S.ui.view;let html;
+  S.evals.forEach(syncPP);nav();const v=S.ui.view;let html;
   if(v==='class'&&cls(S.ui.id))html=vClass(cls(S.ui.id));
   else if(v==='eval'&&ev(S.ui.id))html=vEval(ev(S.ui.id));
   else if(v==='save')html=vSave();
@@ -1252,6 +1260,8 @@ const A={
  role:x=>{const [k,v]=x.split('|').map(Number),r=res(cur(),S.ui.sid);r.ro[k]=r.ro[k]===v?null:v;refresh()},
  aj:x=>{const r=res(cur(),S.ui.sid);r.aj=Math.round(((+r.aj||0)+ +x)*2)/2;refresh()},
  d2:(x,b)=>{res(cur(),S.ui.sid).d2=b.checked;refresh()},
+ ppset:x=>{const r=res(cur(),S.ui.sid);if(x==='auto'){r.ppm=false;delete r.pp}else{r.pp=+x;r.ppm=true}refresh()},
+ hpp:x=>{const e=cur();e.t.h.pp=+x;refresh()},
  team:()=>{const e=cur(),r=res(e,S.ui.sid);let n=0;cls(e.classeId).eleves.forEach(s=>{if(s.id!==S.ui.sid){const o=res(e,s.id);if(o.eq&&o.eq===r.eq){o.m=clone(r.m);n++}}});refresh();toast(plural(n,'coéquipier')+' mis à jour.')},
  clearStu:async()=>{if(await ask('Effacer toute la saisie de cet élève pour cette évaluation ?','Effacer')){delete cur().res[S.ui.sid];refresh()}},
  savePerso:()=>{const t=clone(cur().t);t.id='p'+uid();t.perso=true;S.perso.push(t);save();toast('Modèle enregistré : il apparaîtra dans « Nouvelle évaluation ».')},
@@ -1288,8 +1298,8 @@ const TEAMT=t=>t.id==='basket'||t.id==='volley';
 function groupsOf(e){const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[],M={};
   L.forEach(s=>{const r=e.res&&e.res[s.id]||{},k=(r.eq||'').trim();if(!k)return;(M[k]=M[k]||[]).push({id:s.id,n:s.prenom+' '+s.nom,p:s.prenom,v:r.v!=null&&r.v!==''?+r.v:null})});return M}
 function cfgCode(e,g){const t=e.t,h=t.h,M=groupsOf(e)[g]||[],c=cls(e.classeId);
-  const E=TEAMT(t)?[{n:g,ids:M.map(x=>x.id),v:M.map(x=>x.v),m:M.map(x=>x.p)}]:M.map(x=>({n:x.n,ids:[x.id],v:[x.v]}));
-  return 'EE1T'+b64e(JSON.stringify({e:e.id,c:c?c.nom:'',a:t.nom,g,u:h.nom,nb:h.nb,b:h.bonus,ti:h.tiers,pm:t.pm,tm:TEAMT(t)?1:0,E}))}
+  const E=TEAMT(t)?[{n:g,ids:M.map(x=>x.id),v:M.map(x=>x.v),m:M.map(x=>x.p)}]:M.map(x=>({n:x.n,ids:[x.id],v:[x.v]}));const nb=POULE(t)&&M.length>=2?M.length-1:h.nb;
+  return 'EE1T'+b64e(JSON.stringify({e:e.id,c:c?c.nom:'',a:t.nom,g,u:h.nom,nb,b:h.bonus,ti:h.tiers,pm:t.pm,tm:TEAMT(t)?1:0,E}))}
 const TKEY='etoilesEPS.tablette';let TB=null,tabArm=false;try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(x){}
 const saveTB=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(x){}};
 function tabStart(cfg){if(!cfg||!cfg.E||!cfg.E.length)throw 0;TB={cfg,ent:0,m:0,d:cfg.E.map(()=>Array.from({length:cfg.nb},()=>({res:'',p:[]})))};saveTB();enterTab();toast('Tablette prête : '+cfg.g+'.')}
