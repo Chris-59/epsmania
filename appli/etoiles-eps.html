@@ -163,6 +163,9 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .edit .rl input{min-width:120px}
 label{display:block;font-size:14px;font-weight:700;margin:8px 0}
 label input,label select,label textarea{margin-top:4px;font-weight:400}
+input[type=date],input[type=time],input[type=datetime-local],input[type=month]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;min-width:0;max-width:100%;width:100%;min-height:44px;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0}
 .mini{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:6px;margin:4px 0}
 .afc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.afc>div{background:var(--gris);border-radius:10px;padding:10px 14px}.afc b{display:block}.afc small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
 .hbar{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
