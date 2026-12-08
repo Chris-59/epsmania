@@ -79,7 +79,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" data-a="tabenter" type="button" aria-label="Mode tablette : cet appareil devient la tablette d’un observateur" title="Mode tablette (observateur)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 23 h 21 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 23 h 23 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -135,7 +135,8 @@ table{border-collapse:collapse;width:100%}
 .note{display:inline-block;min-width:3.4em;text-align:center;border-radius:7px;padding:3px 8px;font:700 18px/1.2 var(--display);white-space:nowrap}
 .lv{display:inline-block;border-radius:5px;padding:1px 7px;font-size:13px;font-weight:700;white-space:nowrap}
 .star{font-weight:700;color:var(--rouille2);white-space:nowrap}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tfoot{display:none}}
+@media(max-width:600px){.synt tbody tr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 8px;padding:10px 12px;border-bottom:1px solid var(--line)}.synt td{padding:0!important;border:0!important;display:block!important}.synt td::before{display:none!important}.synt td.sn{flex:1 0 100%;font-size:16px}.synt td.num{display:flex!important;flex-direction:column;align-items:center;gap:2px;min-width:64px}.synt td.num[data-l]::before{display:block!important;content:attr(data-l);float:none;width:auto;margin:0;font-size:11px;color:var(--mute);max-width:80px;text-align:center;line-height:1.1}.synt td.mo{margin-left:auto}.synt.one td.mo{display:none!important}.synt .note{min-width:54px;padding:5px 10px;font-size:20px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tfoot{display:none}}
 </style>
 
 <style>
@@ -909,8 +910,8 @@ function classSynth(c){
   const rowM=N.map(r=>mean(r.filter(x=>x!=null)));
   const colM=E.map((_,j)=>mean(N.map(r=>r[j]).filter(x=>x!=null)));
   return `<div class="card wide"><h3>Synthèse de la classe <span class="chip">${plural(E.length,'évaluation')}</span></h3>
-  <div class="scroll"><table class="list stack"><thead><tr><th>Élève</th>${E.map(e=>`<th class="num">${esc(e.t.nom)}<br><small>${frDate(e.date)}</small></th>`).join('')}<th class="num">Moyenne</th></tr></thead><tbody>
-  ${L.map((s,i)=>`<tr><td><b>${esc(s.nom)}</b> ${esc(s.prenom)}</td>${N[i].map(v=>`<td class="num"><span class="note ${sc(v,20)}">${fmt(v)}</span></td>`).join('')}<td class="num"><span class="note ${sc(rowM[i],20)}">${fmt(rowM[i])}</span></td></tr>`).join('')}</tbody>
+  <div class="scroll"><table class="list stack synt${E.length===1?' one':''}"><thead><tr><th>Élève</th>${E.map(e=>`<th class="num">${esc(e.t.nom)}<br><small>${frDate(e.date)}</small></th>`).join('')}<th class="num">Moyenne</th></tr></thead><tbody>
+  ${L.map((s,i)=>`<tr><td class="sn"><b>${esc(s.nom)}</b> ${esc(s.prenom)}</td>${N[i].map((v,j)=>`<td class="num" data-l="${esc(E[j].t.nom)}"><span class="note ${sc(v,20)}">${fmt(v)}</span></td>`).join('')}<td class="num mo" data-l="Moyenne"><span class="note ${sc(rowM[i],20)}">${fmt(rowM[i])}</span></td></tr>`).join('')}</tbody>
   <tfoot><tr><td>Moyenne de la classe</td>${colM.map(v=>`<td class="num">${fmt(v)}</td>`).join('')}<td class="num">${fmt(mean(rowM.filter(x=>x!=null)))}</td></tr></tfoot></table></div>
   <div class="acts noprint" style="margin-top:10px"><button class="btn" data-a="csvClass">Exporter la synthèse (CSV)</button><button class="btn" data-a="print">Imprimer ou PDF</button></div></div>`;
 }
