@@ -77,7 +77,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 04 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 8 décembre 2026, 22 h 17 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -467,26 +467,49 @@ modele:{but:'Construire sa propre épreuve sur le modèle commun : croiser une p
 };
 
 /* ===== Protocole et fiches d’observation ===== */
-const FCSS=`.fiche{background:#fff;color:#000;border:1px solid #bbb;border-radius:10px;padding:16px 20px;margin:14px auto;max-width:900px;font-size:13px;line-height:1.35;text-align:left}
-.fiche *{color:#000}.fiche h3{font-size:15px;margin:12px 0 6px}.fiche p{margin:4px 0}
-.fiche .fh{border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px}.fiche .fh div{margin:2px 0}.fiche .ft0{font-size:16px}
-.fiche table{border-collapse:collapse;width:100%;margin:6px 0}.fiche td,.fiche th{border:1px solid #444;padding:5px 6px;vertical-align:top;font-size:12.5px;text-align:left;background:#fff}
-.fiche th{background:#eee}.fiche td.c,.fiche th.c{text-align:center}.fiche td.big{height:30px}
-.fiche .bx{display:inline-block;width:14px;height:14px;border:1.5px solid #000;border-radius:3px;margin:0 4px -2px 2px;background:#fff}
-.fiche .cn{display:inline-block;min-width:23px;text-align:center;border:1px solid #000;margin:1px;padding:2px 0;font-size:12px;background:#fff}
-.fiche .cn.hi{background:#a6e3ae;font-weight:700;border-width:2px}
-.fiche .ln{display:inline-block;border-bottom:1px solid #000;height:1.1em;vertical-align:bottom}
-.fiche .mute{color:#444;font-size:12px}.fiche .box{border:1px solid #000;border-radius:6px;padding:6px 8px;margin:6px 0}
-.fiche .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media print{.fiche{border:0;border-radius:0;padding:0;margin:0;max-width:none;break-after:page;page-break-after:always}.fiche:last-child{break-after:auto;page-break-after:auto}.fiche .cn.hi,.fiche th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+const FCSS=`.fp{font:12px/1.35 Barlow,Arial,sans-serif;color:#111;text-align:left}
+.fp *{color:#111}
+.fiche{background:#fff;padding:8mm;font:12px/1.35 Barlow,Arial,sans-serif;color:#111;text-align:left;break-after:page;page-break-after:always}
+.fiche:last-child{break-after:auto;page-break-after:auto}
+.fiche h1{font:700 21px/1.1 "Barlow Condensed",Arial,sans-serif;margin:0}
+.fiche h3{font:700 15px/1.1 "Barlow Condensed",Arial,sans-serif;margin:9px 0 4px}
+.fiche p{margin:3px 0}
+.ftop{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid #111;padding-bottom:4px;margin-bottom:6px}
+.ftop small{font-size:11px}.ftop>small{text-align:right}
+.finfo{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:12px;margin:0 0 6px}
+.fleg{display:flex;gap:3px 14px;flex-wrap:wrap;font-size:11px;margin:0 0 6px;align-items:center}
+.fleg i{display:inline-block;width:12px;height:12px;border:1px solid #555;vertical-align:-2px;margin-right:4px;background:#cfe9d6}
+.fiche table{border-collapse:collapse;width:100%;margin:5px 0}
+.fiche td,.fiche th{border:1px solid #777;padding:4px 5px;vertical-align:top;font-size:11.5px;text-align:left;background:#fff}
+.fiche th{background:#ececec}.fiche td.c,.fiche th.c{text-align:center}.fiche .nw{white-space:nowrap}.fiche td.big{height:28px}
+.fiche tr{break-inside:avoid;page-break-inside:avoid}
+.bx{display:inline-block;width:13px;height:13px;border:1.5px solid #222;border-radius:2px;margin:0 4px -2px 2px;background:#fff}
+.cn{display:inline-block;min-width:22px;text-align:center;border:1px solid #444;margin:1px;padding:2px 0;font-size:11.5px;background:#fff}
+.cn.hi{background:#cfe9d6}.cn.bx2{display:inline-flex;flex-direction:column;align-items:center;width:23px;height:31px;padding:1px 0}
+.cn.bx2 em{font-style:normal;font-size:8px;color:#555;line-height:1}.cn.bx2 s{display:block;width:12px;height:12px;border:1.3px solid #222;border-radius:2px;margin-top:2px;text-decoration:none}
+.cn.bx3{height:24px}
+.ln{display:inline-block;border-bottom:1px dotted #333;height:1.1em;vertical-align:bottom}
+.mute{color:#444!important;font-size:11px}
+.box{border:1px solid #777;border-radius:5px;padding:5px 8px;margin:5px 0}
+.fm{border:1.5px solid #111;border-radius:5px;margin:0 0 6px;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+.fm>.fmh{padding:3px 7px;font-weight:700;background:#ececec;border-bottom:1px solid #111;font-size:12px}
+.fm table{margin:0}.fm td,.fm th{font-size:11px}
+.fbar{font-size:10.5px}.fbar caption{text-align:left;font:700 13px "Barlow Condensed",Arial,sans-serif;padding:6px 0 2px}.fbar td,.fbar th{padding:2px 5px}.fbar th{width:15%;background:#f4f4f4}
+.fbrand{font-size:10px;color:#555!important;text-align:right;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fpv{background:#bdb9b0;padding:12px;border-radius:14px;overflow-x:auto}
+.fpv .fiche{margin:0 auto 12px;max-width:760px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.fpv.land .fiche{max-width:1060px}
+@media print{.fpv{background:none;padding:0;border-radius:0}.fpv .fiche{margin:0;max-width:none;box-shadow:none}.fiche .cn.hi,.fiche th,.fiche .fleg i,.fiche .fm>.fmh{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
 {const st=document.createElement('style');st.textContent=FCSS;document.head.appendChild(st)}
+const fo=()=>Object.assign({mark:'rayer',bar:true,land:false,m:'classe'},S.ui.fq||{});
+let CUR={};
 const bx=(n)=>'<i class="bx"></i>'.repeat(n||1);
 const ln=w=>`<span class="ln" style="min-width:${w||8}em"></span>`;
-const cn=(n,hi)=>Array.from({length:n},(_,i)=>`<span class="cn${hi===i+1?' hi':''}">${i+1}</span>`).join('');
+const cn=(n,hi,mk)=>{mk=mk||fo().mark;return Array.from({length:n},(_,i)=>{const k=i+1,g=hi&&k>=hi?' hi':'';return mk==='cocher'?`<span class="cn bx2${g}"><em>${k}</em><s></s></span>`:mk==='croix'?`<span class="cn bx3${g}"></span>`:`<span class="cn${g}">${k}</span>`}).join('')};
 const rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>`<span class="cn">${a+i}</span>`).join('');
 const opt=(l)=>`${bx()}${esc(l)}`;
 const procRows=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)).join('');
-
 function protoOf(t){return PROTO[t.id]||null}
 function tProtocole(e){
   const t=e.t,P=protoOf(t),aucun=!P;
@@ -516,9 +539,23 @@ function fkinds(t){
   return [['perf','Fiche de performance'],R];
 }
 const GROUPK=['groupe','collectif','match','assaut'];
+const isGrp=(t,k)=>GROUPK.includes(k)&&!(k==='match'&&t.id==='bad');
 function fHead(e,t,titre,who,extra){
-  const c=cls(e.classeId);
-  return `<div class="fh"><div class="ft0"><b>${esc(t.nom)}</b> · ${esc(titre)}</div><div>${esc(e.titre||'Évaluation')} · ${frDate(e.date)} · Classe : ${c?esc(c.nom):ln(6)}</div>${who===false?'':`<div>Nom, prénom : ${who?'<b>'+esc(who)+'</b>':ln(18)}${extra||''}</div>`}</div>`;
+  const c=cls(e.classeId),f=CUR,exs=extra?`<span>${extra.replace(/^ · /,'')}</span>`:'';
+  const sub=[esc(e.titre||'Évaluation'),frDate(e.date),'Classe : '+(c?esc(c.nom):'……'),f.team?'Équipe ou groupe : <b>'+esc(f.team)+'</b>':''].filter(Boolean).join(' · ');
+  const info=who===false?(f.members&&f.members.length?`<div class="finfo"><span>Membres : ${f.members.map(m=>esc(m.n)+(m.l?' ('+esc(m.l)+')':'')).join(', ')}</span></div>`:''):`<div class="finfo"><span>Nom, prénom : ${who?'<b>'+esc(who)+'</b>':ln(18)}</span>${f.niveau?`<span>${esc(t.v.nom)} : <b>${esc(f.niveau)}</b></span>`:''}${exs}</div>`;
+  return `<div class="ftop"><div><h1>${esc(t.nom)} · ${esc(titre)}</h1><small>${sub}</small></div><small>Étoiles EPS · proposition de Christophe Honthaas · EPS Mania</small></div>${info}`;
+}
+function fLeg(a){return `<div class="fleg">${a.filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>`}
+function markTxt(){const m=fo().mark;return m==='cocher'?'Cochez la case suivante à chaque point réalisé.':m==='croix'?'Mettez une croix dans la case suivante à chaque point réalisé.':'Rayez le numéro suivant à chaque point réalisé.'}
+function barBox(e,t){
+  if(!fo().bar)return '';
+  const h=t.h,r=[['Colonnes ('+h.nom.toLowerCase()+')',h.cols.map(c=>c.l+(c.d?' : '+c.d:'')).join(' · ')]];
+  if(h.mode==='matchs'){['V','D'].forEach(k=>r.push([k==='V'?'Victoire':'Défaite',h.tiers[k].map(x=>tierTxt(x)+' = '+fmt(x.v)).join(' ; ')]));r.push(['Bonus',seuilTxt(t)])}
+  if(h.mode==='essais')r.push(['Un essai',h.opts.map(o=>o.l+' = '+fmt(o.v)).join(' ; ')]);
+  if(h.mode==='items')r.push(['Critères',h.items.map(i=>i.l+' ('+fmt(i.min)+' à '+fmt(i.max)+')').join(' ; ')]);
+  r.push(['Rôles ('+fmt(rolesMax(t))+' points)',t.roles.map(x=>x.nom+' : '+fmt(Math.max(...x.niv.map(n=>n.b)))+' au plus').join(' ; ')]);
+  return `<table class="fbar"><caption>Rappel du barème</caption><tbody>${r.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
 }
 const tot=(l,sur)=>`<p><b>${l}</b> ${ln(4)}${sur?' / '+sur:''}</p>`;
 const th=a=>`<tr>${a.map(x=>`<th${/^\*/.test(x)?' class="c"':''}>${esc(String(x).replace(/^\*/,''))}</th>`).join('')}</tr>`;
@@ -638,42 +675,63 @@ function fAssaut(e,t){
   ${conv(t)}<p class="mute">Égalité d’une reprise : l’arbitre désigne le tireur le plus « propre ».</p>`;
 }
 function fMatch(e,t){
-  const h=t.h,bad=t.id==='bad',per=Math.min(2,h.nb),hi=h.bonus[0];
-  const pmN=bad?11:Math.max(6,hi+3);
-  const pms=t.pm.length?t.pm:['Point manière'];
-  const unit=h.nom.toLowerCase();
+  const h=t.h,bad=t.id==='bad',hi=h.bonus[0],pms=t.pm.length?t.pm:['Point manière'],f=CUR,unit=h.nom;
+  const pmN=bad?11:Math.max(6,hi+3),per=h.nb;
+  const nameA=bad?(f.who||''):(f.team||''),pms2=bad?pms.slice(0,2):pms;
   const block=i=>bad?
-   `<div class="box"><b>Match ${i}</b> · 1<sup>er</sup> à 11 points
-    ${[1,2].map(j=>`<p>Joueur ${j} : ${ln(14)} · Poule ${ln(3)}</p><p>Score : ${cn(11)}</p>${pms.slice(0,2).map(p=>`<p class="mute">${esc(p)} :</p><p>${cn(11,hi)}</p>`).join('')}`).join('')}
-    <p>${bx()}Joueur 1 vainqueur ${bx()}Joueur 2 vainqueur · Bonus : ${bx()}J1 ${bx()}J2</p></div>`:
-   `<div class="box"><b>Match ${i}</b> · Équipe A : ${ln(10)} contre équipe B : ${ln(10)}
-    <table><thead>${th(['','Score','Victoire ou défaite',...pms.map((p,k)=>'Point manière '+(k+1)),'Total, bonus'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td>${bx()}V ${bx()}D</td>${pms.map(()=>'<td>'+cn(pmN)+'</td>').join('')}<td>Total ${ln(2)}<br>${bx()}Bonus</td></tr>`).join('')}</tbody></table>
-    <p class="mute">${pms.map((p,k)=>'Point manière '+(k+1)+' : '+esc(p)).join(' · ')}</p></div>`;
-  return fHead(e,t,'Feuille de score et de points manière',false)+
-  `<p class="mute"><b>${esc(seuilTxt(t))}</b>${bad?' (case verte)':' dans le match, toutes manières confondues'}. Barrer un numéro à chaque point manière réalisé${bad?'':', puis additionner les lignes'}. ${h.nb} matchs au total.</p>`+
-  procRows(per,block)+conv(t)+(bad?'<p class="mute">Le seuil et le thème du point manière peuvent être choisis par l’élève sur un ou plusieurs matchs.</p>':'');
+   `<div class="fm"><div class="fmh">Match ${i} · premier à 11 points · Poule ${f.niveau?'<b>'+esc(f.niveau)+'</b>':ln(3)}</div><div style="padding:4px 7px">
+    ${[1,2].map(j=>`<p><b>Joueur ${j}</b> : ${j===1&&nameA?'<b>'+esc(nameA)+'</b>':ln(14)} · Score : ${cn(11,0)}</p>${pms2.map(p=>`<p class="mute">${esc(p)} :</p><p>${cn(11,hi)}</p>`).join('')}`).join('')}
+    <p>${bx()}Joueur 1 vainqueur ${bx()}Joueur 2 vainqueur · Bonus : ${bx()}J1 ${bx()}J2 · ${esc(unit)} gagnés : J1 ${ln(2)} J2 ${ln(2)}</p></div></div>`:
+   `<div class="fm"><div class="fmh">Match ${i} · ${nameA?'<b>'+esc(nameA)+'</b>':'Équipe A '+ln(9)} contre ${'Équipe B '+ln(9)}</div>
+    <table><thead>${th(['','Score','Résultat',...pms2.map((p,k)=>'Point manière '+(k+1)),'Bonus ?'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td class="nw">${bx()}V ${bx()}D</td>${pms2.map(()=>'<td>'+cn(pmN,hi)+'</td>').join('')}<td>Total ${ln(2)}<br>${bx()}oui ${bx()}non</td></tr>`).join('')}</tbody></table></div>`;
+  const rec=`<h3>Récapitulatif ${bad?'du joueur':'de l’équipe'}</h3><table><thead>${th(['Match','Adversaire','Score','V ou D','Points manière','Bonus','*'+unit])}</thead><tbody>${procRows(h.nb,i=>`<tr><td class="c big">${i}</td><td></td><td></td><td class="c">${bx()}V ${bx()}D</td><td></td><td class="c">${bx()}</td><td></td></tr>`)}</tbody></table><p><b>Total de ${esc(unit.toLowerCase())}</b> ${ln(4)} → colonne de la grille : ${h.cols.map(c=>esc(c.l)+(c.d?' ('+esc(c.d)+')':'')).join(' · ')}</p>`;
+  return fHead(e,t,bad?'Feuille de score et de points manière':'Feuille de match et de points manière',false)+
+  fLeg([markTxt(),'<i></i>Zone verte : seuil de bonus atteint ('+esc(seuilTxt(t))+')',pms.map((p,k)=>'Point manière '+(k+1)+' : '+esc(p)).join(' · '),bad?'Le thème ou le seuil peut être choisi par l’élève sur un ou plusieurs matchs.':'Additionnez les lignes pour savoir si le bonus est atteint.'])+
+  procRows(per,block)+rec;
 }
 
+function teamsOf(e){
+  const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[],M={},t=e.t,LET='ABCDEF';
+  L.forEach(s=>{const r=e.res&&e.res[s.id]||{},k=(r.eq||'').trim();if(!k)return;(M[k]=M[k]||[]).push({n:s.prenom+' '+s.nom,l:(t.id==='basket'||t.id==='volley')&&r.v!=null&&r.v!=='' ?LET[r.v]:''})});
+  return M;
+}
 function sheetsOf(e){
-  const t=e.t,q=S.ui.fq||{},kinds=fkinds(t),k=kinds.some(x=>x[0]===q.k)?q.k:kinds[0][0],g=GROUPK.includes(k),n=Math.max(1,Math.min(60,parseInt(q.n)||(g?4:2)));
-  const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[];
-  const who=(q.m==='vierge'||!L.length)?null:L.map(s=>s.nom+' '+s.prenom);
-  const fn={perf:fPerf,carnet:fCarnet,roles:fRoles,groupe:fGroupe,gym:fGym,collectif:fCollectif,assaut:fAssaut,match:fMatch}[k];
-  let out=[];
-  if(g)for(let i=0;i<n;i++)out.push(fn(e,t));
-  else if(who)who.forEach(w=>out.push(fn(e,t,w)));
-  else for(let i=0;i<n;i++)out.push(fn(e,t,null));
-  return {out,k,kinds,g,n,nl:L.length,who:!!who};
+  const t=e.t,q=fo(),kinds=fkinds(t).concat([['tout','Dossier complet : toutes les fiches']]),k=kinds.some(x=>x[0]===q.k)?q.k:kinds[0][0];
+  const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[],T=teamsOf(e),tn=Object.keys(T);
+  const list=k==='tout'?kinds.filter(x=>x[0]!=='tout').map(x=>x[0]):[k];
+  const FN={perf:fPerf,carnet:fCarnet,roles:fRoles,groupe:fGroupe,gym:fGym,collectif:fCollectif,assaut:fAssaut,match:fMatch};
+  const nbl=Math.max(1,Math.min(60,parseInt(q.n)||2)),named=q.m!=='vierge'&&L.length;
+  const out=[];let teamMode=false;
+  list.forEach(kk=>{
+    const fn=FN[kk],g=isGrp(t,kk),bar=kk==='carnet'||kk==='roles'?'':null;
+    const add=(ctx,who)=>{CUR=ctx;out.push(fn(e,t,who)+(bar===null?barBox(e,t):''))};
+    if(g){
+      if(named&&tn.length){teamMode=true;const sel=q.t&&T[q.t]?[q.t]:tn;sel.forEach(n=>add({team:n,members:T[n],who:null,niveau:''}))}
+      else for(let i=0;i<nbl;i++)add({},null);
+    }else if(named){
+      L.forEach(s=>{const r=e.res&&e.res[s.id]||{},lv=r.v!=null&&r.v!==''&&t.v.niv[r.v]?t.v.niv[r.v].l:'';add({niveau:lv,who:s.prenom+' '+s.nom},s.nom+' '+s.prenom)});
+    }else for(let i=0;i<nbl;i++)add({},null);
+  });
+  CUR={};
+  return {out,k,kinds,g:list.some(x=>isGrp(t,x)),n:nbl,nl:L.length,who:!!named,T,tn,teamMode};
 }
 function tFiches(e){
-  const q=S.ui.fq||{},S2=sheetsOf(e),t=e.t;
-  const optsK=S2.kinds.map(([k,l])=>`<option value="${k}" ${k===S2.k?'selected':''}>${esc(l)}</option>`).join('');
-  return `<p class="lead noprint">Fiches d’observation prêtes à imprimer, générées avec les réglages de cette évaluation (seuils de bonus, points manière, niveaux de rôles). Choisissez une fiche, puis imprimez-la (une fiche par page).</p>
-  <div class="bar fqctl"><label style="margin:0">Fiche <select data-f="fq.k">${optsK}</select></label>
-  ${S2.g?`<label style="margin:0">Nombre d’exemplaires <input type="number" min="1" max="60" value="${S2.n}" data-f="fq.n" style="width:5em"></label>`:`<label style="margin:0">Élèves <select data-f="fq.m"><option value="classe" ${S2.who?'selected':''}>Un exemplaire par élève de la classe (${S2.nl})</option><option value="vierge" ${!S2.who?'selected':''}>Exemplaires vierges</option></select></label>${S2.who?'':`<label style="margin:0">Nombre <input type="number" min="1" max="60" value="${S2.n}" data-f="fq.n" style="width:5em"></label>`}`}
-  <button class="btn pri" data-a="print">Imprimer ou PDF</button><button class="btn" data-a="dlFiches">Télécharger (page à imprimer)</button></div>
-  <p class="hint noprint">${S2.out.length} fiche${S2.out.length>1?'s':''} · ${S2.g?'Fiche collective ou de match : elle ne porte pas de nom d’élève, notez les équipes à la main.':S2.who?'Les noms de la classe sont préremplis.':'Exemplaires sans nom.'} Les tableaux ne contiennent aucune note : l’enseignant reporte ensuite les résultats dans l’onglet Élèves.</p>
-  <div id="fiches">${S2.out.map(h=>`<section class="fiche">${h}</section>`).join('')}</div>`;
+  const q=fo(),S2=sheetsOf(e),t=e.t;
+  const seg=(key,arr)=>`<div class="seg" role="group">${arr.map(([v,l])=>`<button class="${String(q[key])===String(v)?'on':''}" data-a="fset" data-x="${key}|${v}">${l}</button>`).join('')}</div>`;
+  const lab=(l,h)=>`<div><span class="sm" style="font-size:14px;font-weight:700;display:block;margin-bottom:4px">${l}</span>${h}</div>`;
+  const teamSel=S2.tn.length&&S2.who&&(S2.g)?`<label style="margin:0">Équipe ou groupe <select data-f="fq.t"><option value="">Toutes (${S2.tn.length})</option>${S2.tn.map(n=>`<option ${q.t===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:'';
+  const nameOpt=lab('Noms',seg('m',[['classe','Remplis d’après la classe'],['vierge','Fiche vierge']]));
+  const cnt=(!S2.who||(S2.g&&!S2.teamMode))?`<label style="margin:0">Exemplaires <input type="number" min="1" max="60" value="${S2.n}" data-f="fq.n" style="width:5em"></label>`:'';
+  return `<p class="lead noprint">Fiches d’observation générées d’après cette évaluation : noms de la classe, équipes, niveaux saisis, seuils de bonus, points manière et rappel du barème. Choisissez la fiche, réglez-la, vérifiez l’aperçu, puis imprimez ou téléchargez.</p>
+  <div class="card noprint" style="margin-bottom:14px"><h3>Quelle fiche ?</h3><div class="howto" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${S2.kinds.map(([k,l])=>`<button class="row-btn" style="${k===S2.k?'border-color:var(--rouille);background:color-mix(in srgb,var(--rouille) 8%,var(--card))':''};margin:0" data-a="fset" data-x="k|${k}"><b style="color:var(--ink)">${esc(l)}</b></button>`).join('')}</div></div>
+  <div class="card noprint" style="margin-bottom:14px"><h3>Réglages de la fiche</h3><div class="bar" style="gap:18px;align-items:flex-end">
+  ${nameOpt}${lab('Noter un point',seg('mark',[['rayer','Rayer le numéro'],['cocher','Cocher une case'],['croix','Croix dans une case vide']]))}
+  ${lab('Feuille',seg('land',[[false,'A4 portrait'],[true,'A4 paysage']]))}
+  ${lab('Rappel du barème',seg('bar',[[true,'Oui'],[false,'Non']]))}${teamSel}${cnt}</div>
+  <div class="acts"><button class="btn pri" data-a="print">Imprimer ou PDF</button><button class="btn" data-a="dlFiches">Télécharger la fiche</button></div>
+  <p class="hint">${S2.out.length} page${S2.out.length>1?'s':''} · ${S2.who?(S2.g?(S2.teamMode?'une fiche par équipe ou groupe, saisis dans l’onglet Élèves (champ équipe)':'aucune équipe saisie : fiches vierges'):'une fiche par élève, niveau prérempli s’il est saisi'):'exemplaires sans nom'}. Le fichier téléchargé s’ouvre dans le navigateur et s’imprime tel quel. Aucune note n’y figure : reportez ensuite les résultats dans l’onglet Élèves.</p></div>
+  <style media="print">@page{size:A4 ${q.land?'landscape':'portrait'};margin:8mm}</style>
+  <div id="fiches" class="fpv fp ${q.land?'land':''}">${S2.out.map(h=>`<section class="fiche">${h}</section>`).join('')}</div>`;
 }
 
 const AFC={1:{m:['Gérer son effort, faire des choix pour réaliser la meilleure performance dans au moins deux familles athlétiques et/ou au moins de deux styles de nages','Planifier et réaliser une épreuve combinée'],r:['Aider ses camarades et assumer différents rôles sociaux'],a:['S’engager dans un programme de préparation individuel ou collectif','S’échauffer avant un effort']},
@@ -1084,7 +1142,8 @@ const A={
  hide:(x,b)=>{S.ui.hide=b.checked;refresh()},
  place:(x,b)=>{S.ui.place=b.checked;refresh()},
  sim:x=>{S.ui.sim=S.ui.sim===x?null:x;refresh()},
- dlFiches:()=>{const e=cur();if(!e)return;const ht=sheetsOf(e).out.map(h=>`<section class="fiche">${h}</section>`).join('');dl(fname('Fiches '+e.t.nom+' '+(e.titre||''))+'.html','<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiches d’observation</title><style>body{font-family:system-ui,Arial,sans-serif;background:#eee;margin:0;padding:10px}'+FCSS+'</style></head><body>'+ht+'</body></html>','text/html')},
+ fset:x=>{const i=x.indexOf('|'),k=x.slice(0,i);let v=x.slice(i+1);if(v==='true')v=true;else if(v==='false')v=false;S.ui.fq=S.ui.fq||{};S.ui.fq[k]=v;if(k==='k'){S.ui.fq.n='';S.ui.fq.t=''}refresh()},
+ dlFiches:()=>{const e=cur();if(!e)return;const q=fo(),ht=sheetsOf(e).out.map(h=>`<section class="fiche">${h}</section>`).join('');dl(fname('Fiche observation '+e.t.nom+' '+(e.titre||''))+'.html','<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche d’observation</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap"><style>@page{size:A4 '+(q.land?'landscape':'portrait')+';margin:8mm}body{margin:0;background:#fff}'+FCSS+'</style></head><body class="fp">'+ht+'</body></html>','text/html')},
  print:()=>{try{window.print()}catch(e){toast('Impression indisponible : utilisez le menu du navigateur.')}},
  theme:()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true),
  full:()=>{const el=document.documentElement;if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}if(soft){soft=false;fsUpdate();return}
