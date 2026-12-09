@@ -6,7 +6,13 @@
 <title>Gagner ou perdre avec la manière | EPS Mania</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
+<link rel="apple-touch-icon" href="icones/gpm-180.png">
+<link rel="manifest" href="gagner-perdre-maniere.webmanifest">
+<meta name="theme-color" content="#1F2328">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avec la manière">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{var t=localStorage.getItem("epsmania-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script>try{var de=document.documentElement;if(!(de.requestFullscreen||de.webkitRequestFullscreen))de.classList.add("nofs")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,6 +143,12 @@ details.fold[open]>summary{margin-bottom:12px}
 .fotg{display:flex;flex-wrap:wrap;gap:10px 26px}
 .fog .seg{flex-wrap:wrap}
 </style>
+<style id="a2hs-css">
+.a2hs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;width:min(520px,calc(100vw - 24px));background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.a2h{display:flex;align-items:center;gap:10px}.a2h img{border-radius:10px;flex:none}.a2h b{font:700 20px/1.15 "Barlow Condensed",Barlow,sans-serif;flex:1}
+.a2hs .x2{width:36px;height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);font-size:18px;flex:none}
+.a2hs ol{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.45}.a2hs li{margin:3px 0}
+</style>
 </head>
 <body>
 
@@ -163,7 +175,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 9 décembre 2026, 22 h 05 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 22 h 15 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -633,6 +645,32 @@ R.seance=()=>{if(isLib())S.set.man=libMan();hdr();const st=S.set,c=cls(),pres=c.
 
 
 
+
+
+/* ---------- proposition d'installation (une seule fois) ---------- */
+(function(){
+ const KEYI="gpm-install-v1";let bip=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e});
+ const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+ try{if(localStorage.getItem(KEYI)||standalone())return}catch(e){return}
+ const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+ const edge=/Edg\//.test(ua),firefox=/Firefox\/|FxiOS/.test(ua),chrome=/Chrome\//.test(ua)&&!edge,safari=/Safari\//.test(ua)&&!/Chrome|CriOS|FxiOS|EdgiOS|Edg\//.test(ua);
+ setTimeout(()=>{
+  if(document.getElementById("a2hs")||standalone())return;
+  let titre,steps=[],note="",canBtn=!!bip;
+  if(iOS){titre="Ajouter l’application à l’écran d’accueil";steps=["Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas ou en haut de l’écran.","Faites défiler et choisissez <b>« Sur l’écran d’accueil »</b>.","Touchez <b>« Ajouter »</b> : l’icône de la jauge apparaît avec vos autres applications."];note="Sur iPhone et iPad, l’application installée garde ses propres données : pour retrouver une classe déjà saisie ici, utilisez le bouton <b>Sauvegarde</b> (copier ici, puis restaurer dans l’application).";canBtn=false}
+  else if(android){titre="Installer l’application sur votre téléphone";steps=canBtn?["Touchez <b>« Installer »</b> ci-dessous, puis confirmez."]:["Ouvrez le menu du navigateur <b>⋮</b> (en haut à droite).",firefox?"Choisissez <b>« Installer »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.":"Choisissez <b>« Ajouter à l’écran d’accueil »</b> ou <b>« Installer l’application »</b>.","Confirmez : l’icône de la jauge apparaît sur l’écran d’accueil."]}
+  else if(firefox){return}
+  else{titre="Installer l’application sur votre ordinateur";
+   steps=canBtn?["Cliquez sur <b>« Installer »</b> ci-dessous, puis confirmez."]:safari?["Dans la barre des menus, ouvrez <b>Fichier</b>.","Choisissez <b>« Ajouter au Dock »</b>, puis <b>« Ajouter »</b>."]:edge?["Ouvrez le menu <b>…</b> (en haut à droite).","Choisissez <b>« Applications »</b>, puis <b>« Installer ce site en tant qu’application »</b>."]:chrome?["Cliquez sur l’icône d’installation à droite de la barre d’adresse (un écran avec une flèche).","À défaut : menu <b>⋮</b> › <b>« Caster, enregistrer et partager »</b> › <b>« Installer la page en tant qu’application »</b>."]:[];
+   if(!steps.length)return;note="L’application s’ouvre ensuite dans sa propre fenêtre, sans la barre du navigateur, comme un logiciel."}
+  try{localStorage.setItem(KEYI,"1")}catch(e){}
+  const d=document.createElement("div");d.id="a2hs";d.className="a2hs";d.setAttribute("role","dialog");d.setAttribute("aria-label",titre);
+  d.innerHTML=`<div class="a2h"><img src="icones/gpm-192.png" alt="" width="44" height="44"><b>${titre}</b><button class="x2" data-a2="x" aria-label="Fermer">×</button></div><p class="sm" style="margin:6px 0">${iOS||android?"Vous l’ouvrirez d’un geste, en plein écran, au bord du terrain.":"Vous l’ouvrirez comme un logiciel, depuis le Dock, la barre des tâches ou le menu Démarrer."}</p><ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol>${note?`<p class="sm mut" style="margin:6px 0 0">${note}</p>`:""}<div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px">${canBtn?`<button class="btn pri" data-a2="go">Installer</button>`:""}<button class="btn ${canBtn?"gh":"pri"}" data-a2="x">${canBtn?"Plus tard":"Compris"}</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener("click",async e=>{const t=e.target.closest("[data-a2]");if(!t)return;if(t.dataset.a2==="go"&&bip){try{bip.prompt();await bip.userChoice}catch(x){}bip=null}d.remove()});
+ },2500);
+})();
 
 /* ---------- match suivant ---------- */
 function nextMatch(){try{const m=PC.m();if(PC.kind==="tab"){const L=TB.ms,i=TB.cur,c=TB.cfg,ok=x=>!zr({T:c.T,mode:c.m},x).done;const j=L.findIndex((x,k)=>k>i&&ok(x));const j2=j>=0?j:L.findIndex((x,k)=>k!==i&&ok(x));return j2>=0?Object.assign({i:j2},L[j2]):null}

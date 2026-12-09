@@ -1,0 +1,17 @@
+{
+  "id": "/appli/gagner-perdre-maniere.html",
+  "name": "Gagner ou perdre avec la manière",
+  "short_name": "Avec la manière",
+  "description": "Outil de l'enseignant d'EPS : formes de pratique « gagner ou perdre avec la manière », arbitrage, fiches et suivi.",
+  "lang": "fr",
+  "start_url": "/appli/gagner-perdre-maniere.html",
+  "scope": "/appli/gagner-perdre-maniere.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {"src": "icones/gpm-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/gpm-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/gpm-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
