@@ -140,7 +140,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 9 décembre 2026, 21 h 15 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 21 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -610,6 +610,12 @@ R.seance=()=>{if(isLib())S.set.man=libMan();hdr();const st=S.set,c=cls(),pres=c.
 
 
 
+
+/* ---------- match suivant ---------- */
+function nextMatch(){try{const m=PC.m();if(PC.kind==="tab"){const L=TB.ms,i=TB.cur,c=TB.cfg,ok=x=>!zr({T:c.T,mode:c.m},x).done;const j=L.findIndex((x,k)=>k>i&&ok(x));const j2=j>=0?j:L.findIndex((x,k)=>k!==i&&ok(x));return j2>=0?Object.assign({i:j2},L[j2]):null}
+ const ses=cur();if(!ses)return null;let L=null;if(ses.org==="coach"){for(const r of ses.rounds){const ms=r.renc.flatMap(x=>x.matches);if(ms.includes(m)){L=ms;break}}}else{const g=(ses.groups||[]).find(g=>(g.matches||[]).includes(m));L=g?g.matches:null}
+ if(!L)return null;const i=L.indexOf(m),ok=x=>x!==m&&!zr(ses,x).done;return L.slice(i+1).find(ok)||L.find(ok)||null}catch(e){return null}}
+
 /* ---------- chrono par match ---------- */
 const mmss=n=>{n=Math.max(0,n);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
 function mtFor(m){const key=PC.kind==="tab"?"t"+TB.cur:m.id;if(!PS.mt||PS.mt.key!==key)PS.mt={key,left:(m.tl!=null?m.tl:PC.mc*60),run:false};return PS.mt}
@@ -684,7 +690,7 @@ function panelHTML(){
  return `<div class="sb"><div class="sbp"><span>${esc(PC.name(m[lk]))}</span><b>${sc(lk)}</b></div><span class="sbx">–</span><div class="sbp r"><b>${sc(rk)}</b><span>${esc(PC.name(m[rk]))}</span></div></div>
  <div class="mut" style="text-align:center">Match en ${T} points${PC.mc?" ou "+PC.mc+" min":""} · ${ctr}${PC.refs().length?" · arbitre : "+PC.refs().map(esc).join(", "):""}</div>${negBox}${PC.mc?mtHTML(m,res):""}
  ${S.set.pause&&T>=10&&mx>=8&&!PS.paused&&!res.done?`<div class="ban">Pause : un joueur a 8 points. Les deux joueurs viennent lire la fiche : où en sont-ils de la zone verte et de la zone rouge ? <button class="btn" data-act="ppause">Reprendre</button></div>`:""}
- ${res.done?`<div class="ban">Fin du match. ${esc(PC.name(m.a))} : ${esc(res.A.l)} (${res.A.p} pt${res.A.p>1?"s":""}). ${esc(PC.name(m.b))} : ${esc(res.B.l)} (${res.B.p} pt${res.B.p>1?"s":""}).</div>`:""}
+ ${res.done?`<div class="ban">Fin du match. ${esc(PC.name(m.a))} : ${esc(res.A.l)} (${res.A.p} pt${res.A.p>1?"s":""}). ${esc(PC.name(m.b))} : ${esc(res.B.l)} (${res.B.p} pt${res.B.p>1?"s":""}).${(()=>{const nx=nextMatch();return nx?`<div style="margin-top:8px"><button class="btn pri" data-act="pnext">Match suivant : ${esc(PC.name(nx.a))} contre ${esc(PC.name(nx.b))} →</button></div>`:`<div style="margin-top:6px;font-weight:600">Tous les matchs ${PC.kind==="tab"?"de cette tablette":"de la poule"} sont terminés.</div>`})()}</div>`:""}
  <p class="hint">${zone?"Touchez la zone où le volant est tombé : le point va au joueur d'en face."+(ot.length?" Si le point est aussi marqué avec un coup de la manière, touchez plutôt le bouton du coup.":""):(man.lib?"Touchez le bouton du joueur qui marque : un critère de la manière, ou « Autre point ».":"Touchez le bouton du joueur qui marque : un coup de la manière, ou « Autre point ».")}</p>
  ${zone?`<div class="${res.done?"locked":""}">${courtSVG({inter:true,left:"Camp de "+PC.name(m[lk]),right:"Camp de "+PC.name(m[rk])})}</div>`:""}${btns}
  <div class="pa"><button class="btn" data-act="pundo" ${PS.stack.length?"":"disabled"}>↶ Annuler le dernier point</button>${man.lib?"":`<button class="btn gh" data-act="pfs" data-k="${lk}" ${res.done?"disabled":""}>Faute de service de ${esc(PC.name(m[lk]))}</button><button class="btn gh" data-act="pfs" data-k="${rk}" ${res.done?"disabled":""}>Faute de service de ${esc(PC.name(m[rk]))}</button>`}<button class="btn gh" data-act="pflip">⇄ Changer de côté</button>${PC.kind==="live"?`<button class="btn gh" data-act="ptime" aria-pressed="${!!m.time}">${m.time?"Fin au temps ✓":"Fin au temps"}</button>`:""}</div>
@@ -842,6 +848,7 @@ function renderTabBar(){const el=document.getElementById("tabbar");if(!el)return
 function resCode(){const c=TB.cfg;const d={s:c.s,g:c.g};if(c.m==="ms"){d.ms=TB.grp.ms.map(m=>[m.a,m.b,m.ref.length?m.ref[0]:-1,m.w,m.how]);d.q=TB.grp.q}else d.r=TB.ms.map(m=>[m.ra.av,m.ra.ar,m.ra.c,m.ra.d,m.rb.av,m.rb.ar,m.rb.c,m.rb.d,m.time?1:0,m.Ga??m.G,m.Gb??m.G,m.ra.k||{},m.rb.k||{}]);return "GPM1R"+b64e(JSON.stringify(d))}
 let tabArm=false;
 Object.assign(A2,{
+ pnext(){const nx=nextMatch();if(!nx)return;if(PC.kind==="tab"){TB.cur=nx.i;PS={flip:PS.flip,stack:[],paused:false,pend:null,ms:null};saveTB();pRender();return}const ses=cur();PC=liveCtl(ses,nx);PS={flip:false,stack:[],paused:false,pend:null};pRender()},
  tabgo(e){TB.cur=+e.dataset.i;PS={flip:PS.flip,stack:[],paused:false,pend:null,ms:null};saveTB();pRender()},
  tabres(){const done=TB.cfg.m==="ms"?TB.grp.ms.length:TB.ms.filter(m=>zr({T:TB.cfg.T,mode:TB.cfg.m},m).done).length;showQR("Résultats de la tablette",resCode(),`${done} match${done>1?"s":""} terminé${done>1?"s":""}. Sur l'appareil de l'enseignant : Matchs, « Récupérer les résultats », puis visez ce QR. Vous pouvez le remontrer plus tard : il contient toujours tous les résultats.`)},
  tabquit(e){if(!tabArm){tabArm=true;e.textContent="Confirmer : quitter";setTimeout(()=>{tabArm=false;if(e.isConnected)e.textContent="Quitter"},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(x){}document.body.classList.remove("tabmode");PC=null;hdr();go(S.view)},
