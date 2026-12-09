@@ -63,6 +63,27 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .majtop{font-size:.8rem;color:var(--gris);margin-bottom:.9rem}
 .majtop a{color:inherit}
 .view{display:none}
+.acc-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.5rem;align-items:start;margin:.6rem 0 1.4rem}
+.acc-hero h1{font:700 clamp(2rem,4.4vw,3.2rem)/1.02 var(--display);margin:0 0 .7rem;text-wrap:balance}
+.acc-hero h1 span{color:var(--rouille-t)}
+.acc-lead{font-size:1.12rem;line-height:1.5;color:var(--noir);max-width:62ch;margin-bottom:1.1rem}
+.acc-acts{display:flex;gap:.6rem;flex-wrap:wrap}
+.acc-big{min-height:52px;padding:0 1.3rem;font-size:1.05rem;border-radius:12px}
+.acc-hint{font-size:.88rem;color:var(--gris);margin-top:.55rem}
+.acc-resume{margin-top:1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;background:var(--or-soft);border:1px solid var(--gris-clair);border-radius:12px;padding:.8rem 1rem}
+.acc-why{background:var(--dark);color:#F3F1EC;border-radius:16px;padding:1.2rem 1.3rem}
+.acc-why h2{font:700 1.45rem/1.1 var(--display);color:#fff;margin-bottom:.7rem}
+.acc-why ul{list-style:none;display:grid;gap:.8rem}
+.acc-why li{border-left:0;padding:0}
+.acc-why b{display:block;font:700 1.12rem/1.2 var(--display);color:#D9A21B}
+.acc-why span{font-size:.95rem;color:#D8D3CA}
+.acc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.acc-steps .card{margin:0}
+.acc-steps h3{font:700 1.2rem/1.15 var(--display);margin:.35rem 0 .35rem}
+.acc-steps p{font-size:.95rem;color:var(--gris)}
+.acc-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rouille);color:#fff;font:700 1.05rem var(--display)}
+@media(max-width:900px){.acc-hero{grid-template-columns:1fr}.acc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.acc-steps{grid-template-columns:1fr}.acc-big{width:100%}}
 .view.active{display:block}
 .immersif .majtop{display:none}
 .immersif main{padding-top:.7rem}
@@ -352,9 +373,10 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 
 <header class="top">
   <div class="hw">
-    <div class="brand"><span class="emo" id="logo-emo" aria-hidden="true">🏓</span><span><b>Partenaire <span>en Or</span></b><span class="auth">Une proposition de Christophe Honthaas</span><small id="logo-sub">Défis · Tennis de table · EPS Mania</small></span></div>
+    <div class="brand" data-go="accueil" role="button" tabindex="0" aria-label="Accueil du Partenaire en Or"><span class="emo" id="logo-emo" aria-hidden="true">🏓</span><span><b>Partenaire <span>en Or</span></b><span class="auth">Une proposition de Christophe Honthaas</span><small id="logo-sub">Défis · Tennis de table · EPS Mania</small></span></div>
     <nav class="navt" role="tablist" aria-label="Rubriques">
-      <button class="nav-tab" role="tab" data-view="config" aria-selected="true"><span class="ic" aria-hidden="true">⚙</span><span class="lbl">Configuration</span></button>
+      <button class="nav-tab" role="tab" data-view="accueil" aria-selected="true"><span class="ic" aria-hidden="true">🏠</span><span class="lbl">Accueil</span></button>
+      <button class="nav-tab" role="tab" data-view="config" aria-selected="false"><span class="ic" aria-hidden="true">⚙</span><span class="lbl">Configuration</span></button>
       <button class="nav-tab" role="tab" data-view="saisie" aria-selected="false"><span class="ic" aria-hidden="true">✏</span><span class="lbl">Saisie</span></button>
       <button class="nav-tab" role="tab" data-view="synthese" aria-selected="false"><span class="ic" aria-hidden="true">📊</span><span class="lbl">Synthèse</span></button>
       <button class="nav-tab" role="tab" data-view="export" aria-selected="false"><span class="ic" aria-hidden="true">⬇</span><span class="lbl">Export</span></button>
@@ -367,10 +389,40 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 9 décembre 2026, 19 h 20 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 9 décembre 2026, 19 h 35 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+
+<!-- ============ ACCUEIL ============ -->
+<div id="view-accueil" class="view active">
+  <section class="acc-hero">
+    <div>
+      <h1>Réussir des défis avec <span>chaque partenaire</span></h1>
+      <p class="acc-lead">Chaque élève relève des défis par niveaux avec des partenaires successifs. La réussite compte pour les deux joueurs : on gagne en aidant l’autre à réussir. Après une réussite ou trois échecs, on change de partenaire, si bien que chacun joue avec tous.</p>
+      <div class="acc-acts">
+        <button class="btn btn-orange acc-big" id="acc-demo" type="button">▶ Essayer avec l’exemple (15 élèves)</button>
+        <button class="btn btn-ghost acc-big" data-go="config" type="button">Préparer ma séance</button>
+      </div>
+      <p class="acc-hint">L’exemple ouvre directement le tableau de saisie : touchez un niveau réussi, puis le partenaire.</p>
+      <div class="acc-resume" id="acc-resume" hidden></div>
+    </div>
+    <div class="acc-why">
+      <h2>Ce que les défis changent</h2>
+      <ul>
+        <li><b>Coopération assidue</b><span>Personne n’attend : chacun cherche le partenaire suivant.</span></li>
+        <li><b>Coopération équitable</b><span>Chacun joue avec tous, les plus habiles aussi.</span></li>
+        <li><b>Coopérer pour s’opposer</b><span>Les échanges réussis construisent les coups du match.</span></li>
+      </ul>
+    </div>
+  </section>
+  <div class="acc-steps">
+    <div class="card"><b class="acc-n">1</b><h3>Votre classe</h3><p>Importez un fichier CSV (Pronote, ENT, tableur), collez une liste ou partez de l’exemple fictif.</p></div>
+    <div class="card"><b class="acc-n">2</b><h3>Activité et niveaux</h3><p>Badminton, tennis de table ou toute autre activité : nommez vos niveaux de défi, leurs points et leur critère de réussite.</p></div>
+    <div class="card"><b class="acc-n">3</b><h3>Au bord du terrain</h3><p>Touchez le niveau réussi, puis le partenaire : les deux joueurs sont notés en une saisie, les partenaires déjà rencontrés disparaissent.</p></div>
+    <div class="card"><b class="acc-n">4</b><h3>En fin de séance</h3><p>Classement, répartition des niveaux, partenaires différents par élève, export CSV ou PDF.</p></div>
+  </div>
+</div>
 
 <!-- ============ CONFIGURATION ============ -->
-<div id="view-config" class="view active">
+<div id="view-config" class="view">
   <div class="config-grid">
 
     <div>
@@ -739,6 +791,7 @@ document.addEventListener("webkitfullscreenchange", fsUpdate);
 function showView(id) {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
   document.querySelectorAll(".nav-tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === id ? "true" : "false"));
+  if (id === "accueil") renderAccueil();
   if (id === "saisie") renderSaisie();
   if (id === "synthese") renderSynthese();
   if (id === "export") renderExportPreview();
@@ -748,6 +801,24 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-view],[data-go]");
   if (t) showView(t.dataset.view || t.dataset.go);
 });
+
+
+/* ================= ACCUEIL ================= */
+function renderAccueil() {
+  const box = $("#acc-resume");
+  if (!state.eleves.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<span>Séance en cours sur cet appareil : <b>${plural(state.eleves.length, "élève")}</b>${state.classe ? " · " + esc(state.classe) : ""}${hasResults() ? " · résultats déjà saisis" : ""}</span><button class="btn btn-noir btn-sm" type="button" data-go="${hasResults() ? "saisie" : "config"}">${hasResults() ? "Reprendre la saisie" : "Reprendre la préparation"}</button>`;
+}
+$("#acc-demo").addEventListener("click", () => {
+  if (state.eleves.length && !confirm("Remplacer la séance en cours par l’exemple fictif de 15 élèves ?")) return;
+  state.eleves = ["Alice", "Baptiste", "Camille", "David", "Emma", "Florian", "Gaëlle", "Hugo", "Inès", "Jules", "Karim", "Léa", "Mathieu", "Nina", "Oscar"];
+  state.scores = {}; state.partners = {}; state.raw = {}; state.grp = {}; state.ident = {};
+  state.classe = state.classe || "Classe exemple"; state.nbDefis = 14;
+  fitScores(); save(); fillConfig(); renderEleveList();
+  showView("saisie"); toast("Exemple chargé : touchez un niveau réussi, puis le partenaire");
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('.brand[data-go]')) { e.preventDefault(); showView("accueil"); } });
 
 /* ================= ACTIVITÉ ET NIVEAUX ================= */
 function applySport() {
@@ -970,7 +1041,7 @@ $("#btn-start").addEventListener("click", () => {
 $("#btn-reset").addEventListener("click", () => {
   if (!confirm("Réinitialiser toutes les données (élèves, activité, niveaux, séance et résultats) ?")) return;
   state = freshState();
-  save(); fillConfig(); renderEleveList(); closeImport(); showView("config"); toast("Données réinitialisées");
+  save(); fillConfig(); renderEleveList(); closeImport(); showView("accueil"); toast("Données réinitialisées");
 });
 
 /* ================= IMPORT CSV ================= */
@@ -1654,7 +1725,8 @@ function toast(msg, err) {
 /* ================= DÉMARRAGE ================= */
 load(); applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
 fillConfig(); renderEleveList(); fsUpdate();
-if (state.eleves.length && hasResults()) toast("Séance précédente retrouvée sur cet appareil");
+if (state.eleves.length && hasResults()) { showView("saisie"); toast("Séance précédente retrouvée : reprise de la saisie"); }
+else showView("accueil");
 </script>
 </body>
 </html>
