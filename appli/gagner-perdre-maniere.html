@@ -114,6 +114,17 @@ details.fold[open]>summary{margin-bottom:12px}
 #ovb .mchr b{font-size:clamp(30px,5vh,44px)}
 #ovb .mchr{margin:4px 0 2px}
 </style>
+<style id="pag-css">
+.pag .pflip{background:color-mix(in srgb,var(--bl) 13%,var(--sf));color:color-mix(in srgb,var(--bl) 80%,var(--ink));border:1.5px solid color-mix(in srgb,var(--bl) 35%,var(--sf))}
+.pag .ptime{background:color-mix(in srgb,var(--go) 18%,var(--sf));color:color-mix(in srgb,var(--go) 45%,var(--ink));border:1.5px solid color-mix(in srgb,var(--go) 45%,var(--sf))}
+.pag .ptime[aria-pressed=true]{background:color-mix(in srgb,var(--go) 40%,var(--sf))}
+@media(max-width:700px){
+#ovb .pag,#tabpanel .pag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pag .btn{width:100%;min-height:44px!important;padding:4px 8px!important;font-size:14px!important;line-height:1.15;white-space:normal}
+.pag .pundo{grid-column:1/-1}
+.pag.notime .pflip{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -140,7 +151,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 9 décembre 2026, 21 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 21 h 40 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -693,7 +704,7 @@ function panelHTML(){
  ${res.done?`<div class="ban">Fin du match. ${esc(PC.name(m.a))} : ${esc(res.A.l)} (${res.A.p} pt${res.A.p>1?"s":""}). ${esc(PC.name(m.b))} : ${esc(res.B.l)} (${res.B.p} pt${res.B.p>1?"s":""}).${(()=>{const nx=nextMatch();return nx?`<div style="margin-top:8px"><button class="btn pri" data-act="pnext">Match suivant : ${esc(PC.name(nx.a))} contre ${esc(PC.name(nx.b))} →</button></div>`:`<div style="margin-top:6px;font-weight:600">Tous les matchs ${PC.kind==="tab"?"de cette tablette":"de la poule"} sont terminés.</div>`})()}</div>`:""}
  <p class="hint">${zone?"Touchez la zone où le volant est tombé : le point va au joueur d'en face."+(ot.length?" Si le point est aussi marqué avec un coup de la manière, touchez plutôt le bouton du coup.":""):(man.lib?"Touchez le bouton du joueur qui marque : un critère de la manière, ou « Autre point ».":"Touchez le bouton du joueur qui marque : un coup de la manière, ou « Autre point ».")}</p>
  ${zone?`<div class="${res.done?"locked":""}">${courtSVG({inter:true,left:"Camp de "+PC.name(m[lk]),right:"Camp de "+PC.name(m[rk])})}</div>`:""}${btns}
- <div class="pa"><button class="btn" data-act="pundo" ${PS.stack.length?"":"disabled"}>↶ Annuler le dernier point</button>${man.lib?"":`<button class="btn gh" data-act="pfs" data-k="${lk}" ${res.done?"disabled":""}>Faute de service de ${esc(PC.name(m[lk]))}</button><button class="btn gh" data-act="pfs" data-k="${rk}" ${res.done?"disabled":""}>Faute de service de ${esc(PC.name(m[rk]))}</button>`}<button class="btn gh" data-act="pflip">⇄ Changer de côté</button>${PC.kind==="live"?`<button class="btn gh" data-act="ptime" aria-pressed="${!!m.time}">${m.time?"Fin au temps ✓":"Fin au temps"}</button>`:""}</div>
+ <div class="pa pag${man.lib?" nofs":""}${PC.kind==="live"?"":" notime"}"><button class="btn pundo" data-act="pundo" ${PS.stack.length?"":"disabled"}>↶ Annuler le dernier point</button>${man.lib?"":`<button class="btn gh pfs" data-act="pfs" data-k="${lk}" ${res.done?"disabled":""}>Faute de service de ${esc(PC.name(m[lk]))}</button><button class="btn gh pfs" data-act="pfs" data-k="${rk}" ${res.done?"disabled":""}>Faute de service de ${esc(PC.name(m[rk]))}</button>`}<button class="btn pflip" data-act="pflip">⇄ Changer de côté</button>${PC.kind==="live"?`<button class="btn ptime" data-act="ptime" aria-pressed="${!!m.time}">${m.time?"Fin au temps ✓":"Fin au temps"}</button>`:""}</div>
  <div class="kr">${kr(lk)}${kr(rk)}</div>`}
 function msPanelHTML(){const g=PC.grp(),T=5,a=g.q[0],b=g.q[1],man=PC.man,zone=hasZ(man),ot=oth(man);if(b==null)return `<p class="mut">Il faut au moins deux joueurs.</p>`;
  const st=PS.ms||(PS.ms={s:{a:0,b:0},t:{a:0,b:0},w:null,how:null});st.k=st.k||{};const lk=PS.flip?"b":"a",rk=PS.flip?"a":"b",id={a,b};
