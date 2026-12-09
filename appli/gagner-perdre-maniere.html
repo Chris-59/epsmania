@@ -28,6 +28,34 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .mut{color:var(--mu)}.sm{font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="hdr-harmo">
+/* En-tête harmonisé avec Étoiles EPS : bandeau anthracite fin, filet rouille, menu souligné or */
+.top{background:#1F2328;color:#F3F1EC;border-bottom:4px solid #B4532A;position:sticky;top:0;z-index:20;box-shadow:none;font-family:Barlow,system-ui,sans-serif}
+.top .hw{max-width:1280px;margin:0 auto;padding:6px max(3.5vw,14px);display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-height:0}
+.top .brand{order:0;margin-right:10px;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:0;text-align:left;font:inherit;line-height:1.2}
+.top .brand>svg{width:40px;height:40px;flex:none}
+.top .brand .emo{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:28px;line-height:1}
+.top .brand b,.top .brand h1{font:700 26px/1 'Barlow Condensed',Barlow,'Arial Narrow',sans-serif;font-stretch:normal;display:block;margin:0;color:#fff;letter-spacing:0}
+.top .brand b span,.top .brand h1 span{color:#D9A21B}
+.top .brand .auth{display:block;margin:1px 0 0;font-size:14px;font-weight:700;color:#D9A21B;letter-spacing:.02em;line-height:1.2;font-family:Barlow,system-ui,sans-serif}
+.top .brand small{display:none}
+.top .navt{order:1;margin:0 auto 0 0;display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0}
+.top .navt::-webkit-scrollbar{display:none}
+.top .navt button{flex:none;display:inline-flex;align-items:center;background:none;border:0;border-radius:0;color:#C9C5BD;padding:0 13px;min-height:44px;font:600 16px/1 Barlow,system-ui,sans-serif;font-stretch:normal;cursor:pointer;box-shadow:inset 0 -3px 0 transparent;transition:none}
+.top .navt button:hover{color:#fff;background:none}
+.top .navt button.on,.top .navt button[aria-current=true],.top .navt button[aria-selected=true]{color:#fff;background:none;box-shadow:inset 0 -3px 0 #D9A21B}
+.top .navt .ic{display:none}
+.top .hsel{order:2;display:flex;gap:8px;align-items:center;font-size:14px;color:#C9C5BD;width:auto}
+.top .hsel label{color:#C9C5BD;font-size:14px}
+.top .hsel select{background:#2C3137;border:1px solid #4A5058;border-radius:10px;padding:8px 10px;min-height:44px;max-width:220px;color:#F3F1EC;width:auto}
+.top .tools{order:3;display:flex;gap:8px}
+.top .tool{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #4A5058;background:#2C3137;color:#F3F1EC;display:grid;place-items:center;cursor:pointer;font-size:18px;line-height:1;padding:0}
+.top .tool:hover{background:#3A4047}
+.top .tool[aria-pressed=true]{background:#D9A21B;color:#2B1F00;border-color:#D9A21B}
+@media(max-width:1260px) and (min-width:99999px){.top .navt button{padding:0 8px;font-size:15px}.top .hsel label{display:none}.top .hsel select{max-width:190px}.top .tools{gap:6px}.top .tool{min-width:40px}.top .brand .auth{font-size:13px}}
+@media(min-width:0px){.top .navt{order:4;flex:1 0 100%;margin:0}.top .brand{margin-right:auto}}
+@media(max-width:700px){.top .brand{flex:1 0 100%}.top .brand b,.top .brand h1{font-size:24px}.top .brand>svg,.top .brand .emo{width:36px;height:36px}.top .hsel{flex:1 1 0}.top .hsel label{display:none}.top .hsel select{flex:1;max-width:none;width:100%}.top .tool.fsb{display:none}.top .hw:not(:has(.hsel)) .brand{flex:1 1 0}}
+</style>
 </head>
 <body>
 
@@ -48,18 +76,13 @@ nav.tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behav
 nav.tabs button{flex:none;background:none;border:0;color:#c9c5bd;padding:12px 14px;font-weight:600;border-bottom:4px solid transparent;font-size:16px}
 nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
 </style>
-<header>
- <div class="wrap hd">
-  <div class="logo">
-   <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="30" rx="4" fill="#f3f1ec"/><rect x="3" y="9" width="42" height="10" rx="3" fill="#2f8a52"/><rect x="3" y="29" width="42" height="10" rx="3" fill="#2f8a52"/><rect x="3" y="19" width="42" height="10" fill="#c0392b" opacity=".85"/><path d="M24 9v30" stroke="#1f2328" stroke-width="2"/><circle cx="34" cy="14" r="3" fill="#d9a21b"/></svg>
-   <div><h1>Gagner ou perdre avec la manière</h1><p class="auth">Une proposition de Christophe Honthaas</p><small>Badminton · formes de pratique de N. Mascret · outil enseignant</small></div>
-  </div>
-  <div class="hsel"><label for="clsSel" class="sm" style="color:#c9c5bd">Classe</label><select id="clsSel"></select>
-   <button class="ib" data-act="tabenter" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette" style="width:auto;padding:0 12px;font-weight:700">Mode tablette</button><button class="ib fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button></div>
- </div>
- <nav class="wrap tabs" id="tabs"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button><button data-v="tuto">Tutoriel vidéo</button></nav>
-</header>
-<p class="wrap majtop">Mise à jour : 7 décembre 2026, 9 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<header class="top"><div class="hw">
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="30" rx="4" fill="#f3f1ec"/><rect x="3" y="9" width="42" height="10" rx="3" fill="#2f8a52"/><rect x="3" y="29" width="42" height="10" rx="3" fill="#2f8a52"/><rect x="3" y="19" width="42" height="10" fill="#c0392b" opacity=".85"/><path d="M24 9v30" stroke="#1f2328" stroke-width="2"/><circle cx="34" cy="14" r="3" fill="#d9a21b"/></svg><span><h1>Gagner ou perdre <span>avec la manière</span></h1><span class="auth">Une proposition de Christophe Honthaas</span><small>Badminton · formes de pratique de N. Mascret · outil enseignant</small></span></div>
+ <nav class="navt tabs" id="tabs" aria-label="Rubriques"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button><button data-v="tuto">Tutoriel vidéo</button></nav>
+ <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
+ <div class="tools"><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div></header>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 19 h 05 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
