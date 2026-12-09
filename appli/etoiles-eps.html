@@ -79,7 +79,7 @@ textarea{min-height:120px;resize:vertical}
   <div class="tools"><button class="tool" data-a="tabenter" type="button" aria-label="Mode tablette : cet appareil devient la tablette d’un observateur" title="Mode tablette (observateur)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 8 décembre 2026, 23 h 50 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 9 décembre 2026, 18 h 45 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -419,6 +419,14 @@ M({id:'savate',nom:'Savate boxe française',ca:4,
  pm:['Touche bonifiée (toucher sans être touché, ou esquiver puis toucher)'],
  aide:['2 assauts par tireur, de 3 reprises de 1 min 30 (1 min de repos)','Bonus : 10 touches bonifiées (seuil adaptable) ; les touches bonifiées comptent double dans la reprise choisie avant l’assaut','La ressource écrit « Insuffisant : 2 gants » ; 3 gants est rattaché ici à l’insuffisant'],
  roles:[R('Arbitre / juge / partenaire',[[0,1],[1.5,3],[3.5,4],[4.5,6]],['Subit','Cadre','Maîtrise','Dirige'])]}),
+M({id:'rafale',nom:'Savate boxe française : la rafale de deux (FPS, collège)',ca:4,
+ v:{nom:'Touches valables sur le tournoi',u:'touches',niv:rng([['Plus de 20 touches',21,999],['15 à 20 touches',15,21],['10 à 14 touches',10,15],['Moins de 10 touches',0,10]])},
+ h:{nom:'% de touches valables',gt:'Part de touches valables',lab:'Part de touches valables (%) : valables ÷ (valables + pénalités) × 100',mode:'nombre',cols:cols([0,60,75,90],['0 à 59','60 à 74','75 à 89','90 à 100'])},
+ g:[[6.5,9.5,12,14],[5,7.5,10,12],[3.5,5.5,7.5,9.5],[1.5,3,4.5,6]],
+ place:'Groupes de 4 formés d’abord par gabarit (l’allonge déséquilibre l’assaut), puis ajustés par niveau : 2 tireurs, 1 arbitre, 1 juge, en rotation imposée.',
+ pm:['Touche valable : bras tendu, sur cible autorisée, sans riposte qui l’annule'],
+ aide:['Tournoi de 3 ou 4 assauts de 2 rounds de 2 minutes, sur un ring de 3 m × 3 m','Rafale de deux touches au plus : l’arbitre sépare, chaque tireur retrouve sa distance d’attaque','Touche valable (+1) : bras tendu, sur cible autorisée (poing : épaule, front, ventre ; pied : cuisse, épaule), sans riposte qui l’annule. Touche hors règle : pénalité (−2)','Part de touches valables = valables ÷ (valables + pénalités) × 100','Repères de la FPS : très bonne maîtrise au-delà de 20 touches valables et 90 % ; maîtrise insuffisante en dessous de 10 touches. Paliers intermédiaires et notes de la grille : proposition à calibrer'],
+ roles:[R('Arbitre (fiche de l’inspecteur, 6 critères)',[[0,2],3,4,[5,6]],['0 à 2 critères validés','3 critères validés','4 critères validés','5 ou 6 critères validés'])]}),
 M({id:'step',nom:'Step (fréquence cardiaque cible)',ca:5,lyc:true,
  v:{nom:'Séries à la FC cible',niv:lab(['FC cible atteinte 4 séries sur 4','3 séries sur 4','2 séries sur 4','1 série sur 4'])},
  h:{nom:'Steps',mode:'items',items:[{l:'Continuité',min:1,max:4},{l:'Rythme',min:1,max:4},{l:'Modification, complexification',min:1,max:4},{l:'Qualité d’exécution (tonicité, amplitude, sécurité)',min:1,max:4}],cols:cols([0,5,9,13],['moins de 5','5 à 8','9 à 12','13 à 16'])},
@@ -519,6 +527,13 @@ savate:{but:'Gagner des assauts par un projet tactique : toucher sans être touc
  ['Jugement et bonus',['Les juges comptent les touches valides de leur tireur et les touches bonifiées (toucher sans être touché ; ne pas être touché puis toucher). L’arbitre dirige l’assaut et, après chaque reprise, fait le bilan pour désigner le vainqueur et l’atteinte du bonus.','Avant l’assaut, les tireurs choisissent la reprise (1 ou 2) pendant laquelle les touches bonifiées comptent double.','Bonus : 10 touches (seuil indicatif, à adapter à la classe), qui traduisent la compétence à toucher (attaque ou contre-attaque) puis à se remettre à distance.','Égalité à la fin d’une reprise : l’arbitre désigne le vainqueur, le tireur le plus « propre ».']],
  ['Gants gagnés par assaut',['Victoire avec bonus = 5 gants ; sans bonus = 4. Défaite avec bonus = 3 ; sans bonus mais avec au moins 6 touches bonifiées = 2 ; sans bonus = 1.','Colonne : gants cumulés sur les 2 assauts (2 ou 3 ; 4 à 5 ; 6 à 8 ; 9 à 10). Ligne : poule 1 à 6.']],
  ['Rôles (6 points)',['Arbitre, juge, partenaire (6 points) : subit (0 à 1) ; cadre (1,5 à 3) ; maîtrise, différencie touches valides et non valides, double scoring (3,5 à 4) ; dirige, jugement fin même quand les deux tireurs sont très proches, dynamise le travail collaboratif (4,5 à 6).']]]},
+rafale:{src:'Mode d’emploi de l’épreuve, d’après la FPS « La rafale de deux » de Jordan Chantalou (Cahier CEDREPS n°16), proposée pour une première séquence de savate boxe française en cycle 4. Les paliers intermédiaires et les notes de la grille sont une proposition d’EPS Mania, réglable dans l’onglet « Réglages de l’APSA ».',but:'Se placer à sa bonne distance d’attaque pour toucher dans les règles un adversaire, en direct ou en fouetté, sur des cibles limitées, sans subir de riposte. Action-clé : trouver sa distance, différente selon l’arme et le gabarit. Intention : toucher sans être touché.',s:[
+ ['Organisation',['Ring de 3 m × 3 m. Groupes de 4 formés d’abord par gabarit, puis ajustés par niveau : 2 tireurs, 1 arbitre, 1 juge. Chaque élève passe par tous les rôles, en rotation imposée.','Assaut de 2 rounds de 2 minutes, libre, sans initiative alternée : le tireur est en permanence en attaque et en défense.','Deux armes seulement, le direct et le fouetté. Cibles autorisées : au poing, épaule, front, ventre ; au pied, cuisse, épaule (selon la souplesse de l’élève).']],
+ ['La rafale de deux',['Deux touches au plus, puis l’arbitre arrête l’échange : chaque tireur se déplace pour retrouver sa bonne distance d’attaque.','Limiter à deux touches évite la « boxe mitraillette », rend l’arbitrage possible pour un collégien et préserve la liaison pied-poing propre à la savate.']],
+ ['Le score d’assaut',['Touche valable = + 1 : bras tendu, sur cible autorisée, sans riposte qui l’annule (une touche reçue juste après la sienne annule son point).','Touche hors règle (bras non tendu, hors cible) = pénalité de − 2 : la qualité de la touche prime sur la quantité.','Le juge tient la fiche d’assaut ; l’arbitre annonce touches valables et pénalités à chaque rafale.']],
+ ['Lire la note (tableau à double entrée)',['Ligne : touches valables sur l’ensemble du tournoi (3 ou 4 assauts). Colonne : part de touches valables dans le total des touches portées, pénalités comprises.','Repères de la FPS : très bonne maîtrise = plus de 20 touches valables et 90 % de touches valables ; maîtrise insuffisante = moins de 10 touches valables.','Exemple : 18 touches valables et 2 pénalités = 18 ÷ 20 = 90 % → ligne « 15 à 20 touches », colonne « Très bon » (90 % et plus).']],
+ ['Arbitre et inspecteur (6 points)',['Un cinquième rôle, l’inspecteur, prend la place du juge à plusieurs moments de la séquence et évalue l’arbitre sur 6 critères : faire respecter le salut au début et à la fin de l’assaut ; se placer en triangle entre les tireurs ; intervenir sur chaque rafale de deux ; annoncer touche valable ou pénalité et recentrer en cas de sortie ; reconnaître les touches valables et les pénalités ; appliquer la règle de la riposte qui annule.','Points de rôle = nombre de critères validés par l’inspecteur et par l’enseignant. Très bonne maîtrise : 5 critères sur 6. L’enseignant veille à l’impartialité et tranche les litiges.']],
+ ['Les petites boucles de la FPS',['Petite boucle 1, de la coopération à l’opposition : le « permis de boxer », combat scénarisé sans pression (directs, fouettés, parades, ripostes).','Petite boucle 2, le cercle de la survie : apprendre à ne pas être touché (esquive partielle, parade).','Petite boucle 3, « Pied ou poing » : la rafale de deux bonifiée, deux armes sur deux cibles, la première touche déplaçant la garde.']]]},
 step:{but:'Atteindre une fréquence cardiaque cible individualisée en réalisant un enchaînement de blocs modifiés sur un tempo imposé, puis analyser les effets sur soi. Cette fiche suit la proposition 2 de la ressource.',s:[
  ['Organisation (proposition 2)',['L’élève choisit une forme de pratique, low step ou body step, et participe à l’élaboration d’un enchaînement de 2 blocs imposés (1 bloc = 4 × 8 temps) et 1 bloc créé. Les 3 blocs sont réalisés en boucle, par groupes de 4, sur un tempo imposé (BPM) et des durées d’effort définies.','Les 2 blocs imposés doivent être modifiés avec des paramètres biomécaniques (ajout de bras simples, d’impulsions, pas au sol, changement de structure, changement d’orientation) et bioénergétiques (lests, step surélevé, puisque le tempo et les temps d’effort sont imposés). Le choix est libre ; certains paramètres sont à privilégier selon la forme de pratique.']],
  ['Les deux formes de pratique',['Low step : endurance fondamentale, effort long de faible intensité, 4 × 4 min de travail (22 min au total avec 2 min de récupération), 135 à 140 BPM, intensité cible entre 50 % et 65 %.','Body step : puissance aérobie, effort court de forte intensité, 6 × 2 min (récupération 2 min), 140 à 145 BPM, intensité supérieure à 85 %.']],
@@ -593,7 +608,7 @@ function tProtocole(e){
   const t=e.t,P=protoOf(t),aucun=!P;
   const but=P?P.but:'APSA ajoutée ou modifiée par vos soins : le protocole est à rédiger par l’équipe EPS. Les repères affichés aux élèves se règlent dans les Réglages de l’APSA.';
   const secs=P?P.s:[];
-  return `<p class="lead">Mode d’emploi complet de l’épreuve, d’après la ressource de l’académie de Dijon (travaux de Nancy-Metz). ${aucun?'':'Les valeurs de chaque section reprennent la ressource ; ce qui est réglable dans l’appli l’est dans l’onglet « Réglages de l’APSA ».'}</p>
+  return `<p class="lead">${P&&P.src?esc(P.src):'Mode d’emploi complet de l’épreuve, d’après la ressource de l’académie de Dijon (travaux de Nancy-Metz). '+(aucun?'':'Les valeurs de chaque section reprennent la ressource ; ce qui est réglable dans l’appli l’est dans l’onglet « Réglages de l’APSA ».')}</p>
   <div class="bar"><button class="btn" data-a="print">Imprimer ou PDF</button></div>
   <div class="cards"><div class="card wide"><h3>Ce que l’élève doit réussir</h3><p>${esc(but)}</p></div>
   ${secs.map(([ti,l])=>`<div class="card"><h3>${esc(ti)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
@@ -611,12 +626,13 @@ function fkinds(t){
   if(id==='danse')return [['groupe','Fiche du groupe (coups de chapeau, claps, 14 étoiles)'],R];
   if(id==='acro')return [['gym','Fiche du gymnaste (figures et liaisons)'],['collectif','Fiche collective (étoiles de composition)'],R];
   if(id==='savate')return [['assaut','Fiche d’assaut (arbitre, juges)'],R];
+  if(id==='rafale')return [['rafale','Fiche d’assaut du juge (rafale de deux)'],['inspecteur','Fiche de l’inspecteur (arbitrage, 6 critères)'],R];
   if(m==='matchs')return [['match',id==='bad'?'Feuille de score et de points manière (1 à 11)':'Feuille de score et de points manière'],R];
   if(id==='step'||id==='step1')return [['perf','Fiche de l’élève (FC cible, séries, steps)'],['carnet','Carnet d’entraînement'],R];
   if(id==='muscu')return [['perf','Fiche de réalisation (30 poids, 10 haltères)'],['carnet','Cahier d’entraînement'],R];
   return [['perf','Fiche de performance'],R];
 }
-const GROUPK=['groupe','collectif','match','assaut'];
+const GROUPK=['groupe','collectif','match','assaut','rafale'];
 const isGrp=(t,k)=>GROUPK.includes(k)&&!(k==='match'&&t.id==='bad');
 function fHead(e,t,titre,who,extra){
   const c=cls(e.classeId),f=CUR,exs=extra?`<span>${extra.replace(/^ · /,'')}</span>`:'';
@@ -752,6 +768,23 @@ function fAssaut(e,t){
   <table><tbody><tr><th>Total touches bonifiées</th><td>Rouge ${ln(3)}</td><td>Bleu ${ln(3)}</td></tr><tr><th>Bonus atteint (${esc(seuilTxt(t))}, ${fmt(s)} touches)</th><td>${bx()}oui ${bx()}non</td><td>${bx()}oui ${bx()}non</td></tr><tr><th>Vainqueur de l’assaut</th><td>${bx()}</td><td>${bx()}</td></tr><tr><th>Gants gagnés</th><td>${ln(3)}</td><td>${ln(3)}</td></tr></tbody></table>
   ${conv(t)}<p class="mute">Égalité d’une reprise : l’arbitre désigne le tireur le plus « propre ».</p>`;
 }
+function fRafale(e,t){
+  const nm=()=>ln(10);
+  return fHead(e,t,'Fiche d’assaut du juge',false)+
+  `<div class="box">Tireur A : ${nm(0)} · Tireur B : ${nm(1)} · Assaut ${bx()}1 ${bx()}2 ${bx()}3 ${bx()}4<br>Arbitre : ${nm(2)} · Juge : ${nm(3)} · Inspecteur (si présent) : ${ln(8)}</div>
+  <p class="mute">2 rounds de 2 minutes, ring de 3 m × 3 m. Rafale de deux touches au plus, puis l’arbitre sépare. Touche valable (+ 1) : bras tendu, sur cible autorisée (poing : épaule, front, ventre ; pied : cuisse, épaule), sans riposte qui l’annule. Touche hors règle : pénalité (− 2). ${markTxt()}</p>
+  ${procRows(2,i=>`<h3>Round ${i}</h3><table><thead>${th(['Tireur','Touches valables (+ 1)','Pénalités (− 2)'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td>${cn(15,0)}</td><td>${cn(6,0)}</td></tr>`).join('')}</tbody></table>`)}
+  <h3>Bilan de l’assaut</h3>
+  <table><thead>${th(['Tireur','Touches valables','Pénalités','Score d’assaut (valables − 2 × pénalités)','Touches portées (valables + pénalités)','% de touches valables'])}</thead><tbody>${['A','B'].map(q=>`<tr><td class="c big"><b>${q}</b></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>
+  <p class="mute">Report dans l’appli : touches valables additionnées sur les 3 ou 4 assauts du tournoi (ligne de la grille) ; part de touches valables = total des valables ÷ (valables + pénalités) × 100 (colonne).</p>`;
+}
+function fInspecteur(e,t,who){
+  const C=['Fait respecter le salut au début et à la fin de l’assaut','Se place en triangle entre les deux tireurs','Intervient sur chaque rafale de deux','Annonce touche valable ou pénalité, recentre en cas de sortie','Reconnaît les touches valables et les pénalités','Applique la règle de la riposte qui annule la touche'];
+  return fHead(e,t,'Fiche de l’inspecteur',who,' · Inspecteur : '+ln(10))+
+  `<p class="mute">Nom, prénom : l’arbitre observé. L’inspecteur prend la place du juge et observe l’arbitre pendant un ou plusieurs assauts. Cocher chaque critère observé ; l’enseignant valide ensuite. Points de rôle = nombre de critères validés (très bonne maîtrise : 5 sur 6).</p>
+  <table><thead>${th(['Critère','*Assaut 1','*Assaut 2','*Validé par l’inspecteur','*Validé par l’enseignant'])}</thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}. ${esc(c)}</td><td class="c">${bx()}</td><td class="c">${bx()}</td><td class="c">${bx()}</td><td class="c">${bx()}</td></tr>`).join('')}</tbody></table>
+  <p><b>Critères validés</b> ${ln(3)} / 6 = <b>points de rôle</b> ${ln(3)} / 6</p><p>Observations : ${ln(40)}</p>`;
+}
 function fMatch(e,t){
   const h=t.h,bad=t.id==='bad',pms=t.pm.length?t.pm:['Point manière'],f=CUR,unit=h.nom,mk=fo().mark;
   const same=h.bonus.every(x=>x===h.bonus[0]),hi=same?h.bonus[0]:(f.idx!=null&&f.idx!==''&&h.bonus[f.idx]!=null?h.bonus[f.idx]:0);
@@ -778,7 +811,7 @@ function sheetsOf(e){
   const t=e.t,q=fo(),kinds=fkinds(t).concat([['tout','Dossier complet : toutes les fiches']]),k=kinds.some(x=>x[0]===q.k)?q.k:kinds[0][0];
   const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[],T=teamsOf(e),tn=Object.keys(T);
   const list=k==='tout'?kinds.filter(x=>x[0]!=='tout').map(x=>x[0]):[k];
-  const FN={perf:fPerf,carnet:fCarnet,roles:fRoles,groupe:fGroupe,gym:fGym,collectif:fCollectif,assaut:fAssaut,match:fMatch};
+  const FN={perf:fPerf,carnet:fCarnet,roles:fRoles,groupe:fGroupe,gym:fGym,collectif:fCollectif,assaut:fAssaut,match:fMatch,rafale:fRafale,inspecteur:fInspecteur};
   const nbl=Math.max(1,Math.min(60,parseInt(q.n)||2)),named=q.m!=='vierge'&&L.length;
   const out=[];let teamMode=false;
   list.forEach(kk=>{
@@ -965,7 +998,7 @@ function tGrille(e,st){
   <div class="cards">
   ${afcCard(e)}
   ${placeCard(t)}
-  <div class="card"><h3>Gagner des ${esc(h.nom.toLowerCase())}</h3>
+  <div class="card"><h3>${h.gt?esc(h.gt):'Gagner des '+esc(h.nom.toLowerCase())}</h3>
   ${h.mode==='matchs'?`<table class="rt"><thead><tr><th>Résultat</th><th>Condition</th><th>${esc(h.nom)}</th></tr></thead><tbody>${['V','D'].map(k=>h.tiers[k].map((x,i)=>`<tr>${i===0?`<th rowspan="${h.tiers[k].length}">${k==='V'?'Victoire':'Défaite'}</th>`:''}<td>${tierTxt(x)}</td><td><b>${fmt(x.v)}</b></td></tr>`).join('')).join('')}</tbody></table><p class="hint">${h.nb} matchs · ${esc(h.nom.toLowerCase())} additionnés</p>`
   :h.mode==='essais'?`<table class="rt"><tbody>${h.opts.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.v)}</b></td></tr>`).join('')}</tbody></table><p class="hint">${h.nb} essais · total additionné</p>`
   :h.mode==='items'?`<table class="rt"><tbody>${h.items.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.min)} à ${fmt(o.max)}</b></td></tr>`).join('')}</tbody></table>`
@@ -1067,7 +1100,7 @@ function drawer(){
   else if(h.mode==='essais')comp=Array.from({length:h.nb},(_,i)=>`<p class="tot">Essai ${i+1}</p><div class="vals">${h.opts.map((o,j)=>`<button class="${r.e[i]===j?'on':''}" data-a="ess" data-x="${i}|${j}">${esc(o.l)} (${fmt(o.v)})</button>`).join('')}</div>`).join('');
   else if(h.mode==='items')comp=h.items.map((o,i)=>`<p class="tot">${esc(o.l)}</p><div class="vals">${Array.from({length:o.max-o.min+1},(_,k)=>o.min+k).map(v=>`<button class="${r.it[i]===v?'on':''}" data-a="itm" data-x="${i}|${v}">${v}</button>`).join('')}</div>`).join('');
   else if(h.mode==='choix')comp=`<div class="lvls">${h.cols.map((cc,j)=>`<button class="${r.ch===j?'on':''}" data-a="cho" data-x="${j}">${esc(cc.l)} <span class="mute">${esc(cc.d)}</span></button>`).join('')}</div>`;
-  else comp=`<label>Total de ${esc(h.nom.toLowerCase())}<input type="number" step="any" inputmode="decimal" data-f="n" value="${esc(r.n)}"></label>`;
+  else comp=`<label>${h.lab?esc(h.lab):'Total de '+esc(h.nom.toLowerCase())}<input type="number" step="any" inputmode="decimal" data-f="n" value="${esc(r.n)}"></label>`;
   let next='';if(n.col!=null&&n.tot!=null&&n.col<h.cols.length-1)next=`Encore ${fmt(h.cols[n.col+1].min-n.tot)} pour « ${esc(h.cols[n.col+1].l)} ».`;
   d.innerHTML=`<div class="dh"><h2>${esc(s.prenom)} ${esc(s.nom)}</h2><div class="nav2"><button data-a="mv" data-x="-1" aria-label="Élève précédent" ${idx<=0?'disabled':''}>‹</button><button data-a="mv" data-x="1" aria-label="Élève suivant" ${idx>=L.length-1?'disabled':''}>›</button><button data-a="close" aria-label="Fermer">✕</button></div>
   <div class="big"><span class="note ${sc(n.total,20)}">${fmt(n.total)}</span><span>/20 · grille ${fmt(n.grille)} + rôles ${fmt(n.roles)}${n.aj?' '+(n.aj>0?'+':'−')+' '+fmt(Math.abs(n.aj)):''}${r.d2?' ÷ 2':''}</span></div></div>
