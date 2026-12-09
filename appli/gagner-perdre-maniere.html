@@ -56,6 +56,33 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(min-width:0px){.top .navt{order:4;flex:1 0 100%;margin:0}.top .brand{margin-right:auto}}
 @media(max-width:700px){.top .brand{flex:1 0 100%}.top .brand b,.top .brand h1{font-size:24px}.top .brand>svg,.top .brand .emo{width:36px;height:36px}.top .hsel{flex:1 1 0}.top .hsel label{display:none}.top .hsel select{flex:1;max-width:none;width:100%}.top .tool.fsb{display:none}.top .hw:not(:has(.hsel)) .brand{flex:1 1 0}}
 </style>
+<style id="stp-css">
+.sttop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.sttop .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.stn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 16px}
+.stn button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;cursor:pointer;min-width:0;color:inherit}
+.stn button:hover{border-color:var(--mu)}
+.stn button[aria-current=step]{border:2px solid var(--ru);padding:9px 11px;background:color-mix(in srgb,var(--ru) 8%,var(--sf))}
+.stn .sn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 "Barlow Condensed",Barlow,sans-serif;background:var(--sf2);color:var(--ink)}
+.stn [aria-current=step] .sn{background:var(--ru);color:#fff}
+.stn .done .sn{background:var(--go);color:#2b1f00}
+.stt{min-width:0}.stt b{display:block;font:700 19px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.stt small{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.stp>.box,.stp>details.box{margin:0!important}
+.stf{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);border-top:1px solid var(--ln);padding:12px 0;margin-top:18px}
+.stsum{flex:1 1 220px;font-size:13px;color:var(--mu);min-width:0}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{margin:0}
+details.fold>summary::after{content:"Modifier ▾";margin-left:auto;font-size:15px;font-weight:600;color:var(--bl)}
+details.fold[open]>summary::after{content:"Replier ▴"}
+details.fold[open]>summary{margin-bottom:12px}
+.opt.actc{text-align:center;padding:18px 14px}
+.opt.actc svg{display:block;margin:0 auto 8px;color:var(--ru)}
+.opt.actc b{font:700 24px/1.1 "Barlow Condensed",Barlow,sans-serif;margin-bottom:4px}
+@media(max-width:800px){.stn{gap:4px}.stn button{flex-direction:column;align-items:center;text-align:center;padding:7px 2px;gap:4px}.stn button[aria-current=step]{padding:6px 1px}.stt{max-width:100%}.stt small{display:none}.stt b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stf{gap:8px;position:static}.stsum{display:none}.sttop>span{display:none}}
+</style>
 </head>
 <body>
 
@@ -82,7 +109,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 9 décembre 2026, 19 h 35 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 19 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -499,7 +526,7 @@ R.seance=()=>{if(isLib()){S.set.man=libMan();if(S.set.mode==="ms")S.set.mode="vr
  const barRows=mode==="vr"?[["wg","Victoire en entrant dans la zone verte"],["wr","Victoire en entrant dans la zone rouge"],["lg","Défaite en entrant dans la zone verte"],["l1","Défaite sans entrer dans une zone, avec autant ou plus de points en zone verte qu'en zone rouge"],["l0","Défaite dans tous les autres cas"]]:mode==="x11"?[["wm","Match gagné avec la manière"],["w","Match gagné sans la manière"],["lm","Match perdu avec la manière"],["l","Match perdu sans la manière"]]:[["w5","Victoire en arrivant le premier à 5 points"],["wd","Victoire par mort subite directe (point direct en zone avant ou arrière)"],["wt","Victoire par mort subite différée (2 points touchés en zone avant ou arrière)"],["l","Défaite"]];
  const phase="Phase "+st.phase+(st.phase===1?" · entrer par la réussite":st.phase===2?" · différencier":" · identifier l'apprentissage");
  document.getElementById("v-seance").innerHTML=`${S.set.noTuto?"":`<div class="tutoban"><span class="tbp" aria-hidden="true"></span><div class="sp"><b>Découvrir l'application en 3 minutes</b><br><span class="mut">Tutoriel vidéo commenté et sous-titré</span></div><button class="btn pri" data-act="tutogo">Voir le tutoriel</button><button class="btn gh" data-act="tutohide" aria-label="Masquer ce bandeau">Masquer</button></div>`}<div class="grid2"><div>
- <div class="box"><h2>Activité</h2><div class="opts">${[["bad","Badminton","Les trois formes de pratique de N. Mascret, le terrain et ses zones, les coups de la manière."],["libre","FPS libre","Toute activité d’opposition : vous nommez l’activité et écrivez vous-même ce qui fait marquer un point « avec la manière »."]].map(([k,n,d])=>`<button class="opt" data-act="act" data-k="${k}" aria-pressed="${(st.act||"bad")===k}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>
+ <div class="box"><h2>Activité</h2><div class="opts">${[["bad","Badminton","Les trois formes de pratique de N. Mascret, le terrain et ses zones, les coups de la manière."],["libre","FPS libre","Toute activité d’opposition : vous nommez l’activité et écrivez vous-même ce qui fait marquer un point « avec la manière »."]].map(([k,n,d])=>`<button class="opt actc" data-act="act" data-k="${k}" aria-pressed="${(st.act||"bad")===k}">${k==="bad"?'<svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><path d="M10 4h12l-3 14h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 4l.8 14M18 4l-.8 14" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="23.5" r="5" fill="currentColor"/></svg>':'<svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><path d="M5 9h22M5 16h22M5 23h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="9" r="3.2" fill="var(--sf)" stroke="currentColor" stroke-width="2"/><circle cx="21" cy="16" r="3.2" fill="var(--sf)" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="23" r="3.2" fill="var(--sf)" stroke="currentColor" stroke-width="2"/></svg>'}<b>${n}</b><span>${d}</span></button>`).join("")}</div>
  ${isLib()?`<label class="lbl" for="libnom">Nom de l’activité</label><input class="inp" id="libnom" value="${esc(st.lib.nom)}" placeholder="Par exemple : savate boxe française, tennis de table, handball à 2 contre 2" maxlength="60" style="width:100%">`:""}</div>
  <div class="box"><h2>Forme de pratique</h2><div class="opts">${Object.entries(MODES).filter(([k])=>!(isLib()&&k==="ms")).map(([k,m])=>`<button class="opt" data-act="mode" data-k="${k}" aria-pressed="${mode===k}"><b>${m.n}</b><span>${isLib()?(k==="vr"?"Entrer dans la zone verte (points marqués avec la manière) ; éviter la zone rouge (autres points). Barème en 5 cas.":"Avec la manière si le joueur marque au moins X points avec la manière. Barème en 4 cas."):m.d}</span><span style="display:block;margin-top:4px;font-style:italic">${isLib()?"D’après "+m.src:m.src}</span></button>`).join("")}</div>${isLib()?`<p class="sm mut" style="margin:8px 0 0">La mort subite, propre aux zones du badminton, n’est proposée qu’en badminton. La longueur du match se règle dans le contrat.</p>`:""}</div>
  <div class="box"><h2>La manière</h2><p class="sm mut" style="margin:0 0 8px">Ce qui fait marquer un point « avec la manière ». ${isLib()?"Écrivez de un à trois critères pour votre activité : chacun aura son bouton sur la tablette et sa ligne sur la fiche si vous détaillez la manière.":"Chez N. Mascret, ce sont les zones avant et arrière ; vous pouvez choisir un ou plusieurs autres critères."} ${mode==="ms"?"En mort subite, un point de la manière non touché arrête le match, touché il donne un plot (deux plots : fin du match), comme dans la variante smash de Mascret.":"Ces points remplissent la ligne verte de la fiche, les autres la ligne rouge."}</p>
@@ -540,8 +567,34 @@ R.seance=()=>{if(isLib()){S.set.man=libMan();if(S.set.mode==="ms")S.set.mode="vr
  <div class="box"><h2>Barème</h2><table class="bar5"><tbody>${barRows.map(([k,n])=>`<tr><td>${n}</td><td><input type="number" min="0" max="10" data-f="bar" data-k="${k}" value="${B[k]}" aria-label="${esc(n)}"> pt${B[k]>1?"s":""}</td></tr>`).join("")}</tbody></table></div>
  <div class="box">${ses?`<p style="margin:0 0 10px">Séance en cours du ${frD(ses.date)} : ${esc(MODES[ses.mode].n.toLowerCase())}.</p><div class="row"><button class="btn pri" data-act="goM" style="flex:1">Reprendre les matchs</button><button class="btn gh" data-act="start" style="flex:1">Nouvelle séance</button></div>`:`<button class="btn pri big" data-act="start">Lancer la séance</button>`}<button class="btn gh" data-act="fiche" style="width:100%;margin-top:8px">${ses?"Fiches d'observation de la séance":"Fiche d'observation vierge"}</button></div>
  </div></div>`;
-};
+ stepify()};
 
+
+
+/* ---------- séance en cinq étapes ---------- */
+const STEPS=["Activité","Pratique","Contrat","Organisation","En classe"];
+const STOPEN=new Set();
+function stSum(){const st=S.set,mode=st.mode,T=st.T[mode],G=st.G[mode],n=st.man.crit.length;
+ const ct={classe:"toute la classe",poule:"par poule",eleve:"par élève",neg:"négocié"}[st.ctype]||"";
+ return [isLib()?(st.lib.nom||"FPS libre"):"Badminton",
+  MODES[mode].n+" · "+(pureZ(st.man)?"zones de Mascret":n+" critère"+(n>1?"s":"")),
+  mode==="ms"?"Mort subite en 5 points":T+" points · "+(mode==="vr"?"zone verte ":"manière dès ")+G+" · "+ct,
+  (mode==="ms"?"Terrains de "+st.ps:st.org==="coach"?"Joueur-coach":"Poules de "+st.ps)+" · "+({alea:"aléatoire",niv:"par niveau",hetero:"hétérogène",manuel:"au choix"}[st.compo]||""),
+  (st.dev==="tab"?"Une tablette par terrain":"Sans tablette")+(st.chr[mode]?" · chrono":"")]}
+function stepify(){const v=document.getElementById("v-seance");if(!v)return;
+ const tb=v.querySelector(".tutoban");if(tb)tb.remove();
+ const P=[[],[],[],[],[]];
+ v.querySelectorAll(".grid2 > div > .box").forEach(b=>{const h2=b.querySelector("h2"),h=h2?h2.textContent.trim():"";if(!h)return;
+  const k=h==="Activité"?0:(h==="Forme de pratique"||h==="La manière")?1:(h==="Le contrat"||h==="La mort subite"||h==="Barème")?2:(h==="Organisation"||h==="Terrains"||h.startsWith("Composition")||h==="Le terrain et les zones")?3:4;
+  if(["Barème","Le terrain et les zones","Options de la fiche"].includes(h)){const d=document.createElement("details");d.className="box fold";const sm=document.createElement("summary");sm.appendChild(h2);d.appendChild(sm);while(b.firstChild)d.appendChild(b.firstChild);if(STOPEN.has(h))d.open=true;d.addEventListener("toggle",()=>{d.open?STOPEN.add(h):STOPEN.delete(h)});P[k].push(d)}else P[k].push(b)});
+ const i=Math.max(0,Math.min(4,S.set.step||0)),sum=stSum(),ses=cur();
+ const w=document.createElement("div");w.className="stw";
+ w.innerHTML=`<div class="sttop"><span class="sm mut">Préparez la séance en cinq étapes ; tout reste modifiable.</span><button class="btn gh sm" data-act="tutogo">▶ Tutoriel vidéo (3 min)</button></div>
+ <nav class="stn" aria-label="Étapes de la séance">${STEPS.map((t,k)=>`<button data-act="stgo" data-n="${k}" aria-current="${k===i?"step":"false"}" class="${k<i?"done":""}"><span class="sn">${k+1}</span><span class="stt"><b>${t}</b><small>${esc(sum[k])}</small></span></button>`).join("")}</nav>
+ <div class="stp"></div>
+ <div class="stf"><button class="btn gh" data-act="stp" data-d="-1" ${i?"":'style="visibility:hidden"'}>← Précédent</button><span class="stsum">${ses?"Séance en cours du "+frD(ses.date)+" · ":""}${sum.map(esc).join(" · ")}</span><span class="row" style="gap:8px">${i<4?`<button class="btn" data-act="stp" data-d="1">Suivant →</button>`:""}<button class="btn gh" data-act="fiche">${ses?"Fiches":"Fiche vierge"}</button>${ses?`<button class="btn gh" data-act="start">Nouvelle séance</button><button class="btn pri" data-act="goM">Reprendre les matchs</button>`:`<button class="btn pri" data-act="start">Lancer la séance</button>`}</span></div>`;
+ const pn=w.querySelector(".stp");P[i].forEach(b=>pn.appendChild(b));
+ v.innerHTML="";v.appendChild(w)}
 
 /* ---------- terrain ---------- */
 const ZP=[["tiers","Tiers avant, tiers arrière",223,223],["sc","Avant à la ligne de service court, tiers arrière",198,223],["quart","Avant à la ligne de service court, quart arrière",198,168],["lignes","Lignes du terrain (service court, couloir de fond)",198,76]];
@@ -742,6 +795,8 @@ Object.assign(A2,{
  tabquit(e){if(!tabArm){tabArm=true;e.textContent="Confirmer : quitter";setTimeout(()=>{tabArm=false;if(e.isConnected)e.textContent="Quitter"},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(x){}document.body.classList.remove("tabmode");PC=null;hdr();go(S.view)},
  tabenter(){openScan("cfg")},
  tutogo(){go("tuto")},
+ stgo(e){S.set.step=+e.dataset.n;save();R.seance();window.scrollTo(0,0)},
+ stp(e){S.set.step=Math.max(0,Math.min(4,(S.set.step||0)+ +e.dataset.d));save();R.seance();window.scrollTo(0,0)},
  tutohide(){S.set.noTuto=true;save();R.seance();toast("Le tutoriel reste dans l’onglet « Tutoriel vidéo ».")},
  tutoat(e){const v=document.getElementById("tutov");if(!v)return;try{v.currentTime=+e.dataset.t;v.play()}catch(x){}},
  fs(){const d=document.documentElement;if(fsOn()){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)x.call(document);return}const r=d.requestFullscreen||d.webkitRequestFullscreen;if(!r){toast("Ce navigateur ne permet pas le plein écran. Sur iPad ou iPhone : Partager, puis « Sur l'écran d'accueil ».");return}try{const q=r.call(d);if(q&&q.catch)q.catch(()=>toast("Plein écran refusé ici : ouvrez l'application dans son propre onglet (epsmania.com)."))}catch(x){toast("Plein écran refusé ici : ouvrez l'application dans son propre onglet (epsmania.com).")}},
