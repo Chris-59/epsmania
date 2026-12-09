@@ -76,6 +76,9 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .stnav{display:flex;gap:8px;align-items:center;order:3}
 .stsum{order:1}.stact{order:2}
 .btn.nxt{background:var(--ink);color:var(--bg);border:2px solid var(--ink);min-height:52px;padding:0 22px;font-size:18px;font-weight:700;border-radius:12px}
+.mchr{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
+.mchr b{font:800 44px/1 "Barlow Condensed",Barlow,sans-serif;min-width:120px;text-align:center;font-variant-numeric:tabular-nums}
+.mchr.low b,.mchr.over b{color:var(--ru)}
 .btn.nxt:hover{background:var(--ru);border-color:var(--ru);color:#fff}
 details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -114,7 +117,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 9 décembre 2026, 20 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 20 h 45 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -400,10 +403,10 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 const frD=s=>s.split("-").reverse().join("/");
 const KEY="gpm-mascret-v1";
 function fresh(){const c={id:uid(),name:"Classe exemple",sample:true,students:SAMPLE.map(([n,p],i)=>({id:uid(),name:p+" "+n,lv:[2,3,1,2,2,3,1,1,2,3,2,1][i],pr:true}))};
- return {cls:c.id,classes:[c],set:{act:"bad",lib:{nom:"",crit:["","",""],ms:{cond:"",n:1}},fl:{nom:"",regle:""},manB:null,mode:"vr",T:{vr:15,x11:11,ms:5,fl:11},G:{vr:6,x11:8,fl:6},dev:"papier",man:{crit:["zone"],n:3,touch:"all",perso:""},chr:{vr:false,x11:false,ms:true,fl:false},prog:true,zone:{av:223,ar:223},zc:{d:"#2f8a52",c:"#c0392b"},draft:null,ctype:"classe",phase:1,vseuil:2,fo:{num:true,mark:"rayer",rows3:false,bouch:false,blank:false,bar:true},nmin:7,nmax:10,split:false,pause:true,org:"poule",ps:3,compo:"alea",dur:30,proj:true,bar:{vr:{wg:4,wr:3,lg:2,l1:1,l0:0},x11:{wm:5,w:3,lm:2,l:1},ms:{w5:1,wd:2,wt:2,l:0},fl:{wm:5,w:3,lm:2,l:1}}},sessions:[],cur:null,view:"seance",dark:null}}
+ return {cls:c.id,classes:[c],set:{act:"bad",lib:{nom:"",crit:["","",""],ms:{cond:"",n:1}},fl:{nom:"",regle:""},mchr:{on:false,min:4},manB:null,mode:"vr",T:{vr:15,x11:11,ms:5,fl:11},G:{vr:6,x11:8,fl:6},dev:"papier",man:{crit:["zone"],n:3,touch:"all",perso:""},chr:{vr:false,x11:false,ms:true,fl:false},prog:true,zone:{av:223,ar:223},zc:{d:"#2f8a52",c:"#c0392b"},draft:null,ctype:"classe",phase:1,vseuil:2,fo:{num:true,mark:"rayer",rows3:false,bouch:false,blank:false,bar:true},nmin:7,nmax:10,split:false,pause:true,org:"poule",ps:3,compo:"alea",dur:30,proj:true,bar:{vr:{wg:4,wr:3,lg:2,l1:1,l0:0},x11:{wm:5,w:3,lm:2,l:1},ms:{w5:1,wd:2,wt:2,l:0},fl:{wm:5,w:3,lm:2,l:1}}},sessions:[],cur:null,view:"seance",dark:null}}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.classes||!S.classes.length)S=fresh();
-{const f=fresh();if(S.set&&S.set.neg&&!S.set.ctype)S.set.ctype="neg";S.set=Object.assign(f.set,S.set||{});S.set.fo=Object.assign(f.set.fo,S.set.fo||{});if(S.set.fo.num===false&&S.set.fo.mark==="rayer")S.set.fo.mark="croix";S.set.zc=S.set.zc||f.set.zc;S.set.man=Object.assign({},f.set.man,S.set.man||{});S.set.lib=Object.assign({nom:"",crit:["","",""]},S.set.lib||{});S.set.lib.ms=Object.assign({cond:"",n:1},S.set.lib.ms||{});S.set.fl=Object.assign({nom:"",regle:""},S.set.fl||{});{const d=fresh().set,fix=(o,def)=>{o=o&&typeof o==="object"?o:{};Object.keys(def).forEach(k=>{if(typeof def[k]==="number"&&!Number.isFinite(o[k]))o[k]=def[k]});return o};S.set.T=fix(S.set.T,d.T);S.set.G=fix(S.set.G,d.G);S.set.bar=S.set.bar||{};Object.keys(d.bar).forEach(m=>{S.set.bar[m]=fix(S.set.bar[m],d.bar[m])});S.set.chr=Object.assign({},d.chr,S.set.chr||{})}S.set.chr=Object.assign({},f.set.chr,S.set.chr||{});S.set.bar=Object.assign(f.set.bar,S.set.bar||{});S.sessions=S.sessions||[]}
+{const f=fresh();if(S.set&&S.set.neg&&!S.set.ctype)S.set.ctype="neg";S.set=Object.assign(f.set,S.set||{});S.set.fo=Object.assign(f.set.fo,S.set.fo||{});if(S.set.fo.num===false&&S.set.fo.mark==="rayer")S.set.fo.mark="croix";S.set.zc=S.set.zc||f.set.zc;S.set.man=Object.assign({},f.set.man,S.set.man||{});S.set.lib=Object.assign({nom:"",crit:["","",""]},S.set.lib||{});S.set.lib.ms=Object.assign({cond:"",n:1},S.set.lib.ms||{});S.set.fl=Object.assign({nom:"",regle:""},S.set.fl||{});{const d=fresh().set,fix=(o,def)=>{o=o&&typeof o==="object"?o:{};Object.keys(def).forEach(k=>{if(typeof def[k]==="number"&&!Number.isFinite(o[k]))o[k]=def[k]});return o};S.set.T=fix(S.set.T,d.T);S.set.G=fix(S.set.G,d.G);S.set.bar=S.set.bar||{};Object.keys(d.bar).forEach(m=>{S.set.bar[m]=fix(S.set.bar[m],d.bar[m])});S.set.chr=Object.assign({},d.chr,S.set.chr||{});S.set.mchr=Object.assign({},d.mchr,S.set.mchr||{});if(!Number.isFinite(S.set.mchr.min))S.set.mchr.min=4}S.set.chr=Object.assign({},f.set.chr,S.set.chr||{});S.set.bar=Object.assign(f.set.bar,S.set.bar||{});S.sessions=S.sessions||[]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const cls=()=>S.classes.find(c=>c.id===S.cls)||S.classes[0];
 const stu=id=>{for(const c of S.classes){const s=c.students.find(x=>x.id===id);if(s)return s}return {name:"?",lv:2,id}};
@@ -563,6 +566,7 @@ R.seance=()=>{if(isLib())S.set.man=libMan();hdr();const st=S.set,c=cls(),pres=c.
  </div><div>
  <div class="box"><h2>Fonctionnement en classe</h2><div class="opts">${[["papier","Sans tablette","Les arbitres remplissent la fiche d'observation papier ; vous saisissez ensuite les chiffres, case après case."],["tab","Une tablette par terrain",isLib()?"L'arbitre touche le bouton du joueur qui marque : un point avec la manière ou un autre point. Chaque tablette reçoit son terrain et renvoie ses résultats par QR code.":"L'arbitre touche la zone où le volant est tombé. Chaque tablette reçoit son terrain et renvoie ses résultats par QR code."]].map(([k,n,d])=>`<button class="opt" data-act="dev" data-k="${k}" aria-pressed="${st.dev===k}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>
  <div class="tg" style="margin-top:8px"><button class="sw" data-act="chr" aria-pressed="${!!st.chr[mode]}" aria-label="Chrono"></button><div><b>Chrono de la situation</b><div class="sm mut">${mode==="ms"?"Mascret joue la mort subite pendant 30 minutes : le chrono rythme la rotation des joueurs.":"Facultatif : un compte à rebours pour borner la situation dans la leçon (les matchs, eux, se jouent aux points)."}</div>${st.chr[mode]?`<div class="row" style="margin-top:6px"><div class="step"><button data-act="dur" data-d="-1" aria-label="Moins">−</button><output>${st.dur}</output><button data-act="dur" data-d="1" aria-label="Plus">+</button></div><span class="mut">minutes</span></div>`:""}</div></div>
+ ${mode!=="ms"?`<div class="tg"><button class="sw" data-act="mctog" aria-pressed="${!!st.mchr.on}" aria-label="Chrono par match"></button><div><b>Chrono par match</b><div class="sm mut">Un compte à rebours pour chaque match, sur la tablette et dans l’arbitrage en direct. À zéro, le match s’arrête sur le score (fin au temps), avec un signal sonore.</div>${st.mchr.on?`<div class="row" style="margin-top:6px"><div class="step"><button data-act="mcmin" data-d="-1" aria-label="Moins">−</button><output>${st.mchr.min}</output><button data-act="mcmin" data-d="1" aria-label="Plus">+</button></div><span class="mut">minutes par match</span></div>`:""}</div></div>`:""}
  ${st.dev==="tab"&&st.org==="coach"&&mode!=="ms"?`<p class="note" style="margin:10px 0 0">En équipes joueur-coach, ce sont les coachs qui observent : utilisez les fiches du coach et la saisie rapide.</p>`:""}</div>
  ${isLib()?"":`<div class="box"><h2>Le terrain et les zones</h2>${courtSVG({dim:true})}
  <span class="lbl">Taille des zones</span><div class="opts">${ZP.map(([k,n,av,ar])=>`<button class="opt" data-act="zp" data-av="${av}" data-ar="${ar}" aria-pressed="${zg().av===av&&zg().ar===ar}"><b>${n}</b><span>Avant ${fm(av)} · arrière ${fm(ar)}</span></button>`).join("")}</div>
@@ -580,6 +584,16 @@ R.seance=()=>{if(isLib())S.set.man=libMan();hdr();const st=S.set,c=cls(),pres=c.
 
 
 
+
+/* ---------- chrono par match ---------- */
+const mmss=n=>{n=Math.max(0,n);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
+function mtFor(m){const key=PC.kind==="tab"?"t"+TB.cur:m.id;if(!PS.mt||PS.mt.key!==key)PS.mt={key,left:(m.tl!=null?m.tl:PC.mc*60),run:false};return PS.mt}
+function mtHTML(m,res){const t=mtFor(m),full=PC.mc*60,over=t.left<=0;
+ return `<div class="mchr ${t.left<=30&&!over?"low":""} ${over?"over":""}"><span class="sm mut">Chrono du match</span><b id="mclock">${mmss(t.left)}</b>${over||res.done?"":`<button class="btn ${t.run?"":"pri"}" data-act="mcgo">${t.run?"⏸ Pause":t.left<full?"▶ Reprendre":"▶ Démarrer"}</button>`}<button class="btn gh" data-act="mcrz" aria-label="Remettre le chrono au départ">↺</button></div>${over?`<p class="hint" style="text-align:center;color:var(--ru)"><b>Temps écoulé</b> : le match s’arrête sur le score.</p>`:""}`}
+function mtBeep(){try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A();[0,0.35].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.3);o.start(c.currentTime+d);o.stop(c.currentTime+d+.32)});setTimeout(()=>c.close(),1200)}catch(e){}}
+setInterval(()=>{try{if(!PS||!PS.mt||!PS.mt.run||!PC||!PC.mc)return}catch(e){return}const t=PS.mt;t.left--;const m=PC.m&&PC.m();if(m)m.tl=t.left;const el=document.getElementById("mclock");if(el){el.textContent=mmss(t.left);el.parentElement.classList.toggle("low",t.left<=30&&t.left>0)}
+ if(t.left<=0){t.run=false;if(m&&!pcRes().done){m.time=true}if(PC.save)PC.save();mtBeep();pRender()}else if(t.left%10===0&&PC.save)PC.save()},1000);
+
 /* ---------- séance en cinq étapes ---------- */
 const STEPS=["Activité","Pratique","Contrat","Organisation","En classe"];
 const STOPEN=new Set();
@@ -589,7 +603,7 @@ function stSum(){const st=S.set,mode=st.mode,T=st.T[mode],G=st.G[mode],n=st.man.
   modeName(mode)+" · "+(pureZ(st.man)?"zones de Mascret":n+" critère"+(n>1?"s":"")),
   mode==="ms"?(isLib()?"Mort subite · "+st.man.ms.cond:"Mort subite en 5 points"):T+" points · "+(mode==="vr"?"zone verte ":"manière dès ")+G+" · "+ct,
   (mode==="ms"?"Terrains de "+st.ps:st.org==="coach"?"Joueur-coach":"Poules de "+st.ps)+" · "+({alea:"aléatoire",niv:"par niveau",hetero:"hétérogène",manuel:"au choix"}[st.compo]||""),
-  (st.dev==="tab"?"Une tablette par terrain":"Sans tablette")+(st.chr[mode]?" · chrono":"")]}
+  (st.dev==="tab"?"Une tablette par terrain":"Sans tablette")+(st.chr[mode]?" · chrono":"")+(st.mchr.on&&mode!=="ms"?" · matchs de "+st.mchr.min+" min":"")]}
 function stepify(){const v=document.getElementById("v-seance");if(!v)return;
  const tb=v.querySelector(".tutoban");if(tb)tb.remove();
  const P=[[],[],[],[],[]];
@@ -643,7 +657,7 @@ function panelHTML(){
  const kr=k=>`<div><div class="krn">${esc(PC.name(m[k]))}</div>${fiche(T,k==="a"?Ga:Gb,m["r"+k].c,dOf(m["r"+k]),false,man)}</div>`;
  const btns=(!zone||ot.length)?`<div class="pbt ${res.done?"locked":""}">${[lk,rk].map(k=>`<div class="pbc"><div class="krn">Point pour ${esc(PC.name(m[k]))}</div>${ot.map(c=>`<button class="pkb m" data-act="pk" data-k="${k}" data-c="${c}">${esc(critLbl(c,man))}</button>`).join("")}${zone?"":`<button class="pkb o" data-act="pk" data-k="${k}" data-c="c">Autre point</button>`}</div>`).join("")}</div>`:"";
  return `<div class="sb"><div class="sbp"><span>${esc(PC.name(m[lk]))}</span><b>${sc(lk)}</b></div><span class="sbx">–</span><div class="sbp r"><b>${sc(rk)}</b><span>${esc(PC.name(m[rk]))}</span></div></div>
- <div class="mut" style="text-align:center">Match en ${T} points · ${ctr}${PC.refs().length?" · arbitre : "+PC.refs().map(esc).join(", "):""}</div>${negBox}
+ <div class="mut" style="text-align:center">Match en ${T} points${PC.mc?" ou "+PC.mc+" min":""} · ${ctr}${PC.refs().length?" · arbitre : "+PC.refs().map(esc).join(", "):""}</div>${negBox}${PC.mc?mtHTML(m,res):""}
  ${S.set.pause&&T>=10&&mx>=8&&!PS.paused&&!res.done?`<div class="ban">Pause : un joueur a 8 points. Les deux joueurs viennent lire la fiche : où en sont-ils de la zone verte et de la zone rouge ? <button class="btn" data-act="ppause">Reprendre</button></div>`:""}
  ${res.done?`<div class="ban">Fin du match. ${esc(PC.name(m.a))} : ${esc(res.A.l)} (${res.A.p} pt${res.A.p>1?"s":""}). ${esc(PC.name(m.b))} : ${esc(res.B.l)} (${res.B.p} pt${res.B.p>1?"s":""}).</div>`:""}
  <p class="hint">${zone?"Touchez la zone où le volant est tombé : le point va au joueur d'en face."+(ot.length?" Si le point est aussi marqué avec un coup de la manière, touchez plutôt le bouton du coup.":""):(man.lib?"Touchez le bouton du joueur qui marque : un critère de la manière, ou « Autre point ».":"Touchez le bouton du joueur qui marque : un coup de la manière, ou « Autre point ».")}</p>
@@ -685,12 +699,14 @@ const A2={
  msl(e){const st=PS.ms,k=e.dataset.k,MS=PC.man.ms;if(st.w||!MS)return;st.t[k]++;if(st.t[k]>=MS.n){st.w=k;st.how="direct"}pRender()},
  pflip(){PS.flip=!PS.flip;pRender()},ppause(){PS.paused=true;pRender()},
  ptime(){const m=PC.m();m.time=!m.time;PC.save();pRender()},
+ mcgo(){const t=PS.mt;if(!t||t.left<=0)return;t.run=!t.run;try{if(t.run&&!window.__mca){const A=window.AudioContext||window.webkitAudioContext;if(A){window.__mca=1}}}catch(e){}pRender()},
+ mcrz(){const t=PS.mt;if(!t)return;t.run=false;t.left=PC.mc*60;const m=PC.m&&PC.m();if(m){m.tl=null;if(m.time){m.time=false}}if(PC.save)PC.save();pRender()},
  png(e){const m=PC.m();const v=Math.max(1,Math.min(PC.T,(m.Ga??m.G)+ +e.dataset.d));m.G=m.Ga=m.Gb=v;PC.save();pRender()},
  msp(e){const st=PS.ms,p=PS.pend;PS.pend=null;if(e.dataset.v==="x"){pRender();return}const k=p.k,cc=e.dataset.c;if(cc){st.k[k]=st.k[k]||{};st.k[k][cc]=(st.k[k][cc]||0)+1}st.s[k]++;if(e.dataset.v==="direct"){st.w=k;st.how="direct"}else{st.t[k]++;if(st.t[k]>=2){st.w=k;st.how="touch"}else if(st.s[k]>=5){st.w=k;st.how="5"}}pRender()},
  msnext(){const st=PS.ms;msRec(PC.grp(),st.w,st.how,st.s,st.k);PS.ms=null;PS.pend=null;PC.save();pRender();toast("Match enregistré : le gagnant reste, l'arbitre entre.")},
  msback(){msUndo(PC.grp());PS.ms=null;PC.save();pRender()}
 };
-function liveCtl(ses,m){return {kind:"live",T:ses.T,mode:ses.mode,man:manOf(ses),neg:true,m:()=>m,name:id=>stu(id).name,refs:()=>(m.ref||[]).map(id=>stu(id).name),save:()=>save()}}
+function liveCtl(ses,m){return {kind:"live",mc:S.set.mchr.on&&ses.mode!=="ms"?S.set.mchr.min:0,T:ses.T,mode:ses.mode,man:manOf(ses),neg:true,m:()=>m,name:id=>stu(id).name,refs:()=>(m.ref||[]).map(id=>stu(id).name),save:()=>save()}}
 function openLive(id){const ses=cur(),m=findM(id);PC=liveCtl(ses,m);PS={flip:false,stack:[],paused:false,pend:null};pRender()}
 function openMsLive(gi){const ses=cur(),g=ses.groups[gi];PC={kind:"live",T:5,mode:"ms",man:manOf(ses),grp:()=>g,name:id=>stu(id).name,refs:()=>[],save:()=>save()};PS={flip:false,stack:[],paused:false,pend:null,ms:null};pRender()}
 
@@ -748,13 +764,13 @@ function updRow(mid){const ses=cur(),m=findM(mid);if(!m)return;const res=zr(ses,
  for(const k of ["a","b"]){const r=m["r"+k];const s=document.querySelector(`[data-s="${mid}${k}"]`);if(s)s.innerHTML=(dOf(r)+r.c||"")+extraNote(ses,r);const c=document.querySelector(`[data-r="${mid}${k}"]`);if(c)c.innerHTML=res.done?resTxt(res[k==="a"?"A":"B"]):res.err?`<span class="sm" style="color:var(--zr)">${esc(res.err)}</span>`:""}
  document.querySelectorAll(`[data-row="${mid}"]`).forEach(tr=>tr.classList.toggle("qd",res.done));
  ses.groups&&ses.groups.forEach((g,gi)=>{if(g.matches&&g.matches.includes(m)){const el=document.getElementById("rec-"+gi);if(el)el.outerHTML=recap(ses,g.ids,g.matches,gi)}})}
-function closeOv(){document.getElementById("ov").classList.remove("on");document.body.style.overflow="";stopCam();if(PC&&PC.kind==="live")PC=null;if(S.view==="matchs"&&!document.body.classList.contains("tabmode"))R.matchs()}
+function closeOv(){try{if(PS&&PS.mt)PS.mt.run=false}catch(e){}document.getElementById("ov").classList.remove("on");document.body.style.overflow="";stopCam();if(PC&&PC.kind==="live")PC=null;if(S.view==="matchs"&&!document.body.classList.contains("tabmode"))R.matchs()}
 
 /* ---------- QR codes ---------- */
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
 function qrSVG(text){try{const q=qrcode(0,"L");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true}).replace("<svg ",'<svg class="qr" ')}catch(e){return ""}}
 function cfgCode(ses,gi){const g=ses.groups[gi],ix=id=>g.ids.indexOf(id),z=zg();
- const base={v:1,s:ses.id,g:gi,c:cls().name,m:ses.mode,T:ses.T,n:g.ids.map(id=>stu(id).name),z:[z.av,z.ar],zc:[zc().d,zc().c],mn:manOf(ses),pa:S.set.pause?1:0,ct:S.set.ctype};
+ const base={v:1,s:ses.id,g:gi,c:cls().name,m:ses.mode,T:ses.T,n:g.ids.map(id=>stu(id).name),z:[z.av,z.ar],zc:[zc().d,zc().c],mn:manOf(ses),pa:S.set.pause?1:0,ct:S.set.ctype,mc:S.set.mchr.on&&ses.mode!=="ms"?S.set.mchr.min:0};
  if(ses.mode==="ms")base.q=g.q.map(ix);else base.mt=g.matches.map(m=>[ix(m.a),ix(m.b),m.ref&&m.ref.length?ix(m.ref[0]):-1,m.Ga??m.G,m.Gb??m.G,ix(m.ch)]);
  return "GPM1T"+b64e(JSON.stringify(base))}
 function showQR(title,code,note){const ovb=document.getElementById("ovb");ovb.className="ovb";const svg=qrSVG(code);
@@ -792,7 +808,7 @@ function importRes(d){const ses=S.sessions.find(s=>s.id===d.s);if(!ses)return "S
 const TKEY="gpm-tablette";let TB=null;try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(e){}
 const saveTB=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(e){}};
 function tabStart(cfg){TB={cfg,cur:0};if(cfg.m==="ms")TB.grp={q:cfg.q.slice(),ms:[]};else TB.ms=cfg.mt.map(x=>({a:x[0],b:x[1],ref:x[2]>=0?[x[2]]:[],G:x[3],Ga:x[3],Gb:x[4],ch:x[5],ra:newR(),rb:newR(),time:false}));saveTB();enterTab()}
-function tabCtl(){const c=TB.cfg;return {kind:"tab",T:c.T,mode:c.m,man:c.mn||{crit:["zone"],n:3,touch:"all",perso:""},neg:c.ct==="neg",m:()=>TB.ms[TB.cur],grp:()=>TB.grp,name:i=>c.n[i]??"?",refs:()=>c.m==="ms"?[]:(TB.ms[TB.cur].ref||[]).map(i=>c.n[i]),save:saveTB}}
+function tabCtl(){const c=TB.cfg;return {kind:"tab",mc:c.mc||0,T:c.T,mode:c.m,man:c.mn||{crit:["zone"],n:3,touch:"all",perso:""},neg:c.ct==="neg",m:()=>TB.ms[TB.cur],grp:()=>TB.grp,name:i=>c.n[i]??"?",refs:()=>c.m==="ms"?[]:(TB.ms[TB.cur].ref||[]).map(i=>c.n[i]),save:saveTB}}
 function enterTab(){if(!TB)return;document.body.classList.add("tabmode");const c=TB.cfg;S.set.zone={av:c.z[0],ar:c.z[1]};if(c.zc){S.set.zc={d:c.zc[0],c:c.zc[1]};applyZC()}S.set.pause=!!c.pa;S.set.ctype=c.ct;PC=tabCtl();PS={flip:false,stack:[],paused:false,pend:null,ms:null};
  document.getElementById("tabv").innerHTML=`<div class="tabh"><div><b>${c.m==="ms"?"Terrain":"Poule"} ${c.g+1}</b> <span>· ${esc(c.c)} · ${esc(MODES[c.m].n)}</span></div><div class="row"><button class="btn" data-act="tabres">Résultats</button><button class="btn gh fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn gh" data-act="tabquit">Quitter</button></div></div><div id="tabbar" class="tabbar"></div><div id="tabpanel" class="wrap" style="padding-block:10px 40px"></div>`;fsSync();pRender()}
 function renderTabBar(){const el=document.getElementById("tabbar");if(!el)return;const c=TB.cfg;
@@ -806,6 +822,8 @@ Object.assign(A2,{
  tabquit(e){if(!tabArm){tabArm=true;e.textContent="Confirmer : quitter";setTimeout(()=>{tabArm=false;if(e.isConnected)e.textContent="Quitter"},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(x){}document.body.classList.remove("tabmode");PC=null;hdr();go(S.view)},
  tabenter(){openScan("cfg")},
  tutogo(){go("tuto")},
+ mctog(){S.set.mchr.on=!S.set.mchr.on;save();R.seance()},
+ mcmin(e){S.set.mchr.min=Math.max(1,Math.min(20,(+S.set.mchr.min||4)+ +e.dataset.d));save();R.seance()},
  lmsn(e){S.set.lib.ms.n=Math.max(1,Math.min(9,(+S.set.lib.ms.n||1)+ +e.dataset.d));S.set.man=libMan();save();R.seance()},
  stgo(e){S.set.step=+e.dataset.n;save();R.seance();window.scrollTo(0,0)},
  stp(e){S.set.step=Math.max(0,Math.min(4,(S.set.step||0)+ +e.dataset.d));save();R.seance();window.scrollTo(0,0)},
@@ -868,7 +886,7 @@ function ctrTxt(ses,m,o){const T=o.T,Ga=m.Ga??m.G,Gb=m.Gb??m.G;if(o.blank)return
  if(Ga!==Gb)return `Contrats : ${nm(m.a)} ${Ga} / ${nm(m.b)} ${Gb}`;return `${o.mode==="vr"?"Zone verte":"Avec la manière dès"} ${Ga} · zone rouge ${T+1-Ga}`}
 function fZone(ses,g,gi,o){const T=o.T;const ms=o.blank?sched(3).map(([i,j,r])=>({a:"J"+(i+1),b:"J"+(j+1),ref:["J"+(r[0]+1)],G:S.set.G[o.mode]})):g.matches;
  const N=id=>o.blank?"Joueur "+id.slice(1)+" : ………………":nm(id);
- const legend=`<div class="fleg">${S.set.ctype==="neg"||o.blank?`<span>Tracez au feutre la zone rouge (ligne « ${lblO(o.man).toLowerCase()} ») et la zone verte (ligne de la manière).</span>`:`<span><i style="background:${tint(zc().c)}"></i>Zone rouge à éviter</span><span><i style="background:${tint(zc().d)}"></i>Zone verte à atteindre</span>`}<span>${o.mark==="rayer"?"Rayez le numéro suivant à chaque point marqué.":o.mark==="cocher"?"Cochez la case suivante à chaque point marqué.":"Mettez une croix dans la case suivante à chaque point marqué."}</span>${mRows(o).length>1?"<span>Points avec la manière = total des lignes sous « "+lblO(o.man)+" » : additionnez-les pour savoir si la zone verte est atteinte.</span>":""}${pureZ(o.man)?"":"<span>Avec la manière : <b>"+esc(manName(o.man))+"</b>.</span>"}${o.man.lib?"":`<span>Faute de service : ${hasZ(o.man)?"point en zone dangereuse":"un autre point"} pour l'adversaire.</span>`}${S.set.pause?"<span><b>Pause dès qu'un joueur a 8 points</b> : les joueurs viennent lire la fiche.</span>":""}</div>`;
+ const legend=`<div class="fleg">${S.set.ctype==="neg"||o.blank?`<span>Tracez au feutre la zone rouge (ligne « ${lblO(o.man).toLowerCase()} ») et la zone verte (ligne de la manière).</span>`:`<span><i style="background:${tint(zc().c)}"></i>Zone rouge à éviter</span><span><i style="background:${tint(zc().d)}"></i>Zone verte à atteindre</span>`}<span>${o.mark==="rayer"?"Rayez le numéro suivant à chaque point marqué.":o.mark==="cocher"?"Cochez la case suivante à chaque point marqué.":"Mettez une croix dans la case suivante à chaque point marqué."}</span>${mRows(o).length>1?"<span>Points avec la manière = total des lignes sous « "+lblO(o.man)+" » : additionnez-les pour savoir si la zone verte est atteinte.</span>":""}${pureZ(o.man)?"":"<span>Avec la manière : <b>"+esc(manName(o.man))+"</b>.</span>"}${o.man.lib?"":`<span>Faute de service : ${hasZ(o.man)?"point en zone dangereuse":"un autre point"} pour l'adversaire.</span>`}${S.set.pause?"<span><b>Pause dès qu'un joueur a 8 points</b> : les joueurs viennent lire la fiche.</span>":""}${S.set.mchr&&S.set.mchr.on?"<span><b>Matchs de "+S.set.mchr.min+" minutes</b> : à la fin du temps, le match s'arrête sur le score.</span>":""}</div>`;
  const blocks=ms.map((m,i)=>{const ga=o.blank?S.set.G[o.mode]:(m.Ga??m.G),gb=o.blank?S.set.G[o.mode]:(m.Gb??m.G),neg=o.blank||S.set.ctype==="neg";
   return `<div class="fm"><div class="fmh"><span>Match ${i+1} · ${o.blank?`JOUEUR ${m.a.slice(1)} contre JOUEUR ${m.b.slice(1)} · ARBITRE = JOUEUR ${m.ref[0].slice(1)}`:`${nm(m.a)} contre ${nm(m.b)}${m.ref&&m.ref.length?" · arbitre : "+m.ref.map(nm).join(", "):""}`}</span><span>${ctrTxt(ses,m,o)}</span></div><table class="fg"><tbody>${fRows(o.blank?"Joueur "+m.a.slice(1):nm(m.a),T,ga,o,neg)}${fRows(o.blank?"Joueur "+m.b.slice(1):nm(m.b),T,gb,o,neg)}</tbody></table></div>`}).join("");
  const ids=o.blank?["J1","J2","J3"]:g.ids;
