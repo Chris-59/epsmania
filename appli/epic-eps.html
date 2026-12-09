@@ -10,21 +10,20 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: outil de terrain pour l'enseignant d'EPS, lisible au bord du terrain et au vidéoprojecteur
    IDEA: EPIC, la carte au 1/25000e : voir les petits progrès grâce à des indicateurs à grain fin
    PICTURE: la tresse des trois fils (moteur, méthodologique, social), la frise de la séquence, les gros boutons d'observation
-   COLOUR and TYPE: couleurs du logo EPS Mania (bleu, or, rouille, gris clair) ; Archivo et Atkinson Hyperlegible, comme les autres outils du site
+   COLOUR and TYPE: anthracite, rouille et or comme Étoiles EPS et « Gagner ou perdre avec la manière » ; Barlow Condensed et Barlow, comme les autres outils du site
    LAYOUT: en-tête sombre, combos en cartes, onglets Concevoir, Séquence, Observer, Aiguiller, Synthèse, Bilan */
-:root{--bg:#F6F7F9;--card:#fff;--ink:#1B1D22;--mute:#5A606B;--line:#DFE2E8;--gris:#EEF1F5;--hov:#EAF2FC;--bleu:#2A73D6;--bleu2:#2A73D6;--or:#E9B411;--orink:#3D2E00;--rouille:#D9661A;--rouille2:#B9520F;--dark:#1B1D22;--shadow:0 1px 2px rgba(27,29,34,.06),0 4px 14px rgba(27,29,34,.06);--display:'Archivo','Arial Narrow',Arial,sans-serif;--body:'Atkinson Hyperlegible',Verdana,Geneva,sans-serif;color-scheme:light;
---fm:#D9661A;--fb:#2A73D6;--fs:#E9B411;--fmi:#fff;--fbi:#fff;--fsi:#3D2E00}
-:root[data-theme=dark]{--bg:#14161A;--card:#1D2026;--ink:#F1F2F5;--mute:#A9AFBA;--line:#323742;--gris:#262A32;--hov:#27303D;--bleu:#3A82E0;--bleu2:#7DB2F7;--rouille2:#F39A55;--dark:#0C0D10;--shadow:none;color-scheme:dark}
+:root{--bg:#F3F1EC;--card:#fff;--ink:#1C1E21;--mute:#5B6067;--line:#D8D3CA;--gris:#E9E6DF;--hov:#F1ECE3;--bleu:#2F6690;--bleu2:#2F6690;--or:#D9A21B;--orink:#2B1F00;--rouille:#B4532A;--rouille2:#B4532A;--dark:#1C1E21;--shadow:none;--display:'Barlow Condensed',Barlow,'Arial Narrow',sans-serif;--body:Barlow,system-ui,sans-serif;color-scheme:light;
+--fm:#B4532A;--fb:#2F6690;--fs:#D9A21B;--fmi:#fff;--fbi:#fff;--fsi:#2B1F00}
+:root[data-theme=dark]{--bg:#15171A;--card:#1F2226;--ink:#ECEBE7;--mute:#A4A8AE;--line:#3A3F46;--gris:#2A2E33;--hov:#2A2E33;--bleu:#4A86B8;--bleu2:#86B8DE;--rouille2:#F0905A;--dark:#1F2328;--shadow:none;color-scheme:dark}
 body.fils-epic{--fm:#D23A2E;--fb:#2A73D6;--fs:#2E9B57;--fsi:#fff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
-h1,h2,h3{font-family:var(--display);font-stretch:108%;font-weight:800;line-height:1.1;margin:0 0 .45em;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0 0 .45em;text-wrap:balance}
 h1{font-size:clamp(28px,3.6vw,40px)}h2{font-size:22px}h3{font-size:18px}
 .band{padding:clamp(16px,2.6vw,30px) max(3.5vw,14px)}
 .wrapmax{max-width:1280px;margin:0 auto}
@@ -35,17 +34,17 @@ input,select,textarea{font-size:16px;background:var(--card);border:1px solid var
 textarea{min-height:84px;resize:vertical}
 input[type=checkbox]{width:20px;height:20px;padding:0}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--gris);color:var(--ink);cursor:pointer;font-weight:700}
 .btn:hover{border-color:var(--bleu)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.pri{background:var(--or);border-color:var(--or);color:var(--orink)}
+.btn.pri{background:var(--rouille);border-color:var(--rouille);color:#fff}
 .btn.blu{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .btn.dgr{color:var(--rouille2);border-color:var(--rouille)}
 .btn.sm{min-height:36px;padding:0 10px;font-size:14px}
 .ico{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
 .ico:hover{border-color:var(--bleu)}
 .link{background:none;border:0;padding:0;color:var(--bleu2);text-decoration:underline;cursor:pointer;font-weight:700}
-.s0{background:#C2541A;color:#fff}.s1{background:#F2A65A;color:#3A1E05}.s2{background:#78A9EC;color:#0E2440}.s3{background:#2A73D6;color:#fff}.s-{background:var(--gris);color:var(--mute)}
+.s0{background:#C2541A;color:#fff}.s1{background:#F2A65A;color:#3A1E05}.s2{background:#78A9EC;color:#0E2440}.s3{background:#2F6690;color:#fff}.s-{background:var(--gris);color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
@@ -86,9 +85,9 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
 .brand{margin-right:auto;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 0;text-align:left}
 .brand b{font:800 21px/1.05 var(--display);font-stretch:112%;display:block}
 .brand b span{color:var(--or)}
-.brand small{display:block;font-size:12px;color:#AEB4BF}
+.brand small{display:block;font-size:12px;color:#C9C5BD}
 .navt{display:flex;gap:4px;flex-wrap:wrap}
-.navt button{min-height:40px;background:none;border:0;color:#AEB4BF;padding:0 12px;border-radius:7px;cursor:pointer;font-weight:700;font-size:15px}
+.navt button{min-height:40px;background:none;border:0;color:#C9C5BD;padding:0 12px;border-radius:7px;cursor:pointer;font-weight:700;font-size:15px}
 .navt button:hover{background:rgba(255,255,255,.12);color:#fff}
 .navt button.on{background:rgba(255,255,255,.12);color:var(--or)}
 .tools{display:flex;gap:4px}
@@ -101,13 +100,13 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
 </style>
 <header class="top"><div class="hw">
   <button class="brand" data-a="home" aria-label="Accueil d’EPIC">
-    <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#E9B411"/><path d="M9 15c6 0 7 7 13 7s7-7 13-7" stroke="#D9661A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 22c6 0 7 7 13 7s7-7 13-7" stroke="#1B1D22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 29c6 0 7-7 13-7s7 7 13 7" stroke="#2A73D6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#D9A21B"/><path d="M9 15c6 0 7 7 13 7s7-7 13-7" stroke="#B4532A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M9 22c6 0 7 7 13 7s7-7 13-7" stroke="#1C1E21" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 29c6 0 7-7 13-7s7 7 13 7" stroke="#2F6690" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
     <span><b>EPIC</b><span class="auth">Une proposition de Christophe Honthaas</span><small>Évaluer par indicateurs de compétence · EPS Mania</small></span>
   </button>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 9 décembre 2026, 19 h 05 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 9 décembre 2026, 19 h 20 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -115,7 +114,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .crumb{margin:0 0 6px;font-size:14px;color:var(--mute)}
 .cards{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:stretch}
-.card{flex:1 1 320px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:16px}
+.card{flex:1 1 320px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:18px}
 .card.wide{flex-basis:100%}
 .card h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .card h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--orink);font-size:16px;flex:none}
@@ -538,7 +537,7 @@ const delBtn=(a,id,lab)=>`<button class="ico" data-a="${a}" data-x="${id}" aria-
 const keptIdx=(arr,n)=>{const o=arr.slice().sort((a,b)=>b.v-a.v||a.ix-b.ix);return new Set((n>0?o.slice(0,n):o).map(x=>x.ix))};
 const AIDES={auto:'En autonomie',res:'Étayage : ressource (fiche, matériel, outil)',guid:'Guidage par l’enseignant'};
 const vLine=(c,id,lab)=>{const v=id&&vec(c,id);return v?`<div><span class="mute">${lab}</span> ${filChip(v)} ${esc(vname(v))}</div>`:''};
-const palColor=i=>['#C2541A','#F2A65A','#78A9EC','#2A73D6'][i];
+const palColor=i=>['#C2541A','#F2A65A','#78A9EC','#2F6690'][i];
 
 /* ---------- navigation ---------- */
 function nav(){const v=S.ui.view,items=[['home','Accueil'],['classes','Classes'],['save','Sauvegarde'],['about','À propos']];

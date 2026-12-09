@@ -10,31 +10,30 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Le Partenaire en Or : outil de terrain pour l'enseignant (saisie de défis par niveaux de réussite).
-   Couleurs du logo EPS Mania : bleu, or, rouille, gris clair. Mode clair et mode sombre. */
+   Palette d’Étoiles EPS : anthracite, rouille, or, bleu ardoise ; Barlow Condensed et Barlow. Mode clair et mode sombre. */
 :root{
-  --rouille:#D9661A; --bleu:#2A73D6; --or:#E9B411; --or-ink:#3D2E00; --gris-clair:#DFE2E8;
-  --noir:#1B1D22; --gris:#5A606B; --fond:#F6F7F9; --blanc:#FFFFFF; --sunk:#EEF1F5; --dark:#1B1D22;
-  --bleu-t:#2A73D6; --rouille-t:#D9661A; --or-t:#B88A00;
-  --rouille-soft:#FBE5D6; --rouille-soft-h:#F5C9AA; --or-soft:#FBF1D2;
-  --n0-bg:#E8ECF2; --n0-bd:#D0D7E0; --n0-tx:#7A8291; --row-alt:#F9FAFB; --row-hover:#EAF2FC; --sep:#C9CFD9; --ign:#A2A8B2;
-  --toast-bg:#1B1D22; --toast-ink:#FFFFFF;
+  --rouille:#B4532A; --bleu:#2F6690; --or:#D9A21B; --or-ink:#2B1F00; --gris-clair:#D8D3CA;
+  --noir:#1C1E21; --gris:#5B6067; --fond:#F3F1EC; --blanc:#FFFFFF; --sunk:#E9E6DF; --dark:#1C1E21;
+  --bleu-t:#2F6690; --rouille-t:#B4532A; --or-t:#8A6500;
+  --rouille-soft:#F5E2D8; --rouille-soft-h:#EBC4B0; --or-soft:#F7EDCF;
+  --n0-bg:#E9E6DF; --n0-bd:#D8D3CA; --n0-tx:#7A7F86; --row-alt:#FAF8F4; --row-hover:#F1ECE3; --sep:#D8D3CA; --ign:#A6A29A;
+  --toast-bg:#1C1E21; --toast-ink:#FFFFFF;
   --n1:var(--bleu); --n2:var(--or); --n3:var(--rouille);
-  --g0:#2A73D6; --g1:#D9661A; --g2:#2E9E5B; --g3:#8A4FD0;
-  --display:'Archivo','Arial Narrow',Arial,sans-serif;
-  --body:'Atkinson Hyperlegible',Verdana,Geneva,sans-serif;
-  --card-shadow:0 1px 2px rgba(27,29,34,.06),0 4px 14px rgba(27,29,34,.06);
-  --radius:12px;
+  --g0:#2F6690; --g1:#B4532A; --g2:#2E9E5B; --g3:#8A4FD0;
+  --display:'Barlow Condensed',Barlow,'Arial Narrow',sans-serif;
+  --body:Barlow,system-ui,sans-serif;
+  --card-shadow:none;
+  --radius:16px;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --gris-clair:#323742; --noir:#F1F2F5; --gris:#A9AFBA; --fond:#14161A; --blanc:#1D2026; --sunk:#262A32; --dark:#0C0D10;
-  --bleu:#3A82E0; --bleu-t:#7DB2F7; --rouille-t:#F39A55; --or-t:#F0C545;
-  --rouille-soft:#3A2417; --rouille-soft-h:#4C2D1B; --or-soft:#3A3114;
-  --n0-bg:#2C313A; --n0-bd:#3B414C; --n0-tx:#8D95A3; --row-alt:#20242B; --row-hover:#27303D; --sep:#3B414C; --ign:#6B7280;
-  --toast-bg:#F1F2F5; --toast-ink:#1B1D22;
+  --gris-clair:#3A3F46; --noir:#ECEBE7; --gris:#A4A8AE; --fond:#15171A; --blanc:#1F2226; --sunk:#2A2E33; --dark:#1F2328;
+  --bleu:#4A86B8; --bleu-t:#86B8DE; --rouille-t:#F0905A; --or-t:#F0C55A;
+  --rouille-soft:#3A2519; --rouille-soft-h:#4C2E1E; --or-soft:#3A3114;
+  --n0-bg:#2A2E33; --n0-bd:#3A3F46; --n0-tx:#8F949B; --row-alt:#1B1E21; --row-hover:#2A2E33; --sep:#3A3F46; --ign:#6B7280;
+  --toast-bg:#ECEBE7; --toast-ink:#1C1E21;
   --card-shadow:none;
   color-scheme:dark;
 }
@@ -49,10 +48,10 @@ header{background:var(--dark);position:sticky;top:0;z-index:100;box-shadow:0 2px
 .hw{max-width:1280px;margin:0 auto;padding:8px 1.25rem;display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;min-height:60px}
 .logo{margin-right:auto;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.2rem;color:#fff;display:flex;align-items:center;gap:.5rem;line-height:1.1}
 .logo span{color:var(--or)}
-.logo small{display:block;font:400 .72rem/1.3 var(--body);color:#AEB4BF;font-stretch:100%}
+.logo small{display:block;font:400 .72rem/1.3 var(--body);color:#C9C5BD;font-stretch:100%}
 .logo .emo{font-size:1.5rem}
 .nav-tabs{display:flex;gap:.25rem;flex-wrap:wrap}
-.nav-tab{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:7px;border:none;background:transparent;color:#AEB4BF;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px;transition:all .2s}
+.nav-tab{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:7px;border:none;background:transparent;color:#C9C5BD;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px;transition:all .2s}
 .nav-tab:hover{background:rgba(255,255,255,.12);color:#fff}
 .nav-tab[aria-selected="true"]{background:rgba(255,255,255,.12);color:var(--or)}
 .tools{display:flex;gap:.25rem}
@@ -368,7 +367,7 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 9 décembre 2026, 19 h 05 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 9 décembre 2026, 19 h 20 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ CONFIGURATION ============ -->
 <div id="view-config" class="view active">
@@ -1525,8 +1524,8 @@ function drawBarChart(data, maxVal) {
   const dpr = window.devicePixelRatio || 1;
   canvas.width = W * dpr; canvas.height = H * dpr;
   const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  const cInk = css("--noir") || "#1B1D22", cTrack = css("--n0-bg") || "#EEF1F5", cBlue = css("--bleu") || "#2A73D6", cOr = css("--or") || "#E9B411", cPts = css("--bleu-t") || "#2A73D6";
-  ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif";
+  const cInk = css("--noir") || "#1C1E21", cTrack = css("--n0-bg") || "#E9E6DF", cBlue = css("--bleu") || "#2F6690", cOr = css("--or") || "#D9A21B", cPts = css("--bleu-t") || "#2F6690";
+  ctx.font = "700 12px Barlow, sans-serif";
   const PAD_L = Math.min(130, Math.max(70, Math.ceil(Math.max(...data.map(d => ctx.measureText(d.nom).width))) + 10));
   const maxW = Math.max(40, W - PAD_L - (BRUT() && state.ref20 <= 0 ? 104 : 64));
   const step = (H - PAD * 2) / data.length, bh = Math.min(30, Math.max(BAR_H, step - GAP));
@@ -1536,9 +1535,9 @@ function drawBarChart(data, maxVal) {
     ctx.fillStyle = cTrack; rr(PAD_L, y, maxW, bh, 4);
     const g = ctx.createLinearGradient(PAD_L, 0, PAD_L + Math.max(bw, 1), 0); g.addColorStop(0, cBlue); g.addColorStop(1, cOr);
     ctx.fillStyle = g; if (bw > 4) rr(PAD_L, y, bw, bh, 4);
-    ctx.fillStyle = cInk; ctx.font = "700 12px 'Atkinson Hyperlegible', sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.fillStyle = cInk; ctx.font = "700 12px Barlow, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
     ctx.fillText(d.nom, PAD_L - 6, y + bh / 2);
-    ctx.fillStyle = cPts; ctx.font = "800 12px Archivo, sans-serif"; ctx.textAlign = "left";
+    ctx.fillStyle = cPts; ctx.font = "800 12px 'Barlow Condensed', sans-serif"; ctx.textAlign = "left";
     ctx.fillText(fmtN(d.pts) + " " + scoreUnit(), PAD_L + maxW + 6, y + bh / 2);
   });
 }
