@@ -1,0 +1,32 @@
+{
+  "id": "/appli/etoiles-eps.html",
+  "name": "Étoiles EPS",
+  "short_name": "Étoiles EPS",
+  "description": "Outil de l'enseignant d'EPS : évaluer par points manière, fiches d'observation et suivi.",
+  "lang": "fr",
+  "start_url": "/appli/etoiles-eps.html",
+  "scope": "/appli/etoiles-eps.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {
+      "src": "icones/etoiles-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/etoiles-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/etoiles-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

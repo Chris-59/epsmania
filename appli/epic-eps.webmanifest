@@ -1,0 +1,32 @@
+{
+  "id": "/appli/epic-eps.html",
+  "name": "EPIC · indicateurs de compétence",
+  "short_name": "EPIC",
+  "description": "Outil de l'enseignant d'EPS : évaluer par indicateurs de compétence.",
+  "lang": "fr",
+  "start_url": "/appli/epic-eps.html",
+  "scope": "/appli/epic-eps.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {
+      "src": "icones/epic-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/epic-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/epic-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

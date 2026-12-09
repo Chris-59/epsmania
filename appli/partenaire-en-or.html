@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <script>try{var t=localStorage.getItem('epsmania-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
+<link rel="apple-touch-icon" href="icones/peo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -368,6 +368,21 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 @media(max-width:1020px){.top .navt{order:4;flex:1 0 100%;margin:0}.top .brand{margin-right:auto}}
 @media(max-width:700px){.top .brand{flex:1 0 100%}.top .brand b,.top .brand h1{font-size:24px}.top .brand>svg,.top .brand .emo{width:36px;height:36px}.top .hsel{flex:1 1 0}.top .hsel label{display:none}.top .hsel select{flex:1;max-width:none;width:100%}.top .tool.fsb{display:none}.top .hw:not(:has(.hsel)) .brand{flex:1 1 0}}
 </style>
+<link rel="manifest" href="partenaire-en-or.webmanifest">
+<meta name="theme-color" content="#1F2328">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Partenaire en Or">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="a2hs-css">
+.a2hs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--sf,var(--card,var(--blanc,#fff)));color:var(--ink,var(--noir,#1F2328));border:1px solid var(--ln,var(--line,var(--gris-clair,#d9d5cc)));border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:400 15px/1.45 Barlow,system-ui,sans-serif;text-align:left}
+.a2hs .a2h{display:flex;align-items:center;gap:10px}.a2hs .a2h img{border-radius:10px;flex:none}.a2hs .a2h b{font:700 20px/1.15 "Barlow Condensed",Barlow,sans-serif;flex:1}
+.a2hs .a2x{width:36px;height:36px;border-radius:10px;border:1px solid var(--ln,var(--line,#d9d5cc));background:transparent;color:inherit;font-size:18px;flex:none;cursor:pointer}
+.a2hs p{margin:6px 0}.a2hs .a2n{opacity:.75;font-size:14px;margin:6px 0 0}
+.a2hs ol{margin:6px 0 0;padding-left:22px}.a2hs li{margin:3px 0}
+.a2hs .a2r{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:10px}
+.a2hs .a2b{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--ln,var(--line,#d9d5cc));background:transparent;color:inherit;font:700 15px Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.a2hs .a2b.p{background:var(--ru,var(--rouille,#B4532A));border-color:transparent;color:#fff}
+</style>
 </head>
 <body>
 
@@ -389,7 +404,7 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 9 décembre 2026, 19 h 35 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 9 décembre 2026, 22 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ============ ACCUEIL ============ -->
 <div id="view-accueil" class="view active">
@@ -1727,6 +1742,34 @@ load(); applyTheme(document.documentElement.getAttribute("data-theme") || "light
 fillConfig(); renderEleveList(); fsUpdate();
 if (state.eleves.length && hasResults()) { showView("saisie"); toast("Séance précédente retrouvée : reprise de la saisie"); }
 else showView("accueil");
+</script>
+<script id="a2hs-js">
+(function(){const C={"key": "peo-install-v1", "icon": "icones/peo-192.png", "ios": "passez par l’onglet <b>Export</b> : téléchargez le fichier JSON ici, puis chargez-le dans l’application."};let bip=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e});
+ const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+ let framed=true;try{framed=window.top!==window.self}catch(e){}
+ const KEYI=C.key+(framed?"-cadre":"");
+ try{if(localStorage.getItem(KEYI)||standalone())return}catch(e){return}
+ const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/Android/.test(ua),mobile=iOS||android;
+ const edge=/Edg\//.test(ua),firefox=/Firefox\/|FxiOS/.test(ua),chrome=/Chrome\//.test(ua)&&!edge,safari=/Safari\//.test(ua)&&!/Chrome|CriOS|FxiOS|EdgiOS|Edg\//.test(ua);
+ if(firefox&&!mobile)return;
+ setTimeout(()=>{
+  if(document.getElementById("a2hs")||standalone())return;
+  let titre,steps=[],note="",canBtn=!!bip,link="";
+  if(framed){titre="Installer l’application";steps=["Ouvrez d’abord l’application seule, sans les menus du site (bouton ci-dessous).","Une fenêtre vous expliquera alors comment l’ajouter "+(mobile?"à votre écran d’accueil.":"à votre ordinateur.")];link=location.href.split("#")[0];canBtn=false}
+  else if(iOS){titre="Ajouter l’application à l’écran d’accueil";steps=["Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas ou en haut de l’écran.","Faites défiler et choisissez <b>« Sur l’écran d’accueil »</b>.","Touchez <b>« Ajouter »</b> : l’icône apparaît avec vos autres applications."];note="Sur iPhone et iPad, l’application installée garde ses propres données : pour retrouver une classe déjà saisie ici, "+C.ios;canBtn=false}
+  else if(android){titre="Installer l’application sur votre téléphone";steps=canBtn?["Touchez <b>« Installer »</b> ci-dessous, puis confirmez."]:["Ouvrez le menu du navigateur <b>⋮</b> (en haut à droite).",firefox?"Choisissez <b>« Installer »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.":"Choisissez <b>« Ajouter à l’écran d’accueil »</b> ou <b>« Installer l’application »</b>.","Confirmez : l’icône apparaît sur l’écran d’accueil."]}
+  else{titre="Installer l’application sur votre ordinateur";
+   steps=canBtn?["Cliquez sur <b>« Installer »</b> ci-dessous, puis confirmez."]:safari?["Dans la barre des menus, ouvrez <b>Fichier</b>.","Choisissez <b>« Ajouter au Dock »</b>, puis <b>« Ajouter »</b>."]:edge?["Ouvrez le menu <b>…</b> (en haut à droite).","Choisissez <b>« Applications »</b>, puis <b>« Installer ce site en tant qu’application »</b>."]:chrome?["Cliquez sur l’icône d’installation à droite de la barre d’adresse (un écran avec une flèche).","À défaut : menu <b>⋮</b> › <b>« Caster, enregistrer et partager »</b> › <b>« Installer la page en tant qu’application »</b>."]:[];
+   if(!steps.length)return;note="L’application s’ouvre ensuite dans sa propre fenêtre, sans la barre du navigateur, comme un logiciel."}
+  try{localStorage.setItem(KEYI,"1")}catch(e){}
+  const d=document.createElement("div");d.id="a2hs";d.className="a2hs";d.setAttribute("role","dialog");d.setAttribute("aria-label",titre);
+  const btns=framed?`<button class="a2b" data-a2="x">Plus tard</button><a class="a2b p" href="${link}" target="_top" data-a2="x">Ouvrir l’application seule</a>`:`${canBtn?`<button class="a2b" data-a2="x">Plus tard</button><button class="a2b p" data-a2="go">Installer</button>`:`<button class="a2b p" data-a2="x">Compris</button>`}`;
+  d.innerHTML=`<div class="a2h"><img src="${C.icon}" alt="" width="44" height="44"><b>${titre}</b><button class="a2x" data-a2="x" aria-label="Fermer">×</button></div><p>${mobile?"Vous l’ouvrirez d’un geste, en plein écran, au bord du terrain.":"Vous l’ouvrirez comme un logiciel, depuis le Dock, la barre des tâches ou le menu Démarrer."}</p><ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol>${note?`<p class="a2n">${note}</p>`:""}<div class="a2r">${btns}</div>`;
+  document.body.appendChild(d);
+  d.addEventListener("click",async e=>{const t=e.target.closest("[data-a2]");if(!t)return;if(t.dataset.a2==="go"&&bip){try{bip.prompt();await bip.userChoice}catch(x){}bip=null}d.remove()});
+ },2500);
+})();
 </script>
 </body>
 </html>

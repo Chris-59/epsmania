@@ -1,0 +1,32 @@
+{
+  "id": "/appli/partenaire-en-or.html",
+  "name": "Le Partenaire en Or",
+  "short_name": "Partenaire en Or",
+  "description": "Outil de l'enseignant d'EPS : défis entre partenaires, saisie et synthèse de séance.",
+  "lang": "fr",
+  "start_url": "/appli/partenaire-en-or.html",
+  "scope": "/appli/partenaire-en-or.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {
+      "src": "icones/peo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/peo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/peo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
