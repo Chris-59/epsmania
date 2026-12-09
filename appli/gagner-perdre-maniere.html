@@ -73,6 +73,10 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .stp.one{grid-template-columns:minmax(0,1fr)}
 .stf{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);border-top:1px solid var(--ln);padding:12px 0;margin-top:18px}
 .stsum{flex:1 1 220px;font-size:13px;color:var(--mu);min-width:0}
+.stnav{display:flex;gap:8px;align-items:center;order:3}
+.stsum{order:1}.stact{order:2}
+.btn.nxt{background:var(--ink);color:var(--bg);border:2px solid var(--ink);min-height:52px;padding:0 22px;font-size:18px;font-weight:700;border-radius:12px}
+.btn.nxt:hover{background:var(--ru);border-color:var(--ru);color:#fff}
 details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary h2{margin:0}
@@ -82,7 +86,7 @@ details.fold[open]>summary{margin-bottom:12px}
 .opt.actc{text-align:center;padding:18px 14px}
 .opt.actc svg{display:block;margin:0 auto 8px;color:var(--ru)}
 .opt.actc b{font:700 24px/1.1 "Barlow Condensed",Barlow,sans-serif;margin-bottom:4px}
-@media(max-width:800px){.stn{gap:4px}.stn button{flex-direction:column;align-items:center;text-align:center;padding:7px 2px;gap:4px}.stn button[aria-current=step]{padding:6px 1px}.stt{max-width:100%}.stt small{display:none}.stt b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stf{gap:8px;position:static}.stsum{display:none}.sttop>span{display:none}}
+@media(max-width:800px){.stn{gap:4px}.stn button{flex-direction:column;align-items:center;text-align:center;padding:7px 2px;gap:4px}.stn button[aria-current=step]{padding:6px 1px}.stt{max-width:100%}.stt small{display:none}.stt b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stf{gap:8px;position:static}.stsum{display:none}.stnav{order:0;flex:1 0 100%}.stnav .btn.nxt{flex:1;padding:0 12px;font-size:16px;white-space:nowrap}.pvl{display:none}.stact{order:1;flex:1 0 100%}.stact .btn.pri{flex:1}.sttop>span{display:none}}
 </style>
 </head>
 <body>
@@ -110,7 +114,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 9 décembre 2026, 20 h 15 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 20 h 25 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -597,7 +601,7 @@ function stepify(){const v=document.getElementById("v-seance");if(!v)return;
  w.innerHTML=`<div class="sttop"><span class="sm mut">Préparez la séance en cinq étapes ; tout reste modifiable.</span></div>
  <nav class="stn" aria-label="Étapes de la séance">${STEPS.map((t,k)=>`<button data-act="stgo" data-n="${k}" aria-current="${k===i?"step":"false"}" class="${k<i?"done":""}"><span class="sn">${k+1}</span><span class="stt"><b>${t}</b><small>${esc(sum[k])}</small></span></button>`).join("")}</nav>
  <div class="stp"></div>
- <div class="stf"><button class="btn gh" data-act="stp" data-d="-1" ${i?"":'style="visibility:hidden"'}>← Précédent</button><span class="stsum">${ses?"Séance en cours du "+frD(ses.date)+" · ":""}${sum.map(esc).join(" · ")}</span><span class="row" style="gap:8px">${i<4?`<button class="btn" data-act="stp" data-d="1">Suivant →</button>`:""}<button class="btn gh" data-act="fiche">${ses?"Fiches":"Fiche vierge"}</button>${ses?`<button class="btn gh" data-act="start">Nouvelle séance</button><button class="btn pri" data-act="goM">Reprendre les matchs</button>`:`<button class="btn pri" data-act="start">Lancer la séance</button>`}</span></div>`;
+ <div class="stf"><span class="stnav">${i?`<button class="btn gh" data-act="stp" data-d="-1" aria-label="Étape précédente">← <span class="pvl">Précédent</span></button>`:""}${i<4?`<button class="btn nxt" data-act="stp" data-d="1">Suivant : ${STEPS[i+1]} →</button>`:""}</span><span class="stsum">${ses?"Séance en cours du "+frD(ses.date)+" · ":""}${sum.map(esc).join(" · ")}</span><span class="row stact" style="gap:8px"><button class="btn gh" data-act="fiche">${ses?"Fiches":"Fiche vierge"}</button>${ses?`<button class="btn gh" data-act="start">Nouvelle séance</button><button class="btn pri" data-act="goM">Reprendre les matchs</button>`:`<button class="btn pri" data-act="start">Lancer la séance</button>`}</span></div>`;
  const pn=w.querySelector(".stp");if(i===2)pn.classList.add("one");P[i].forEach(b=>pn.appendChild(b));
  v.innerHTML="";v.appendChild(w)}
 
