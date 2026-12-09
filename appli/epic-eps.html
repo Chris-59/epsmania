@@ -78,7 +78,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
   <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 5 décembre 2026, 19 h 12 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 9 décembre 2026, 18 h 50 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -409,6 +409,24 @@ const TPL=[
   c.palset='perso';c.paliers={noms:['Je renonce','Je m’engage avec une aide','Je peux m’engager, ça reste difficile','Je m’engage sereinement'],seuils:[0,1.8,2.6,3.3]};
   c.dispositif={nom:'Scénario de sauvetage tiré au hasard',desc:'Le nageur réalise le scénario puis se positionne avec son observateur.',roles:'Le binôme observe, aide le nageur à se situer sur chaque axe et lui fait formuler sa décision.'};
   return c}},
+ {id:'sbf',titre:'Savate boxe française · la rafale de deux',nouveau:true,sous:'Indice 100 · d’après la FPS de J. Chantalou (Cahier CEDREPS n°16), cycle 4',make(){const c=blank('indice');
+  Object.assign(c,{nom:'Savate boxe française · toucher sans être touché',apsa:'Savate boxe française',niveau:'college',source:'D’après la FPS « La rafale de deux » de Jordan Chantalou (Cahier CEDREPS n°16), première séquence de savate boxe française en 4e : score d’assaut (touche valable + 1, pénalité − 2), score parlant temporaire (direct = 1, fouetté = 10), petites boucles et rôle d’inspecteur. La valeur de 100 pour la rafale de deux, les vecteurs et les seuils sont une proposition EPS Mania, à calibrer.'});
+  c.contexte.lecons=10;
+  const v1=V('moteur','Se placer à sa bonne distance d’attaque','Trouver sa distance, différente en direct et en fouetté et selon son gabarit, pour toucher bras ou jambe tendu sur une cible autorisée (poing : épaule, front, ventre ; pied : cuisse, épaule).'),
+        v2=V('moteur','Toucher sans être touché','Attaquer sans s’exposer : aucune riposte n’annule la touche. Enchaîner deux armes sur deux cibles, la première touche déplaçant la garde.'),
+        v3=V('methodo','Arbitrer et juger l’assaut','Se placer en triangle, séparer à chaque rafale de deux, annoncer touche valable ou pénalité, tenir la fiche de score (critères de l’inspecteur).'),
+        v4=V('social','Respecter les règles et le partenaire','Saluer au début et à la fin de l’assaut, accepter les décisions de l’arbitre, tenir ses quatre rôles en rotation.');
+  c.vecteurs=[v1,v2,v3,v4];
+  c.ind={n:10,mode:'cat',cats:[{id:uid(),ic:'⚪',l:'Touche hors règle (bras non tendu, hors cible) ou annulée par une riposte',p:0,v:[]},{id:uid(),ic:'↗️',l:'Touche valable en direct',p:1,v:[v1.id]},{id:uid(),ic:'🎯',l:'Touche valable en fouetté',p:10,v:[v1.id]},{id:uid(),ic:'🔥',l:'Rafale de deux touches valables, deux armes sur deux cibles, sans riposte',p:100,v:[v1.id,v2.id]}]};
+  c.palset='cycle';c.paliers={noms:PALS.cycle.n.slice(),seuils:[0,60,200,400]};
+  c.dispositif={nom:'Assaut sur ring de 3 m × 3 m, groupes de 4 par gabarit',desc:'Assaut libre de 2 rounds de 2 minutes, deux armes (direct et fouetté), rafale de deux touches au plus avant l’arrêt de l’arbitre. Le juge relève chaque touche dans sa catégorie ; on retient les dix meilleures actions de chaque tireur.',roles:'2 tireurs, 1 arbitre, 1 juge, en rotation imposée. À certains passages, un inspecteur prend la place du juge et évalue l’arbitre sur 6 critères.'};
+  c.situations=[
+   {id:uid(),nom:'« Tu me touches, je pars »',desc:'Le partenaire annonce une cible (épaule, front, ventre) ; toucher bras tendu, paume vers le sol, puis se remettre en garde. 10 touches, puis on échange.',ct:'vec',cv:v1.id,aide:'auto'},
+   {id:uid(),nom:'Le cercle de la survie (petite boucle 2)',desc:'B a 10 attaques pour toucher A, qui reste dans un cercle et peut sortir un pied pour esquiver ; on apporte l’esquive partielle et la parade.',ct:'vec',cv:v2.id,aide:'guid'},
+   {id:uid(),nom:'« Pied ou poing » (petite boucle 3)',desc:'Chaque tireur choisit son arme préférée : 10 points par touche avec elle, 1 avec l’autre ; utiliser l’arme faible comme leurre pour enchaîner deux armes sur deux cibles.',ct:'vec',cv:v2.id,aide:'res'},
+   {id:uid(),nom:'Le permis de boxer (petite boucle 1)',desc:'Combat scénarisé sans pression : directs sur cibles différentes, fouettés, parades, ripostes. Pour l’élève que l’opposition empêche de montrer ce qu’il sait faire.',ct:'pal',cv:0,aide:'guid'},
+   {id:uid(),nom:'Arbitrer avec l’inspecteur',desc:'L’arbitre dirige un assaut pendant qu’un inspecteur coche les 6 critères : salut, placement en triangle, arrêt à chaque rafale, annonce, touches reconnues, riposte appliquée.',ct:'vec',cv:v3.id,aide:'res'}];
+  return c}},
  ...Object.keys(FORMATS).map(f=>({id:'vide-'+f,titre:'Modèle vierge · '+FORMATS[f].l,sous:FORMATS[f].d,vide:true,make(){const c=blank(f);c.vecteurs=[V('moteur',''),V('moteur',''),V('methodo',''),V('social','')];
   if(f==='indice'){c.ind.cats=[{id:uid(),ic:'⚪',l:'',p:0,v:[]},{id:uid(),ic:'↗️',l:'',p:1,v:[]},{id:uid(),ic:'⬆️',l:'',p:10,v:[c.vecteurs[0].id]},{id:uid(),ic:'🎯',l:'',p:100,v:[c.vecteurs[0].id,c.vecteurs[1].id]}];c.paliers.seuils=[0,200,400,650]}
   if(f==='visuel'){c.vis.reps=c.vecteurs.map(v=>({id:uid(),ic:'✅',l:'',v:v.id}));c.paliers.seuils=[0,1,2,3]}
@@ -504,7 +522,7 @@ function vHome(){const L=S.combos;
  <div class="acts"><button class="btn pri" data-a="newCombo">Nouveau combo</button><button class="btn" data-a="demo">Essayer avec un exemple</button></div></div>
  <div class="howto"><div><b>1. Contexte et vecteurs</b>Leçons, temps effectif, élèves : vous ciblez des priorités sur trois fils, le fil moteur restant le plus épais.</div><div><b>2. Indicateur et paliers</b>Quatre formats (indice 100, visuel, combinatoire, radar) et des seuils calibrés sur le temps de pratique réel.</div><div><b>3. Séquence et observation</b>Des passages par la situation complexe où les vecteurs comptés s’ajoutent un à un ; saisie au bord du terrain.</div><div><b>4. Aiguillage et bilan</b>Groupes par niveau ou par besoin vers vos situations d’apprentissage, synthèse de la classe, bilan du combo.</div></div>
  <h2 style="margin-top:26px">Mes combos</h2>
- ${L.length?L.map(cardCombo).join(''):`<div class="empty">Aucun combo pour le moment. Créez-en un à partir d’un modèle (volley-ball, tennis de table, demi-fond, les déménageurs) ou d’un modèle vierge, ou essayez l’exemple : une classe fictive avec un combo de volley-ball et un combo de danse, trois passages déjà observés pour chacun.</div>`}
+ ${L.length?L.map(cardCombo).join(''):`<div class="empty">Aucun combo pour le moment. Créez-en un à partir d’un modèle (volley-ball, tennis de table, demi-fond, savate boxe française, les déménageurs) ou d’un modèle vierge, ou essayez l’exemple : une classe fictive avec un combo de volley-ball et un combo de danse, trois passages déjà observés pour chacun.</div>`}
  </div></section>`}
 function cardCombo(c){const k=cls(c.classeId),ps=c.passages.filter(p=>Object.values(p.obs).some(hasObs)).sort((a,b)=>a.lecon-b.lecon),last=ps[ps.length-1];
  let dist='';if(last){const us=units(c),cnt=[0,0,0,0];us.forEach(u=>{const i=palier(c,last,last.obs[u.id]);if(i!=null)cnt[i]++});const t=cnt.reduce((a,b)=>a+b,0);if(t)dist=`<div class="hbar" style="grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);margin:6px 0 0"><span class="mute">Leçon ${last.lecon}</span><div class="tr" style="height:10px">${cnt.map((n,i)=>n?`<i style="width:${n/t*100}%;background:${palColor(i)}"></i>`:'').join('')}</div></div>`}
