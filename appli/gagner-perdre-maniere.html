@@ -105,11 +105,11 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
 </style>
 <header class="top"><div class="hw">
  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 32A17 17 0 0 1 22.5 15.1" fill="none" stroke="#c0392b" stroke-width="7"/><path d="M25.5 15.1A17 17 0 0 1 41 32" fill="none" stroke="#2f8a52" stroke-width="7"/><path d="M24 32L34.5 22.6" stroke="#d9a21b" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="32" r="4" fill="#f3f1ec"/><path d="M24 4.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#d9a21b"/></svg><span><h1>Gagner ou perdre <span>avec la manière</span></h1><span class="auth">Une proposition de Christophe Honthaas</span><small id="hdrsub">Badminton · formes de pratique de N. Mascret · outil enseignant</small></span></div>
- <nav class="navt tabs" id="tabs" aria-label="Rubriques"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button><button data-v="tuto">Tutoriel vidéo</button></nav>
+ <nav class="navt tabs" id="tabs" aria-label="Rubriques"><button data-v="seance">Séance</button><button data-v="matchs">Matchs</button><button data-v="suivi">Suivi et synthèse</button><button data-v="principe">Le principe</button><button data-v="eleves">Élèves</button></nav>
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 9 décembre 2026, 19 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 9 décembre 2026, 20 h 00 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -508,7 +508,7 @@ function sesStats(list){const P={};const P0=id=>P[id]||(P[id]={id,mj:0,v:0,vm:0,
  }}return P}
 
 /* ---------- navigation ---------- */
-const V=["seance","matchs","suivi","principe","eleves","tuto"];const R={};
+const V=["seance","matchs","suivi","principe","eleves"];const R={};
 function go(v){if(!V.includes(v))v="seance";document.querySelectorAll(".view video").forEach(x=>{try{x.pause()}catch(e){}});S.view=v;save();document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));R[v]();window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
 const ZCP=[["Vert et rouge","#2f8a52","#c0392b"],["Bleu et orange (daltonisme)","#2f6690","#d9822b"],["Couleurs EPS Mania","#2f6690","#b4532a"],["Violet et jaune","#6b4fa0","#b8860b"]];
 const zc=()=>S.set.zc||{d:"#2f8a52",c:"#c0392b"};
@@ -589,7 +589,7 @@ function stepify(){const v=document.getElementById("v-seance");if(!v)return;
   if(["Barème","Le terrain et les zones","Options de la fiche"].includes(h)){const d=document.createElement("details");d.className="box fold";const sm=document.createElement("summary");sm.appendChild(h2);d.appendChild(sm);while(b.firstChild)d.appendChild(b.firstChild);if(STOPEN.has(h))d.open=true;d.addEventListener("toggle",()=>{d.open?STOPEN.add(h):STOPEN.delete(h)});P[k].push(d)}else P[k].push(b)});
  const i=Math.max(0,Math.min(4,S.set.step||0)),sum=stSum(),ses=cur();
  const w=document.createElement("div");w.className="stw";
- w.innerHTML=`<div class="sttop"><span class="sm mut">Préparez la séance en cinq étapes ; tout reste modifiable.</span><button class="btn gh sm" data-act="tutogo">▶ Tutoriel vidéo (3 min)</button></div>
+ w.innerHTML=`<div class="sttop"><span class="sm mut">Préparez la séance en cinq étapes ; tout reste modifiable.</span></div>
  <nav class="stn" aria-label="Étapes de la séance">${STEPS.map((t,k)=>`<button data-act="stgo" data-n="${k}" aria-current="${k===i?"step":"false"}" class="${k<i?"done":""}"><span class="sn">${k+1}</span><span class="stt"><b>${t}</b><small>${esc(sum[k])}</small></span></button>`).join("")}</nav>
  <div class="stp"></div>
  <div class="stf"><button class="btn gh" data-act="stp" data-d="-1" ${i?"":'style="visibility:hidden"'}>← Précédent</button><span class="stsum">${ses?"Séance en cours du "+frD(ses.date)+" · ":""}${sum.map(esc).join(" · ")}</span><span class="row" style="gap:8px">${i<4?`<button class="btn" data-act="stp" data-d="1">Suivant →</button>`:""}<button class="btn gh" data-act="fiche">${ses?"Fiches":"Fiche vierge"}</button>${ses?`<button class="btn gh" data-act="start">Nouvelle séance</button><button class="btn pri" data-act="goM">Reprendre les matchs</button>`:`<button class="btn pri" data-act="start">Lancer la séance</button>`}</span></div>`;
