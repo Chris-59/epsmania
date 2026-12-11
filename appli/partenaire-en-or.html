@@ -373,6 +373,50 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partenaire en Or">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="salle-css">
+/* Classes multiples et tablettes d'élèves (pastel et sobre, comme le reste de l'outil) */
+.classbar{display:flex;align-items:center;gap:.5rem .6rem;flex-wrap:wrap;margin:0 0 1rem;padding:.55rem .8rem;background:var(--blanc);border:1px solid var(--gris-clair);border-radius:12px}
+.classbar label{font-weight:700;font-size:.85rem;color:var(--gris)}
+.classbar select{min-height:36px;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.3rem .6rem;background:var(--blanc);color:var(--noir);font-size:.92rem;max-width:min(340px,100%)}
+.qrw{text-align:center;background:#fff;border-radius:12px;padding:8px;margin:.8rem 0}
+.qr{width:min(78vw,380px);height:auto}
+#tb-link,#tb-paste,#tb-code{width:100%;border:1.5px solid var(--gris-clair);border-radius:8px;padding:.5rem .7rem;font:.82rem/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--blanc);color:var(--noir);resize:vertical}
+.tb-opt{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--gris);margin-top:.6rem}
+.tb-result{margin-top:.8rem;padding:.7rem .9rem;border-radius:10px;background:var(--or-soft);border:1px solid var(--gris-clair);font-size:.92rem}
+.tb-result.bad{background:var(--rouille-soft)}
+.tb-warn{margin:.8rem 0 0;padding:.7rem .9rem;border-radius:10px;background:var(--rouille-soft);border:1px solid var(--gris-clair);font-size:.9rem}
+.tb-steps{margin:.4rem 0 0 1.2rem;color:var(--gris);font-size:.92rem;line-height:1.55}
+/* écran des élèves */
+body.tablette .navt,body.tablette .classbar,body.tablette .majtop,body.tablette .a2hs,body.tablette #a2hs{display:none!important}
+body.tablette .brand{pointer-events:none}
+.tb-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.tb-head b{font:700 1.5rem var(--display);margin-right:.6rem}
+.tb-head span{color:var(--gris);font-size:.95rem}
+.tb-h{font:700 clamp(1.6rem,4vw,2.3rem)/1.1 var(--display);margin:.2rem 0 .5rem}
+.tb-lead{color:var(--gris);font-size:1.02rem;margin-bottom:.9rem;max-width:70ch}
+.tb-find{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--gris-clair);border-radius:10px;padding:.5rem .9rem;font-size:1.05rem;background:var(--blanc);color:var(--noir);margin-bottom:.9rem}
+.tab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.tab-btn{min-height:68px;border-radius:12px;border:1.5px solid var(--gris-clair);background:var(--blanc);color:var(--noir);font:700 1.2rem var(--display);cursor:pointer;padding:.5rem .7rem;text-align:center;touch-action:manipulation}
+.tab-btn small{display:block;font:400 .78rem var(--body);color:var(--gris);margin-top:.15rem}
+.tab-btn:hover:not(:disabled){border-color:var(--bleu);background:var(--row-hover)}
+.tab-btn:disabled{opacity:.45;cursor:not-allowed}
+.tab-btn .gb{margin-right:.35rem}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:.4rem}
+.lv-big{min-height:110px;border-radius:14px;border:1.5px solid var(--gris-clair);border-left-width:10px;background:var(--blanc);color:var(--noir);text-align:left;padding:.8rem 1rem;cursor:pointer;display:flex;flex-direction:column;gap:.15rem;touch-action:manipulation}
+.lv-big b{font:700 1.7rem var(--display)}
+.lv-big span{font-weight:700;color:var(--gris)}
+.lv-big small{font-size:.9rem;color:var(--gris)}
+.lv-big.n1{border-left-color:var(--n1)}.lv-big.n2{border-left-color:var(--n2)}.lv-big.n3{border-left-color:var(--n3)}
+.lv-big:hover{background:var(--row-hover)}
+.tb-back{margin-bottom:.8rem}
+.tb-stp{display:flex;gap:.5rem;max-width:340px;margin:.5rem 0 1rem}
+.tb-stp button{width:56px;min-height:56px;border:0;border-radius:10px;background:var(--sunk);color:var(--noir);font-size:1.6rem;font-weight:700;cursor:pointer}
+.tb-stp input{flex:1;min-width:0;text-align:center;font-size:1.6rem;font-weight:800;border:2px solid var(--bleu);border-radius:10px;background:var(--blanc);color:var(--noir);min-height:56px}
+.tb-done{text-align:center;padding:1.2rem 0}
+.tb-ok{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--or-soft);color:var(--or-t);font-size:2.4rem;font-weight:800;margin-bottom:.4rem}
+.tb-rec{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--sep)}
+.tb-foot{margin-top:1.5rem;text-align:center}
+</style>
 <style id="a2hs-css">
 .a2hs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--sf,var(--card,var(--blanc,#fff)));color:var(--ink,var(--noir,#1F2328));border:1px solid var(--ln,var(--line,var(--gris-clair,#d9d5cc)));border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:400 15px/1.45 Barlow,system-ui,sans-serif;text-align:left}
 .a2hs .a2h{display:flex;align-items:center;gap:10px}.a2hs .a2h img{border-radius:10px;flex:none}.a2hs .a2h b{font:700 20px/1.15 "Barlow Condensed",Barlow,sans-serif;flex:1}
@@ -393,6 +437,7 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
       <button class="nav-tab" role="tab" data-view="accueil" aria-selected="true"><span class="ic" aria-hidden="true">🏠</span><span class="lbl">Accueil</span></button>
       <button class="nav-tab" role="tab" data-view="config" aria-selected="false"><span class="ic" aria-hidden="true">⚙</span><span class="lbl">Configuration</span></button>
       <button class="nav-tab" role="tab" data-view="saisie" aria-selected="false"><span class="ic" aria-hidden="true">✏</span><span class="lbl">Saisie</span></button>
+      <button class="nav-tab" role="tab" data-view="tablettes" aria-selected="false"><span class="ic" aria-hidden="true">📱</span><span class="lbl">Tablettes</span></button>
       <button class="nav-tab" role="tab" data-view="synthese" aria-selected="false"><span class="ic" aria-hidden="true">📊</span><span class="lbl">Synthèse</span></button>
       <button class="nav-tab" role="tab" data-view="export" aria-selected="false"><span class="ic" aria-hidden="true">⬇</span><span class="lbl">Export</span></button>
     </nav>
@@ -404,7 +449,9 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 9 décembre 2026, 22 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 11 décembre 2026, 19 h 45 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+
+<div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
 <!-- ============ ACCUEIL ============ -->
 <div id="view-accueil" class="view active">
@@ -428,6 +475,15 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
       </ul>
     </div>
   </section>
+  <div class="card" id="acc-tablette" style="margin-bottom:1.25rem">
+    <div class="card-title">📱 Tablettes d'élèves</div>
+    <p style="max-width:70ch">Laissez deux ou trois tablettes dans la salle : les élèves saisissent eux-mêmes leurs défis, sans attendre l'enseignant, puis vous récupérez les résultats d'un geste. Rien ne passe par un serveur : un lien ou un QR code suffit.</p>
+    <div class="btn-row"><button class="btn btn-or btn-sm" data-go="tablettes" type="button">Préparer les tablettes</button></div>
+    <details style="margin-top:.9rem"><summary style="cursor:pointer;font-weight:700">Je suis sur une tablette d'élèves</summary>
+      <div class="field" style="margin-top:.6rem;max-width:560px"><label for="join-code">Collez ici le lien ou le code de salle donné par l'enseignant</label><input type="text" id="join-code" autocomplete="off"></div>
+      <div class="btn-row"><button class="btn btn-orange btn-sm" id="join-ok" type="button">Rejoindre la salle</button><button class="btn btn-ghost btn-sm" id="join-resume" type="button" hidden></button></div>
+    </details>
+  </div>
   <div class="acc-steps">
     <div class="card"><b class="acc-n">1</b><h3>Votre classe</h3><p>Importez un fichier CSV (Pronote, ENT, tableur), collez une liste ou partez de l’exemple fictif.</p></div>
     <div class="card"><b class="acc-n">2</b><h3>Activité et niveaux</h3><p>Badminton, tennis de table ou toute autre activité : nommez vos niveaux de défi, leurs points et leur critère de réussite.</p></div>
@@ -566,6 +622,52 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
   </div>
 </div>
 
+<!-- ============ TABLETTES (enseignant) ============ -->
+<div id="view-tablettes" class="view">
+  <div class="saisie-header">
+    <div>
+      <div class="saisie-title">Tablettes <span>élèves</span></div>
+      <div class="seance-meta" id="tb-info"></div>
+    </div>
+  </div>
+  <div class="config-grid">
+    <div>
+      <div class="card">
+        <div class="card-title">1 · Préparer les tablettes</div>
+        <p class="note" style="font-size:.92rem">Chaque tablette ouvre le même lien (ou scanne le QR code avec son appareil photo). Elle reçoit la liste de la classe, les niveaux et les règles : les élèves touchent leur prénom, le niveau réussi, puis leur partenaire.</p>
+        <label class="tb-opt"><input type="checkbox" id="tb-compat"> Compatibilité anciennes tablettes (QR code plus dense)</label>
+        <div class="btn-row"><button class="btn btn-orange" id="tb-gen" type="button">📱 Créer le code de salle</button></div>
+        <div class="tb-warn" id="tb-warn" hidden>La liste des élèves ou les niveaux ont changé depuis le dernier code : recréez le code de salle et rouvrez-le sur les tablettes avant de continuer.</div>
+        <div id="tb-out" hidden>
+          <div id="tb-qr"></div>
+          <div class="field"><label for="tb-link">Lien à ouvrir sur chaque tablette</label><textarea id="tb-link" readonly rows="3"></textarea></div>
+          <div class="btn-row"><button class="btn btn-or btn-sm" id="tb-copy" type="button">📋 Copier le lien</button><button class="btn btn-outline btn-sm" id="tb-share" type="button" hidden>↗ Partager</button><a class="btn btn-ghost btn-sm" id="tb-test" href="#" target="_blank" rel="noopener">👁 Voir l'écran élève</a></div>
+          <p class="note" style="margin-top:.8rem">Le lien contient les prénoms de la classe : partagez-le seulement avec les tablettes de la séance (courriel de l'établissement, AirDrop, QR code), pas sur un réseau social. Évitez de modifier la liste ou les niveaux pendant la séance.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">2 · Récupérer les résultats</div>
+        <p class="note" style="font-size:.92rem">Sur chaque tablette, l'élève (ou vous) touche « Envoyer mes résultats ». Scannez le QR code avec l'appareil photo de cet appareil : les saisies entrent seules dans la grille. Sinon, collez ici le lien d'envoi (un par ligne pour plusieurs tablettes).</p>
+        <div class="field"><label for="tb-paste">Liens ou codes d'envoi</label><textarea id="tb-paste" rows="4" placeholder="https://…#res=PEO1.…"></textarea></div>
+        <div class="btn-row"><button class="btn btn-orange" id="tb-import" type="button">⬇ Reprendre les saisies</button><button class="btn btn-ghost btn-sm" data-go="saisie" type="button">✏ Voir la grille</button></div>
+        <div class="tb-result" id="tb-result" hidden></div>
+        <p class="note" id="tb-recus" style="margin-top:.8rem"></p>
+        <p class="note" style="margin-top:.6rem">On peut renvoyer plusieurs fois : seules les nouvelles saisies sont reprises. Si deux élèves saisissent le même duo, le doublon est ignoré.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TABLETTE (élèves) ============ -->
+<div id="view-tablette" class="view">
+  <div class="tb-head"><div><b id="tb-title"></b><span id="tb-sub"></span></div><button class="btn btn-or" id="tb-send" type="button">📤 Envoyer mes résultats</button></div>
+  <div id="tb-step"></div>
+  <div class="card" id="tb-last" style="margin-top:1.4rem" hidden></div>
+  <p class="tb-foot"><button class="btn btn-ghost btn-sm" id="tb-quit" type="button">Quitter la saisie sur tablette (enseignant)</button></p>
+</div>
+
 <!-- ============ SYNTHÈSE ============ -->
 <div id="view-synthese" class="view">
   <div class="saisie-header">
@@ -640,6 +742,9 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 <div id="inf-bg" hidden><div id="inf" role="dialog" aria-modal="true" aria-labelledby="inf-t"><h3 id="inf-t" style="font-family:var(--display);font-size:1.02rem;padding:.9rem 1rem .4rem"></h3><div id="inf-body"></div><div id="inf-foot"><button type="button" id="inf-close">Fermer</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script id="qr-lib">/* qrcode-generator 1.4.4, Kazuhiko Arase, licence MIT */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
 <script>
 "use strict";
 /* ================= ÉTAT ================= */
@@ -661,15 +766,16 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
   return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {}, ident: {}, saisie: "niveaux", unite: "échanges", calcul: "somme", topN: 5, ref20: 0, seuilsOn: false, raw: {},
-    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
+    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {}, salle: null, recus: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
+let QUIET = false, TABLET = false; // QUIET : pas de message pendant un rejeu de saisies ; TABLET : écran d'élèves
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function save() { if (TABLET) return; try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} snap(); }
 const clampDefis = v => Math.max(1, Math.min(40, parseInt(v, 10) || 14));
 function normNiveaux(arr, fb) {
   return [0, 1, 2].map(i => {
@@ -699,22 +805,25 @@ function readSetup(d, into) { // activité, niveaux, règle : lus dans l'état e
   into.rejouer = (d.rejouer === true || d.rejouer === "oui") ? "oui" : d.rejouer === "jamais" ? "jamais" : "niveau";
   into.regle = typeof d.regle === "string" ? d.regle.slice(0, 160) : PRESETS[sp].regle;
 }
+function applyData(d) {
+  state = freshState();
+  if (d && Array.isArray(d.eleves)) {
+    state.eleves = d.eleves.map(String).slice(0, MAX_ELEVES);
+    state.nbDefis = clampDefis(d.nbDefis);
+    state.classe = String(d.classe || "");
+    state.date = d.date || today();
+    state.scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
+    state.partners = (d.partners && typeof d.partners === "object") ? d.partners : {};
+    state.grp = (d.grp && typeof d.grp === "object") ? d.grp : {};
+    state.raw = (d.raw && typeof d.raw === "object") ? d.raw : {};
+    state.ident = (d.ident && typeof d.ident === "object") ? d.ident : {};
+    state.salle = (d.salle && typeof d.salle.id === "string") ? { id: d.salle.id.slice(0, 12), h: String(d.salle.h || "") } : null;
+    state.recus = (d.recus && typeof d.recus === "object") ? d.recus : {};
+    readSetup(d, state);
+  }
+}
 function load() {
-  try {
-    const d = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (d && Array.isArray(d.eleves)) {
-      state.eleves = d.eleves.map(String).slice(0, MAX_ELEVES);
-      state.nbDefis = clampDefis(d.nbDefis);
-      state.classe = String(d.classe || "");
-      state.date = d.date || today();
-      state.scores = (d.scores && typeof d.scores === "object") ? d.scores : {};
-      state.partners = (d.partners && typeof d.partners === "object") ? d.partners : {};
-      state.grp = (d.grp && typeof d.grp === "object") ? d.grp : {};
-      state.raw = (d.raw && typeof d.raw === "object") ? d.raw : {};
-      state.ident = (d.ident && typeof d.ident === "object") ? d.ident : {};
-      readSetup(d, state);
-    }
-  } catch (e) {}
+  try { applyData(JSON.parse(localStorage.getItem(STORE) || "null")); } catch (e) {}
 }
 const hasResults = () => Object.values(state.scores).some(a => Array.isArray(a) && a.some(v => v > 0));
 const plural = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
@@ -804,12 +913,16 @@ document.addEventListener("webkitfullscreenchange", fsUpdate);
 
 /* ================= NAVIGATION ================= */
 function showView(id) {
+  if (TABLET) id = "tablette";
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + id));
   document.querySelectorAll(".nav-tab").forEach(t => t.setAttribute("aria-selected", t.dataset.view === id ? "true" : "false"));
   if (id === "accueil") renderAccueil();
   if (id === "saisie") renderSaisie();
   if (id === "synthese") renderSynthese();
   if (id === "export") renderExportPreview();
+  if (id === "tablettes") renderTablettes();
+  if (id === "tablette") renderTablette();
+  if (!TABLET) renderClassBar();
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
@@ -820,6 +933,7 @@ document.addEventListener("click", e => {
 
 /* ================= ACCUEIL ================= */
 function renderAccueil() {
+  accTablette();
   const box = $("#acc-resume");
   if (!state.eleves.length) { box.hidden = true; return; }
   box.hidden = false;
@@ -1046,7 +1160,7 @@ $("#btn-start").addEventListener("click", () => {
   if (!state.eleves.length) { toast("Ajoutez ou importez au moins un élève.", true); return; }
   if (hasResults()) {
     const effacer = confirm("Des résultats sont déjà saisis.\n\nOK : les effacer et démarrer une nouvelle séance.\nAnnuler : garder les résultats et reprendre la séance.");
-    if (effacer) { state.scores = {}; state.partners = {}; state.raw = {}; }
+    if (effacer) { state.scores = {}; state.partners = {}; state.raw = {}; state.recus = {}; }
   }
   const avant = hasResults();
   fitScores(); save();
@@ -1712,6 +1826,7 @@ $("#json-file").addEventListener("change", e => {
       state.classe = m.classe || "";
       state.date = m.date || today();
       state.nbDefis = clampDefis(m.nbDefis);
+      state.salle = null; state.recus = {};
       readSetup(m, state); // anciennes sauvegardes sans activité : tennis de table et niveaux d'origine
       fitScores(); save(); fillConfig(); renderEleveList();
       toast("Séance chargée · " + plural(state.eleves.length, "élève"));
@@ -1732,16 +1847,381 @@ function download(filename, content, type) {
 /* ================= UTILITAIRES ================= */
 let toastTimer;
 function toast(msg, err) {
+  if (QUIET) return;
   const t = $("#toast"); t.textContent = (err ? "⚠ " : "✓ ") + msg;
   t.classList.toggle("err", !!err); t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), err ? 4200 : 2800);
 }
 
+/* ================= CLASSES MULTIPLES ================= */
+/* Chaque classe (ou séance) garde son propre état dans le navigateur ; « epsmania-partenaire-en-or » reste la copie de la classe ouverte. */
+const LIBK = "epsmania-partenaire-en-or.classes", CLSK = id => "epsmania-partenaire-en-or.classe." + id;
+let lib = { cur: "", list: [] };
+const rnd = n => { let s = ""; while (s.length < n) s += Math.random().toString(36).slice(2); return s.slice(0, n); };
+function libSave() { try { localStorage.setItem(LIBK, JSON.stringify(lib)); } catch (e) {} }
+function libInit() {
+  try { const d = JSON.parse(localStorage.getItem(LIBK) || "null"); if (d && Array.isArray(d.list)) lib = d; } catch (e) {}
+  lib.list = lib.list.filter(c => c && typeof c.id === "string");
+  if (!lib.list.length || !lib.list.some(c => c.id === lib.cur)) {
+    if (!lib.list.length) { lib.list = [{ id: "c" + rnd(6), nom: state.classe, maj: Date.now(), n: state.eleves.length }]; }
+    lib.cur = lib.list[0].id;
+    libSave();
+    snap(lib.cur);
+  }
+}
+function snap() { // enregistre l'état courant dans la fiche de la classe ouverte
+  if (TABLET || !lib.cur) return;
+  try { localStorage.setItem(CLSK(lib.cur), JSON.stringify(state)); } catch (e) {}
+  const c = lib.list.find(x => x.id === lib.cur);
+  if (c && (c.nom !== state.classe || c.n !== state.eleves.length || c.d !== state.date)) { c.nom = state.classe; c.n = state.eleves.length; c.d = state.date; c.maj = Date.now(); libSave(); }
+}
+function readClass(id) { try { return JSON.parse(localStorage.getItem(CLSK(id)) || "null"); } catch (e) { return null; } }
+function renderClassBar() {
+  const sel = $("#cls-sel"); if (!sel) return;
+  sel.innerHTML = lib.list.map(c => `<option value="${esc(c.id)}"${c.id === lib.cur ? " selected" : ""}>${esc((c.nom || "Classe sans nom") + (c.d ? " · " + c.d.slice(8, 10) + "/" + c.d.slice(5, 7) : "") + (c.n ? " · " + plural(c.n, "élève") : ""))}</option>`).join("");
+  $("#cls-del").disabled = lib.list.length < 2;
+}
+function switchClass(id, versConfig) {
+  if (id === lib.cur) return;
+  const d = readClass(id); if (!d) { toast("Cette classe est introuvable sur cet appareil.", true); renderClassBar(); return; }
+  snap();
+  applyData(d);
+  lib.cur = id; libSave(); save();
+  closeImport(); fillConfig(); renderEleveList(); renderClassBar();
+  const v = document.querySelector(".view.active"), vid = v ? v.id.replace("view-", "") : "accueil";
+  showView(versConfig ? "config" : vid);
+  toast("Classe ouverte : " + (state.classe || "sans nom"));
+}
+function addClass(same) {
+  snap();
+  let s;
+  if (same) { s = JSON.parse(JSON.stringify(state)); s.scores = {}; s.partners = {}; s.raw = {}; s.recus = {}; s.salle = null; s.date = today(); }
+  else { s = freshState(); }
+  const id = "c" + rnd(6);
+  lib.list.push({ id, nom: s.classe, maj: Date.now(), n: s.eleves.length });
+  try { localStorage.setItem(CLSK(id), JSON.stringify(s)); } catch (e) { toast("Enregistrement impossible : espace du navigateur plein.", true); lib.list.pop(); return; }
+  libSave();
+  switchClass(id, !same);
+  if (same) toast("Nouvelle séance prête : mêmes élèves et mêmes défis, résultats vides.");
+}
+$("#cls-sel").addEventListener("change", e => switchClass(e.target.value, false));
+$("#cls-new").addEventListener("click", () => addClass(false));
+$("#cls-same").addEventListener("click", () => addClass(true));
+$("#cls-del").addEventListener("click", () => {
+  if (lib.list.length < 2) return;
+  if (!confirm("Supprimer la classe « " + (state.classe || "sans nom") + " » avec ses élèves et ses résultats ? Cette action est définitive.")) return;
+  const old = lib.cur;
+  lib.list = lib.list.filter(c => c.id !== old);
+  try { localStorage.removeItem(CLSK(old)); } catch (e) {}
+  const next = lib.list[0].id;
+  lib.cur = ""; // la classe supprimée ne doit pas être réenregistrée
+  const d = readClass(next);
+  applyData(d); lib.cur = next; libSave(); save();
+  closeImport(); fillConfig(); renderEleveList(); renderClassBar(); showView("accueil");
+  toast("Classe supprimée");
+});
+$("#cfg-classe").addEventListener("input", e => { state.classe = e.target.value.trim(); save(); renderClassBar(); });
+
+/* ================= TABLETTES ÉLÈVES ================= */
+/* Sans serveur ni compte : la salle (élèves, niveaux, règles) voyage dans un lien ou un QR code ; les saisies reviennent
+   dans un code d'envoi que l'enseignant colle (ou ouvre) dans sa propre application. Les données restent dans les navigateurs. */
+const TBK = "epsmania-partenaire-en-or.tablette.", TBLAST = "epsmania-partenaire-en-or.tablette-derniere";
+let T = null, UI = { step: "who" }, tbTimer = 0;
+const b64u = {
+  enc(bytes) { let s = ""; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
+  dec(str) { str = str.replace(/-/g, "+").replace(/_/g, "/"); while (str.length % 4) str += "="; const s = atob(str), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+};
+async function packObj(o, forcePlain) {
+  const raw = new TextEncoder().encode(JSON.stringify(o)), plain = "j" + b64u.enc(raw);
+  if (forcePlain || !window.CompressionStream || plain.length < 600) return plain;
+  try {
+    const cs = new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    const z = "z" + b64u.enc(new Uint8Array(await new Response(cs).arrayBuffer()));
+    return z.length < plain.length ? z : plain;
+  } catch (e) { return plain; }
+}
+async function unpackObj(s) {
+  s = String(s || "").trim();
+  const t = s[0], bytes = b64u.dec(s.slice(1));
+  if (t === "j") return JSON.parse(new TextDecoder().decode(bytes));
+  if (t !== "z") throw new Error("format");
+  if (!window.DecompressionStream) throw new Error("ancien");
+  const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return JSON.parse(new TextDecoder().decode(new Uint8Array(await new Response(ds).arrayBuffer())));
+}
+function hash36(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+const rosterHash = () => hash36(state.eleves.join("|") + "#" + state.nbNiv + state.saisie);
+const baseURL = () => location.href.split("#")[0];
+function qrSVG(text) { try { const q = qrcode(0, "L"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }).replace("<svg ", '<svg class="qr" role="img" aria-label="QR code" '); } catch (x) { return ""; } }
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) {}
+  const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); return ok;
+}
+function qrOrNote(link) { return link.length > 2300 ? '<p class="note">Ce lien est trop long pour un QR code : copiez-le et envoyez-le aux tablettes.</p>' : '<div class="qrw">' + qrSVG(link) + "</div>"; }
+
+/* enseignant : une saisie d'élève devient une ligne de la grille (première case libre, réciprocité comprise) */
+function applyEv(a, b, k, raw) {
+  const nom = state.eleves[a], P = b >= 0 ? (state.eleves[b] || "") : "";
+  if (!nom || !state.scores[nom] || !(k >= 1 && k <= state.nbNiv) || P === nom) return "ko";
+  const sc = state.scores[nom], pa = state.partners[nom];
+  if (P && state.rejouer !== "oui" && sc.some((v, j) => v > 0 && pa[j] === P && (state.rejouer === "jamais" || v === k))) return "dup";
+  let val = null;
+  if (BRUT()) { val = parseFloat(raw); if (!isFinite(val) || val < 0) return "ko"; val = Math.round(val * 100) / 100; }
+  const d = sc.findIndex((v, j) => !v && !pa[j]);
+  if (d < 0) return "full";
+  sc[d] = k; pa[d] = P; if (BRUT()) state.raw[nom][d] = val;
+  if (P) mirror(nom, d, k, P, val);
+  return "ok";
+}
+function setQuiet(f) { QUIET = true; try { return f(); } finally { QUIET = false; } }
+const CODE_RE = /PEO1\.[A-Za-z0-9]+\.[A-Za-z0-9]+\.[zj][A-Za-z0-9_-]+/g;
+async function importResults(text) {
+  const codes = String(text || "").match(CODE_RE) || [];
+  if (!codes.length) return { err: "Aucun code d'envoi reconnu dans ce texte." };
+  fitScores();
+  const sum = { ok: 0, dup: 0, full: 0, ko: 0, tablettes: new Set(), refus: [] }, curH = rosterHash();
+  for (const code of codes) {
+    const [, room, tid, pay] = code.match(/^PEO1\.([^.]+)\.([^.]+)\.(.+)$/);
+    if (!state.salle || state.salle.id !== room) { sum.refus.push("Tablette " + tid + " : ce code vient d'une autre salle."); continue; }
+    let d; try { d = await unpackObj(pay); } catch (e) { sum.refus.push("Tablette " + tid + " : code illisible" + (e && e.message === "ancien" ? " (navigateur trop ancien)" : "") + "."); continue; }
+    if (!d || !Array.isArray(d.e) || d.h !== curH || state.salle.h !== curH) { sum.refus.push("Tablette " + tid + " : la liste des élèves ou les niveaux ont changé depuis la création du code de salle."); continue; }
+    const deja = state.recus[tid] || 0;
+    let maxId = deja - 1;
+    d.e.filter(x => Array.isArray(x) && x[0] >= deja).sort((x, y) => x[0] - y[0]).forEach(x => {
+      const r = setQuiet(() => applyEv(+x[1], +x[2], +x[3], x[4]));
+      sum[r]++; sum.tablettes.add(tid); maxId = Math.max(maxId, +x[0]);
+    });
+    state.recus[tid] = maxId + 1;
+  }
+  fitScores(); save();
+  return sum;
+}
+function sumText(s) {
+  if (s.err) return s.err;
+  const p = [];
+  if (s.ok) p.push(plural(s.ok, "saisie reprise", "saisies reprises"));
+  if (s.dup) p.push(plural(s.dup, "doublon ignoré", "doublons ignorés") + " (duo déjà noté)");
+  if (s.full) p.push(plural(s.full, "saisie refusée", "saisies refusées") + " (plus de défi libre)");
+  if (s.ko) p.push(plural(s.ko, "saisie invalide", "saisies invalides"));
+  if (!p.length && !s.refus.length) p.push("rien de nouveau depuis la dernière récupération");
+  return p.join(" · ");
+}
+function renderTablettes() {
+  const ok = state.eleves.length > 0;
+  $("#tb-info").innerHTML = ok ? `<span class="meta-pill">${plural(state.eleves.length, "élève")}</span><span class="meta-pill">${PRESETS[state.sport].emo} ${esc(sportLabel() || "Activité")}</span>${state.classe ? `<span class="meta-pill">${esc(state.classe)}</span>` : ""}` : "";
+  $("#tb-warn").hidden = !(state.salle && state.salle.h !== rosterHash());
+  const r = Object.keys(state.recus || {}).sort();
+  $("#tb-recus").innerHTML = r.length ? "<b>Déjà repris :</b> " + r.map(t => "tablette " + esc(t) + " (" + plural(state.recus[t], "saisie") + ")").join(" · ") : "Aucune tablette récupérée pour l'instant.";
+}
+$("#tb-gen").addEventListener("click", async () => {
+  if (!state.eleves.length) { toast("Ajoutez d'abord les élèves dans la configuration.", true); return; }
+  readConfig(); readNiveaux(); fitScores();
+  const h = rosterHash();
+  if (!state.salle || state.salle.h !== h) { state.salle = { id: rnd(4), h }; state.recus = {}; }
+  save();
+  const cfg = { v: 1, id: state.salle.id, h, c: state.classe, d: state.date, s: state.sport, sn: state.sportNom, n: state.niveaux.map(x => [x.nom, x.pts, x.desc, x.seuil]), nn: state.nbNiv, rj: state.rejouer, rc: state.reciproque ? 1 : 0, sa: state.saisie, u: state.unite, so: state.seuilsOn ? 1 : 0, g: state.nbGrp, gm: state.grpMode, e: state.eleves, gr: state.eleves.map(n => grpOf(n)), r: state.regle, nd: state.nbDefis };
+  const link = baseURL() + "#salle=" + await packObj(cfg, $("#tb-compat").checked);
+  $("#tb-qr").innerHTML = qrOrNote(link);
+  $("#tb-link").value = link;
+  $("#tb-test").href = link;
+  $("#tb-out").hidden = false;
+  renderTablettes();
+});
+$("#tb-copy").addEventListener("click", async () => toast((await copyText($("#tb-link").value)) ? "Lien copié" : "Copie impossible : sélectionnez le lien à la main.", false));
+if (navigator.share) { $("#tb-share").hidden = false; $("#tb-share").addEventListener("click", () => navigator.share({ title: "Partenaire en Or : tablette élèves", url: $("#tb-link").value }).catch(() => {})); }
+$("#tb-import").addEventListener("click", async () => {
+  const s = await importResults($("#tb-paste").value);
+  const box = $("#tb-result");
+  box.hidden = false;
+  box.className = "tb-result" + (s.err || (!s.ok && s.refus && s.refus.length) ? " bad" : "");
+  box.innerHTML = esc(sumText(s)) + (s.refus && s.refus.length ? "<br>" + s.refus.map(esc).join("<br>") : "");
+  if (!s.err && s.ok) { $("#tb-paste").value = ""; toast(plural(s.ok, "saisie reprise", "saisies reprises") + " dans la grille"); }
+  renderTablettes();
+});
+async function resFromHash(code) { // lien d'envoi ouvert sur l'appareil de l'enseignant (QR scanné avec l'appareil photo)
+  const m = String(code).match(/^PEO1\.([^.]+)\./); const room = m ? m[1] : "";
+  history.replaceState(null, "", baseURL());
+  if (!room) { toast("Lien d'envoi illisible.", true); showView("accueil"); return; }
+  if (!state.salle || state.salle.id !== room) {
+    const c = lib.list.find(x => { const d = readClass(x.id); return d && d.salle && d.salle.id === room; });
+    if (c) { switchClass(c.id, false); }
+    else { toast("Cette salle n'existe pas sur cet appareil : ouvrez le lien là où la classe est enregistrée, ou collez le code dans l'onglet Tablettes.", true); showView("tablettes"); $("#tb-paste").value = "PEO1." + String(code).slice(5); return; }
+  }
+  const s = await importResults("PEO1." + String(code).slice(5));
+  showView("tablettes");
+  const box = $("#tb-result"); box.hidden = false; box.className = "tb-result" + (s.err || (!s.ok && s.refus && s.refus.length) ? " bad" : "");
+  box.innerHTML = esc(sumText(s)) + (s.refus && s.refus.length ? "<br>" + s.refus.map(esc).join("<br>") : "");
+  toast(s.ok ? plural(s.ok, "saisie reprise", "saisies reprises") + " dans la grille" : sumText(s), !s.ok && !!(s.err || s.refus.length));
+}
+
+/* tablette d'élèves */
+const tsave = () => { try { localStorage.setItem(T.key, JSON.stringify(T)); } catch (e) { toast("Enregistrement impossible sur cette tablette : espace plein ou navigation privée.", true); } };
+const rndTid = () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)] + (2 + Math.floor(Math.random() * 8));
+function stateFromCfg(c) {
+  state = freshState();
+  readSetup({ sport: c.s, sportNom: c.sn, niveaux: (c.n || []).map(a => ({ nom: a[0], pts: a[1], desc: a[2], seuil: a[3] })), nbNiv: c.nn, rejouer: c.rj, reciproque: !!c.rc, saisie: c.sa, unite: c.u, seuilsOn: !!c.so, nbGrp: c.g, grpMode: c.gm, regle: c.r }, state);
+  state.eleves = c.e.map(String).slice(0, MAX_ELEVES); state.classe = String(c.c || ""); state.date = c.d || today(); state.nbDefis = clampDefis(c.nd);
+  state.grp = {}; state.eleves.forEach((n, i) => { state.grp[n] = (c.gr && c.gr[i]) | 0; });
+  fitScores();
+}
+function tRebuild() { // l'état de la tablette est toujours rejoué depuis le journal des saisies
+  stateFromCfg(T.cfg);
+  return setQuiet(() => T.log.map(e => applyEv(e.a, e.b, e.k, e.r)));
+}
+function enterTablet() {
+  TABLET = true; document.body.classList.add("tablette");
+  UI = { step: "who" }; tRebuild(); showView("tablette");
+}
+async function joinSalle(payload) {
+  const c = await unpackObj(payload);
+  if (!c || c.v !== 1 || !Array.isArray(c.e) || !c.e.length || typeof c.id !== "string" || !/^[A-Za-z0-9]+$/.test(c.id)) throw new Error("format");
+  const key = TBK + c.id; let t = null;
+  try { t = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+  if (!t || !Array.isArray(t.log)) t = { tid: rndTid(), next: 0, log: [] };
+  t.cfg = c; t.key = key; T = t; tsave();
+  try { localStorage.setItem(TBLAST, c.id); } catch (e) {}
+  enterTablet();
+}
+function resumeTablet() {
+  let id = ""; try { id = localStorage.getItem(TBLAST) || ""; } catch (e) {}
+  if (!id) return false;
+  let t = null; try { t = JSON.parse(localStorage.getItem(TBK + id) || "null"); } catch (e) {}
+  if (!t || !t.cfg || !Array.isArray(t.log)) return false;
+  T = t; T.key = TBK + id; enterTablet(); return true;
+}
+function accTablette() {
+  let n = 0, id = ""; try { id = localStorage.getItem(TBLAST) || ""; const t = id && JSON.parse(localStorage.getItem(TBK + id) || "null"); n = t && Array.isArray(t.log) ? t.log.length : 0; } catch (e) {}
+  const b = $("#join-resume"); b.hidden = !n; b.textContent = "Reprendre la saisie de cette tablette (" + plural(n, "saisie") + ")";
+}
+$("#join-ok").addEventListener("click", async () => {
+  const txt = $("#join-code").value.trim(); if (!txt) { toast("Collez le lien ou le code donné par l'enseignant.", true); return; }
+  const m = txt.match(/#salle=([A-Za-z0-9_-]+)/);
+  try { await joinSalle(m ? m[1] : txt); history.replaceState(null, "", baseURL() + "#salle=" + (m ? m[1] : txt)); }
+  catch (e) { toast(e && e.message === "ancien" ? "Cette tablette est trop ancienne pour ce code : demandez un code « compatible anciennes tablettes »." : "Code de salle illisible : vérifiez qu'il est complet.", true); }
+});
+$("#join-resume").addEventListener("click", () => { if (!resumeTablet()) toast("Aucune saisie à reprendre sur cet appareil.", true); });
+async function bootSalle() {
+  const h = location.hash;
+  try {
+    if (/^#salle=/.test(h)) await joinSalle(h.slice(7));
+    else if (/^#res=/.test(h)) await resFromHash(h.slice(5));
+  } catch (e) {
+    showView("accueil");
+    toast(e && e.message === "ancien" ? "Cette tablette est trop ancienne pour ce lien : demandez un code « compatible anciennes tablettes »." : "Lien ou code illisible : vérifiez qu'il est complet.", true);
+  }
+}
+
+function tNom(i) { return state.eleves[i]; }
+function tFree(i) { const n = tNom(i); return state.scores[n].some((v, j) => !v && !state.partners[n][j]); }
+function tDispo(i, k) {
+  const nom = tNom(i), sc = state.scores[nom], pa = state.partners[nom];
+  const used = new Set(sc.map((x, j) => ((state.rejouer === "jamais" ? x > 0 : x === k) && pa[j]) ? pa[j] : null).filter(Boolean));
+  const elig = state.eleves.filter(e => canPlay(nom, e));
+  return { elig, dispo: elig.filter(e => state.rejouer === "oui" || !used.has(e)), used };
+}
+function tBack(txt) { return `<p class="tb-back"><button type="button" class="btn btn-ghost btn-sm" data-act="back">← ${esc(txt)}</button></p>`; }
+async function renderTablette() {
+  if (!T) return;
+  clearTimeout(tbTimer);
+  $("#tb-title").textContent = "Tablette " + T.tid;
+  $("#tb-sub").textContent = [state.classe, sportLabel()].filter(Boolean).join(" · ");
+  const box = $("#tb-step"), n = T.log.length;
+  $("#tb-send").textContent = "📤 Envoyer mes résultats" + (n ? " (" + n + ")" : "");
+  let h = "";
+  if (UI.step === "who") {
+    const order = state.eleves.map((_, i) => i).sort((x, y) => tNom(x).localeCompare(tNom(y), "fr", { sensitivity: "base" }));
+    h = `<h2 class="tb-h">Qui es-tu ?</h2><p class="tb-lead">1. Touche ton prénom · 2. Touche le niveau réussi · 3. Touche ton partenaire. ${state.reciproque ? "C'est noté pour vous deux : un seul de vous saisit." : ""}</p>
+      <input type="search" id="tb-find" class="tb-find" placeholder="🔍 Cherche ton prénom" autocomplete="off" aria-label="Chercher ton prénom">
+      <div class="tab-grid" id="tb-who">${order.map(i => { const nom = tNom(i), f = tFree(i), nb = state.scores[nom].filter(v => v > 0).length; return `<button type="button" class="tab-btn" data-act="who" data-i="${i}" data-q="${esc(nom.toLowerCase())}"${f ? "" : " disabled"}>${badge(nom)}${esc(nom)}<small>${f ? plural(nb, "défi") + " réalisé" + (nb > 1 ? "s" : "") : "tous les défis réalisés"}</small></button>`; }).join("")}</div>`;
+  } else if (UI.step === "lvl") {
+    const nom = tNom(UI.i);
+    if (BRUT()) {
+      h = tBack("Ce n'est pas moi") + `<h2 class="tb-h">${esc(nom)}, quel est votre score ?</h2><p class="tb-lead">Score du duo (${esc(state.unite)}).</p>
+        <div class="stp tb-stp"><button type="button" data-act="minus" aria-label="Moins un">−</button><input type="number" id="tb-val" inputmode="decimal" min="0" step="any" value="${UI.raw != null ? esc(UI.raw) : ""}"><button type="button" data-act="plus" aria-label="Plus un">+</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-orange acc-big" data-act="score">Continuer : choisir le partenaire →</button></div>`;
+    } else {
+      h = tBack("Ce n'est pas moi") + `<h2 class="tb-h">${esc(nom)}, quel défi as-tu réussi ?</h2><p class="tb-lead">${state.regle ? esc(state.regle) : "Touche le niveau que vous venez de réussir."}</p>
+        <div class="lv-grid">${LV().map(k => { const nv = state.niveaux[k - 1]; return `<button type="button" class="lv-big n${k}" data-act="lvl" data-k="${k}"><b>${esc(nv.nom)}</b><span>${esc(ptsTxt(nv.pts))}</span>${nv.desc ? `<small>${esc(nv.desc)}</small>` : ""}</button>`; }).join("")}</div>`;
+    }
+  } else if (UI.step === "partner") {
+    const nom = tNom(UI.i), k = BRUT() ? 1 : UI.k, r = tDispo(UI.i, k);
+    h = tBack("Changer le niveau") + `<h2 class="tb-h">${esc(nom)}, avec qui as-tu joué ?</h2><p class="tb-lead">${BRUT() ? "Score : " + esc(fmtN(UI.raw)) + " " + esc(state.unite) : esc(state.niveaux[k - 1].nom) + (state.niveaux[k - 1].desc ? " · " + esc(state.niveaux[k - 1].desc) : "")} · ${plural(r.dispo.length, "partenaire possible", "partenaires possibles")}.</p>
+      ${r.dispo.length ? `<div class="tab-grid">${r.dispo.map(e => `<button type="button" class="tab-btn" data-act="partner" data-p="${state.eleves.indexOf(e)}">${badge(e)}${esc(e)}${r.used.has(e) ? "<small>déjà joué ensemble</small>" : ""}</button>`).join("")}</div>` : `<p class="note" style="margin:.6rem 0">${r.elig.length ? "Tu as déjà joué avec tous les partenaires possibles à ce niveau." : "Aucun partenaire possible avec les groupes choisis."}</p>`}
+      <div class="btn-row"><button type="button" class="btn btn-ghost" data-act="partner" data-p="-1">Sans partenaire</button></div>`;
+  } else if (UI.step === "done") {
+    const e = T.log.find(x => x.id === UI.ev); if (!e) { UI = { step: "who" }; return renderTablette(); }
+    const nv = BRUT() ? esc(fmtN(e.r)) + " " + esc(state.unite) : esc(state.niveaux[e.k - 1].nom) + " · " + esc(ptsTxt(state.niveaux[e.k - 1].pts));
+    h = `<div class="tb-done"><div class="tb-ok">✓</div><h2 class="tb-h">C'est enregistré !</h2><p class="tb-lead"><b>${esc(tNom(e.a))}</b>${e.b >= 0 ? " avec <b>" + esc(tNom(e.b)) + "</b>" : ""} : ${nv}</p>
+      <div class="btn-row" style="justify-content:center"><button type="button" class="btn btn-orange acc-big" data-act="next">OK, au suivant</button>${e.l ? "" : `<button type="button" class="btn btn-ghost" data-act="undo" data-id="${e.id}">↩ Annuler cette saisie</button>`}</div></div>`;
+    tbTimer = setTimeout(() => { if (UI.step === "done") { UI = { step: "who" }; renderTablette(); } }, 7000);
+  } else if (UI.step === "send") {
+    const pay = await packObj({ h: T.cfg.h, e: T.log.map(e => [e.id, e.a, e.b, e.k, e.r]) }, UI.plain), code = "PEO1." + T.cfg.id + "." + T.tid + "." + pay, link = baseURL().replace(/#.*$/, "") + "#res=" + code;
+    T.log.forEach(e => { e.l = 1; }); tsave();
+    h = tBack("Retour à la saisie") + `<h2 class="tb-h">Envoyer mes résultats à l'enseignant</h2>
+      <p class="tb-lead">${plural(n, "saisie")} dans cette tablette. L'enseignant scanne ce QR code avec l'appareil photo de son appareil, ou reçoit le lien.</p>
+      ${n ? qrOrNote(link) : '<p class="note">Aucune saisie pour l\'instant.</p>'}
+      <div class="field" style="margin-top:.8rem"><label for="tb-code">Lien d'envoi (à copier ou à partager)</label><textarea id="tb-code" readonly rows="3">${esc(link)}</textarea></div>
+      <div class="btn-row"><button type="button" class="btn btn-or" data-act="copy">📋 Copier le lien</button>${navigator.share ? '<button type="button" class="btn btn-outline" data-act="share">↗ Partager</button>' : ""}</div>
+      <p class="note" style="margin-top:.8rem">Vous pouvez continuer à saisir ensuite, puis renvoyer : l'enseignant ne reprend que les nouvelles saisies. Après l'envoi, une erreur se corrige dans la grille de l'enseignant.</p>`;
+  }
+  box.innerHTML = h;
+  const rec = T.log.slice(-5).reverse();
+  $("#tb-last").innerHTML = (UI.step === "who" && rec.length) ? `<div class="card-title">🕑 Dernières saisies de cette tablette</div>` + rec.map(e => `<div class="tb-rec"><span>${esc(tNom(e.a))}${e.b >= 0 ? " + " + esc(tNom(e.b)) : ""} · ${BRUT() ? esc(fmtN(e.r)) + " " + esc(state.unite) : esc(state.niveaux[e.k - 1].nom)}</span>${e.l ? '<small class="note">envoyée</small>' : `<button type="button" class="btn btn-ghost btn-sm" data-act="undo" data-id="${e.id}" aria-label="Annuler cette saisie">✕ Annuler</button>`}</div>`).join("") : "";
+  $("#tb-last").hidden = !$("#tb-last").innerHTML;
+  if (UI.step === "lvl" && BRUT()) setTimeout(() => { const v = $("#tb-val"); if (v) v.focus(); }, 60);
+}
+function tCommit(p) {
+  const e = { id: T.next++, a: UI.i, b: p, k: BRUT() ? 1 : UI.k, r: BRUT() ? UI.raw : null, l: 0 };
+  T.log.push(e);
+  const res = tRebuild(), last = res[res.length - 1];
+  if (last !== "ok") {
+    T.log.pop(); T.next--; tRebuild();
+    toast(last === "dup" ? "Vous avez déjà joué ensemble à ce niveau." : last === "full" ? "Tous tes défis sont déjà réalisés." : "Saisie impossible.", true);
+    UI = { step: "who" }; renderTablette(); return;
+  }
+  tsave(); UI = { step: "done", ev: e.id }; renderTablette();
+}
+$("#view-tablette").addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act;
+  if (a === "who") { UI = { step: "lvl", i: +b.dataset.i }; renderTablette(); }
+  else if (a === "back") { UI = UI.step === "partner" ? { step: "lvl", i: UI.i } : { step: "who" }; renderTablette(); }
+  else if (a === "lvl") { UI = { step: "partner", i: UI.i, k: +b.dataset.k }; renderTablette(); }
+  else if (a === "minus" || a === "plus") { const v = $("#tb-val"), x = parseFloat(String(v.value).replace(",", ".")) || 0; v.value = Math.max(0, Math.round((x + (a === "plus" ? 1 : -1)) * 100) / 100); }
+  else if (a === "score") {
+    const x = parseFloat(String($("#tb-val").value).replace(",", "."));
+    if (!isFinite(x) || x < 0) { toast("Entre d'abord le score (un nombre positif ou nul).", true); return; }
+    UI = { step: "partner", i: UI.i, k: 1, raw: Math.round(x * 100) / 100 }; renderTablette();
+  }
+  else if (a === "partner") tCommit(+b.dataset.p);
+  else if (a === "next") { UI = { step: "who" }; renderTablette(); }
+  else if (a === "undo") {
+    const id = +b.dataset.id, e = T.log.find(x => x.id === id);
+    if (e && !e.l) { T.log = T.log.filter(x => x.id !== id); tsave(); tRebuild(); toast("Saisie annulée"); }
+    UI = { step: "who" }; renderTablette();
+  }
+  else if (a === "copy") toast((await copyText($("#tb-code").value)) ? "Lien copié" : "Copie impossible : sélectionnez le lien à la main.", false);
+  else if (a === "share") navigator.share({ title: "Résultats Partenaire en Or", url: $("#tb-code").value }).catch(() => {});
+});
+$("#view-tablette").addEventListener("input", e => {
+  if (e.target.id !== "tb-find") return;
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#tb-who .tab-btn").forEach(x => { x.hidden = !!q && !x.dataset.q.includes(q); });
+});
+$("#tb-send").addEventListener("click", () => { UI = { step: "send" }; renderTablette(); });
+$("#tb-quit").addEventListener("click", () => {
+  if (!confirm("Quitter la saisie sur tablette ? Les saisies restent enregistrées sur cet appareil et pourront être reprises depuis la page d'accueil.")) return;
+  location.href = baseURL();
+});
+
 /* ================= DÉMARRAGE ================= */
-load(); applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
-fillConfig(); renderEleveList(); fsUpdate();
-if (state.eleves.length && hasResults()) { showView("saisie"); toast("Séance précédente retrouvée : reprise de la saisie"); }
+load(); libInit(); applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+fillConfig(); renderEleveList(); fsUpdate(); renderClassBar();
+if (/^#(salle|res)=/.test(location.hash)) showView("accueil"); // tablette ou lien d'envoi : géré par bootSalle()
+else if (state.eleves.length && hasResults()) { showView("saisie"); toast("Séance précédente retrouvée : reprise de la saisie"); }
 else showView("accueil");
+bootSalle();
 </script>
 <script id="a2hs-js">
 (function(){const C={"key": "peo-install-v1", "icon": "icones/peo-192.png", "ios": "passez par l’onglet <b>Export</b> : téléchargez le fichier JSON ici, puis chargez-le dans l’application."};let bip=null;
