@@ -239,6 +239,52 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .bt td img{width:26px;height:26px;border-radius:50%;vertical-align:middle}
 .bt tr.cl{cursor:pointer}.bt tr.cl:hover td{background:var(--sf2)}
 
+
+/* AFC */
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.refs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 14px}
+.refs button b{font:700 20px/1.1 var(--display)}.refs button span{font-size:13px;color:var(--mu)}
+.refs button[aria-pressed=true]{border:2px solid var(--ru);padding:9px 13px;background:color-mix(in srgb,var(--ru) 8%,var(--sf))}
+.afcl{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.afcl label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ln);border-radius:12px;padding:9px 12px;background:var(--sf);cursor:pointer}
+.afcl input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ru)}
+.afcl span{display:flex;flex-direction:column;gap:2px;font-size:15px}.afcl small{color:var(--mu);font-size:13px}
+.lvs{display:inline-grid;grid-template-columns:repeat(4,34px);gap:4px}
+.lvs button{height:32px;border-radius:8px;border:1px solid var(--ln);background:var(--sf2);font-weight:800;font-size:13.5px;padding:0;color:var(--mu)}
+.lvs button.pr{border:2px dashed var(--ink);color:var(--ink)}
+.lvs button[aria-pressed=true]{border:1px solid transparent;color:#1d1400}
+.lvs button.l1[aria-pressed=true]{background:var(--rus);color:var(--ruk);border-color:var(--ru)}.lvs button.l2[aria-pressed=true]{background:var(--r1)}.lvs button.l3[aria-pressed=true]{background:var(--r2)}.lvs button.l4[aria-pressed=true]{background:var(--bls);color:var(--blk);border-color:var(--bl)}
+.afct th,.afct td{padding:6px 8px;white-space:nowrap}.afct th{text-align:left}
+.afct tr.cur td{background:var(--sf2)}
+.afn{border:0;background:none;font-weight:700;font-size:14.5px;padding:4px 0;color:var(--ink);text-align:left}
+.afn:hover{color:var(--ru)}
+.afd{border-top:1px solid var(--ln);padding:10px 0}.afd:first-of-type{border-top:0}.afd p{margin:0 0 4px}
+.afdr{display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:auto auto;gap:6px 12px;align-items:center;justify-content:start}
+.afdr{grid-template-columns:repeat(2,max-content);}
+.afdr span{font-size:13.5px;color:var(--mu);font-weight:600}
+.echb summary{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:16px}
+.echg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 14px}
+.eche{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--ln)}
+.eche span{font-weight:600;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc .in.i3{grid-template-columns:1.2fr 1fr 1fr}
+.obr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border-top:1px solid var(--ln);padding-top:8px;font-size:13.5px}
+.obr .seg button{min-height:32px;font-size:13px;padding:0 10px}
+@media(max-width:800px){.refs{grid-template-columns:1fr}}
+.fc .ff .cs{flex:1 1 100%;display:flex;gap:2mm;align-items:flex-end}.fc .ff .cs .w{flex:1}
+.apage{font:10pt/1.3 Barlow,Arial,sans-serif;color:#000;background:#fff;page-break-after:always;break-after:page}
+.apage:last-child{page-break-after:auto;break-after:auto}
+.apage .ah{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.2pt solid #333;padding-bottom:2mm;margin-bottom:4mm}
+.apage h2{font:700 20pt/1.1 "Barlow Condensed",Arial,sans-serif;margin:0}.apage .ah p{margin:1mm 0 0;font-size:9.5pt}.apage .ar{color:#555;text-align:right;white-space:nowrap;margin-left:6mm}
+.apage h3{font:700 13pt/1.1 "Barlow Condensed",Arial,sans-serif;margin:5mm 0 2mm}
+.apage .at{width:100%;border-collapse:collapse;font-size:9.5pt}
+.apage .at th,.apage .at td{border:.6pt solid #888;padding:1.6mm 2mm;color:#000;vertical-align:middle}.apage .at th{background:#eee;font-size:8.5pt}
+.apage .at td.c,.apage .at th.c{text-align:center;width:17mm}.apage .at .sep{width:26mm;white-space:nowrap}
+.apage .ev{font-size:8.5pt;color:#444;margin-top:1mm}
+.apage .bx{display:inline-grid;place-items:center;width:5mm;height:5mm;border:.8pt solid #333;border-radius:1mm;font-weight:700}
+.apage .bx.on{background:#f4e6b8}
+.apage .dots{color:#777;font-size:8.5pt;letter-spacing:.5pt}
+.apage .lines{display:flex;flex-direction:column;gap:7mm;margin-top:3mm}.apage .lines span{border-bottom:.6pt solid #888;height:1px}
+
 /* impression des fiches */
 #print{display:none}
 @media print{
@@ -335,10 +381,10 @@ body.tel main{padding:0}
   <button class="tool fsb" type="button" id="btnFull" title="Plein écran" aria-label="Plein écran">⛶</button>
  </div>
  <nav class="navt" id="tabs" aria-label="Rubriques">
-  <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
+  <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="afc">AFC</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 12 h 28 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 13 h 47 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -347,6 +393,7 @@ body.tel main{padding:0}
 <section class="view" id="v-saisie"></section>
 <section class="view" id="v-suivi"></section>
 <section class="view" id="v-bilan"></section>
+<section class="view" id="v-afc"></section>
 <section class="view" id="v-principe"></section>
 <section class="view" id="v-sauvegarde"></section>
 <section class="view" id="v-tel"></section>
@@ -591,7 +638,7 @@ function render() {
   $$("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === UI.view ? "true" : "false"));
   $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + UI.view));
   if (UI.view !== "tests" && typeof band !== "undefined" && band) bandStop();
-  const f = { accueil: rAccueil, reglages: rReglages, tests: rTests, seance: rSeance, saisie: rSaisie, suivi: rSuivi, bilan: rBilan, principe: rPrincipe, sauvegarde: rSauvegarde }[UI.view];
+  const f = { accueil: rAccueil, reglages: rReglages, tests: rTests, seance: rSeance, saisie: rSaisie, suivi: rSuivi, bilan: rBilan, afc: rAfc, principe: rPrincipe, sauvegarde: rSauvegarde }[UI.view];
   if (f) f();
 }
 const needClass = () => `<div class="empty"><p>Aucune classe pour l'instant.</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="newcls">Créer une classe</button><button class="btn" data-act="demo">Essayer avec l'exemple</button></div></div>`;
@@ -617,7 +664,7 @@ function rAccueil() {
     <div class="box"><span class="num">1</span><h3>Votre classe</h3><p class="sm">Importez la liste (CSV de Pronote, de l'ENT ou d'un tableur) avec ou sans VMA, ou estimez-la avec un test (Luc Léger, VAM-Éval, demi-Cooper, Cooper). Plusieurs classes dans le même outil.</p></div>
     <div class="box"><span class="num">2</span><h3>Courses et contrat</h3><p class="sm">3, 6 et 9 minutes à 120, 100 et 85 % de VMA ; deux courses sur trois par élève ; tour, repères et tolérance.</p></div>
     <div class="box"><span class="num">3</span><h3>Au bord de la piste</h3><p class="sm">Plan de passage par vagues, fiches d'observation à imprimer, ou téléphone de l'élève qui annonce le rythme.</p></div>
-    <div class="box"><span class="num">4</span><h3>Après la séance</h3><p class="sm">Saisie, propositions d'ajustement, triangle de Rossi, suivi individuel et bilan de la séquence${ST().game ? ", personnages qui évoluent" : ""}.</p></div>
+    <div class="box"><span class="num">4</span><h3>Après la séance</h3><p class="sm">Saisie, propositions d'ajustement, triangle de Rossi, suivi individuel, bilan de la séquence et positionnement sur les AFC${ST().game ? ", personnages qui évoluent" : ""}.</p></div>
   </div>
   <div class="box" style="margin-top:16px"><div class="hd2"><h3>📱 Mode téléphone</h3></div>
     <p>L'élève (ou son observateur) touche l'écran à chaque repère : le téléphone affiche s'il est en avance, en retard ou dans le rythme. À la fin, il note ses sensations et montre un QR code : vous le scannez avec l'appareil photo de votre appareil et le résultat arrive dans la saisie. Rien ne passe par un serveur.</p>
@@ -943,11 +990,11 @@ function ficheHTML(o, s) {
   const dots = t => `<span>${t} ${[1, 2, 3, 4, 5].map(k => `<i>${k}</i>`).join("")}</span>`;
   const w = mm => `<span class="w" style="min-width:${mm}mm"></span>`;
   return `<div class="fc">
-   <div class="fh"><b class="nm">${o.e ? esc(o.e.n) : "Coureur : " + w(45)}</b><span>Observateur : ${o.o ? "<b>" + esc(o.o.n) + "</b>" : w(38)}</span><span><b>${o.d} min</b> à ${o.pc} % · VMA ${o.e ? "<b>" + nf(o.v, 1) + "</b>" : w(10)} km/h</span>
+   <div class="fh"><b class="nm">${o.e ? esc(o.e.n) : "Coureur : " + w(45)}</b><span>Observateur : ${o.o ? "<b>" + esc(o.o.n) + "</b>" : w(38)}</span><span><b>${o.d} min</b> à ${o.pc} % · VMA ${o.e ? "<b>" + nf(o.v, 1) + "</b>" : w(10)} km/h</span>${afcAn() ? `<span>Projet annoncé : ${w(12)} plots</span>` : ""}
     <span class="ct">Contrat : ${o.e ? `<b>${goal} plots</b> <small>(${nf(o.pj)} m · tenu ${contrTxt(o.pj, s)})</small>` : w(14) + " plots"}</span></div>
    <div class="fi">${o.e ? `Un plot toutes les ${nf(s.rep / sp, 1)} s · ${nf(s.lap / s.rep)} plots par tour · ` : ""}<b>Cochez chaque plot franchi.</b> À chaque coup de sifflet, <b>entourez</b> le plot atteint.${o.e ? ` Cases épaisses : plot prévu à chaque ${step === 60 ? "minute" : "pointage"} ; <b>C</b> : contrat.` : ""}</div>
    <div class="strip" style="grid-template-columns:repeat(${R},1fr)">${cells}</div>
-   <div class="ff"><span>Plots à la fin : ${w(14)}</span><span>Écart : ${w(10)} plots</span><span>Contrat : tenu ☐ manqué ☐</span><span>Pouls en ${s.fcs} s : ${w(12)}</span><span class="ro">${dots("Souffle")}${dots("Muscles")}${dots("Mental")}</span></div>
+   <div class="ff"><span>Plots à la fin : ${w(14)}</span><span>Écart : ${w(10)} plots</span><span>Contrat : tenu ☐ manqué ☐</span><span>Pouls en ${s.fcs} s : ${w(12)}</span><span class="ro">${dots("Souffle")}${dots("Muscles")}${dots("Mental")}</span>${afcCs() ? `<span class="cs">Conseil de l’observateur :<span class="w"></span></span>` : ""}</div>
   </div>`;
 }
 function printFiches(mode) {
@@ -1015,7 +1062,7 @@ async function importRes(code) {
 function getR(se, el, d, create) {
   const s = ST(); se.r = se.r || {};
   let R = se.r[el.id] && se.r[el.id][d];
-  const empty = !R || (R.dist == null && !(R.pts || []).some(x => x != null) && !R.fc && !R.c && !R.m && !R.p && !R.x);
+  const empty = !R || (R.dist == null && !(R.pts || []).some(x => x != null) && !R.fc && !R.c && !R.m && !R.p && !R.x && R.an == null && !R.of && !R.oc);
   if (empty) {
     const fresh = { v: vOf(el), pc: pcOf(s, d), pj: projet(vOf(el), d, pcOf(s, d), s), pt: s.pt, dist: null, pts: [], fc: null, c: null, m: null, p: null, x: "" };
     if (!R) { if (!create) return fresh; se.r[el.id] = se.r[el.id] || {}; se.r[el.id][d] = fresh; return fresh; }
@@ -1037,6 +1084,7 @@ function rSaisie() {
   v.innerHTML = `${seaBar(se)}
    <div class="sfil"><div class="seg" role="group" aria-label="Filtre">${[["tous", "Toutes"], ["reste", "À compléter"]].concat(durs(s).map(d => [String(d), d + " min"])).map(([k, t]) => `<button data-act="sfil" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join("")}</div>
     <span class="chip ${nd === items.length && nd ? "ok" : ""}">${nd} / ${items.length} courses saisies</span><button class="btn sm" data-go="suivi">Propositions d'ajustement →</button></div>
+   ${echBox(se)}
    <p class="note">Saisissez le nombre de plots franchis, à la fin et à chaque coup de sifflet, comme sur la fiche (un plot = ${s.rep} m ; « 1375 m » reste possible en mètres). Le pouls se saisit tel qu'il est compté (${s.fcs} s).</p>
    ${shown.length ? `<div class="cards">${shown.map(it => cardHTML(se, it)).join("")}</div>` : `<div class="empty">${items.length ? "Tout est saisi pour ce filtre." : "Aucune course prévue : choisissez les courses dans l'onglet Séance."}</div>`}
    <div class="row" style="margin-top:14px"><button class="btn" data-act="addrun">➕ Ajouter une course hors plan</button></div>`;
@@ -1048,10 +1096,11 @@ function cardHTML(se, it) {
   const pts = R.pts || [], np = pts.filter(x => x != null).length;
   return `<div class="rc${a && !a.pend ? " done" : ""}" data-el="${it.e.id}" data-d="${it.d}">
    <div class="t"><div><b>${esc(it.e.n)}</b><div class="pj">${it.d} min à ${R.pc} % · VMA ${nf(R.v, 1)} · contrat <b>${plTxt(R.pj, s)}</b> (${nf(R.pj)} m, tenu ${contrTxt(R.pj, s)})${R.src === "tel" ? " · 📱" : ""}</div></div><span class="ob">${outChip(a)}</span></div>
-   <div class="in"><label class="f">Plots franchis à la fin<input class="inp" data-in="dist" inputmode="decimal" value="${R.dist != null ? (R.dist % s.rep ? R.dist + " m" : plots(R.dist, s)) : ""}" placeholder="contrat : ${plots(R.pj, s)}"></label><label class="f">Pouls (${s.fcs} s)<input class="inp" data-in="fc" type="number" inputmode="numeric" min="5" max="120" value="${R.fc ? Math.round(R.fc * s.fcs / 60) : ""}"></label></div>
+   <div class="in${afcAn() ? " i3" : ""}"><label class="f">${afcAn() ? "Plots à la fin" : "Plots franchis à la fin"}<input class="inp" data-in="dist" inputmode="decimal" value="${R.dist != null ? (R.dist % s.rep ? R.dist + " m" : plots(R.dist, s)) : ""}" placeholder="contrat : ${plots(R.pj, s)}"></label><label class="f">Pouls (${s.fcs} s)<input class="inp" data-in="fc" type="number" inputmode="numeric" min="5" max="120" value="${R.fc ? Math.round(R.fc * s.fcs / 60) : ""}"></label>${afcCardIn(R, s)}</div>
    <div class="ros"><span>Souffle</span>${sc("c")}<span>Muscles</span>${sc("m")}<span>Mental</span>${sc("p")}</div>
    <details${np ? " open" : ""}><summary>Plots franchis à chaque coup de sifflet (${np}/${n})</summary><div class="ptg">${Array.from({ length: n }, (_, i) => { const t = (i + 1) * (R.pt || s.pt), x = pts[i]; return `<label>${clk(t)}<input class="inp ${ptCls(R, i, s)}" data-in="pt" data-i="${i}" value="${x != null ? (x % s.rep ? x + " m" : plots(x, s)) : ""}" placeholder="${Math.floor(spd(R.v, R.pc) * t / s.rep + 1e-9)}"></label>`; }).join("")}</div></details>
-   <div class="out">${outLine(a)}</div>
+   <div class="out">${outLine(a)}${anLine(R, a, s)}</div>
+   ${afcCardObs(it, R)}
   </div>`;
 }
 function ptCls(R, i, s) {
@@ -1059,6 +1108,7 @@ function ptCls(R, i, s) {
   const t = (i + 1) * (R.pt || s.pt), exp = spd(R.v, R.pc) * t, ref = R.src === "tel" ? exp : Math.floor(exp / s.rep + 1e-9) * s.rep, dv = x - ref;
   return Math.abs(dv) <= s.rep + .01 ? "ju" : dv > 0 ? "av" : "re";
 }
+const anLine = (R, a, s) => R.an == null || !a || a.pend ? "" : `<span class="chip">projet annoncé ${R.an} · écart ${sgn(Math.round((a.dist / s.rep - R.an) * 10) / 10)} plot${Math.abs(a.dist / s.rep - R.an) >= 2 ? "s" : ""}</span>`;
 const outChip = a => !a || a.pend ? `<span class="chip">à saisir</span>` : a.ok ? `<span class="chip ok">contrat tenu</span>` : `<span class="chip ko">contrat manqué</span>`;
 function outLine(a) {
   const s = ST(); if (!a || a.pend) return `<span class="mut">Saisissez la distance ou les pointages.</span>`;
@@ -1066,7 +1116,7 @@ function outLine(a) {
 }
 function refreshCard(card, se) {
   const el = EL(card.dataset.el), d = +card.dataset.d, R = getR(se, el, d, false), a = ana(R, d, ST());
-  card.classList.toggle("done", !!(a && !a.pend)); $(".ob", card).innerHTML = outChip(a); $(".out", card).innerHTML = outLine(a);
+  card.classList.toggle("done", !!(a && !a.pend)); $(".ob", card).innerHTML = outChip(a); $(".out", card).innerHTML = outLine(a) + anLine(R, a, ST());
   $$('[data-in="pt"]', card).forEach(inp => { inp.classList.remove("ju", "av", "re"); const k = ptCls(R, +inp.dataset.i, ST()); if (k) inp.classList.add(k); });
   const np = (R.pts || []).filter(x => x != null).length; const sm = $("summary", card); if (sm) sm.textContent = `Plots franchis à chaque coup de sifflet (${np}/${Math.round(d * 60 / (R.pt || ST().pt))})`;
 }
@@ -1076,6 +1126,7 @@ document.addEventListener("input", e => {
   const se = curSe(), el = EL(card.dataset.el), d = +card.dataset.d, R = getR(se, el, d, true), s = ST();
   const k = inp.dataset.in;
   if (k === "dist") { const v = parsePlots(inp.value, s); R.dist = v != null && isFinite(v) ? Math.round(v) : null; inp.style.borderColor = v != null && !isFinite(v) ? "var(--ru)" : ""; }
+  if (k === "an") { const v = parseInt(inp.value, 10); R.an = v > 0 ? v : null; }
   if (k === "fc") { const v = parseInt(inp.value, 10); R.fc = v > 0 ? Math.round(v * 60 / s.fcs) : null; }
   if (k === "pt") { const v = parsePlots(inp.value, s), i = +inp.dataset.i; R.pts = R.pts || []; while (R.pts.length <= i) R.pts.push(null); R.pts[i] = v != null && isFinite(v) ? Math.round(v) : null; while (R.pts.length && R.pts[R.pts.length - 1] == null) R.pts.pop(); }
   save(); refreshCard(card, se);
@@ -1225,6 +1276,7 @@ function rPrincipe() {
   <div class="box"><h2>Les tests de VMA</h2><ul style="padding-left:18px;margin:0"><li><b>Luc Léger</b> (navette 20 m, départ 8,5 km/h, + 0,5 km/h par palier) : VMA = 8 + 0,5 × palier (Léger et al., 1988), souvent un peu inférieure à la VMA sur piste.</li><li><b>VAM-Éval</b> (piste, plots tous les 20 m, départ 8 km/h, + 0,5 km/h par minute ; Cazorla et Léger, 1993) : VMA = vitesse du dernier palier terminé.</li><li><b>Demi-Cooper</b> (6 min) : VMA = distance (m) ÷ 100.</li><li><b>Cooper</b> (12 min) : VO2max = 22,35 × distance (km) − 11,29, puis VMA = VO2max ÷ 3,5.</li></ul><p class="note" style="margin-top:8px">Onglet « Tests VMA » : bande sonore ou chronomètre, saisie des résultats, VMA retenue d'un geste.</p></div>
   <div class="box"><h2>Le mode téléphone</h2><p>Le téléphone affiche le contrat, le temps au tour et le temps entre deux repères. Un téléphone ou une tablette peut suivre un ou deux coureurs (un bouton par coureur, chaque course s'arrête à sa durée). L'élève lance le chrono au signal, puis touche l'écran à chaque plot : « dans le rythme » à ± ${s.mrg} s près, sinon « en avance » ou « en retard ». À la fin, il note son pouls et ses sensations, puis montre un QR code à l'enseignant.</p></div>
   <div class="box"><h2>Les personnages</h2><p>${s.game ? "Activés pour cette classe." : "Désactivés pour cette classe."} Le choix se fait classe par classe (Réglages, étape Classe ou Options), et un élève peut aussi courir sans personnage. Souvent apprécié en début de collège, moins ensuite. Chaque élève suit un personnage qui évolue sur cinq niveaux. Un jeton par contrat tenu, un jeton quand 80 % des pointages sont dans le rythme, un jeton quand l'élève progresse par rapport à sa course précédente de même durée.</p><div class="row">${LEVELS.map(l => `<span class="chip">${l.n}. ${l.t} : ${l.min} ★</span>`).join("")}</div></div>
+  <div class="box"><h2>Les AFC</h2><p>L'onglet AFC reprend les attendus de fin de cycle du champ d'apprentissage 1, mot pour mot : cycle 4 (programme en vigueur), cycle 3 de 2020 (6e en 2026-2027) ou cycle 3 de 2026 (6e à partir de 2027-2028). Vous cochez ceux que la séquence travaille. L'outil propose un niveau sur quatre, de « maîtrise insuffisante » à « très bonne maîtrise » ; c'est une proposition, vous validez élève par élève.</p><ul style="padding-left:18px;margin:0"><li><b>Gérer son effort</b> : moins de la moitié des contrats tenus, insuffisante ; moins des trois quarts, ou moins de 60 % des pointages dans le rythme, fragile ; au moins 90 % des contrats tenus, 80 % des pointages dans le rythme et les deux dernières courses réussies, très bonne ; sinon satisfaisante.</li><li><b>Programme de préparation</b> : l'élève annonce son projet (nombre de plots) avant de courir ; l'écart moyen entre l'annonce et la réalisation donne le niveau (1 plot ou moins, très bonne ; 2, satisfaisante ; 4, fragile ; au-delà, insuffisante).</li><li><b>S'échauffer</b> : l'étape notée à la dernière séance, d'après les quatre étapes de la ressource Éduscol « Demi-fond : repères d'évaluation ».</li><li><b>Aider ses camarades et assumer les rôles</b> : part des fiches fiables remplies par l'élève observateur, puis conseils donnés à son camarade.</li></ul><p class="note">Les fiches bilan (une page A4 par élève) reprennent les AFC, le niveau validé, ce qui le montre, les courses et l'avis de l'élève ; l'export CSV permet de reporter les niveaux dans Pronote ou l'ENT.</p></div>
   </div>`;
 }
 
@@ -1415,6 +1467,7 @@ function demo() {
   const ex = c.se[2].r;
   [[0, "Les repères m'ont aidée à ne pas partir trop vite."], [5, "Parti trop vite, j'ai explosé à la fin."], [12, "Dur dans la tête au milieu de la course."]].forEach(([i, t]) => { const r = ex[c.el[i].id]; if (r) { const d = Object.keys(r)[0]; r[d].x = t; } });
   newSeance(); c.se[3].lab = "Séance 4";
+  demoAfc(c);
   saveNow(); UI.step = 0; go("seance"); toast("Exemple chargé : trois séances saisies, la quatrième est prête.");
 }
 
@@ -1524,6 +1577,224 @@ document.addEventListener("input", e => {
   c.tdraft = c.tdraft || {}; c.tdraft[k] = c.tdraft[k] || {}; c.tdraft[k][id] = inp.value; save();
   const vm = tVma(k, inp.value); $(".tv", tr).innerHTML = vm != null ? "<b>" + nf(vm, 1) + "</b> km/h" : "—"; $('[data-act="tone"]', tr).disabled = vm == null;
 });
+/* ================= AFC (collège) ================= */
+const AFC_REFS = {
+  c4: {
+    t: "Cycle 4", s: "5e, 4e et 3e · programme en vigueur (BO n° 31 du 30 juillet 2020)",
+    afc: [
+      { id: "c4a1", k: "effort", def: true, t: "Gérer son effort, faire des choix pour réaliser la meilleure performance dans au moins deux familles athlétiques et/ou au moins de deux styles de nages." },
+      { id: "c4a2", k: "prep", def: true, t: "S’engager dans un programme de préparation individuel ou collectif." },
+      { id: "c4a3", k: "man", def: false, t: "Planifier et réaliser une épreuve combinée." },
+      { id: "c4a4", k: "ech", def: true, t: "S’échauffer avant un effort." },
+      { id: "c4a5", k: "roles", def: true, t: "Aider ses camarades et assumer différents rôles sociaux (juge d’appel et de déroulement, chronométreur, juge de mesure, organisateur, collecteur des résultats, …)." }
+    ]
+  },
+  c3a: {
+    t: "Cycle 3 · 6e en 2026-2027", s: "programme de 2020 (BO n° 31 du 30 juillet 2020), encore en vigueur en 6e cette année",
+    afc: [
+      { id: "c3a1", k: "effort", def: true, t: "Réaliser des efforts et enchainer plusieurs actions motrices dans différentes familles pour aller plus vite, plus longtemps, plus haut, plus loin." },
+      { id: "c3a2", k: "man", def: false, t: "Combiner une course, un saut, un lancer pour faire la meilleure performance cumulée." },
+      { id: "c3a3", k: "mesure", def: true, t: "Mesurer et quantifier les performances, les enregistrer, les comparer, les classer, les traduire en représentations graphiques." },
+      { id: "c3a4", k: "roles", def: true, t: "Assumer les rôles de chronométreur et d’observateur." }
+    ]
+  },
+  c3n: {
+    t: "Cycle 3 · 6e à partir de 2027-2028", s: "programme de 2026 (BO n° 22 du 28 mai 2026), en 6e à la rentrée 2027",
+    afc: [
+      { id: "c3n1", k: "man", def: false, t: "Acquérir des habiletés techniques efficientes pour produire une performance" },
+      { id: "c3n2", k: "effech", def: true, t: "Se préparer, répéter et réguler un effort pour produire une performance" },
+      { id: "c3n3", k: "preprol", def: true, t: "S’approprier une culture sportive ouverte sur les sciences" }
+    ]
+  }
+};
+const LVL = ["Maîtrise insuffisante", "Maîtrise fragile", "Maîtrise satisfaisante", "Très bonne maîtrise"];
+const LVS = ["Insuffisante", "Fragile", "Satisfaisante", "Très bonne"];
+const ECH = ["Guidé par l’enseignant : durée, espace et contenu imposés", "Seul ou en groupe, avec des repères extérieurs ; durée et espace choisis", "Seul, adapté à ses repères internes", "Seul, échauffement personnel : contenu choisi, repères internes"];
+const ECHS = ["Guidé", "Repères extérieurs", "Repères internes", "Personnel"];
+function afcSet(c) {
+  c = c || C(); const s = c.set;
+  if (!s.afc) s.afc = { ref: "c4", on: {}, an: true, cs: true };
+  const A = s.afc; if (!AFC_REFS[A.ref]) A.ref = "c4";
+  AFC_REFS[A.ref].afc.forEach(x => { if (A.on[x.id] == null) A.on[x.id] = x.def; });
+  return A;
+}
+const afcList = () => { const A = afcSet(); return AFC_REFS[A.ref].afc; };
+const afcOn = () => { const A = afcSet(); return afcList().filter(x => A.on[x.id]); };
+const afcHas = k => afcOn().some(x => x.k === k || (x.k === "effech" && (k === "effort" || k === "ech")) || (x.k === "preprol" && (k === "prep" || k === "roles")) || (x.k === "mesure" && k === "roles"));
+const afcAn = () => !!afcSet().an && afcHas("prep");
+const afcCs = () => !!afcSet().cs && afcHas("roles");
+const afcNum = x => afcList().indexOf(x) + 1;
+/* indicateurs */
+function lvEffort(el) {
+  const s = ST(), runs = runsOf(el.id); if (runs.length < 2) return { lv: null, ev: runs.length ? "Une seule course saisie : il en faut au moins deux." : "Aucune course saisie." };
+  const ok = runs.filter(o => o.a.ok).length / runs.length, rr = runs.filter(o => o.a.rh), rp = rr.length ? avg(rr.map(o => o.a.rh.p)) : null;
+  const ae = avg(runs.map(o => Math.abs(o.a.ec))), last2 = runs.slice(-2).every(o => o.a.ok);
+  let lv;
+  if (rp == null) lv = ok < .5 ? 1 : ok < .75 ? 2 : ok < .9 ? 3 : 4;
+  else lv = ok < .5 ? 1 : (ok < .75 || rp < .6) ? 2 : (ok >= .9 && rp >= .8 && last2) ? 4 : 3;
+  return { lv, ev: `${runs.filter(o => o.a.ok).length}/${runs.length} contrats tenus${rp != null ? ` · ${nf(rp * 100)} % des pointages dans le rythme` : " · pas de pointages saisis"} · écart moyen ${nf(ae)} m (${nf(ae / s.rep, 1)} plot${ae / s.rep >= 2 ? "s" : ""})` };
+}
+function lvPrep(el) {
+  const s = ST(), runs = runsOf(el.id).filter(o => o.R.an != null);
+  if (runs.length < 2) return { lv: null, ev: runs.length ? "Un seul projet annoncé : il en faut au moins deux." : "Aucun projet annoncé par l’élève." };
+  const g = avg(runs.map(o => Math.abs(o.R.an - o.a.dist / s.rep)));
+  return { lv: g <= 1 ? 4 : g <= 2 ? 3 : g <= 4 ? 2 : 1, ev: `${runs.length} projets annoncés · écart moyen entre l’annonce et la réalisation : ${nf(g, 1)} plot${g >= 2 ? "s" : ""}` };
+}
+function lvEch(el) {
+  const c = C(), v = c.se.map(se => se.ech && se.ech[el.id]).filter(Boolean);
+  if (!v.length) return { lv: null, ev: "Aucun échauffement noté." };
+  return { lv: v[v.length - 1], ev: `Étapes notées : ${v.join(", ")} (dernière : ${ECHS[v[v.length - 1] - 1].toLowerCase()})` };
+}
+function obsRuns(el) {
+  const c = C(), out = [];
+  c.se.forEach(se => Object.keys(se.r || {}).forEach(id => Object.keys(se.r[id]).forEach(d => { const R = se.r[id][d]; if (R.ob === el.id && R.of) out.push(R); })));
+  return out;
+}
+function lvRoles(el, mesure) {
+  const L = obsRuns(el); if (!L.length) return { lv: null, ev: "Aucune observation notée." };
+  const fr = L.filter(R => R.of === "ok").length / L.length, cr = L.filter(R => R.oc).length / L.length;
+  const lv = mesure ? (fr < .5 ? 1 : fr < .75 ? 2 : (fr === 1 && L.length >= 2) ? 4 : 3) : (fr < .5 ? 1 : fr < .75 ? 2 : (fr >= .9 && cr >= .5) ? 4 : 3);
+  return { lv, ev: `${plur(L.length, "course observée", "courses observées")} · ${L.filter(R => R.of === "ok").length} fiche${L.filter(R => R.of === "ok").length > 1 ? "s" : ""} fiable${L.filter(R => R.of === "ok").length > 1 ? "s" : ""}${mesure ? "" : ` · ${L.filter(R => R.oc).length} conseil${L.filter(R => R.oc).length > 1 ? "s" : ""} donné${L.filter(R => R.oc).length > 1 ? "s" : ""}`}` };
+}
+function lvMix(a, b) {
+  const L = [a, b].filter(x => x.lv != null);
+  return { lv: L.length ? Math.round(avg(L.map(x => x.lv))) : null, ev: [a.ev, b.ev].join(" · ") };
+}
+function afcProp(el, x) {
+  switch (x.k) {
+    case "effort": return lvEffort(el);
+    case "prep": return lvPrep(el);
+    case "ech": return lvEch(el);
+    case "roles": return lvRoles(el, false);
+    case "mesure": return lvRoles(el, true);
+    case "effech": return lvMix(lvEffort(el), lvEch(el));
+    case "preprol": return lvMix(lvPrep(el), lvRoles(el, false));
+    default: return { lv: null, ev: "Pas de proposition automatique : positionnement par l’enseignant." };
+  }
+}
+const afcV = (el, x) => ((C().afcv || {})[el.id] || {})[x.id] || null;
+const afcA = (el, x) => ((C().afca || {})[el.id] || {})[x.id] || null;
+function lvSeg(kind, el, x, cur, prop) {
+  return `<div class="lvs" role="group" aria-label="${esc(el.n)} : AFC ${afcNum(x)}">${[1, 2, 3, 4].map(v => `<button data-afc="${kind}" data-el="${el.id}" data-x="${x.id}" data-v="${v}" class="l${v}${prop === v ? " pr" : ""}" aria-pressed="${cur === v}" title="${LVL[v - 1]}${prop === v ? " (proposé)" : ""}">${["I", "F", "S", "T"][v - 1]}</button>`).join("")}</div>`;
+}
+/* onglet */
+function rAfc() {
+  const c = C(), v = $("#v-afc");
+  if (!c) { v.innerHTML = `<h2 style="margin-bottom:10px">AFC</h2>` + needClass(); return; }
+  if (!c.el.length) { v.innerHTML = `<div class="empty"><p>Ajoutez d’abord les élèves de la classe.</p><button class="btn pri" data-go="reglages">Réglages</button></div>`; return; }
+  const A = afcSet(c), L = afcList(), on = afcOn();
+  if (!UI.afcel || !EL(UI.afcel)) UI.afcel = c.el[0].id;
+  const sel = EL(UI.afcel);
+  v.innerHTML = `<div class="box"><h2>Attendus de fin de cycle · champ d’apprentissage 1</h2>
+   <p class="note" style="margin:0 0 10px">Choisissez le programme de la classe, puis les AFC travaillés dans la séquence. L’outil propose un niveau à partir des courses, des échauffements et des observations ; c’est vous qui validez.</p>
+   <div class="refs">${Object.entries(AFC_REFS).map(([k, r]) => `<button data-afc="ref" data-v="${k}" aria-pressed="${A.ref === k}"><b>${r.t}</b><span>${r.s}</span></button>`).join("")}</div>
+   <ol class="afcl">${L.map(x => `<li><label><input type="checkbox" data-afcon="${x.id}"${A.on[x.id] ? " checked" : ""}><span><b>AFC ${afcNum(x)}</b> ${esc(x.t)}<small>${{ effort: "Proposé à partir des contrats tenus, des pointages dans le rythme et de l’écart au projet.", prep: "Proposé à partir du projet annoncé par l’élève avant de courir.", ech: "Proposé à partir de l’étape d’échauffement notée à chaque séance (onglet Saisie).", roles: "Proposé à partir des observations : fiche fiable, conseil donné (onglet Saisie).", mesure: "Proposé à partir de la fiabilité des fiches remplies par l’élève observateur.", effech: "Proposé à partir des contrats, du rythme et de l’échauffement.", preprol: "Proposé à partir du projet annoncé et des observations.", man: "Pas de proposition automatique : positionnement par l’enseignant." }[x.k]}</small></span></label></li>`).join("")}</ol>
+   <div class="frow"><b class="ft">Sur les fiches et la saisie</b><div class="fv"><div class="seg wide" role="group">${[["an", "Projet annoncé par l’élève"], ["cs", "Conseil de l’observateur"]].map(([k, t]) => `<button data-afc="opt" data-k="${k}" aria-pressed="${!!A[k]}">${A[k] ? "✓ " : ""}${t}</button>`).join("")}</div><p class="note">Le projet annoncé (nombre de plots visé par l’élève) et le conseil de l’observateur s’ajoutent à la fiche d’observation et à la carte de saisie.</p></div></div>
+  </div>
+  ${on.length ? `<div class="box"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Positionnement</h2><div class="row"><button class="btn sm gold" data-afc="valall">Valider les propositions (cases vides)</button><button class="btn sm" data-afc="print">Imprimer les fiches bilan</button><button class="btn sm" data-afc="csv">Exporter en CSV</button></div></div>
+   <p class="note" style="margin:0 0 10px">I : insuffisante · F : fragile · S : satisfaisante · T : très bonne maîtrise. Le contour pointillé marque la proposition, la case pleine le niveau validé. Touchez un élève pour voir le détail.</p>
+   <div class="scroll"><table class="afct"><thead><tr><th>Élève</th>${on.map(x => `<th title="${esc(x.t)}">AFC ${afcNum(x)}</th>`).join("")}</tr></thead><tbody>
+   ${c.el.map(el => `<tr${el.id === sel.id ? ' class="cur"' : ""}><td><button class="afn" data-afc="sel" data-el="${el.id}">${esc(el.n)}</button></td>${on.map(x => { const p = afcProp(el, x); return `<td>${lvSeg("set", el, x, afcV(el, x), p.lv)}</td>`; }).join("")}</tr>`).join("")}
+   </tbody></table></div></div>
+   <div class="box"><h2>${esc(sel.n)}</h2>
+    ${on.map(x => { const p = afcProp(sel, x), vv = afcV(sel, x); return `<div class="afd"><p><b>AFC ${afcNum(x)}</b> ${esc(x.t)}</p>
+     <p class="note">${p.lv ? `Proposition : <b>${LVL[p.lv - 1].toLowerCase()}</b>. ` : ""}${esc(p.ev)}</p>
+     <div class="afdr"><span>Niveau validé</span>${lvSeg("set", sel, x, vv, p.lv)}<span>Auto-évaluation de l’élève</span>${lvSeg("auto", sel, x, afcA(sel, x), null)}</div></div>`; }).join("")}
+   </div>` : `<div class="empty">Cochez au moins un AFC.</div>`}`;
+}
+/* échauffement dans la saisie */
+function echBox(se) {
+  if (!afcHas("ech")) return "";
+  const c = C(), E = se.ech || {}, n = c.el.filter(e => E[e.id]).length;
+  return `<details class="box echb"${UI.echOpen ? " open" : ""}><summary><b>Échauffement de la séance</b> <span class="chip${n === c.el.length ? " ok" : ""}">${n} / ${c.el.length} noté${n > 1 ? "s" : ""}</span></summary>
+   <p class="note">Étapes d’après la ressource Éduscol « Demi-fond : repères d’évaluation » : ${ECH.map((t, i) => `<b>${i + 1}</b> ${t.toLowerCase()}`).join(" ; ")}.</p>
+   <div class="row" style="margin:6px 0 10px"><span class="note" style="margin:0">Toute la classe :</span>${[1, 2, 3, 4].map(k => `<button class="btn sm" data-afc="echall" data-v="${k}">${k} · ${ECHS[k - 1]}</button>`).join("")}</div>
+   <div class="echg">${c.el.filter(e => !(se.abs || []).includes(e.id)).map(e => `<div class="eche"><span>${esc(e.n)}</span><div class="lvs">${[1, 2, 3, 4].map(k => `<button data-afc="ech" data-el="${e.id}" data-v="${k}" class="l${k}" aria-pressed="${E[e.id] === k}" title="${ECH[k - 1]}">${k}</button>`).join("")}</div></div>`).join("")}</div>
+  </details>`;
+}
+/* éléments de la carte de saisie */
+function afcCardIn(R, s) {
+  if (!afcAn()) return "";
+  return `<label class="f">Projet annoncé<input class="inp" data-in="an" type="number" inputmode="numeric" min="1" max="300" value="${R.an != null ? R.an : ""}" placeholder="plots"></label>`;
+}
+function afcCardObs(it, R) {
+  if (!it.o || !afcHas("roles")) return "";
+  return `<div class="obr"><span>Observé par <b>${esc(it.o.n)}</b></span><div class="seg" role="group">${[["ok", "Fiche fiable"], ["rev", "À revoir"]].map(([k, t]) => `<button data-afc="of" data-v="${k}" data-o="${it.o.id}" aria-pressed="${R.of === k}">${t}</button>`).join("")}${afcCs() ? `<button data-afc="oc" data-o="${it.o.id}" aria-pressed="${!!R.oc}">${R.oc ? "✓ " : ""}Conseil donné</button>` : ""}</div></div>`;
+}
+/* impression des fiches bilan */
+function printAfc() {
+  const c = C(), s = c.set, on = afcOn(), A = afcSet(), R0 = AFC_REFS[A.ref];
+  const boxes = (cur, prop) => [1, 2, 3, 4].map(v => `<span class="bx${cur === v ? " on" : ""}">${cur === v ? "✓" : ""}</span>`).join("");
+  $("#print").innerHTML = `<style>@page{size:A4 portrait;margin:12mm}</style>` + c.el.map(el => {
+    const runs = runsOf(el.id);
+    return `<div class="apage"><div class="ah"><div><h2>${esc(el.n)}</h2><p>${esc(c.nom)} · demi-fond, régularité de course</p><p>${esc(R0.t)} : ${esc(R0.s)}</p></div><p class="ar">Allure juste<br>${dateFR(new Date().toISOString().slice(0, 10))}</p></div>
+     <table class="at"><thead><tr><th>Attendu de fin de cycle</th>${LVS.map(t => `<th class="c">${t}</th>`).join("")}<th class="c sep">Mon avis</th></tr></thead><tbody>
+     ${on.map(x => { const p = afcProp(el, x), vv = afcV(el, x), au = afcA(el, x); return `<tr><td><b>AFC ${afcNum(x)}</b> ${esc(x.t)}<div class="ev">${esc(p.ev)}</div></td>${[1, 2, 3, 4].map(k => `<td class="c"><span class="bx${vv === k ? " on" : ""}">${vv === k ? "✓" : ""}</span></td>`).join("")}<td class="c sep">${au ? LVS[au - 1] : '<span class="dots">I&nbsp;&nbsp;F&nbsp;&nbsp;S&nbsp;&nbsp;T</span>'}</td></tr>`; }).join("")}
+     </tbody></table>
+     <h3>Mes courses</h3>
+     ${runs.length ? `<table class="at"><thead><tr><th>Séance</th><th>Course</th><th class="c">Contrat</th><th class="c">Réalisé</th><th class="c">Écart</th><th class="c">Contrat tenu</th><th class="c">Rythme</th>${A.an ? '<th class="c">Projet annoncé</th>' : ""}</tr></thead><tbody>${runs.map(o => `<tr><td>${esc(o.se.lab)} (${dateFR(o.se.date)})</td><td>${o.d} min à ${o.R.pc} %</td><td class="c">${plots(o.R.pj, s)}</td><td class="c">${nf(o.a.dist / s.rep, o.a.dist % s.rep ? 1 : 0)}</td><td class="c">${sgn(Math.round(o.a.ec / s.rep * 10) / 10)}</td><td class="c">${o.a.ok ? "oui" : "non"}</td><td class="c">${o.a.rh ? o.a.rh.inr + "/" + o.a.rh.n : "—"}</td>${A.an ? `<td class="c">${o.R.an != null ? o.R.an : "—"}</td>` : ""}</tr>`).join("")}</tbody></table>` : `<p>Aucune course saisie.</p>`}
+     <h3>Appréciation</h3><div class="lines"><span></span><span></span><span></span></div>
+    </div>`;
+  }).join("");
+  document.body.classList.add("printing"); setTimeout(() => window.print(), 60);
+}
+function csvAfc() {
+  const c = C(), on = afcOn(), A = afcSet();
+  const L = [["Eleve"].concat(on.map(x => "AFC " + afcNum(x) + " niveau valide"), on.map(x => "AFC " + afcNum(x) + " proposition"), on.map(x => "AFC " + afcNum(x) + " auto-evaluation"))];
+  c.el.forEach(el => L.push([el.n].concat(on.map(x => { const v = afcV(el, x); return v ? LVL[v - 1] : ""; }), on.map(x => { const p = afcProp(el, x); return p.lv ? LVL[p.lv - 1] : ""; }), on.map(x => { const v = afcA(el, x); return v ? LVL[v - 1] : ""; }))));
+  L.push([]); on.forEach(x => L.push(["AFC " + afcNum(x), x.t])); L.push(["Programme", AFC_REFS[A.ref].t + " - " + AFC_REFS[A.ref].s]);
+  download("Allure juste AFC " + c.nom.replace(/[\\/:*?"<>|_]/g, " ") + ".csv", "﻿" + L.map(r => r.map(x => { x = String(x == null ? "" : x); return /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+}
+/* actions */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-afc]"); if (!b) return;
+  const c = C(); if (!c) return; const A = afcSet(c), k = b.dataset.afc;
+  if (k === "ref") { A.ref = b.dataset.v; afcSet(c); save(); rAfc(); return; }
+  if (k === "opt") { A[b.dataset.k] = !A[b.dataset.k]; save(); rAfc(); return; }
+  if (k === "sel") { UI.afcel = b.dataset.el; rAfc(); const d = $("#v-afc .box:last-child"); if (d && innerWidth < 900) d.scrollIntoView({ behavior: "smooth" }); return; }
+  if (k === "set" || k === "auto") {
+    const key = k === "set" ? "afcv" : "afca", id = b.dataset.el, x = b.dataset.x, v = +b.dataset.v;
+    c[key] = c[key] || {}; c[key][id] = c[key][id] || {}; c[key][id][x] = c[key][id][x] === v ? null : v; save();
+    const y = scrollY; rAfc(); scrollTo(0, y); return;
+  }
+  if (k === "valall") { c.afcv = c.afcv || {}; let n = 0; c.el.forEach(el => afcOn().forEach(x => { const p = afcProp(el, x); c.afcv[el.id] = c.afcv[el.id] || {}; if (!c.afcv[el.id][x.id] && p.lv) { c.afcv[el.id][x.id] = p.lv; n++; } })); save(); rAfc(); toast(n ? plur(n, "niveau") + " validé" + (n > 1 ? "s" : "") + " d’après les propositions." : "Aucune case vide avec une proposition.", false); return; }
+  if (k === "print") { printAfc(); return; }
+  if (k === "csv") { csvAfc(); return; }
+  const se = curSe(); if (!se) return;
+  if (k === "ech" || k === "echall") {
+    se.ech = se.ech || {}; UI.echOpen = true;
+    if (k === "ech") { const id = b.dataset.el, v = +b.dataset.v; se.ech[id] = se.ech[id] === v ? null : v; }
+    else c.el.filter(e => !(se.abs || []).includes(e.id)).forEach(e => { se.ech[e.id] = +b.dataset.v; });
+    save(); const y = scrollY; rSaisie(); scrollTo(0, y); return;
+  }
+  if (k === "of" || k === "oc") {
+    const card = b.closest(".rc"), el = EL(card.dataset.el), d = +card.dataset.d, R = getR(se, el, d, true);
+    R.ob = b.dataset.o; if (k === "of") R.of = R.of === b.dataset.v ? null : b.dataset.v; else R.oc = !R.oc;
+    save(); const y = scrollY; rSaisie(); scrollTo(0, y); return;
+  }
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!t.dataset.afcon) return;
+  const A = afcSet(); A.on[t.dataset.afcon] = t.checked; save(); rAfc();
+});
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("echb")) UI.echOpen = e.target.open; }, true);
+
+/* données d'exemple pour les AFC */
+function demoAfc(c) {
+  const s = c.set; let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const prev = UI.se;
+  c.se.forEach((se, si) => {
+    const done = Object.keys(se.r || {}).length > 0; if (!done) return;
+    se.ech = {}; c.el.forEach((e, k) => { if ((se.abs || []).includes(e.id)) return; se.ech[e.id] = Math.max(1, Math.min(4, 1 + si + (k % 4 === 0 ? 1 : 0) - (k % 5 === 1 ? 1 : 0))); });
+    UI.se = se.id;
+    plan(se).forEach(w => w.rows.forEach(r => {
+      const R = se.r[r.e.id] && se.r[r.e.id][r.d]; if (!R || R.dist == null) return;
+      if (si >= 1) { const real = R.dist / s.rep, k = c.el.indexOf(r.e); R.an = Math.max(1, Math.round(real + [0, 1, 2, 3, 5][k % 5] * (rnd() < .5 ? -1 : 1) * (si === 1 ? 1.3 : 1))); }
+      if (r.o) { R.ob = r.o.id; const k = c.el.indexOf(r.o); R.of = (k % 4 === 3 && si < 2) || (k % 7 === 2 && si === 0) ? "rev" : "ok"; R.oc = (k + si) % 2 === 0; }
+    }));
+  });
+  UI.se = prev;
+}
 
 /* ================= ACTIONS ================= */
 document.addEventListener("click", async e => {
