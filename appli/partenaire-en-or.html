@@ -542,7 +542,7 @@ body.tablette .brand{pointer-events:none}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 12 décembre 2026, 17 h 20 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 12 décembre 2026, 17 h 45 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -813,9 +813,11 @@ body.tablette .brand{pointer-events:none}
     </div>
     <div class="export-card t-rouille">
       <div class="export-icon">🖨</div>
-      <div class="export-name">Impression / PDF</div>
-      <div class="export-desc">Ouvre l'impression de la synthèse. Choisissez « Enregistrer au format PDF » pour obtenir un fichier.</div>
-      <button class="btn btn-orange" id="btn-print">🖨 Imprimer la synthèse</button>
+      <div class="export-name">PDF de la synthèse</div>
+      <div class="export-desc">Crée le fichier PDF : classement, puis détail par élève et par défi. Sur iPad ou iPhone, le menu Partager s'ouvre : choisissez « Enregistrer dans Fichiers » ou une application.</div>
+      <button class="btn btn-orange" id="btn-pdf" type="button">📄 Créer le PDF</button>
+      <a class="btn btn-ghost btn-sm" id="pdf-link" hidden style="margin-top:.5rem" target="_blank" rel="noopener"></a>
+      <button class="btn btn-ghost btn-sm" id="btn-print" type="button" style="margin-top:.5rem">🖨 Imprimer</button>
     </div>
     <div class="export-card t-or">
       <div class="export-icon">💾</div>
@@ -1038,7 +1040,7 @@ function showView(id) {
   if (id === "accueil") renderAccueil();
   if (id === "saisie") renderSaisie();
   if (id === "synthese") renderSynthese();
-  if (id === "export") renderExportPreview();
+  if (id === "export") { renderExportPreview(); pdfLib().catch(() => {}); } // la bibliothèque PDF est prête avant le clic (nécessaire au menu Partager)
   if (id === "tablettes") renderTablettes();
   if (id === "tablette") renderTablette();
   if (!TABLET) renderClassBar();
@@ -2686,6 +2688,94 @@ function printSynthese() {
   window.print(); // appelé tout de suite dans le geste de l'utilisateur, sinon Safari sur iPad peut l'ignorer
 }
 window.addEventListener("afterprint", () => document.body.classList.remove("printing"));
+
+
+/* ================= PDF DIRECT (fichier fabriqué par l'application, sans passer par l'impression) ================= */
+let PDFLIB = null;
+function pdfLib() {
+  if (window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable) return Promise.resolve(window.jspdf.jsPDF);
+  if (!PDFLIB) PDFLIB = (async () => {
+    const base = new URL("../assets/vendor/", location.href).href;
+    if (!(window.jspdf && window.jspdf.jsPDF)) await fbScript(base + "jspdf.umd.min.js");
+    if (!window.jspdf.jsPDF.API.autoTable) await fbScript(base + "jspdf.plugin.autotable.min.js");
+    return window.jspdf.jsPDF;
+  })();
+  PDFLIB.catch(() => { PDFLIB = null; });
+  return PDFLIB;
+}
+const PDF_COL = { 1: [214, 227, 239], 2: [241, 223, 159], 3: [232, 194, 173] };
+function pdfSafe(t) { return String(t).replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu, "").replace(/[  ]/g, " "); } // la police du PDF n'a pas d'émojis
+function pdfBuild(jsPDF) {
+  fitScores();
+  const data = getStats(), br = BRUT(), nd = state.nbDefis, niv = !br || state.seuilsOn, NV = state.niveaux.slice(0, NB());
+  const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+  const W = 297, M = 10, S = pdfSafe;
+  const totDef = data.reduce((a, d) => a + d.def, 0), moy = data.reduce((a, d) => a + d.pts, 0) / data.length, par = data.reduce((a, d) => a + d.par, 0) / data.length;
+  const head = [sportLabel(), state.classe, state.date ? state.date.split("-").reverse().join("/") : ""].filter(Boolean).join(" · ");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text("Partenaire en Or · synthèse de séance", M, 15);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(70);
+  doc.text(doc.splitTextToSize(S(head + (br ? " · " + (state.ref20 > 0 ? "note sur 20" : "score en " + state.unite) + " : " + calculTxt() : "")), W - 2 * M), M, 21);
+  const kpi = [plural(data.length, "élève"), totDef + " défis réalisés sur " + data.length * nd, fmtN(+moy.toFixed(1)) + " " + (br ? (state.ref20 > 0 ? "de note moyenne /20" : "de score moyen") : "points en moyenne") + " par élève", fmtN(+par.toFixed(1)) + " partenaires différents par élève"];
+  if (niv) NV.forEach((v, i) => kpi.push(data.reduce((a, d) => a + d["n" + (i + 1)], 0) + " défis au niveau " + v.nom));
+  doc.setTextColor(0); doc.setFontSize(10);
+  const kl = doc.splitTextToSize(S(kpi.join("  ·  ")), W - 2 * M); doc.text(kl, M, 28);
+  let y = 28 + kl.length * 4.5 + 3;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("CLASSEMENT", M, y); y += 2;
+  const rhead = [["Rang", "Élève", S(scoreHead()), "Défis", ...(niv ? NV.map(v => S(v.nom)) : []), "Partenaires"]];
+  const rrow = d => [data.findIndex(x => x.pts === d.pts && x.def === d.def) + 1, S(d.nom), fmtN(d.pts), d.def, ...(niv ? NV.map((v, k) => d["n" + (k + 1)]) : []), d.par];
+  const tStyle = { theme: "grid", styles: { fontSize: 8.5, cellPadding: 1.1, halign: "center", lineColor: [170, 170, 170], lineWidth: .2, textColor: 0 }, headStyles: { fillColor: [235, 235, 235], textColor: 0, fontStyle: "bold" }, columnStyles: { 1: { halign: "left", fontStyle: "bold" }, 2: { fontStyle: "bold" } } };
+  const half = data.length > 18 ? Math.ceil(data.length / 2) : data.length, tw = half < data.length ? (W - 2 * M - 6) / 2 : W - 2 * M;
+  doc.autoTable({ ...tStyle, head: rhead, body: data.slice(0, half).map(rrow), startY: y, margin: { left: M, right: half < data.length ? W - M - tw : M }, tableWidth: tw });
+  let yEnd = doc.lastAutoTable.finalY;
+  if (half < data.length) { doc.autoTable({ ...tStyle, head: rhead, body: data.slice(half).map(rrow), startY: y, margin: { left: M + tw + 6, right: M }, tableWidth: tw }); yEnd = Math.max(yEnd, doc.lastAutoTable.finalY); }
+  const duos = br ? duosTop() : [];
+  if (duos.length) {
+    y = yEnd + 7; if (y > 190) { doc.addPage(); y = 15; }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("DUOS EN TÊTE", M, y);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.text(doc.splitTextToSize(S(duos.map(([k, r]) => k + " : " + fmtN(r) + " " + state.unite).join("  ·  ")), W - 2 * M), M, y + 5);
+  }
+  doc.addPage();
+  doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("DÉTAIL PAR ÉLÈVE ET PAR DÉFI", M, 15);
+  const alpha = data.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr")), lv = [];
+  const body = alpha.map(d => { const L = []; const row = [S(d.nom), ...d.sc.map((v, k) => {
+    if (!v) { L.push(0); return ""; }
+    if (br) { const r = rawOf(d.nom, k), l = lvlRaw(r); L.push(l || 1); return fmtN(r); }
+    L.push(v); return LABELS[v];
+  }), fmtN(d.pts)]; lv.push(L); return row; });
+  doc.autoTable({ ...tStyle, head: [["Élève", ...Array.from({ length: nd }, (_, k) => String(k + 1)), S(scoreHead())]], body, startY: 18, margin: { left: M, right: M },
+    columnStyles: { 0: { halign: "left", fontStyle: "bold", cellWidth: 34 }, [nd + 1]: { fontStyle: "bold", cellWidth: 15 } },
+    didParseCell: h => { if (h.section === "body" && h.column.index > 0 && h.column.index <= nd) { const l = lv[h.row.index][h.column.index - 1]; if (l) { h.cell.styles.fillColor = PDF_COL[l] || PDF_COL[1]; h.cell.styles.fontStyle = "bold"; } } } });
+  y = doc.lastAutoTable.finalY + 5;
+  if (y > 200) { doc.addPage(); y = 15; }
+  doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(70);
+  if (niv) { let x = M; doc.text("Niveaux :", x, y); x += 15; NV.forEach((v, i) => { doc.setFillColor(...PDF_COL[i + 1]); doc.rect(x, y - 2.6, 3.2, 3.2, "F"); const t = S(v.nom + (v.desc ? " (" + v.desc + ")" : "")); doc.text(t, x + 4.5, y); x += 4.5 + doc.getTextWidth(t) + 6; }); y += 5; }
+  doc.text("Le Partenaire en Or · EPS Mania (epsmania.com) · créé le " + new Date().toLocaleDateString("fr-FR"), M, y);
+  return doc;
+}
+function pdfName() {
+  const bits = ["Partenaire en Or", state.classe, state.date || new Date().toISOString().slice(0, 10)].filter(Boolean).join(" ");
+  return bits.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 .-]+/g, " ").replace(/\s+/g, " ").trim() + ".pdf";
+}
+async function pdfExport(btn) {
+  fitScores();
+  if (!getStats().length) { toast("Rien à exporter : ajoutez des élèves et des résultats.", true); return; }
+  const link = $("#pdf-link"); link.hidden = true;
+  let jsPDF; const ready = !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable);
+  if (!ready) { btn.disabled = true; btn.textContent = "Préparation du PDF…"; }
+  try { jsPDF = await pdfLib(); } catch (e) { toast("Impossible de préparer le PDF : vérifiez la connexion Internet, puis réessayez.", true); return; }
+  finally { btn.disabled = false; btn.textContent = "📄 Créer le PDF"; }
+  const name = pdfName(), blob = pdfBuild(jsPDF).output("blob");
+  if (link.dataset.url) URL.revokeObjectURL(link.dataset.url);
+  const url = URL.createObjectURL(blob); link.href = url; link.dataset.url = url; link.download = name; link.textContent = "📄 Ouvrir « " + name + " »"; link.hidden = false;
+  const file = typeof File === "function" ? new File([blob], name, { type: "application/pdf" }) : null;
+  if (file && navigator.maxTouchPoints > 0 && navigator.canShare && navigator.canShare({ files: [file] })) { // iPad, iPhone, Android : menu Partager
+    try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    toast("Touchez « Ouvrir » ci-dessous pour récupérer le PDF.");
+    return;
+  }
+  link.click();
+}
+$("#btn-pdf").addEventListener("click", e => pdfExport(e.currentTarget));
 
 /* ================= DÉMARRAGE ================= */
 load(); libInit(); applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
