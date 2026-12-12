@@ -138,6 +138,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .elt .vma{width:84px}
 @media(max-width:700px){.elt thead{display:none}.elt,.elt tbody{display:block}.elt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}.elt td{border:0;padding:0}.elt td:first-child{grid-column:1/-1}.elt .vma{width:100%}}
 
+.repbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 16px}.repbar b{font:700 19px/1.1 var(--display)}
 /* tests VMA */
 .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}
 .tcards button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 14px}
@@ -300,7 +301,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 39 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 41 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -604,6 +605,7 @@ function rReglages() {
   if (!c) { v.innerHTML = `<h2 style="margin-bottom:10px">Réglages</h2>` + needClass(); return; }
   const i = UI.step;
   v.innerHTML = `<nav class="stn" aria-label="Étapes des réglages">${STEPS.map((t, k) => `<button data-act="step" data-n="${k}" aria-current="${k === i ? "step" : "false"}"><span class="sn">${k + 1}</span><span class="stt"><b>${t}</b><small>${esc(stepSum(k))}</small></span></button>`).join("")}</nav>
+   <div class="box repbar"><b>Espace entre les plots</b><div class="seg" role="group" aria-label="Espace entre les plots">${[10, 20, 25, 50, 100].map(v => `<button data-act="setv" data-k="rep" data-v="${v}" aria-pressed="${ST().rep === v}">${v} m</button>`).join("")}</div><span class="note">${ST().lap % ST().rep ? "⚠️ Le tour de " + ST().lap + " m n'est pas un multiple de cet espace." : nf(ST().lap / ST().rep) + " plots par tour de " + ST().lap + " m"} · tous les contrats sont calculés en nombre de plots.</span></div>
    <div id="stepBody">${[stClasse, stCourses, stContrat, stOptions][i]()}</div>
    <div class="stf">${i ? `<button class="btn" data-act="step" data-n="${i - 1}">← ${STEPS[i - 1]}</button>` : ""}${i < 3 ? `<button class="btn dark" data-act="step" data-n="${i + 1}">Suivant : ${STEPS[i + 1]} →</button>` : `<button class="btn pri" data-go="seance">Préparer la séance →</button>`}</div>`;
   if (i === 0 && UI.imp) renderImport();
