@@ -470,6 +470,14 @@ body.tablette .brand{pointer-events:none}
 .tb-ok{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--or-soft);color:var(--or-t);font-size:2.4rem;font-weight:800;margin-bottom:.4rem}
 .tb-rec{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--sep)}
 .tb-foot{margin-top:1.5rem;text-align:center}
+.tb-live-opt{align-items:flex-start;padding:.6rem .7rem;border-radius:10px;background:var(--fond);border:1px solid var(--gris-clair);color:var(--noir)}
+.tb-live-opt input{margin-top:.25rem}
+.tb-direct{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--sep)}
+.tb-livebox{margin:.2rem 0 1rem;padding:.7rem .9rem;border-radius:10px;background:var(--fond);border:1px solid var(--gris-clair)}
+.tb-livest{font-size:.92rem;line-height:1.45}
+.lv-dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.45em;vertical-align:.02em;background:var(--gris-clair)}
+.lv-dot.on{background:#6FA88A}.lv-dot.wait{background:var(--or)}.lv-dot.bad{background:var(--rouille)}
+.tb-livepill{display:inline-flex;align-items:center;font-size:.85rem;font-weight:700;color:var(--gris);margin-right:.6rem}
 </style>
 <style id="a2hs-css">
 .a2hs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--sf,var(--card,var(--blanc,#fff)));color:var(--ink,var(--noir,#1F2328));border:1px solid var(--ln,var(--line,var(--gris-clair,#d9d5cc)));border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:400 15px/1.45 Barlow,system-ui,sans-serif;text-align:left}
@@ -503,7 +511,7 @@ body.tablette .brand{pointer-events:none}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 12 décembre 2026, 13 h 27 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 12 décembre 2026, 13 h 56 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -689,13 +697,20 @@ body.tablette .brand{pointer-events:none}
       <div class="card">
         <div class="card-title">1 · Préparer les tablettes</div>
         <p class="note" style="font-size:.92rem">Chaque tablette ouvre le même lien (ou scanne le QR code avec son appareil photo). Elle reçoit la liste de la classe, les niveaux et les règles : les élèves touchent leur prénom, le niveau réussi, puis leur partenaire.</p>
-        <label class="tb-opt"><input type="checkbox" id="tb-compat"> Compatibilité anciennes tablettes (QR code plus dense)</label>
+        <label class="tb-opt tb-live-opt"><input type="checkbox" id="tb-live"> <span><b>Partager en direct</b> (Internet nécessaire) : les saisies arrivent seules sur cet appareil et sur l'écran de classe, sans scanner de QR code. Seuls des numéros d'élèves et les niveaux passent par la base en ligne d'EPS Mania (hébergée en Europe), jamais les prénoms.</span></label>
+         <label class="tb-opt"><input type="checkbox" id="tb-compat"> Compatibilité anciennes tablettes (QR code plus dense)</label>
         <div class="btn-row"><button class="btn btn-orange" id="tb-gen" type="button">📱 Créer le code de salle</button></div>
         <div class="tb-warn" id="tb-warn" hidden>La liste des élèves ou les niveaux ont changé depuis le dernier code : recréez le code de salle et rouvrez-le sur les tablettes avant de continuer.</div>
         <div id="tb-out" hidden>
           <div id="tb-qr"></div>
           <div class="field"><label for="tb-link">Lien à ouvrir sur chaque tablette</label><textarea id="tb-link" readonly rows="3"></textarea></div>
           <div class="btn-row"><button class="btn btn-or btn-sm" id="tb-copy" type="button">📋 Copier le lien</button><button class="btn btn-outline btn-sm" id="tb-share" type="button" hidden>↗ Partager</button><a class="btn btn-ghost btn-sm" id="tb-test" href="#" target="_blank" rel="noopener">👁 Voir l'écran élève</a></div>
+          <div id="tb-direct" class="tb-direct" hidden>
+            <div class="card-title" style="margin-top:.4rem">Écran de classe sur un autre appareil</div>
+            <p class="note">Pour l'ordinateur relié au rétroprojecteur : ouvrez ce lien (ou scannez le QR code). Il affiche le classement et le tableau des défis, mis à jour en direct avec les saisies des tablettes. Vos corrections faites à la main dans la grille n'y apparaissent pas.</p>
+            <div class="btn-row"><button class="btn btn-or btn-sm" id="tb-dcopy" type="button">📋 Copier le lien de l'écran</button><a class="btn btn-ghost btn-sm" id="tb-dopen" href="#" target="_blank" rel="noopener">📽 Ouvrir l'écran ici</a><button class="btn btn-ghost btn-sm" id="tb-dqrb" type="button">▦ QR code</button></div>
+            <div id="tb-dqr" hidden></div>
+          </div>
           <p class="note" style="margin-top:.8rem">Le lien contient les prénoms de la classe : partagez-le seulement avec les tablettes de la séance (courriel de l'établissement, AirDrop, QR code), pas sur un réseau social. Évitez de modifier la liste ou les niveaux pendant la séance.</p>
         </div>
       </div>
@@ -704,6 +719,7 @@ body.tablette .brand{pointer-events:none}
       <div class="card">
         <div class="card-title">2 · Récupérer les résultats</div>
         <p class="note" style="font-size:.92rem">Sur chaque tablette, l'élève (ou vous) touche « Envoyer mes résultats ». Scannez le QR code avec l'appareil photo de cet appareil : les saisies entrent seules dans la grille. Sinon, collez ici le lien d'envoi (un par ligne pour plusieurs tablettes).</p>
+        <div class="tb-livebox" id="tb-livebox" hidden><div class="tb-livest" id="tb-livest"></div><div class="btn-row" style="margin-top:.5rem"><button class="btn btn-ghost btn-sm" id="tb-lclear" type="button">🗑 Effacer les saisies en ligne de cette séance</button></div></div>
         <div class="field"><label for="tb-paste">Liens ou codes d'envoi</label><textarea id="tb-paste" rows="4" placeholder="https://…#res=PEO1.…"></textarea></div>
         <div class="btn-row"><button class="btn btn-orange" id="tb-import" type="button">⬇ Reprendre les saisies</button><button class="btn btn-ghost btn-sm" data-go="saisie" type="button">✏ Voir la grille</button><button class="btn btn-or btn-sm" data-ecran="rank" type="button">📽 Écran de classe</button></div>
         <div class="tb-result" id="tb-result" hidden></div>
@@ -836,10 +852,10 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
   return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {}, ident: {}, saisie: "niveaux", unite: "échanges", calcul: "somme", topN: 5, ref20: 0, seuilsOn: false, raw: {},
-    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {}, salle: null, recus: {} }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
+    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {}, salle: null, recus: {}, live: false }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
-let QUIET = false, TABLET = false, ECRAN_ONLY = false; // QUIET : pas de message pendant un rejeu de saisies ; TABLET : écran d'élèves
+let QUIET = false, TABLET = false, ECRAN_ONLY = false, VIEW = null; // QUIET : pas de message pendant un rejeu de saisies ; TABLET : écran d'élèves
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -887,7 +903,8 @@ function applyData(d) {
     state.grp = (d.grp && typeof d.grp === "object") ? d.grp : {};
     state.raw = (d.raw && typeof d.raw === "object") ? d.raw : {};
     state.ident = (d.ident && typeof d.ident === "object") ? d.ident : {};
-    state.salle = (d.salle && typeof d.salle.id === "string") ? { id: d.salle.id.slice(0, 12), h: String(d.salle.h || "") } : null;
+    state.salle = (d.salle && typeof d.salle.id === "string") ? { id: d.salle.id.slice(0, 12), h: String(d.salle.h || ""), lk: /^[A-Za-z0-9]{20,40}$/.test(d.salle.lk || "") ? d.salle.lk : "" } : null;
+    state.live = d.live === true;
     state.recus = (d.recus && typeof d.recus === "object") ? d.recus : {};
     readSetup(d, state);
   }
@@ -1230,7 +1247,7 @@ $("#btn-start").addEventListener("click", () => {
   if (!state.eleves.length) { toast("Ajoutez ou importez au moins un élève.", true); return; }
   if (hasResults()) {
     const effacer = confirm("Des résultats sont déjà saisis.\n\nOK : les effacer et démarrer une nouvelle séance.\nAnnuler : garder les résultats et reprendre la séance.");
-    if (effacer) { state.scores = {}; state.partners = {}; state.raw = {}; state.recus = {}; }
+    if (effacer) { state.scores = {}; state.partners = {}; state.raw = {}; state.recus = {}; state.salle = null; }
   }
   const avant = hasResults();
   fitScores(); save();
@@ -2081,21 +2098,30 @@ function renderTablettes() {
   const ok = state.eleves.length > 0;
   $("#tb-info").innerHTML = ok ? `<span class="meta-pill">${plural(state.eleves.length, "élève")}</span><span class="meta-pill">${PRESETS[state.sport].emo} ${esc(sportLabel() || "Activité")}</span>${state.classe ? `<span class="meta-pill">${esc(state.classe)}</span>` : ""}` : "";
   $("#tb-warn").hidden = !(state.salle && state.salle.h !== rosterHash());
+  if (!state.salle) $("#tb-out").hidden = true;
+  $("#tb-live").checked = !!state.live;
+  liveStatus();
   const r = Object.keys(state.recus || {}).sort();
-  $("#tb-recus").innerHTML = r.length ? "<b>Déjà repris :</b> " + r.map(t => "tablette " + esc(t) + " (" + plural(state.recus[t], "saisie") + ")").join(" · ") : "Aucune tablette récupérée pour l'instant.";
+  $("#tb-recus").innerHTML = r.length ? "<b>Déjà repris :</b> " + r.map(t => "tablette " + esc(t.slice(0, 2)) + " (" + plural(state.recus[t], "saisie") + ")").join(" · ") : "Aucune tablette récupérée pour l'instant.";
 }
 $("#tb-gen").addEventListener("click", async () => {
   if (!state.eleves.length) { toast("Ajoutez d'abord les élèves dans la configuration.", true); return; }
   readConfig(); readNiveaux(); fitScores();
   const h = rosterHash();
-  if (!state.salle || state.salle.h !== h) { state.salle = { id: rnd(4), h }; state.recus = {}; }
+  if (!state.salle || state.salle.h !== h) { state.salle = { id: rnd(4), h, lk: "" }; state.recus = {}; }
+  state.live = $("#tb-live").checked;
+  if (state.live && !state.salle.lk) state.salle.lk = rndKey();
   save();
   const cfg = { v: 1, id: state.salle.id, h, c: state.classe, d: state.date, s: state.sport, sn: state.sportNom, n: state.niveaux.map(x => [x.nom, x.pts, x.desc, x.seuil]), nn: state.nbNiv, rj: state.rejouer, rc: state.reciproque ? 1 : 0, sa: state.saisie, u: state.unite, so: state.seuilsOn ? 1 : 0, g: state.nbGrp, gm: state.grpMode, e: state.eleves, gr: state.eleves.map(n => grpOf(n)), r: state.regle, nd: state.nbDefis };
+  if (state.live) cfg.lk = state.salle.lk;
   const link = baseURL() + "#salle=" + await packObj(cfg, $("#tb-compat").checked);
   $("#tb-qr").innerHTML = qrOrNote(link);
   $("#tb-link").value = link;
   $("#tb-test").href = link;
   $("#tb-out").hidden = false;
+  $("#tb-direct").hidden = !state.live; $("#tb-dqr").hidden = true; $("#tb-dqr").innerHTML = "";
+  if (state.live) { const dl = baseURL() + "#direct=" + link.split("#salle=")[1]; $("#tb-dopen").href = dl; $("#tb-dopen").dataset.link = dl; }
+  liveSync();
   renderTablettes();
 });
 $("#tb-copy").addEventListener("click", async () => toast((await copyText($("#tb-link").value)) ? "Lien copié" : "Copie impossible : sélectionnez le lien à la main.", false));
@@ -2135,13 +2161,18 @@ function stateFromCfg(c) {
   state.grp = {}; state.eleves.forEach((n, i) => { state.grp[n] = (c.gr && c.gr[i]) | 0; });
   fitScores();
 }
-function tRebuild() { // l'état de la tablette est toujours rejoué depuis le journal des saisies
+function tRebuild() { // l'état de la tablette est rejoué : saisies de toute la salle reçues en direct, puis saisies locales pas encore en ligne
   stateFromCfg(T.cfg);
-  return setQuiet(() => T.log.map(e => applyEv(e.a, e.b, e.k, e.r)));
+  const rem = T.remote || {};
+  return setQuiet(() => {
+    evOrder(rem).forEach(k => { const e = rem[k]; applyEv(+e.a, +e.b, +e.k, e.r); });
+    return T.log.filter(e => !rem[T.tid + "_" + e.id]).map(e => applyEv(e.a, e.b, e.k, e.r));
+  });
 }
 function enterTablet() {
   TABLET = true; document.body.classList.add("tablette");
   UI = { step: "who" }; tRebuild(); showView("tablette");
+  if (T.cfg.lk) liveTablet();
 }
 async function joinSalle(payload) {
   const c = await unpackObj(payload);
@@ -2149,6 +2180,8 @@ async function joinSalle(payload) {
   const key = TBK + c.id; let t = null;
   try { t = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
   if (!t || !Array.isArray(t.log)) t = { tid: rndTid(), next: 0, log: [] };
+  if (c.lk && t.tid.length < 6 && !t.log.length) t.tid = rndTid() + rnd(5); // en direct : identifiant unique de tablette
+  if (!c.lk || c.lk !== (t.cfg && t.cfg.lk)) t.remote = {};
   t.cfg = c; t.key = key; T = t; tsave();
   try { localStorage.setItem(TBLAST, c.id); } catch (e) {}
   enterTablet();
@@ -2176,6 +2209,7 @@ async function bootSalle() {
   try {
     if (/^#salle=/.test(h)) await joinSalle(h.slice(7));
     else if (/^#res=/.test(h)) await resFromHash(h.slice(5));
+    else if (/^#direct=/.test(h)) await viewerBoot(h.slice(8));
   } catch (e) {
     showView("accueil");
     toast(e && e.message === "ancien" ? "Cette tablette est trop ancienne pour ce lien : demandez un code « compatible anciennes tablettes »." : "Lien ou code illisible : vérifiez qu'il est complet.", true);
@@ -2194,10 +2228,11 @@ function tBack(txt) { return `<p class="tb-back"><button type="button" class="bt
 async function renderTablette() {
   if (!T) return;
   clearTimeout(tbTimer);
-  $("#tb-title").textContent = "Tablette " + T.tid;
+  $("#tb-title").innerHTML = (T.cfg.lk ? liveDot() : "") + "Tablette " + esc(T.tid.slice(0, 2));
   $("#tb-sub").textContent = [state.classe, sportLabel()].filter(Boolean).join(" · ");
   const box = $("#tb-step"), n = T.log.length;
-  $("#tb-send").textContent = "📤 Envoyer mes résultats" + (n ? " (" + n + ")" : "");
+  $("#tb-send").textContent = T.cfg.lk ? "QR code de secours" : "📤 Envoyer mes résultats" + (n ? " (" + n + ")" : "");
+  $("#tb-send").className = T.cfg.lk ? "btn btn-ghost btn-sm" : "btn btn-or";
   let h = "";
   if (UI.step === "who") {
     const order = state.eleves.map((_, i) => i).sort((x, y) => tNom(x).localeCompare(tNom(y), "fr", { sensitivity: "base" }));
@@ -2223,8 +2258,8 @@ async function renderTablette() {
     const e = T.log.find(x => x.id === UI.ev); if (!e) { UI = { step: "who" }; return renderTablette(); }
     const nv = BRUT() ? esc(fmtN(e.r)) + " " + esc(state.unite) : esc(state.niveaux[e.k - 1].nom) + " · " + esc(ptsTxt(state.niveaux[e.k - 1].pts));
     h = `<div class="tb-done"><div class="tb-ok">✓</div><h2 class="tb-h">C'est enregistré !</h2><p class="tb-lead"><b>${esc(tNom(e.a))}</b>${e.b >= 0 ? " avec <b>" + esc(tNom(e.b)) + "</b>" : ""} : ${nv}</p>
-      <div class="btn-row" style="justify-content:center"><button type="button" class="btn btn-orange acc-big" data-act="next">OK, au suivant</button>${e.l ? "" : `<button type="button" class="btn btn-ghost" data-act="undo" data-id="${e.id}">↩ Annuler cette saisie</button>`}</div></div>`;
-    tbTimer = setTimeout(() => { if (UI.step === "done") { UI = { step: "who" }; renderTablette(); } }, 7000);
+      <div class="btn-row" style="justify-content:center"><button type="button" class="btn btn-orange acc-big" data-act="next">OK, au suivant</button>${e.l || e.s ? "" : `<button type="button" class="btn btn-ghost" data-act="undo" data-id="${e.id}">↩ Annuler cette saisie</button>`}</div></div>`;
+    tbTimer = setTimeout(() => { if (UI.step === "done") { tConfirm(); UI = { step: "who" }; renderTablette(); } }, 7000);
   } else if (UI.step === "send") {
     const pay = await packObj({ h: T.cfg.h, e: T.log.map(e => [e.id, e.a, e.b, e.k, e.r]) }, UI.plain), code = "PEO1." + T.cfg.id + "." + T.tid + "." + pay, link = baseURL().replace(/#.*$/, "") + "#res=" + code;
     T.log.forEach(e => { e.l = 1; }); tsave();
@@ -2237,12 +2272,12 @@ async function renderTablette() {
   }
   box.innerHTML = h;
   const rec = T.log.slice(-5).reverse();
-  $("#tb-last").innerHTML = (UI.step === "who" && rec.length) ? `<div class="card-title">🕑 Dernières saisies de cette tablette</div>` + rec.map(e => `<div class="tb-rec"><span>${esc(tNom(e.a))}${e.b >= 0 ? " + " + esc(tNom(e.b)) : ""} · ${BRUT() ? esc(fmtN(e.r)) + " " + esc(state.unite) : esc(state.niveaux[e.k - 1].nom)}</span>${e.l ? '<small class="note">envoyée</small>' : `<button type="button" class="btn btn-ghost btn-sm" data-act="undo" data-id="${e.id}" aria-label="Annuler cette saisie">✕ Annuler</button>`}</div>`).join("") : "";
+  $("#tb-last").innerHTML = (UI.step === "who" && rec.length) ? `<div class="card-title">🕑 Dernières saisies de cette tablette</div>` + rec.map(e => `<div class="tb-rec"><span>${esc(tNom(e.a))}${e.b >= 0 ? " + " + esc(tNom(e.b)) : ""} · ${BRUT() ? esc(fmtN(e.r)) + " " + esc(state.unite) : esc(state.niveaux[e.k - 1].nom)}</span>${e.l || e.s ? '<small class="note">' + (e.s ? "en ligne" : "envoyée") + '</small>' : `<button type="button" class="btn btn-ghost btn-sm" data-act="undo" data-id="${e.id}" aria-label="Annuler cette saisie">✕ Annuler</button>`}</div>`).join("") : "";
   $("#tb-last").hidden = !$("#tb-last").innerHTML;
   if (UI.step === "lvl" && BRUT()) setTimeout(() => { const v = $("#tb-val"); if (v) v.focus(); }, 60);
 }
 function tCommit(p) {
-  const e = { id: T.next++, a: UI.i, b: p, k: BRUT() ? 1 : UI.k, r: BRUT() ? UI.raw : null, l: 0 };
+  const e = { id: T.next++, a: UI.i, b: p, k: BRUT() ? 1 : UI.k, r: BRUT() ? UI.raw : null, l: 0, t: Date.now() };
   T.log.push(e);
   const res = tRebuild(), last = res[res.length - 1];
   if (last !== "ok") {
@@ -2265,10 +2300,11 @@ $("#view-tablette").addEventListener("click", async ev => {
     UI = { step: "partner", i: UI.i, k: 1, raw: Math.round(x * 100) / 100 }; renderTablette();
   }
   else if (a === "partner") tCommit(+b.dataset.p);
-  else if (a === "next") { UI = { step: "who" }; renderTablette(); }
+  else if (a === "next") { tConfirm(); UI = { step: "who" }; renderTablette(); }
   else if (a === "undo") {
     const id = +b.dataset.id, e = T.log.find(x => x.id === id);
-    if (e && !e.l) { T.log = T.log.filter(x => x.id !== id); tsave(); tRebuild(); toast("Saisie annulée"); }
+    if (e && !e.l && !e.s && !LIVE.sending.has(id)) { T.log = T.log.filter(x => x.id !== id); tsave(); tRebuild(); toast("Saisie annulée"); }
+    else if (e) toast("Cette saisie est déjà partie chez l'enseignant : il la corrigera dans sa grille.", true);
     UI = { step: "who" }; renderTablette();
   }
   else if (a === "copy") toast((await copyText($("#tb-code").value)) ? "Lien copié" : "Copie impossible : sélectionnez le lien à la main.", false);
@@ -2299,7 +2335,7 @@ function ecFs(rows, cols, extra) { // taille de texte : tout doit tenir à l'éc
 function ecTitle() {
   const n = state.eleves.length;
   const bits = [state.classe, plural(n, "élève"), state.date ? state.date.split("-").reverse().join("/") : "", BRUT() ? (state.ref20 > 0 ? "Note sur 20" : "Score en " + state.unite) + " : " + calculTxt().replace(/, ramenée.*/, "") : ""].filter(Boolean);
-  $("#ec-title").innerHTML = (PRESETS[state.sport] ? PRESETS[state.sport].emo : "🎯") + " Partenaire en Or" + (sportLabel() ? " · " + esc(sportLabel()) : "") + "<small>" + esc(bits.join(" · ")) + "</small>";
+  $("#ec-title").innerHTML = (PRESETS[state.sport] ? PRESETS[state.sport].emo : "🎯") + " Partenaire en Or" + (sportLabel() ? " · " + esc(sportLabel()) : "") + "<small>" + (VIEW || LIVE.key ? liveDot() : "") + esc(bits.join(" · ")) + "</small>";
 }
 function renderEcran() {
   if (!ECR.open) return;
@@ -2308,7 +2344,7 @@ function renderEcran() {
   const body = $("#ec-body");
   const data = state.eleves.length ? ecStats() : [];
   if (!data.length || !hasResults()) {
-    body.innerHTML = `<div class="ec-empty">${state.eleves.length ? "En attente des premiers résultats…" : "Aucune classe à afficher : ajoutez d'abord les élèves."}</div>`;
+    body.innerHTML = `<div class="ec-empty">${VIEW && (LIVE.st === "deny" || LIVE.st === "err") ? "Le direct est indisponible pour l'instant : vérifiez la connexion Internet de cet appareil." : state.eleves.length ? "En attente des premiers résultats…" : "Aucune classe à afficher : ajoutez d'abord les élèves."}</div>`;
     ECR.prev = {}; data.forEach(d => ECR.prev[d.nom] = d.pts); return;
   }
   const wide = body.clientWidth >= 1100;
@@ -2402,20 +2438,184 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && ECR.open &
 window.addEventListener("resize", () => { if (ECR.open) renderEcran(); });
 /* un autre onglet (lien d'envoi scanné avec l'appareil photo) a enregistré de nouveaux résultats : on les reprend */
 window.addEventListener("storage", e => {
-  if (e.key !== STORE || !ECR.open || TABLET) return;
+  if (e.key !== STORE || !ECR.open || TABLET || VIEW) return;
   try { applyData(JSON.parse(e.newValue || "null")); } catch (x) { return; }
   renderEcran();
 });
 function ecranBoot() { ECRAN_ONLY = true; document.documentElement.classList.add("ecran-only"); openEcran("rank"); }
 
+
+/* ================= DIRECT (facultatif, base Firebase d'EPS Mania) =================
+   Seuls des numéros d'élèves, les niveaux et les scores passent par la base, jamais les prénoms :
+   peo/<clé de salle>/ev/<tablette>_<n°> = { a: élève, b: partenaire (-1 : aucun), k: niveau, r: score brut, ts: heure du serveur } */
+const FB_URL = "https://epsmania-21a98-default-rtdb.europe-west1.firebasedatabase.app", FB_SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+const LIVE = { retry: 20000, key: "", ref: null, st: "off", online: false, ready: false, last: "", n: 0, stale: false, sending: new Set(), timer: 0, db: null, dbp: null, flush: 0 };
+function rndKey() { const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", b = new Uint8Array(24); crypto.getRandomValues(b); return Array.from(b, x => A[x % 62]).join(""); }
+const evOrder = o => Object.keys(o).sort((x, y) => ((+o[x].ts || 0) - (+o[y].ts || 0)) || (x < y ? -1 : x > y ? 1 : 0));
+function fbScript(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error("sdk")); document.head.appendChild(s); }); }
+function fbDb() {
+  if (LIVE.dbp) return LIVE.dbp;
+  LIVE.dbp = (async () => {
+    if (!window.firebase || !window.firebase.database) { await fbScript(FB_SDK + "firebase-app-compat.js"); await fbScript(FB_SDK + "firebase-database-compat.js"); }
+    let app; try { app = firebase.app("peo"); } catch (e) { app = firebase.initializeApp({ databaseURL: FB_URL }, "peo"); }
+    const db = firebase.database(app);
+    db.ref(".info/connected").on("value", s => { LIVE.online = s.val() === true; liveStatus(); });
+    LIVE.db = db; return db;
+  })();
+  LIVE.dbp.catch(() => { LIVE.dbp = null; });
+  return LIVE.dbp;
+}
+function liveDot() {
+  const c = (LIVE.st === "deny" || LIVE.st === "err") ? "bad" : (LIVE.online && LIVE.st === "ok") ? "on" : "wait";
+  return `<span class="lv-dot ${c}" title="${c === "on" ? "En direct" : c === "bad" ? "Direct indisponible" : "Connexion au direct…"}"></span>`;
+}
+function liveStatus() {
+  if (TABLET) { const t = $("#tb-title"); if (t && T && T.cfg.lk) t.innerHTML = liveDot() + "Tablette " + esc(T.tid.slice(0, 2)); return; }
+  if (VIEW || ECRAN_ONLY) { if (ECR.open) renderEcran(); return; }
+  const box = $("#tb-livebox"); if (!box) return;
+  box.hidden = !LIVE.key;
+  if (ECR.open) ecTitle();
+  if (!LIVE.key) return;
+  let t;
+  if (LIVE.st === "deny") t = "Le direct est refusé par la base en ligne d'EPS Mania. Les tablettes gardent leurs saisies : récupérez-les par QR code.";
+  else if (LIVE.st === "err") t = "Direct indisponible (pas d'Internet ou service bloqué par le réseau). Les tablettes gardent leurs saisies : récupérez-les par QR code.";
+  else if (LIVE.stale) t = "La liste des élèves ou les niveaux ont changé : les saisies en direct sont mises de côté. Recréez le code de salle.";
+  else if (!LIVE.online || LIVE.st !== "ok") t = "Connexion au direct…";
+  else t = "<b>En direct</b> : les saisies des tablettes entrent seules dans la grille." + (LIVE.n ? " " + plural(LIVE.n, "saisie reçue", "saisies reçues") + " depuis l'ouverture." : "") + (LIVE.last ? "<br>Dernière : " + LIVE.last : "");
+  $("#tb-livest").innerHTML = liveDot() + t;
+}
+/* ----- enseignant : écoute la salle et range chaque saisie dans la grille ----- */
+function liveDetach() { if (LIVE.ref) { try { LIVE.ref.off(); } catch (e) {} } LIVE.ref = null; LIVE.ready = false; LIVE.n = 0; LIVE.last = ""; LIVE.stale = false; }
+async function liveSync() {
+  if (TABLET || ECRAN_ONLY || VIEW || /^#(salle|direct|ecran)/.test(location.hash)) return;
+  const want = state.live && state.salle && state.salle.lk ? state.salle.lk : "";
+  if (want === LIVE.key) return;
+  liveDetach(); LIVE.key = want; LIVE.st = want ? "conn" : "off"; liveStatus();
+  if (!want) return;
+  let db; try { db = await fbDb(); } catch (e) {
+    if (LIVE.key === want) { LIVE.st = "err"; liveStatus(); setTimeout(() => { if (LIVE.key === want && LIVE.st === "err") { LIVE.key = ""; liveSync(); } }, LIVE.retry); }
+    return;
+  }
+  if (LIVE.key !== want) return;
+  const q = db.ref("peo/" + want + "/ev").orderByChild("ts");
+  LIVE.ref = q;
+  q.on("child_added", sn => liveTeacherEv(want, sn.key, sn.val()), () => {
+    if (LIVE.key !== want) return;
+    LIVE.st = "deny"; liveStatus();
+    setTimeout(() => { if (LIVE.key === want && LIVE.st === "deny") { LIVE.key = ""; liveSync(); } }, LIVE.retry); // nouvel essai
+  });
+  q.once("value").then(() => { if (LIVE.key === want) { LIVE.ready = true; LIVE.st = "ok"; liveStatus(); } }).catch(() => {});
+}
+function liveTeacherEv(key, k, v) {
+  if (TABLET || VIEW || ECRAN_ONLY || key !== LIVE.key || !state.salle || state.salle.lk !== key) return;
+  const m = /^([A-Za-z0-9]+)_(\d+)$/.exec(k || ""); if (!m || !v) return;
+  if (state.salle.h !== rosterHash()) { LIVE.stale = true; liveStatus(); return; }
+  const tid = m[1], id = +m[2];
+  if (id < (state.recus[tid] || 0)) return; // déjà repris (en direct ou par QR code)
+  fitScores();
+  const r = setQuiet(() => applyEv(+v.a, +v.b, +v.k, v.r));
+  state.recus[tid] = id + 1;
+  if (r === "ok") {
+    const A = state.eleves[+v.a] || "", B = +v.b >= 0 ? (state.eleves[+v.b] || "") : "";
+    const what = BRUT() ? fmtN(+v.r) + " " + state.unite : ((state.niveaux[+v.k - 1] || {}).nom || "");
+    LIVE.n++; LIVE.last = esc(A) + (B ? " + " + esc(B) : "") + " · " + esc(what);
+    if (LIVE.ready) toast(A + (B ? " + " + B : "") + " : " + what);
+  }
+  clearTimeout(LIVE.timer); LIVE.timer = setTimeout(liveFlushView, 250);
+}
+function liveFlushView() {
+  fitScores(); save(); liveStatus();
+  const v = document.querySelector(".view.active"), id = v ? v.id.replace("view-", "") : "";
+  if (id === "saisie" && $("#pop-bg").hidden) renderSaisie();
+  else if (id === "synthese") renderSynthese();
+  else if (id === "tablettes") renderTablettes();
+  else if (id === "accueil") renderAccueil();
+}
+$("#tb-live").addEventListener("change", e => { if (state.salle && e.target.checked !== !!state.live) toast("Créez à nouveau le code de salle pour appliquer ce choix aux tablettes."); });
+$("#tb-dcopy").addEventListener("click", async () => toast((await copyText($("#tb-dopen").dataset.link || "")) ? "Lien de l'écran copié" : "Copie impossible : ouvrez l'écran et copiez l'adresse.", false));
+$("#tb-dqrb").addEventListener("click", () => { const b = $("#tb-dqr"); b.hidden = !b.hidden; if (!b.hidden && !b.innerHTML) b.innerHTML = qrOrNote($("#tb-dopen").dataset.link || ""); });
+$("#tb-lclear").addEventListener("click", async () => {
+  if (!LIVE.key || !state.salle) return;
+  if (!confirm("Effacer de la base en ligne les saisies de cette séance ?\n\nLa grille de cet appareil ne change pas. Faites-le à la fin de la séance : pour continuer en direct, les tablettes devront recevoir un nouveau code de salle.")) return;
+  try {
+    const db = await fbDb(); await db.ref("peo/" + LIVE.key).remove();
+    state.salle.lk = rndKey(); save(); liveSync(); $("#tb-out").hidden = true; renderTablettes();
+    toast("Saisies en ligne effacées. Recréez le code de salle pour une nouvelle séance en direct.");
+  } catch (e) { toast("Effacement impossible pour l'instant (pas d'Internet ou accès refusé).", true); }
+});
+/* ----- tablette : envoie chaque saisie confirmée et reçoit celles des autres tablettes ----- */
+function tConfirm() { if (!T) return; let ch = false; T.log.forEach(e => { if (!e.c) { e.c = 1; ch = true; } }); if (ch) tsave(); tFlush(); }
+function tFlush() {
+  if (!T || !T.cfg.lk || !LIVE.db) return;
+  const now = Date.now(), base = "peo/" + T.cfg.lk + "/ev/";
+  T.log.forEach(e => {
+    if (e.s || LIVE.sending.has(e.id) || !(e.c || now - (e.t || 0) > 9000)) return; // délai pour pouvoir annuler
+    LIVE.sending.add(e.id);
+    const ref = LIVE.db.ref(base + T.tid + "_" + e.id), o = { a: e.a, b: e.b, k: e.k, ts: firebase.database.ServerValue.TIMESTAMP };
+    if (e.r != null) o.r = e.r;
+    const done = ok => { LIVE.sending.delete(e.id); if (ok && !e.s) { e.s = 1; tsave(); } };
+    ref.set(o).then(() => done(true)).catch(() => ref.once("value").then(sn => {
+      const v = sn.val(); done(!!v && v.a === e.a && v.b === e.b && v.k === e.k); // déjà en ligne (renvoi après une coupure)
+      if (!v) { LIVE.st = "deny"; liveStatus(); }
+    }).catch(() => { done(false); LIVE.st = "deny"; liveStatus(); }));
+  });
+}
+function tRefresh() {
+  if (UI.step !== "who" && UI.step !== "partner") { liveStatus(); return; }
+  const f = $("#tb-find"), q = f ? f.value : "", had = f && document.activeElement === f;
+  renderTablette();
+  const g = $("#tb-find"); if (g && q) { g.value = q; g.dispatchEvent(new Event("input", { bubbles: true })); }
+  if (g && had) g.focus();
+}
+function tRemoteChanged() {
+  if (!T) return;
+  T.log.forEach(e => { if (!e.s && T.remote[T.tid + "_" + e.id]) e.s = 1; });
+  tsave(); tRebuild(); tRefresh();
+}
+function liveTablet() {
+  const lk = T.cfg.lk;
+  if (!T.remote) T.remote = {};
+  LIVE.st = "conn"; liveStatus();
+  fbDb().then(db => {
+    if (!T || T.cfg.lk !== lk) return;
+    const q = db.ref("peo/" + lk + "/ev").orderByChild("ts");
+    const upd = () => { clearTimeout(LIVE.timer); LIVE.timer = setTimeout(tRemoteChanged, 200); };
+    q.on("child_added", sn => { T.remote[sn.key] = sn.val(); upd(); }, () => { LIVE.st = "deny"; liveStatus(); try { q.off(); } catch (e) {} setTimeout(() => { if (T && T.cfg.lk === lk) liveTablet(); }, LIVE.retry); });
+    q.on("child_removed", sn => { delete T.remote[sn.key]; upd(); }, () => {});
+    q.once("value").then(() => { LIVE.st = "ok"; liveStatus(); tFlush(); }).catch(() => {});
+    clearInterval(LIVE.flush); LIVE.flush = setInterval(tFlush, 4000);
+  }).catch(() => { LIVE.st = "err"; liveStatus(); setTimeout(() => { if (T && T.cfg.lk === lk) liveTablet(); }, LIVE.retry); });
+}
+/* ----- écran de classe sur un autre appareil (lecture seule, saisies des tablettes) ----- */
+function viewerListen() {
+  const lk = VIEW.cfg.lk;
+  fbDb().then(db => {
+    const q = db.ref("peo/" + lk + "/ev").orderByChild("ts");
+    const upd = () => { clearTimeout(LIVE.timer); LIVE.timer = setTimeout(vRebuild, 200); };
+    q.on("child_added", sn => { VIEW.ev[sn.key] = sn.val(); upd(); }, () => { LIVE.st = "deny"; liveStatus(); try { q.off(); } catch (e) {} setTimeout(viewerListen, LIVE.retry); });
+    q.on("child_removed", sn => { delete VIEW.ev[sn.key]; upd(); }, () => {});
+    q.once("value").then(sn => { VIEW.ev = sn.val() || {}; upd(); LIVE.st = "ok"; liveStatus(); }).catch(() => {});
+  }).catch(() => { LIVE.st = "err"; liveStatus(); setTimeout(viewerListen, LIVE.retry); });
+}
+async function viewerBoot(payload) {
+  const c = await unpackObj(payload);
+  if (!c || c.v !== 1 || !Array.isArray(c.e) || !c.e.length || !/^[A-Za-z0-9]{20,40}$/.test(c.lk || "")) throw new Error("format");
+  VIEW = { cfg: c, ev: {} }; stateFromCfg(c);
+  ecranBoot();
+  LIVE.key = c.lk; LIVE.st = "conn"; liveStatus();
+  viewerListen();
+}
+function vRebuild() { const ev = VIEW.ev; stateFromCfg(VIEW.cfg); setQuiet(() => evOrder(ev).forEach(k => applyEv(+ev[k].a, +ev[k].b, +ev[k].k, ev[k].r))); renderEcran(); }
+
 /* ================= DÉMARRAGE ================= */
 load(); libInit(); applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
 fillConfig(); renderEleveList(); fsUpdate(); renderClassBar();
-if (/^#(salle|res)=/.test(location.hash)) showView("accueil"); // tablette ou lien d'envoi : géré par bootSalle()
+if (/^#(salle|res|direct)=/.test(location.hash)) showView("accueil"); // tablette ou lien d'envoi : géré par bootSalle()
 else if (location.hash === "#ecran") { showView("accueil"); ecranBoot(); }
 else if (state.eleves.length && hasResults()) { showView("saisie"); toast("Séance précédente retrouvée : reprise de la saisie"); }
 else showView("accueil");
 bootSalle();
+liveSync();
 </script>
 <script id="a2hs-js">
 (function(){const C={"key": "peo-install-v1", "icon": "icones/peo-192.png", "ios": "passez par l’onglet <b>Export</b> : téléchargez le fichier JSON ici, puis chargez-le dans l’application."};let bip=null;
