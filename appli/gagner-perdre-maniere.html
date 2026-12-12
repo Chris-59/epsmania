@@ -98,7 +98,11 @@ details.fold[open]>summary{margin-bottom:12px}
 .libdel{position:absolute;top:8px;right:8px;border:1px solid var(--ln);background:var(--sf);color:var(--mu,inherit);border-radius:999px;padding:2px 10px;font-size:12px}.libdel:hover{border-color:var(--ru)}.libdel.arm{background:var(--ru);border-color:var(--ru);color:#fff}
 .actnew{border-style:dashed}
 .lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;background:var(--go)}.lvdot.on{background:var(--bl,#6F9CC4)}.lvdot.bad{background:var(--ru)}
-.lvbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px}.lvbox .lvst{margin:0;flex:1 1 260px}.tlv{display:inline-flex;align-items:center;margin-right:6px}
+.lvbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px}.lvbox .lvst{margin:0;flex:1 1 260px}.tlv{display:inline-flex;align-items:center;margin-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;width:11.5em}
+body.tabmode .majtop{display:none}
+.tabh .row{flex-wrap:nowrap;align-items:center}
+@media (max-width:700px){.tabh{padding:8px 12px;gap:6px}.tabh>div:first-child{width:100%}.tabh .row{width:100%;gap:8px}.tabh .tlv{flex:1 1 auto;width:auto;font-size:15px}.tabh .btn{min-height:40px;padding:0 14px}.tabh b{font-size:24px}}
+@media (max-width:560px){#tabpanel .sb,#ovb .sb{flex-wrap:nowrap;gap:8px}#tabpanel .sbp,#ovb .sbp{min-width:0;flex:1 1 0;gap:8px;font-size:16px}#tabpanel .sbp:not(.r),#ovb .sbp:not(.r){justify-content:flex-end}#tabpanel .sbp span,#ovb .sbp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tabpanel .sbx,#ovb .sbx{flex:none}}
 .tmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.tmc{border:1px solid var(--ln);border-radius:12px;padding:10px}.tmc .inp{width:100%;font-weight:700;margin-bottom:6px}
 .fxr{gap:10px;align-items:flex-end}.plan td{vertical-align:top;min-width:130px}.plan td.pdone{opacity:.6}.fxr label{display:flex;flex-direction:column;gap:4px}
 .opt.actc svg{display:block;margin:0 auto 8px;color:var(--ru)}
@@ -186,7 +190,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 17 h 48 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 18 h 03 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -840,7 +844,7 @@ function msRec(g,k,how,sc,kk){const q=g.q,a=q[0],b=q[1];g.ms.push({id:uid(),a,b,
 function msUndo(g){const m=g.ms.pop();if(m){const rest=g.q.filter(id=>id!==m.a&&id!==m.b&&!m.ref.includes(id));g.q=[m.a,m.b,...m.ref,...rest]}}
 function pRender(){const el=PC.kind==="tab"?document.getElementById("tabpanel"):document.getElementById("ovb");
  if(PC.kind==="live"){el.className="ovb";el.innerHTML=`<button class="x" data-act="close" aria-label="Fermer">×</button><h2 style="font-size:26px;padding-right:56px">Arbitrer en direct</h2>${panelHTML()}<div class="pa"><button class="btn pri" data-act="close">Terminé</button></div>`;document.getElementById("ov").classList.add("on");document.body.style.overflow="hidden"}
- else{el.innerHTML=panelHTML();renderTabBar()}}
+ else{const y=scrollY,h=el.offsetHeight;el.style.minHeight=h+"px";el.innerHTML=panelHTML();renderTabBar();el.style.minHeight="";if(Math.abs(scrollY-y)>1)scrollTo(0,y)}}
 const A2={
  tz(e){const camp=e.dataset.camp,z=e.dataset.z;const lk=PS.flip?"b":"a",rk=PS.flip?"a":"b";const k=camp==="l"?rk:lk; // le point va au joueur d'en face
   if(PC.mode==="ms"){const st=PS.ms;if(st.w)return;if(z==="c"){st.s[k]++;if(st.s[k]>=5){st.w=k;st.how="5"}}else PS.pend={k,z};pRender();return}
@@ -1004,7 +1008,7 @@ function glSend(){if(!TB||!TB.cfg||!TB.cfg.lk)return;const js=JSON.stringify(res
  glDb().then(db=>db.ref("gpm/"+TB.cfg.lk+"/g/"+TB.cfg.g).set({d:js,ts:firebase.database.ServerValue.TIMESTAMP})).then(()=>{if(!TB)return;TB.lvs=js;saveTB0();GL.sst="ok";tabLvSt();if(JSON.stringify(resData())!==js)glQueue()})
  .catch(()=>{GL.sst="err";tabLvSt();clearTimeout(GL.rt);GL.rt=setTimeout(glSend,6000)})}
 function tabLvSt(){const b=document.getElementById("tlv");if(!b||!TB||!TB.cfg.lk)return;const c=GL.sst==="err"?"bad":GL.sst==="ok"&&GL.online?"on":"wait";
- b.innerHTML=`<span class="lvdot ${c}"></span>${GL.sst==="err"?"Hors ligne : nouvel essai dans quelques secondes":GL.sst==="ok"?"En direct : envoyé à l’enseignant":"Envoi en direct…"}`}
+ b.innerHTML=`<span class="lvdot ${c}"></span>${GL.sst==="err"?"Hors ligne · nouvel essai":GL.sst==="ok"?"En direct · envoyé":"En direct · envoi…"}`}
 
 /* ---------- mode tablette ---------- */
 const TKEY="gpm-tablette";let TB=null;try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(e){}
