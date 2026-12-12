@@ -178,8 +178,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .seabar label.f{flex:1 1 180px}
 .chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:8px}
 .chr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--ln);border-radius:12px;padding:8px;background:var(--sf)}.chr .dch{flex:1 1 0}
-.chr .nm{flex:1 0 100%;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chr .nm small{font-weight:400;color:var(--mu);font-size:12.5px;margin-left:6px}
+.chr .nm{flex:1 0 100%;font-weight:700;font-size:15px;line-height:1.25}
+.chr .nm small{display:block;font-weight:400;color:var(--mu);font-size:12.5px}
 .chr.abs{opacity:.5}
 .dch{min-width:40px;min-height:38px;border-radius:9px;border:1px solid var(--ln);background:var(--sf2);font-weight:700;font-size:14.5px;padding:0 6px}
 .dch[aria-pressed=true]{background:var(--ru);border-color:var(--ru);color:#fff}
@@ -200,7 +200,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
 .rc{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--sf);display:flex;flex-direction:column;gap:8px}
 .rc.done{border-color:color-mix(in srgb,var(--go) 55%,var(--ln))}
-.rc .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rc .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.rc .t>div{flex:1 1 auto;min-width:0}.rc .t .ob{flex:none}
 .rc .t b{font:700 20px/1.1 var(--display)}
 .rc .pj{font-size:13.5px;color:var(--mu)}
 .rc .in{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
@@ -326,7 +326,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 51 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
