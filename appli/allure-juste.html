@@ -139,6 +139,24 @@ td.n,th.n{text-align:right;white-space:nowrap}
 @media(max-width:700px){.elt thead{display:none}.elt,.elt tbody{display:block}.elt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}.elt td{border:0;padding:0}.elt td:first-child{grid-column:1/-1}.elt .vma{width:100%}}
 
 .repbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 16px}.repbar b{font:700 19px/1.1 var(--display)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:10px}
+.ecard{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--sf);display:flex;flex-direction:column;gap:8px}
+.ecard:hover{border-color:color-mix(in srgb,var(--ru) 40%,var(--ln))}
+.eh{display:flex;align-items:center;gap:8px}
+.eh img,.eh .ini{width:38px;height:38px;border-radius:50%;flex:none}
+.eh .ini{display:grid;place-items:center;background:var(--gos);color:var(--gok);font:700 16px/1 var(--display)}
+.en{flex:1;min-width:0;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;font:700 19px/1.1 var(--display)}
+.en:hover{border-color:var(--ln)}.en:focus{border-color:var(--go);background:var(--sf2);outline:none}
+.ex{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--mu);font-size:15px}
+.ex:hover{background:var(--rus);color:var(--ruk)}
+.ef{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:5px}
+.ef label{display:flex;align-items:center;gap:4px;background:var(--sf2);border-radius:10px;padding:4px 6px}
+.ef span,.es span{font-size:12px;color:var(--mu);font-weight:600;white-space:nowrap}
+.ef input{width:100%;min-width:0;border:0;background:transparent;font:700 18px/1.2 var(--display);text-align:right;padding:4px 2px}
+.ef input:focus{outline:none}.ef label:focus-within{box-shadow:0 0 0 2px var(--go)}
+.ef i{font-style:normal;font-size:11px;color:var(--mu)}
+.es{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:6px}
+.es select{border:1px solid var(--ln);background:var(--sf);border-radius:9px;padding:6px 8px;min-height:36px;font-size:14.5px;width:100%}
 /* tests VMA */
 .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}
 .tcards button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 14px}
@@ -301,7 +319,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 41 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 47 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -612,7 +630,7 @@ function rReglages() {
 }
 function stClasse() {
   const c = C();
-  const opts = (el) => `<option value="">—</option>` + c.el.filter(x => x.id !== el.id).map(x => `<option value="${x.id}"${el.bin === x.id ? " selected" : ""}>${esc(x.n)}</option>`).join("");
+  const opts = (el) => `<option value="">— aucun —</option>` + c.el.filter(x => x.id !== el.id).map(x => `<option value="${x.id}"${el.bin === x.id ? " selected" : ""}>${esc(x.n)}</option>`).join("");
   return `<div class="grid2">
    <div class="box"><h3>La classe</h3>
     <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 200px">Nom de la classe<input class="inp" id="clsNom" value="${esc(c.nom)}" maxlength="40"></label><button class="btn sm" data-act="newcls">➕ Nouvelle classe</button><button class="btn sm ghost danger" data-act="delcls">Supprimer la classe</button></div>
@@ -625,11 +643,14 @@ function stClasse() {
     <div id="impPaste" hidden style="margin-top:10px"><textarea class="inp" id="impText" placeholder="DUPONT Léa;12,5&#10;MARTIN Hugo;11&#10;…"></textarea><div class="row" style="margin-top:6px"><button class="btn sm dark" data-act="impread">Lire la liste</button></div></div>
     <div id="impBox"></div></div>
   </div>
-  <div class="box"><div class="hd2"><h3>Élèves (${c.el.length})</h3><div class="row"><button class="btn sm" data-act="addel">➕ Ajouter un élève</button><button class="btn sm" data-act="bins" data-m="alpha">Binômes : ordre alphabétique</button><button class="btn sm" data-act="bins" data-m="vma">Binômes : VMA proches</button><button class="btn sm" data-act="bins" data-m="rnd">Binômes : au hasard</button></div></div>
-   <p class="note">La VMA (km/h) sert à calculer chaque contrat ; laissez vide si elle n'est pas encore connue (la valeur par défaut, ${nf(defV(), 1)} km/h, s'applique). Le binôme observe l'élève pendant sa course.${ST().fcm === "max" ? "" : " La FC de repos (pouls au calme, sur une minute) sert au calcul de la FC de réserve."}${ST().game ? " Le personnage évolue avec les progrès de régularité." : ""}</p>
-   ${c.el.length ? `<div class="scroll"><table class="elt"><thead><tr><th>Élève</th><th>VMA (km/h)</th>${ST().fcm === "max" ? "" : "<th>FC repos</th>"}<th>Binôme (observateur)</th>${ST().game ? "<th>Personnage</th>" : ""}<th></th></tr></thead><tbody>
-   ${c.el.map(el => `<tr data-id="${el.id}"><td><input class="inp" data-f="n" value="${esc(el.n)}" maxlength="50" aria-label="Nom"></td><td><input class="inp vma" data-f="vma" inputmode="decimal" value="${el.vma ? nf(el.vma, 1) : ""}" placeholder="${nf(defV(), 1)}" aria-label="VMA"></td>${ST().fcm === "max" ? "" : `<td><input class="inp vma" data-f="fcr" inputmode="numeric" value="${el.fcr || ""}" placeholder="${ST().fcr0 || 70}" aria-label="FC de repos"></td>`}<td><select class="inp" data-f="bin" aria-label="Binôme">${opts(el)}</select></td>${ST().game ? `<td><select class="inp" data-f="fam" aria-label="Personnage">${FAMK.map(k => `<option value="${k}"${el.fam !== "aucun" && famOf(el) === k ? " selected" : ""}>${FAMS[k].n[0]} (${FAMS[k].nom})</option>`).join("")}<option value="aucun"${el.fam === "aucun" ? " selected" : ""}>Sans personnage</option></select></td>` : ""}<td><button class="btn sm ghost danger" data-act="delel" title="Retirer">✕</button></td></tr>`).join("")}
-   </tbody></table></div>` : `<div class="empty">Aucun élève : importez une liste ou ajoutez-les un par un.</div>`}</div>`;
+  <div class="box"><div class="hd2"><h3>Élèves <span class="chip">${c.el.length}</span></h3><div class="row"><button class="btn sm pri" data-act="addel">➕ Ajouter un élève</button><span class="sm mut" style="font-weight:600">Former les binômes :</span><div class="seg" role="group" aria-label="Former les binômes"><button data-act="bins" data-m="alpha">A → Z</button><button data-act="bins" data-m="vma">VMA proches</button><button data-act="bins" data-m="rnd">Au hasard</button></div></div></div>
+   <p class="note">La VMA (km/h) sert à calculer chaque contrat ; laissée vide, la valeur par défaut (${nf(defV(), 1)} km/h) s'applique. Le binôme observe l'élève pendant sa course.${ST().fcm === "max" ? "" : " La FC de repos (pouls au calme, sur une minute) sert au calcul de la FC de réserve."}</p>
+   ${c.el.length ? `<div class="egrid">${c.el.map((el, k) => { const lv = hasM(el) ? levelOf(jetonsOf(el.id).tot) : null; return `<div class="ecard" data-id="${el.id}">
+     <div class="eh">${lv ? `<img src="${mascImg(el, lv.n)}" alt="">` : `<span class="ini">${esc(el.n.split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase())}</span>`}<input class="en" data-f="n" value="${esc(el.n)}" maxlength="50" aria-label="Nom de l'élève"><button class="ex" data-act="delel" title="Retirer ${esc(el.n)}" aria-label="Retirer ${esc(el.n)}">✕</button></div>
+     <div class="ef"><label><span>VMA</span><input data-f="vma" inputmode="decimal" value="${el.vma ? nf(el.vma, 1) : ""}" placeholder="${nf(defV(), 1)}"><i>km/h</i></label>${ST().fcm === "max" ? "" : `<label><span>FC repos</span><input data-f="fcr" inputmode="numeric" value="${el.fcr || ""}" placeholder="${ST().fcr0 || 70}"><i>bpm</i></label>`}</div>
+     <label class="es"><span>Binôme</span><select data-f="bin" aria-label="Binôme de ${esc(el.n)}">${opts(el)}</select></label>
+     ${ST().game ? `<label class="es"><span>Personnage</span><select data-f="fam" aria-label="Personnage de ${esc(el.n)}">${FAMK.map(k => `<option value="${k}"${el.fam !== "aucun" && famOf(el) === k ? " selected" : ""}>${FAMS[k].n[0]} (${FAMS[k].nom})</option>`).join("")}<option value="aucun"${el.fam === "aucun" ? " selected" : ""}>Sans personnage</option></select></label>` : ""}
+    </div>`; }).join("")}</div>` : `<div class="empty">Aucun élève : importez une liste ou ajoutez-les un par un.</div>`}</div>`;
 }
 const defV = () => { const c = C(); return c && c.set.vDef ? c.set.vDef : 11; };
 function stCourses() {
@@ -1473,7 +1494,7 @@ document.addEventListener("click", async e => {
     case "impok": impApply(); break;
     case "impcancel": UI.imp = null; render(); break;
     case "addel": { const n = prompt("Nom de l'élève :", ""); if (n && n.trim()) { c.el.push({ id: uid(), n: n.trim().slice(0, 50), vma: null, v0: null, fam: FAMK[c.el.length % 3], bin: null }); c.se.forEach((se, i) => { se.ch[c.el[c.el.length - 1].id] = autoChoice(c.el.length - 1); }); save(); render(); } break; }
-    case "delel": { const id = b.closest("tr").dataset.id, el = EL(id); if (el && confirm(`Retirer ${el.n} de la classe ?`)) { c.el = c.el.filter(x => x.id !== id); c.el.forEach(x => { if (x.bin === id) x.bin = null; }); save(); render(); } break; }
+    case "delel": { const id = b.closest("[data-id]").dataset.id, el = EL(id); if (el && confirm(`Retirer ${el.n} de la classe ?`)) { c.el = c.el.filter(x => x.id !== id); c.el.forEach(x => { if (x.bin === id) x.bin = null; }); save(); render(); } break; }
     case "bins": { const L = c.el.slice(); if (b.dataset.m === "alpha") L.sort((x, y) => x.n.localeCompare(y.n, "fr")); else if (b.dataset.m === "vma") L.sort((x, y) => vOf(y) - vOf(x)); else for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } L.forEach(x => x.bin = null); for (let i = 0; i + 1 < L.length; i += 2) { L[i].bin = L[i + 1].id; L[i + 1].bin = L[i].id; } save(); render(); toast(L.length % 2 ? "Binômes formés ; un élève reste seul : un camarade libre l'observera." : "Binômes formés."); break; }
     case "newse": newSeance(); render(); toast("Nouvelle séance créée : les choix de courses de la séance précédente sont repris."); break;
     case "delse": { const se = curSe(); if (se && confirm(`Supprimer « ${se.lab} » et ses résultats ?`)) { c.se = c.se.filter(x => x.id !== se.id); UI.se = null; save(); render(); } break; }
@@ -1519,7 +1540,7 @@ document.addEventListener("change", e => {
   if (t.id === "impCls") { UI.imp.cls = t.value; renderImport(); return; }
   if (t.id === "impFmt") { UI.imp.fmt = t.value; renderImport(); return; }
   if (t.dataset.impcol != null) { const k = +t.dataset.impcol; if (t.value !== "ignorer") UI.imp.roles = UI.imp.roles.map(r => r === t.value ? "ignorer" : r); UI.imp.roles[k] = t.value; renderImport(); return; }
-  const tr = t.closest("tr[data-id]");
+  const tr = t.closest(".ecard[data-id]");
   if (tr && t.dataset.f) {
     const el = EL(tr.dataset.id), f = t.dataset.f;
     if (f === "n") el.n = t.value.trim().slice(0, 50) || el.n;
