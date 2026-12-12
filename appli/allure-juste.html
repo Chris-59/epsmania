@@ -139,7 +139,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .elt .vma{width:84px}
 @media(max-width:700px){.elt thead{display:none}.elt,.elt tbody{display:block}.elt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}.elt td{border:0;padding:0}.elt td:first-child{grid-column:1/-1}.elt .vma{width:100%}}
 
-.repbar{padding:4px 18px}.repbar .frow{border:0;padding:10px 0}.repbar .ft{font:700 19px/1.1 var(--display)}
+.repbar{padding:4px 18px}.repbar .frow+.frow{border-top:1px solid var(--ln)}.seg.wide.lapseg{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr);grid-auto-flow:row}.lapseg button{border-right:1px solid var(--ln)!important}.segin{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;font-weight:700;font-size:15px;cursor:text}.segin span:first-child{color:var(--mu);font-size:13.5px}.segin input{width:64px;min-height:32px;border:1px dashed var(--ln);border-radius:8px;background:var(--bg);color:inherit;text-align:center;font:inherit;padding:2px 4px}.segin input::-webkit-inner-spin-button,.segin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.segin input{-moz-appearance:textfield;appearance:textfield}.segin[data-on=true]{background:var(--ink);color:var(--bg)}.segin[data-on=true] span:first-child{color:inherit;opacity:.75}.segin[data-on=true] input{background:transparent;border-color:currentColor}@media(max-width:700px){.seg.wide.lapseg{grid-template-columns:repeat(3,minmax(0,1fr))}.lapseg>*{border-bottom:1px solid var(--ln)}.lapseg>:nth-child(3){border-right:0!important}.lapseg>:nth-child(n+4){border-bottom:0}.segin span:first-child{display:none}.segin input{width:58px}}.repbar .frow{border:0;padding:10px 0}.repbar .ft{font:700 19px/1.1 var(--display)}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:10px}
 .ecard{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--sf);display:flex;flex-direction:column;gap:8px}
 .ecard:hover{border-color:color-mix(in srgb,var(--ru) 40%,var(--ln))}
@@ -338,7 +338,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 12 h 00 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 12 h 06 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -642,7 +642,8 @@ function rReglages() {
   if (!c) { v.innerHTML = `<h2 style="margin-bottom:10px">Réglages</h2>` + needClass(); return; }
   const i = UI.step;
   v.innerHTML = `<nav class="stn" aria-label="Étapes des réglages">${STEPS.map((t, k) => `<button data-act="step" data-n="${k}" aria-current="${k === i ? "step" : "false"}"><span class="sn">${k + 1}</span><span class="stt"><b>${t}</b><small>${esc(stepSum(k))}</small></span></button>`).join("")}</nav>
-   <div class="box repbar">${frow("Espace entre les plots", segK("rep", [10, 20, 25, 50, 100], v => v + " m"), (ST().lap % ST().rep ? "⚠️ Le tour de " + ST().lap + " m n'est pas un multiple de cet espace." : nf(ST().lap / ST().rep) + " plots par tour de " + ST().lap + " m") + " · tous les contrats sont calculés en nombre de plots.")}</div>
+   <div class="box repbar">${frow("Longueur du tour", segK("lap", [150, 200, 250, 300, 400], v => v + " m").replace('class="seg wide"', 'class="seg wide lapseg"').replace(/<\/div>$/, `<label class="segin" data-on="${![150, 200, 250, 300, 400].includes(ST().lap)}" title="Autre longueur"><span>Autre</span><input type="number" inputmode="numeric" min="50" max="800" step="10" data-k="lap" value="${ST().lap}" aria-label="Longueur du tour en mètres"><span>m</span></label></div>`), `À ${nf(defV(), 1)} km/h, un tour en ${mmss(ST().lap / spd(defV(), 100))} et un plot toutes les ${nf(ST().rep / spd(defV(), 100), 1)} s.`)}
+   ${frow("Espace entre les plots", segK("rep", [10, 20, 25, 50, 100], v => v + " m"), (ST().lap % ST().rep ? "⚠️ Le tour de " + ST().lap + " m n'est pas un multiple de cet espace." : nf(ST().lap / ST().rep) + " plots par tour de " + ST().lap + " m") + " · tous les contrats sont calculés en nombre de plots.")}</div>
    <div id="stepBody">${[stClasse, stCourses, stContrat, stOptions][i]()}</div>
    <div class="stf">${i ? `<button class="btn" data-act="step" data-n="${i - 1}">← ${STEPS[i - 1]}</button>` : ""}${i < 3 ? `<button class="btn dark" data-act="step" data-n="${i + 1}">Suivant : ${STEPS[i + 1]} →</button>` : `<button class="btn pri" data-go="seance">Préparer la séance →</button>`}</div>`;
   if (i === 0 && UI.imp) renderImport();
@@ -693,10 +694,7 @@ const segK = (k, vals, f) => `<div class="seg wide" role="group">${vals.map(v =>
 const numIn = (k, val, min, max, step, unit) => `<label class="numin"><input class="inp" type="number" min="${min}" max="${max}" step="${step || 1}" data-k="${k}" value="${val}"><span>${unit}</span></label>`;
 function stContrat() {
   const s = ST(), sp = spd(defV(), 100), tp = nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0);
-  return `<div class="box"><h3>La piste</h3>
-    ${frow("Longueur d'un tour", numIn("lap", s.lap, 50, 800, 10, "m"), `L'espace entre les plots se règle tout en haut. À ${nf(defV(), 1)} km/h, un plot toutes les ${nf(s.rep / sp, 1)} s.`)}
-   </div>
-   <div class="box"><h3>Le contrat</h3>
+  return `<div class="box"><h3>Le contrat</h3>
     ${frow("Tolérance", segK("tol", [25, 50, 75, 100], v => "± " + v + " m"), `Soit ${tp} plot${s.tol / s.rep > 1 ? "s" : ""} autour du nombre de plots visé.`)}
     ${frow("Faire plus que le contrat", segK("over", [true, false], v => v ? "Autorisé" : "Non autorisé"), s.over ? `Le contrat est tenu dès que l'élève atteint le nombre de plots visé moins ${tp}. Les plots en plus servent à relever le projet à la séance suivante.` : `Le contrat n'est tenu qu'à ± ${tp} plot${s.tol / s.rep > 1 ? "s" : ""} du nombre visé. Dépasser compte comme un contrat manqué : l'élève apprend à se réguler.`)}
    </div>
