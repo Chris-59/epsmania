@@ -87,7 +87,10 @@ main{padding-bottom:60px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .inp,select.inp,textarea.inp{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:8px 10px;min-height:42px;width:100%}
 textarea.inp{min-height:110px;font-size:14px}
-label.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14.5px}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14.5px;min-width:0;max-width:100%}
+/* iPhone : le champ date natif impose sa largeur et dépasse de l'écran */
+input.inp[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%}
+input.inp[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.4em}
 label.f small{font-weight:400;color:var(--mu)}
 .seg{display:inline-flex;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--sf);flex-wrap:wrap}
 .seg button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:700;font-size:15px;border-right:1px solid var(--ln)}
@@ -400,7 +403,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="afc">AFC</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 14 h 38 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 15 h 05 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
