@@ -247,6 +247,15 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--go)}.lvdot.on{background:var(--bl)}.lvdot.bad{background:var(--ru)}
 .alst{margin:0 0 8px}
 .tlive{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--sf2);font-size:15px;text-align:center}
+.liveset{border:2px solid var(--ln);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--sf2);display:flex;flex-direction:column;gap:8px}
+.liveset.on{border-color:var(--bl);background:var(--bls)}.liveset>b{font:700 18px/1.1 var(--display)}.liveset .sm{margin:0}
+.liveset .seg.wide button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.liveset.on .seg.wide button[data-live="1"][aria-pressed=true]{background:var(--bl);color:#fff}
+.liveset .alst{margin:0;font-size:14px;background:var(--sf);border-radius:10px;padding:8px 10px}
+.alban{margin:0 0 12px;padding:10px 14px;border-radius:12px;border:2px solid var(--bl);background:var(--bls);color:var(--ink);font-size:14.5px}
+.liveband{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid var(--ln);border-radius:14px;padding:12px 14px;margin:6px 0 12px;background:var(--sf2)}
+.liveband.on{border-color:var(--bl);background:var(--bls)}.liveband div{display:flex;flex-direction:column;gap:2px}.liveband b{font:700 18px/1.1 var(--display)}.liveband span{font-size:14px;color:var(--mu)}.liveband .btn{flex:none}
+@media(max-width:600px){.liveband{flex-direction:column;align-items:stretch}}
 /* AFC */
 .refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .refs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 14px}
@@ -391,7 +400,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="afc">AFC</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 14 h 27 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 14 h 38 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -678,7 +687,8 @@ function rAccueil() {
     <div class="box"><span class="num">4</span><h3>Après la séance</h3><p class="sm">Saisie, propositions d'ajustement, triangle de Rossi, suivi individuel, bilan de la séquence et positionnement sur les AFC${ST().game ? ", personnages qui évoluent" : ""}.</p></div>
   </div>
   <div class="box" style="margin-top:16px"><div class="hd2"><h3>📱 Mode téléphone</h3></div>
-    <p>L'élève (ou son observateur) touche l'écran à chaque repère : le téléphone affiche s'il est en avance, en retard ou dans le rythme. À la fin, il note ses sensations et montre un QR code : vous le scannez avec l'appareil photo de votre appareil et le résultat arrive dans la saisie. Rien ne passe par un serveur.</p>
+    <p>L'élève (ou son observateur) touche l'écran à chaque repère : le téléphone affiche s'il est en avance, en retard ou dans le rythme. À la fin, il note ses sensations et le résultat revient dans votre saisie, au choix par QR code (rien ne passe par un serveur) ou en direct.</p>
+    <div class="liveband${ST() && ST().live ? " on" : ""}"><div><b>Saisie en direct${ST() && ST().live ? " : activée" : ""}</b><span>Chaque résultat validé sur un téléphone arrive seul dans la saisie, sans scanner de QR code (Internet nécessaire, aucun prénom en ligne).</span></div><button class="btn ${ST() && ST().live ? "" : "pri"}" data-go="seance">${ST() && ST().live ? "Voir le direct" : "Activer"}</button></div>
     <div class="row"><button class="btn gold" data-go="seance">Préparer les téléphones (onglet Séance)</button><button class="btn" data-act="telsolo">Utiliser ce téléphone sans classe</button></div>
     <details style="margin-top:10px"><summary class="sm" style="cursor:pointer;font-weight:700">Je suis sur le téléphone d'un élève</summary><p class="sm" style="margin-top:8px">Scannez le QR code affiché par l'enseignant, ou collez ici le lien qu'il vous a envoyé.</p><div class="row"><input class="inp" id="joinCode" placeholder="Lien ou code de la classe" style="flex:1 1 240px"><button class="btn pri" data-act="join">Ouvrir</button></div></details>
   </div>`;
@@ -965,8 +975,9 @@ function rSeance() {
     <div class="row" style="margin:8px 0"><span class="sm" style="font-weight:600">Fiches par page :</span><div class="seg" role="group">${[1, 2, 3].map(n => `<button data-act="setv" data-k="fpp" data-v="${n}" aria-pressed="${s.fpp === n}">${n}</button>`).join("")}</div></div>
     <div class="row"><button class="btn pri" data-act="print" data-m="plan">Imprimer les fiches de la séance</button><button class="btn" data-act="print" data-m="vierge">Fiches vierges</button></div></div>
    <div class="box" id="telBox"><h3>📱 Téléphones des élèves</h3><p class="sm">Les élèves scannent ce QR code avec l'appareil photo de leur téléphone : ils choisissent leur nom et leur course, puis touchent l'écran à chaque plot. Un même téléphone ou une tablette peut suivre deux coureurs à la fois (un bouton par coureur). ${s.live ? "À la fin, chaque résultat validé arrive en direct dans la saisie de cette séance ; le QR code affiché sur le téléphone sert de secours." : "À la fin, ils vous montrent un QR code que vous scannez : les résultats arrivent dans la saisie de cette séance."}</p>
-    <label class="lvopt"><input type="checkbox" data-live${s.live ? " checked" : ""}><span><b>Recevoir les résultats en direct</b> (Internet nécessaire) : chaque résultat validé sur un téléphone arrive seul dans la saisie, sans scanner de QR code. Le QR code reste possible en secours. Aucun prénom ne passe par Internet.</span></label>
-    ${s.live ? `<p class="sm alst" id="alSt"></p>` : ""}
+    <div class="liveset${s.live ? " on" : ""}"><b>Retour des résultats</b><div class="seg wide" role="group"><button data-live="1" aria-pressed="${!!s.live}">En direct</button><button data-live="0" aria-pressed="${!s.live}">Par QR code</button></div>
+     <p class="sm">${s.live ? "Chaque résultat validé sur un téléphone arrive seul dans la saisie (Internet nécessaire, aucun prénom en ligne). Le QR code affiché sur le téléphone reste possible en secours." : "Les élèves vous montrent un QR code à la fin de leur course. Avec « En direct », les résultats arrivent seuls dans la saisie (Internet nécessaire)."}</p>
+     ${s.live ? `<p class="alst" id="alSt"></p>` : ""}</div>
     <div class="row"><button class="btn gold" data-act="telqr">Afficher le QR code de la classe</button><button class="btn" data-act="telcopy">Copier le lien</button>${s.live ? `<button class="btn ghost sm" data-act="alclear">Effacer les résultats en ligne</button>` : ""}</div>
     <div id="telQR" style="margin-top:10px"></div>
     <details style="margin-top:10px"><summary class="sm" style="cursor:pointer;font-weight:700">Coller des codes de résultats</summary><textarea class="inp" id="resPaste" placeholder="Collez ici un ou plusieurs liens ou codes envoyés par les élèves" style="margin-top:6px"></textarea><div class="row" style="margin-top:6px"><button class="btn sm dark" data-act="respaste">Ajouter à la saisie</button></div></details></div>
@@ -1109,6 +1120,7 @@ function rSaisie() {
   v.innerHTML = `${seaBar(se)}
    <div class="sfil"><div class="seg" role="group" aria-label="Filtre">${[["tous", "Toutes"], ["reste", "À compléter"]].concat(durs(s).map(d => [String(d), d + " min"])).map(([k, t]) => `<button data-act="sfil" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join("")}</div>
     <span class="chip ${nd === items.length && nd ? "ok" : ""}">${nd} / ${items.length} courses saisies</span><button class="btn sm" data-go="suivi">Propositions d'ajustement →</button></div>
+   ${s.live && se.lk ? `<p class="alban" id="alBan"></p>` : s.live ? `<p class="alban">${alDot().replace("wait", "wait")}Saisie en direct activée : affichez le QR code de la classe (onglet Séance) pour que les téléphones envoient leurs résultats.</p>` : ""}
    ${echBox(se)}
    <p class="note">Saisissez le nombre de plots franchis, à la fin et à chaque coup de sifflet, comme sur la fiche (un plot = ${s.rep} m ; « 1375 m » reste possible en mètres). Le pouls se saisit tel qu'il est compté (${s.fcs} s).</p>
    ${shown.length ? `<div class="cards">${shown.map(it => cardHTML(se, it)).join("")}</div>` : `<div class="empty">${items.length ? "Tout est saisi pour ce filtre." : "Aucune course prévue : choisissez les courses dans l'onglet Séance."}</div>`}
@@ -1884,14 +1896,15 @@ function alRedraw() {
 }
 document.addEventListener("focusout", () => { if (AL.pend) setTimeout(() => { if (AL.pend) alRedraw(); }, 200); });
 function alStatus() {
-  const box = $("#alSt"); if (!box) return;
+  const box = $("#alSt"), ban = $("#alBan"); if (!box && !ban) return;
   let t;
   if (AL.st === "deny") t = "Le direct est refusé par la base en ligne d'EPS Mania : récupérez les résultats par QR code.";
   else if (AL.st === "err") t = "Direct indisponible (pas d'Internet ou service bloqué par le réseau) : récupérez les résultats par QR code.";
   else if (AL.st === "idle" || AL.st === "off") t = "Affichez le QR code de la classe : les téléphones qui le scannent enverront leurs résultats en direct.";
   else if (!AL.online || AL.st !== "ok") t = "Connexion au direct…";
   else t = "<b>En direct</b> : les résultats validés sur les téléphones arrivent seuls dans la saisie." + (AL.n ? " " + plur(AL.n, "résultat reçu", "résultats reçus") + " depuis l'ouverture." : "") + (AL.last ? " Dernier : " + esc(AL.last) + "." : "");
-  box.innerHTML = alDot() + t;
+  if (box) box.innerHTML = alDot() + t;
+  if (ban) ban.innerHTML = alDot() + t;
 }
 async function alClear() {
   const c = C(), se = curSe(); if (!c || !se || !se.lk) { toast("Rien à effacer pour cette séance.", false); return; }
@@ -1901,10 +1914,11 @@ async function alClear() {
     toast("Résultats en ligne effacés. Affichez à nouveau le QR code de la classe pour continuer en direct.", false);
   } catch (e) { toast("Effacement impossible pour l'instant (pas d'Internet ou accès refusé).", true); }
 }
-document.addEventListener("change", e => {
-  const t = e.target; if (!t.matches || !t.matches("[data-live]")) return;
-  const c = C(); if (!c) return; c.set.live = t.checked; save(); render();
-  if (t.checked) toast("Direct activé : affichez le QR code de la classe ; les téléphones qui l'avaient déjà scanné doivent le scanner à nouveau.", false);
+document.addEventListener("click", e => {
+  const t = e.target.closest("button[data-live]"); if (!t) return;
+  const c = C(); if (!c) return; const v = t.dataset.live === "1"; if (!!c.set.live === v) return;
+  c.set.live = v; save(); const y = scrollY; render(); scrollTo(0, y);
+  if (v) toast("Direct activé : affichez le QR code de la classe ; les téléphones qui l'avaient déjà scanné doivent le scanner à nouveau.", false);
   alSync();
 });
 document.addEventListener("click", e => { const b = e.target.closest('[data-act="alclear"]'); if (b) { e.stopPropagation(); if (arm(b, "Toucher encore pour effacer")) alClear(); } }, true);
