@@ -97,6 +97,8 @@ details.fold[open]>summary{margin-bottom:12px}
 .actw{flex:1 1 220px;display:flex;position:relative}.actw .opt{flex:1 1 auto;width:100%}
 .libdel{position:absolute;top:8px;right:8px;border:1px solid var(--ln);background:var(--sf);color:var(--mu,inherit);border-radius:999px;padding:2px 10px;font-size:12px}.libdel:hover{border-color:var(--ru)}.libdel.arm{background:var(--ru);border-color:var(--ru);color:#fff}
 .actnew{border-style:dashed}
+.lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;background:var(--go)}.lvdot.on{background:var(--bl,#6F9CC4)}.lvdot.bad{background:var(--ru)}
+.lvbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px}.lvbox .lvst{margin:0;flex:1 1 260px}.tlv{display:inline-flex;align-items:center;margin-right:6px}
 .tmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.tmc{border:1px solid var(--ln);border-radius:12px;padding:10px}.tmc .inp{width:100%;font-weight:700;margin-bottom:6px}
 .fxr{gap:10px;align-items:flex-end}.plan td{vertical-align:top;min-width:130px}.plan td.pdone{opacity:.6}.fxr label{display:flex;flex-direction:column;gap:4px}
 .opt.actc svg{display:block;margin:0 auto 8px;color:var(--ru)}
@@ -184,7 +186,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 10 décembre 2026, 20 h 29 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 17 h 48 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -614,10 +616,10 @@ function renderBuilder(){const d=S.set.draft,ovb=document.getElementById("ovb"),
  <div class="row" style="margin-top:14px"><button class="btn pri" data-act="bstart">Lancer la séance avec ces ${W.toLowerCase()}s</button><button class="btn" data-act="bkeep">Garder pour plus tard</button></div>`;
  document.getElementById("ov").classList.add("on");document.body.style.overflow="hidden"}
 function bFind(id){const d=S.set.draft;let gi=d.groups.findIndex(g=>g.includes(id));return gi<0?{arr:d.pool,i:d.pool.indexOf(id)}:{arr:d.groups[gi],i:d.groups[gi].indexOf(id)}}
-function startSession(){
+function startSession(){setTimeout(glSync,400);
  const st=S.set,c=cls(),pres=c.students.filter(s=>s.pr).map(s=>s.id);
  if(pres.length<2){toast("Il faut au moins 2 élèves présents.");return}
- const ses={id:uid(),cls:S.cls,date:today(),act:isLib()?"libre":"bad",libId:isLib()?st.libId:null,mode:st.mode,T:st.mode==="ms"?5:st.T[st.mode],org:st.mode==="ms"?"poule":st.org,dev:st.dev,man:JSON.parse(JSON.stringify(st.man)),chr:!!st.chr[st.mode],round:1};
+ const ses={id:uid(),cls:S.cls,date:today(),live:st.dev==="tab"&&!!st.live,lk:st.dev==="tab"&&st.live?glKey():undefined,act:isLib()?"libre":"bad",libId:isLib()?st.libId:null,mode:st.mode,T:st.mode==="ms"?5:st.T[st.mode],org:st.mode==="ms"?"poule":st.org,dev:st.dev,man:JSON.parse(JSON.stringify(st.man)),chr:!!st.chr[st.mode],round:1};
  if(isColl()){ses.coll=true;ses.org="poule";ses.tf=st.mode==="ms"?"ms":st.tf;
   const tg=takeDraft(pres);if(st.compo==="manuel"&&!tg){openBuilder();toast("Composez d'abord les équipes à la main.");return}
   const teams=tg||mkTeamsN(pres,st.tsz);ses.tms=teams.map((ids,i)=>({id:"T~"+uid(),name:"Équipe "+(i+1),ids}));const tids=ses.tms.map(t=>t.id),G=st.G[st.mode];
@@ -705,7 +707,7 @@ R.seance=()=>{if(isLib())S.set.man=libMan();hdr();const st=S.set,c=cls(),pres=c.
  <p class="sm mut" style="margin:8px 0 0">${pres} élève${pres>1?"s":""} présent${pres>1?"s":""}. ${isColl()?(st.compo==="niv"?"Équipes de niveau : les élèves de niveau proche jouent ensemble, d'après les niveaux que vous avez positionnés.":st.compo==="hetero"?"Équipes équilibrées : chaque équipe mélange les niveaux, pour des équipes de même force.":st.compo==="manuel"?"Vous composez vous-même chaque équipe.":"Tirage au hasard."):st.compo==="niv"?"Poules homogènes, d'après les niveaux que vous avez positionnés.":st.compo==="hetero"?"Chaque poule mélange les niveaux que vous avez positionnés.":st.compo==="manuel"?"Vous placez vous-même chaque élève.":"Tirage au hasard."}</p>
  ${!isColl()&&st.org==="coach"&&mode!=="ms"?"":`<div class="row" style="margin-top:10px"><button class="btn" data-act="bopen">${S.set.draft&&S.set.draft.mode===dmode()?(isColl()?"Revoir les équipes préparées":"Revoir les poules préparées"):(isColl()?"Voir et ajuster les équipes":"Voir et ajuster les poules")}</button>${S.set.draft&&S.set.draft.mode===dmode()?`<span class="sm">${S.set.draft.groups.length} ${isColl()?"équipes prêtes":"poules prêtes"}, utilisées au lancement.</span><button class="btn gh" data-act="bforget">Oublier</button>`:""}</div>`}</div>
  </div><div>
- <div class="box"><h2>Fonctionnement en classe</h2><div class="opts">${[["papier","Sans tablette","Les arbitres remplissent la fiche d'observation papier ; vous saisissez ensuite les chiffres, case après case."],["tab","Une tablette par terrain",isLib()?"L'arbitre touche le bouton du joueur qui marque : un point avec la manière ou un autre point. Chaque tablette reçoit son terrain et renvoie ses résultats par QR code.":"L'arbitre touche la zone où le volant est tombé. Chaque tablette reçoit son terrain et renvoie ses résultats par QR code."]].map(([k,n,d])=>`<button class="opt" data-act="dev" data-k="${k}" aria-pressed="${st.dev===k}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>
+ <div class="box"><h2>Fonctionnement en classe</h2><div class="opts">${[["papier","Sans tablette","Les arbitres remplissent la fiche d'observation papier ; vous saisissez ensuite les chiffres, case après case."],["tab","Une tablette par terrain",isLib()?"L'arbitre touche le bouton du joueur qui marque : un point avec la manière ou un autre point. Chaque tablette reçoit son terrain et renvoie ses résultats par QR code.":"L'arbitre touche la zone où le volant est tombé. Chaque tablette reçoit son terrain et renvoie ses résultats par QR code."]].map(([k,n,d])=>`<button class="opt" data-act="dev" data-k="${k}" aria-pressed="${st.dev===k}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>${st.dev==="tab"?`<span class="lbl">Récupérer les résultats des tablettes</span><div class="seg"><button data-act="lvset" data-k="1" aria-pressed="${!!st.live}">En direct (Internet)</button><button data-act="lvset" data-k="0" aria-pressed="${!st.live}">Par QR code</button></div><p class="sm mut" style="margin:6px 0 0">${st.live?"Chaque point marqué sur une tablette arrive seul sur votre appareil, dans l’onglet Matchs. Il faut Internet sur les tablettes et sur votre appareil ; aucun prénom ne passe par Internet. Le QR des résultats reste disponible en secours.":"En fin de situation, chaque tablette affiche le QR de ses résultats, que vous scannez depuis votre appareil."}</p>`:""}
  <div class="tg" style="margin-top:8px"><button class="sw" data-act="chr" aria-pressed="${!!st.chr[mode]}" aria-label="Chrono"></button><div><b>Chrono de la situation</b><div class="sm mut">${mode==="ms"?"Mascret joue la mort subite pendant 30 minutes : le chrono rythme la rotation des joueurs.":"Facultatif : un compte à rebours pour borner la situation dans la leçon (les matchs, eux, se jouent aux points)."}</div>${st.chr[mode]?`<div class="row" style="margin-top:6px"><div class="step"><button data-act="dur" data-d="-1" aria-label="Moins">−</button><output>${st.dur}</output><button data-act="dur" data-d="1" aria-label="Plus">+</button></div><span class="mut">minutes</span></div>`:""}</div></div>
  ${mode!=="ms"?`<div class="tg"><button class="sw" data-act="mctog" aria-pressed="${!!st.mchr.on}" aria-label="Chrono par match"></button><div><b>Chrono par match</b><div class="sm mut">Un compte à rebours pour chaque match, sur la tablette et dans l’arbitrage en direct. À zéro, le match s’arrête sur le score (fin au temps), avec un signal sonore.</div>${st.mchr.on?`<div class="row" style="margin-top:6px"><div class="step"><button data-act="mcmin" data-d="-1" aria-label="Moins">−</button><output>${st.mchr.min}</output><button data-act="mcmin" data-d="1" aria-label="Plus">+</button></div><span class="mut">minutes par match</span></div>`:""}</div></div>`:""}
  ${st.dev==="tab"&&!isColl()&&st.org==="coach"&&mode!=="ms"?`<p class="note" style="margin:10px 0 0">En équipes joueur-coach, ce sont les coachs qui observent : utilisez les fiches du coach et la saisie rapide.</p>`:""}</div>
@@ -869,7 +871,7 @@ function openMsLive(gi){const ses=cur(),g=ses.groups[gi];PC={kind:"live",T:5,mod
 let tmr={left:null,run:false,h:null};
 function timerHTML(){const tot=(S.set.dur||30)*60;if(tmr.left==null)tmr.left=tot;const m=Math.floor(tmr.left/60),s=tmr.left%60;return `<div class="timer"><b id="tclock">${m}:${String(s).padStart(2,"0")}</b><button class="btn" data-act="tgo">${tmr.run?"Pause":"Démarrer"}</button><button class="btn gh" data-act="treset" aria-label="Remettre le chrono">↺</button></div>`}
 function tick(){if(!tmr.run)return;tmr.left=Math.max(0,tmr.left-1);const el=document.getElementById("tclock");if(el){const m=Math.floor(tmr.left/60),s=tmr.left%60;el.textContent=m+":"+String(s).padStart(2,"0")}if(tmr.left===0){tmr.run=false;clearInterval(tmr.h);toast("Temps écoulé : fin de la situation.")}}
-R.matchs=()=>{const el=document.getElementById("v-matchs"),ses=cur();
+R.matchs=()=>{setTimeout(()=>{glStatus();glSync()},0);const el=document.getElementById("v-matchs"),ses=cur();
  if(!ses){el.innerHTML=`<div class="box empty"><div style="max-width:620px;margin:0 auto 18px">${courtSVG({dim:true})}</div><h2>Aucune séance en cours</h2><p class="mut">Choisissez la forme de pratique, le contrat et le fonctionnement (avec ou sans tablette), puis lancez la séance.</p><button class="btn pri" data-act="goS">Préparer la séance</button></div>`;return}
  const tab=ses.dev==="tab"&&ses.org!=="coach";
  const all=allMatches(ses),done=all.filter(m=>ses.mode==="ms"?m.w:zr(ses,m).done).length;
@@ -877,7 +879,7 @@ R.matchs=()=>{const el=document.getElementById("v-matchs"),ses=cur();
  if(ses.org==="coach")body=ses.rounds.map((r,ri)=>`<h3 style="font-size:24px;margin:18px 0 10px">Tour ${ri+1}${r.bye!=null?` <span class="sm mut">· équipe arbitre : ${ses.teams[r.bye].map(nm).join(" et ")}</span>`:""}</h3><div class="pls">${r.renc.map((x,i)=>rencHTML(ses,r,x,ri,i)).join("")}</div>`).join("");
  else body=`<div class="pls">${ses.groups.map((g,gi)=>ses.mode==="ms"?msHTML(ses,g,gi,tab):pouleHTML(ses,g,gi,tab)).join("")}</div>`;
  el.innerHTML=`<div class="tbar"><div><h2>${esc(modeName(ses.mode))}</h2><div class="mut sm">${frD(ses.date)} · ${ses.mode==="ms"?"matchs de 5 points":"match en "+ses.T+" points"} · ${done} match${done>1?"s":""} terminé${done>1?"s":""} · ${tab?"une tablette par terrain":"sans tablette"}</div></div><div class="row">${(ses.chr??(ses.mode==="ms"))?timerHTML():""}<button class="btn" data-act="fiche">Fiches d'observation</button>${tab?`<button class="btn pri" data-act="scanres">Récupérer les résultats</button>`:""}${ses.coll&&ses.tf==="fix"?"":ses.coll&&ses.tf==="pf"?(ses.finDone?"":`<button class="btn gh" data-act="fin">Phase finale</button>`):`<button class="btn gh" data-act="round">${ses.coll?(ses.mode==="ms"?"Nouveaux terrains":"Nouveau tour"):ses.org==="coach"?"Tour suivant":ses.mode==="ms"?"Nouveaux terrains":"Nouvelles poules"}</button>`}</div></div>
- <p class="note" style="margin:0 0 14px">${tab?"Pour chaque terrain : « QR du terrain », puis sur la tablette « Mode tablette » et scan du QR. En fin de situation, la tablette affiche le QR des résultats : « Récupérer les résultats » et scannez-le. Vous pouvez corriger les chiffres dans les tableaux.":(ses.org==="coach"?"Les coachs remplissent la fiche du coach.":"Les arbitres remplissent la fiche d'observation.")+" Saisissez ensuite les chiffres de chaque match : la touche Entrée passe à la case suivante, le score et le résultat se calculent seuls."}</p>${ses.coll?teamsBox(ses):""}${body}`;
+ ${tab?`<div class="lvbox"><div class="seg"><button data-act="glon" data-k="1" aria-pressed="${!!ses.live}">En direct</button><button data-act="glon" data-k="0" aria-pressed="${!ses.live}">Par QR code</button></div>${ses.live?`<p id="glSt" class="sm lvst"></p><button class="btn gh" data-act="glclear">${armed==="glclear"?"Confirmer : effacer":"Effacer les résultats en ligne"}</button>`:`<p class="sm mut lvst">Résultats récupérés par QR code. Choisissez « En direct » pour les recevoir au fil des points.</p>`}</div>`:""}<p class="note" style="margin:0 0 14px">${tab?(ses.live?"Pour chaque terrain : « QR du terrain », puis sur la tablette « Mode tablette » et scan du QR. Les points marqués arrivent ensuite en direct dans les tableaux ; « Récupérer les résultats » (QR) reste possible en secours. Vous pouvez corriger les chiffres dans les tableaux.":"Pour chaque terrain : « QR du terrain », puis sur la tablette « Mode tablette » et scan du QR. En fin de situation, la tablette affiche le QR des résultats : « Récupérer les résultats » et scannez-le. Vous pouvez corriger les chiffres dans les tableaux."):(ses.org==="coach"?"Les coachs remplissent la fiche du coach.":"Les arbitres remplissent la fiche d'observation.")+" Saisissez ensuite les chiffres de chaque match : la touche Entrée passe à la case suivante, le score et le résultat se calculent seuls."}</p>${ses.coll?teamsBox(ses):""}${body}`;
 };
 function qCols(ses){const man=manOf(ses),sp=S.set.split;const cols=!sp?[{f:"dd",l:pureZ(man)?"Zones dang.":"Manière"}]:[...(hasZ(man)?[{f:"av",l:"Avant"},{f:"ar",l:"Arrière"}]:[]),...oth(man).map(k=>({f:"k:"+k,l:critShort(k,man)}))];return [...cols.map(c=>({...c,cl:"d"})),{f:"c",l:pureZ(man)?"Centrale":"Autres",cl:"c"}]}
 function fval(r,f){return f==="dd"?dOf(r):f.startsWith("k:")?((r.k||{})[f.slice(2)]||0):r[f]}
@@ -925,7 +927,7 @@ function closeOv(){try{if(PS&&PS.mt)PS.mt.run=false}catch(e){}document.getElemen
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
 function qrSVG(text){try{const q=qrcode(0,"L");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true}).replace("<svg ",'<svg class="qr" ')}catch(e){return ""}}
 function cfgCode(ses,gi){const g=ses.groups[gi],ix=id=>g.ids.indexOf(id),z=zg();
- const base={v:1,s:ses.id,g:gi,c:cls().name,m:ses.mode,T:ses.T,n:g.ids.map(id=>stu(id).name),z:[z.av,z.ar],zc:[zc().d,zc().c],mn:manOf(ses),pa:S.set.pause?1:0,to:ses.coll?1:0,ct:S.set.ctype,mc:S.set.mchr.on&&ses.mode!=="ms"?S.set.mchr.min:0};
+ const base={v:1,s:ses.id,g:gi,c:cls().name,m:ses.mode,T:ses.T,n:g.ids.map(id=>stu(id).name),z:[z.av,z.ar],zc:[zc().d,zc().c],mn:manOf(ses),pa:S.set.pause?1:0,to:ses.coll?1:0,ct:S.set.ctype,mc:S.set.mchr.on&&ses.mode!=="ms"?S.set.mchr.min:0};if(ses.live&&ses.lk)base.lk=ses.lk;
  if(ses.mode==="ms")base.q=g.q.map(ix);else base.mt=g.matches.map(m=>[ix(m.a),ix(m.b),m.ref&&m.ref.length?ix(m.ref[0]):-1,m.Ga??m.G,m.Gb??m.G,ix(m.ch)]);
  return "GPM1T"+b64e(JSON.stringify(base))}
 function showQR(title,code,note){const ovb=document.getElementById("ovb");ovb.className="ovb";const svg=qrSVG(code);
@@ -954,22 +956,69 @@ function handleCode(code,purpose){code=code.trim();if(code===lastCode&&purpose==
   if(code.startsWith("GPM1R")){if(purpose!=="res"){toast("C'est un QR de résultats : à scanner depuis l'appareil de l'enseignant.");return null}const r=importRes(JSON.parse(b64d(code.slice(5))));lastCode=code;toast(r);return r}}catch(e){}
  toast("Code illisible.");return null}
 function importRes(d){const ses=S.sessions.find(s=>s.id===d.s);if(!ses)return "Séance introuvable sur cet appareil.";const g=ses.groups&&ses.groups[d.g];if(!g)return "Terrain introuvable.";
- if(d.ms){g.ms=d.ms.map(x=>({id:uid(),a:g.ids[x[0]],b:g.ids[x[1]],ref:x[2]>=0?[g.ids[x[2]]]:[],w:x[3],how:x[4]}));g.q=d.q.map(i=>g.ids[i])}
- else d.r.forEach((x,i)=>{const m=g.matches[i];if(!m)return;m.ra={av:x[0],ar:x[1],c:x[2],d:x[3],k:Object.assign({},x[11]||{})};m.rb={av:x[4],ar:x[5],c:x[6],d:x[7],k:Object.assign({},x[12]||{})};m.time=!!x[8];m.Ga=x[9];m.Gb=x[10];m.G=x[9]});
+ resApply(g,d);
  save();if(S.view==="matchs"&&S.cur===ses.id)R.matchs();
  const n=d.ms?d.ms.length:d.r.filter(x=>x.slice(0,8).some(v=>v)||Object.values(x[11]||{}).some(v=>v)||Object.values(x[12]||{}).some(v=>v)).length;return `${ses.mode==="ms"?"Terrain":"Poule"} ${d.g+1} : ${n} match${n>1?"s":""} récupéré${n>1?"s":""}.`}
+function resApply(g,d){
+ if(d.ms){g.ms=d.ms.map(x=>({id:uid(),a:g.ids[x[0]],b:g.ids[x[1]],ref:x[2]>=0?[g.ids[x[2]]]:[],w:x[3],how:x[4]}));g.q=d.q.map(i=>g.ids[i])}
+ else d.r.forEach((x,i)=>{const m=g.matches[i];if(!m)return;m.ra={av:x[0],ar:x[1],c:x[2],d:x[3],k:Object.assign({},x[11]||{})};m.rb={av:x[4],ar:x[5],c:x[6],d:x[7],k:Object.assign({},x[12]||{})};m.time=!!x[8];m.Ga=x[9];m.Gb=x[10];m.G=x[9]})}
+
+/* ---------- direct (facultatif, base Firebase d'EPS Mania) ----------
+ gpm/<clé de séance>/g/<n° de poule> = { d: résultats de la poule (le contenu du QR des résultats), ts: heure du serveur }
+ Aucun prénom ne passe par la base : seulement des numéros de joueurs et des chiffres. */
+const GL_FB="https://epsmania-21a98-default-rtdb.europe-west1.firebasedatabase.app",GL_SDK="https://www.gstatic.com/firebasejs/10.12.2/";
+const GL={dbp:null,db:null,online:false,subs:{},st:"off",n:0,last:"",t:0,qt:0,rt:0,sst:"",pend:false};
+function glKey(){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>A[x%62]).join("")}
+function glScript(src){return new Promise((ok,ko)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>ko(new Error("sdk"));document.head.appendChild(e)})}
+function glDb(){if(GL.dbp)return GL.dbp;GL.dbp=(async()=>{if(!window.firebase||!window.firebase.database){await glScript(GL_SDK+"firebase-app-compat.js");await glScript(GL_SDK+"firebase-database-compat.js")}
+ let app;try{app=firebase.app("gpm")}catch(e){app=firebase.initializeApp({databaseURL:GL_FB},"gpm")}const db=firebase.database(app);
+ db.ref(".info/connected").on("value",x=>{GL.online=x.val()===true;glStatus();tabLvSt()});GL.db=db;return db})();GL.dbp.catch(()=>{GL.dbp=null});return GL.dbp}
+const glDot=()=>`<span class="lvdot ${(GL.st==="deny"||GL.st==="err")?"bad":(GL.online&&GL.st==="ok")?"on":"wait"}"></span>`;
+const grpDone=(ses,g)=>ses.mode==="ms"?(g.ms||[]).length:(g.matches||[]).filter(m=>zr(ses,m).done).length;
+/* enseignant : écoute les séances du jour en direct et range les résultats de chaque tablette */
+function glSync(){if(TB)return;const want={};S.sessions.forEach(x=>{if(x.live&&x.lk&&x.dev==="tab"&&x.date===today())want[x.lk]=1});
+ Object.keys(GL.subs).forEach(k=>{if(!want[k]){try{GL.subs[k].off()}catch(e){}delete GL.subs[k]}});
+ if(!Object.keys(want).length){GL.st="off";glStatus();return}
+ const add=Object.keys(want).filter(k=>!GL.subs[k]);if(!add.length)return;if(GL.st!=="ok"){GL.st="conn";glStatus()}
+ glDb().then(db=>{add.forEach(k=>{if(GL.subs[k])return;const q=db.ref("gpm/"+k+"/g");GL.subs[k]=q;const h=x=>glIn(k,x.key,x.val());
+  q.on("child_added",h,()=>{GL.st="deny";glStatus();try{q.off()}catch(e){}delete GL.subs[k];setTimeout(glSync,15000)});q.on("child_changed",h);
+  q.once("value").then(()=>{GL.st="ok";glStatus()}).catch(()=>{})})}).catch(()=>{GL.st="err";glStatus();setTimeout(glSync,15000)})}
+function glIn(k,gi,v){if(!v||typeof v.d!=="string")return;const ses=S.sessions.find(x=>x.lk===k);if(!ses)return;ses.lvts=ses.lvts||{};if(ses.lvts[gi]&&v.ts&&v.ts<=ses.lvts[gi])return;
+ let d;try{d=JSON.parse(v.d)}catch(e){return}if(d.s!==ses.id||String(d.g)!==String(gi))return;const g=ses.groups&&ses.groups[d.g];if(!g)return;
+ const before=grpDone(ses,g);try{resApply(g,d)}catch(e){return}ses.lvts[gi]=v.ts||Date.now();save();const after=grpDone(ses,g);GL.n++;
+ const W=ses.mode==="ms"?"Terrain":ses.coll&&ses.tf==="champ"?"Championnat":"Poule";GL.last=`${W}${W==="Championnat"?"":" "+(d.g+1)} (${after} match${after>1?"s":""} terminé${after>1?"s":""})`;
+ if(after>before)toast("En direct · "+GL.last+".");clearTimeout(GL.t);GL.t=setTimeout(glRedraw,300)}
+function glRedraw(){glStatus();const a=document.activeElement;if(a&&a.closest&&a.closest("#v-matchs")&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){GL.pend=true;return}GL.pend=false;
+ if(S.view==="matchs"&&!document.getElementById("ov").classList.contains("on")){const y=scrollY;R.matchs();scrollTo(0,y)}else if(S.view==="suivi"){const y=scrollY;R.suivi&&R.suivi();scrollTo(0,y)}}
+document.addEventListener("focusout",()=>{if(GL.pend)setTimeout(()=>{if(GL.pend)glRedraw()},200)});
+function glStatus(){const b=document.getElementById("glSt");if(!b)return;let t;
+ if(GL.st==="deny")t="Le direct est refusé par la base en ligne d’EPS Mania : récupérez les résultats par QR code.";
+ else if(GL.st==="err")t="Direct indisponible (pas d’Internet, ou service bloqué par le réseau) : récupérez les résultats par QR code.";
+ else if(!GL.online||GL.st!=="ok")t="Connexion au direct…";
+ else t="<b>En direct</b> : chaque point marqué sur une tablette arrive seul dans les tableaux ci-dessous."+(GL.n?` ${GL.n} mise${GL.n>1?"s":""} à jour reçue${GL.n>1?"s":""} depuis l’ouverture.`:"")+(GL.last?" Dernière : "+esc(GL.last)+".":"");
+ b.innerHTML=glDot()+t}
+async function glClear(){const ses=cur();if(!ses||!ses.lk)return;try{const db=await glDb();await db.ref("gpm/"+ses.lk).remove();ses.lk=glKey();ses.lvts={};save();Object.keys(GL.subs).forEach(k=>{try{GL.subs[k].off()}catch(e){}delete GL.subs[k]});glSync();R.matchs();toast("Résultats en ligne effacés. Pour continuer en direct, faites scanner de nouveau le QR de chaque terrain.")}catch(e){toast("Effacement impossible pour l’instant (pas d’Internet ou accès refusé).")}}
+/* tablette : envoie l'état de sa poule à chaque point (regroupé sur une seconde) */
+function glQueue(){if(!TB||!TB.cfg||!TB.cfg.lk)return;clearTimeout(GL.qt);GL.qt=setTimeout(glSend,1000)}
+function glSend(){if(!TB||!TB.cfg||!TB.cfg.lk)return;const js=JSON.stringify(resData());if(js===TB.lvs){GL.sst="ok";tabLvSt();return}GL.sst="send";tabLvSt();
+ glDb().then(db=>db.ref("gpm/"+TB.cfg.lk+"/g/"+TB.cfg.g).set({d:js,ts:firebase.database.ServerValue.TIMESTAMP})).then(()=>{if(!TB)return;TB.lvs=js;saveTB0();GL.sst="ok";tabLvSt();if(JSON.stringify(resData())!==js)glQueue()})
+ .catch(()=>{GL.sst="err";tabLvSt();clearTimeout(GL.rt);GL.rt=setTimeout(glSend,6000)})}
+function tabLvSt(){const b=document.getElementById("tlv");if(!b||!TB||!TB.cfg.lk)return;const c=GL.sst==="err"?"bad":GL.sst==="ok"&&GL.online?"on":"wait";
+ b.innerHTML=`<span class="lvdot ${c}"></span>${GL.sst==="err"?"Hors ligne : nouvel essai dans quelques secondes":GL.sst==="ok"?"En direct : envoyé à l’enseignant":"Envoi en direct…"}`}
 
 /* ---------- mode tablette ---------- */
 const TKEY="gpm-tablette";let TB=null;try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(e){}
-const saveTB=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(e){}};
+const saveTB0=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(e){}};
+const saveTB=()=>{saveTB0();glQueue()};
 function tabStart(cfg){TB={cfg,cur:0};if(cfg.m==="ms")TB.grp={q:cfg.q.slice(),ms:[]};else TB.ms=cfg.mt.map(x=>({a:x[0],b:x[1],ref:x[2]>=0?[x[2]]:[],G:x[3],Ga:x[3],Gb:x[4],ch:x[5],ra:newR(),rb:newR(),time:false}));saveTB();enterTab()}
 function tabCtl(){const c=TB.cfg;return {kind:"tab",to:!!c.to,mc:c.mc||0,T:c.T,mode:c.m,man:c.mn||{crit:["zone"],n:3,touch:"all",perso:""},neg:c.ct==="neg",m:()=>TB.ms[TB.cur],grp:()=>TB.grp,name:i=>c.n[i]??"?",refs:()=>c.m==="ms"?[]:(TB.ms[TB.cur].ref||[]).map(i=>c.n[i]),save:saveTB}}
-function enterTab(){if(!TB)return;document.body.classList.add("tabmode");const c=TB.cfg;S.set.zone={av:c.z[0],ar:c.z[1]};if(c.zc){S.set.zc={d:c.zc[0],c:c.zc[1]};applyZC()}S.set.pause=!!c.pa;S.set.ctype=c.ct;PC=tabCtl();PS={flip:false,stack:[],paused:false,pend:null,ms:null};
- document.getElementById("tabv").innerHTML=`<div class="tabh"><div><b>${c.m==="ms"?"Terrain":"Poule"} ${c.g+1}</b> <span>· ${esc(c.c)} · ${esc(MODES[c.m].n)}</span></div><div class="row"><button class="btn" data-act="tabres">Résultats</button><button class="btn gh fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn gh" data-act="tabquit">Quitter</button></div></div><div id="tabbar" class="tabbar"></div><div id="tabpanel" class="wrap" style="padding-block:10px 40px"></div>`;fsSync();pRender()}
+function enterTab(){if(!TB)return;setTimeout(()=>{tabLvSt();if(TB&&TB.cfg.lk){TB.lvs=null;glQueue()}},50);document.body.classList.add("tabmode");const c=TB.cfg;S.set.zone={av:c.z[0],ar:c.z[1]};if(c.zc){S.set.zc={d:c.zc[0],c:c.zc[1]};applyZC()}S.set.pause=!!c.pa;S.set.ctype=c.ct;PC=tabCtl();PS={flip:false,stack:[],paused:false,pend:null,ms:null};
+ document.getElementById("tabv").innerHTML=`<div class="tabh"><div><b>${c.m==="ms"?"Terrain":"Poule"} ${c.g+1}</b> <span>· ${esc(c.c)} · ${esc(MODES[c.m].n)}</span></div><div class="row">${c.lk?`<span id="tlv" class="sm tlv"></span>`:""}<button class="btn" data-act="tabres">Résultats</button><button class="btn gh fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn gh" data-act="tabquit">Quitter</button></div></div><div id="tabbar" class="tabbar"></div><div id="tabpanel" class="wrap" style="padding-block:10px 40px"></div>`;fsSync();pRender()}
 function renderTabBar(){const el=document.getElementById("tabbar");if(!el)return;const c=TB.cfg;
  if(c.m==="ms"){el.innerHTML=`<span class="sm">${TB.grp.ms.length} match${TB.grp.ms.length>1?"s":""} joué${TB.grp.ms.length>1?"s":""}</span>`;return}
  el.innerHTML=TB.ms.map((m,i)=>{const r=zr({T:c.T,mode:c.m},m);return `<button class="tb ${i===TB.cur?"on":""} ${r.done?"ok":""}" data-act="tabgo" data-i="${i}">M${i+1}${r.done?" ✓":""}<small>${esc(c.n[m.a])} – ${esc(c.n[m.b])}</small></button>`}).join("")+(TB.ms.every(m=>zr({T:c.T,mode:c.m},m).done)?`<span class="ban" style="margin:0">Poule terminée : touchez « Résultats » et montrez le QR à l'enseignant.</span>`:"")}
-function resCode(){const c=TB.cfg;const d={s:c.s,g:c.g};if(c.m==="ms"){d.ms=TB.grp.ms.map(m=>[m.a,m.b,m.ref.length?m.ref[0]:-1,m.w,m.how]);d.q=TB.grp.q}else d.r=TB.ms.map(m=>[m.ra.av,m.ra.ar,m.ra.c,m.ra.d,m.rb.av,m.rb.ar,m.rb.c,m.rb.d,m.time?1:0,m.Ga??m.G,m.Gb??m.G,m.ra.k||{},m.rb.k||{}]);return "GPM1R"+b64e(JSON.stringify(d))}
+function resCode(){return "GPM1R"+b64e(JSON.stringify(resData()))}
+function resData(){const c=TB.cfg;const d={s:c.s,g:c.g};if(c.m==="ms"){d.ms=TB.grp.ms.map(m=>[m.a,m.b,m.ref.length?m.ref[0]:-1,m.w,m.how]);d.q=TB.grp.q}else d.r=TB.ms.map(m=>[m.ra.av,m.ra.ar,m.ra.c,m.ra.d,m.rb.av,m.rb.ar,m.rb.c,m.rb.d,m.time?1:0,m.Ga??m.G,m.Gb??m.G,m.ra.k||{},m.rb.k||{}]);return d}
 let tabArm=false;
 Object.assign(A2,{
  pnext(){const nx=nextMatch();if(!nx)return;if(PC.kind==="tab"){TB.cur=nx.i;PS={flip:PS.flip,stack:[],paused:false,pend:null,ms:null};saveTB();pRender();return}const ses=cur();PC=liveCtl(ses,nx);PS={flip:false,stack:[],paused:false,pend:null};pRender()},
@@ -1209,6 +1258,9 @@ const A={
  phase(e){const n=+e.dataset.n;S.set.phase=n;S.set.G[S.set.mode]=+e.dataset.g;S.set.ctype=n===2?(S.set.ctype==="classe"?"poule":S.set.ctype):"classe";R.seance()},
  ctype(e){S.set.ctype=e.dataset.k;R.seance()},
  dev(e){S.set.dev=e.dataset.k;R.seance()},
+ lvset(e){S.set.live=e.dataset.k==="1";R.seance()},
+ glon(e){const ses=cur();if(!ses)return;const v=e.dataset.k==="1";if(!!ses.live===v)return;ses.live=v;if(v&&!ses.lk)ses.lk=glKey();save();R.matchs();glSync();if(v)toast("Direct activé : faites scanner de nouveau le QR de chaque terrain sur les tablettes.")},
+ glclear(){if(armed!=="glclear"){armed="glclear";R.matchs();return}armed=null;glClear()},
  bsel(e){const id=e.dataset.id;if(!BSEL){BSEL=id}else if(BSEL===id){BSEL=null}else{const A=bFind(BSEL),B=bFind(id);[A.arr[A.i],B.arr[B.i]]=[B.arr[B.i],A.arr[A.i]];BSEL=null}renderBuilder()},
  blv(e){const s=stu(e.dataset.id);s.lv=s.lv%3+1;renderBuilder()},
  bput(e){if(!BSEL)return;const A=bFind(BSEL);A.arr.splice(A.i,1);S.set.draft.groups[+e.dataset.g].push(BSEL);BSEL=null;renderBuilder()},
@@ -1287,7 +1339,7 @@ const A={
  cdel(){if(armed!=="cls"){armed="cls";R.eleves();return}armed=null;if(S.classes.length<2){toast("Il faut garder au moins une classe.");R.eleves();return}const id=S.cls;S.classes=S.classes.filter(c=>c.id!==id);S.sessions=S.sessions.filter(s=>s.cls!==id);switchCls(S.classes[0].id);hdr();R.eleves()}
 };
 Object.assign(A,A2);
-document.addEventListener("click",e=>{if(e.target.id==="ov"){closeOv();return}const t=e.target.closest("[data-act]");if(!t)return;const f=A[t.dataset.act];if(!f)return;const a=t.dataset.act;if(!["sdel","cdel","wipe","mclr","libdel"].includes(a))armed=null;f(t);save()});
+document.addEventListener("click",e=>{if(e.target.id==="ov"){closeOv();return}const t=e.target.closest("[data-act]");if(!t)return;const f=A[t.dataset.act];if(!f)return;const a=t.dataset.act;if(!["sdel","cdel","wipe","mclr","libdel","glclear"].includes(a))armed=null;f(t);save()});
 document.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("tmn")){const tm=tmOf(t.dataset.tid);if(tm){tm.name=t.value;save()}return}if(t.id==="mperso"){S.set.man.perso=t.value;save();return}if(t.id==="libms"){S.set.lib.ms.cond=t.value;S.set.man=libMan();save();return}if(t.id==="flnom"){S.set.fl.nom=t.value;save();return}if(t.id==="flregle"){S.set.fl.regle=t.value;save();return}if(t.id==="libnom"){S.set.lib.nom=t.value;S.set.man=libMan();save();hdr();{const b=document.querySelector(`.libb[data-id="${S.set.libId}"]`);if(b)b.textContent=libLabel(libCur())}return}if(t.dataset&&t.dataset.li!=null&&t.id&&t.id.startsWith("libc")){S.set.lib.crit[+t.dataset.li]=t.value;S.set.man=libMan();save();const b=document.querySelector("#v-seance .msum b");if(b)b.textContent=manName(S.set.man);return}
  if(t.classList.contains("qi")){const m=findM(t.dataset.m);if(!m)return;const ses=cur();const v=t.value.replace(/\D/g,"");if(v!==t.value)t.value=v;const n=v===""?0:Math.min(+v,ses.T);const r=m["r"+t.dataset.k],f=t.dataset.f,was=zr(ses,m).done;if(f==="dd"){r.av=0;r.ar=0;r.k={};r.d=n}else if(f.startsWith("k:")){r.k=r.k||{};r.k[f.slice(2)]=n}else r[f]=n;save();updRow(m.id);
   if(v.length>=2||(v!==""&&+v*10>ses.T))qNext(t);return}if(t.dataset.f==="bar"){S.set.bar[S.set.mode][t.dataset.k]=Math.max(0,+t.value||0);save()}else if(t.dataset.f==="sname"){stu(t.dataset.id).name=t.value;save()}});
@@ -1308,7 +1360,7 @@ function fsSync(){const on=!!fsOn();document.body.classList.toggle("fson",on);do
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 document.getElementById("themeBtn").addEventListener("click",e=>{e.stopPropagation();const c=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");S.dark=c!=="dark";save();document.documentElement.dataset.theme=S.dark?"dark":"light";try{localStorage.setItem("epsmania-theme",S.dark?"dark":"light")}catch(x){}});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
-hdr();const h0=location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"seance"));if(TB&&TB.cfg)enterTab();
+hdr();const h0=location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"seance"));if(TB&&TB.cfg)enterTab();else setTimeout(glSync,600);
 }
 </script>
 <script id="a2hs-js">
