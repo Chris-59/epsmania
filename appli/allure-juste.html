@@ -301,6 +301,18 @@ body.tel main{padding:0}
 .big5 button{min-height:48px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);font-weight:800;font-size:18px}
 .big5 button[aria-pressed=true]{border-color:transparent;color:#1d1400}
 .big5 button[data-v="1"][aria-pressed=true]{background:var(--r1)}.big5 button[data-v="2"][aria-pressed=true]{background:var(--r2)}.big5 button[data-v="3"][aria-pressed=true]{background:var(--r3)}.big5 button[data-v="4"][aria-pressed=true]{background:var(--r4);color:#fff}.big5 button[data-v="5"][aria-pressed=true]{background:var(--r5);color:#fff}
+.lanes{display:grid;gap:12px}
+.duo .lanes{grid-template-columns:1fr 1fr;gap:8px}
+.lane{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lane .ln{font:700 20px/1.1 var(--display);display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:3px solid var(--go);padding-bottom:4px;white-space:nowrap}.lane .ln b{overflow:hidden;text-overflow:ellipsis;min-width:0}.lane .ln span{color:var(--mu);font-size:16px;flex:none}
+.duo .tstat{font-size:18px;padding:8px 6px;height:88px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.duo .tstat small{font-size:12.5px}
+.duo .tinfo{grid-template-columns:1fr 1fr 1fr;gap:4px}.duo .tinfo b{font-size:19px}.duo .tinfo span{font-size:10.5px}.duo .tinfo div{padding:6px 2px}
+.duo .tap{min-height:38vh;font-size:clamp(26px,8vw,40px)}.duo .tap small{font-size:14px}
+.duo .clock{font-size:clamp(52px,16vw,84px)}
+.duo .lane[data-i="1"] .tap{background:var(--bl)}.duo .lane[data-i="1"] .ln{border-bottom-color:var(--bl)}.duo .lane[data-i="0"] .ln{border-bottom-color:var(--ru)}
+.tap.done,.duo .lane .tap.done{background:var(--sf2);color:var(--mu)}
+.eblk{display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln);border-radius:14px;padding:12px;background:var(--sf)}
+.eblk h3{border-bottom:3px solid var(--go);padding-bottom:4px}
 .tqr{text-align:center}.tqr .qrw{max-width:300px}
 </style>
 <style id="a2hs-css">
@@ -326,7 +338,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 55 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 12 h 00 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -890,7 +902,7 @@ function rSeance() {
    <div class="box"><h3>🖨️ Fiches d'observation</h3><p class="sm">Une fiche par coureur et par course, en paysage, dans l'ordre du plan : le contrat, puis une bande de plots numérotés à cocher au passage et à entourer au coup de sifflet (le plot prévu à chaque minute est marqué), le pouls et le triangle de Rossi.</p>
     <div class="row" style="margin:8px 0"><span class="sm" style="font-weight:600">Fiches par page :</span><div class="seg" role="group">${[1, 2, 3].map(n => `<button data-act="setv" data-k="fpp" data-v="${n}" aria-pressed="${s.fpp === n}">${n}</button>`).join("")}</div></div>
     <div class="row"><button class="btn pri" data-act="print" data-m="plan">Imprimer les fiches de la séance</button><button class="btn" data-act="print" data-m="vierge">Fiches vierges</button></div></div>
-   <div class="box" id="telBox"><h3>📱 Téléphones des élèves</h3><p class="sm">Les élèves scannent ce QR code avec l'appareil photo de leur téléphone : ils choisissent leur nom et leur course, puis touchent l'écran à chaque repère. À la fin, ils vous montrent un QR code que vous scannez : le résultat arrive dans la saisie de cette séance.</p>
+   <div class="box" id="telBox"><h3>📱 Téléphones des élèves</h3><p class="sm">Les élèves scannent ce QR code avec l'appareil photo de leur téléphone : ils choisissent leur nom et leur course, puis touchent l'écran à chaque plot. Un même téléphone ou une tablette peut suivre deux coureurs à la fois (un bouton par coureur). À la fin, ils vous montrent un QR code que vous scannez : les résultats arrivent dans la saisie de cette séance.</p>
     <div class="row"><button class="btn gold" data-act="telqr">Afficher le QR code de la classe</button><button class="btn" data-act="telcopy">Copier le lien</button></div>
     <div id="telQR" style="margin-top:10px"></div>
     <details style="margin-top:10px"><summary class="sm" style="cursor:pointer;font-weight:700">Coller des codes de résultats</summary><textarea class="inp" id="resPaste" placeholder="Collez ici un ou plusieurs liens ou codes envoyés par les élèves" style="margin-top:6px"></textarea><div class="row" style="margin-top:6px"><button class="btn sm dark" data-act="respaste">Ajouter à la saisie</button></div></details></div>
@@ -980,18 +992,24 @@ async function importRes(code) {
   const m = String(code).match(/res=([A-Za-z0-9_-]+)/) || String(code).match(/^([zj][A-Za-z0-9_-]{10,})$/);
   if (!m) return { err: "code illisible" };
   let o; try { o = await unpackObj(m[1]); } catch (e) { return { err: "code illisible" }; }
-  if (!o || o.v !== 1 || !o.e || !o.r) return { err: "code illisible" };
+  const list = o && o.v === 1 ? (Array.isArray(o.list) ? o.list : o.e && o.r ? [{ e: o.e, d: o.d, r: o.r }] : []) : [];
+  if (!list.length) return { err: "code illisible" };
   const c = S.classes.find(x => x.id === o.k);
   if (!c) return { err: "classe absente de cet appareil" };
   S.cur = c.id;
   let se = c.se.find(x => x.id === o.s); if (!se) { se = c.se[c.se.length - 1]; if (!se) { UI.se = null; se = newSeance(); } }
-  const el = c.el.find(x => x.id === o.e); if (!el) return { err: "élève inconnu" };
-  se.r = se.r || {}; se.r[el.id] = se.r[el.id] || {};
-  const had = !!se.r[el.id][o.d];
-  se.r[el.id][o.d] = Object.assign({}, o.r, { src: "tel" });
-  if (!(se.ch[el.id] || []).includes(o.d)) { se.ch[el.id] = (se.ch[el.id] || []).concat(o.d); }
+  const done = []; let had = false;
+  list.forEach(x => {
+    const el = c.el.find(y => y.id === x.e); if (!el || !x.r) return;
+    se.r = se.r || {}; se.r[el.id] = se.r[el.id] || {};
+    if (se.r[el.id][x.d]) had = true;
+    se.r[el.id][x.d] = Object.assign({}, x.r, { src: "tel" });
+    if (!(se.ch[el.id] || []).includes(x.d)) se.ch[el.id] = (se.ch[el.id] || []).concat(x.d);
+    done.push({ el, d: x.d });
+  });
+  if (!done.length) return { err: "élève inconnu" };
   UI.se = se.id; save();
-  return { ok: true, n: el.n, id: el.id, d: o.d, had, se };
+  return { ok: true, count: done.length, n: done.map(x => x.el.n + " (" + x.d + " min)").join(" et "), id: done[0].el.id, d: done[0].d, had, se };
 }
 
 /* ================= SAISIE ================= */
@@ -1205,7 +1223,7 @@ function rPrincipe() {
    <li>Contrat tenu avec aisance (sensations à 2 au plus) : la VMA peut être relevée de 0,5 km/h.</li></ul><p class="note" style="margin-top:8px">Ce ne sont que des propositions : vous les appliquez d'un geste, élève par élève ou pour toute la classe.</p></div>
   <div class="box"><h2>Le triangle de Rossi</h2><p>Trois sensations notées de 1 à 5 après chaque course : le souffle (cardio-respiratoire), les muscles (musculo-articulaire), le mental (psychologique). Le niveau 3 correspond à un effort soutenu mais tenable.</p><p class="note">Source : D. Rossi, in Groupe EPIC de l'AE-EPS (Fayaubost, Gibon, Rossi), <i>Une démarche EPIC pour apprendre et enseigner en EPS</i>, AE-EPS, 2021.</p></div>
   <div class="box"><h2>Les tests de VMA</h2><ul style="padding-left:18px;margin:0"><li><b>Luc Léger</b> (navette 20 m, départ 8,5 km/h, + 0,5 km/h par palier) : VMA = 8 + 0,5 × palier (Léger et al., 1988), souvent un peu inférieure à la VMA sur piste.</li><li><b>VAM-Éval</b> (piste, plots tous les 20 m, départ 8 km/h, + 0,5 km/h par minute ; Cazorla et Léger, 1993) : VMA = vitesse du dernier palier terminé.</li><li><b>Demi-Cooper</b> (6 min) : VMA = distance (m) ÷ 100.</li><li><b>Cooper</b> (12 min) : VO2max = 22,35 × distance (km) − 11,29, puis VMA = VO2max ÷ 3,5.</li></ul><p class="note" style="margin-top:8px">Onglet « Tests VMA » : bande sonore ou chronomètre, saisie des résultats, VMA retenue d'un geste.</p></div>
-  <div class="box"><h2>Le mode téléphone</h2><p>Le téléphone affiche le contrat, le temps au tour et le temps entre deux repères. L'élève lance le chrono au signal, puis touche l'écran à chaque repère : « dans le rythme » à ± ${s.mrg} s près, sinon « en avance » ou « en retard ». À la fin, il note son pouls et ses sensations, puis montre un QR code à l'enseignant.</p></div>
+  <div class="box"><h2>Le mode téléphone</h2><p>Le téléphone affiche le contrat, le temps au tour et le temps entre deux repères. Un téléphone ou une tablette peut suivre un ou deux coureurs (un bouton par coureur, chaque course s'arrête à sa durée). L'élève lance le chrono au signal, puis touche l'écran à chaque plot : « dans le rythme » à ± ${s.mrg} s près, sinon « en avance » ou « en retard ». À la fin, il note son pouls et ses sensations, puis montre un QR code à l'enseignant.</p></div>
   <div class="box"><h2>Les personnages</h2><p>${s.game ? "Activés pour cette classe." : "Désactivés pour cette classe."} Le choix se fait classe par classe (Réglages, étape Classe ou Options), et un élève peut aussi courir sans personnage. Souvent apprécié en début de collège, moins ensuite. Chaque élève suit un personnage qui évolue sur cinq niveaux. Un jeton par contrat tenu, un jeton quand 80 % des pointages sont dans le rythme, un jeton quand l'élève progresse par rapport à sa course précédente de même durée.</p><div class="row">${LEVELS.map(l => `<span class="chip">${l.n}. ${l.t} : ${l.min} ★</span>`).join("")}</div></div>
   </div>`;
 }
@@ -1221,114 +1239,140 @@ $("#fileJson").addEventListener("change", async e => {
   catch (x) { toast("Ce fichier n'est pas une sauvegarde d'Allure juste.", true); }
 });
 
-/* ================= MODE TÉLÉPHONE ================= */
+/* ================= MODE TÉLÉPHONE (un ou deux coureurs observés) ================= */
 let T = null, tick = 0, wake = null;
 const tsave = () => { try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch (e) {} };
-function tload() { try { const t = JSON.parse(localStorage.getItem(TKEY) || "null"); return t && t.cfg ? t : null; } catch (e) { return null; } }
+function tfix(t) { // anciennes sauvegardes : un seul coureur dans T.me / T.d
+  if (!t.L) t.L = t.me ? [{ me: t.me, d: t.d }] : [];
+  if (t.run && !t.run.R) t.run = { t0: t.run.t0, R: [{ taps: t.run.taps || [], adj: t.run.adj || 0, end: t.run.end || null, c: t.run.c, m: t.run.m, p: t.run.p, fcn: t.run.fcn, x: t.run.x }] };
+  if (t.pick == null) t.pick = 0;
+  return t;
+}
+function tload() { try { const t = JSON.parse(localStorage.getItem(TKEY) || "null"); return t && t.cfg ? tfix(t) : null; } catch (e) { return null; } }
 const tSet = () => Object.assign(defSet(), T.cfg.st || {}, { co: T.cfg.co || defSet().co });
-const tMe = () => T.me ? (T.cfg.e || []).find(x => x[0] === T.me) || (T.solo ? [T.me, T.solo.n, T.solo.v, []] : null) : null;
+const tMeId = id => id ? (T.cfg.e || []).find(x => x[0] === id) || (T.solo && id === "solo" ? [id, T.solo.n, T.solo.v, []] : null) : null;
+const tMe = (i = 0) => T.L[i] ? tMeId(T.L[i].me) : null;
 function enterTel(cfg, solo) {
   const old = tload();
-  T = old && old.cfg && old.cfg.k === cfg.k && cfg.k ? Object.assign(old, { cfg }) : { cfg, me: null, d: null, run: null, step: "who", hist: [] };
+  T = old && old.cfg && old.cfg.k === cfg.k && cfg.k ? Object.assign(old, { cfg }) : { cfg, L: [], pick: 0, run: null, step: "who", hist: [] };
   if (solo) { T.solo = T.solo || { n: "", v: 11 }; }
-  if (!["run", "end", "res"].includes(T.step)) T.step = T.me ? "course" : "who";
+  if (!["run", "end", "res"].includes(T.step)) { T.pick = 0; T.L = T.L.slice(0, 1); T.step = T.L[0] && T.L[0].me ? "course" : "who"; }
   tsave(); document.body.classList.add("tel"); UI.view = "tel"; $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-tel")); rTel();
 }
 function leaveTel() { document.body.classList.remove("tel"); clearInterval(tick); relWake(); history.replaceState(null, "", baseURL()); go("accueil"); }
 async function getWake() { try { if ("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) {} }
 function relWake() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && T && T.step === "run") getWake(); });
-const tTarget = () => { const s = tSet(), me = tMe(), v = me[2], pc = pcOf(s, T.d); return { s, v, pc, sp: spd(v, pc), pj: projet(v, T.d, pc, s) }; };
+const tTarget = (i = 0) => { const s = tSet(), me = tMe(i), d = T.L[i].d, v = me[2], pc = pcOf(s, d); return { s, d, v, pc, sp: spd(v, pc), pj: projet(v, d, pc, s) }; };
 const tElapsed = () => T.run ? (Date.now() - T.run.t0) / 1000 : 0;
+const ROS = { c: "Souffle", m: "Muscles", p: "Mental" };
 function rTel() {
-  const box = $("#v-tel"), s = tSet(), me = tMe();
+  const box = $("#v-tel"), s = tSet(), duo = T.L.length > 1;
   clearInterval(tick);
-  const bar = `<div class="tbar"><span>📱 ${esc(T.cfg.n || "Allure juste")}${me ? " · " + esc(me[1]) : ""}</span><button class="btn sm ghost" data-act="t-quit">Quitter</button></div>`;
+  const names = T.L.map((l, i) => tMe(i)).filter(Boolean).map(m => esc(m[1])).join(" et ");
+  const bar = `<div class="tbar"><span>📱 ${esc(T.cfg.n || "Allure juste")}${names ? " · " + names : ""}</span><button class="btn sm ghost" data-act="t-quit">Quitter</button></div>`;
   if (T.step === "who") {
-    if (T.solo) { box.innerHTML = `<div class="tw">${bar}<h2>Qui court ?</h2><label class="f">Prénom<input class="inp" id="tsN" value="${esc(T.solo.n)}" maxlength="30"></label><label class="f">VMA (km/h)<input class="inp" id="tsV" inputmode="decimal" value="${nf(T.solo.v, 1)}"></label><button class="btn pri" data-act="t-solo" style="min-height:56px">Continuer</button></div>`; return; }
-    box.innerHTML = `<div class="tw">${bar}<h2>Qui es-tu ?</h2><p class="note">Touche ton nom. Si tu observes un camarade, touche le nom du coureur.</p><div class="tnames">${(T.cfg.e || []).map(e => `<button data-act="t-me" data-id="${e[0]}">${esc(e[1])}</button>`).join("")}</div></div>`; return;
+    if (T.solo && T.pick === 0) { box.innerHTML = `<div class="tw">${bar}<h2>Qui court ?</h2><label class="f">Prénom<input class="inp" id="tsN" value="${esc(T.solo.n)}" maxlength="30"></label><label class="f">VMA (km/h)<input class="inp" id="tsV" inputmode="decimal" value="${nf(T.solo.v, 1)}"></label><button class="btn pri" data-act="t-solo" style="min-height:56px">Continuer</button></div>`; return; }
+    const skip = T.pick === 1 && T.L[0] ? T.L[0].me : null;
+    box.innerHTML = `<div class="tw">${bar}<h2>${T.pick ? "Deuxième coureur" : "Qui es-tu ?"}</h2><p class="note">${T.pick ? "Touche le nom du second coureur que tu observes." : "Touche ton nom. Si tu observes un camarade, touche le nom du coureur."}</p><div class="tnames">${(T.cfg.e || []).filter(e => e[0] !== skip).map(e => `<button data-act="t-me" data-id="${e[0]}">${esc(e[1])}</button>`).join("")}</div>${T.pick ? `<button class="btn ghost" data-act="t-nodouble">← Un seul coureur</button>` : ""}</div>`; return;
   }
   if (T.step === "course") {
-    const ch = me[3] || [];
-    box.innerHTML = `<div class="tw">${bar}<h2>Quelle course ?</h2><p class="note">VMA retenue : ${nf(me[2], 1)} km/h${ch.length ? " · courses prévues en couleur" : ""}.</p><div class="tco">${s.co.map(x => { const pj = projet(me[2], x.d, x.pc, s); return `<button data-act="t-d" data-d="${x.d}" class="${ch.length && !ch.includes(x.d) ? "dim" : ""}"><span><b>${x.d} min</b><br><span class="sm">à ${x.pc} % de ta VMA</span></span><span style="text-align:right"><b style="font-size:26px">${plTxt(pj, s)}</b><br><span class="sm mut">${nf(pj)} m</span></span></button>`; }).join("")}</div>
-     ${T.hist.length ? `<p class="note">Déjà courues sur ce téléphone : ${T.hist.slice(-4).map(h => esc(h.n) + " " + h.d + " min").join(" · ")}. <button class="btn sm ghost" data-act="t-lastqr">Revoir le dernier QR code</button></p>` : ""}
-     <button class="btn ghost" data-act="t-who">Changer d'élève</button></div>`; return;
+    const me = tMe(T.pick), ch = me[3] || [];
+    box.innerHTML = `<div class="tw">${bar}<h2>${T.pick ? "Course de " + esc(me[1]) : "Quelle course ?"}</h2><p class="note">VMA retenue : ${nf(me[2], 1)} km/h${ch.length ? " · courses prévues en couleur" : ""}.</p><div class="tco">${s.co.map(x => { const pj = projet(me[2], x.d, x.pc, s); return `<button data-act="t-d" data-d="${x.d}" class="${ch.length && !ch.includes(x.d) ? "dim" : ""}"><span><b>${x.d} min</b><br><span class="sm">à ${x.pc} % de la VMA</span></span><span style="text-align:right"><b style="font-size:26px">${plTxt(pj, s)}</b><br><span class="sm mut">${nf(pj)} m</span></span></button>`; }).join("")}</div>
+     ${T.hist.length && !T.pick ? `<p class="note">Déjà courues sur ce téléphone : ${T.hist.slice(-4).map(h => (h.lanes || [h]).map(x => esc(x.n) + " " + x.d + " min").join(" + ")).join(" · ")}. <button class="btn sm ghost" data-act="t-lastqr">Revoir le dernier QR code</button></p>` : ""}
+     <button class="btn ghost" data-act="${T.pick ? "t-nodouble" : "t-who"}">${T.pick ? "← Un seul coureur" : "Changer d'élève"}</button></div>`; return;
   }
-  const tg = tTarget();
   if (T.step === "ready") {
-    box.innerHTML = `<div class="tw">${bar}<h2>${T.d} min à ${tg.pc} %</h2>
-     <div class="tstat ju">Ton contrat : ${plTxt(tg.pj, s)}<small>${nf(tg.pj)} m en ${T.d} min · tenu ${contrTxt(tg.pj, s)}</small></div>
-     <div class="tinfo"><div><b>${clk(s.lap / tg.sp)}</b><span>un tour</span></div><div><b>${nf(s.rep / tg.sp, 1)} s</b><span>entre deux plots</span></div><div><b>${nf(s.lap / s.rep)}</b><span>plots par tour</span></div></div>
-     <p class="note">Au signal de départ, touche « Départ ». Ensuite, touche le grand bouton à chaque plot franchi (tous les ${s.rep} m) : le téléphone te dit si tu es en avance, en retard ou dans le rythme.</p>
-     <button class="tap" data-act="t-go" style="min-height:26vh">Départ !<small>au signal</small></button>
+    const cards = T.L.map((l, i) => { const tg = tTarget(i), me = tMe(i); return `<div class="tstat ju" style="text-align:left">${duo ? `<span style="font:700 15px var(--body);display:block">${esc(me[1])}</span>` : ""}${l.d} min à ${tg.pc} % · contrat : ${plTxt(tg.pj, s)}<small>${nf(tg.pj)} m · tenu ${contrTxt(tg.pj, s)} · un plot toutes les ${nf(s.rep / tg.sp, 1)} s</small>${duo && i === 1 ? `<button class="btn sm ghost" data-act="t-nodouble" style="margin-top:6px">Retirer ce coureur</button>` : ""}</div>`; }).join("");
+    box.innerHTML = `<div class="tw">${bar}<h2>${duo ? "Deux coureurs observés" : T.L[0].d + " min à " + tTarget(0).pc + " %"}</h2>${cards}
+     ${duo ? "" : `<div class="tinfo"><div><b>${clk(s.lap / tTarget(0).sp)}</b><span>un tour</span></div><div><b>${nf(s.rep / tTarget(0).sp, 1)} s</b><span>entre deux plots</span></div><div><b>${nf(s.lap / s.rep)}</b><span>plots par tour</span></div></div>`}
+     <p class="note">Au signal de départ, touche « Départ ». Ensuite, touche ${duo ? "le bouton de chaque coureur" : "le grand bouton"} à chaque plot franchi (tous les ${s.rep} m)${duo ? ". Chaque course s'arrête seule à sa durée." : " : le téléphone dit si le coureur est en avance, en retard ou dans le rythme."}</p>
+     ${!duo && !T.solo && (T.cfg.e || []).length > 1 ? `<button class="btn" data-act="t-double">➕ Observer aussi un 2e coureur</button>` : ""}
+     <button class="tap" data-act="t-go" style="min-height:22vh">Départ !<small>au signal</small></button>
      <button class="btn ghost" data-act="t-back">← Changer de course</button></div>`; return;
   }
   if (T.step === "run") {
-    box.innerHTML = `<div class="tw">${bar}<div class="clock" id="tClock">0:00</div><p class="note" style="text-align:center;margin:-6px 0 0" id="tLeft"></p>
-     <div class="tstat ne" id="tStat">C'est parti !<small>Touche le bouton à chaque plot</small></div>
-     <div class="tinfo"><div><b id="tN">0</b><span>plots franchis</span></div><div><b id="tGoal">${plots(tg.pj, s)}</b><span>plots du contrat</span></div><div><b id="tNext">0</b><span>plot prévu maintenant</span></div></div>
-     <button class="tap" data-act="t-tap" id="tTap">Plot ✓<small id="tTapS">plot 1 sur ${plots(tg.pj, s)}</small></button>
-     <div class="trow"><button class="btn" data-act="t-undo">↶ Annuler le dernier</button><button class="btn ghost danger" data-act="t-stop">Arrêter la course</button></div></div>`;
+    const lane = i => { const tg = tTarget(i), me = tMe(i); return `<div class="lane" data-i="${i}">${duo ? `<div class="ln"><b>${esc(me[1])}</b><span>${T.L[i].d} min</span></div>` : ""}
+      <div class="tstat ne" id="tStat${i}">C'est parti !<small>${duo ? "un toucher par plot" : "Touche le bouton à chaque plot"}</small></div>
+      <div class="tinfo"><div><b id="tN${i}">0</b><span>${duo ? "franchis" : "plots franchis"}</span></div><div><b>${plots(tg.pj, s)}</b><span>contrat</span></div><div><b id="tNext${i}">0</b><span>${duo ? "prévu" : "prévu maintenant"}</span></div></div>
+      <button class="tap" data-act="t-tap" data-i="${i}" id="tTap${i}">Plot ✓<small id="tTapS${i}">plot 1 sur ${plots(tg.pj, s)}</small></button>
+      <button class="btn sm" data-act="t-undo" data-i="${i}">↶ Annuler le dernier plot</button></div>`; };
+    box.innerHTML = `<div class="tw${duo ? " duo" : ""}">${bar}<div class="clock" id="tClock">0:00</div><p class="note" style="text-align:center;margin:-6px 0 0" id="tLeft"></p>
+     <div class="lanes">${T.L.map((l, i) => lane(i)).join("")}</div>
+     <button class="btn ghost danger" data-act="t-stop">Arrêter ${duo ? "les courses" : "la course"}</button></div>`;
     getWake(); tUpd(); tick = setInterval(tUpd, 200); return;
   }
   if (T.step === "end") {
-    const dist = tDist();
-    box.innerHTML = `<div class="tw">${bar}<h2>Fin de la course</h2>
-     <div class="tstat ${tOkCls(dist, tg)}" id="tEndS">${plTxt(dist, s)}<small>${tEcTxt(dist, tg)}</small></div>
-     <p class="note">Au coup de sifflet final, combien de plots avais-tu franchis ? Corrige d'un plot si besoin.</p>
-     <div class="trow"><button class="btn" data-act="t-adj" data-v="-1">− 1 plot</button><button class="btn" data-act="t-adj" data-v="1">+ 1 plot</button></div>
-     <label class="f">Pouls compté en ${s.fcs} s<input class="inp" id="tFc" type="number" inputmode="numeric" min="5" max="120" value="${T.run.fcn || ""}" style="min-height:52px;font-size:22px"></label>
-     ${["c", "m", "p"].map(k => `<div><p style="margin:0 0 4px;font-weight:700">${{ c: "Mon souffle", m: "Mes muscles", p: "Mon mental" }[k]} <span class="xs mut">1 facile · 5 maximal</span></p><div class="big5">${[1, 2, 3, 4, 5].map(v => `<button data-act="t-ros" data-k="${k}" data-v="${v}" aria-pressed="${T.run[k] === v}">${v}</button>`).join("")}</div></div>`).join("")}
-     <label class="f">Ce qui m'a aidé, ce qui m'a gêné<textarea class="inp" id="tX" maxlength="120" style="min-height:70px">${esc(T.run.x || "")}</textarea></label>
-     <button class="btn pri" data-act="t-val" style="min-height:56px;font-size:18px">Valider et afficher mon QR code</button></div>`; return;
+    const blk = i => { const tg = tTarget(i), me = tMe(i), R = T.run.R[i], dist = tDist(i); return `<div class="eblk">${duo ? `<h3>${esc(me[1])} · ${T.L[i].d} min</h3>` : ""}
+     <div class="tstat ${tOkCls(dist, tg)}" id="tEndS${i}">${plTxt(dist, s)}<small>${tEcTxt(dist, tg)}</small></div>
+     <p class="note">Au coup de sifflet final, combien de plots ${duo ? "avait-il franchis" : "avais-tu franchis"} ? Corrige d'un plot si besoin.</p>
+     <div class="trow"><button class="btn" data-act="t-adj" data-i="${i}" data-v="-1">− 1 plot</button><button class="btn" data-act="t-adj" data-i="${i}" data-v="1">+ 1 plot</button></div>
+     <label class="f">Pouls compté en ${s.fcs} s<input class="inp" id="tFc${i}" type="number" inputmode="numeric" min="5" max="120" value="${R.fcn || ""}" style="min-height:52px;font-size:22px"></label>
+     ${["c", "m", "p"].map(k => `<div><p style="margin:0 0 4px;font-weight:700">${ROS[k]} <span class="xs mut">1 facile · 5 maximal</span></p><div class="big5">${[1, 2, 3, 4, 5].map(v => `<button data-act="t-ros" data-i="${i}" data-k="${k}" data-v="${v}" aria-pressed="${R[k] === v}">${v}</button>`).join("")}</div></div>`).join("")}
+     <label class="f">Ce qui a aidé, ce qui a gêné<textarea class="inp" id="tX${i}" maxlength="120" style="min-height:64px">${esc(R.x || "")}</textarea></label></div>`; };
+    box.innerHTML = `<div class="tw">${bar}<h2>Fin de ${duo ? "s courses" : "la course"}</h2>${T.L.map((l, i) => blk(i)).join("")}
+     <button class="btn pri" data-act="t-val" style="min-height:56px;font-size:18px">Valider et afficher le QR code</button></div>`; return;
   }
   if (T.step === "res") {
-    const h = T.hist[T.hist.length - 1], R = h.r, a = ana(R, h.d, s);
-    box.innerHTML = `<div class="tw">${bar}<h2>${esc(h.n)} · ${h.d} min</h2>
-     <div class="tstat ${a.ok ? "ju" : a.ec > 0 ? "av" : "re"}">${a.ok ? "Contrat tenu !" : "Contrat manqué"}<small>${plTxt(a.dist, s)} pour un contrat de ${plTxt(R.pj, s)} (${sgn(plots(a.ec, s))})${a.rh ? " · " + a.rh.inr + "/" + a.rh.n + " pointages dans le rythme" : ""}</small></div>
-     ${a.rh ? `<div class="chart">${profilSVG({ R, a, d: h.d }, s)}</div>` : ""}
-     ${T.cfg.k ? `<div class="tqr"><p style="font-weight:700;margin:0 0 6px">Montre ce QR code à ton enseignant</p><div class="qrw">${qrSVG(h.link)}</div></div><button class="btn" data-act="t-copy">Copier le code (à envoyer)</button>` : `<p class="note">Sans classe, le résultat reste sur ce téléphone.</p>`}
+    const h = T.hist[T.hist.length - 1], L = h.lanes || [{ n: h.n, d: h.d, r: h.r }];
+    box.innerHTML = `<div class="tw">${bar}<h2>${L.map(x => esc(x.n) + " · " + x.d + " min").join(" et ")}</h2>
+     ${L.map(x => { const R = x.r, a = ana(R, x.d, s); return `<div class="tstat ${a.ok ? "ju" : a.ec > 0 ? "av" : "re"}">${L.length > 1 ? esc(x.n) + " : " : ""}${a.ok ? "contrat tenu !" : "contrat manqué"}<small>${plTxt(a.dist, s)} pour un contrat de ${plTxt(R.pj, s)} (${sgn(plots(a.ec, s))})${a.rh ? " · " + a.rh.inr + "/" + a.rh.n + " pointages dans le rythme" : ""}</small></div>${a.rh ? `<div class="chart">${profilSVG({ R, a, d: x.d }, s)}</div>` : ""}`; }).join("")}
+     ${T.cfg.k ? `<div class="tqr"><p style="font-weight:700;margin:0 0 6px">Montre ce QR code à ton enseignant${L.length > 1 ? " (les deux résultats sont dedans)" : ""}</p><div class="qrw">${qrSVG(h.link)}</div></div><button class="btn" data-act="t-copy">Copier le code (à envoyer)</button>` : `<p class="note">Sans classe, le résultat reste sur ce téléphone.</p>`}
      <div class="trow"><button class="btn pri" data-act="t-again">Nouvelle course</button><button class="btn" data-act="t-who">Changer d'élève</button></div></div>`;
   }
 }
-const tDist = () => Math.max(0, (T.run.taps.length + (T.run.adj || 0)) * tSet().rep);
+const tDist = i => { const R = T.run.R[i]; return Math.max(0, (R.taps.length + (R.adj || 0)) * tSet().rep); };
 const tOkCls = (dist, tg) => { const s = tSet(), ec = dist - tg.pj; return (s.over ? ec >= -s.tol : Math.abs(ec) <= s.tol) ? "ju" : ec > 0 ? "av" : "re"; };
 const tEcTxt = (dist, tg) => { const s = tSet(), ec = dist - tg.pj, ok = s.over ? ec >= -s.tol : Math.abs(ec) <= s.tol; return (ok ? "Contrat tenu" : "Contrat manqué") + " · " + sgn(plots(ec, s)) + " par rapport aux " + plTxt(tg.pj, s) + " du contrat"; };
 function tUpd() {
   if (!T || T.step !== "run") { clearInterval(tick); return; }
-  const s = tSet(), tg = tTarget(), el = tElapsed(), D = T.d * 60, n = T.run.taps.length;
-  if (el >= D) { clearInterval(tick); try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 500]); } catch (e) {} relWake(); T.step = "end"; T.run.end = D; tsave(); rTel(); return; }
-  $("#tClock").textContent = clk(el); $("#tLeft").textContent = "reste " + clk(D - el) + " sur " + T.d + " min";
-  const nextT = (n + 1) * s.rep / tg.sp, due = Math.floor(tg.sp * el / s.rep + 1e-9), nx = $("#tNext");
-  nx.textContent = due; nx.style.color = due > n + 1 ? "var(--blk)" : "";
-  if (el > nextT + s.mrg) { const st = $("#tStat"); st.className = "tstat re"; st.innerHTML = `Accélère !<small>${nf(el - nextT)} s de retard : tu devrais être au plot ${due}</small>`; }
+  const s = tSet(), el = tElapsed(), duo = T.L.length > 1;
+  const Dmax = Math.max(...T.L.map(l => l.d * 60));
+  T.L.forEach((l, i) => {
+    const R = T.run.R[i], D = l.d * 60, tg = tTarget(i), n = R.taps.length;
+    if (R.end != null) return;
+    if (el >= D) {
+      R.end = D; tsave(); try { navigator.vibrate && navigator.vibrate([300, 120, 300]); } catch (e) {}
+      const b = $("#tTap" + i); if (b) { b.disabled = true; b.innerHTML = `Terminé<small>${plTxt(tDist(i), s)}</small>`; b.classList.add("done"); }
+      const st = $("#tStat" + i); if (st) { st.className = "tstat " + tOkCls(tDist(i), tg); st.innerHTML = `Fin des ${l.d} min<small>${duo ? plTxt(tDist(i), s) + " sur " + plots(tg.pj, s) : tEcTxt(tDist(i), tg)}</small>`; }
+      return;
+    }
+    const nextT = (n + 1) * s.rep / tg.sp, due = Math.floor(tg.sp * el / s.rep + 1e-9), nx = $("#tNext" + i);
+    if (nx) { nx.textContent = due; nx.style.color = due > n + 1 ? "var(--blk)" : ""; }
+    if (el > nextT + s.mrg) { const st = $("#tStat" + i); if (st) { st.className = "tstat re"; st.innerHTML = `Accélère !<small>${duo ? nf(el - nextT) + " s de retard" : nf(el - nextT) + " s de retard : tu devrais être au plot " + due}</small>`; } }
+  });
+  if (T.run.R.every(R => R.end != null)) { clearInterval(tick); try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 500]); } catch (e) {} relWake(); T.step = "end"; tsave(); rTel(); return; }
+  $("#tClock").textContent = clk(el);
+  $("#tLeft").textContent = duo ? T.L.map(l => l.d + " min : reste " + clk(Math.max(0, l.d * 60 - el))).join(" · ") : "reste " + clk(Dmax - el) + " sur " + T.L[0].d + " min";
 }
-function tTap() {
-  const s = tSet(), tg = tTarget(), el = tElapsed(); if (el < 1) return;
-  T.run.taps.push(Math.round(el * 10) / 10); T.run.last = Date.now(); tsave();
-  const n = T.run.taps.length, dist = n * s.rep, delta = el - dist / tg.sp, st = $("#tStat");
+function tTap(i) {
+  const s = tSet(), tg = tTarget(i), el = tElapsed(), R = T.run.R[i]; if (el < 1 || R.end != null) return;
+  R.taps.push(Math.round(el * 10) / 10); tsave();
+  const n = R.taps.length, dist = n * s.rep, delta = el - dist / tg.sp, st = $("#tStat" + i), duo = T.L.length > 1;
   let cls = "ju", t = "Dans le rythme", sub = `plot ${n} à ${clk(el)} (prévu à ${clk(dist / tg.sp)})`;
   if (delta > s.mrg) { cls = "re"; t = `En retard de ${nf(delta)} s`; } else if (delta < -s.mrg) { cls = "av"; t = `En avance de ${nf(-delta)} s`; }
-  st.className = "tstat " + cls; st.innerHTML = `${t}<small>${sub}</small>`;
-  $("#tN").textContent = n; $("#tTapS").textContent = `plot ${n + 1} sur ${plots(tg.pj, s)}`;
+  st.className = "tstat " + cls; st.innerHTML = `${t}<small>${duo ? `plot ${n} (prévu à ${clk(dist / tg.sp)})` : sub}</small>`;
+  $("#tN" + i).textContent = n; $("#tTapS" + i).textContent = `plot ${n + 1} sur ${plots(tg.pj, s)}`;
   try { navigator.vibrate && navigator.vibrate(cls === "ju" ? 40 : [60, 60, 60]); } catch (e) {}
   tUpd();
 }
-function tPts() {
-  const s = tSet(), step = s.pt, tt = T.run.taps, out = [], n = Math.floor(Math.min(T.d * 60, T.run.end || T.d * 60) / step + 1e-9);
+function tPts(i) {
+  const s = tSet(), step = s.pt, R = T.run.R[i], d = T.L[i].d, tt = R.taps, out = [], n = Math.floor(Math.min(d * 60, R.end || d * 60) / step + 1e-9);
   for (let k = 1; k <= n; k++) {
-    const t = k * step; let i = 0; while (i < tt.length && tt[i] <= t) i++;
-    const d0 = i * s.rep, t0 = i ? tt[i - 1] : 0, t1 = tt[i];
+    const t = k * step; let j = 0; while (j < tt.length && tt[j] <= t) j++;
+    const d0 = j * s.rep, t0 = j ? tt[j - 1] : 0, t1 = tt[j];
     out.push(Math.round(t1 != null ? d0 + (t - t0) / (t1 - t0) * s.rep : d0));
   }
   return out;
 }
 async function tValidate() {
-  const s = tSet(), tg = tTarget(), me = tMe(), fcn = parseInt(($("#tFc") || {}).value, 10);
-  const R = { v: tg.v, pc: tg.pc, pj: tg.pj, pt: s.pt, dist: tDist(), pts: tPts(), fc: fcn > 0 ? Math.round(fcn * 60 / s.fcs) : null, c: T.run.c || null, m: T.run.m || null, p: T.run.p || null, x: (($("#tX") || {}).value || "").trim().slice(0, 120), src: "tel" };
+  const s = tSet(), lanes = T.L.map((l, i) => {
+    const tg = tTarget(i), me = tMe(i), R0 = T.run.R[i], fcn = parseInt(($("#tFc" + i) || {}).value, 10);
+    return { e: me[0], n: me[1], d: l.d, r: { v: tg.v, pc: tg.pc, pj: tg.pj, pt: s.pt, dist: tDist(i), pts: tPts(i), fc: fcn > 0 ? Math.round(fcn * 60 / s.fcs) : null, c: R0.c || null, m: R0.m || null, p: R0.p || null, x: (($("#tX" + i) || {}).value || "").trim().slice(0, 120), src: "tel" } };
+  });
   let link = "";
-  if (T.cfg.k) link = baseURL() + "#res=" + await packObj({ v: 1, k: T.cfg.k, s: T.cfg.s, e: me[0], d: T.d, r: R });
-  T.hist.push({ n: me[1], d: T.d, r: R, link, at: Date.now() }); T.hist = T.hist.slice(-20);
+  if (T.cfg.k) link = baseURL() + "#res=" + await packObj(lanes.length === 1 ? { v: 1, k: T.cfg.k, s: T.cfg.s, e: lanes[0].e, d: lanes[0].d, r: lanes[0].r } : { v: 1, k: T.cfg.k, s: T.cfg.s, list: lanes.map(x => ({ e: x.e, d: x.d, r: x.r })) });
+  T.hist.push({ lanes: lanes.map(x => ({ n: x.n, d: x.d, r: x.r })), link, at: Date.now() }); T.hist = T.hist.slice(-20);
   T.step = "res"; T.run = null; tsave(); rTel(); window.scrollTo(0, 0);
 }
 async function telFromHash(code) {
@@ -1523,7 +1567,7 @@ document.addEventListener("click", async e => {
     case "printct": printContrats(); break;
     case "telqr": { const link = await telLink(); $("#telQR").innerHTML = link.length > 2300 ? `<p class="note">Le lien est trop long pour un QR code : copiez-le et envoyez-le aux élèves.</p>` : `<div class="qrw">${qrSVG(link)}</div><p class="note" style="margin-top:6px">QR code de « ${esc(c.nom)} », ${esc(curSe().lab)}. Refaites-le si vous changez les élèves, les VMA ou les courses.</p>`; break; }
     case "telcopy": toast(await copyText(await telLink()) ? "Lien copié : envoyez-le aux téléphones (ENT, messagerie)." : "Copie impossible.", false); break;
-    case "respaste": { const txt = $("#resPaste").value, codes = txt.match(/(?:res=)?[zj][A-Za-z0-9_-]{20,}/g) || []; let ok = 0; const err = []; for (const k of codes) { const r = await importRes(k.replace(/^res=/, "")); if (r.ok) ok++; else err.push(r.err); } toast(ok ? plur(ok, "résultat ajouté", "résultats ajoutés") + " à la saisie." + (err.length ? " " + err.length + " illisible(s)." : "") : "Aucun code reconnu.", !ok); if (ok) go("saisie"); break; }
+    case "respaste": { const txt = $("#resPaste").value, codes = txt.match(/(?:res=)?[zj][A-Za-z0-9_-]{20,}/g) || []; let ok = 0; const err = []; for (const k of codes) { const r = await importRes(k.replace(/^res=/, "")); if (r.ok) ok += r.count || 1; else err.push(r.err); } toast(ok ? plur(ok, "résultat ajouté", "résultats ajoutés") + " à la saisie." + (err.length ? " " + err.length + " illisible(s)." : "") : "Aucun code reconnu.", !ok); if (ok) go("saisie"); break; }
     case "sfil": UI.sfil = b.dataset.v; rSaisie(); break;
     case "ros": { const card = b.closest(".rc"), se = curSe(), R = getR(se, EL(card.dataset.el), +card.dataset.d, true), k = b.dataset.k, v = +b.dataset.v; R[k] = R[k] === v ? null : v; save(); $$(`[data-act="ros"][data-k="${k}"]`, card).forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === R[k]))); refreshCard(card, se); break; }
     case "addrun": { const n = prompt("Nom de l'élève (tel qu'il apparaît dans la liste) :", ""); if (!n) break; const el = c.el.find(x => x.n.toLowerCase() === n.trim().toLowerCase()); if (!el) { toast("Élève introuvable.", true); break; } const d = +prompt("Durée de la course (" + durs(c.set).join(", ") + " min) :", durs(c.set)[0]); if (!durs(c.set).includes(d)) { toast("Durée inconnue.", true); break; } getR(curSe(), el, d, true); save(); UI.sfil = "tous"; rSaisie(); break; }
@@ -1572,22 +1616,25 @@ function arm(b, txt) {
   return false;
 }
 async function telAct(a, b) {
+  const i = +(b.dataset.i || 0);
   switch (a) {
     case "t-quit": if (T.step === "run" && !arm(b, "Toucher encore pour quitter")) return; leaveTel(); return;
-    case "t-me": T.me = b.dataset.id; T.step = "course"; break;
-    case "t-solo": { const n = $("#tsN").value.trim(), v = parseFloat($("#tsV").value.replace(",", ".")); if (!n || !(v >= 5 && v <= 25)) { toast("Indiquez un prénom et une VMA entre 5 et 25 km/h.", true); return; } T.solo = { n: n.slice(0, 30), v }; T.me = "solo"; T.step = "course"; break; }
-    case "t-who": T.me = null; T.step = "who"; break;
-    case "t-d": T.d = +b.dataset.d; T.step = "ready"; break;
-    case "t-back": T.step = "course"; break;
-    case "t-go": T.run = { t0: Date.now(), taps: [], adj: 0 }; T.step = "run"; try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} break;
-    case "t-tap": tTap(); return;
-    case "t-undo": if (T.run.taps.length) { T.run.taps.pop(); tsave(); const st = $("#tStat"); st.className = "tstat ne"; st.innerHTML = "Dernier plot annulé<small>Touche le bouton au prochain plot</small>"; $("#tN").textContent = T.run.taps.length; $("#tTapS").textContent = `plot ${T.run.taps.length + 1} sur ${plots(tTarget().pj, tSet())}`; } return;
-    case "t-stop": if (!arm(b, "Toucher encore pour arrêter")) return; clearInterval(tick); T.step = "end"; T.run.end = tElapsed(); relWake(); break;
-    case "t-adj": T.run.adj = (T.run.adj || 0) + +b.dataset.v; if (T.run.taps.length + T.run.adj < 0) T.run.adj = -T.run.taps.length; tsave(); { const tg = tTarget(), d = tDist(), st = $("#tEndS"); st.className = "tstat " + tOkCls(d, tg); st.innerHTML = `${plTxt(d, tSet())}<small>${tEcTxt(d, tg)}</small>`; } return;
-    case "t-ros": T.run[b.dataset.k] = +b.dataset.v; T.run.fcn = ($("#tFc") || {}).value; T.run.x = ($("#tX") || {}).value; tsave(); $$(`[data-act="t-ros"][data-k="${b.dataset.k}"]`).forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === T.run[b.dataset.k]))); return;
+    case "t-me": T.L[T.pick] = { me: b.dataset.id, d: null }; T.step = "course"; break;
+    case "t-solo": { const n = $("#tsN").value.trim(), v = parseFloat($("#tsV").value.replace(",", ".")); if (!n || !(v >= 5 && v <= 25)) { toast("Indiquez un prénom et une VMA entre 5 et 25 km/h.", true); return; } T.solo = { n: n.slice(0, 30), v }; T.L = [{ me: "solo", d: null }]; T.pick = 0; T.step = "course"; break; }
+    case "t-who": T.L = []; T.pick = 0; T.step = "who"; break;
+    case "t-d": T.L[T.pick].d = +b.dataset.d; T.step = "ready"; break;
+    case "t-back": T.pick = 0; T.L = T.L.slice(0, 1); T.step = "course"; break;
+    case "t-double": T.pick = 1; T.step = "who"; break;
+    case "t-nodouble": T.L = T.L.slice(0, 1); T.pick = 0; T.step = "ready"; break;
+    case "t-go": T.run = { t0: Date.now(), R: T.L.map(() => ({ taps: [], adj: 0, end: null })) }; T.step = "run"; try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} break;
+    case "t-tap": tTap(i); return;
+    case "t-undo": { const R = T.run.R[i]; if (R.taps.length && R.end == null) { R.taps.pop(); tsave(); const st = $("#tStat" + i); st.className = "tstat ne"; st.innerHTML = "Dernier plot annulé<small>Touche le bouton au prochain plot</small>"; $("#tN" + i).textContent = R.taps.length; $("#tTapS" + i).textContent = `plot ${R.taps.length + 1} sur ${plots(tTarget(i).pj, tSet())}`; } return; }
+    case "t-stop": { if (!arm(b, "Toucher encore pour arrêter")) return; clearInterval(tick); const el = tElapsed(); T.run.R.forEach(R => { if (R.end == null) R.end = el; }); T.step = "end"; relWake(); break; }
+    case "t-adj": { const R = T.run.R[i]; R.adj = (R.adj || 0) + +b.dataset.v; if (R.taps.length + R.adj < 0) R.adj = -R.taps.length; tsave(); const tg = tTarget(i), d = tDist(i), st = $("#tEndS" + i); st.className = "tstat " + tOkCls(d, tg); st.innerHTML = `${plTxt(d, tSet())}<small>${tEcTxt(d, tg)}</small>`; return; }
+    case "t-ros": { const R = T.run.R[i]; R[b.dataset.k] = +b.dataset.v; T.run.R.forEach((Q, j) => { Q.fcn = ($("#tFc" + j) || {}).value; Q.x = ($("#tX" + j) || {}).value; }); tsave(); $$(`[data-act="t-ros"][data-i="${i}"][data-k="${b.dataset.k}"]`).forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === R[b.dataset.k]))); return; }
     case "t-val": await tValidate(); return;
     case "t-copy": { const h = T.hist[T.hist.length - 1]; toast(await copyText(h.link) ? "Code copié : envoyez-le à l'enseignant." : "Copie impossible.", false); return; }
-    case "t-again": T.step = "course"; break;
+    case "t-again": T.pick = 0; T.L = T.L.slice(0, 1); T.step = "course"; break;
     case "t-lastqr": T.step = "res"; break;
   }
   tsave(); rTel(); window.scrollTo(0, 0);
@@ -1600,12 +1647,12 @@ async function onHash() {
   if (/^#tel=/.test(h)) { await telFromHash(h.slice(5)); return true; }
   if (/^#res=/.test(h)) {
     const r = await importRes(h.slice(5)); history.replaceState(null, "", baseURL());
-    if (r.ok) { UI.sfil = "tous"; UI.flash = r.id + "|" + r.d; go("saisie"); toast(`${r.had ? "Résultat remplacé" : "Résultat ajouté"} : ${r.n}, ${r.d} min (${r.se.lab}).`); }
+    if (r.ok) { UI.sfil = "tous"; UI.flash = r.id + "|" + r.d; go("saisie"); toast(`${r.had ? "Résultat remplacé" : r.count > 1 ? "Résultats ajoutés" : "Résultat ajouté"} : ${r.n}, ${r.se.lab}.`); }
     else { go("accueil"); toast("Résultat non repris : " + r.err + ". Ouvrez le lien sur l'appareil où la classe est enregistrée.", true); }
     return true;
   }
   const t = tload();
-  if (t && !S.classes.length && t.step !== "who") { T = t; document.body.classList.add("tel"); UI.view = "tel"; $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-tel")); rTel(); return true; }
+  if (t && !S.classes.length && t.step !== "who") { T = tfix(t); document.body.classList.add("tel"); UI.view = "tel"; $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-tel")); rTel(); return true; }
   return false;
 }
 window.addEventListener("hashchange", () => { if (/^#(tel|res)=/.test(location.hash)) onHash(); });
