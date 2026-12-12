@@ -289,7 +289,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 10 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -1180,7 +1180,7 @@ function rTel() {
   if (T.step === "run") {
     box.innerHTML = `<div class="tw">${bar}<div class="clock" id="tClock">0:00</div><p class="note" style="text-align:center;margin:-6px 0 0" id="tLeft"></p>
      <div class="tstat ne" id="tStat">C'est parti !<small>Touche le bouton à chaque repère</small></div>
-     <div class="tinfo"><div><b id="tN">0</b><span>repères</span></div><div><b id="tDist">0 m</b><span>parcourus</span></div><div><b id="tNext">—</b><span>prochain repère</span></div></div>
+     <div class="tinfo"><div><b id="tN">0</b><span>repères</span></div><div><b id="tDist">0 m</b><span>parcourus</span></div><div><b id="tNext">0</b><span>repère prévu maintenant</span></div></div>
      <button class="tap" data-act="t-tap" id="tTap">Repère ✓<small id="tTapS">repère 1 · ${s.rep} m</small></button>
      <div class="trow"><button class="btn" data-act="t-undo">↶ Annuler le dernier</button><button class="btn ghost danger" data-act="t-stop">Arrêter la course</button></div></div>`;
     getWake(); tUpd(); tick = setInterval(tUpd, 200); return;
@@ -1213,10 +1213,9 @@ function tUpd() {
   const s = tSet(), tg = tTarget(), el = tElapsed(), D = T.d * 60, n = T.run.taps.length;
   if (el >= D) { clearInterval(tick); try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 500]); } catch (e) {} relWake(); T.step = "end"; T.run.end = D; tsave(); rTel(); return; }
   $("#tClock").textContent = clk(el); $("#tLeft").textContent = "reste " + clk(D - el) + " sur " + T.d + " min";
-  const nextT = (n + 1) * s.rep / tg.sp; $("#tNext").textContent = clk(nextT);
-  if (!T.run.last || el > nextT + s.mrg) {
-    if (el > nextT + s.mrg) { const st = $("#tStat"); st.className = "tstat re"; st.innerHTML = `Accélère !<small>Le repère ${n + 1} était attendu à ${clk(nextT)}</small>`; }
-  }
+  const nextT = (n + 1) * s.rep / tg.sp, due = Math.floor(tg.sp * el / s.rep + 1e-9), nx = $("#tNext");
+  nx.textContent = due; nx.style.color = due > n + 1 ? "var(--blk)" : "";
+  if (el > nextT + s.mrg) { const st = $("#tStat"); st.className = "tstat re"; st.innerHTML = `Accélère !<small>${nf(el - nextT)} s de retard : tu devrais être au repère ${due}</small>`; }
 }
 function tTap() {
   const s = tSet(), tg = tTarget(), el = tElapsed(); if (el < 1) return;
@@ -1362,10 +1361,16 @@ document.addEventListener("change", e => {
   if (t.dataset.k && t.closest("#v-reglages")) { const k = t.dataset.k, v = parseFloat(t.value.replace(",", ".")); if (k === "lap" && v >= 50 && v <= 800) c.set.lap = Math.round(v); if (k === "age" && v >= 6 && v <= 80) c.set.age = Math.round(v); if (k === "vDef" && v >= 6 && v <= 22) c.set.vDef = v; save(); render(); return; }
 });
 
-/* actions du téléphone */
+/* actions du téléphone : un second toucher confirme (pas de fenêtre de confirmation, bloquée par certains navigateurs de téléphone) */
+function arm(b, txt) {
+  if (b.dataset.arm === "1") return true;
+  const old = b.textContent; b.dataset.arm = "1"; b.textContent = txt; b.classList.add("pri");
+  setTimeout(() => { if (b.isConnected) { b.dataset.arm = ""; b.textContent = old; b.classList.remove("pri"); } }, 3000);
+  return false;
+}
 async function telAct(a, b) {
   switch (a) {
-    case "t-quit": if (T.step === "run" && !confirm("Une course est en cours. Quitter quand même ?")) return; leaveTel(); return;
+    case "t-quit": if (T.step === "run" && !arm(b, "Toucher encore pour quitter")) return; leaveTel(); return;
     case "t-me": T.me = b.dataset.id; T.step = "course"; break;
     case "t-solo": { const n = $("#tsN").value.trim(), v = parseFloat($("#tsV").value.replace(",", ".")); if (!n || !(v >= 5 && v <= 25)) { toast("Indiquez un prénom et une VMA entre 5 et 25 km/h.", true); return; } T.solo = { n: n.slice(0, 30), v }; T.me = "solo"; T.step = "course"; break; }
     case "t-who": T.me = null; T.step = "who"; break;
@@ -1374,7 +1379,7 @@ async function telAct(a, b) {
     case "t-go": T.run = { t0: Date.now(), taps: [], adj: 0 }; T.step = "run"; try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} break;
     case "t-tap": tTap(); return;
     case "t-undo": if (T.run.taps.length) { T.run.taps.pop(); tsave(); const st = $("#tStat"); st.className = "tstat ne"; st.innerHTML = "Dernier repère annulé<small>Touche le bouton au prochain repère</small>"; $("#tN").textContent = T.run.taps.length; $("#tDist").textContent = nf(T.run.taps.length * tSet().rep) + " m"; $("#tTapS").textContent = `repère ${T.run.taps.length + 1} · ${nf((T.run.taps.length + 1) * tSet().rep)} m`; } return;
-    case "t-stop": if (!confirm("Arrêter la course maintenant ?")) return; T.step = "end"; T.run.end = tElapsed(); relWake(); break;
+    case "t-stop": if (!arm(b, "Toucher encore pour arrêter")) return; clearInterval(tick); T.step = "end"; T.run.end = tElapsed(); relWake(); break;
     case "t-adj": T.run.adj = (T.run.adj || 0) + +b.dataset.v; if (T.run.taps.length + T.run.adj < 0) T.run.adj = -T.run.taps.length; tsave(); { const tg = tTarget(), d = tDist(), st = $("#tEndS"); st.className = "tstat " + tOkCls(d, tg); st.innerHTML = `${nf(d)} m<small>${tEcTxt(d, tg)}</small>`; } return;
     case "t-ros": T.run[b.dataset.k] = +b.dataset.v; T.run.fcn = ($("#tFc") || {}).value; T.run.x = ($("#tX") || {}).value; tsave(); $$(`[data-act="t-ros"][data-k="${b.dataset.k}"]`).forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === T.run[b.dataset.k]))); return;
     case "t-val": await tValidate(); return;
