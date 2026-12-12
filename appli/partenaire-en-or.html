@@ -373,6 +373,37 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partenaire en Or">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="print-css">
+#print{display:none}
+@media print{
+ body.printing{background:#fff!important;color:#000!important;min-height:0!important}
+ body.printing>*:not(#print){display:none!important}
+ body.printing #print{display:block!important}
+ #print,#print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#print{font:9.5pt/1.3 Barlow,Arial,sans-serif;color:#000;background:#fff}
+#print h1{font:800 17pt/1.1 "Barlow Condensed",Arial,sans-serif;margin:0 0 1mm}
+#print h2{font:800 12.5pt/1.1 "Barlow Condensed",Arial,sans-serif;margin:4mm 0 2mm;text-transform:uppercase;letter-spacing:.03em}
+#print .pr-sub{font-size:9pt;color:#444;margin-bottom:3mm}
+#print .pr-kpi{display:flex;gap:2mm;flex-wrap:wrap;margin-bottom:1mm}
+#print .pr-kpi div{border:.8pt solid #999;border-radius:2mm;padding:1.5mm 3mm;min-width:24mm}
+#print .pr-kpi b{display:block;font:800 14pt/1 "Barlow Condensed",Arial,sans-serif}
+#print .pr-kpi span{font-size:8pt;color:#444}
+#print .pr-cols{display:flex;gap:6mm;align-items:flex-start}
+#print .pr-cols>table{flex:1}
+#print table{border-collapse:collapse;width:100%}
+#print th,#print td{border:.6pt solid #aaa;padding:.9mm 1.4mm;text-align:center;font-size:9pt}
+#print th{background:#eee;font-weight:700}
+#print td.n,#print th.n{text-align:left;font-weight:600;white-space:nowrap}
+#print tr{break-inside:avoid;page-break-inside:avoid}
+#print .pr-det td.c{font-weight:700}
+#print .pr-det th.n{width:34mm}#print .pr-det tr>:last-child{width:15mm}
+#print .c1{background:#d6e3ef}#print .c2{background:#f1df9f}#print .c3{background:#e8c2ad}#print .cx{background:#d6e3ef}
+#print .pr-leg{font-size:8.5pt;color:#444;margin-top:1.5mm}
+#print .pr-leg i{display:inline-block;width:3mm;height:3mm;border:.5pt solid #888;vertical-align:-.4mm;margin:0 1mm 0 3mm}
+#print .pr-break{break-before:page;page-break-before:always}
+#print .pr-foot{margin-top:3mm;font-size:8pt;color:#666}
+</style>
 <style id="ecran-css">
 #ecran{position:fixed;inset:0;z-index:400;background:var(--fond);color:var(--noir);display:flex;flex-direction:column;font-family:var(--body)}
 #ecran[hidden]{display:none}
@@ -511,7 +542,7 @@ body.tablette .brand{pointer-events:none}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 12 décembre 2026, 13 h 56 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 12 décembre 2026, 17 h 20 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -813,6 +844,7 @@ body.tablette .brand{pointer-events:none}
 <div id="inf-bg" hidden><div id="inf" role="dialog" aria-modal="true" aria-labelledby="inf-t"><h3 id="inf-t" style="font-family:var(--display);font-size:1.02rem;padding:.9rem 1rem .4rem"></h3><div id="inf-body"></div><div id="inf-foot"><button type="button" id="inf-close">Fermer</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<div id="print" aria-hidden="true"></div>
 <div id="ecran" hidden role="dialog" aria-label="Écran de classe">
   <div class="ec-top">
     <div class="ec-title" id="ec-title"></div>
@@ -1923,7 +1955,7 @@ $("#json-file").addEventListener("change", e => {
   rd.readAsArrayBuffer(f);
   e.target.value = "";
 });
-$("#btn-print").addEventListener("click", () => { showView("synthese"); setTimeout(() => window.print(), 300); });
+$("#btn-print").addEventListener("click", printSynthese);
 function download(filename, content, type) {
   const blob = new Blob(["﻿" + content], { type });
   const url = URL.createObjectURL(blob), a = document.createElement("a");
@@ -2606,6 +2638,54 @@ async function viewerBoot(payload) {
   viewerListen();
 }
 function vRebuild() { const ev = VIEW.ev; stateFromCfg(VIEW.cfg); setQuiet(() => evOrder(ev).forEach(k => applyEv(+ev[k].a, +ev[k].b, +ev[k].k, ev[k].r))); renderEcran(); }
+
+
+/* ================= IMPRESSION / PDF (bloc dédié, imprimé tout de suite : fiable sur iPad) ================= */
+function printHTML() {
+  fitScores();
+  const data = getStats(), br = BRUT(), nd = state.nbDefis, U = scoreUnit(), niv = !br || state.seuilsOn;
+  if (!data.length) return "";
+  const totDef = data.reduce((a, d) => a + d.def, 0), moy = data.reduce((a, d) => a + d.pts, 0) / data.length;
+  const par = data.reduce((a, d) => a + d.par, 0) / data.length;
+  const head = [sportLabel(), state.classe, state.date ? state.date.split("-").reverse().join("/") : ""].filter(Boolean).join(" · ");
+  const kpi = [[data.length, "élèves"], [totDef, "défis réalisés sur " + data.length * nd], [fmtN(+moy.toFixed(1)), (br ? (state.ref20 > 0 ? "note moyenne /20" : "score moyen") : "points moyens") + " par élève"], [fmtN(+par.toFixed(1)), "partenaires différents par élève"]];
+  if (niv) state.niveaux.slice(0, NB()).forEach((v, i) => kpi.push([data.reduce((a, d) => a + d["n" + (i + 1)], 0), "défis au niveau " + v.nom]));
+  const rankRow = (d, i) => {
+    const r = data.findIndex(x => x.pts === d.pts && x.def === d.def) + 1;
+    return `<tr><td>${r}</td><td class="n">${esc(d.nom)}</td><td><b>${fmtN(d.pts)}</b></td><td>${d.def}</td>${niv ? state.niveaux.slice(0, NB()).map((v, k) => `<td>${d["n" + (k + 1)]}</td>`).join("") : ""}<td>${d.par}</td></tr>`;
+  };
+  const rankHead = `<tr><th>Rang</th><th class="n">Élève</th><th>${esc(scoreHead())}</th><th>Défis</th>${niv ? state.niveaux.slice(0, NB()).map(v => `<th>${esc(v.nom)}</th>`).join("") : ""}<th>Partenaires</th></tr>`;
+  const half = data.length > 18 ? Math.ceil(data.length / 2) : data.length;
+  const rank = `<div class="pr-cols"><table>${rankHead}${data.slice(0, half).map(rankRow).join("")}</table>${half < data.length ? `<table>${rankHead}${data.slice(half).map(rankRow).join("")}</table>` : ""}</div>`;
+  const alpha = data.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  let det = `<table class="pr-det"><tr><th class="n">Élève</th>${Array.from({ length: nd }, (_, k) => `<th>${k + 1}</th>`).join("")}<th>${esc(scoreHead())}</th></tr>`;
+  alpha.forEach(d => {
+    det += `<tr><td class="n">${esc(d.nom)}</td>` + d.sc.map((v, k) => {
+      if (!v) return `<td class="c"></td>`;
+      if (br) { const r = rawOf(d.nom, k), lv = lvlRaw(r); return `<td class="c ${lv ? "c" + lv : "cx"}">${fmtN(r)}</td>`; }
+      return `<td class="c c${v}">${LABELS[v]}</td>`;
+    }).join("") + `<td><b>${fmtN(d.pts)}</b></td></tr>`;
+  });
+  det += "</table>";
+  const leg = niv ? `<div class="pr-leg">Niveaux :${state.niveaux.slice(0, NB()).map((v, i) => `<i class="c${i + 1}"></i>${esc(v.nom)}${v.desc ? " (" + esc(v.desc) + ")" : ""}`).join("")}</div>` : "";
+  const duos = br ? duosTop() : [];
+  return `<style>@page{size:A4 landscape;margin:9mm}</style>
+  <h1>Partenaire en Or · synthèse de séance</h1>
+  <div class="pr-sub">${esc(head)}${br ? " · " + esc((state.ref20 > 0 ? "note sur 20" : "score en " + state.unite) + " : " + calculTxt()) : ""}</div>
+  <div class="pr-kpi">${kpi.map(([b, t]) => `<div><b>${b}</b><span>${esc(t)}</span></div>`).join("")}</div>
+  <h2>Classement</h2>${rank}
+  ${duos.length ? `<h2>Duos en tête</h2><div class="pr-sub">${duos.map(([k, r]) => esc(k) + " : " + fmtN(r) + " " + esc(state.unite)).join(" · ")}</div>` : ""}
+  <h2 class="pr-break">Détail par élève et par défi</h2>${det}${leg}
+  <div class="pr-foot">Le Partenaire en Or · EPS Mania (epsmania.com) · imprimé le ${new Date().toLocaleDateString("fr-FR")}</div>`;
+}
+function printSynthese() {
+  const h = printHTML();
+  if (!h) { toast("Rien à imprimer : ajoutez des élèves et des résultats.", true); return; }
+  $("#print").innerHTML = h;
+  document.body.classList.add("printing");
+  window.print(); // appelé tout de suite dans le geste de l'utilisateur, sinon Safari sur iPad peut l'ignorer
+}
+window.addEventListener("afterprint", () => document.body.classList.remove("printing"));
 
 /* ================= DÉMARRAGE ================= */
 load(); libInit(); applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
