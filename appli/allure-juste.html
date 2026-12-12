@@ -129,6 +129,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .stn [aria-current=step] .sn{background:var(--ru);color:#fff}
 .stt b{display:block;font:700 19px/1.1 var(--display)}.stt small{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stf{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:12px;margin-top:6px}
+@media(max-width:700px){.stf .btn{flex:1 1 auto}.cog button.cocard{min-height:64px!important}}
 @media(max-width:800px){.stn{gap:4px}.stn button{flex-direction:column;text-align:center;padding:7px 2px;gap:4px}.stt small{display:none}.stt b{font-size:13.5px}}
 .cog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .cocard{border:1px solid var(--ln);border-radius:14px;padding:12px;background:var(--sf)}
@@ -138,7 +139,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .elt .vma{width:84px}
 @media(max-width:700px){.elt thead{display:none}.elt,.elt tbody{display:block}.elt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}.elt td{border:0;padding:0}.elt td:first-child{grid-column:1/-1}.elt .vma{width:100%}}
 
-.repbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 16px}.repbar b{font:700 19px/1.1 var(--display)}
+.repbar{padding:4px 18px}.repbar .frow{border:0;padding:10px 0}.repbar .ft{font:700 19px/1.1 var(--display)}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:10px}
 .ecard{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--sf);display:flex;flex-direction:column;gap:8px}
 .ecard:hover{border-color:color-mix(in srgb,var(--ru) 40%,var(--ln))}
@@ -157,6 +158,15 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .ef i{font-style:normal;font-size:11px;color:var(--mu)}
 .es{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:6px}
 .es select{border:1px solid var(--ln);background:var(--sf);border-radius:9px;padding:6px 8px;min-height:36px;font-size:14.5px;width:100%}
+.frow{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:6px 20px;align-items:start;padding:12px 0;border-top:1px solid var(--ln)}
+.box>h3+.frow{border-top:0;padding-top:4px}
+.frow .ft{font-size:15.5px;padding-top:10px;line-height:1.25}
+.frow .fv{display:flex;flex-direction:column;gap:6px}
+.frow .fv .note{margin:0}
+.seg.wide{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}
+.seg.wide button{white-space:normal;line-height:1.15;padding:6px 10px;text-align:center}
+.numin{display:inline-flex;align-items:center;gap:8px}.numin .inp{width:110px}.numin span{color:var(--mu);font-weight:600}
+@media(max-width:700px){.frow{grid-template-columns:1fr}.frow .ft{padding-top:0}.seg.wide button{padding:6px 3px;font-size:14px}}
 /* tests VMA */
 .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}
 .tcards button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 14px}
@@ -319,7 +329,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 44 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 49 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -623,7 +633,7 @@ function rReglages() {
   if (!c) { v.innerHTML = `<h2 style="margin-bottom:10px">Réglages</h2>` + needClass(); return; }
   const i = UI.step;
   v.innerHTML = `<nav class="stn" aria-label="Étapes des réglages">${STEPS.map((t, k) => `<button data-act="step" data-n="${k}" aria-current="${k === i ? "step" : "false"}"><span class="sn">${k + 1}</span><span class="stt"><b>${t}</b><small>${esc(stepSum(k))}</small></span></button>`).join("")}</nav>
-   <div class="box repbar"><b>Espace entre les plots</b><div class="seg" role="group" aria-label="Espace entre les plots">${[10, 20, 25, 50, 100].map(v => `<button data-act="setv" data-k="rep" data-v="${v}" aria-pressed="${ST().rep === v}">${v} m</button>`).join("")}</div><span class="note">${ST().lap % ST().rep ? "⚠️ Le tour de " + ST().lap + " m n'est pas un multiple de cet espace." : nf(ST().lap / ST().rep) + " plots par tour de " + ST().lap + " m"} · tous les contrats sont calculés en nombre de plots.</span></div>
+   <div class="box repbar">${frow("Espace entre les plots", segK("rep", [10, 20, 25, 50, 100], v => v + " m"), (ST().lap % ST().rep ? "⚠️ Le tour de " + ST().lap + " m n'est pas un multiple de cet espace." : nf(ST().lap / ST().rep) + " plots par tour de " + ST().lap + " m") + " · tous les contrats sont calculés en nombre de plots.")}</div>
    <div id="stepBody">${[stClasse, stCourses, stContrat, stOptions][i]()}</div>
    <div class="stf">${i ? `<button class="btn" data-act="step" data-n="${i - 1}">← ${STEPS[i - 1]}</button>` : ""}${i < 3 ? `<button class="btn dark" data-act="step" data-n="${i + 1}">Suivant : ${STEPS[i + 1]} →</button>` : `<button class="btn pri" data-go="seance">Préparer la séance →</button>`}</div>`;
   if (i === 0 && UI.imp) renderImport();
@@ -659,50 +669,49 @@ function stCourses() {
    <p class="sm">Par défaut, la forme de pratique propose trois durées : 3 minutes à 120 % de VMA, 6 minutes à 100 % et 9 minutes à 85 %. Chaque élève en choisit ${s.nC === 1 ? "une" : s.nC === 2 ? "deux" : "trois"} par séance.</p>
    <div class="cog" style="margin-top:10px">${s.co.map((x, k) => `<div class="cocard"><div class="row" style="justify-content:space-between"><span class="big">${x.d} min</span>${s.co.length > 1 ? `<button class="btn sm ghost danger" data-act="delco" data-k="${k}">Retirer</button>` : ""}</div>
      <div class="row"><label class="f" style="flex:1">Durée (min)<input class="inp" type="number" min="1" max="30" data-co="d" data-k="${k}" value="${x.d}"></label><label class="f" style="flex:1">% de VMA<input class="inp" type="number" min="50" max="140" step="1" data-co="pc" data-k="${k}" value="${x.pc}"></label></div>
-     <p class="note" style="margin:8px 0 0">Avec une VMA de ${nf(defV(), 1)} km/h : ${nf(projet(defV(), x.d, x.pc, s))} m (${lapTxt(projet(defV(), x.d, x.pc, s), s)}).</p></div>`).join("")}
+     <p class="note" style="margin:8px 0 0">Avec une VMA de ${nf(defV(), 1)} km/h : ${plTxt(projet(defV(), x.d, x.pc, s), s)} (${nf(projet(defV(), x.d, x.pc, s))} m).</p></div>`).join("")}
      ${s.co.length < 4 ? `<button class="cocard" data-act="addco" style="border-style:dashed;font-weight:700;color:var(--mu);min-height:150px">➕ Ajouter une durée</button>` : ""}</div></div>
-   <div class="grid2"><div class="box"><h3>Nombre de courses par élève et par séance</h3><div class="seg" role="group" aria-label="Nombre de courses">${[1, 2, 3].filter(n => n <= s.co.length).map(n => `<button data-act="setv" data-k="nC" data-v="${n}" aria-pressed="${s.nC === n}">${n} course${n > 1 ? "s" : ""}</button>`).join("")}</div>
-     <p class="note" style="margin-top:8px">${s.nC < s.co.length ? `Chaque élève choisit ${s.nC} durée${s.nC > 1 ? "s" : ""} sur ${s.co.length} dans l'onglet Séance ; l'outil organise l'ordre de passage.` : "Chaque élève court toutes les durées."}</p></div>
-    <div class="box"><h3>Ordre des courses dans la séance</h3><div class="seg" role="group" aria-label="Ordre">${[["long", "Du plus long au plus court"], ["court", "Du plus court au plus long"], ["choix", "Au choix de l'élève"]].map(([k, t]) => `<button data-act="setv" data-k="ordre" data-v="${k}" aria-pressed="${s.ordre === k}">${t}</button>`).join("")}</div>
-     <p class="note" style="margin-top:8px">${s.ordre === "choix" ? "Chaque élève choisit l'ordre de ses courses dans l'onglet Séance : la première durée touchée est sa première course (bouton ⇄ pour inverser)." : "Chaque élève court ses durées dans cet ordre : " + orderD(s).map(d => d + " min").join(" → ") + "."}</p></div>
-    <div class="box"><h3>Organisation des vagues</h3><div class="seg" role="group" aria-label="Vagues">${[["groupe", "Par groupe (A puis B)"], ["duree", "Par durée"]].map(([k, t]) => `<button data-act="setv" data-k="vag" data-v="${k}" aria-pressed="${(s.vag || "groupe") === k}">${t}</button>`).join("")}</div>
-     <p class="note" style="margin-top:8px">${s.vag !== "duree" ? "Par groupe : les binômes sont séparés en deux groupes ; le groupe A court (durées mêlées, départ commun) pendant que B observe, puis on inverse. C'est l'organisation la plus courte." : "Par durée : une vague par durée (deux si des binômes ont choisi la même). Plus simple à chronométrer, mais plus long."} Un élève et son binôme ne courent jamais ensemble.</p></div></div>`;
+   <div class="box"><h3>Organisation de la séance</h3>
+    ${frow("Courses par élève et par séance", segK("nC", [1, 2, 3].filter(n => n <= s.co.length), n => n + " course" + (n > 1 ? "s" : "")), s.nC < s.co.length ? `Chaque élève choisit ${s.nC} durée${s.nC > 1 ? "s" : ""} sur ${s.co.length} dans l'onglet Séance ; l'outil organise l'ordre de passage.` : "Chaque élève court toutes les durées.")}
+    ${frow("Ordre des courses", segK("ordre", ["long", "court", "choix"], k => ({ long: "Du plus long au plus court", court: "Du plus court au plus long", choix: "Au choix de l'élève" })[k]), s.ordre === "choix" ? "Chaque élève choisit l'ordre de ses courses dans l'onglet Séance : la première durée touchée est sa première course (bouton ⇄ pour inverser)." : "Chaque élève court ses durées dans cet ordre : " + orderD(s).map(d => d + " min").join(" → ") + ".")}
+    ${frow("Organisation des vagues", segK("vag", ["groupe", "duree"], k => k === "groupe" ? "Par groupe (A puis B)" : "Par durée"), (s.vag !== "duree" ? "Les binômes sont séparés en deux groupes ; le groupe A court (durées mêlées, départ commun) pendant que B observe, puis on inverse. C'est l'organisation la plus courte." : "Une vague par durée (deux si des binômes ont choisi la même). Plus simple à chronométrer, mais plus long.") + " Un élève et son binôme ne courent jamais ensemble.")}
+   </div>`;
 }
 const orderD = s => durs(s).slice().sort((a, b) => s.ordre === "court" ? a - b : b - a);
+/* une ligne de réglage : titre à gauche, choix et explication à droite (tout est aligné, sans vide) */
+const frow = (t, ctl, note) => `<div class="frow"><b class="ft">${t}</b><div class="fv">${ctl}${note ? `<p class="note">${note}</p>` : ""}</div></div>`;
+const segK = (k, vals, f) => `<div class="seg wide" role="group">${vals.map(v => `<button data-act="setv" data-k="${k}" data-v="${v}" aria-pressed="${ST()[k] === v || (k === "vag" && v === "groupe" && !ST()[k])}">${f ? f(v) : v}</button>`).join("")}</div>`;
+const numIn = (k, val, min, max, step, unit) => `<label class="numin"><input class="inp" type="number" min="${min}" max="${max}" step="${step || 1}" data-k="${k}" value="${val}"><span>${unit}</span></label>`;
 function stContrat() {
-  const s = ST(), sp = spd(defV(), 100);
-  const seg = (k, vals, f) => `<div class="seg" role="group">${vals.map(v => `<button data-act="setv" data-k="${k}" data-v="${v}" aria-pressed="${s[k] === v}">${f ? f(v) : v}</button>`).join("")}</div>`;
-  return `<div class="grid2">
-   <div class="box"><h3>La piste</h3>
-    <label class="f">Longueur d'un tour (m)<input class="inp" type="number" min="50" max="800" step="10" data-k="lap" value="${s.lap}" style="max-width:160px"></label>
-    <p class="fl" style="margin:12px 0 6px;font-weight:600;font-size:14.5px">Distance entre deux repères (plots)</p>${seg("rep", [10, 20, 25, 50, 100], v => v + " m")}
-    <p class="note" style="margin-top:8px">${s.lap % s.rep ? "⚠️ Le tour n'est pas un multiple de l'écart entre repères." : nf(s.lap / s.rep) + " repères par tour."} À ${nf(defV(), 1)} km/h, un repère toutes les ${nf(s.rep / sp, 1)} s.</p></div>
+  const s = ST(), sp = spd(defV(), 100), tp = nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0);
+  return `<div class="box"><h3>La piste</h3>
+    ${frow("Longueur d'un tour", numIn("lap", s.lap, 50, 800, 10, "m"), `L'espace entre les plots se règle tout en haut. À ${nf(defV(), 1)} km/h, un plot toutes les ${nf(s.rep / sp, 1)} s.`)}
+   </div>
    <div class="box"><h3>Le contrat</h3>
-    <p style="margin:0 0 6px;font-weight:600;font-size:14.5px">Tolérance autour de la distance visée</p>${seg("tol", [25, 50, 75, 100], v => "± " + v + " m")}
-    <p style="margin:12px 0 6px;font-weight:600;font-size:14.5px">Faire plus que le contrat</p>${seg("over", [true, false], v => v ? "Autorisé" : "Non autorisé")}
-    <p class="note" style="margin-top:8px">${s.over ? `Autorisé : le contrat est tenu dès que l'élève atteint la distance visée moins ${s.tol} m. La distance supplémentaire sert à relever le projet à la séance suivante.` : `Non autorisé : le contrat n'est tenu qu'à ± ${s.tol} m de la distance visée. Dépasser compte comme un contrat manqué : l'élève apprend à se réguler.`}</p></div>
+    ${frow("Tolérance", segK("tol", [25, 50, 75, 100], v => "± " + v + " m"), `Soit ${tp} plot${s.tol / s.rep > 1 ? "s" : ""} autour du nombre de plots visé.`)}
+    ${frow("Faire plus que le contrat", segK("over", [true, false], v => v ? "Autorisé" : "Non autorisé"), s.over ? `Le contrat est tenu dès que l'élève atteint le nombre de plots visé moins ${tp}. Les plots en plus servent à relever le projet à la séance suivante.` : `Le contrat n'est tenu qu'à ± ${tp} plot${s.tol / s.rep > 1 ? "s" : ""} du nombre visé. Dépasser compte comme un contrat manqué : l'élève apprend à se réguler.`)}
+   </div>
    <div class="box"><h3>Les pointages</h3>
-    <p style="margin:0 0 6px;font-weight:600;font-size:14.5px">L'enseignant siffle, l'observateur compte les plots franchis</p>${seg("pt", [30, 60], v => v === 60 ? "Toutes les minutes" : "Toutes les 30 s")}
-    <p class="note" style="margin-top:8px">Un pointage est « dans le rythme » quand le nombre de plots franchis est celui prévu, à un plot près.</p>
-    <p style="margin:12px 0 6px;font-weight:600;font-size:14.5px">Mode téléphone : marge « dans le rythme »</p>${seg("mrg", [3, 5, 8, 10], v => "± " + v + " s")}</div>
-  </div>`;
+    ${frow("Coup de sifflet", segK("pt", [60, 30], v => v === 60 ? "Toutes les minutes" : "Toutes les 30 s"), "À chaque coup de sifflet, l'observateur compte les plots franchis. Le pointage est « dans le rythme » quand ce nombre est celui prévu, à un plot près.")}
+    ${frow("Téléphone : marge « dans le rythme »", segK("mrg", [3, 5, 8, 10], v => "± " + v + " s"), "Écart toléré, à chaque plot, entre le temps de passage et le temps prévu.")}
+   </div>`;
 }
 function stOptions() {
   const s = ST();
-  const seg = (k, vals, f) => `<div class="seg" role="group">${vals.map(v => `<button data-act="setv" data-k="${k}" data-v="${v}" aria-pressed="${s[k] === v}">${f ? f(v) : v}</button>`).join("")}</div>`;
-  return `<div class="grid2">
-   <div class="box"><h3>Gamification</h3>${seg("game", [true, false], v => v ? "Personnages activés" : "Sans personnages")}
-    <p class="note" style="margin-top:8px">Chaque élève a un personnage qui évolue sur cinq niveaux (un élève peut s'en passer : étape Classe). Il gagne un jeton par contrat tenu, un jeton quand 80 % de ses pointages sont dans le rythme, et un jeton quand il progresse sur une même durée. Rien n'est lié au jeu du refuge.</p>
-    ${s.game ? `<div class="row" style="margin-top:6px">${LEVELS.map(l => `<span class="chip">${l.n}. ${l.t} · ${l.min} jeton${l.min > 1 ? "s" : ""}</span>`).join("")}</div>` : ""}</div>
+  return `<div class="box"><h3>Personnages</h3>
+    ${frow("Personnages qui évoluent", segK("game", [true, false], v => v ? "Activés" : "Sans personnages"), "Cinq niveaux ; un jeton par contrat tenu, un jeton quand 80 % des pointages sont dans le rythme, un jeton quand l'élève progresse sur une même durée. Un élève peut s'en passer (étape Classe). Rien n'est lié au jeu du refuge.")}
+    ${s.game ? frow("Les niveaux", `<div class="row">${LEVELS.map(l => `<span class="chip">${l.n}. ${l.t} · ${l.min} ★</span>`).join("")}</div>`, "") : ""}
+   </div>
    <div class="box"><h3>Pouls et sensations</h3>
-    <p style="margin:0 0 6px;font-weight:600;font-size:14.5px">Intensité de l'effort calculée avec</p>${seg("fcm", ["res", "max"], v => v === "res" ? "la FC de réserve (Karvonen)" : "la FC maximale")}
-    <p class="note" style="margin-top:6px">${s.fcm === "max" ? "Pouls ÷ FC max. Effort très élevé à partir de 92 %." : "(pouls − FC de repos) ÷ (FC max − FC de repos). Tient compte de la condition physique de chaque élève : effort très élevé à partir de 88 % de la FC de réserve, modéré en dessous de 75 %."}</p>
-    <div class="row" style="margin-top:8px;align-items:flex-start"><label class="f" style="flex:1 1 150px">Âge des élèves<input class="inp" type="number" min="8" max="70" data-k="age" value="${s.age}"><small>FC max ≈ 220 − âge = ${fcMax(s)} bpm</small></label>${s.fcm === "max" ? "" : `<label class="f" style="flex:1 1 150px">FC de repos par défaut<input class="inp" type="number" min="40" max="110" data-k="fcr0" value="${s.fcr0 || 70}"><small>si celle de l'élève n'est pas saisie (colonne « FC repos »)</small></label>`}</div>
-    <p style="margin:12px 0 6px;font-weight:600;font-size:14.5px">Pouls compté pendant</p>${seg("fcs", [10, 15, 30], v => v + " s")}
-    <p class="note" style="margin-top:8px">Le triangle de Rossi note trois sensations de 1 à 5 : le souffle, les muscles, le mental.</p></div>
-   <div class="box"><h3>Fiches d'observation</h3><p style="margin:0 0 6px;font-weight:600;font-size:14.5px">Fiches par page A4</p>${seg("fpp", [2, 4, 6])}
-    <label class="f" style="margin-top:12px">VMA par défaut (élève sans VMA connue)<input class="inp" type="number" min="6" max="22" step="0.5" data-k="vDef" value="${s.vDef || 11}" style="max-width:120px"></label></div>
-  </div>`;
+    ${frow("Intensité de l'effort", segK("fcm", ["res", "max"], v => v === "res" ? "FC de réserve (Karvonen)" : "FC maximale"), s.fcm === "max" ? "Pouls ÷ FC max. Effort très élevé à partir de 92 %." : "(pouls − FC de repos) ÷ (FC max − FC de repos) : tient compte de la condition physique de chaque élève. Effort très élevé à partir de 88 %, modéré en dessous de 75 %.")}
+    ${frow("Âge des élèves", numIn("age", s.age, 8, 70, 1, "ans"), `FC max ≈ 220 − âge = ${fcMax(s)} bpm.`)}
+    ${s.fcm === "max" ? "" : frow("FC de repos par défaut", numIn("fcr0", s.fcr0 || 70, 40, 110, 1, "bpm"), "Utilisée quand celle de l'élève n'est pas saisie.")}
+    ${frow("Pouls compté pendant", segK("fcs", [10, 15, 30], v => v + " s"), "Le triangle de Rossi note trois sensations de 1 à 5 : le souffle, les muscles, le mental.")}
+   </div>
+   <div class="box"><h3>Fiches et valeurs par défaut</h3>
+    ${frow("Fiches d'observation par page A4", segK("fpp", [2, 4, 6]), "")}
+    ${frow("VMA par défaut", numIn("vDef", s.vDef || 11, 6, 22, 0.5, "km/h"), "Pour un élève dont la VMA n'est pas encore connue.")}
+   </div>`;
 }
 
 /* ---------- import ---------- */
