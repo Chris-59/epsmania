@@ -1,0 +1,32 @@
+{
+  "id": "/appli/allure-juste.html",
+  "name": "Allure juste",
+  "short_name": "Allure juste",
+  "description": "Outil de l'enseignant d'EPS : course de durée, contrats d'allure, repères, mode téléphone, triangle de Rossi et suivi de la séquence.",
+  "lang": "fr",
+  "start_url": "/appli/allure-juste.html",
+  "scope": "/appli/allure-juste.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {
+      "src": "icones/aj-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/aj-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/aj-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
