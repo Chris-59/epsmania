@@ -414,14 +414,14 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 .ec-niv .a1{background:var(--n1)}.ec-niv .a2{background:var(--n2);color:var(--or-ink)}.ec-niv .a3{background:var(--n3)}
 .ec-duo{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;font-weight:700}
 .ec-duo b{font-family:var(--display);color:var(--bleu-t)}
-.ec-tab{display:grid;gap:1.6rem;align-items:start}
-.ec-tbl{display:grid;font-size:var(--fs);gap:calc(var(--fs) * .16)}
-.ec-tbl>div{display:flex;align-items:center;justify-content:center;min-width:0}
-.ec-tbl .h{font:800 calc(var(--fs) * .8) var(--display);color:var(--gris);padding-bottom:.2em}
-.ec-tbl .n{justify-content:flex-start;font-weight:700;padding-right:.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:calc(var(--fs) * 1.9)}
-.ec-tbl .c{height:calc(var(--fs) * 1.7);border-radius:calc(var(--fs) * .4);font-weight:800;font-size:.85em;color:#fff;background:var(--n0-bg)}
+.ec-tab{display:flex;gap:2.4rem;justify-content:center;align-items:flex-start}
+.ec-tbl{display:grid;column-gap:4px;row-gap:var(--gy);font-size:var(--fs);align-items:center}
+.ec-tbl>div{min-width:0}
+.ec-tbl .h{text-align:center;font:800 calc(var(--cs) * .42) var(--display);color:var(--gris)}
+.ec-tbl .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:var(--cs)}
+.ec-tbl .c{width:var(--cs);height:var(--cs);border-radius:calc(var(--cs) * .28);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--cs) * .56);color:#fff;background:var(--n0-bg)}
 .ec-tbl .c.l1{background:var(--n1)}.ec-tbl .c.l2{background:var(--n2);color:var(--or-ink)}.ec-tbl .c.l3{background:var(--n3)}.ec-tbl .c.lx{background:var(--bleu)}.ec-tbl .c.ls{background:var(--gris)}
-.ec-tbl .t{font:800 1em var(--display);color:var(--bleu-t)}
+.ec-tbl .t{font:800 1.05em var(--display);color:var(--bleu-t);text-align:center}
 .ec-leg{display:flex;gap:1rem;flex-wrap:wrap;margin:0 0 .8rem;font-weight:700;font-size:.95rem;color:var(--gris);align-items:center}
 .ec-leg i{display:inline-block;width:1.1em;height:1.1em;border-radius:.3em;vertical-align:-.15em;margin-right:.35em}
 @media(max-width:600px){#ec-win,#ec-fs{display:none!important}.ec-ctrl button{padding:.35rem .6rem;min-height:34px;font-size:.82rem}.ec-title{min-width:0}}
@@ -503,7 +503,7 @@ body.tablette .brand{pointer-events:none}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 12 décembre 2026, 13 h 28 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 12 décembre 2026, 13 h 27 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -2339,16 +2339,22 @@ function renderEcran() {
   body.innerHTML = `<div class="ec-rank${wide ? " side" : ""}" style="--fs:${fs}px;--pw:${Math.max(4, ...data.map(d => (fmtN(d.pts) + (br ? "" : " " + U)).length))}"><div class="ec-list" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${list}</div>${wide ? side : ""}</div>`;
 }
 function ecTable(body, data) {
-  const br = BRUT(), nd = state.nbDefis;
+  const br = BRUT(), nd = state.nbDefis, small = body.clientWidth < 700;
   const list = data.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
-  const blocks = list.length > 18 && body.clientWidth >= 1100 ? 2 : 1;
+  const blocks = list.length > 16 && body.clientWidth >= 1100 ? 2 : 1;
   const per = Math.ceil(list.length / blocks);
-  const fs = body.clientWidth < 700 ? Math.round(13 * ECR.zoom) : ecFs(per + 1, 1, 2.15);
-  const w = Math.max(1, Math.floor((body.clientWidth - 40) / blocks));
-  const cw = Math.max(1.6, Math.min(3.4, (w - fs * 12) / fs / nd)); // largeur d'une case, en « fs »
   const leg = br ? "" : state.niveaux.slice(0, NB()).map((v, i) => `<span><i style="background:var(--n${i + 1})"></i>${esc(v.nom)}</span>`).join("");
+  const availH = Math.max(240, body.clientHeight - 24 - (leg ? 40 : 0));
+  const w = (body.clientWidth - 40 - (blocks - 1) * 38) / blocks;
+  const rh = availH / (per + 1.2);                         // hauteur d'une ligne
+  const fs0 = small ? 13 : Math.max(12, Math.min(28, rh * .42)) * ECR.zoom;
+  const maxLen = Math.max(...list.map(d => d.nom.length), 4);
+  const nameW = Math.min(w * .3, maxLen * fs0 * .58 + 10), ptsW = fs0 * 2.6;
+  const cs = Math.max(13, Math.min(small ? 30 : rh * .92 * ECR.zoom, (w - nameW - ptsW - (nd + 1) * 4) / nd));
+  const fs = Math.min(fs0, Math.max(12, cs * .72));
+  const gy = Math.max(4, Math.min(cs * .45, (availH - (per + 1) * cs) / (per + 1)));
   const blk = chunk => {
-    let h = `<div class="ec-tbl" style="grid-template-columns:minmax(6em,10em) repeat(${nd},minmax(0,${cw}em)) minmax(3em,auto)"><div class="h" style="justify-content:flex-start">Élève</div>`;
+    let h = `<div class="ec-tbl" style="--cs:${cs.toFixed(1)}px;--fs:${fs.toFixed(1)}px;--gy:${gy.toFixed(1)}px;grid-template-columns:${nameW.toFixed(0)}px repeat(${nd},${cs.toFixed(1)}px) ${ptsW.toFixed(0)}px"><div class="h" style="text-align:left">Élève</div>`;
     for (let d = 0; d < nd; d++) h += `<div class="h">${d + 1}</div>`;
     h += `<div class="h">${scoreHead()}</div>`;
     chunk.forEach(d => {
@@ -2356,7 +2362,7 @@ function ecTable(body, data) {
       d.sc.forEach((v, k) => {
         let cl = "", tx = "";
         if (v) { if (br) { const r = rawOf(d.nom, k), lv = lvlRaw(r); cl = lv ? "l" + lv : state.seuilsOn ? "ls" : "lx"; tx = fmtN(r); } else { cl = "l" + v; tx = LABELS[v]; } }
-        h += `<div class="c ${cl}">${tx}</div>`;
+        h += `<div class="c ${cl}"${br && tx.length > 2 ? ' style="font-size:' + (cs * .4).toFixed(1) + 'px"' : ""}>${tx}</div>`;
       });
       h += `<div class="t">${fmtN(d.pts)}</div>`;
     });
@@ -2364,7 +2370,7 @@ function ecTable(body, data) {
   };
   let out = "";
   for (let b = 0; b < blocks; b++) out += blk(list.slice(b * per, (b + 1) * per));
-  body.innerHTML = (leg ? `<div class="ec-leg">${leg}<span style="font-weight:600">Cases grises : défi pas encore réalisé</span></div>` : "") + `<div class="ec-tab" style="--fs:${fs}px;grid-template-columns:repeat(${blocks},minmax(0,1fr))">${out}</div>`;
+  body.innerHTML = (leg ? `<div class="ec-leg">${leg}<span style="font-weight:600">Cases grises : défi pas encore réalisé</span></div>` : "") + `<div class="ec-tab">${out}</div>`;
 }
 function ecranRefresh() { if (ECR.open) renderEcran(); }
 function openEcran(mode) {
