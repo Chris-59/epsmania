@@ -189,9 +189,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .wave h3{display:flex;align-items:center;gap:8px}
 .wave h3 .wn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--go);color:#2B1F00;font-size:16px}
 .wave ul{list-style:none;margin:8px 0 0;padding:0}
-.wave li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln);font-size:14.5px}.wave li .wl{display:flex;flex-direction:column;line-height:1.25}.wave li .wl span{font-size:13px;color:var(--mu)}
+.wave li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln);font-size:14.5px}.wave li .wl{display:contents;line-height:1.25}.wave li .wl>b{grid-column:1;grid-row:1}.wave li .wl>span{grid-column:1/-1;grid-row:2;font-size:13px;color:var(--mu)}.wave li i{grid-column:2;grid-row:1}
 .wave li:last-child{border-bottom:0}
-.wave li i{font-style:normal;color:var(--mu);font-size:13px;text-align:right}
+.wave li i{font-style:normal;color:var(--mu);font-size:13px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .qrw{background:#fff;border-radius:12px;padding:8px;display:inline-block;max-width:260px}
 .qrw svg{display:block;width:100%;height:auto}
 
@@ -338,7 +338,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 12 h 06 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 12 h 28 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -548,8 +548,9 @@ function propose(el, se) {
     lines.push(m);
   });
   let nv = vals.length ? clamp(r05(avg(vals)), 6, 22) : null;
-  if (nv != null && Math.abs(nv - vOf(el)) < 0.25) nv = null;
-  return { lines, nv };
+  const same = nv != null && Math.abs(nv - vOf(el)) < 0.25;
+  if (same) nv = null;
+  return { lines, nv, same };
 }
 
 /* ================= EN-TÊTE, NAVIGATION ================= */
@@ -679,7 +680,7 @@ function stCourses() {
    <p class="sm">Par défaut, la forme de pratique propose trois durées : 3 minutes à 120 % de VMA, 6 minutes à 100 % et 9 minutes à 85 %. Chaque élève en choisit ${s.nC === 1 ? "une" : s.nC === 2 ? "deux" : "trois"} par séance.</p>
    <div class="cog" style="margin-top:10px">${s.co.map((x, k) => `<div class="cocard"><div class="row" style="justify-content:space-between"><span class="big">${x.d} min</span>${s.co.length > 1 ? `<button class="btn sm ghost danger" data-act="delco" data-k="${k}">Retirer</button>` : ""}</div>
      <div class="row"><label class="f" style="flex:1">Durée (min)<input class="inp" type="number" min="1" max="30" data-co="d" data-k="${k}" value="${x.d}"></label><label class="f" style="flex:1">% de VMA<input class="inp" type="number" min="50" max="140" step="1" data-co="pc" data-k="${k}" value="${x.pc}"></label></div>
-     <p class="note" style="margin:8px 0 0">Avec une VMA de ${nf(defV(), 1)} km/h : ${plTxt(projet(defV(), x.d, x.pc, s), s)} (${nf(projet(defV(), x.d, x.pc, s))} m).</p></div>`).join("")}
+     <p class="note" style="margin:8px 0 0">Avec une VMA de ${nf(defV(), 1)} km/h : ${plTxt(projet(defV(), x.d, x.pc, s), s)} <span style="white-space:nowrap">(${nf(projet(defV(), x.d, x.pc, s))} m)</span>.</p></div>`).join("")}
      ${s.co.length < 4 ? `<button class="cocard" data-act="addco" style="border-style:dashed;font-weight:700;color:var(--mu);min-height:150px">➕ Ajouter une durée</button>` : ""}</div></div>
    <div class="box"><h3>Organisation de la séance</h3>
     ${frow("Courses par élève et par séance", segK("nC", [1, 2, 3].filter(n => n <= s.co.length), n => n + " course" + (n > 1 ? "s" : "")), s.nC < s.co.length ? `Chaque élève choisit ${s.nC} durée${s.nC > 1 ? "s" : ""} sur ${s.co.length} dans l'onglet Séance ; l'outil organise l'ordre de passage.` : "Chaque élève court toutes les durées.")}
@@ -707,7 +708,7 @@ function stOptions() {
   const s = ST();
   return `<div class="box"><h3>Personnages</h3>
     ${frow("Personnages qui évoluent", segK("game", [true, false], v => v ? "Activés" : "Sans personnages"), "Cinq niveaux ; un jeton par contrat tenu, un jeton quand 80 % des pointages sont dans le rythme, un jeton quand l'élève progresse sur une même durée. Un élève peut s'en passer (étape Classe). Rien n'est lié au jeu du refuge.")}
-    ${s.game ? frow("Les niveaux", `<div class="row">${LEVELS.map(l => `<span class="chip">${l.n}. ${l.t} · ${l.min} ★</span>`).join("")}</div>`, "") : ""}
+    ${s.game ? frow("Les niveaux", `<div class="row" style="min-height:42px;align-items:center">${LEVELS.map(l => `<span class="chip">${l.n}. ${l.t} · ${l.min} ★</span>`).join("")}</div>`, "") : ""}
    </div>
    <div class="box"><h3>Pouls et sensations</h3>
     ${frow("Intensité de l'effort", segK("fcm", ["res", "max"], v => v === "res" ? "FC de réserve (Karvonen)" : "FC maximale"), s.fcm === "max" ? "Pouls ÷ FC max. Effort très élevé à partir de 92 %." : "(pouls − FC de repos) ÷ (FC max − FC de repos) : tient compte de la condition physique de chaque élève. Effort très élevé à partir de 88 %, modéré en dessous de 75 %.")}
@@ -895,7 +896,7 @@ function rSeance() {
    <p class="note">${s.vag !== "duree" ? `Le groupe A court pendant que le groupe B observe, puis on inverse ; chaque élève fait d'abord ${s.ordre === "choix" ? "la course qu'il a choisie en premier" : "sa course la plus " + (s.ordre === "court" ? "courte" : "longue")}. Dans une même vague, tout le monde part ensemble et chacun s'arrête à sa durée.` : `Une durée par vague, dans l'ordre ${orderD(s).map(d => d + " min").join(" → ")}${s.ordre === "choix" ? " (l'ordre choisi par les élèves ne s'applique qu'en organisation par groupe)" : ""} ; si deux binômes ont choisi la même durée, ils courent dans deux vagues différentes.`}</p>
    <div class="row" style="margin:0 0 10px"><span class="sm" style="font-weight:600">Vagues :</span><div class="seg" role="group">${[["groupe", "Par groupe (A puis B)"], ["duree", "Par durée"]].map(([k, t]) => `<button data-act="setv" data-k="vag" data-v="${k}" aria-pressed="${(s.vag || "groupe") === k}">${t}</button>`).join("")}</div></div>
    <div class="waves" style="--wc:${W.length === 4 ? 4 : Math.min(3, W.length || 1)}">${W.map((w, i) => `<div class="wave"><h3><span class="wn">${i + 1}</span>${s.vag !== "duree" ? `Groupe ${w.g} · ${w.ds.join(" et ")} min` : `${w.ds[0]} min à ${w.rows[0].pc} %${w.g ? " · vague " + w.g : ""}`}</h3><p class="note" style="margin:2px 0 0">${plur(w.rows.length, "coureur")}${s.vag !== "duree" ? ` · ${w.slot ? "2e" : "1re"} course${w.ds.length > 1 ? " · départ commun, chacun s'arrête à sa durée" : ""}` : ""}${s.vag !== "duree" ? ` · le groupe ${w.g === "A" ? "B" : "A"} observe` : ""}</p>
-    <ul>${w.rows.map(r => `<li><span class="wl"><b>${esc(r.e.n)}</b><span>${s.vag !== "duree" ? r.d + " min · " : ""}<b style="color:var(--ink)">${plTxt(r.pj, s)}</b> (${nf(r.pj)} m)</span></span><i>${r.o ? "obs. " + esc(r.o.n) : "sans observateur"}</i></li>`).join("")}</ul></div>`).join("") || `<div class="empty">Aucune course choisie.</div>`}</div></div></div>
+    <ul>${w.rows.map(r => `<li><span class="wl"><b>${esc(r.e.n)}</b><span>${s.vag !== "duree" ? r.d + " min · " : ""}<b style="color:var(--ink)">${plTxt(r.pj, s)}</b> <span style="white-space:nowrap">(${nf(r.pj)} m)</span></span></span><i>${r.o ? "obs. " + esc(r.o.n) : "sans observateur"}</i></li>`).join("")}</ul></div>`).join("") || `<div class="empty">Aucune course choisie.</div>`}</div></div></div>
   <div class="grid2">
    <div class="box"><h3>🖨️ Fiches d'observation</h3><p class="sm">Une fiche par coureur et par course, en paysage, dans l'ordre du plan : le contrat, puis une bande de plots numérotés à cocher au passage et à entourer au coup de sifflet (le plot prévu à chaque minute est marqué), le pouls et le triangle de Rossi.</p>
     <div class="row" style="margin:8px 0"><span class="sm" style="font-weight:600">Fiches par page :</span><div class="seg" role="group">${[1, 2, 3].map(n => `<button data-act="setv" data-k="fpp" data-v="${n}" aria-pressed="${s.fpp === n}">${n}</button>`).join("")}</div></div>
@@ -1097,7 +1098,7 @@ function triSVG(series, aria) {
     s += `<polygon points="${P.map(p => p.join(",")).join(" ")}" fill="${se.col}" fill-opacity=".14" stroke="${se.col}" stroke-width="2.5" stroke-linejoin="round"/>`;
     P.forEach((p, i) => { const a = ["p", "c", "m"][i]; if (se.v[a]) s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${se.col}" stroke="var(--sf)" stroke-width="2"><title>${esc(se.name)} : ${nf(se.v[a], 1)}</title></circle>`; });
   });
-  const T = (t, x, y, a) => `<text x="${x}" y="${y}" font-size="13" font-weight="700" text-anchor="${a}" fill="var(--ink)">${t}</text>`;
+  const T = (t, x, y, a) => `<text x="${x}" y="${y}" font-size="15" font-weight="700" text-anchor="${a}" fill="var(--ink)">${t}</text>`;
   const [px, py] = pt("p", 5), [lx, ly] = pt("c", 5), [rx, ry] = pt("m", 5);
   s += T("Mental", px, py - 10, "middle") + T("Souffle", lx - 2, ly + 22, "start") + T("Muscles", rx + 2, ry + 22, "end") + "</svg>";
   const leg = series.filter(se => ["p", "c", "m"].some(a => se.v[a])).map(se => `<span class="chip"><i style="display:inline-block;width:14px;height:4px;border-radius:2px;background:${se.col}"></i>${esc(se.name)}</span>`).join(" ");
@@ -1105,17 +1106,17 @@ function triSVG(series, aria) {
 }
 function ecartSVG(runs, set) {
   if (!runs.length) return `<p class="note">Aucune course saisie.</p>`;
-  const c = C(), ses = c.se, W = innerWidth < 640 ? 400 : 640, H = innerWidth < 640 ? 250 : 230, L = 46, Rr = 14, T = 14, B = 34;
+  const c = C(), last = Math.max(...runs.map(o => o.si)), ses = c.se.slice(0, Math.max(2, last + 1)), W = innerWidth < 640 ? 400 : 560, H = innerWidth < 640 ? 260 : 330, L = 50, Rr = 16, T = 16, B = 36;
   const ys = runs.map(o => o.a.ec), m = Math.max(set.tol * 2, ...ys.map(Math.abs)) * 1.15;
   const X = i => L + (ses.length > 1 ? i / (ses.length - 1) : .5) * (W - L - Rr), Y = v => T + (1 - (v + m) / (2 * m)) * (H - T - B);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Écart au projet, séance après séance">`;
   s += `<rect x="${L}" y="${Y(set.tol)}" width="${W - L - Rr}" height="${Y(-set.tol) - Y(set.tol)}" fill="var(--go)" opacity=".18"/>`;
-  [-m / 1.15, -set.tol, 0, set.tol, m / 1.15].forEach(v => { const r = Math.round(v); s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)" ${v ? 'stroke-dasharray="3 4"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="var(--mu)">${r > 0 ? "+" : ""}${r}</text>`; });
-  ses.forEach((se, i) => { s += `<text x="${X(i)}" y="${H - 12}" font-size="11" text-anchor="middle" fill="var(--mu)">${esc(se.lab.replace(/^Séance /, "S"))}</text>`; });
+  [-m / 1.15, -set.tol, 0, set.tol, m / 1.15].forEach(v => { const r = Math.round(v); s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)" ${v ? 'stroke-dasharray="3 4"' : ""}/><text x="${L - 8}" y="${Y(v) + 5}" font-size="15" text-anchor="end" fill="var(--mu)">${r > 0 ? "+" : ""}${r}</text>`; });
+  ses.forEach((se, i) => { s += `<text x="${X(i)}" y="${H - 12}" font-size="15" text-anchor="middle" fill="var(--mu)">${esc(se.lab.replace(/^Séance /, "S"))}</text>`; });
   durs(set).forEach(d => {
     const L2 = runs.filter(o => o.d === d); if (!L2.length) return; const col = dCol(d);
-    if (L2.length > 1) s += `<polyline points="${L2.map(o => X(o.si) + "," + Y(o.a.ec)).join(" ")}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
-    L2.forEach(o => { s += `<circle cx="${X(o.si)}" cy="${Y(o.a.ec)}" r="5.5" fill="${o.a.ok ? col : "var(--sf)"}" stroke="${col}" stroke-width="2.5"><title>${d} min, ${esc(o.se.lab)} : ${sgn(o.a.ec)} m</title></circle>`; });
+    if (L2.length > 1) s += `<polyline points="${L2.map(o => X(o.si) + "," + Y(o.a.ec)).join(" ")}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+    L2.forEach(o => { s += `<circle cx="${X(o.si)}" cy="${Y(o.a.ec)}" r="6.5" fill="${o.a.ok ? col : "var(--sf)"}" stroke="${col}" stroke-width="2.5"><title>${d} min, ${esc(o.se.lab)} : ${sgn(o.a.ec)} m</title></circle>`; });
   });
   s += `</svg><div class="row" style="justify-content:center">${durs(set).filter(d => runs.some(o => o.d === d)).map(d => `<span class="chip"><i style="display:inline-block;width:14px;height:4px;border-radius:2px;background:${dCol(d)}"></i>${d} min</span>`).join("")}<span class="chip ok">bande : ± ${set.tol} m</span><span class="chip">point plein : contrat tenu</span></div>`;
   return s;
@@ -1149,7 +1150,7 @@ function rSuivi() {
     <div class="box"><div class="hd2"><div class="masc">${J ? `<img src="${mascImg(el, lv.n)}" alt="${esc(mascName(el, lv.n))}">` : ""}<div><b>${esc(el.n)}</b>${J ? `<span class="lvl">${esc(mascName(el, lv.n))} · niveau ${lv.n} : ${esc(lv.t)}</span><div class="bar" style="width:min(320px,60vw)"><i style="width:${nx ? Math.round((J.tot - lv.min) / (nx.min - lv.min) * 100) : 100}%"></i></div><span class="xs mut">${plur(J.tot, "jeton")}${nx ? ` · encore ${nx.min - J.tot} pour devenir ${esc(mascName(el, nx.n))}` : " · niveau maximal atteint"}</span>` : `<span class="mut">${plur(runs.length, "course")}</span>`}</div></div>
       <div class="row" style="align-items:flex-start"><label class="f" style="flex:0 0 140px">VMA actuelle (km/h)<input class="inp" id="svVma" inputmode="decimal" value="${el.vma ? nf(el.vma, 1) : ""}" placeholder="${nf(defV(), 1)}"></label>${s.fcm === "max" ? "" : `<label class="f" style="flex:0 0 120px">FC de repos<input class="inp" id="svFcr" inputmode="numeric" value="${el.fcr || ""}" placeholder="${s.fcr0 || 70}"></label>`}</div></div>
      <div class="kv"><div><b>${runs.length}</b><span>courses saisies</span></div><div><b>${runs.length ? okN + " / " + runs.length : "—"}</b><span>contrats tenus</span></div><div><b>${rp != null ? nf(rp * 100) + " %" : "—"}</b><span>pointages dans le rythme</span></div><div><b>${runs.length ? nf(avg(runs.map(o => Math.abs(o.a.ec)))) + " m" : "—"}</b><span>écart moyen au projet</span></div><div><b>${el.v0 && el.vma ? nf(el.v0, 1) + " → " + nf(el.vma, 1) : nf(vOf(el), 1)}</b><span>VMA ${el.v0 ? "de départ → actuelle" : "utilisée"} (km/h)</span></div></div>
-     ${P && P.lines.length ? `<div class="prop"><b>Propositions après ${esc(lastSe.lab)} (${dateFR(lastSe.date)})</b><ul>${P.lines.map(l => `<li>${l}</li>`).join("")}</ul>${P.nv != null ? `<div class="row"><button class="btn sm gold" data-act="applyv" data-v="${P.nv}">Appliquer : VMA ${nf(vOf(el), 1)} → ${nf(P.nv, 1)} km/h</button><span class="xs mut">Le nouveau projet servira dès la prochaine séance.</span></div>` : `<span class="xs mut">Pas de changement de VMA proposé.</span>`}</div>` : `<p class="note">Les propositions d'ajustement apparaissent dès qu'une course est saisie.</p>`}
+     ${P && P.lines.length ? `<div class="prop"><b>Propositions après ${esc(lastSe.lab)} (${dateFR(lastSe.date)})</b><ul>${P.lines.map(l => `<li>${l}</li>`).join("")}</ul>${P.nv != null ? `<div class="row"><button class="btn sm gold" data-act="applyv" data-v="${P.nv}">Appliquer : VMA ${nf(vOf(el), 1)} → ${nf(P.nv, 1)} km/h</button><span class="xs mut">Le nouveau projet servira dès la prochaine séance.</span></div>` : `<span class="xs mut">${P.same ? "La VMA actuelle (" + nf(vOf(el), 1) + " km/h) correspond déjà à ces résultats : rien à changer." : "Pas de changement de VMA proposé."}</span>`}</div>` : `<p class="note">Les propositions d'ajustement apparaissent dès qu'une course est saisie.</p>`}
     </div>
     <div class="grid2"><div class="box chart"><h3>Écart au projet</h3>${ecartSVG(runs, s)}</div><div class="box"><h3>Triangle de Rossi</h3><p class="note" style="margin:0 0 4px">Dernières sensations notées pour chaque durée (1 = facile, 5 = maximal).</p>${triSVG(Object.values(latest).map(o => ({ name: o.d + " min · " + o.se.lab, col: dCol(o.d), v: { c: o.R.c, m: o.R.m, p: o.R.p } })), "Triangle de Rossi")}</div></div>
     ${lastRh ? `<div class="box chart"><h3>Profil d'allure : ${lastRh.d} min, ${esc(lastRh.se.lab)}</h3><p class="note" style="margin:0 0 4px">Avance (rouille) ou retard (bleu) sur la distance prévue à chaque pointage ; la bande dorée correspond à un plot près. ${(t => t.charAt(0).toUpperCase() + t.slice(1))(rhTxt(lastRh.a.rh.p))} : ${lastRh.a.rh.inr}/${lastRh.a.rh.n}${Math.abs(lastRh.a.rh.trend) > 8 ? (lastRh.a.rh.trend < 0 ? " · départ trop rapide" : " · fin plus rapide que le début") : ""}.</p>${profilSVG(lastRh, s)}</div>` : ""}
@@ -1178,15 +1179,16 @@ function rBilan() {
 }
 function sesSVG(bySe) {
   if (!bySe.some(x => x.n)) return `<p class="note">Aucune course saisie.</p>`;
+  bySe = bySe.filter(x => x.n);
   const W = innerWidth < 640 ? 400 : 640, H = 230, L = 40, Rr = 10, T = 14, B = 34, n = bySe.length, gw = (W - L - Rr) / n, bw = Math.min(28, gw * .32);
   const Y = v => T + (1 - v) * (H - T - B);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Contrats tenus et pointages dans le rythme par séance">`;
-  [0, .5, 1].forEach(v => s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)" ${v && v < 1 ? 'stroke-dasharray="3 4"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="var(--mu)">${v * 100} %</text>`);
+  [0, .5, 1].forEach(v => s += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)" ${v && v < 1 ? 'stroke-dasharray="3 4"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" font-size="13" text-anchor="end" fill="var(--mu)">${v * 100} %</text>`);
   bySe.forEach((x, i) => {
     const cx = L + gw * (i + .5);
     if (x.ok != null) s += `<rect x="${cx - bw - 2}" y="${Y(x.ok)}" width="${bw}" height="${Y(0) - Y(x.ok)}" rx="3" fill="var(--go)"><title>${esc(x.se.lab)} : ${nf(x.ok * 100)} % de contrats tenus</title></rect>`;
     if (x.rh != null) s += `<rect x="${cx + 2}" y="${Y(x.rh)}" width="${bw}" height="${Y(0) - Y(x.rh)}" rx="3" fill="var(--bl)"><title>${esc(x.se.lab)} : ${nf(x.rh * 100)} % de pointages dans le rythme</title></rect>`;
-    s += `<text x="${cx}" y="${H - 12}" font-size="11" text-anchor="middle" fill="var(--mu)">${esc(x.se.lab.replace(/^Séance /, "S"))}</text>`;
+    s += `<text x="${cx}" y="${H - 12}" font-size="13" text-anchor="middle" fill="var(--mu)">${esc(x.se.lab.replace(/^Séance /, "S"))}</text>`;
   });
   return s + `</svg><div class="row" style="justify-content:center"><span class="chip"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--go)"></i>contrats tenus</span><span class="chip"><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--bl)"></i>pointages dans le rythme</span></div>`;
 }
@@ -1308,7 +1310,7 @@ function rTel() {
      <label class="f">Pouls compté en ${s.fcs} s<input class="inp" id="tFc${i}" type="number" inputmode="numeric" min="5" max="120" value="${R.fcn || ""}" style="min-height:52px;font-size:22px"></label>
      ${["c", "m", "p"].map(k => `<div><p style="margin:0 0 4px;font-weight:700">${ROS[k]} <span class="xs mut">1 facile · 5 maximal</span></p><div class="big5">${[1, 2, 3, 4, 5].map(v => `<button data-act="t-ros" data-i="${i}" data-k="${k}" data-v="${v}" aria-pressed="${R[k] === v}">${v}</button>`).join("")}</div></div>`).join("")}
      <label class="f">Ce qui a aidé, ce qui a gêné<textarea class="inp" id="tX${i}" maxlength="120" style="min-height:64px">${esc(R.x || "")}</textarea></label></div>`; };
-    box.innerHTML = `<div class="tw">${bar}<h2>Fin de ${duo ? "s courses" : "la course"}</h2>${T.L.map((l, i) => blk(i)).join("")}
+    box.innerHTML = `<div class="tw">${bar}<h2>${duo ? "Fin des courses" : "Fin de la course"}</h2>${T.L.map((l, i) => blk(i)).join("")}
      <button class="btn pri" data-act="t-val" style="min-height:56px;font-size:18px">Valider et afficher le QR code</button></div>`; return;
   }
   if (T.step === "res") {
