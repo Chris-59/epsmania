@@ -150,10 +150,10 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .en:hover{border-color:var(--ln)}.en:focus{border-color:var(--go);background:var(--sf2);outline:none}
 .ex{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--mu);font-size:15px}
 .ex:hover{background:var(--rus);color:var(--ruk)}
-.ef{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:5px}
-.ef label{display:flex;align-items:center;gap:4px;background:var(--sf2);border-radius:10px;padding:4px 6px}
+.ef{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}
+.ef label{display:flex;flex-direction:column;align-items:stretch;gap:0;background:var(--sf2);border-radius:10px;padding:5px 9px;min-width:0}
 .ef span,.es span{font-size:12px;color:var(--mu);font-weight:600;white-space:nowrap}
-.ef input{width:100%;min-width:0;border:0;background:transparent;font:700 18px/1.2 var(--display);text-align:right;padding:4px 2px}
+.ef .vv{display:flex;align-items:baseline;gap:4px;min-width:0}.ef input{flex:0 1 auto;width:3.2em;min-width:0;border:0;background:transparent;font:700 20px/1.15 var(--display);padding:0}
 .ef input:focus{outline:none}.ef label:focus-within{box-shadow:0 0 0 2px var(--go)}
 .ef i{font-style:normal;font-size:11px;color:var(--mu)}
 .es{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:6px}
@@ -242,35 +242,32 @@ td.n,th.n{text-align:right;white-space:nowrap}
 /* impression des fiches */
 #print{display:none}
 @media print{
- @page{size:A4 portrait;margin:7mm}
  body{background:#fff!important;color:#000!important}
  body.printing>*:not(#print){display:none!important}
  body.printing #print{display:block}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-.fpage{width:196mm;height:281mm;display:grid;gap:4mm;page-break-after:always;break-after:page;overflow:hidden;font:9.5pt/1.25 Barlow,Arial,sans-serif;color:#000;background:#fff}
+.fpage{width:283mm;height:195mm;display:grid;grid-template-columns:1fr;gap:4mm;page-break-after:always;break-after:page;overflow:hidden;font:10pt/1.25 Barlow,Arial,sans-serif;color:#000;background:#fff}
 .fpage:last-child{page-break-after:auto;break-after:auto}
-.fpage.p2{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}
-.fpage.p4{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,1fr)}
-.fpage.p6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
-.fc{border:1.2pt solid #333;border-radius:3mm;padding:3mm 3.5mm;display:flex;flex-direction:column;gap:1.5mm;overflow:hidden}
-.fc h4{margin:0;font:700 13pt/1.1 "Barlow Condensed",Arial,sans-serif;display:flex;justify-content:space-between;align-items:baseline;gap:3mm;border-bottom:.8pt solid #999;padding-bottom:1.2mm}
-.fc h4 .du{white-space:nowrap;font-size:12pt}
-.fc .l{display:flex;justify-content:space-between;gap:1mm 3mm;flex-wrap:wrap}
+.fpage.p1{grid-template-rows:1fr}.fpage.p2{grid-template-rows:repeat(2,1fr)}.fpage.p3{grid-template-rows:repeat(3,1fr)}
+.fc{border:1.2pt solid #333;border-radius:3mm;padding:3mm 4mm;display:flex;flex-direction:column;gap:2mm;overflow:hidden}
+.fc .fh{display:flex;align-items:baseline;gap:2mm 7mm;flex-wrap:wrap;border-bottom:.8pt solid #999;padding-bottom:1.5mm}
+.fc .fh .nm{font:700 15pt/1.1 "Barlow Condensed",Arial,sans-serif}
+.fc .fh .ct{margin-left:auto;border:1pt solid #333;border-radius:2mm;padding:.6mm 2.5mm;background:#f4f1ea;font-size:11pt}.fc .fh .ct b{font-size:13pt}.fc .fh .ct small{font-size:8.5pt}
+.fc .fi{font-size:9pt}
 .fc .w{display:inline-block;border-bottom:.8pt solid #555;height:1em}
-.fc .ct{border:1pt solid #333;border-radius:2mm;padding:1.2mm 2mm;font-size:1.12em;background:#f4f1ea}.fc .ct b{font-size:1.25em}.fc .ct span{font-size:.82em}
-.fc .tbw{flex:1;display:flex;flex-direction:column;gap:1.5mm;min-height:0}
-.fc table{width:100%;flex:1;border-collapse:collapse;font-size:8.5pt;table-layout:fixed}
-.fc th,.fc td{border:.8pt solid #555;padding:.8mm .4mm;text-align:center;color:#000;white-space:nowrap;overflow:hidden}
-.fc th{background:#eee;font-weight:700}
-.fc td.lb,.fc th.lb{width:15mm;text-align:left;background:#f4f1ea;font-weight:700;padding-left:1mm}
-.fc tr.pv td{font-weight:700;font-size:1.05em}.fc tr.at td{height:45%}.fc tr.rt td{height:25%}
-.fc .ro{display:flex;gap:2.5mm;flex-wrap:wrap}
-.fc .ro span{white-space:nowrap}
-.fc .ro i{font-style:normal;display:inline-block;width:4.2mm;height:4.2mm;border:.8pt solid #555;border-radius:50%;text-align:center;line-height:4mm;font-size:7.5pt;margin-left:.5mm}
-.fc .ft{display:flex;flex-direction:column;gap:1.6mm}
-.fpage.p2 .fc{font-size:11pt}.fpage.p2 .fc table{font-size:10.5pt}.fpage.p2 .fc h4{font-size:16pt}
-.fpage.p6 .fc{font-size:8.5pt;gap:1mm;padding:2.5mm 3mm}.fpage.p6 .fc table{font-size:7.5pt}
+.strip{flex:1;display:grid;gap:1.2mm;align-content:stretch;min-height:0}
+.strip .pl{position:relative;border:.8pt solid #888;border-radius:1.5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:8mm;font-size:9pt;color:#000}
+.strip .pl b{font-weight:600}
+.strip .pl.z{background:#f1ede4}
+.strip .pl.m{border:2pt solid #000}
+.strip .pl.g{border:2.2pt solid #000;background:#e9d9a6}
+.strip .pl i{font-style:normal;font-size:7pt;font-weight:700;line-height:1;margin-top:.4mm}
+.fc .ff{display:flex;flex-wrap:wrap;gap:1.5mm 6mm;align-items:center;font-size:9.5pt}
+.fc .ro{display:flex;gap:3mm;flex-wrap:wrap}.fc .ro span{white-space:nowrap}
+.fc .ro i{font-style:normal;display:inline-block;width:4.4mm;height:4.4mm;border:.8pt solid #555;border-radius:50%;text-align:center;line-height:4.2mm;font-size:7.5pt;margin-left:.5mm}
+.fpage.p1 .strip .pl{font-size:11pt;min-height:12mm}.fpage.p1 .fc{font-size:11pt}
+.fpage.p3 .fc{padding:2.5mm 3.5mm;gap:1.4mm}.fpage.p3 .strip .pl{min-height:7mm;font-size:8.5pt}
 .ctab td b{color:var(--ru)}
 .cpage{font:10.5pt/1.3 Barlow,Arial,sans-serif;color:#000;background:#fff}
 .cpage h2{font:700 18pt/1.1 "Barlow Condensed",Arial,sans-serif;margin:0 0 2mm}.cpage p{margin:0 0 3mm;font-size:9.5pt}
@@ -329,7 +326,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 48 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 51 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -390,13 +387,13 @@ const LEVELS = [
   { n: 1, min: 0, t: "Coureur débutant" }, { n: 2, min: 3, t: "Coureur en rythme" }, { n: 3, min: 7, t: "Coureur régulier" },
   { n: 4, min: 12, t: "Coureur métronome" }, { n: 5, min: 18, t: "Maître de l'allure" }
 ];
-const defSet = () => ({ lap: 200, rep: 25, tol: 50, co: [{ d: 3, pc: 120 }, { d: 6, pc: 100 }, { d: 9, pc: 85 }], nC: 2, ordre: "long", vag: "groupe", pt: 60, over: true, mrg: 5, game: true, age: 15, fcs: 15, fpp: 4, fcm: "res", fcr0: 70 });
+const defSet = () => ({ lap: 200, rep: 25, tol: 50, co: [{ d: 3, pc: 120 }, { d: 6, pc: 100 }, { d: 9, pc: 85 }], nC: 2, ordre: "long", vag: "groupe", pt: 60, over: true, mrg: 5, game: true, age: 15, fcs: 15, fpp: 2, fcm: "res", fcr0: 70 });
 const blankClass = nom => ({ id: uid(), nom: nom || "Ma classe", set: defSet(), el: [], se: [] });
 let S = load();
 function load() {
   let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
   if (!s || !Array.isArray(s.classes)) s = { v: 1, cur: null, classes: [] };
-  s.classes.forEach(c => { c.set = Object.assign(defSet(), c.set || {}); c.el = c.el || []; c.se = c.se || []; });
+  s.classes.forEach(c => { c.set = Object.assign(defSet(), c.set || {}); if (c.set.fpp > 3) c.set.fpp = c.set.fpp >= 6 ? 3 : 2; c.el = c.el || []; c.se = c.se || []; });
   if (!s.classes.find(c => c.id === s.cur)) s.cur = s.classes[0] ? s.classes[0].id : null;
   return s;
 }
@@ -657,7 +654,7 @@ function stClasse() {
    <p class="note">La VMA (km/h) sert à calculer chaque contrat ; laissée vide, la valeur par défaut (${nf(defV(), 1)} km/h) s'applique. Le binôme observe l'élève pendant sa course.${ST().fcm === "max" ? "" : " La FC de repos (pouls au calme, sur une minute) sert au calcul de la FC de réserve."}</p>
    ${c.el.length ? `<div class="egrid">${c.el.map((el, k) => { const lv = hasM(el) ? levelOf(jetonsOf(el.id).tot) : null; return `<div class="ecard" data-id="${el.id}">
      <div class="eh">${lv ? `<img src="${mascImg(el, lv.n)}" alt="">` : `<span class="ini">${esc(el.n.split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase())}</span>`}<input class="en" data-f="n" value="${esc(el.n)}" maxlength="50" aria-label="Nom de l'élève"><button class="ex" data-act="delel" title="Retirer ${esc(el.n)}" aria-label="Retirer ${esc(el.n)}">✕</button></div>
-     <div class="ef"><label><span>VMA</span><input data-f="vma" inputmode="decimal" value="${el.vma ? nf(el.vma, 1) : ""}" placeholder="${nf(defV(), 1)}"><i>km/h</i></label>${ST().fcm === "max" ? "" : `<label><span>FC repos</span><input data-f="fcr" inputmode="numeric" value="${el.fcr || ""}" placeholder="${ST().fcr0 || 70}"><i>bpm</i></label>`}</div>
+     <div class="ef"><label><span>VMA</span><div class="vv"><input data-f="vma" inputmode="decimal" value="${el.vma ? nf(el.vma, 1) : ""}" placeholder="${nf(defV(), 1)}"><i>km/h</i></div></label>${ST().fcm === "max" ? "" : `<label><span>FC repos</span><div class="vv"><input data-f="fcr" inputmode="numeric" value="${el.fcr || ""}" placeholder="${ST().fcr0 || 70}"><i>bpm</i></div></label>`}</div>
      <label class="es"><span>Binôme</span><select data-f="bin" aria-label="Binôme de ${esc(el.n)}">${opts(el)}</select></label>
      ${ST().game ? `<label class="es"><span>Personnage</span><select data-f="fam" aria-label="Personnage de ${esc(el.n)}">${FAMK.map(k => `<option value="${k}"${el.fam !== "aucun" && famOf(el) === k ? " selected" : ""}>${FAMS[k].n[0]} (${FAMS[k].nom})</option>`).join("")}<option value="aucun"${el.fam === "aucun" ? " selected" : ""}>Sans personnage</option></select></label>` : ""}
     </div>`; }).join("")}</div>` : `<div class="empty">Aucun élève : importez une liste ou ajoutez-les un par un.</div>`}</div>`;
@@ -709,7 +706,7 @@ function stOptions() {
     ${frow("Pouls compté pendant", segK("fcs", [10, 15, 30], v => v + " s"), "Le triangle de Rossi note trois sensations de 1 à 5 : le souffle, les muscles, le mental.")}
    </div>
    <div class="box"><h3>Fiches et valeurs par défaut</h3>
-    ${frow("Fiches d'observation par page A4", segK("fpp", [2, 4, 6]), "")}
+    ${frow("Fiches d'observation par page A4", segK("fpp", [1, 2, 3], n => n + " par page"), "Pages en paysage : chaque fiche prend toute la largeur.")}
     ${frow("VMA par défaut", numIn("vDef", s.vDef || 11, 6, 22, 0.5, "km/h"), "Pour un élève dont la VMA n'est pas encore connue.")}
    </div>`;
 }
@@ -890,8 +887,8 @@ function rSeance() {
    <div class="waves" style="--wc:${W.length === 4 ? 4 : Math.min(3, W.length || 1)}">${W.map((w, i) => `<div class="wave"><h3><span class="wn">${i + 1}</span>${s.vag !== "duree" ? `Groupe ${w.g} · ${w.ds.join(" et ")} min` : `${w.ds[0]} min à ${w.rows[0].pc} %${w.g ? " · vague " + w.g : ""}`}</h3><p class="note" style="margin:2px 0 0">${plur(w.rows.length, "coureur")}${s.vag !== "duree" ? ` · ${w.slot ? "2e" : "1re"} course${w.ds.length > 1 ? " · départ commun, chacun s'arrête à sa durée" : ""}` : ""}${s.vag !== "duree" ? ` · le groupe ${w.g === "A" ? "B" : "A"} observe` : ""}</p>
     <ul>${w.rows.map(r => `<li><span class="wl"><b>${esc(r.e.n)}</b><span>${s.vag !== "duree" ? r.d + " min · " : ""}<b style="color:var(--ink)">${plTxt(r.pj, s)}</b> (${nf(r.pj)} m)</span></span><i>${r.o ? "obs. " + esc(r.o.n) : "sans observateur"}</i></li>`).join("")}</ul></div>`).join("") || `<div class="empty">Aucune course choisie.</div>`}</div></div></div>
   <div class="grid2">
-   <div class="box"><h3>🖨️ Fiches d'observation</h3><p class="sm">Une fiche par coureur et par course, dans l'ordre du plan : le contrat en nombre de plots, le nombre de plots prévu à chaque coup de sifflet et une case pour le nombre de plots réellement franchis, puis le pouls et le triangle de Rossi.</p>
-    <div class="row" style="margin:8px 0"><span class="sm" style="font-weight:600">Fiches par page :</span><div class="seg" role="group">${[2, 4, 6].map(n => `<button data-act="setv" data-k="fpp" data-v="${n}" aria-pressed="${s.fpp === n}">${n}</button>`).join("")}</div></div>
+   <div class="box"><h3>🖨️ Fiches d'observation</h3><p class="sm">Une fiche par coureur et par course, en paysage, dans l'ordre du plan : le contrat, puis une bande de plots numérotés à cocher au passage et à entourer au coup de sifflet (le plot prévu à chaque minute est marqué), le pouls et le triangle de Rossi.</p>
+    <div class="row" style="margin:8px 0"><span class="sm" style="font-weight:600">Fiches par page :</span><div class="seg" role="group">${[1, 2, 3].map(n => `<button data-act="setv" data-k="fpp" data-v="${n}" aria-pressed="${s.fpp === n}">${n}</button>`).join("")}</div></div>
     <div class="row"><button class="btn pri" data-act="print" data-m="plan">Imprimer les fiches de la séance</button><button class="btn" data-act="print" data-m="vierge">Fiches vierges</button></div></div>
    <div class="box" id="telBox"><h3>📱 Téléphones des élèves</h3><p class="sm">Les élèves scannent ce QR code avec l'appareil photo de leur téléphone : ils choisissent leur nom et leur course, puis touchent l'écran à chaque repère. À la fin, ils vous montrent un QR code que vous scannez : le résultat arrive dans la saisie de cette séance.</p>
     <div class="row"><button class="btn gold" data-act="telqr">Afficher le QR code de la classe</button><button class="btn" data-act="telcopy">Copier le lien</button></div>
@@ -905,7 +902,7 @@ function ctTable(se, print) {
 }
 function printContrats() {
   const c = C(), s = c.set, se = curSe();
-  $("#print").innerHTML = `<div class="cpage"><h2>Contrats · ${esc(c.nom)}${se ? " · " + esc(se.lab) + " (" + dateFR(se.date) + ")" : ""}</h2><p>Un plot tous les ${s.rep} m (${nf(s.lap / s.rep)} plots par tour de ${s.lap} m) · contrat tenu ${s.over ? "si l'élève franchit au moins le nombre de plots moins " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) : "à ± " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) + " plot(s)"} · en gras : les courses choisies.</p>${ctTable(se, true)}</div>`;
+  $("#print").innerHTML = `<style>@page{size:A4 portrait;margin:10mm}</style><div class="cpage"><h2>Contrats · ${esc(c.nom)}${se ? " · " + esc(se.lab) + " (" + dateFR(se.date) + ")" : ""}</h2><p>Un plot tous les ${s.rep} m (${nf(s.lap / s.rep)} plots par tour de ${s.lap} m) · contrat tenu ${s.over ? "si l'élève franchit au moins le nombre de plots moins " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) : "à ± " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) + " plot(s)"} · en gras : les courses choisies.</p>${ctTable(se, true)}</div>`;
   document.body.classList.add("printing"); setTimeout(() => window.print(), 60);
 }
 function combosOf(s) { const ds = durs(s), out = []; const rec = (st, acc) => { if (acc.length === s.nC) { out.push(acc.slice()); return; } for (let i = st; i < ds.length; i++) { acc.push(ds[i]); rec(i + 1, acc); acc.pop(); } }; rec(0, []); return out.length <= 4 ? out : []; }
@@ -919,24 +916,28 @@ function seaBar(se) {
 
 /* ---------- fiches d'observation ---------- */
 function ficheHTML(o, s) {
-  const step = s.pt, n = Math.round(o.d * 60 / step), sp = o.e ? spd(o.v, o.pc) : null;
-  const times = Array.from({ length: n }, (_, i) => (i + 1) * step);
+  const step = s.pt, n = Math.round(o.d * 60 / step), sp = o.e ? spd(o.v, o.pc) : null, per = s.fpp;
   const lab = t => step === 60 ? (t / 60) + "′" : (t % 60 ? Math.floor(t / 60) + "′30" : (t / 60) + "′");
-  const exp = t => sp ? Math.floor(sp * t / s.rep + 1e-9) : "";
-  const per = n > 12 ? Math.ceil(n / 2) : n, chunks = [];
-  for (let i = 0; i < n; i += per) chunks.push(times.slice(i, i + per));
-  const pad = (ch, cell) => Array(per - ch.length).fill(cell).join("");
-  const tb = chunks.map(ch => `<table><tr><th class="lb">Temps</th>${ch.map(t => `<th>${lab(t)}</th>`).join("")}${pad(ch, "<th></th>")}</tr><tr class="pv"><td class="lb">Prévu</td>${ch.map(t => `<td>${exp(t)}</td>`).join("")}${pad(ch, "<td></td>")}</tr><tr class="at"><td class="lb">Franchis</td>${ch.map(() => `<td></td>`).join("")}${pad(ch, "<td></td>")}</tr><tr class="rt"><td class="lb">✓ + −</td>${ch.map(() => `<td></td>`).join("")}${pad(ch, "<td></td>")}</tr></table>`).join("");
+  const goal = o.e ? plots(o.pj, s) : null, tolP = Math.round(s.tol / s.rep);
+  const marks = {}; if (sp) for (let i = 1; i <= n; i++) { const t = i * step, k = Math.floor(sp * t / s.rep + 1e-9); if (k > 0) marks[k] = lab(t); }
+  const need = o.e ? goal + Math.max(tolP + 3, Math.ceil(goal * 0.15)) : Math.max(...durs(s).map(d => Math.ceil(spd(15, pcOf(s, d)) * d * 60 / s.rep)));
+  const maxRows = per === 1 ? 8 : per === 2 ? 4 : 3;
+  const R = [20, 25, 30, 35, 40, 50].find(r => Math.ceil(need / r) <= maxRows) || 50, N = R * Math.ceil(need / R);
+  const lo = goal != null ? (s.over ? goal - tolP : goal - tolP) : null, hi = goal != null ? (s.over ? null : goal + tolP) : null;
+  let cells = "";
+  for (let k = 1; k <= N; k++) {
+    const cl = [k === goal ? "g" : "", goal != null && k >= lo && (hi == null ? k < goal : k <= hi) && k !== goal ? "z" : "", marks[k] ? "m" : ""].join(" ").trim();
+    cells += `<span class="pl ${cl}"><b>${k}</b>${marks[k] ? `<i>${marks[k]}</i>` : k === goal ? "<i>C</i>" : ""}</span>`;
+  }
   const dots = t => `<span>${t} ${[1, 2, 3, 4, 5].map(k => `<i>${k}</i>`).join("")}</span>`;
   const w = mm => `<span class="w" style="min-width:${mm}mm"></span>`;
-  return `<div class="fc"><h4><span>${o.e ? esc(o.e.n) : "Coureur : " + w(40)}</span><span class="du">${o.d} min · ${o.pc} %</span></h4>
-   <div class="l"><span>Observateur : ${o.o ? "<b>" + esc(o.o.n) + "</b>" : w(34)}</span><span>VMA : ${o.e ? "<b>" + nf(o.v, 1) + "</b>" : w(10)} km/h</span></div>
-   <div class="ct">Contrat : ${o.e ? `<b>${plTxt(o.pj, s)}</b> en ${o.d} min <span>(${nf(o.pj)} m · tenu ${contrTxt(o.pj, s)})</span>` : `${w(14)} plots en ${o.d} min <span>(tenu à ${s.over ? "− " : "± "}${nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0)} plot${s.tol / s.rep > 1 ? "s" : ""})</span>`}</div>
-   <div class="l xs"><span>${o.e ? `Un plot toutes les ${nf(s.rep / sp, 1)} s · un tour = ${nf(s.lap / s.rep)} plots en ${mmss(s.lap / sp)}` : `Plots tous les ${s.rep} m · un tour = ${nf(s.lap / s.rep)} plots`}</span><span>À chaque coup de sifflet : nombre de plots franchis depuis le départ · ✓ au rythme, + en avance, − en retard</span></div>
-   <div class="tbw">${tb}</div>
-   <div class="ft"><div class="l"><span>Plots franchis à la fin : ${w(14)}</span><span>Écart : ${w(12)} plots</span><span>Contrat : tenu ☐ manqué ☐</span></div>
-   <div class="l"><span>Pouls en ${s.fcs} s : ${w(12)}</span><span class="ro">${dots("Souffle")}${dots("Muscles")}${dots("Mental")}</span></div>
-   <div class="l"><span style="flex:1;display:flex;gap:2mm">Ce qui m'a aidé, ce qui m'a gêné : <span class="w" style="flex:1"></span></span></div></div></div>`;
+  return `<div class="fc">
+   <div class="fh"><b class="nm">${o.e ? esc(o.e.n) : "Coureur : " + w(45)}</b><span>Observateur : ${o.o ? "<b>" + esc(o.o.n) + "</b>" : w(38)}</span><span><b>${o.d} min</b> à ${o.pc} % · VMA ${o.e ? "<b>" + nf(o.v, 1) + "</b>" : w(10)} km/h</span>
+    <span class="ct">Contrat : ${o.e ? `<b>${goal} plots</b> <small>(${nf(o.pj)} m · tenu ${contrTxt(o.pj, s)})</small>` : w(14) + " plots"}</span></div>
+   <div class="fi">${o.e ? `Un plot toutes les ${nf(s.rep / sp, 1)} s · ${nf(s.lap / s.rep)} plots par tour · ` : ""}<b>Cochez chaque plot franchi.</b> À chaque coup de sifflet, <b>entourez</b> le plot atteint.${o.e ? ` Cases épaisses : plot prévu à chaque ${step === 60 ? "minute" : "pointage"} ; <b>C</b> : contrat.` : ""}</div>
+   <div class="strip" style="grid-template-columns:repeat(${R},1fr)">${cells}</div>
+   <div class="ff"><span>Plots à la fin : ${w(14)}</span><span>Écart : ${w(10)} plots</span><span>Contrat : tenu ☐ manqué ☐</span><span>Pouls en ${s.fcs} s : ${w(12)}</span><span class="ro">${dots("Souffle")}${dots("Muscles")}${dots("Mental")}</span></div>
+  </div>`;
 }
 function printFiches(mode) {
   const c = C(), s = c.set, se = curSe(); let items = [];
@@ -945,7 +946,7 @@ function printFiches(mode) {
   if (!items.length) { toast("Aucune course dans le plan de cette séance.", true); return; }
   const per = s.fpp, pages = [];
   for (let i = 0; i < items.length; i += per) pages.push(items.slice(i, i + per));
-  $("#print").innerHTML = pages.map(p => `<div class="fpage p${per}">${p.map(o => ficheHTML(o, s)).join("")}${Array(per - p.length).fill("<div></div>").join("")}</div>`).join("");
+  $("#print").innerHTML = `<style>@page{size:A4 landscape;margin:7mm}</style>` + pages.map(p => `<div class="fpage p${per}">${p.map(o => ficheHTML(o, s)).join("")}${Array(per - p.length).fill("<div></div>").join("")}</div>`).join("");
   document.body.classList.add("printing");
   setTimeout(() => { window.print(); }, 60);
 }
