@@ -139,7 +139,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .elt .vma{width:84px}
 @media(max-width:700px){.elt thead{display:none}.elt,.elt tbody{display:block}.elt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}.elt td{border:0;padding:0}.elt td:first-child{grid-column:1/-1}.elt .vma{width:100%}}
 
-.repbar{padding:4px 18px}.repbar .frow+.frow{border-top:1px solid var(--ln)}.seg.wide.lapseg{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr);grid-auto-flow:row}.lapseg button{border-right:1px solid var(--ln)!important}.segin{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;font-weight:700;font-size:15px;cursor:text}.segin span:first-child{color:var(--mu);font-size:13.5px}.segin input{width:64px;min-height:32px;border:1px dashed var(--ln);border-radius:8px;background:var(--bg);color:inherit;text-align:center;font:inherit;padding:2px 4px}.segin input::-webkit-inner-spin-button,.segin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.segin input{-moz-appearance:textfield;appearance:textfield}.segin[data-on=true]{background:var(--ink);color:var(--bg)}.segin[data-on=true] span:first-child{color:inherit;opacity:.75}.segin[data-on=true] input{background:transparent;border-color:currentColor}@media(max-width:700px){.seg.wide.lapseg{grid-template-columns:repeat(3,minmax(0,1fr))}.lapseg>*{border-bottom:1px solid var(--ln)}.lapseg>:nth-child(3){border-right:0!important}.lapseg>:nth-child(n+4){border-bottom:0}.segin span:first-child{display:none}.segin input{width:58px}}.repbar .frow{border:0;padding:10px 0}.repbar .ft{font:700 19px/1.1 var(--display)}
+.repbar{padding:4px 18px}.repbar .frow+.frow{border-top:1px solid var(--ln)}.seg.wide.lapseg{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr);grid-auto-flow:row}.lapseg button{border-right:1px solid var(--ln)!important}.seg.wide.ptseg{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);grid-auto-flow:row}.ptseg button{border-right:1px solid var(--ln)!important}@media(max-width:700px){.seg.wide.ptseg{grid-template-columns:repeat(3,minmax(0,1fr))}.ptseg>*{border-bottom:1px solid var(--ln)}.ptseg>:nth-child(3){border-right:0!important}.ptseg>:nth-child(n+4){border-bottom:0}.ptseg>:last-child{grid-column:span 2}}
+.segin{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;font-weight:700;font-size:15px;cursor:text}.segin span:first-child{color:var(--mu);font-size:13.5px}.segin input{width:64px;min-height:32px;border:1px dashed var(--ln);border-radius:8px;background:var(--bg);color:inherit;text-align:center;font:inherit;padding:2px 4px}.segin input::-webkit-inner-spin-button,.segin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.segin input{-moz-appearance:textfield;appearance:textfield}.segin[data-on=true]{background:var(--ink);color:var(--bg)}.segin[data-on=true] span:first-child{color:inherit;opacity:.75}.segin[data-on=true] input{background:transparent;border-color:currentColor}@media(max-width:700px){.seg.wide.lapseg{grid-template-columns:repeat(3,minmax(0,1fr))}.lapseg>*{border-bottom:1px solid var(--ln)}.lapseg>:nth-child(3){border-right:0!important}.lapseg>:nth-child(n+4){border-bottom:0}.segin span:first-child{display:none}.segin input{width:58px}}.repbar .frow{border:0;padding:10px 0}.repbar .ft{font:700 19px/1.1 var(--display)}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:10px}
 .ecard{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;background:var(--sf);display:flex;flex-direction:column;gap:8px}
 .ecard:hover{border-color:color-mix(in srgb,var(--ru) 40%,var(--ln))}
@@ -384,7 +385,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="afc">AFC</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 13 h 47 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 14 h 16 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -470,6 +471,9 @@ function curSe() { const c = C(); if (!c || !c.se.length) return null; let s = c
 /* ================= CALCULS ================= */
 const durs = set => set.co.map(x => x.d);
 const pcOf = (set, d) => { const x = set.co.find(c => c.d === d); return x ? x.pc : 100; };
+const nPt = (d, step) => Math.floor(d * 60 / step + 1e-9);
+const sifTxt = pt => pt < 60 ? pt + " s" : pt % 60 ? Math.floor(pt / 60) + " min " + String(pt % 60).padStart(2, "0") : pt / 60 + " min";
+const kmhPlot = s => s.rep / s.pt * 3.6;
 const spd = (v, pc) => v / 3.6 * pc / 100; // m/s
 const projet = (v, d, pc, set) => Math.max(set.rep, Math.round(spd(v, pc) * d * 60 / set.rep) * set.rep);
 function lapTxt(m, set) { m = Math.round(m); const t = Math.floor(m / set.lap), r = m - t * set.lap; return t ? t + " t" + (r ? " + " + r + " m" : "") : r + " m"; }
@@ -739,6 +743,11 @@ const orderD = s => durs(s).slice().sort((a, b) => s.ordre === "court" ? a - b :
 /* une ligne de réglage : titre à gauche, choix et explication à droite (tout est aligné, sans vide) */
 const frow = (t, ctl, note) => `<div class="frow"><b class="ft">${t}</b><div class="fv">${ctl}${note ? `<p class="note">${note}</p>` : ""}</div></div>`;
 const segK = (k, vals, f) => `<div class="seg wide" role="group">${vals.map(v => `<button data-act="setv" data-k="${k}" data-v="${v}" aria-pressed="${ST()[k] === v || (k === "vag" && v === "groupe" && !ST()[k])}">${f ? f(v) : v}</button>`).join("")}</div>`;
+const PTS = [30, 45, 60, 90];
+function ptNote(s) {
+  const k = kmhPlot(s), one = Math.round(s.rep * 3.6);
+  return `À chaque coup de sifflet, l'observateur compte les plots franchis ; le pointage est « dans le rythme » quand ce nombre est celui prévu, à un plot près. <b>Entre deux coups de sifflet, un plot franchi vaut ${nf(k, 2)} km/h</b> (${s.rep} m en ${sifTxt(s.pt)})${Math.abs(k - 1) < .001 ? " : 10 plots entre deux coups de sifflet, c'est 10 km/h." : `. Pour qu'un plot vaille 1 km/h avec des plots tous les ${s.rep} m, sifflez toutes les ${sifTxt(one)}.`}`;
+}
 const numIn = (k, val, min, max, step, unit) => `<label class="numin"><input class="inp" type="number" min="${min}" max="${max}" step="${step || 1}" data-k="${k}" value="${val}"><span>${unit}</span></label>`;
 function stContrat() {
   const s = ST(), sp = spd(defV(), 100), tp = nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0);
@@ -747,8 +756,8 @@ function stContrat() {
     ${frow("Faire plus que le contrat", segK("over", [true, false], v => v ? "Autorisé" : "Non autorisé"), s.over ? `Le contrat est tenu dès que l'élève atteint le nombre de plots visé moins ${tp}. Les plots en plus servent à relever le projet à la séance suivante.` : `Le contrat n'est tenu qu'à ± ${tp} plot${s.tol / s.rep > 1 ? "s" : ""} du nombre visé. Dépasser compte comme un contrat manqué : l'élève apprend à se réguler.`)}
    </div>
    <div class="box"><h3>Les pointages</h3>
-    ${frow("Coup de sifflet", segK("pt", [60, 30], v => v === 60 ? "Toutes les minutes" : "Toutes les 30 s"), "À chaque coup de sifflet, l'observateur compte les plots franchis. Le pointage est « dans le rythme » quand ce nombre est celui prévu, à un plot près.")}
-    ${frow("Téléphone : marge « dans le rythme »", segK("mrg", [3, 5, 8, 10], v => "± " + v + " s"), "Écart toléré, à chaque plot, entre le temps de passage et le temps prévu.")}
+    ${frow("Coup de sifflet", segK("pt", PTS, v => sifTxt(v)).replace('class="seg wide"', 'class="seg wide ptseg"').replace(/<\/div>$/, `<label class="segin" data-on="${!PTS.includes(s.pt)}" title="Autre intervalle"><span>Autre</span><input type="number" inputmode="numeric" min="15" max="300" step="5" data-k="pt" value="${s.pt}" aria-label="Intervalle entre deux coups de sifflet, en secondes"><span>s</span></label></div>`), ptNote(s))}
+    ${frow("Téléphone : marge « dans le rythme »", segK("mrg", [3, 5, 8, 10], v => "± " + v + " s"), "Écart toléré, à chaque plot, entre le temps de passage et le temps prévu.")}
    </div>`;
 }
 function stOptions() {
@@ -974,8 +983,8 @@ function seaBar(se) {
 
 /* ---------- fiches d'observation ---------- */
 function ficheHTML(o, s) {
-  const step = s.pt, n = Math.round(o.d * 60 / step), sp = o.e ? spd(o.v, o.pc) : null, per = s.fpp;
-  const lab = t => step === 60 ? (t / 60) + "′" : (t % 60 ? Math.floor(t / 60) + "′30" : (t / 60) + "′");
+  const step = s.pt, n = nPt(o.d, step), sp = o.e ? spd(o.v, o.pc) : null, per = s.fpp;
+  const lab = t => Math.floor(t / 60) + "′" + (t % 60 ? String(t % 60).padStart(2, "0") : "");
   const goal = o.e ? plots(o.pj, s) : null, tolP = Math.round(s.tol / s.rep);
   const marks = {}; if (sp) for (let i = 1; i <= n; i++) { const t = i * step, k = Math.floor(sp * t / s.rep + 1e-9); if (k > 0) marks[k] = lab(t); }
   const need = o.e ? goal + Math.max(tolP + 3, Math.ceil(goal * 0.15)) : Math.max(...durs(s).map(d => Math.ceil(spd(15, pcOf(s, d)) * d * 60 / s.rep)));
@@ -992,7 +1001,7 @@ function ficheHTML(o, s) {
   return `<div class="fc">
    <div class="fh"><b class="nm">${o.e ? esc(o.e.n) : "Coureur : " + w(45)}</b><span>Observateur : ${o.o ? "<b>" + esc(o.o.n) + "</b>" : w(38)}</span><span><b>${o.d} min</b> à ${o.pc} % · VMA ${o.e ? "<b>" + nf(o.v, 1) + "</b>" : w(10)} km/h</span>${afcAn() ? `<span>Projet annoncé : ${w(12)} plots</span>` : ""}
     <span class="ct">Contrat : ${o.e ? `<b>${goal} plots</b> <small>(${nf(o.pj)} m · tenu ${contrTxt(o.pj, s)})</small>` : w(14) + " plots"}</span></div>
-   <div class="fi">${o.e ? `Un plot toutes les ${nf(s.rep / sp, 1)} s · ${nf(s.lap / s.rep)} plots par tour · ` : ""}<b>Cochez chaque plot franchi.</b> À chaque coup de sifflet, <b>entourez</b> le plot atteint.${o.e ? ` Cases épaisses : plot prévu à chaque ${step === 60 ? "minute" : "pointage"} ; <b>C</b> : contrat.` : ""}</div>
+   <div class="fi">${o.e ? `Un plot toutes les ${nf(s.rep / sp, 1)} s · ${nf(s.lap / s.rep)} plots par tour · ` : ""}<b>Cochez chaque plot franchi.</b> À chaque coup de sifflet (toutes les ${sifTxt(step)}), <b>entourez</b> le plot atteint${Number.isInteger(kmhPlot(s) * 2) ? ` ; entre deux coups de sifflet, 1 plot = <b>${nf(kmhPlot(s), 1)} km/h</b>` : ""}.${o.e ? ` Cases épaisses : plot prévu à chaque coup de sifflet ; <b>C</b> : contrat.` : ""}</div>
    <div class="strip" style="grid-template-columns:repeat(${R},1fr)">${cells}</div>
    <div class="ff"><span>Plots à la fin : ${w(14)}</span><span>Écart : ${w(10)} plots</span><span>Contrat : tenu ☐ manqué ☐</span><span>Pouls en ${s.fcs} s : ${w(12)}</span><span class="ro">${dots("Souffle")}${dots("Muscles")}${dots("Mental")}</span>${afcCs() ? `<span class="cs">Conseil de l’observateur :<span class="w"></span></span>` : ""}</div>
   </div>`;
@@ -1091,7 +1100,7 @@ function rSaisie() {
   if (UI.flash) { const [id, d] = UI.flash.split("|"); UI.flash = null; const cd = $(`.rc[data-el="${id}"][data-d="${d}"]`); if (cd) { cd.style.boxShadow = "0 0 0 4px var(--go)"; setTimeout(() => cd.scrollIntoView({ behavior: "smooth", block: "center" }), 80); setTimeout(() => { cd.style.boxShadow = ""; }, 4000); } }
 }
 function cardHTML(se, it) {
-  const s = ST(), R = getR(se, it.e, it.d, false), a = ana(R, it.d, s), n = Math.round(it.d * 60 / (R.pt || s.pt));
+  const s = ST(), R = getR(se, it.e, it.d, false), a = ana(R, it.d, s), n = nPt(it.d, R.pt || s.pt);
   const sc = k => `<div class="sc" role="group">${[1, 2, 3, 4, 5].map(v => `<button data-act="ros" data-k="${k}" data-v="${v}" aria-pressed="${R[k] === v}">${v}</button>`).join("")}</div>`;
   const pts = R.pts || [], np = pts.filter(x => x != null).length;
   return `<div class="rc${a && !a.pend ? " done" : ""}" data-el="${it.e.id}" data-d="${it.d}">
@@ -1118,7 +1127,7 @@ function refreshCard(card, se) {
   const el = EL(card.dataset.el), d = +card.dataset.d, R = getR(se, el, d, false), a = ana(R, d, ST());
   card.classList.toggle("done", !!(a && !a.pend)); $(".ob", card).innerHTML = outChip(a); $(".out", card).innerHTML = outLine(a) + anLine(R, a, ST());
   $$('[data-in="pt"]', card).forEach(inp => { inp.classList.remove("ju", "av", "re"); const k = ptCls(R, +inp.dataset.i, ST()); if (k) inp.classList.add(k); });
-  const np = (R.pts || []).filter(x => x != null).length; const sm = $("summary", card); if (sm) sm.textContent = `Plots franchis à chaque coup de sifflet (${np}/${Math.round(d * 60 / (R.pt || ST().pt))})`;
+  const np = (R.pts || []).filter(x => x != null).length; const sm = $("summary", card); if (sm) sm.textContent = `Plots franchis à chaque coup de sifflet (${np}/${nPt(d, R.pt || ST().pt)})`;
 }
 document.addEventListener("input", e => {
   const inp = e.target.closest("[data-in]"); if (!inp) return;
@@ -1174,7 +1183,7 @@ function ecartSVG(runs, set) {
 }
 function profilSVG(o, set) {
   const R = o.R, a = o.a; if (!a.rh) return "";
-  const step = R.pt || set.pt, n = Math.round(o.d * 60 / step), W = innerWidth < 640 ? 400 : 640, H = innerWidth < 640 ? 210 : 190, L = 46, Rr = 14, T = 12, B = 30, dev = a.rh.dev;
+  const step = R.pt || set.pt, n = nPt(o.d, step), W = innerWidth < 640 ? 400 : 640, H = innerWidth < 640 ? 210 : 190, L = 46, Rr = 14, T = 12, B = 30, dev = a.rh.dev;
   const m = Math.max(set.rep * 2.5, ...dev.filter(x => x != null).map(Math.abs)) * 1.1;
   const X = i => L + (i + 0.5) / n * (W - L - Rr), Y = v => T + (1 - (v + m) / (2 * m)) * (H - T - B);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Avance ou retard à chaque pointage">`;
@@ -1259,7 +1268,7 @@ function rPrincipe() {
   const s = ST();
   $("#v-principe").innerHTML = `<div class="grid2">
   <div class="box"><h2>La forme de pratique</h2><p>Courir longtemps à une allure choisie et la tenir. Chaque élève court ${s.nC === 1 ? "une durée" : s.nC + " durées"} parmi ${s.co.map(x => x.d + " min").join(", ")}, à un pourcentage de sa VMA (${s.co.map(x => x.pc + " % sur " + x.d + " min").join(", ")}). La distance visée devient son contrat.</p>
-   <p>Des repères sont posés tous les ${s.rep} m sur un tour de ${s.lap} m. À chaque pointage (${s.pt === 60 ? "toutes les minutes" : "toutes les 30 s"}), l'observateur note le nombre de plots franchis depuis le départ et le compare au nombre prévu, inscrit sur la fiche : l'élève sait s'il est en avance, en retard ou dans le rythme.</p></div>
+   <p>Des repères sont posés tous les ${s.rep} m sur un tour de ${s.lap} m. À chaque pointage (un coup de sifflet toutes les ${sifTxt(s.pt)} ; entre deux coups de sifflet, un plot franchi vaut ${nf(kmhPlot(s), 2)} km/h), l'observateur note le nombre de plots franchis depuis le départ et le compare au nombre prévu, inscrit sur la fiche : l'élève sait s'il est en avance, en retard ou dans le rythme.</p></div>
   <div class="box"><h2>Les calculs</h2><ul style="padding-left:18px;margin:0">
    <li><b>Distance visée</b> = VMA (km/h) ÷ 3,6 × pourcentage × durée (s), arrondie au repère le plus proche.</li>
    <li><b>Écart</b> = distance réalisée − distance visée.</li>
@@ -1876,7 +1885,7 @@ document.addEventListener("change", e => {
     save(); renderClassSel(); return;
   }
   if (t.dataset.co != null) { const k = +t.dataset.k, v = parseInt(t.value, 10); if (t.dataset.co === "d" && v >= 1 && v <= 30 && !durs(c.set).includes(v)) { const old = c.set.co[k].d; c.set.co[k].d = v; c.se.forEach(se => Object.keys(se.ch || {}).forEach(id => { se.ch[id] = se.ch[id].map(x => x === old ? v : x); })); } if (t.dataset.co === "pc" && v >= 50 && v <= 140) c.set.co[k].pc = v; save(); render(); return; }
-  if (t.dataset.k && t.closest("#v-reglages")) { const k = t.dataset.k, v = parseFloat(t.value.replace(",", ".")); if (k === "lap" && v >= 50 && v <= 800) c.set.lap = Math.round(v); if (k === "age" && v >= 6 && v <= 80) c.set.age = Math.round(v); if (k === "vDef" && v >= 6 && v <= 22) c.set.vDef = v; if (k === "fcr0" && v >= 40 && v <= 110) c.set.fcr0 = Math.round(v); save(); render(); return; }
+  if (t.dataset.k && t.closest("#v-reglages")) { const k = t.dataset.k, v = parseFloat(t.value.replace(",", ".")); if (k === "lap" && v >= 50 && v <= 800) c.set.lap = Math.round(v); if (k === "pt" && v >= 15 && v <= 300) c.set.pt = Math.round(v); if (k === "age" && v >= 6 && v <= 80) c.set.age = Math.round(v); if (k === "vDef" && v >= 6 && v <= 22) c.set.vDef = v; if (k === "fcr0" && v >= 40 && v <= 110) c.set.fcr0 = Math.round(v); save(); render(); return; }
 });
 
 /* actions du téléphone : un second toucher confirme (pas de fenêtre de confirmation, bloquée par certains navigateurs de téléphone) */
