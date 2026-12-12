@@ -223,18 +223,23 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .fc h4 .du{white-space:nowrap;font-size:12pt}
 .fc .l{display:flex;justify-content:space-between;gap:1mm 3mm;flex-wrap:wrap}
 .fc .w{display:inline-block;border-bottom:.8pt solid #555;height:1em}
+.fc .ct{border:1pt solid #333;border-radius:2mm;padding:1.2mm 2mm;font-size:1.12em;background:#f4f1ea}.fc .ct b{font-size:1.25em}.fc .ct span{font-size:.82em}
 .fc .tbw{flex:1;display:flex;flex-direction:column;gap:1.5mm;min-height:0}
 .fc table{width:100%;flex:1;border-collapse:collapse;font-size:8.5pt;table-layout:fixed}
 .fc th,.fc td{border:.8pt solid #555;padding:.8mm .4mm;text-align:center;color:#000;white-space:nowrap;overflow:hidden}
 .fc th{background:#eee;font-weight:700}
-.fc td.lb,.fc th.lb{width:12.5mm;text-align:left;background:#f4f1ea;font-weight:700;padding-left:1mm}
-.fc tr.pv td{font-size:.92em;letter-spacing:-.2pt;padding:.8mm 0}.fc tr.at td{height:45%}.fc tr.rt td{height:25%}
+.fc td.lb,.fc th.lb{width:15mm;text-align:left;background:#f4f1ea;font-weight:700;padding-left:1mm}
+.fc tr.pv td{font-weight:700;font-size:1.05em}.fc tr.at td{height:45%}.fc tr.rt td{height:25%}
 .fc .ro{display:flex;gap:2.5mm;flex-wrap:wrap}
 .fc .ro span{white-space:nowrap}
 .fc .ro i{font-style:normal;display:inline-block;width:4.2mm;height:4.2mm;border:.8pt solid #555;border-radius:50%;text-align:center;line-height:4mm;font-size:7.5pt;margin-left:.5mm}
 .fc .ft{display:flex;flex-direction:column;gap:1.6mm}
 .fpage.p2 .fc{font-size:11pt}.fpage.p2 .fc table{font-size:10.5pt}.fpage.p2 .fc h4{font-size:16pt}
 .fpage.p6 .fc{font-size:8.5pt;gap:1mm;padding:2.5mm 3mm}.fpage.p6 .fc table{font-size:7.5pt}
+.ctab td b{color:var(--ru)}
+.cpage{font:10.5pt/1.3 Barlow,Arial,sans-serif;color:#000;background:#fff}
+.cpage h2{font:700 18pt/1.1 "Barlow Condensed",Arial,sans-serif;margin:0 0 2mm}.cpage p{margin:0 0 3mm;font-size:9.5pt}
+.cpage table{font-size:10.5pt}.cpage th,.cpage td{border:.6pt solid #888;padding:1.4mm 2mm;color:#000}.cpage th{background:#eee}.cpage td b{color:#000;font-size:12pt}.cpage tr{break-inside:avoid}
 /* mode téléphone */
 body.tel .top,body.tel .majtop,body.tel main>.view:not(#v-tel){display:none!important}
 body.tel main{padding:0}
@@ -289,7 +294,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 40 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 50 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -385,6 +390,17 @@ function parseDist(s, set) {
   if (m) return +m[1] * set.lap + (m[2] ? +m[2] : 0);
   m = s.match(/^(\d+(?:\.\d+)?)\s*m?$/);
   if (m) return +m[1];
+  return NaN;
+}
+const plots = (m, set) => Math.round(m / set.rep);
+const plTxt = (m, set) => plur(plots(m, set), "plot");
+function contrTxt(pj, set) { const lo = Math.ceil((pj - set.tol) / set.rep - 1e-9), hi = Math.floor((pj + set.tol) / set.rep + 1e-9); return set.over ? "au moins " + plur(lo, "plot") : "de " + lo + " à " + plur(hi, "plot"); }
+function parsePlots(s, set) {
+  s = String(s == null ? "" : s).trim().toLowerCase().replace(",", ".");
+  if (!s) return null;
+  let m = s.match(/^(\d+(?:\.\d+)?)\s*m$/); if (m) return +m[1];
+  m = s.match(/^(\d+)\s*(?:t|tr|tours?|\+)\s*(?:\+\s*)?(\d+(?:\.\d+)?)?\s*m?$/); if (m) return +m[1] * set.lap + (m[2] ? +m[2] : 0);
+  if (/^\d+(?:\.\d+)?$/.test(s)) return Math.round(+s * set.rep);
   return NaN;
 }
 const fcMax = set => 220 - (+set.age || 15);
@@ -530,7 +546,7 @@ function rAccueil() {
   $("#v-accueil").innerHTML = `
   <div class="hero"><div>
     <h2>Courir à la <span>bonne allure</span></h2>
-    <p class="lead">Chaque élève s'engage sur un contrat : une distance à parcourir en 3, 6 ou 9 minutes, calculée à partir de sa VMA. Des repères posés tous les ${ST().rep} m lui disent, à chaque pointage, s'il est en avance, en retard ou dans le rythme. Séance après séance, l'outil propose d'ajuster le projet selon l'écart au contrat, les sensations et le pouls.</p>
+    <p class="lead">Chaque élève s'engage sur un contrat : un nombre de plots à franchir en 3, 6 ou 9 minutes, calculé à partir de sa VMA. Des plots posés tous les ${ST().rep} m lui disent, à chaque pointage, s'il est en avance, en retard ou dans le rythme. Séance après séance, l'outil propose d'ajuster le projet selon l'écart au contrat, les sensations et le pouls.</p>
     <div class="row">${S.classes.some(x => x.demo) ? "" : `<button class="btn pri" data-act="demo">▶ Essayer avec l'exemple (16 élèves)</button>`}<button class="btn" data-go="reglages">${c ? "Régler la séquence" : "Préparer ma classe"}</button>${c && c.el.length ? `<button class="btn" data-go="seance">Préparer la séance</button>` : ""}</div>
   </div>
   <div class="blk"><h3>Ce que l'outil change</h3>
@@ -626,8 +642,8 @@ function stContrat() {
     <p style="margin:12px 0 6px;font-weight:600;font-size:14.5px">Faire plus que le contrat</p>${seg("over", [true, false], v => v ? "Autorisé" : "Non autorisé")}
     <p class="note" style="margin-top:8px">${s.over ? `Autorisé : le contrat est tenu dès que l'élève atteint la distance visée moins ${s.tol} m. La distance supplémentaire sert à relever le projet à la séance suivante.` : `Non autorisé : le contrat n'est tenu qu'à ± ${s.tol} m de la distance visée. Dépasser compte comme un contrat manqué : l'élève apprend à se réguler.`}</p></div>
    <div class="box"><h3>Les pointages</h3>
-    <p style="margin:0 0 6px;font-weight:600;font-size:14.5px">L'enseignant siffle et l'observateur note le repère atteint</p>${seg("pt", [30, 60], v => v === 60 ? "Toutes les minutes" : "Toutes les 30 s")}
-    <p class="note" style="margin-top:8px">Un pointage est « dans le rythme » quand le coureur est au repère prévu, à un repère près.</p>
+    <p style="margin:0 0 6px;font-weight:600;font-size:14.5px">L'enseignant siffle, l'observateur compte les plots franchis</p>${seg("pt", [30, 60], v => v === 60 ? "Toutes les minutes" : "Toutes les 30 s")}
+    <p class="note" style="margin-top:8px">Un pointage est « dans le rythme » quand le nombre de plots franchis est celui prévu, à un plot près.</p>
     <p style="margin:12px 0 6px;font-weight:600;font-size:14.5px">Mode téléphone : marge « dans le rythme »</p>${seg("mrg", [3, 5, 8, 10], v => "± " + v + " s")}</div>
   </div>`;
 }
@@ -812,13 +828,16 @@ function rSeance() {
    <p class="note">Touchez les durées choisies par chaque élève (${s.nC} par élève${s.ordre === "choix" ? ", dans l'ordre où il veut les courir : le petit chiffre donne l'ordre, ⇄ l'inverse" : ""})${s.nC < ds.length ? "" : ""}. « Abs. » retire l'élève de la séance.${bad ? ` <b style="color:var(--ruk)">${plur(bad, "élève n'a", "élèves n'ont")} pas ${s.nC} course${s.nC > 1 ? "s" : ""}.</b>` : ""}</p>
    ${s.nC < ds.length ? `<div class="row" style="margin:6px 0 10px"><button class="btn sm" data-act="chauto">Répartir automatiquement</button>${combosOf(s).map(cb => `<button class="btn sm" data-act="chall" data-v="${cb.join(",")}">Tous : ${cb.join(" + ")} min</button>`).join("")}</div>` : ""}
    <div class="chg">${c.el.map(e => { const ch = chOf(se, e), a = abs.has(e.id); return `<div class="chr${a ? " abs" : ""}" data-id="${e.id}"><span class="nm">${esc(e.n)}<small>VMA ${nf(vOf(e), 1)}${e.bin && EL(e.bin) ? " · binôme " + esc(EL(e.bin).n) : ""}</small></span>${ds.map(d => `<button class="dch" data-act="ch" data-d="${d}" aria-pressed="${!a && ch.includes(d)}"${a ? " disabled" : ""}>${d}′${s.ordre === "choix" && !a && ch.includes(d) && ch.length > 1 ? `<sup style="margin-left:2px">${ch.indexOf(d) + 1}</sup>` : ""}</button>`).join("")}${s.ordre === "choix" && !a && ch.length > 1 ? `<button class="dch" data-act="chswap" title="Inverser l'ordre" aria-label="Inverser l'ordre des courses" style="flex:0 0 auto">⇄</button>` : ""}<button class="dch ab" data-act="abs" aria-pressed="${a}" title="Absent">Abs.</button></div>`; }).join("")}</div></div>
+  <div class="box"><div class="hd2"><h3>Les contrats en plots</h3><button class="btn sm" data-act="printct">🖨️ Imprimer les contrats</button></div>
+   <p class="note">Nombre de plots à franchir pour chaque durée, à partir de la VMA de chaque élève (un plot tous les ${s.rep} m, contrat tenu ${s.over ? "à " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) + " plot" + (s.tol / s.rep > 1 ? "s" : "") + " près en dessous" : "à ± " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) + " plot" + (s.tol / s.rep > 1 ? "s" : "")}). En gras : les courses choisies pour cette séance.</p>
+   <div class="scroll">${ctTable(se)}</div></div>
   <div class="box"><div class="hd2"><h3>Plan de passage</h3><div class="row"><button class="btn sm" data-act="copyplan">Copier le plan</button></div></div>
    <p class="note">${s.vag !== "duree" ? `Le groupe A court pendant que le groupe B observe, puis on inverse ; chaque élève fait d'abord ${s.ordre === "choix" ? "la course qu'il a choisie en premier" : "sa course la plus " + (s.ordre === "court" ? "courte" : "longue")}. Dans une même vague, tout le monde part ensemble et chacun s'arrête à sa durée.` : `Une durée par vague, dans l'ordre ${orderD(s).map(d => d + " min").join(" → ")}${s.ordre === "choix" ? " (l'ordre choisi par les élèves ne s'applique qu'en organisation par groupe)" : ""} ; si deux binômes ont choisi la même durée, ils courent dans deux vagues différentes.`}</p>
    <div class="row" style="margin:0 0 10px"><span class="sm" style="font-weight:600">Vagues :</span><div class="seg" role="group">${[["groupe", "Par groupe (A puis B)"], ["duree", "Par durée"]].map(([k, t]) => `<button data-act="setv" data-k="vag" data-v="${k}" aria-pressed="${(s.vag || "groupe") === k}">${t}</button>`).join("")}</div></div>
    <div class="waves" style="--wc:${W.length === 4 ? 4 : Math.min(3, W.length || 1)}">${W.map((w, i) => `<div class="wave"><h3><span class="wn">${i + 1}</span>${s.vag !== "duree" ? `Groupe ${w.g} · ${w.ds.join(" et ")} min` : `${w.ds[0]} min à ${w.rows[0].pc} %${w.g ? " · vague " + w.g : ""}`}</h3><p class="note" style="margin:2px 0 0">${plur(w.rows.length, "coureur")}${s.vag !== "duree" ? ` · ${w.slot ? "2e" : "1re"} course${w.ds.length > 1 ? " · départ commun, chacun s'arrête à sa durée" : ""}` : ""}${s.vag !== "duree" ? ` · le groupe ${w.g === "A" ? "B" : "A"} observe` : ""}</p>
-    <ul>${w.rows.map(r => `<li><span class="wl"><b>${esc(r.e.n)}</b><span>${s.vag !== "duree" ? r.d + " min · " : ""}${nf(r.pj)} m (${lapTxt(r.pj, s)})</span></span><i>${r.o ? "obs. " + esc(r.o.n) : "sans observateur"}</i></li>`).join("")}</ul></div>`).join("") || `<div class="empty">Aucune course choisie.</div>`}</div></div></div>
+    <ul>${w.rows.map(r => `<li><span class="wl"><b>${esc(r.e.n)}</b><span>${s.vag !== "duree" ? r.d + " min · " : ""}<b style="color:var(--ink)">${plTxt(r.pj, s)}</b> (${nf(r.pj)} m)</span></span><i>${r.o ? "obs. " + esc(r.o.n) : "sans observateur"}</i></li>`).join("")}</ul></div>`).join("") || `<div class="empty">Aucune course choisie.</div>`}</div></div></div>
   <div class="grid2">
-   <div class="box"><h3>🖨️ Fiches d'observation</h3><p class="sm">Une fiche par coureur et par course, dans l'ordre du plan : distance visée, repère attendu à chaque pointage, cases pour le repère atteint, le pouls et le triangle de Rossi.</p>
+   <div class="box"><h3>🖨️ Fiches d'observation</h3><p class="sm">Une fiche par coureur et par course, dans l'ordre du plan : le contrat en nombre de plots, le nombre de plots prévu à chaque coup de sifflet et une case pour le nombre de plots réellement franchis, puis le pouls et le triangle de Rossi.</p>
     <div class="row" style="margin:8px 0"><span class="sm" style="font-weight:600">Fiches par page :</span><div class="seg" role="group">${[2, 4, 6].map(n => `<button data-act="setv" data-k="fpp" data-v="${n}" aria-pressed="${s.fpp === n}">${n}</button>`).join("")}</div></div>
     <div class="row"><button class="btn pri" data-act="print" data-m="plan">Imprimer les fiches de la séance</button><button class="btn" data-act="print" data-m="vierge">Fiches vierges</button></div></div>
    <div class="box" id="telBox"><h3>📱 Téléphones des élèves</h3><p class="sm">Les élèves scannent ce QR code avec l'appareil photo de leur téléphone : ils choisissent leur nom et leur course, puis touchent l'écran à chaque repère. À la fin, ils vous montrent un QR code que vous scannez : le résultat arrive dans la saisie de cette séance.</p>
@@ -826,6 +845,15 @@ function rSeance() {
     <div id="telQR" style="margin-top:10px"></div>
     <details style="margin-top:10px"><summary class="sm" style="cursor:pointer;font-weight:700">Coller des codes de résultats</summary><textarea class="inp" id="resPaste" placeholder="Collez ici un ou plusieurs liens ou codes envoyés par les élèves" style="margin-top:6px"></textarea><div class="row" style="margin-top:6px"><button class="btn sm dark" data-act="respaste">Ajouter à la saisie</button></div></details></div>
   </div>`;
+}
+function ctTable(se, print) {
+  const c = C(), s = c.set, abs = new Set((se && se.abs) || []);
+  return `<table class="ctab"><thead><tr><th>Élève</th><th class="n">VMA</th>${s.co.map(x => `<th class="n">${x.d} min · ${x.pc} %</th>`).join("")}</tr></thead><tbody>${c.el.filter(e => !print || !abs.has(e.id)).map(e => { const ch = se ? chOf(se, e) : []; return `<tr${abs.has(e.id) ? ' class="mut"' : ""}><td>${esc(e.n)}</td><td class="n">${nf(vOf(e), 1)}</td>${s.co.map(x => { const pj = projet(vOf(e), x.d, x.pc, s), on = ch.includes(x.d); return `<td class="n">${on ? "<b>" : ""}${plots(pj, s)} plots${on ? "</b>" : ""} <span class="xs mut">${nf(pj)} m</span></td>`; }).join("")}</tr>`; }).join("")}</tbody></table>`;
+}
+function printContrats() {
+  const c = C(), s = c.set, se = curSe();
+  $("#print").innerHTML = `<div class="cpage"><h2>Contrats · ${esc(c.nom)}${se ? " · " + esc(se.lab) + " (" + dateFR(se.date) + ")" : ""}</h2><p>Un plot tous les ${s.rep} m (${nf(s.lap / s.rep)} plots par tour de ${s.lap} m) · contrat tenu ${s.over ? "si l'élève franchit au moins le nombre de plots moins " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) : "à ± " + nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0) + " plot(s)"} · en gras : les courses choisies.</p>${ctTable(se, true)}</div>`;
+  document.body.classList.add("printing"); setTimeout(() => window.print(), 60);
 }
 function combosOf(s) { const ds = durs(s), out = []; const rec = (st, acc) => { if (acc.length === s.nC) { out.push(acc.slice()); return; } for (let i = st; i < ds.length; i++) { acc.push(ds[i]); rec(i + 1, acc); acc.pop(); } }; rec(0, []); return out.length <= 4 ? out : []; }
 function seaBar(se) {
@@ -841,19 +869,19 @@ function ficheHTML(o, s) {
   const step = s.pt, n = Math.round(o.d * 60 / step), sp = o.e ? spd(o.v, o.pc) : null;
   const times = Array.from({ length: n }, (_, i) => (i + 1) * step);
   const lab = t => step === 60 ? (t / 60) + "′" : (t % 60 ? Math.floor(t / 60) + "′30" : (t / 60) + "′");
-  const exp = t => sp ? lapShort(Math.floor(sp * t / s.rep + 1e-9) * s.rep, s) : "";
+  const exp = t => sp ? Math.floor(sp * t / s.rep + 1e-9) : "";
   const per = n > 12 ? Math.ceil(n / 2) : n, chunks = [];
   for (let i = 0; i < n; i += per) chunks.push(times.slice(i, i + per));
   const pad = (ch, cell) => Array(per - ch.length).fill(cell).join("");
-  const tb = chunks.map(ch => `<table><tr><th class="lb">Temps</th>${ch.map(t => `<th>${lab(t)}</th>`).join("")}${pad(ch, "<th></th>")}</tr><tr class="pv"><td class="lb">Prévu</td>${ch.map(t => `<td>${exp(t)}</td>`).join("")}${pad(ch, "<td></td>")}</tr><tr class="at"><td class="lb">Atteint</td>${ch.map(() => `<td></td>`).join("")}${pad(ch, "<td></td>")}</tr><tr class="rt"><td class="lb">✓ + −</td>${ch.map(() => `<td></td>`).join("")}${pad(ch, "<td></td>")}</tr></table>`).join("");
+  const tb = chunks.map(ch => `<table><tr><th class="lb">Temps</th>${ch.map(t => `<th>${lab(t)}</th>`).join("")}${pad(ch, "<th></th>")}</tr><tr class="pv"><td class="lb">Prévu</td>${ch.map(t => `<td>${exp(t)}</td>`).join("")}${pad(ch, "<td></td>")}</tr><tr class="at"><td class="lb">Franchis</td>${ch.map(() => `<td></td>`).join("")}${pad(ch, "<td></td>")}</tr><tr class="rt"><td class="lb">✓ + −</td>${ch.map(() => `<td></td>`).join("")}${pad(ch, "<td></td>")}</tr></table>`).join("");
   const dots = t => `<span>${t} ${[1, 2, 3, 4, 5].map(k => `<i>${k}</i>`).join("")}</span>`;
   const w = mm => `<span class="w" style="min-width:${mm}mm"></span>`;
   return `<div class="fc"><h4><span>${o.e ? esc(o.e.n) : "Coureur : " + w(40)}</span><span class="du">${o.d} min · ${o.pc} %</span></h4>
    <div class="l"><span>Observateur : ${o.o ? "<b>" + esc(o.o.n) + "</b>" : w(34)}</span><span>VMA : ${o.e ? "<b>" + nf(o.v, 1) + "</b>" : w(10)} km/h</span></div>
-   <div class="l"><span>Distance visée : ${o.e ? `<b>${nf(o.pj)} m</b> (${lapTxt(o.pj, s)})` : w(18) + " m"}</span><span>Contrat : ${o.e ? (s.over ? "au moins " + nf(o.pj - s.tol) + " m" : nf(o.pj - s.tol) + " à " + nf(o.pj + s.tol) + " m") : (s.over ? "visé − " + s.tol + " m au moins" : "± " + s.tol + " m")}</span></div>
-   <div class="l xs"><span>${o.e ? `Un tour en ${mmss(s.lap / sp)} · un repère toutes les ${nf(s.rep / sp, 1)} s` : `Tour de ${s.lap} m · repères tous les ${s.rep} m`}</span><span>Notez tours + mètres (2+75) · ✓ au rythme, + en avance, − en retard</span></div>
+   <div class="ct">Contrat : ${o.e ? `<b>${plTxt(o.pj, s)}</b> en ${o.d} min <span>(${nf(o.pj)} m · tenu ${contrTxt(o.pj, s)})</span>` : `${w(14)} plots en ${o.d} min <span>(tenu à ${s.over ? "− " : "± "}${nf(s.tol / s.rep, s.tol % s.rep ? 1 : 0)} plot${s.tol / s.rep > 1 ? "s" : ""})</span>`}</div>
+   <div class="l xs"><span>${o.e ? `Un plot toutes les ${nf(s.rep / sp, 1)} s · un tour = ${nf(s.lap / s.rep)} plots en ${mmss(s.lap / sp)}` : `Plots tous les ${s.rep} m · un tour = ${nf(s.lap / s.rep)} plots`}</span><span>À chaque coup de sifflet : nombre de plots franchis depuis le départ · ✓ au rythme, + en avance, − en retard</span></div>
    <div class="tbw">${tb}</div>
-   <div class="ft"><div class="l"><span>Distance finale : ${w(20)} m</span><span>Écart : ${w(14)} m</span><span>Contrat : tenu ☐ manqué ☐</span></div>
+   <div class="ft"><div class="l"><span>Plots franchis à la fin : ${w(14)}</span><span>Écart : ${w(12)} plots</span><span>Contrat : tenu ☐ manqué ☐</span></div>
    <div class="l"><span>Pouls en ${s.fcs} s : ${w(12)}</span><span class="ro">${dots("Souffle")}${dots("Muscles")}${dots("Mental")}</span></div>
    <div class="l"><span style="flex:1;display:flex;gap:2mm">Ce qui m'a aidé, ce qui m'a gêné : <span class="w" style="flex:1"></span></span></div></div></div>`;
 }
@@ -938,7 +966,7 @@ function rSaisie() {
   v.innerHTML = `${seaBar(se)}
    <div class="sfil"><div class="seg" role="group" aria-label="Filtre">${[["tous", "Toutes"], ["reste", "À compléter"]].concat(durs(s).map(d => [String(d), d + " min"])).map(([k, t]) => `<button data-act="sfil" data-v="${k}" aria-pressed="${f === k}">${t}</button>`).join("")}</div>
     <span class="chip ${nd === items.length && nd ? "ok" : ""}">${nd} / ${items.length} courses saisies</span><button class="btn sm" data-go="suivi">Propositions d'ajustement →</button></div>
-   <p class="note">Distance : en mètres (1375) ou en tours + mètres (6+175). Pointages : le repère atteint à chaque coup de sifflet, même écriture. Le pouls se saisit tel qu'il est compté (${s.fcs} s).</p>
+   <p class="note">Saisissez le nombre de plots franchis, à la fin et à chaque coup de sifflet, comme sur la fiche (un plot = ${s.rep} m ; « 1375 m » reste possible en mètres). Le pouls se saisit tel qu'il est compté (${s.fcs} s).</p>
    ${shown.length ? `<div class="cards">${shown.map(it => cardHTML(se, it)).join("")}</div>` : `<div class="empty">${items.length ? "Tout est saisi pour ce filtre." : "Aucune course prévue : choisissez les courses dans l'onglet Séance."}</div>`}
    <div class="row" style="margin-top:14px"><button class="btn" data-act="addrun">➕ Ajouter une course hors plan</button></div>`;
   if (UI.flash) { const [id, d] = UI.flash.split("|"); UI.flash = null; const cd = $(`.rc[data-el="${id}"][data-d="${d}"]`); if (cd) { cd.style.boxShadow = "0 0 0 4px var(--go)"; setTimeout(() => cd.scrollIntoView({ behavior: "smooth", block: "center" }), 80); setTimeout(() => { cd.style.boxShadow = ""; }, 4000); } }
@@ -948,10 +976,10 @@ function cardHTML(se, it) {
   const sc = k => `<div class="sc" role="group">${[1, 2, 3, 4, 5].map(v => `<button data-act="ros" data-k="${k}" data-v="${v}" aria-pressed="${R[k] === v}">${v}</button>`).join("")}</div>`;
   const pts = R.pts || [], np = pts.filter(x => x != null).length;
   return `<div class="rc${a && !a.pend ? " done" : ""}" data-el="${it.e.id}" data-d="${it.d}">
-   <div class="t"><div><b>${esc(it.e.n)}</b><div class="pj">${it.d} min à ${R.pc} % · VMA ${nf(R.v, 1)} · visé <b>${nf(R.pj)} m</b> (${lapTxt(R.pj, s)})${R.src === "tel" ? " · 📱" : ""}</div></div><span class="ob">${outChip(a)}</span></div>
-   <div class="in"><label class="f">Distance réalisée<input class="inp" data-in="dist" inputmode="text" value="${R.dist != null ? R.dist : ""}" placeholder="${nf(R.pj)} ou ${lapShort(R.pj, s)}"></label><label class="f">Pouls (${s.fcs} s)<input class="inp" data-in="fc" type="number" inputmode="numeric" min="5" max="120" value="${R.fc ? Math.round(R.fc * s.fcs / 60) : ""}"></label></div>
+   <div class="t"><div><b>${esc(it.e.n)}</b><div class="pj">${it.d} min à ${R.pc} % · VMA ${nf(R.v, 1)} · contrat <b>${plTxt(R.pj, s)}</b> (${nf(R.pj)} m, tenu ${contrTxt(R.pj, s)})${R.src === "tel" ? " · 📱" : ""}</div></div><span class="ob">${outChip(a)}</span></div>
+   <div class="in"><label class="f">Plots franchis à la fin<input class="inp" data-in="dist" inputmode="decimal" value="${R.dist != null ? (R.dist % s.rep ? R.dist + " m" : plots(R.dist, s)) : ""}" placeholder="contrat : ${plots(R.pj, s)}"></label><label class="f">Pouls (${s.fcs} s)<input class="inp" data-in="fc" type="number" inputmode="numeric" min="5" max="120" value="${R.fc ? Math.round(R.fc * s.fcs / 60) : ""}"></label></div>
    <div class="ros"><span>Souffle</span>${sc("c")}<span>Muscles</span>${sc("m")}<span>Mental</span>${sc("p")}</div>
-   <details${np ? " open" : ""}><summary>Pointages (${np}/${n})</summary><div class="ptg">${Array.from({ length: n }, (_, i) => { const t = (i + 1) * (R.pt || s.pt), x = pts[i]; return `<label>${clk(t)}<input class="inp ${ptCls(R, i, s)}" data-in="pt" data-i="${i}" value="${x != null ? lapShort(x, s) : ""}" placeholder="${lapShort(Math.floor(spd(R.v, R.pc) * t / s.rep + 1e-9) * s.rep, s)}"></label>`; }).join("")}</div></details>
+   <details${np ? " open" : ""}><summary>Plots franchis à chaque coup de sifflet (${np}/${n})</summary><div class="ptg">${Array.from({ length: n }, (_, i) => { const t = (i + 1) * (R.pt || s.pt), x = pts[i]; return `<label>${clk(t)}<input class="inp ${ptCls(R, i, s)}" data-in="pt" data-i="${i}" value="${x != null ? (x % s.rep ? x + " m" : plots(x, s)) : ""}" placeholder="${Math.floor(spd(R.v, R.pc) * t / s.rep + 1e-9)}"></label>`; }).join("")}</div></details>
    <div class="out">${outLine(a)}</div>
   </div>`;
 }
@@ -963,22 +991,22 @@ function ptCls(R, i, s) {
 const outChip = a => !a || a.pend ? `<span class="chip">à saisir</span>` : a.ok ? `<span class="chip ok">contrat tenu</span>` : `<span class="chip ko">contrat manqué</span>`;
 function outLine(a) {
   const s = ST(); if (!a || a.pend) return `<span class="mut">Saisissez la distance ou les pointages.</span>`;
-  return `<b>${sgn(a.ec)} m</b><span>${ecTxt(a, s)}</span>${a.rh ? `<span class="chip ${a.rh.p >= .8 ? "ok" : a.rh.p >= .5 ? "" : "bl"}">${a.rh.inr}/${a.rh.n} pointages dans le rythme</span>` : ""}`;
+  return `<b>${sgn(plots(a.ec, s))} plot${Math.abs(plots(a.ec, s)) > 1 ? "s" : ""}</b><span>(${sgn(a.ec)} m) ${ecTxt(a, s)}</span>${a.rh ? `<span class="chip ${a.rh.p >= .8 ? "ok" : a.rh.p >= .5 ? "" : "bl"}">${a.rh.inr}/${a.rh.n} pointages dans le rythme</span>` : ""}`;
 }
 function refreshCard(card, se) {
   const el = EL(card.dataset.el), d = +card.dataset.d, R = getR(se, el, d, false), a = ana(R, d, ST());
   card.classList.toggle("done", !!(a && !a.pend)); $(".ob", card).innerHTML = outChip(a); $(".out", card).innerHTML = outLine(a);
   $$('[data-in="pt"]', card).forEach(inp => { inp.classList.remove("ju", "av", "re"); const k = ptCls(R, +inp.dataset.i, ST()); if (k) inp.classList.add(k); });
-  const np = (R.pts || []).filter(x => x != null).length; const sm = $("summary", card); if (sm) sm.textContent = `Pointages (${np}/${Math.round(d * 60 / (R.pt || ST().pt))})`;
+  const np = (R.pts || []).filter(x => x != null).length; const sm = $("summary", card); if (sm) sm.textContent = `Plots franchis à chaque coup de sifflet (${np}/${Math.round(d * 60 / (R.pt || ST().pt))})`;
 }
 document.addEventListener("input", e => {
   const inp = e.target.closest("[data-in]"); if (!inp) return;
   const card = inp.closest(".rc"); if (!card) return;
   const se = curSe(), el = EL(card.dataset.el), d = +card.dataset.d, R = getR(se, el, d, true), s = ST();
   const k = inp.dataset.in;
-  if (k === "dist") { const v = parseDist(inp.value, s); R.dist = v != null && isFinite(v) ? Math.round(v) : null; inp.style.borderColor = v != null && !isFinite(v) ? "var(--ru)" : ""; }
+  if (k === "dist") { const v = parsePlots(inp.value, s); R.dist = v != null && isFinite(v) ? Math.round(v) : null; inp.style.borderColor = v != null && !isFinite(v) ? "var(--ru)" : ""; }
   if (k === "fc") { const v = parseInt(inp.value, 10); R.fc = v > 0 ? Math.round(v * 60 / s.fcs) : null; }
-  if (k === "pt") { const v = parseDist(inp.value, s), i = +inp.dataset.i; R.pts = R.pts || []; while (R.pts.length <= i) R.pts.push(null); R.pts[i] = v != null && isFinite(v) ? Math.round(v) : null; while (R.pts.length && R.pts[R.pts.length - 1] == null) R.pts.pop(); }
+  if (k === "pt") { const v = parsePlots(inp.value, s), i = +inp.dataset.i; R.pts = R.pts || []; while (R.pts.length <= i) R.pts.push(null); R.pts[i] = v != null && isFinite(v) ? Math.round(v) : null; while (R.pts.length && R.pts[R.pts.length - 1] == null) R.pts.pop(); }
   save(); refreshCard(card, se);
 });
 
@@ -1054,7 +1082,7 @@ function rSuivi() {
      ${P && P.lines.length ? `<div class="prop"><b>Propositions après ${esc(lastSe.lab)} (${dateFR(lastSe.date)})</b><ul>${P.lines.map(l => `<li>${l}</li>`).join("")}</ul>${P.nv != null ? `<div class="row"><button class="btn sm gold" data-act="applyv" data-v="${P.nv}">Appliquer : VMA ${nf(vOf(el), 1)} → ${nf(P.nv, 1)} km/h</button><span class="xs mut">Le nouveau projet servira dès la prochaine séance.</span></div>` : `<span class="xs mut">Pas de changement de VMA proposé.</span>`}</div>` : `<p class="note">Les propositions d'ajustement apparaissent dès qu'une course est saisie.</p>`}
     </div>
     <div class="grid2"><div class="box chart"><h3>Écart au projet</h3>${ecartSVG(runs, s)}</div><div class="box"><h3>Triangle de Rossi</h3><p class="note" style="margin:0 0 4px">Dernières sensations notées pour chaque durée (1 = facile, 5 = maximal).</p>${triSVG(Object.values(latest).map(o => ({ name: o.d + " min · " + o.se.lab, col: dCol(o.d), v: { c: o.R.c, m: o.R.m, p: o.R.p } })), "Triangle de Rossi")}</div></div>
-    ${lastRh ? `<div class="box chart"><h3>Profil d'allure : ${lastRh.d} min, ${esc(lastRh.se.lab)}</h3><p class="note" style="margin:0 0 4px">Avance (rouille) ou retard (bleu) sur la distance prévue à chaque pointage ; la bande dorée correspond à un repère près. ${(t => t.charAt(0).toUpperCase() + t.slice(1))(rhTxt(lastRh.a.rh.p))} : ${lastRh.a.rh.inr}/${lastRh.a.rh.n}${Math.abs(lastRh.a.rh.trend) > 8 ? (lastRh.a.rh.trend < 0 ? " · départ trop rapide" : " · fin plus rapide que le début") : ""}.</p>${profilSVG(lastRh, s)}</div>` : ""}
+    ${lastRh ? `<div class="box chart"><h3>Profil d'allure : ${lastRh.d} min, ${esc(lastRh.se.lab)}</h3><p class="note" style="margin:0 0 4px">Avance (rouille) ou retard (bleu) sur la distance prévue à chaque pointage ; la bande dorée correspond à un plot près. ${(t => t.charAt(0).toUpperCase() + t.slice(1))(rhTxt(lastRh.a.rh.p))} : ${lastRh.a.rh.inr}/${lastRh.a.rh.n}${Math.abs(lastRh.a.rh.trend) > 8 ? (lastRh.a.rh.trend < 0 ? " · départ trop rapide" : " · fin plus rapide que le début") : ""}.</p>${profilSVG(lastRh, s)}</div>` : ""}
     <div class="box"><h3>Toutes ses courses</h3>${runs.length ? `<div class="scroll"><table><thead><tr><th>Séance</th><th>Course</th><th class="n">VMA</th><th class="n">Visé</th><th class="n">Réalisé</th><th class="n">Écart</th><th>Contrat</th><th>Rythme</th><th class="n">Pouls</th><th>Rossi S · Mu · Me</th>${J ? '<th class="n">Jetons</th>' : ""}</tr></thead><tbody>${runs.map((o, i) => `<tr><td>${esc(o.se.lab)}<br><span class="xs mut">${dateFR(o.se.date)}</span></td><td>${o.d} min · ${o.R.pc} %${o.R.src === "tel" ? " 📱" : ""}</td><td class="n">${nf(o.R.v, 1)}</td><td class="n">${nf(o.R.pj)}</td><td class="n">${nf(o.a.dist)}</td><td class="n"><b>${sgn(o.a.ec)}</b></td><td>${o.a.ok ? '<span class="chip ok">tenu</span>' : '<span class="chip ko">manqué</span>'}</td><td>${o.a.rh ? o.a.rh.inr + "/" + o.a.rh.n : "—"}</td><td class="n">${o.R.fc ? o.R.fc : "—"}</td><td>${[o.R.c, o.R.m, o.R.p].map(x => x || "–").join(" · ")}</td>${J ? `<td class="n" title="${esc(J.det[i].why.join(", "))}">${J.det[i].j ? "+" + J.det[i].j : "0"}</td>` : ""}</tr>`).join("")}</tbody></table></div>` : `<p class="note">Aucune course saisie.</p>`}</div>
    </div></div>`;
 }
@@ -1108,12 +1136,12 @@ function rPrincipe() {
   const s = ST();
   $("#v-principe").innerHTML = `<div class="grid2">
   <div class="box"><h2>La forme de pratique</h2><p>Courir longtemps à une allure choisie et la tenir. Chaque élève court ${s.nC === 1 ? "une durée" : s.nC + " durées"} parmi ${s.co.map(x => x.d + " min").join(", ")}, à un pourcentage de sa VMA (${s.co.map(x => x.pc + " % sur " + x.d + " min").join(", ")}). La distance visée devient son contrat.</p>
-   <p>Des repères sont posés tous les ${s.rep} m sur un tour de ${s.lap} m. À chaque pointage (${s.pt === 60 ? "toutes les minutes" : "toutes les 30 s"}), l'observateur note le repère atteint : l'élève sait s'il est en avance, en retard ou dans le rythme.</p></div>
+   <p>Des repères sont posés tous les ${s.rep} m sur un tour de ${s.lap} m. À chaque pointage (${s.pt === 60 ? "toutes les minutes" : "toutes les 30 s"}), l'observateur note le nombre de plots franchis depuis le départ et le compare au nombre prévu, inscrit sur la fiche : l'élève sait s'il est en avance, en retard ou dans le rythme.</p></div>
   <div class="box"><h2>Les calculs</h2><ul style="padding-left:18px;margin:0">
    <li><b>Distance visée</b> = VMA (km/h) ÷ 3,6 × pourcentage × durée (s), arrondie au repère le plus proche.</li>
    <li><b>Écart</b> = distance réalisée − distance visée.</li>
    <li><b>Contrat tenu</b> : ${s.over ? `au moins la distance visée − ${s.tol} m (faire plus est autorisé).` : `à ± ${s.tol} m de la distance visée (faire plus n'est pas autorisé).`}</li>
-   <li><b>Pointage dans le rythme</b> : le coureur est au repère prévu, à un repère près.</li>
+   <li><b>Contrat en plots</b> = distance visée ÷ ${s.rep} m.</li><li><b>Pointage dans le rythme</b> : le nombre de plots franchis est celui prévu, à un plot près.</li>
    <li><b>VMA à essayer</b> = vitesse réelle ÷ pourcentage visé, arrondie à 0,5 km/h.</li></ul></div>
   <div class="box"><h2>Les propositions d'ajustement</h2><p>Après chaque séance, l'outil croise trois informations : l'écart au contrat, les sensations (triangle de Rossi) et le pouls rapporté à la FC maximale théorique (220 − âge).</p><ul style="padding-left:18px;margin:0">
    <li>Plus loin que prévu avec des sensations modérées : la VMA est relevée.</li>
@@ -1167,33 +1195,33 @@ function rTel() {
   }
   if (T.step === "course") {
     const ch = me[3] || [];
-    box.innerHTML = `<div class="tw">${bar}<h2>Quelle course ?</h2><p class="note">VMA retenue : ${nf(me[2], 1)} km/h${ch.length ? " · courses prévues en couleur" : ""}.</p><div class="tco">${s.co.map(x => { const pj = projet(me[2], x.d, x.pc, s); return `<button data-act="t-d" data-d="${x.d}" class="${ch.length && !ch.includes(x.d) ? "dim" : ""}"><span><b>${x.d} min</b><br><span class="sm">à ${x.pc} % de ta VMA</span></span><span style="text-align:right"><b style="font-size:26px">${nf(pj)} m</b><br><span class="sm mut">${lapTxt(pj, s)}</span></span></button>`; }).join("")}</div>
+    box.innerHTML = `<div class="tw">${bar}<h2>Quelle course ?</h2><p class="note">VMA retenue : ${nf(me[2], 1)} km/h${ch.length ? " · courses prévues en couleur" : ""}.</p><div class="tco">${s.co.map(x => { const pj = projet(me[2], x.d, x.pc, s); return `<button data-act="t-d" data-d="${x.d}" class="${ch.length && !ch.includes(x.d) ? "dim" : ""}"><span><b>${x.d} min</b><br><span class="sm">à ${x.pc} % de ta VMA</span></span><span style="text-align:right"><b style="font-size:26px">${plTxt(pj, s)}</b><br><span class="sm mut">${nf(pj)} m</span></span></button>`; }).join("")}</div>
      ${T.hist.length ? `<p class="note">Déjà courues sur ce téléphone : ${T.hist.slice(-4).map(h => esc(h.n) + " " + h.d + " min").join(" · ")}. <button class="btn sm ghost" data-act="t-lastqr">Revoir le dernier QR code</button></p>` : ""}
      <button class="btn ghost" data-act="t-who">Changer d'élève</button></div>`; return;
   }
   const tg = tTarget();
   if (T.step === "ready") {
     box.innerHTML = `<div class="tw">${bar}<h2>${T.d} min à ${tg.pc} %</h2>
-     <div class="tstat ju">Ton contrat : ${nf(tg.pj)} m<small>${lapLong(tg.pj, s)} · ${s.over ? "au moins " + nf(tg.pj - s.tol) + " m" : "entre " + nf(tg.pj - s.tol) + " et " + nf(tg.pj + s.tol) + " m"}</small></div>
-     <div class="tinfo"><div><b>${clk(s.lap / tg.sp)}</b><span>un tour</span></div><div><b>${nf(s.rep / tg.sp, 1)} s</b><span>entre deux repères</span></div><div><b>${nf(tg.pj / s.rep)}</b><span>repères à passer</span></div></div>
-     <p class="note">Au signal de départ, touche « Départ ». Ensuite, touche le grand bouton à chaque repère (tous les ${s.rep} m) : le téléphone te dit si tu es en avance, en retard ou dans le rythme.</p>
+     <div class="tstat ju">Ton contrat : ${plTxt(tg.pj, s)}<small>${nf(tg.pj)} m en ${T.d} min · tenu ${contrTxt(tg.pj, s)}</small></div>
+     <div class="tinfo"><div><b>${clk(s.lap / tg.sp)}</b><span>un tour</span></div><div><b>${nf(s.rep / tg.sp, 1)} s</b><span>entre deux plots</span></div><div><b>${nf(s.lap / s.rep)}</b><span>plots par tour</span></div></div>
+     <p class="note">Au signal de départ, touche « Départ ». Ensuite, touche le grand bouton à chaque plot franchi (tous les ${s.rep} m) : le téléphone te dit si tu es en avance, en retard ou dans le rythme.</p>
      <button class="tap" data-act="t-go" style="min-height:26vh">Départ !<small>au signal</small></button>
      <button class="btn ghost" data-act="t-back">← Changer de course</button></div>`; return;
   }
   if (T.step === "run") {
     box.innerHTML = `<div class="tw">${bar}<div class="clock" id="tClock">0:00</div><p class="note" style="text-align:center;margin:-6px 0 0" id="tLeft"></p>
-     <div class="tstat ne" id="tStat">C'est parti !<small>Touche le bouton à chaque repère</small></div>
-     <div class="tinfo"><div><b id="tN">0</b><span>repères</span></div><div><b id="tDist">0 m</b><span>parcourus</span></div><div><b id="tNext">0</b><span>repère prévu maintenant</span></div></div>
-     <button class="tap" data-act="t-tap" id="tTap">Repère ✓<small id="tTapS">repère 1 · ${s.rep} m</small></button>
+     <div class="tstat ne" id="tStat">C'est parti !<small>Touche le bouton à chaque plot</small></div>
+     <div class="tinfo"><div><b id="tN">0</b><span>plots franchis</span></div><div><b id="tGoal">${plots(tg.pj, s)}</b><span>plots du contrat</span></div><div><b id="tNext">0</b><span>plot prévu maintenant</span></div></div>
+     <button class="tap" data-act="t-tap" id="tTap">Plot ✓<small id="tTapS">plot 1 sur ${plots(tg.pj, s)}</small></button>
      <div class="trow"><button class="btn" data-act="t-undo">↶ Annuler le dernier</button><button class="btn ghost danger" data-act="t-stop">Arrêter la course</button></div></div>`;
     getWake(); tUpd(); tick = setInterval(tUpd, 200); return;
   }
   if (T.step === "end") {
     const dist = tDist();
     box.innerHTML = `<div class="tw">${bar}<h2>Fin de la course</h2>
-     <div class="tstat ${tOkCls(dist, tg)}" id="tEndS">${nf(dist)} m<small>${tEcTxt(dist, tg)}</small></div>
-     <p class="note">Au coup de sifflet final, où étais-tu ? Corrige d'un repère si besoin.</p>
-     <div class="trow"><button class="btn" data-act="t-adj" data-v="-1">− 1 repère</button><button class="btn" data-act="t-adj" data-v="1">+ 1 repère</button></div>
+     <div class="tstat ${tOkCls(dist, tg)}" id="tEndS">${plTxt(dist, s)}<small>${tEcTxt(dist, tg)}</small></div>
+     <p class="note">Au coup de sifflet final, combien de plots avais-tu franchis ? Corrige d'un plot si besoin.</p>
+     <div class="trow"><button class="btn" data-act="t-adj" data-v="-1">− 1 plot</button><button class="btn" data-act="t-adj" data-v="1">+ 1 plot</button></div>
      <label class="f">Pouls compté en ${s.fcs} s<input class="inp" id="tFc" type="number" inputmode="numeric" min="5" max="120" value="${T.run.fcn || ""}" style="min-height:52px;font-size:22px"></label>
      ${["c", "m", "p"].map(k => `<div><p style="margin:0 0 4px;font-weight:700">${{ c: "Mon souffle", m: "Mes muscles", p: "Mon mental" }[k]} <span class="xs mut">1 facile · 5 maximal</span></p><div class="big5">${[1, 2, 3, 4, 5].map(v => `<button data-act="t-ros" data-k="${k}" data-v="${v}" aria-pressed="${T.run[k] === v}">${v}</button>`).join("")}</div></div>`).join("")}
      <label class="f">Ce qui m'a aidé, ce qui m'a gêné<textarea class="inp" id="tX" maxlength="120" style="min-height:70px">${esc(T.run.x || "")}</textarea></label>
@@ -1202,7 +1230,7 @@ function rTel() {
   if (T.step === "res") {
     const h = T.hist[T.hist.length - 1], R = h.r, a = ana(R, h.d, s);
     box.innerHTML = `<div class="tw">${bar}<h2>${esc(h.n)} · ${h.d} min</h2>
-     <div class="tstat ${a.ok ? "ju" : a.ec > 0 ? "av" : "re"}">${a.ok ? "Contrat tenu !" : "Contrat manqué"}<small>${nf(a.dist)} m pour ${nf(R.pj)} m visés (${sgn(a.ec)} m)${a.rh ? " · " + a.rh.inr + "/" + a.rh.n + " pointages dans le rythme" : ""}</small></div>
+     <div class="tstat ${a.ok ? "ju" : a.ec > 0 ? "av" : "re"}">${a.ok ? "Contrat tenu !" : "Contrat manqué"}<small>${plTxt(a.dist, s)} pour un contrat de ${plTxt(R.pj, s)} (${sgn(plots(a.ec, s))})${a.rh ? " · " + a.rh.inr + "/" + a.rh.n + " pointages dans le rythme" : ""}</small></div>
      ${a.rh ? `<div class="chart">${profilSVG({ R, a, d: h.d }, s)}</div>` : ""}
      ${T.cfg.k ? `<div class="tqr"><p style="font-weight:700;margin:0 0 6px">Montre ce QR code à ton enseignant</p><div class="qrw">${qrSVG(h.link)}</div></div><button class="btn" data-act="t-copy">Copier le code (à envoyer)</button>` : `<p class="note">Sans classe, le résultat reste sur ce téléphone.</p>`}
      <div class="trow"><button class="btn pri" data-act="t-again">Nouvelle course</button><button class="btn" data-act="t-who">Changer d'élève</button></div></div>`;
@@ -1210,7 +1238,7 @@ function rTel() {
 }
 const tDist = () => Math.max(0, (T.run.taps.length + (T.run.adj || 0)) * tSet().rep);
 const tOkCls = (dist, tg) => { const s = tSet(), ec = dist - tg.pj; return (s.over ? ec >= -s.tol : Math.abs(ec) <= s.tol) ? "ju" : ec > 0 ? "av" : "re"; };
-const tEcTxt = (dist, tg) => { const s = tSet(), ec = dist - tg.pj, ok = s.over ? ec >= -s.tol : Math.abs(ec) <= s.tol; return (ok ? "Contrat tenu" : "Contrat manqué") + " · " + sgn(ec) + " m par rapport aux " + nf(tg.pj) + " m visés"; };
+const tEcTxt = (dist, tg) => { const s = tSet(), ec = dist - tg.pj, ok = s.over ? ec >= -s.tol : Math.abs(ec) <= s.tol; return (ok ? "Contrat tenu" : "Contrat manqué") + " · " + sgn(plots(ec, s)) + " par rapport aux " + plTxt(tg.pj, s) + " du contrat"; };
 function tUpd() {
   if (!T || T.step !== "run") { clearInterval(tick); return; }
   const s = tSet(), tg = tTarget(), el = tElapsed(), D = T.d * 60, n = T.run.taps.length;
@@ -1218,16 +1246,16 @@ function tUpd() {
   $("#tClock").textContent = clk(el); $("#tLeft").textContent = "reste " + clk(D - el) + " sur " + T.d + " min";
   const nextT = (n + 1) * s.rep / tg.sp, due = Math.floor(tg.sp * el / s.rep + 1e-9), nx = $("#tNext");
   nx.textContent = due; nx.style.color = due > n + 1 ? "var(--blk)" : "";
-  if (el > nextT + s.mrg) { const st = $("#tStat"); st.className = "tstat re"; st.innerHTML = `Accélère !<small>${nf(el - nextT)} s de retard : tu devrais être au repère ${due}</small>`; }
+  if (el > nextT + s.mrg) { const st = $("#tStat"); st.className = "tstat re"; st.innerHTML = `Accélère !<small>${nf(el - nextT)} s de retard : tu devrais être au plot ${due}</small>`; }
 }
 function tTap() {
   const s = tSet(), tg = tTarget(), el = tElapsed(); if (el < 1) return;
   T.run.taps.push(Math.round(el * 10) / 10); T.run.last = Date.now(); tsave();
   const n = T.run.taps.length, dist = n * s.rep, delta = el - dist / tg.sp, st = $("#tStat");
-  let cls = "ju", t = "Dans le rythme", sub = `repère ${n} à ${clk(el)} (prévu ${clk(dist / tg.sp)})`;
+  let cls = "ju", t = "Dans le rythme", sub = `plot ${n} à ${clk(el)} (prévu à ${clk(dist / tg.sp)})`;
   if (delta > s.mrg) { cls = "re"; t = `En retard de ${nf(delta)} s`; } else if (delta < -s.mrg) { cls = "av"; t = `En avance de ${nf(-delta)} s`; }
   st.className = "tstat " + cls; st.innerHTML = `${t}<small>${sub}</small>`;
-  $("#tN").textContent = n; $("#tDist").textContent = nf(dist) + " m"; $("#tTapS").textContent = `repère ${n + 1} · ${nf(dist + s.rep)} m`;
+  $("#tN").textContent = n; $("#tTapS").textContent = `plot ${n + 1} sur ${plots(tg.pj, s)}`;
   try { navigator.vibrate && navigator.vibrate(cls === "ju" ? 40 : [60, 60, 60]); } catch (e) {}
   tUpd();
 }
@@ -1325,6 +1353,7 @@ document.addEventListener("click", async e => {
     case "chall": { const se = curSe(), v = b.dataset.v.split(",").map(Number); c.el.forEach(el => se.ch[el.id] = v.slice()); save(); rSeance(); break; }
     case "copyplan": { const se = curSe(), s = c.set; const txt = [`${c.nom} · ${se.lab} (${dateFR(se.date)})`].concat(plan(se).map((w, i) => `\nVague ${i + 1}${w.g ? " (groupe " + w.g + ")" : ""} : ${w.ds.join(" et ")} min\n` + w.rows.map(r => `- ${r.e.n} : ${r.d} min, ${r.pj} m (${lapTxt(r.pj, s)})${r.o ? ", observé par " + r.o.n : ""}`).join("\n"))).join("\n"); toast(await copyText(txt) ? "Plan copié." : "Copie impossible.", false); break; }
     case "print": printFiches(b.dataset.m); break;
+    case "printct": printContrats(); break;
     case "telqr": { const link = await telLink(); $("#telQR").innerHTML = link.length > 2300 ? `<p class="note">Le lien est trop long pour un QR code : copiez-le et envoyez-le aux élèves.</p>` : `<div class="qrw">${qrSVG(link)}</div><p class="note" style="margin-top:6px">QR code de « ${esc(c.nom)} », ${esc(curSe().lab)}. Refaites-le si vous changez les élèves, les VMA ou les courses.</p>`; break; }
     case "telcopy": toast(await copyText(await telLink()) ? "Lien copié : envoyez-le aux téléphones (ENT, messagerie)." : "Copie impossible.", false); break;
     case "respaste": { const txt = $("#resPaste").value, codes = txt.match(/(?:res=)?[zj][A-Za-z0-9_-]{20,}/g) || []; let ok = 0; const err = []; for (const k of codes) { const r = await importRes(k.replace(/^res=/, "")); if (r.ok) ok++; else err.push(r.err); } toast(ok ? plur(ok, "résultat ajouté", "résultats ajoutés") + " à la saisie." + (err.length ? " " + err.length + " illisible(s)." : "") : "Aucun code reconnu.", !ok); if (ok) go("saisie"); break; }
@@ -1382,9 +1411,9 @@ async function telAct(a, b) {
     case "t-back": T.step = "course"; break;
     case "t-go": T.run = { t0: Date.now(), taps: [], adj: 0 }; T.step = "run"; try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} break;
     case "t-tap": tTap(); return;
-    case "t-undo": if (T.run.taps.length) { T.run.taps.pop(); tsave(); const st = $("#tStat"); st.className = "tstat ne"; st.innerHTML = "Dernier repère annulé<small>Touche le bouton au prochain repère</small>"; $("#tN").textContent = T.run.taps.length; $("#tDist").textContent = nf(T.run.taps.length * tSet().rep) + " m"; $("#tTapS").textContent = `repère ${T.run.taps.length + 1} · ${nf((T.run.taps.length + 1) * tSet().rep)} m`; } return;
+    case "t-undo": if (T.run.taps.length) { T.run.taps.pop(); tsave(); const st = $("#tStat"); st.className = "tstat ne"; st.innerHTML = "Dernier plot annulé<small>Touche le bouton au prochain plot</small>"; $("#tN").textContent = T.run.taps.length; $("#tTapS").textContent = `plot ${T.run.taps.length + 1} sur ${plots(tTarget().pj, tSet())}`; } return;
     case "t-stop": if (!arm(b, "Toucher encore pour arrêter")) return; clearInterval(tick); T.step = "end"; T.run.end = tElapsed(); relWake(); break;
-    case "t-adj": T.run.adj = (T.run.adj || 0) + +b.dataset.v; if (T.run.taps.length + T.run.adj < 0) T.run.adj = -T.run.taps.length; tsave(); { const tg = tTarget(), d = tDist(), st = $("#tEndS"); st.className = "tstat " + tOkCls(d, tg); st.innerHTML = `${nf(d)} m<small>${tEcTxt(d, tg)}</small>`; } return;
+    case "t-adj": T.run.adj = (T.run.adj || 0) + +b.dataset.v; if (T.run.taps.length + T.run.adj < 0) T.run.adj = -T.run.taps.length; tsave(); { const tg = tTarget(), d = tDist(), st = $("#tEndS"); st.className = "tstat " + tOkCls(d, tg); st.innerHTML = `${plTxt(d, tSet())}<small>${tEcTxt(d, tg)}</small>`; } return;
     case "t-ros": T.run[b.dataset.k] = +b.dataset.v; T.run.fcn = ($("#tFc") || {}).value; T.run.x = ($("#tX") || {}).value; tsave(); $$(`[data-act="t-ros"][data-k="${b.dataset.k}"]`).forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === T.run[b.dataset.k]))); return;
     case "t-val": await tValidate(); return;
     case "t-copy": { const h = T.hist[T.hist.length - 1]; toast(await copyText(h.link) ? "Code copié : envoyez-le à l'enseignant." : "Copie impossible.", false); return; }
