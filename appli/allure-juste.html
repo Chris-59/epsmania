@@ -138,6 +138,12 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .elt .vma{width:84px}
 @media(max-width:700px){.elt thead{display:none}.elt,.elt tbody{display:block}.elt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}.elt td{border:0;padding:0}.elt td:first-child{grid-column:1/-1}.elt .vma{width:100%}}
 
+/* tests VMA */
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}
+.tcards button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 14px}
+.tcards button b{font:700 21px/1.1 var(--display)}.tcards button span{font-size:13px;color:var(--mu)}
+.tcards button[aria-pressed=true]{border:2px solid var(--ru);padding:9px 13px;background:color-mix(in srgb,var(--ru) 8%,var(--sf))}
+.ttab td{vertical-align:middle}.ttab .inp{min-height:38px;padding:5px 8px}
 /* séance */
 .seabar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
 .seabar label.f{flex:1 1 180px}
@@ -291,13 +297,14 @@ body.tel main{padding:0}
   <button class="tool fsb" type="button" id="btnFull" title="Plein écran" aria-label="Plein écran">⛶</button>
  </div>
  <nav class="navt" id="tabs" aria-label="Rubriques">
-  <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
+  <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 35 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 12 décembre 2026, 11 h 39 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
+<section class="view" id="v-tests"></section>
 <section class="view" id="v-seance"></section>
 <section class="view" id="v-saisie"></section>
 <section class="view" id="v-suivi"></section>
@@ -544,7 +551,8 @@ function render() {
   renderClassSel();
   $$("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === UI.view ? "true" : "false"));
   $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + UI.view));
-  const f = { accueil: rAccueil, reglages: rReglages, seance: rSeance, saisie: rSaisie, suivi: rSuivi, bilan: rBilan, principe: rPrincipe, sauvegarde: rSauvegarde }[UI.view];
+  if (UI.view !== "tests" && typeof band !== "undefined" && band) bandStop();
+  const f = { accueil: rAccueil, reglages: rReglages, tests: rTests, seance: rSeance, saisie: rSaisie, suivi: rSuivi, bilan: rBilan, principe: rPrincipe, sauvegarde: rSauvegarde }[UI.view];
   if (f) f();
 }
 const needClass = () => `<div class="empty"><p>Aucune classe pour l'instant.</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="newcls">Créer une classe</button><button class="btn" data-act="demo">Essayer avec l'exemple</button></div></div>`;
@@ -567,7 +575,7 @@ function rAccueil() {
     <div class="kv">${(() => { const t = classStats(); return `<div><b>${t.n}</b><span>courses saisies</span></div><div><b>${t.n ? nf(t.ok / t.n * 100) + " %" : "—"}</b><span>contrats tenus</span></div><div><b>${t.rn ? nf(t.rp * 100) + " %" : "—"}</b><span>pointages dans le rythme</span></div><div><b>${t.n ? nf(t.ae) + " m" : "—"}</b><span>écart moyen au projet</span></div>`; })()}</div>
     <div class="row"><button class="btn" data-go="saisie">Saisir des résultats</button><button class="btn" data-go="bilan">Voir le bilan</button>${c.demo ? `<button class="btn ghost sm danger" data-act="deldemo">Supprimer l'exemple</button>` : ""}</div></div>` : ""}
   <div class="steps4">
-    <div class="box"><span class="num">1</span><h3>Votre classe</h3><p class="sm">Importez la liste (CSV de Pronote, de l'ENT ou d'un tableur) avec ou sans VMA. Plusieurs classes dans le même outil.</p></div>
+    <div class="box"><span class="num">1</span><h3>Votre classe</h3><p class="sm">Importez la liste (CSV de Pronote, de l'ENT ou d'un tableur) avec ou sans VMA, ou estimez-la avec un test (Luc Léger, VAM-Éval, demi-Cooper, Cooper). Plusieurs classes dans le même outil.</p></div>
     <div class="box"><span class="num">2</span><h3>Courses et contrat</h3><p class="sm">3, 6 et 9 minutes à 120, 100 et 85 % de VMA ; deux courses sur trois par élève ; tour, repères et tolérance.</p></div>
     <div class="box"><span class="num">3</span><h3>Au bord de la piste</h3><p class="sm">Plan de passage par vagues, fiches d'observation à imprimer, ou téléphone de l'élève qui annonce le rythme.</p></div>
     <div class="box"><span class="num">4</span><h3>Après la séance</h3><p class="sm">Saisie, propositions d'ajustement, triangle de Rossi, suivi individuel et bilan de la séquence${ST().game ? ", personnages qui évoluent" : ""}.</p></div>
@@ -1163,6 +1171,7 @@ function rPrincipe() {
    <li>Moins loin que prévu sans effort marqué : la VMA est gardée, l'élève s'appuie sur les repères.</li>
    <li>Contrat tenu avec aisance (sensations à 2 au plus) : la VMA peut être relevée de 0,5 km/h.</li></ul><p class="note" style="margin-top:8px">Ce ne sont que des propositions : vous les appliquez d'un geste, élève par élève ou pour toute la classe.</p></div>
   <div class="box"><h2>Le triangle de Rossi</h2><p>Trois sensations notées de 1 à 5 après chaque course : le souffle (cardio-respiratoire), les muscles (musculo-articulaire), le mental (psychologique). Le niveau 3 correspond à un effort soutenu mais tenable.</p><p class="note">Source : D. Rossi, in Groupe EPIC de l'AE-EPS (Fayaubost, Gibon, Rossi), <i>Une démarche EPIC pour apprendre et enseigner en EPS</i>, AE-EPS, 2021.</p></div>
+  <div class="box"><h2>Les tests de VMA</h2><ul style="padding-left:18px;margin:0"><li><b>Luc Léger</b> (navette 20 m, départ 8,5 km/h, + 0,5 km/h par palier) : VMA = 8 + 0,5 × palier (Léger et al., 1988), souvent un peu inférieure à la VMA sur piste.</li><li><b>VAM-Éval</b> (piste, plots tous les 20 m, départ 8 km/h, + 0,5 km/h par minute ; Cazorla et Léger, 1993) : VMA = vitesse du dernier palier terminé.</li><li><b>Demi-Cooper</b> (6 min) : VMA = distance (m) ÷ 100.</li><li><b>Cooper</b> (12 min) : VO2max = 22,35 × distance (km) − 11,29, puis VMA = VO2max ÷ 3,5.</li></ul><p class="note" style="margin-top:8px">Onglet « Tests VMA » : bande sonore ou chronomètre, saisie des résultats, VMA retenue d'un geste.</p></div>
   <div class="box"><h2>Le mode téléphone</h2><p>Le téléphone affiche le contrat, le temps au tour et le temps entre deux repères. L'élève lance le chrono au signal, puis touche l'écran à chaque repère : « dans le rythme » à ± ${s.mrg} s près, sinon « en avance » ou « en retard ». À la fin, il note son pouls et ses sensations, puis montre un QR code à l'enseignant.</p></div>
   <div class="box"><h2>Les personnages</h2><p>${s.game ? "Activés pour cette classe." : "Désactivés pour cette classe."} Le choix se fait classe par classe (Réglages, étape Classe ou Options), et un élève peut aussi courir sans personnage. Souvent apprécié en début de collège, moins ensuite. Chaque élève suit un personnage qui évolue sur cinq niveaux. Un jeton par contrat tenu, un jeton quand 80 % des pointages sont dans le rythme, un jeton quand l'élève progresse par rapport à sa course précédente de même durée.</p><div class="row">${LEVELS.map(l => `<span class="chip">${l.n}. ${l.t} : ${l.min} ★</span>`).join("")}</div></div>
   </div>`;
@@ -1332,6 +1341,113 @@ function demo() {
   saveNow(); UI.step = 0; go("seance"); toast("Exemple chargé : trois séances saisies, la quatrième est prête.");
 }
 
+/* ================= TESTS VMA ================= */
+const TESTS = {
+  leger: { n: "Luc Léger (navette 20 m)", short: "Luc Léger", unit: "palier", band: true,
+    what: "Course navette entre deux lignes distantes de 20 m, au rythme d'une bande sonore. Départ à 8,5 km/h, puis + 0,5 km/h à chaque palier d'environ une minute. Un bip à chaque ligne, trois bips au changement de palier.",
+    mat: "Un espace plat de 20 m (gymnase, cour), deux lignes, la bande sonore ci-dessous.",
+    how: "L'élève s'arrête quand il ne peut plus atteindre la ligne au bip (deux fois de suite, ou avec plus de 2 m de retard). L'observateur note le dernier palier annoncé ; un demi-palier s'écrit 9,5.",
+    calc: "VMA estimée = 8 + 0,5 × palier (Léger et al., 1988).",
+    lim: "Les demi-tours freinent : la VMA obtenue est souvent un peu inférieure à celle mesurée sur piste.",
+    vma: v => v >= 1 && v <= 22 ? 8 + 0.5 * v : null, ph: "palier, ex. 7,5" },
+  vameval: { n: "VAM-Éval (piste, plots tous les 20 m)", short: "VAM-Éval", unit: "km/h", band: true,
+    what: "Course continue sur piste balisée par des plots tous les 20 m, au rythme d'une bande sonore : l'élève doit être à hauteur d'un plot à chaque bip. Départ à 8 km/h, puis + 0,5 km/h chaque minute (Cazorla et Léger, 1993).",
+    mat: "Une piste ou un anneau balisé tous les 20 m (plots), la bande sonore ci-dessous.",
+    how: "L'élève s'arrête quand il est en retard à plusieurs plots de suite. L'observateur note la vitesse du dernier palier terminé, affichée par la bande.",
+    calc: "VMA = vitesse du dernier palier terminé (km/h).",
+    lim: "Test long pour les meilleurs coureurs (plus de 15 minutes au-delà de 15 km/h) ; il demande d'apprendre à suivre les bips.",
+    vma: v => v >= 7 && v <= 24 ? v : null, ph: "km/h, ex. 11,5" },
+  demi: { n: "Demi-Cooper (6 minutes)", short: "Demi-Cooper", unit: "m", band: false, dur: 6,
+    what: "Courir la plus grande distance possible en 6 minutes, à une allure la plus régulière possible.",
+    mat: "Une piste ou un anneau balisé (vos plots), un chronomètre (ci-dessous : bip à chaque minute et signal final).",
+    how: "Au signal final, l'élève s'arrête ; l'observateur compte la distance (tours + mètres, ou en mètres).",
+    calc: "VMA (km/h) = distance en mètres ÷ 100 (1 100 m → 11 km/h).",
+    lim: "Le résultat dépend de la capacité à doser son effort : un départ trop rapide fait baisser la VMA obtenue. C'est aussi un bon premier travail sur la régularité.",
+    vma: m => m >= 300 && m <= 2600 ? m / 100 : null, ph: "m ou tours+m" },
+  cooper: { n: "Cooper (12 minutes)", short: "Cooper", unit: "m", band: false, dur: 12,
+    what: "Courir la plus grande distance possible en 12 minutes.",
+    mat: "Une piste ou un anneau balisé, un chronomètre (ci-dessous : bip à chaque minute et signal final).",
+    how: "Au signal final, l'élève s'arrête ; l'observateur compte la distance parcourue.",
+    calc: "VO2max = 22,35 × distance (km) − 11,29, puis VMA = VO2max ÷ 3,5 (2,2 km → 10,8 km/h).",
+    lim: "Douze minutes, c'est long pour soutenir une allure proche de la VMA : le test est exigeant et moins précis que le demi-Cooper au collège.",
+    vma: m => m >= 800 && m <= 5000 ? (22.351 * m / 1000 - 11.288) / 3.5 : null, ph: "m ou tours+m" }
+};
+let AC = null, band = null;
+function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } return AC; }
+function beep(f = 880, dur = 0.12, when = 0, vol = 0.35) { const a = audio(); if (!a) return; const o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.value = f; o.connect(g); g.connect(a.destination); const t = a.currentTime + when; o.start(t); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.stop(t + dur + 0.02); }
+/* plans de bande : un bip par intervalle de 20 m */
+function bandPlan(k) {
+  const plan = []; let t = 0;
+  if (k === "leger") { for (let p = 1; p <= 21; p++) { const v = 8 + 0.5 * p, iv = 72 / v, n = Math.round(60 / iv); for (let i = 1; i <= n; i++) { t += iv; plan.push({ t, p, i, n, v }); } } }
+  else if (k === "vameval") { let i = 0; while (t < 1800) { const p = Math.floor(t / 60 + 1e-9), v = 8 + 0.5 * p; t += 72 / v; i++; plan.push({ t, p, i, v }); } }
+  else { const D = TESTS[k].dur * 60; for (let s = 60; s <= D; s += 60) plan.push({ t: s, min: s / 60, end: s === D }); }
+  return plan;
+}
+function rTests() {
+  const c = C(), v = $("#v-tests");
+  if (!c) { v.innerHTML = `<h2 style="margin-bottom:10px">Tests VMA</h2>` + needClass(); return; }
+  const k = UI.test || "demi", T0 = TESTS[k], s = c.set;
+  UI.tdate = UI.tdate || todayISO();
+  v.innerHTML = `<div class="box"><h2>Estimer la VMA</h2><p class="sm">Choisissez un test, faites-le passer, puis saisissez les résultats : la VMA de chaque élève se calcule seule et peut remplacer celle qui sert aux contrats.</p>
+   <div class="tcards">${Object.entries(TESTS).map(([kk, t]) => `<button data-act="tsel" data-k="${kk}" aria-pressed="${kk === k}"><b>${t.short}</b><span>${{ leger: "navette 20 m · bande sonore", vameval: "piste · bande sonore", demi: "6 minutes · distance", cooper: "12 minutes · distance" }[kk]}</span></button>`).join("")}</div></div>
+  <div class="grid2"><div class="box"><h3>${T0.n}</h3>
+    <p><b>Principe.</b> ${T0.what}</p><p><b>Matériel.</b> ${T0.mat}</p><p><b>Déroulement.</b> ${T0.how}</p><p><b>Calcul.</b> ${T0.calc}</p><p class="note"><b>Limite.</b> ${T0.lim}</p></div>
+   <div class="box"><h3>${T0.band ? "Bande sonore" : "Chronomètre du test"}</h3>
+    <div class="clock" id="bClock" style="font-size:clamp(54px,9vw,88px)">${T0.band ? "0:00" : T0.dur + ":00"}</div>
+    ${T0.band ? `<div class="kv"><div><b id="bPal">${k === "leger" ? 1 : 0}</b><span>palier</span></div><div><b id="bV">${k === "leger" ? "8,5" : "8,0"}</b><span>km/h</span></div><div><b id="bL">0</b><span>${k === "leger" ? "longueurs dans le palier" : "plots franchis"}</span></div></div>` : `<p class="note" style="text-align:center">Un bip à chaque minute, un double signal à la fin des ${T0.dur} minutes.</p>`}
+    <div class="row" style="justify-content:center"><button class="btn gold" data-act="bgo">▶ Lancer${T0.band ? " la bande" : ""}</button><button class="btn" data-act="bstop" disabled>■ Arrêter</button></div>
+    <p class="note" style="margin-top:8px">Compte à rebours de 5 secondes avant le départ. Montez le volume ou branchez une enceinte ; l'écran reste allumé pendant le test.${T0.band ? " Bande générée par l'application d'après le protocole publié ; si vous disposez de la bande officielle, elle reste la référence." : ""}</p></div></div>
+  <div class="box"><div class="hd2"><h3>Résultats du test</h3><div class="row"><label class="f" style="flex-direction:row;align-items:center;gap:6px">Date <input class="inp" type="date" id="tDate" value="${UI.tdate}" style="width:auto"></label><button class="btn sm gold" data-act="tapply">Retenir toutes les VMA calculées</button></div></div>
+   <p class="note">Saisissez ${k === "leger" ? "le dernier palier annoncé (9,5 pour un demi-palier)" : k === "vameval" ? "la vitesse du dernier palier terminé, en km/h" : "la distance parcourue, en mètres (1100) ou en tours + mètres (5+100, tour de " + s.lap + " m)"}. « Retenir » remplace la VMA de l'élève ; les contrats suivants se recalculent.</p>
+   <div class="scroll"><table class="ttab"><thead><tr><th>Élève</th><th>Résultat (${T0.unit})</th><th class="n">VMA calculée</th><th class="n">VMA actuelle</th><th>Derniers tests</th><th></th></tr></thead><tbody>
+   ${c.el.map(e => { const r = (c.tdraft && c.tdraft[k] && c.tdraft[k][e.id]) || "", vm = tVma(k, r); return `<tr data-id="${e.id}"><td><b>${esc(e.n)}</b></td><td><input class="inp" data-tres="${k}" value="${esc(r)}" placeholder="${T0.ph}" style="max-width:130px"></td><td class="n tv">${vm != null ? "<b>" + nf(vm, 1) + "</b> km/h" : "—"}</td><td class="n">${e.vma ? nf(e.vma, 1) : '<span class="mut">' + nf(defV(), 1) + " (défaut)</span>"}</td><td class="xs">${(e.tests || []).slice(-3).map(x => `${TESTS[x.k] ? TESTS[x.k].short : x.k} ${dateFR(x.date)} : ${nf(x.vma, 1)}`).join("<br>") || '<span class="mut">—</span>'}</td><td><button class="btn sm" data-act="tone"${vm != null ? "" : " disabled"}>Retenir</button></td></tr>`; }).join("")}
+   </tbody></table></div></div>`;
+}
+function tVma(k, raw) {
+  const T0 = TESTS[k]; if (raw == null || String(raw).trim() === "") return null;
+  let x;
+  if (T0.unit === "m") x = parseDist(raw, ST()); else x = parseFloat(String(raw).replace(",", "."));
+  if (x == null || !isFinite(x)) return null;
+  const v = T0.vma(x); return v != null && v >= 5 && v <= 25 ? Math.round(v * 10) / 10 : null;
+}
+function tKeep(el, k, raw) {
+  const vm = tVma(k, raw); if (vm == null) return false;
+  el.tests = el.tests || []; el.tests.push({ k, date: UI.tdate || todayISO(), r: String(raw), vma: vm });
+  el.v0 = el.v0 || el.vma || null; el.vma = vm; if (!el.v0) el.v0 = vm; return true;
+}
+function bandStop() { if (band) { band.run = false; cancelAnimationFrame(band.raf); } band = null; relWake(); const g = $('[data-act="bgo"]'), st = $('[data-act="bstop"]'); if (g) g.disabled = false; if (st) st.disabled = true; }
+function bandGo() {
+  const k = UI.test || "demi"; audio(); getWake();
+  band = { k, plan: bandPlan(k), i: 0, t0: performance.now() + 5000, run: true };
+  [0, 1, 2, 3].forEach(s => beep(660, 0.2, s)); beep(1320, 0.4, 5);
+  $('[data-act="bgo"]').disabled = true; $('[data-act="bstop"]').disabled = false; bandTick();
+}
+function bandTick() {
+  if (!band || !band.run) return;
+  const e = (performance.now() - band.t0) / 1000, T0 = TESTS[band.k], clock = $("#bClock");
+  if (!clock) { bandStop(); return; }
+  if (T0.band) {
+    while (band.i < band.plan.length && e >= band.plan[band.i].t) { const s = band.plan[band.i], nx = band.plan[band.i + 1]; if (nx && nx.p !== s.p) { beep(990, 0.12); beep(990, 0.12, 0.2); beep(990, 0.12, 0.4); } else beep(880, 0.15); band.i++; }
+    const s = band.plan[Math.min(band.i, band.plan.length - 1)], cur = band.i < band.plan.length ? band.plan[band.i] : s;
+    clock.textContent = e < 0 ? "Départ dans " + Math.ceil(-e) : clk(e);
+    $("#bPal").textContent = cur.p; $("#bV").textContent = nf(cur.v, 1); $("#bL").textContent = band.k === "leger" ? Math.max(0, cur.i - 1) + " / " + cur.n : band.i;
+  } else {
+    const D = T0.dur * 60;
+    while (band.i < band.plan.length && e >= band.plan[band.i].t) { const s = band.plan[band.i]; if (s.end) { beep(1320, 0.6); beep(1320, 0.6, 0.8); } else beep(660, 0.25); band.i++; }
+    clock.textContent = e < 0 ? "Départ dans " + Math.ceil(-e) : clk(Math.max(0, D - e));
+    if (e >= D) { clock.textContent = "Fin !"; bandStop(); return; }
+  }
+  if (band.i >= band.plan.length && T0.band) { bandStop(); return; }
+  band.raf = requestAnimationFrame(bandTick);
+}
+
+document.addEventListener("input", e => {
+  const inp = e.target.closest("[data-tres]"); if (!inp) return;
+  const c = C(), k = inp.dataset.tres, tr = inp.closest("tr"), id = tr.dataset.id;
+  c.tdraft = c.tdraft || {}; c.tdraft[k] = c.tdraft[k] || {}; c.tdraft[k][id] = inp.value; save();
+  const vm = tVma(k, inp.value); $(".tv", tr).innerHTML = vm != null ? "<b>" + nf(vm, 1) + "</b> km/h" : "—"; $('[data-act="tone"]', tr).disabled = vm == null;
+});
+
 /* ================= ACTIONS ================= */
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
@@ -1366,6 +1482,11 @@ document.addEventListener("click", async e => {
     case "chall": { const se = curSe(), v = b.dataset.v.split(",").map(Number); c.el.forEach(el => se.ch[el.id] = v.slice()); save(); rSeance(); break; }
     case "copyplan": { const se = curSe(), s = c.set; const txt = [`${c.nom} · ${se.lab} (${dateFR(se.date)})`].concat(plan(se).map((w, i) => `\nVague ${i + 1}${w.g ? " (groupe " + w.g + ")" : ""} : ${w.ds.join(" et ")} min\n` + w.rows.map(r => `- ${r.e.n} : ${r.d} min, ${r.pj} m (${lapTxt(r.pj, s)})${r.o ? ", observé par " + r.o.n : ""}`).join("\n"))).join("\n"); toast(await copyText(txt) ? "Plan copié." : "Copie impossible.", false); break; }
     case "print": printFiches(b.dataset.m); break;
+    case "tsel": if (band) bandStop(); UI.test = b.dataset.k; rTests(); break;
+    case "bgo": bandGo(); break;
+    case "bstop": bandStop(); break;
+    case "tone": { const tr = b.closest("tr"), el = EL(tr.dataset.id), k = UI.test || "demi", raw = c.tdraft && c.tdraft[k] && c.tdraft[k][el.id]; if (tKeep(el, k, raw)) { delete c.tdraft[k][el.id]; save(); rTests(); toast(`VMA de ${el.n} : ${nf(el.vma, 1)} km/h.`); } break; }
+    case "tapply": { const k = UI.test || "demi", d = (c.tdraft && c.tdraft[k]) || {}; let n = 0; c.el.forEach(el => { if (d[el.id] != null && tKeep(el, k, d[el.id])) { delete d[el.id]; n++; } }); save(); rTests(); toast(n ? plur(n, "VMA retenue", "VMA retenues") + " (" + TESTS[k].short + ")." : "Aucun résultat à retenir.", !n); break; }
     case "printct": printContrats(); break;
     case "telqr": { const link = await telLink(); $("#telQR").innerHTML = link.length > 2300 ? `<p class="note">Le lien est trop long pour un QR code : copiez-le et envoyez-le aux élèves.</p>` : `<div class="qrw">${qrSVG(link)}</div><p class="note" style="margin-top:6px">QR code de « ${esc(c.nom)} », ${esc(curSe().lab)}. Refaites-le si vous changez les élèves, les VMA ou les courses.</p>`; break; }
     case "telcopy": toast(await copyText(await telLink()) ? "Lien copié : envoyez-le aux téléphones (ENT, messagerie)." : "Copie impossible.", false); break;
@@ -1386,6 +1507,7 @@ document.addEventListener("click", async e => {
 document.addEventListener("change", e => {
   const t = e.target, c = C(); if (!c && !t.closest("#v-tel")) return;
   if (t.id === "clsNom") { c.nom = t.value.trim().slice(0, 40) || "Ma classe"; save(); renderClassSel(); return; }
+  if (t.id === "tDate") { UI.tdate = t.value || todayISO(); return; }
   if (t.id === "seSel") { UI.se = t.value; render(); return; }
   if (t.id === "seDate") { curSe().date = t.value || todayISO(); save(); render(); return; }
   if (t.id === "seLab") { curSe().lab = t.value.trim().slice(0, 40) || curSe().lab; save(); render(); return; }
