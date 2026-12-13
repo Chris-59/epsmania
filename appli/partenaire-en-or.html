@@ -348,7 +348,7 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 .top .brand>svg{width:40px;height:40px;flex:none}
 .top .brand .emo{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:28px;line-height:1}
 .top .brand b,.top .brand h1{font:700 26px/1 'Barlow Condensed',Barlow,'Arial Narrow',sans-serif;font-stretch:normal;display:block;margin:0;color:#fff;letter-spacing:0}
-.top .brand b span,.top .brand h1 span{color:#D9A21B}
+.top .brand b span,.top .brand h1 span{color:#D9A21B}.top .brand b>.hfr,.top .brand b>.hen{color:inherit}.hen{display:none}html[lang=en] .hen{display:inline}html[lang=en] .hfr{display:none}
 .top .brand .auth{display:block;margin:1px 0 0;font-size:14px;font-weight:700;color:#D9A21B;letter-spacing:.02em;line-height:1.2;font-family:Barlow,system-ui,sans-serif}
 .top .brand small{display:none}
 .top .navt{order:1;margin:0 auto 0 0;display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0}
@@ -527,7 +527,7 @@ body.tablette .brand{pointer-events:none}
 
 <header class="top">
   <div class="hw">
-    <div class="brand" data-go="accueil" role="button" tabindex="0" aria-label="Accueil du Partenaire en Or"><span class="emo" id="logo-emo" aria-hidden="true">🏓</span><span><b>Partenaire <span>en Or</span></b><span class="auth">Une proposition de Christophe Honthaas</span><small id="logo-sub">Défis · Tennis de table · EPS Mania</small></span></div>
+    <div class="brand" data-go="accueil" role="button" tabindex="0" aria-label="Accueil du Partenaire en Or"><span class="emo" id="logo-emo" aria-hidden="true">🏓</span><span><b><span class="hfr">Partenaire <span>en Or</span></span><span class="hen" data-noi18n>Golden <span>Partner</span></span></b><span class="auth">Une proposition de Christophe Honthaas</span><small id="logo-sub">Défis · Tennis de table · EPS Mania</small></span></div>
     <nav class="navt" role="tablist" aria-label="Rubriques">
       <button class="nav-tab" role="tab" data-view="accueil" aria-selected="true"><span class="ic" aria-hidden="true">🏠</span><span class="lbl">Accueil</span></button>
       <button class="nav-tab" role="tab" data-view="config" aria-selected="false"><span class="ic" aria-hidden="true">⚙</span><span class="lbl">Configuration</span></button>
