@@ -197,7 +197,7 @@ window.EPSAlias = (function () {
   }
   const st = document.createElement("style");
   st.textContent = ".al-box{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}" +
-    ".al-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:32px}.al-l input{width:20px;height:20px;flex:none;margin:0;accent-color:#6f7f99}" +
+    ".al-l{display:flex;gap:10px;align-items:center;cursor:pointer;margin:0;padding:2px 0}.al-l input{width:20px;height:20px;flex:none;margin:0;accent-color:#6f7f99}" +
     ".al-s{margin:8px 0 0 30px}.al-box summary{cursor:pointer;font-weight:700;min-height:32px}.al-n{opacity:.75;font-size:13px}" +
     ".al-t{width:100%;border-collapse:collapse;margin:6px 0}.al-t th,.al-t td{border:1px solid rgba(128,128,128,.4);padding:4px 8px;text-align:left}" +
     ".al-b{font:inherit;font-weight:700;padding:7px 14px;border-radius:9px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;cursor:pointer}" +
@@ -232,7 +232,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 13 décembre 2026, 18 h 17 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 13 décembre 2026, 18 h 20 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -318,20 +318,29 @@ main{padding-block:22px 80px}
 <section class="view" id="v-tuto"></section>
 </main>
 <footer class="pied" id="pied">
-<style>.pied{max-width:1100px;margin:28px auto 16px;padding:0 16px;font-size:14px;line-height:1.5}.pied details{border-top:1px solid rgba(128,128,128,.35)}.pied details:last-of-type{border-bottom:1px solid rgba(128,128,128,.35)}.pied summary{cursor:pointer;font-weight:700;padding:11px 2px}.pied div{max-width:75ch;padding:0 2px 12px}.pied h4{font-size:14px;font-weight:700;margin:12px 0 2px;text-transform:none;letter-spacing:0;color:inherit}.pied p,.pied ul{margin:0 0 8px}.pied ul{padding-left:20px}.pied a{color:inherit}body.tablette .pied,body.tel .pied,body.tabmode .pied,.immersif .pied{display:none!important}@media print{.pied{display:none!important}}</style>
-<details><summary>Objectifs pédagogiques</summary><div>
+<style>.pied{box-sizing:border-box;width:100%;max-width:1240px;padding:0 max(12px,3vw);margin:26px auto 18px;font-size:14px;line-height:1.5}.pied-o{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pied-o button{font:inherit;font-weight:700;line-height:1.3;min-height:48px;margin:0;padding:8px 12px;border:1.5px solid rgba(128,128,128,.32);border-radius:12px;background:transparent;color:inherit;cursor:pointer}.pied-o button[aria-expanded=true]{background:rgba(128,128,128,.16);border-color:rgba(128,128,128,.6)}.pied-p{margin-top:10px;border:1.5px solid rgba(128,128,128,.32);border-radius:12px;padding:16px 20px 8px}.pied-p[hidden]{display:none}.pied h4{font-size:14px;font-weight:700;margin:12px 0 2px;text-transform:none;letter-spacing:0;color:inherit}.pied h4:first-child{margin-top:0}.pied p,.pied ul{margin:0 0 8px;max-width:none}.pied ul{padding-left:20px}.pied a{color:inherit}@media (max-width:700px){.pied-o{grid-template-columns:repeat(2,1fr)}}body.tablette .pied,body.tel .pied,body.tabmode .pied,.immersif .pied{display:none!important}@media print{.pied{display:none!important}}</style>
+<div class="pied-o">
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-0">Objectifs pédagogiques</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-1">Aide</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-2">Contact</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-3">Mentions légales et gestion des données</button>
+</div>
+<div class="pied-p" id="pied-0" hidden>
 <p>On garde le vrai match, avec un gagnant, mais on regarde aussi où et comment les points sont marqués (formes proposées par N. Mascret).</p>
 <p>Gagner ou perdre avec la manière, c'est avoir atteint le niveau de compétence visé, quel que soit le résultat.</p>
-</div></details>
-<details><summary>Aide</summary><div>
+
+</div>
+<div class="pied-p" id="pied-1" hidden>
 <ul><li>Créez votre classe (import d'un fichier ou saisie des élèves) ou essayez avec la classe d'exemple.</li><li>Préparez la séance : activité, pratique, contrat, organisation.</li><li>Saisissez sur votre appareil, ou faites saisir les élèves avec un QR code.</li></ul>
 <p>Pensez à télécharger une sauvegarde après chaque séance : sans elle, des données effacées du navigateur sont perdues.</p>
-</div></details>
-<details><summary>Contact</summary><div>
+
+</div>
+<div class="pied-p" id="pied-2" hidden>
 <p>Une question, un problème, une demande sur vos données : écrivez à EPS Mania.</p>
 <p><a href="mailto:collectifepsmania@gmail.com">collectifepsmania@gmail.com</a></p>
-</div></details>
-<details><summary>Mentions légales et gestion des données</summary><div>
+
+</div>
+<div class="pied-p" id="pied-3" hidden>
 <h4>Éditeur et hébergement</h4>
 <p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
 <h4>Ce qui est enregistré, et où</h4>
@@ -348,7 +357,9 @@ main{padding-block:22px 80px}
 <p>Les données restent sur l'appareil tant que vous ne les supprimez pas. Pour tout effacer, supprimez les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
 <h4>Vos droits et ceux des élèves</h4>
 <p>L'éditeur ne reçoit pas les noms de vos élèves. Pour l'accès, la correction ou l'effacement de leurs données, les familles s'adressent à l'enseignant ou au délégué à la protection des données de l'établissement. En cas de difficulté, il est possible de saisir la CNIL (cnil.fr).</p>
-</div></details>
+
+</div>
+<script>document.getElementById("pied").addEventListener("click",e=>{const b=e.target.closest("button[data-pied]");if(!b)return;const ouvrir=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll("#pied button[data-pied]").forEach(x=>{const on=x===b&&ouvrir;x.setAttribute("aria-expanded",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})});</script>
 </footer>
 
 <style>
