@@ -39,23 +39,43 @@ self.addEventListener("activate", e => {
   })());
 });
 
+function prevenir() {
+  self.clients.matchAll({ type: "window" }).then(cs => cs.forEach(c => c.postMessage({ type: "epsm-maj" })));
+}
+
 async function reseauPuisCopie(req) {
   const c = await caches.open(CACHE);
-  const copie = () => c.match(req, { ignoreSearch: true });
-  const reseau = fetch(req).then(r => {
-    if (r && r.ok) c.put(req, r.clone()).catch(() => {});
-    return r;
-  });
-  /* on garde la requête réseau en vie pour mettre la copie à jour même si on a répondu avec l'ancienne */
+  const PAGE = self.registration.scope;
+  const estPage = new URL(req.url).pathname === new URL(PAGE).pathname;
+  const cle = estPage ? PAGE : req;
+  const nav = req.mode === "navigate";
+  let livree = false;
+  const reseau = (async () => {
+    const r = await fetch(req);
+    let diff = false;
+    if (r && r.ok) {
+      if (estPage) {
+        try {
+          const vieux = await c.match(PAGE);
+          if (vieux) diff = (await vieux.text()) !== (await r.clone().text());
+        } catch (_) {}
+      }
+      c.put(cle, r.clone()).catch(() => {});
+    }
+    return { r, diff };
+  })();
+  /* une version plus récente que celle affichée : on prévient la page (sauf si on vient de la lui donner) */
+  reseau.then(o => { if (o.diff) setTimeout(() => { if (!(nav && livree)) prevenir(); }, 50); }).catch(() => {});
   try {
-    return await Promise.race([
-      reseau,
-      new Promise((_, no) => setTimeout(no, DELAI))
-    ]);
+    const o = await Promise.race([reseau, new Promise((_, no) => setTimeout(no, DELAI))]);
+    livree = true;
+    return o.r;
   } catch (_) {
-    const cp = await copie();
-    if (cp) { reseau.catch(() => {}); return cp; }
-    return reseau;
+    const cp = await c.match(req, { ignoreSearch: true });
+    if (cp) return cp;
+    const o = await reseau;
+    livree = true;
+    return o.r;
   }
 }
 

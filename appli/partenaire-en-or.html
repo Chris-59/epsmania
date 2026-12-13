@@ -542,7 +542,7 @@ body.tablette .brand{pointer-events:none}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 13 décembre 2026, 9 h 35 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 13 décembre 2026, 9 h 52 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -2815,6 +2815,26 @@ liveSync();
  },2500);
 })();
 </script>
-<script id="sw-reg">if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"partenaire-en-or.html"}).catch(function(){})})}</script>
+<script id="sw-reg">(function(){
+if(!("serviceWorker" in navigator))return;
+var F="partenaire-en-or.html";
+addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:F}).catch(function(){})});
+function montrer(){
+ if(document.getElementById("epsm-maj"))return;
+ var st=document.createElement("style");
+ st.textContent="#epsm-maj{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10000;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 14px;border-radius:14px;background:var(--sf,var(--card,var(--blanc,#fff)));color:var(--ink,var(--noir,#1F2328));border:1px solid var(--ln,var(--line,var(--gris-clair,#d9d5cc)));box-shadow:0 8px 24px rgba(0,0,0,.2);font:400 15px/1.35 Barlow,system-ui,sans-serif}#epsm-maj b{font-weight:700}#epsm-maj button{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--ln,var(--line,#d9d5cc));background:transparent;color:inherit;font:700 15px Barlow,system-ui,sans-serif;cursor:pointer}#epsm-maj .r{background:var(--ru,var(--rouille,#B4532A));border-color:transparent;color:#fff}body.tabmode #epsm-maj,body.tablette #epsm-maj,body.tel #epsm-maj,.immersif #epsm-maj{display:none}";
+ document.head.appendChild(st);
+ var d=document.createElement("div");d.id="epsm-maj";d.setAttribute("role","status");
+ d.innerHTML='<span><b>Nouvelle version disponible.</b> Vos données sont conservées.</span><button type="button" class="r">Actualiser</button><button type="button" class="x">Plus tard</button>';
+ d.querySelector(".r").onclick=function(){location.reload()};
+ d.querySelector(".x").onclick=function(){d.remove();st.remove()};
+ document.body.appendChild(d);
+}
+navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.type==="epsm-maj")montrer()});
+function verif(){if(navigator.onLine===false)return;fetch(F,{cache:"no-store"}).catch(function(){})}
+setInterval(verif,300000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)verif()});
+window.__epsmVerif=verif;
+})();</script>
 </body>
 </html>
