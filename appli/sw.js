@@ -13,6 +13,8 @@ self.addEventListener("install", e => {
     const c = await caches.open(CACHE);
     /* la page de cette application : indispensable */
     await c.add(new Request(self.registration.scope, { cache: "reload" }));
+    /* moteur de traduction et dictionnaire (pour l'anglais hors ligne) */
+    for (const f of ["i18n.js", "i18n-dict.js"]) { try { await c.add(new Request(new URL(f, self.location).href, { cache: "reload" })); } catch (_) {} }
     /* le reste : au mieux (polices), sans bloquer l'installation */
     try {
       const page = await (await c.match(self.registration.scope)).text();
