@@ -232,7 +232,7 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" data-act="tabenter" type="button" title="Mode tablette : cet appareil devient la tablette d'un terrain" aria-label="Mode tablette"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 13 décembre 2026, 17 h 43 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 13 décembre 2026, 18 h 25 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -317,6 +317,39 @@ main{padding-block:22px 80px}
 <section class="view" id="v-eleves"></section>
 <section class="view" id="v-tuto"></section>
 </main>
+<footer class="pied" id="pied">
+<style>.pied{max-width:1100px;margin:28px auto 16px;padding:0 16px;font-size:14px;line-height:1.5}.pied details{border-top:1px solid rgba(128,128,128,.35)}.pied details:last-of-type{border-bottom:1px solid rgba(128,128,128,.35)}.pied summary{cursor:pointer;font-weight:700;padding:11px 2px}.pied div{max-width:75ch;padding:0 2px 12px}.pied h4{font-size:14px;font-weight:700;margin:12px 0 2px;text-transform:none;letter-spacing:0;color:inherit}.pied p,.pied ul{margin:0 0 8px}.pied ul{padding-left:20px}.pied a{color:inherit}body.tablette .pied,body.tel .pied,body.tabmode .pied,.immersif .pied{display:none!important}@media print{.pied{display:none!important}}</style>
+<details><summary>Objectifs pédagogiques</summary><div>
+<p>On garde le vrai match, avec un gagnant, mais on regarde aussi où et comment les points sont marqués (formes proposées par N. Mascret).</p>
+<p>Gagner ou perdre avec la manière, c'est avoir atteint le niveau de compétence visé, quel que soit le résultat.</p>
+</div></details>
+<details><summary>Aide</summary><div>
+<ul><li>Créez votre classe (import d'un fichier ou saisie des élèves) ou essayez avec la classe d'exemple.</li><li>Préparez la séance : activité, pratique, contrat, organisation.</li><li>Saisissez sur votre appareil, ou faites saisir les élèves avec un QR code.</li></ul>
+<p>Pensez à télécharger une sauvegarde après chaque séance : sans elle, des données effacées du navigateur sont perdues.</p>
+</div></details>
+<details><summary>Contact</summary><div>
+<p>Une question, un problème, une demande sur vos données : écrivez à EPS Mania.</p>
+<p><a href="mailto:collectifepsmania@gmail.com">collectifepsmania@gmail.com</a></p>
+</div></details>
+<details><summary>Mentions légales et gestion des données</summary><div>
+<h4>Éditeur et hébergement</h4>
+<p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
+<h4>Ce qui est enregistré, et où</h4>
+<p>Vos classes, élèves et résultats sont enregistrés dans le navigateur de votre appareil. Il n'y a ni compte, ni publicité, ni mesure d'audience dans l'application.</p>
+<h4>QR codes et liens</h4>
+<p>Le QR code d'un terrain contient la classe, le contrat et les noms des élèves du groupe (ou de l'équipe).</p>
+<p>Avec la case « Alias sur les QR codes », un numéro remplace le nom (avec le prénom si vous le demandez). Le code n'est pas chiffré : ne le diffusez pas hors de la classe. La tablette ou le téléphone de l'élève en garde le contenu.</p>
+<h4>Mode en direct</h4>
+<p>Avec « En direct », les scores et les statistiques des matchs passent par la base Google Firebase (serveur en Belgique), sans les noms.</p>
+<p>Ces données en ligne ne sont pas effacées automatiquement. Dans « Matchs », le bouton « Effacer les résultats en ligne » les supprime.</p>
+<h4>Services tiers</h4>
+<p>GitHub (hébergement) et Google (polices de caractères, mode en direct) reçoivent l'adresse IP de l'appareil.</p>
+<h4>Durée et effacement</h4>
+<p>Les données restent sur l'appareil tant que vous ne les supprimez pas. Pour tout effacer, supprimez les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
+<h4>Vos droits et ceux des élèves</h4>
+<p>L'éditeur ne reçoit pas les noms de vos élèves. Pour l'accès, la correction ou l'effacement de leurs données, les familles s'adressent à l'enseignant ou au délégué à la protection des données de l'établissement. En cas de difficulté, il est possible de saisir la CNIL (cnil.fr).</p>
+</div></details>
+</footer>
 
 <style>
 .tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}

@@ -584,7 +584,7 @@ window.EPSAlias = (function () {
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 13 décembre 2026, 17 h 43 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 13 décembre 2026, 18 h 25 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -612,7 +612,7 @@ window.EPSAlias = (function () {
   </section>
   <div class="card" id="acc-tablette" style="margin-bottom:1.25rem">
     <div class="card-title">📱 Tablettes d'élèves</div>
-    <p style="max-width:70ch">Laissez deux ou trois tablettes dans la salle : les élèves saisissent eux-mêmes leurs défis, sans attendre l'enseignant, puis vous récupérez les résultats d'un geste. Rien ne passe par un serveur : un lien ou un QR code suffit.</p>
+    <p style="max-width:70ch">Laissez deux ou trois tablettes dans la salle : les élèves saisissent eux-mêmes leurs défis, sans attendre l'enseignant, puis vous récupérez les résultats d'un geste. Un lien ou un QR code suffit, sans serveur, sauf si vous partagez en direct.</p>
     <div class="btn-row"><button class="btn btn-or btn-sm" data-go="tablettes" type="button">Préparer les tablettes</button></div>
     <details style="margin-top:.9rem"><summary style="cursor:pointer;font-weight:700">Je suis sur une tablette d'élèves</summary>
       <div class="field" style="margin-top:.6rem;max-width:560px"><label for="join-code">Collez ici le lien ou le code de salle donné par l'enseignant</label><input type="text" id="join-code" autocomplete="off"></div>
@@ -883,6 +883,39 @@ window.EPSAlias = (function () {
 </div>
 
 </main>
+<footer class="pied" id="pied">
+<style>.pied{max-width:1100px;margin:28px auto 16px;padding:0 16px;font-size:14px;line-height:1.5}.pied details{border-top:1px solid rgba(128,128,128,.35)}.pied details:last-of-type{border-bottom:1px solid rgba(128,128,128,.35)}.pied summary{cursor:pointer;font-weight:700;padding:11px 2px}.pied div{max-width:75ch;padding:0 2px 12px}.pied h4{font-size:14px;font-weight:700;margin:12px 0 2px;text-transform:none;letter-spacing:0;color:inherit}.pied p,.pied ul{margin:0 0 8px}.pied ul{padding-left:20px}.pied a{color:inherit}body.tablette .pied,body.tel .pied,body.tabmode .pied,.immersif .pied{display:none!important}@media print{.pied{display:none!important}}</style>
+<details><summary>Objectifs pédagogiques</summary><div>
+<p>Réussir des défis avec chaque partenaire : la réussite compte pour les deux joueurs, on gagne en aidant l'autre à réussir.</p>
+<p>L'application vise une coopération assidue et équitable, qui prépare à l'opposition.</p>
+</div></details>
+<details><summary>Aide</summary><div>
+<ul><li>Créez votre classe (import d'un fichier ou saisie des élèves) ou essayez avec la classe d'exemple.</li><li>Choisissez l'activité et nommez vos niveaux de défi.</li><li>Saisissez sur votre appareil, ou faites saisir les élèves avec un QR code.</li></ul>
+<p>Pensez à télécharger une sauvegarde après chaque séance : sans elle, des données effacées du navigateur sont perdues.</p>
+</div></details>
+<details><summary>Contact</summary><div>
+<p>Une question, un problème, une demande sur vos données : écrivez à EPS Mania.</p>
+<p><a href="mailto:collectifepsmania@gmail.com">collectifepsmania@gmail.com</a></p>
+</div></details>
+<details><summary>Mentions légales et gestion des données</summary><div>
+<h4>Éditeur et hébergement</h4>
+<p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
+<h4>Ce qui est enregistré, et où</h4>
+<p>Vos classes, élèves et résultats sont enregistrés dans le navigateur de votre appareil. Il n'y a ni compte, ni publicité, ni mesure d'audience dans l'application.</p>
+<h4>QR codes et liens</h4>
+<p>Le QR code des tablettes contient la classe, l'activité, les niveaux et les noms des élèves.</p>
+<p>Avec la case « Alias sur les QR codes », un numéro remplace le nom (avec le prénom si vous le demandez). Le code n'est pas chiffré : ne le diffusez pas hors de la classe. La tablette ou le téléphone de l'élève en garde le contenu.</p>
+<h4>Mode en direct</h4>
+<p>Si vous activez « Partager en direct », les saisies (défi, niveau, rang des élèves dans la liste, heure) passent par la base Google Firebase (serveur en Belgique), sans les noms.</p>
+<p>Ces données en ligne ne sont pas effacées automatiquement. Le bouton « Effacer les saisies en ligne de cette séance » les supprime.</p>
+<h4>Services tiers</h4>
+<p>GitHub (hébergement) et Google (polices de caractères, mode en direct) reçoivent l'adresse IP de l'appareil.</p>
+<h4>Durée et effacement</h4>
+<p>Les données restent sur l'appareil tant que vous ne les supprimez pas. Pour tout effacer, supprimez les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
+<h4>Vos droits et ceux des élèves</h4>
+<p>L'éditeur ne reçoit pas les noms de vos élèves. Pour l'accès, la correction ou l'effacement de leurs données, les familles s'adressent à l'enseignant ou au délégué à la protection des données de l'établissement. En cas de difficulté, il est possible de saisir la CNIL (cnil.fr).</p>
+</div></details>
+</footer>
 
 <div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-score" hidden><label for="pop-val" id="pop-val-l"></label><div class="stp"><button type="button" id="pop-minus" aria-label="Moins un">−</button><input type="number" id="pop-val" inputmode="decimal" min="0" step="any"><button type="button" id="pop-plus" aria-label="Plus un">+</button></div></div><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-clear">Effacer</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
 <div id="tip" hidden></div>

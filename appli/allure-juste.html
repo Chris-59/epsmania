@@ -445,7 +445,7 @@ window.EPSAlias = (function () {
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="afc">AFC</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 13 décembre 2026, 17 h 43 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 13 décembre 2026, 18 h 25 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -459,6 +459,39 @@ window.EPSAlias = (function () {
 <section class="view" id="v-sauvegarde"></section>
 <section class="view" id="v-tel"></section>
 </main>
+<footer class="pied" id="pied">
+<style>.pied{max-width:1100px;margin:28px auto 16px;padding:0 16px;font-size:14px;line-height:1.5}.pied details{border-top:1px solid rgba(128,128,128,.35)}.pied details:last-of-type{border-bottom:1px solid rgba(128,128,128,.35)}.pied summary{cursor:pointer;font-weight:700;padding:11px 2px}.pied div{max-width:75ch;padding:0 2px 12px}.pied h4{font-size:14px;font-weight:700;margin:12px 0 2px;text-transform:none;letter-spacing:0;color:inherit}.pied p,.pied ul{margin:0 0 8px}.pied ul{padding-left:20px}.pied a{color:inherit}body.tablette .pied,body.tel .pied,body.tabmode .pied,.immersif .pied{display:none!important}@media print{.pied{display:none!important}}</style>
+<details><summary>Objectifs pédagogiques</summary><div>
+<p>Courir à la bonne allure : chaque élève s'engage sur un contrat calculé à partir de sa VMA et vérifie à chaque repère s'il est en avance, en retard ou dans le rythme.</p>
+<p>Séance après séance, il ajuste son projet selon l'écart au contrat, ses sensations et son pouls.</p>
+</div></details>
+<details><summary>Aide</summary><div>
+<ul><li>Créez votre classe (import d'un fichier ou saisie des élèves) ou essayez avec la classe d'exemple.</li><li>Réglez la séquence et les tests de VMA.</li><li>Saisissez sur votre appareil, ou faites saisir les élèves avec un QR code.</li></ul>
+<p>Pensez à télécharger une sauvegarde après chaque séance : sans elle, des données effacées du navigateur sont perdues.</p>
+</div></details>
+<details><summary>Contact</summary><div>
+<p>Une question, un problème, une demande sur vos données : écrivez à EPS Mania.</p>
+<p><a href="mailto:collectifepsmania@gmail.com">collectifepsmania@gmail.com</a></p>
+</div></details>
+<details><summary>Mentions légales et gestion des données</summary><div>
+<h4>Éditeur et hébergement</h4>
+<p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
+<h4>Ce qui est enregistré, et où</h4>
+<p>Vos classes, élèves et résultats sont enregistrés dans le navigateur de votre appareil. Il n'y a ni compte, ni publicité, ni mesure d'audience dans l'application.</p>
+<h4>QR codes et liens</h4>
+<p>Le QR code des téléphones contient la classe, les noms des élèves, leur vitesse de référence (VMA) et leurs courses.</p>
+<p>Avec la case « Alias sur les QR codes », un numéro remplace le nom (avec le prénom si vous le demandez). Le code n'est pas chiffré : ne le diffusez pas hors de la classe. La tablette ou le téléphone de l'élève en garde le contenu.</p>
+<h4>Mode en direct</h4>
+<p>Avec le retour « En direct », les résultats (identifiant, allure, distance et, si elle est saisie, fréquence cardiaque) passent par la base Google Firebase (serveur en Belgique), sans les noms.</p>
+<p>Ces données en ligne ne sont pas effacées automatiquement. Le bouton « Effacer les résultats en ligne » les supprime.</p>
+<h4>Services tiers</h4>
+<p>GitHub (hébergement) et Google (polices de caractères, mode en direct) reçoivent l'adresse IP de l'appareil.</p>
+<h4>Durée et effacement</h4>
+<p>Les données restent sur l'appareil tant que vous ne les supprimez pas. Pour tout effacer, supprimez les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
+<h4>Vos droits et ceux des élèves</h4>
+<p>L'éditeur ne reçoit pas les noms de vos élèves. Pour l'accès, la correction ou l'effacement de leurs données, les familles s'adressent à l'enseignant ou au délégué à la protection des données de l'établissement. En cas de difficulté, il est possible de saisir la CNIL (cnil.fr).</p>
+</div></details>
+</footer>
 <div id="print"></div>
 <input type="file" id="fileCsv" accept=".csv,.txt,text/csv,text/plain" hidden>
 <input type="file" id="fileJson" accept=".json,application/json" hidden>
