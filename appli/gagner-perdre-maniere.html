@@ -985,7 +985,7 @@ const grpDone=(ses,g)=>ses.mode==="ms"?(g.ms||[]).length:(g.matches||[]).filter(
 function glSync(){if(TB)return;const want={};S.sessions.forEach(x=>{if(x.live&&x.lk&&x.dev==="tab"&&x.date===today())want[x.lk]=1});
  Object.keys(GL.subs).forEach(k=>{if(!want[k]){try{GL.subs[k].off()}catch(e){}delete GL.subs[k]}});
  if(!Object.keys(want).length){GL.st="off";glStatus();return}
- const add=Object.keys(want).filter(k=>!GL.subs[k]);if(!add.length)return;if(GL.st!=="ok"){GL.st="conn";glStatus()}
+ const add=Object.keys(want).filter(k=>!GL.subs[k]);if(!add.length)return;if(GL.st!=="ok"){GL.st="conn";glStatus();clearTimeout(GL.ct);GL.ct=setTimeout(()=>{if(GL.st==="conn"&&!GL.online){GL.st="err";glStatus()}},12000)}
  glDb().then(db=>{add.forEach(k=>{if(GL.subs[k])return;const q=db.ref("gpm/"+k+"/g");GL.subs[k]=q;const h=x=>glIn(k,x.key,x.val());
   q.on("child_added",h,()=>{GL.st="deny";glStatus();try{q.off()}catch(e){}delete GL.subs[k];setTimeout(glSync,15000)});q.on("child_changed",h);
   q.once("value").then(()=>{GL.st="ok";glStatus()}).catch(()=>{})})}).catch(()=>{GL.st="err";glStatus();setTimeout(glSync,15000)})}
