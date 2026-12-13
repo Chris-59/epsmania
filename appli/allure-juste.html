@@ -50,7 +50,7 @@ a{color:var(--blk)}
 .top .brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:0;text-align:left;margin-right:auto}
 .top .brand>svg{width:40px;height:40px;flex:none}
 .top .brand h1{font:700 26px/1 var(--display);color:#fff}
-.top .brand h1 span{color:#D9A21B}
+.top .brand h1>.hfr,.top .brand h1>.hen{color:inherit}.top .brand h1 span span{color:#D9A21B}.hen{display:none}html[lang=en] .hen{display:inline}html[lang=en] .hfr{display:none}
 .top .brand .auth{display:block;margin:1px 0 0;font-size:14px;font-weight:700;color:#D9A21B;letter-spacing:.02em;line-height:1.2}
 .top .navt{order:4;flex:1 0 100%;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .top .navt::-webkit-scrollbar{display:none}
@@ -394,7 +394,7 @@ body.tel main{padding:0}
 </head>
 <body>
 <header class="top"><div class="hw">
- <button class="brand" type="button" data-go="accueil" aria-label="Accueil d'Allure juste"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="12" fill="none" stroke="#B4532A" stroke-width="4.5"/><rect x="12" y="18.5" width="24" height="11" rx="5.5" fill="none" stroke="#F3F1EC" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="17" cy="12" r="3.2" fill="#D9A21B"/><circle cx="31" cy="36" r="3.2" fill="#D9A21B"/><circle cx="43" cy="24" r="3.2" fill="#D9A21B"/><circle cx="5" cy="24" r="3.2" fill="#D9A21B"/></svg><span><h1>Allure <span>juste</span></h1><span class="auth">Une proposition de Christophe Honthaas</span></span></button>
+ <button class="brand" type="button" data-go="accueil" aria-label="Accueil d'Allure juste"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="12" fill="none" stroke="#B4532A" stroke-width="4.5"/><rect x="12" y="18.5" width="24" height="11" rx="5.5" fill="none" stroke="#F3F1EC" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="17" cy="12" r="3.2" fill="#D9A21B"/><circle cx="31" cy="36" r="3.2" fill="#D9A21B"/><circle cx="43" cy="24" r="3.2" fill="#D9A21B"/><circle cx="5" cy="24" r="3.2" fill="#D9A21B"/></svg><span><h1><span class="hfr" style="color:inherit">Allure <span>juste</span></span><span class="hen" data-noi18n style="color:inherit">TRUE <span>PACE</span></span></h1><span class="auth">Une proposition de Christophe Honthaas</span></span></button>
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools">
   <button class="tool" type="button" data-act="bk" title="Sauvegarde : télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
