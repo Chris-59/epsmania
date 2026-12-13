@@ -522,6 +522,46 @@ body.tablette .brand{pointer-events:none}
 </style>
 <script src="i18n.js"></script>
 <script src="i18n-dict.js"></script>
+<script id="alias-lib">
+/* Alias sur les QR codes (facultatif) : « N° 4 » ou « N° 4 · Léa » à la place du nom */
+window.EPSAlias = (function () {
+  const h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  function prenom(full) {
+    const w = String(full || "").trim().split(/\s+/).filter(Boolean);
+    const caps = x => x.replace(/[^A-Za-zÀ-ÿ]/g, "").length > 1 && x === x.toUpperCase();
+    const autres = w.filter(x => !caps(x) && !/^.\.$/.test(x));
+    if (!autres.length) return "";                       /* tout en capitales : impossible de reconnaître le prénom */
+    return autres.length < w.filter(x => !/^.\.$/.test(x)).length ? autres.join(" ") : autres[0];
+  }
+  function label(i, full, pn) { const p = pn ? prenom(full) : ""; return "N° " + (i + 1) + (p ? " · " + p : ""); }
+  function html(on, pn, names) {
+    return '<div class="al-box"><label class="al-l"><input type="checkbox" data-al="on"' + (on ? " checked" : "") + '> <span><b>Alias sur les QR codes</b> : les élèves se repèrent par un numéro, les noms ne sont pas dans le code.</span></label>' +
+      (on ? '<label class="al-l al-s"><input type="checkbox" data-al="pn"' + (pn ? " checked" : "") + '> <span>Afficher aussi les prénoms (ils sont alors dans le code).</span></label>' +
+        '<details class="al-s"><summary>Liste des numéros à donner aux élèves</summary><table class="al-t"><tr><th>Sur le téléphone ou la tablette</th><th>Élève</th></tr>' +
+        names.map((n, i) => '<tr><td>' + h(label(i, n, pn)) + '</td><td data-noi18n>' + h(n) + '</td></tr>').join("") +
+        '</table><button type="button" class="al-b" data-al="print">Imprimer la liste</button></details>' +
+        '<p class="al-s al-n">Après un changement, refaites le QR code et faites-le scanner de nouveau.</p>' : "") + "</div>";
+  }
+  function imprimer(box) {
+    const t = box.querySelector(".al-t"); if (!t) return;
+    let z = document.getElementById("al-print");
+    if (!z) { z = document.createElement("div"); z.id = "al-print"; document.body.appendChild(z); }
+    z.innerHTML = "<h1>Liste des numéros</h1>" + t.outerHTML;
+    document.body.classList.add("al-printing");
+    addEventListener("afterprint", () => document.body.classList.remove("al-printing"), { once: true });
+    window.print();
+  }
+  const st = document.createElement("style");
+  st.textContent = ".al-box{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}" +
+    ".al-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:32px}.al-l input{width:20px;height:20px;flex:none;margin:0;accent-color:#6f7f99}" +
+    ".al-s{margin:8px 0 0 30px}.al-box summary{cursor:pointer;font-weight:700;min-height:32px}.al-n{opacity:.75;font-size:13px}" +
+    ".al-t{width:100%;border-collapse:collapse;margin:6px 0}.al-t th,.al-t td{border:1px solid rgba(128,128,128,.4);padding:4px 8px;text-align:left}" +
+    ".al-b{font:inherit;font-weight:700;padding:7px 14px;border-radius:9px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;cursor:pointer}" +
+    "#al-print{display:none}@media print{body.al-printing>*:not(#al-print){display:none!important}body.al-printing #al-print{display:block!important;position:static;color:#000;background:#fff;font:14px sans-serif}}";
+  document.head.appendChild(st);
+  return { prenom, label, html, imprimer };
+})();
+</script>
 </head>
 <body>
 
@@ -544,7 +584,7 @@ body.tablette .brand{pointer-events:none}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 13 décembre 2026, 10 h 58 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 13 décembre 2026, 17 h 43 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -731,7 +771,8 @@ body.tablette .brand{pointer-events:none}
         <div class="card-title">1 · Préparer les tablettes</div>
         <p class="note" style="font-size:.92rem">Chaque tablette ouvre le même lien (ou scanne le QR code avec son appareil photo). Elle reçoit la liste de la classe, les niveaux et les règles : les élèves touchent leur prénom, le niveau réussi, puis leur partenaire.</p>
         <label class="tb-opt tb-live-opt"><input type="checkbox" id="tb-live"> <span><b>Partager en direct</b> (Internet nécessaire) : les saisies arrivent seules sur cet appareil et sur l'écran de classe, sans scanner de QR code. Seuls des numéros d'élèves et les niveaux passent par la base en ligne d'EPS Mania (hébergée en Europe), jamais les prénoms.</span></label>
-         <label class="tb-opt"><input type="checkbox" id="tb-compat"> Compatibilité anciennes tablettes (QR code plus dense)</label>
+         <div id="tb-alias"></div>
+        <label class="tb-opt"><input type="checkbox" id="tb-compat"> Compatibilité anciennes tablettes (QR code plus dense)</label>
         <div class="btn-row"><button class="btn btn-orange" id="tb-gen" type="button">📱 Créer le code de salle</button></div>
         <div class="tb-warn" id="tb-warn" hidden>La liste des élèves ou les niveaux ont changé depuis le dernier code : recréez le code de salle et rouvrez-le sur les tablettes avant de continuer.</div>
         <div id="tb-out" hidden>
@@ -888,7 +929,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
   return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {}, ident: {}, saisie: "niveaux", unite: "échanges", calcul: "somme", topN: 5, ref20: 0, seuilsOn: false, raw: {},
-    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {}, salle: null, recus: {}, live: false }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
+    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {}, salle: null, recus: {}, live: false, alias: false, aliasPn: false }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
 let QUIET = false, TABLET = false, ECRAN_ONLY = false, VIEW = null; // QUIET : pas de message pendant un rejeu de saisies ; TABLET : écran d'élèves
@@ -941,6 +982,7 @@ function applyData(d) {
     state.ident = (d.ident && typeof d.ident === "object") ? d.ident : {};
     state.salle = (d.salle && typeof d.salle.id === "string") ? { id: d.salle.id.slice(0, 12), h: String(d.salle.h || ""), lk: /^[A-Za-z0-9]{20,40}$/.test(d.salle.lk || "") ? d.salle.lk : "" } : null;
     state.live = d.live === true;
+    state.alias = d.alias === true; state.aliasPn = d.aliasPn === true;
     state.recus = (d.recus && typeof d.recus === "object") ? d.recus : {};
     readSetup(d, state);
   }
@@ -2132,6 +2174,7 @@ function sumText(s) {
 }
 function renderTablettes() {
   const ok = state.eleves.length > 0;
+  $("#tb-alias").innerHTML = EPSAlias.html(state.alias, state.aliasPn, state.eleves);
   $("#tb-info").innerHTML = ok ? `<span class="meta-pill">${plural(state.eleves.length, "élève")}</span><span class="meta-pill">${PRESETS[state.sport].emo} ${esc(sportLabel() || "Activité")}</span>${state.classe ? `<span class="meta-pill">${esc(state.classe)}</span>` : ""}` : "";
   $("#tb-warn").hidden = !(state.salle && state.salle.h !== rosterHash());
   if (!state.salle) $("#tb-out").hidden = true;
@@ -2140,6 +2183,12 @@ function renderTablettes() {
   const r = Object.keys(state.recus || {}).sort();
   $("#tb-recus").innerHTML = r.length ? "<b>Déjà repris :</b> " + r.map(t => "tablette " + esc(t.slice(0, 2)) + " (" + plural(state.recus[t], "saisie") + ")").join(" · ") : "Aucune tablette récupérée pour l'instant.";
 }
+$("#tb-alias").addEventListener("change", e => {
+  const k = e.target.dataset.al; if (!k) return;
+  if (k === "on") state.alias = e.target.checked; else state.aliasPn = e.target.checked;
+  save(); $("#tb-out").hidden = true; renderTablettes();
+});
+$("#tb-alias").addEventListener("click", e => { if (e.target.dataset.al === "print") EPSAlias.imprimer($("#tb-alias")); });
 $("#tb-gen").addEventListener("click", async () => {
   if (!state.eleves.length) { toast("Ajoutez d'abord les élèves dans la configuration.", true); return; }
   readConfig(); readNiveaux(); fitScores();
@@ -2148,7 +2197,8 @@ $("#tb-gen").addEventListener("click", async () => {
   state.live = $("#tb-live").checked;
   if (state.live && !state.salle.lk) state.salle.lk = rndKey();
   save();
-  const cfg = { v: 1, id: state.salle.id, h, c: state.classe, d: state.date, s: state.sport, sn: state.sportNom, n: state.niveaux.map(x => [x.nom, x.pts, x.desc, x.seuil]), nn: state.nbNiv, rj: state.rejouer, rc: state.reciproque ? 1 : 0, sa: state.saisie, u: state.unite, so: state.seuilsOn ? 1 : 0, g: state.nbGrp, gm: state.grpMode, e: state.eleves, gr: state.eleves.map(n => grpOf(n)), r: state.regle, nd: state.nbDefis };
+  const cfg = { v: 1, id: state.salle.id, h, c: state.classe, d: state.date, s: state.sport, sn: state.sportNom, n: state.niveaux.map(x => [x.nom, x.pts, x.desc, x.seuil]), nn: state.nbNiv, rj: state.rejouer, rc: state.reciproque ? 1 : 0, sa: state.saisie, u: state.unite, so: state.seuilsOn ? 1 : 0, g: state.nbGrp, gm: state.grpMode, e: state.alias ? state.eleves.map((n, i) => EPSAlias.label(i, n, state.aliasPn)) : state.eleves, gr: state.eleves.map(n => grpOf(n)), r: state.regle, nd: state.nbDefis };
+  if (state.alias) cfg.al = state.aliasPn ? 2 : 1;
   if (state.live) cfg.lk = state.salle.lk;
   const link = baseURL() + "#salle=" + await packObj(cfg, $("#tb-compat").checked);
   $("#tb-qr").innerHTML = qrOrNote(link);
@@ -2271,9 +2321,9 @@ async function renderTablette() {
   $("#tb-send").className = T.cfg.lk ? "btn btn-ghost btn-sm" : "btn btn-or";
   let h = "";
   if (UI.step === "who") {
-    const order = state.eleves.map((_, i) => i).sort((x, y) => tNom(x).localeCompare(tNom(y), "fr", { sensitivity: "base" }));
-    h = `<h2 class="tb-h">Qui es-tu ?</h2><p class="tb-lead">1. Touche ton prénom · 2. Touche le niveau réussi · 3. Touche ton partenaire. ${state.reciproque ? "C'est noté pour vous deux : un seul de vous saisit." : ""}</p>
-      <input type="search" id="tb-find" class="tb-find" placeholder="🔍 Cherche ton prénom" autocomplete="off" aria-label="Chercher ton prénom">
+    const order = state.eleves.map((_, i) => i).sort((x, y) => tNom(x).localeCompare(tNom(y), "fr", { sensitivity: "base", numeric: true }));
+    h = `<h2 class="tb-h">Qui es-tu ?</h2><p class="tb-lead">1. Touche ton ${T.cfg.al === 1 ? "numéro" : "prénom"} · 2. Touche le niveau réussi · 3. Touche ton partenaire. ${state.reciproque ? "C'est noté pour vous deux : un seul de vous saisit." : ""}</p>
+      <input type="search" id="tb-find" class="tb-find" placeholder="${T.cfg.al === 1 ? "🔍 Cherche ton numéro" : "🔍 Cherche ton prénom"}" autocomplete="off" aria-label="${T.cfg.al === 1 ? "Chercher ton numéro" : "Chercher ton prénom"}">
       <div class="tab-grid" id="tb-who">${order.map(i => { const nom = tNom(i), f = tFree(i), nb = state.scores[nom].filter(v => v > 0).length; return `<button type="button" class="tab-btn" data-act="who" data-i="${i}" data-q="${esc(nom.toLowerCase())}"${f ? "" : " disabled"}>${badge(nom)}${esc(nom)}<small>${f ? plural(nb, "défi") + " réalisé" + (nb > 1 ? "s" : "") : "tous les défis réalisés"}</small></button>`; }).join("")}</div>`;
   } else if (UI.step === "lvl") {
     const nom = tNom(UI.i);

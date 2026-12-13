@@ -391,6 +391,46 @@ body.tel main{padding:0}
 .a2hs .a2b.p{background:var(--ru,var(--rouille,#B4532A));border-color:transparent;color:#fff}
 </style><script src="i18n.js"></script>
 <script src="i18n-dict.js"></script>
+<script id="alias-lib">
+/* Alias sur les QR codes (facultatif) : « N° 4 » ou « N° 4 · Léa » à la place du nom */
+window.EPSAlias = (function () {
+  const h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  function prenom(full) {
+    const w = String(full || "").trim().split(/\s+/).filter(Boolean);
+    const caps = x => x.replace(/[^A-Za-zÀ-ÿ]/g, "").length > 1 && x === x.toUpperCase();
+    const autres = w.filter(x => !caps(x) && !/^.\.$/.test(x));
+    if (!autres.length) return "";                       /* tout en capitales : impossible de reconnaître le prénom */
+    return autres.length < w.filter(x => !/^.\.$/.test(x)).length ? autres.join(" ") : autres[0];
+  }
+  function label(i, full, pn) { const p = pn ? prenom(full) : ""; return "N° " + (i + 1) + (p ? " · " + p : ""); }
+  function html(on, pn, names) {
+    return '<div class="al-box"><label class="al-l"><input type="checkbox" data-al="on"' + (on ? " checked" : "") + '> <span><b>Alias sur les QR codes</b> : les élèves se repèrent par un numéro, les noms ne sont pas dans le code.</span></label>' +
+      (on ? '<label class="al-l al-s"><input type="checkbox" data-al="pn"' + (pn ? " checked" : "") + '> <span>Afficher aussi les prénoms (ils sont alors dans le code).</span></label>' +
+        '<details class="al-s"><summary>Liste des numéros à donner aux élèves</summary><table class="al-t"><tr><th>Sur le téléphone ou la tablette</th><th>Élève</th></tr>' +
+        names.map((n, i) => '<tr><td>' + h(label(i, n, pn)) + '</td><td data-noi18n>' + h(n) + '</td></tr>').join("") +
+        '</table><button type="button" class="al-b" data-al="print">Imprimer la liste</button></details>' +
+        '<p class="al-s al-n">Après un changement, refaites le QR code et faites-le scanner de nouveau.</p>' : "") + "</div>";
+  }
+  function imprimer(box) {
+    const t = box.querySelector(".al-t"); if (!t) return;
+    let z = document.getElementById("al-print");
+    if (!z) { z = document.createElement("div"); z.id = "al-print"; document.body.appendChild(z); }
+    z.innerHTML = "<h1>Liste des numéros</h1>" + t.outerHTML;
+    document.body.classList.add("al-printing");
+    addEventListener("afterprint", () => document.body.classList.remove("al-printing"), { once: true });
+    window.print();
+  }
+  const st = document.createElement("style");
+  st.textContent = ".al-box{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}" +
+    ".al-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:32px}.al-l input{width:20px;height:20px;flex:none;margin:0;accent-color:#6f7f99}" +
+    ".al-s{margin:8px 0 0 30px}.al-box summary{cursor:pointer;font-weight:700;min-height:32px}.al-n{opacity:.75;font-size:13px}" +
+    ".al-t{width:100%;border-collapse:collapse;margin:6px 0}.al-t th,.al-t td{border:1px solid rgba(128,128,128,.4);padding:4px 8px;text-align:left}" +
+    ".al-b{font:inherit;font-weight:700;padding:7px 14px;border-radius:9px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;cursor:pointer}" +
+    "#al-print{display:none}@media print{body.al-printing>*:not(#al-print){display:none!important}body.al-printing #al-print{display:block!important;position:static;color:#000;background:#fff;font:14px sans-serif}}";
+  document.head.appendChild(st);
+  return { prenom, label, html, imprimer };
+})();
+</script>
 </head>
 <body>
 <header class="top"><div class="hw">
@@ -405,7 +445,7 @@ body.tel main{padding:0}
   <button data-go="accueil">Accueil</button><button data-go="reglages">Réglages</button><button data-go="tests">Tests VMA</button><button data-go="seance">Séance</button><button data-go="saisie">Saisie</button><button data-go="suivi">Suivi individuel</button><button data-go="bilan">Bilan</button><button data-go="afc">AFC</button><button data-go="principe">Le principe</button>
  </nav>
 </div></header>
-<p class="wrap majtop">Mise à jour : 13 décembre 2026, 10 h 58 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 13 décembre 2026, 17 h 43 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-accueil"></section>
 <section class="view" id="v-reglages"></section>
@@ -467,7 +507,7 @@ const LEVELS = [
   { n: 1, min: 0, t: "Coureur débutant" }, { n: 2, min: 3, t: "Coureur en rythme" }, { n: 3, min: 7, t: "Coureur régulier" },
   { n: 4, min: 12, t: "Coureur métronome" }, { n: 5, min: 18, t: "Maître de l'allure" }
 ];
-const defSet = () => ({ lap: 200, rep: 25, tol: 50, co: [{ d: 3, pc: 120 }, { d: 6, pc: 100 }, { d: 9, pc: 85 }], nC: 2, ordre: "long", vag: "groupe", pt: 60, over: true, mrg: 5, game: true, age: 15, fcs: 15, fpp: 2, fcm: "res", fcr0: 70 });
+const defSet = () => ({ lap: 200, rep: 25, tol: 50, co: [{ d: 3, pc: 120 }, { d: 6, pc: 100 }, { d: 9, pc: 85 }], nC: 2, ordre: "long", vag: "groupe", pt: 60, over: true, mrg: 5, game: true, age: 15, fcs: 15, fpp: 2, fcm: "res", fcr0: 70, alias: false, aliasPn: false });
 const blankClass = nom => ({ id: uid(), nom: nom || "Ma classe", set: defSet(), el: [], se: [] });
 let S = load();
 function load() {
@@ -983,6 +1023,7 @@ function rSeance() {
     <div class="liveset${s.live ? " on" : ""}"><b>Retour des résultats</b><div class="seg wide" role="group"><button data-live="1" aria-pressed="${!!s.live}">En direct</button><button data-live="0" aria-pressed="${!s.live}">Par QR code</button></div>
      <p class="sm">${s.live ? "Chaque résultat validé sur un téléphone arrive seul dans la saisie (Internet nécessaire, aucun prénom en ligne). Le QR code affiché sur le téléphone reste possible en secours." : "Les élèves vous montrent un QR code à la fin de leur course. Avec « En direct », les résultats arrivent seuls dans la saisie (Internet nécessaire)."}</p>
      ${s.live ? `<p class="alst" id="alSt"></p>` : ""}</div>
+    <div id="ajAlias">${EPSAlias.html(s.alias, s.aliasPn, c.el.map(e => e.n))}</div>
     <div class="row"><button class="btn gold" data-act="telqr">Afficher le QR code de la classe</button><button class="btn" data-act="telcopy">Copier le lien</button>${s.live ? `<button class="btn ghost sm" data-act="alclear">Effacer les résultats en ligne</button>` : ""}</div>
     <div id="telQR" style="margin-top:10px"></div>
     <details style="margin-top:10px"><summary class="sm" style="cursor:pointer;font-weight:700">Coller des codes de résultats</summary><textarea class="inp" id="resPaste" placeholder="Collez ici un ou plusieurs liens ou codes envoyés par les élèves" style="margin-top:6px"></textarea><div class="row" style="margin-top:6px"><button class="btn sm dark" data-act="respaste">Ajouter à la saisie</button></div></details></div>
@@ -1067,7 +1108,8 @@ async function telLink() {
   const c = C(), s = c.set, se = curSe() || newSeance();
   if (s.live && !se.lk) { se.lk = ajKey(); save(); }
   if (s.live) setTimeout(alSync, 0);
-  const cfg = { v: 1, k: c.id, s: se.id, n: c.nom, lk: s.live ? se.lk : undefined, st: { lap: s.lap, rep: s.rep, tol: s.tol, pt: s.pt, over: s.over, mrg: s.mrg, fcs: s.fcs }, co: s.co, e: c.el.filter(e => !(se.abs || []).includes(e.id)).map(e => [e.id, e.n, vOf(e), chOf(se, e)]) };
+  const cfg = { v: 1, k: c.id, s: se.id, n: c.nom, lk: s.live ? se.lk : undefined, st: { lap: s.lap, rep: s.rep, tol: s.tol, pt: s.pt, over: s.over, mrg: s.mrg, fcs: s.fcs }, co: s.co, e: c.el.filter(e => !(se.abs || []).includes(e.id)).map(e => [e.id, s.alias ? EPSAlias.label(c.el.indexOf(e), e.n, s.aliasPn) : e.n, vOf(e), chOf(se, e)]) };
+  if (s.alias) cfg.al = s.aliasPn ? 2 : 1;
   return baseURL() + "#tel=" + await packObj(cfg);
 }
 function resApply(c, se, list) {
@@ -1369,7 +1411,7 @@ function rTel() {
   if (T.step === "who") {
     if (T.solo && T.pick === 0) { box.innerHTML = `<div class="tw">${bar}<h2>Qui court ?</h2><label class="f">Prénom<input class="inp" id="tsN" value="${esc(T.solo.n)}" maxlength="30"></label><label class="f">VMA (km/h)<input class="inp" id="tsV" inputmode="decimal" value="${nf(T.solo.v, 1)}"></label><button class="btn pri" data-act="t-solo" style="min-height:56px">Continuer</button></div>`; return; }
     const skip = T.pick === 1 && T.L[0] ? T.L[0].me : null;
-    box.innerHTML = `<div class="tw">${bar}<h2>${T.pick ? "Deuxième coureur" : "Qui es-tu ?"}</h2><p class="note">${T.pick ? "Touche le nom du second coureur que tu observes." : "Touche ton nom. Si tu observes un camarade, touche le nom du coureur."}</p><div class="tnames">${(T.cfg.e || []).filter(e => e[0] !== skip).map(e => `<button data-act="t-me" data-id="${e[0]}">${esc(e[1])}</button>`).join("")}</div>${T.pick ? `<button class="btn ghost" data-act="t-nodouble">← Un seul coureur</button>` : ""}</div>`; return;
+    box.innerHTML = `<div class="tw">${bar}<h2>${T.pick ? "Deuxième coureur" : "Qui es-tu ?"}</h2><p class="note">${T.cfg.al === 1 ? (T.pick ? "Touche le numéro du second coureur que tu observes." : "Touche ton numéro. Si tu observes un camarade, touche le numéro du coureur.") : (T.pick ? "Touche le nom du second coureur que tu observes." : "Touche ton nom. Si tu observes un camarade, touche le nom du coureur.")}</p><div class="tnames">${(T.cfg.e || []).filter(e => e[0] !== skip).map(e => `<button data-act="t-me" data-id="${e[0]}">${esc(e[1])}</button>`).join("")}</div>${T.pick ? `<button class="btn ghost" data-act="t-nodouble">← Un seul coureur</button>` : ""}</div>`; return;
   }
   if (T.step === "course") {
     const me = tMe(T.pick), ch = me[3] || [];
@@ -1919,6 +1961,12 @@ async function alClear() {
     toast("Résultats en ligne effacés. Affichez à nouveau le QR code de la classe pour continuer en direct.", false);
   } catch (e) { toast("Effacement impossible pour l'instant (pas d'Internet ou accès refusé).", true); }
 }
+document.addEventListener("change", e => {
+  const k = e.target.dataset && e.target.dataset.al; if (!k || !e.target.closest("#ajAlias")) return;
+  const c = C(); if (!c) return;
+  c.set[k === "on" ? "alias" : "aliasPn"] = e.target.checked; save(); const y = scrollY; render(); scrollTo(0, y);
+});
+document.addEventListener("click", e => { const b = e.target.closest('[data-al="print"]'); if (b) EPSAlias.imprimer(b.closest(".al-box")); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button[data-live]"); if (!t) return;
   const c = C(); if (!c) return; const v = t.dataset.live === "1"; if (!!c.set.live === v) return;
