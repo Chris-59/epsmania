@@ -1,0 +1,17 @@
+{
+  "id": "/appli/tournois-defis.html",
+  "name": "Tournois et défis",
+  "short_name": "Tournois",
+  "description": "Outil de l'enseignant d'EPS : échelle à défis (classement ATP), tableau avec qualifications, poules avec consolante, ronde italienne, tablettes par terrain et fiches.",
+  "lang": "fr",
+  "start_url": "/appli/tournois-defis.html",
+  "scope": "/appli/tournois-defis.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {"src": "icones/tdf-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/tdf-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/tdf-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

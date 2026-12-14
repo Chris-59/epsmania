@@ -1,5 +1,5 @@
 /* EPS Mania : service worker des applications de l'enseignant (fonctionnement sans Internet).
-   Une seule copie de ce fichier sert Gagner ou perdre avec la manière, Allure juste et le Partenaire en Or,
+   Une seule copie de ce fichier sert Gagner ou perdre avec la manière, Allure juste, le Partenaire en Or et Tournois et défis,
    chacune avec sa propre portée (voir l'enregistrement dans chaque page).
    Principe : la page vient d'abord d'Internet (donc toujours la dernière version) ;
    si le réseau est absent ou trop lent (3,5 s), on prend la copie gardée dans l'appareil.
@@ -14,7 +14,7 @@ self.addEventListener("install", e => {
     /* la page de cette application : indispensable */
     await c.add(new Request(self.registration.scope, { cache: "reload" }));
     /* moteur de traduction et dictionnaire (pour l'anglais hors ligne) */
-    for (const f of ["i18n.js", "i18n-dict.js"]) { try { await c.add(new Request(new URL(f, self.location).href, { cache: "reload" })); } catch (_) {} }
+    for (const f of ["i18n.js", "i18n-dict.js", "i18n-tournois.js"]) { try { await c.add(new Request(new URL(f, self.location).href, { cache: "reload" })); } catch (_) {} }
     /* le reste : au mieux (polices), sans bloquer l'installation */
     try {
       const page = await (await c.match(self.registration.scope)).text();
