@@ -852,6 +852,9 @@ EPSM_I18N.add({
 "Supprimer": "Delete",
 "Retirer": "Remove",
 "Fermer": "Close",
-"Nouvelle version disponible.": "New version available."
+"Nouvelle version disponible.": "New version available.",
+"10 situations en images": "10 situations in pictures",
+"Dix mises en situation fictives : la classe, les réglages pas à pas et ce qui se passe pendant la séance.": "Ten fictional scenarios: the class, the settings step by step and what happens during the lesson (in French).",
+"Voir les 10 situations": "See the 10 situations"
 });
 EPSM_I18N.ready();
