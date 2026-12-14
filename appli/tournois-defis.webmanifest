@@ -2,7 +2,7 @@
   "id": "/appli/tournois-defis.html",
   "name": "Tournois et défis",
   "short_name": "Tournois",
-  "description": "Outil de l'enseignant d'EPS : échelle à défis (classement ATP), tableau avec qualifications, poules avec consolante, ronde italienne, tablettes par terrain et fiches.",
+  "description": "Outil de l'enseignant d'EPS (raquettes et sports collectifs) : échelle à défis (classement ATP), tableau avec qualifications, poules avec consolante, ronde italienne, tablettes par terrain et fiches.",
   "lang": "fr",
   "start_url": "/appli/tournois-defis.html",
   "scope": "/appli/tournois-defis.html",
