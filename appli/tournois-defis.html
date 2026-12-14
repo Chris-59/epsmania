@@ -312,7 +312,7 @@ window.EPSAlias = (function () {
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" id="themeBtn" type="button" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" type="button" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 14 décembre 2026, 14 h 58 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 14 décembre 2026, 15 h 02 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-tournoi"></section>
 <section class="view" id="v-matchs"></section>
@@ -917,7 +917,13 @@ function drawSaisie(){const t=SX.t,A=sideName(t,SX.a,SX.team),B=sideName(t,SX.b,
  if($("#ov").classList.contains("on"))$("#ovb").innerHTML=`<button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>`+h;else ovOpen(h)}
 function bkTxt(t,bk,A,B){const f=o=>Object.entries(o||{}).filter(([,n])=>n).map(([id,n])=>{const b=t.bonus.find(x=>x.id===id);return (b?esc(b.n):"bonus")+" × "+n}).join(", ")||"aucune";return `${A} : ${f(bk.a)} · ${B} : ${f(bk.b)}`}
 ACT.sxw=el=>{const k=el.dataset.k;SX.w=k==="n"?"nul":k==="a"?SX.a:SX.b;drawSaisie()};
-ACT.sxs=el=>{const k="s"+el.dataset.x,v=SX[k]??-1;SX[k]=v+(+el.dataset.d)<0?null:v+(+el.dataset.d);
+/* score possible selon le format : en points ou en mort subite, le gagnant atteint le nombre de points visé,
+   et le dépasse au plus de la valeur d'une action bonifiée moins 1 ; le perdant reste en dessous */
+function scoreCap(t){const m=t.mf;if(t.fmt==="ronde"||m.type==="temps")return Infinity;const B=bonusOn(t).reduce((a,b)=>Math.max(a,b.v),1);return (m.type==="pts"?m.pts:m.ms)+B-1}
+function scoreErr(t,sa,sb,w){const m=t.mf;if(sa==null||sb==null||t.fmt==="ronde"||m.type==="temps")return "";const T=m.type==="pts"?m.pts:m.ms,cap=scoreCap(t),ws=w==="a"?sa:sb,ls=w==="a"?sb:sa;
+ const lim=cap>T?` (jusqu'à ${cap} avec une action bonifiée)`:"";
+ if(ws>cap||ls>=T||(m.type==="pts"&&ws<T))return m.type==="pts"?`Dans un match en ${T} points, le gagnant a ${T} points${lim} et le perdant moins de ${T}.`:`En mort subite, le gagnant a au plus ${T} points${lim} et le perdant moins de ${T}.`;return ""}
+ACT.sxs=el=>{const k="s"+el.dataset.x,v=SX[k]??-1,cap=scoreCap(SX.t);if(v+(+el.dataset.d)>cap){toast(`${SX.t.mf.type==="pts"?"Match en "+SX.t.mf.pts+" points":"Mort subite en "+SX.t.mf.ms+" points"} : ${cap} points au plus${cap>(SX.t.mf.type==="pts"?SX.t.mf.pts:SX.t.mf.ms)?" (avec une action bonifiée)":""}.`);return}SX[k]=v+(+el.dataset.d)<0?null:v+(+el.dataset.d);
  if(SX.sa!=null&&SX.sb!=null){if(SX.sa!==SX.sb)SX.w=SX.sa>SX.sb?SX.a:SX.b;else if(drawOk(SX.t,SX.key))SX.w="nul"}drawSaisie()};
 IN.sxref=el=>{SX.ref=el.value};IN.sxth=el=>{SX.th=el.value};
 IN.rlp=el=>{const L=SX.legs[+el.dataset.x];L["p"+el.dataset.s][+el.dataset.j]=el.value};
@@ -929,6 +935,7 @@ ACT.sxsave=()=>{const t=SX.t;let res;
   if(pa===pb){toast("Égalité impossible : une équipe atteint le dernier palier la première.");return}
   res={w:pa>pb?SX.a:SX.b,legs:L.map(x=>({pa:x.pa.filter(Boolean),pb:x.pb.filter(Boolean),ea:x.ea,eb:x.eb})),bk:SX.bk,sa:pa,sb:pb}}
  else{if(!SX.w){toast("Indiquez qui a gagné.");return}if(SX.w==="nul"){if(SX.sa!=null&&SX.sb!=null&&SX.sa!==SX.sb){toast("Le score ne correspond pas à un match nul.");return}}else if(SX.sa!=null&&SX.sb!=null&&SX.sa!==SX.sb&&(SX.sa>SX.sb)!==(SX.w===SX.a)){toast("Le score ne correspond pas au gagnant choisi.");return}
+  else{const e=scoreErr(t,SX.sa,SX.sb,SX.w===SX.a?"a":"b");if(e){toast(e,5000);return}}
   if(t.fmt==="echelle"&&!SX.force&&playedTour(t,SX.a,SX.b)){if(!confirm("Ces deux joueurs se sont déjà rencontrés pendant ce tour. Enregistrer quand même ?"))return}
   res={a:SX.a,b:SX.b,w:SX.w==="nul"?null:SX.w,sa:SX.sa,sb:SX.sb,ref:SX.ref,th:SX.th,bk:SX.bk,src:"prof"}}
  const err=applyRes(t,SX.key,res);if(err){toast(err);return}

@@ -367,6 +367,14 @@ EPSM_I18N.add({
 "Pas assez de participants présents.": "Not enough participants present.",
 "lancée.": "started.",
 " Le tableau ATP, les poules et la ronde italienne fonctionnent aussi par séance : « Clore la séance » arrête le classement final, qui devient l'ordre de départ de la séance suivante (têtes de série du tableau, répartition dans les poules) ; la ronde italienne garde ses équipes et repart avec de nouvelles rencontres. Les matchs de toutes les séances restent dans le suivi.": " The ATP draw, groups and Italian relay also work lesson by lesson: “Close the lesson” freezes the final ranking, which becomes the starting order of the next lesson (seeds of the draw, split into groups); the Italian relay keeps its teams and starts again with new ties. Matches from every lesson stay in the tracking.",
+/* contrôle du score */
+"Dans un match en": "In a match to",
+"points, le gagnant a": "points, the winner has",
+"et le perdant moins de": "and the loser fewer than",
+"avec une action bonifiée": "with a bonus action",
+"En mort subite, le gagnant a au plus": "In sudden death, the winner has at most",
+"points au plus": "points at most",
+"Mort subite en": "Sudden death to",
 /* consolante */
 "Consolante": "Consolation draw",
 "Les joueurs battus dès leur premier match (en qualifications ou au premier tour du tableau final) disputent un second tableau à élimination directe : personne ne s'arrête après un seul match.": "Players beaten in their first match (in qualifying or in the first round of the main draw) play a second knockout draw: no one stops after just one match.",
