@@ -1,5 +1,6 @@
 /* Dictionnaire français → anglais des applications de l'enseignant (partagé). Voir i18n.js. */
 EPSM_I18N.add({
+"Toucher la pastille du défi ouvre la liste des partenaires (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert.": "Tapping the challenge's dot opens the list of partners (those already met disappear). Challenges fill up in order: only the next free challenge is open.",
 "⧉ Nouvelle séance, mêmes élèves…": "⧉ New session, same students…",
 "🗑 Supprimer la classe": "🗑 Delete the class",
 "Chaque classe garde ses élèves, ses défis et ses résultats. Passez de l'une à l'autre avec le menu « Classe » en haut.": "Each class keeps its students, challenges and results. Switch from one to another with the “Class” menu at the top.",

@@ -611,7 +611,7 @@ window.EPSAlias = (function () {
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 15 décembre 2026, 23 h 12 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 15 décembre 2026, 23 h 24 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 
 <!-- ============ ACCUEIL ============ -->
@@ -1751,6 +1751,7 @@ $("#srch-res").addEventListener("click", e => {
 /* ================= SAISIE ================= */
 function hint() {
   return BRUT() ? "Toucher une case ouvre la fenêtre : entrez le score du duo, puis choisissez le partenaire (les partenaires déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre."
+    : UNE() && LV().length === 1 ? "Toucher la pastille du défi ouvre la liste des partenaires (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert."
     : UNE() ? "Toucher la pastille du défi : choisir le niveau réussi, puis le partenaire (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert."
     : "Toucher une pastille ouvre la liste des partenaires (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert.";
 }
@@ -1909,7 +1910,9 @@ $("#pop-bg").addEventListener("click", e => { if (e.target.id === "pop-bg") clos
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pop-bg").hidden) closePop(); });
 $("#obs-tbody").addEventListener("click", e => {
   const b = e.target.closest("button[data-i]"); if (!b) return;
-  if (b.dataset.one) openLevelPop(b); else openPartnerPop(b);
+  if (b.dataset.one && LV().length > 1) openLevelPop(b);
+  else if (b.dataset.one) openPartnerPop({ dataset: { i: b.dataset.i, d: b.dataset.d, n: LV()[0] } }); // un seul niveau : directement le partenaire
+  else openPartnerPop(b);
 });
 /* fiche élève */
 const partnersOf = nom => { const sc = state.scores[nom] || [], pa = state.partners[nom] || []; return sc.map((v, d) => v > 0 ? pa[d] : "").filter(Boolean); };
