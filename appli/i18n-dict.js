@@ -1,5 +1,15 @@
 /* Dictionnaire français → anglais des applications de l'enseignant (partagé). Voir i18n.js. */
 EPSM_I18N.add({
+"📽 Projeter sur un 2e écran": "📽 Project on a 2nd screen",
+"↗ Projeter sur un 2e écran": "↗ Project on a 2nd screen",
+"↗ Sur un 2e écran": "↗ On a 2nd screen",
+"Projeter le classement tout en saisissant": "Project the rankings while entering results",
+"Branchez le vidéoprojecteur en mode étendu : touche Windows + P, puis « Étendre » ; sur Mac, Réglages Système › Moniteurs, sans recopie.": "Connect the projector in extended mode: Windows key + P, then “Extend”; on a Mac, System Settings › Displays, without mirroring.",
+"« Projeter sur un 2e écran » ouvre le classement dans une nouvelle fenêtre : faites-la glisser sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».": "“Project on a 2nd screen” opens the rankings in a new window: drag it onto the projector screen, then tap “Full screen”.",
+"Continuez à saisir les défis sur votre écran : le classement projeté se met à jour seul après chaque saisie, sur une seule page.": "Keep entering challenges on your screen: the projected rankings update by themselves after each entry, on a single page.",
+"Avec un seul écran (vidéoprojecteur en recopie), « Écran de classe » montre le classement en grand ; « Fermer » ramène à la saisie.": "With a single screen (mirrored projector), “Class screen” shows the rankings full size; “Close” takes you back to entry.",
+"Faites glisser la nouvelle fenêtre sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».": "Drag the new window onto the projector screen, then tap “Full screen”.",
+"Classement · Partenaire en Or": "Rankings · Golden Partner",
 "Vos classes sont enregistrées automatiquement dans ce navigateur.": "Your classes are saved automatically in this browser.",
 "Objectifs pédagogiques": "Learning objectives",
 "Réussir des défis avec chaque partenaire : la réussite compte pour les deux joueurs, on gagne en aidant l'autre à réussir.": "Succeed at challenges with every partner: success counts for both players, you win by helping the other one succeed.",
