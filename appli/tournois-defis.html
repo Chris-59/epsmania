@@ -209,6 +209,12 @@ table.t input.inp{min-height:38px;width:100%}
 body.aff>header,body.aff .majtop,body.aff .pied,body.aff .noaff{display:none!important}
 body.aff main{max-width:none;padding:14px 2vw}
 body.aff table.t{font-size:clamp(16px,2.1vw,28px)}
+body.aff .affg{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:0 1.4em;align-items:start}
+body.aff .affg table.t{font-size:inherit;width:100%}
+body.aff .affg table.t td,body.aff .affg table.t th{padding:.22em .45em;white-space:nowrap}
+body.aff .affg table.t th{font-size:.62em}
+body.ecran #a2hs,body.ecran #toast{display:none!important}
+body.ecran main{padding-top:10px}
 body.aff table.t td{padding:.35em .5em}
 body.aff .rk{min-width:1.8em;height:1.5em;font-size:1.1em}
 .affbar{display:none}
@@ -315,7 +321,7 @@ window.EPSAlias = (function () {
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" id="themeBtn" type="button" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" type="button" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 14 décembre 2026, 18 h 12 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 15 décembre 2026, 20 h 30 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-tournoi"></section>
 <section class="view" id="v-matchs"></section>
@@ -442,7 +448,8 @@ S.T=S.T||{};S.A=S.A||[];
 /* formes retirées : on ne garde que celles de l'application */
 for(const k in S.T)if(!S.T[k]||!FMT[S.T[k].fmt])delete S.T[k];S.A=S.A.filter(x=>x&&FMT[x.fmt]);
 for(const k in S.T)if(S.T[k]&&!FMT[S.T[k].fmt])delete S.T[k];S.A=S.A.filter(x=>FMT[x.fmt]);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Enregistrement impossible : le navigateur refuse (mémoire pleine ou navigation privée).")}};
+let EC=false;
+const save=()=>{if(EC)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Enregistrement impossible : le navigateur refuse (mémoire pleine ou navigation privée).")}};
 const cls=()=>S.classes.find(c=>c.id===S.cls)||S.classes[0];
 const cur=()=>S.T[cls().id]||null;
 let tt;function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),ms||3200)}
@@ -789,7 +796,7 @@ function stClasse(t){
  ${t.dev==="tab"?`<label class="lbl">Nombre de terrains (QR codes à imprimer)</label><div class="row">${stp("nter",t.nter)}</div>
  ${tg("live",t.live,"En direct (Internet)","Les résultats des tablettes arrivent seuls sur votre appareil, et le classement se met à jour sur les autres écrans. Seuls des numéros de joueurs et des chiffres passent par la base en ligne d'EPS Mania, jamais les noms. Sans Internet, les résultats reviennent par QR code.")}`:""}
  ${t.dev==="papier"?`<p class="note">Les feuilles de match et les fiches de défis sont dans l'onglet « Fiches ».</p>`:""}</div>
- <div class="box"><h2>Affichage pour les élèves</h2><p style="margin-top:0">Dans « Classement », le bouton « Écran d'affichage » montre le classement en grand (vidéoprojecteur, télévision) ; il se met à jour après chaque match. Les élèves voient aussi qui ils peuvent défier.</p>
+ <div class="box"><h2>Affichage pour les élèves</h2><p style="margin-top:0">Dans « Classement », « Projeter sur un 2e écran » ouvre le classement dans une fenêtre à placer sur le vidéoprojecteur : il tient sur une seule page et se met à jour seul pendant que vous saisissez les défis. Avec un seul écran, « Écran d'affichage » montre le classement en grand, avec un bouton « Saisir un défi ».</p>
  ${tg("alias",t.alias.on,"Alias sur les QR codes","Un numéro remplace le nom dans les QR codes et sur les autres écrans.")}${t.alias.on?tg("aliaspn",t.alias.pn,"Afficher aussi les prénoms","« N° 4 · Léa » au lieu de « N° 4 ».") :""}</div>`}
 
 /* ---------- actions de préparation ---------- */
@@ -1069,9 +1076,15 @@ ACT.dfback=()=>{DF.a=null;drawDefi()};
 /* ================= onglet Classement ================= */
 let SEL=null;
 R.classement=()=>{const t=needTour(),el=$("#v-classement");if(!t){el.innerHTML=emptyBox();return}
- const bar=`<div class="affbar"><h2>${esc(FMT[t.fmt].c)} · ${esc(actName(t))}${t.fmt==="echelle"?` · tour ${t.L.tour}`:""}</h2><button class="btn" data-act="aff">Quitter l'affichage</button></div>`;
- const tools=`<div class="row noaff" style="margin-bottom:12px"><button class="btn pri" data-act="aff">Écran d'affichage</button>${t.live?`<button class="btn" data-act="qrvoir">Classement sur un autre écran</button>`:""}<button class="btn gh" data-act="go" data-k="fiches">Imprimer</button></div>`;
- el.innerHTML=bar+tools+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t))};
+ const bar=`<div class="affbar"><h2>${esc(FMT[t.fmt].c)} · ${esc(actName(t))}${t.fmt==="echelle"?` · tour ${t.L.tour}`:""}</h2>${EC?`<div class="row"><span class="sm mut" id="ecmaj"></span><button class="btn" data-act="fs">Plein écran</button></div>`:`<div class="row">${t.fmt==="echelle"&&!t.next?`<button class="btn pri" data-act="defi">Saisir un défi</button>`:""}<button class="btn" data-act="aff">Quitter l'affichage</button></div>`}</div>`;
+ const tools=`<div class="noaff" style="margin-bottom:12px"><div class="row"><button class="btn pri" data-act="ecran">Projeter sur un 2e écran</button><button class="btn" data-act="aff">Écran d'affichage</button>${t.live?`<button class="btn" data-act="qrvoir">Classement sur un autre écran</button>`:""}<button class="btn gh" data-act="go" data-k="fiches">Imprimer</button></div>
+ <details class="sm" style="margin-top:10px"><summary><b>Projeter le classement tout en saisissant</b></summary><ol style="margin:8px 0 0;padding-left:20px"><li>Branchez le vidéoprojecteur en mode étendu : touche Windows + P, puis « Étendre » ; sur Mac, Réglages Système › Moniteurs, sans recopie.</li><li>« Projeter sur un 2e écran » ouvre le classement dans une nouvelle fenêtre : faites-la glisser sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».</li><li>Continuez à saisir les défis sur votre écran : le classement projeté se met à jour seul après chaque résultat, sur une seule page.</li></ol><p style="margin:8px 0 0">Avec un seul écran (vidéoprojecteur en recopie), utilisez « Écran d'affichage » : le bouton « Saisir un défi » y reste disponible.</p></details></div>`;
+ el.innerHTML=bar+tools+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t));if(document.body.classList.contains("aff"))requestAnimationFrame(fitAff)};
+/* l'écran d'affichage tient sur une seule page : colonnes et taille du texte ajustées */
+function fitAff(){const g=$("#v-classement .affg");if(!g)return;const avail=innerHeight-g.getBoundingClientRect().top-16;let fs=parseFloat(g.style.fontSize)||22;
+ for(let i=0;i<10;i++){g.style.fontSize=fs+"px";const h=g.scrollHeight,over=g.scrollWidth>g.clientWidth+1;let r=avail/h;if(over)r=Math.min(r,.93);else r=Math.min(r,1.15);if(!over&&r>=.99&&r<=1.01)break;const n=Math.max(11,Math.min(46,fs*r));if(Math.abs(n-fs)<.2&&!over)break;fs=n}
+ for(let i=0;i<12&&fs>11&&(document.scrollingElement.scrollHeight>innerHeight+1||g.scrollWidth>g.clientWidth+1);i++){fs=Math.max(11,fs*.97);g.style.fontSize=fs+"px"}}
+addEventListener("resize",()=>{if(document.body.classList.contains("aff")&&(EC||S.view==="classement"))fitAff()});
 function cHist(t){const h=(t.hist||[]).slice(-1)[0];if(!h)return "";
  if(h.teams)return `<div class="box" style="margin-top:16px"><h2>Classement de la séance ${h.n} (${frD(h.date)})</h2><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Victoires</th><th class="n">Diff.</th></tr></thead><tbody>${h.teams.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td>${esc(x.name)}</td><td class="n">${x.v}</td><td class="n">${sgn(x.diff)}</td></tr>`).join("")}</tbody></table></div>`;
  return `<div class="box" style="margin-top:16px"><h2>Classement de la séance ${h.n} (${frD(h.date)})</h2><p class="sm mut" style="margin-top:0">Il sert d'ordre de départ à la séance ${h.n+1} : têtes de série du tableau ou répartition dans les poules.</p><div class="cards" style="--w:230px">${h.order.map((id,i)=>`<div class="card" style="flex-direction:row;align-items:center;gap:10px"><span class="rk${i<3?" top":""}">${i+1}</span><span>${nm(t,id)}${rkTag(t,id)}</span></div>`).join("")}</div></div>`}
@@ -1080,12 +1093,18 @@ ACT.sesabs=el=>{const t=cur(),id=el.dataset.k;if(!t.ids.includes(id)){t.ids.push
 ACT.sesstart=()=>{const t=cur();const n=pres(t).filter(x=>x!==PROF).length;if(t.fmt!=="ronde"&&n<(t.fmt==="atp"?3:2)){toast("Pas assez de participants présents.");return}sesStart(t);save();pushLive();rerender();toast("Séance "+t.ses+" lancée.")};
 function cEchelle(t){const RK=lRank(t),st=lSesStart(t),wl={};t.ids.forEach(id=>wl[id]=[0,0,0]);t.L.ms.forEach(m=>{if(!m.w){[m.a,m.b].forEach(x=>{if(wl[x])wl[x][3]=(wl[x][3]||0)+1})}else{const l=m.w===m.a?m.b:m.a;wl[m.w][0]++;wl[l][1]++}if(m.ref&&wl[m.ref])wl[m.ref][2]++});
  const ch=SEL?chList(t,SEL,RK):[];
- const rows=RK.ord.map(id=>{const ev=st&&st[id]?st[id][1]-RK.R[id]:0,n=t.L.abs[id]?0:chList(t,id,RK).length;
-  return `<tr class="${id===SEL?"sel":ch.includes(id)?"can":""}${id===PROF?" prof":""}" data-act="csel" data-k="${id}" style="cursor:pointer${t.L.abs[id]?";opacity:.5":""}"><td><span class="rk${RK.R[id]<=t.L.top?" top":""}">${RK.R[id]}</span></td><td><b>${nm(t,id)}</b>${t.L.abs[id]?" <small class='mut'>absent</small>":""}</td><td class="n"><b>${RK.P[id]}</b></td><td class="n">${ev>0?`<span class="up">▲ ${ev}</span>`:ev<0?`<span class="down">▼ ${-ev}</span>`:"<span class='mut'>=</span>"}</td><td class="n">${isCo(t)?`${wl[id][0]}–${wl[id][3]||0}–${wl[id][1]}`:`${wl[id][0]}–${wl[id][1]}`}</td>${t.L.arb.on?`<td class="n">${wl[id][2]}</td>`:""}<td class="n noaff-s">${t.L.abs[id]?"":n}</td></tr>`}).join("");
+ const rowA=RK.ord.map(id=>{const ev=st&&st[id]?st[id][1]-RK.R[id]:0,n=t.L.abs[id]?0:chList(t,id,RK).length;
+  return `<tr class="${id===SEL?"sel":ch.includes(id)?"can":""}${id===PROF?" prof":""}" data-act="csel" data-k="${id}" style="cursor:pointer${t.L.abs[id]?";opacity:.5":""}"><td><span class="rk${RK.R[id]<=t.L.top?" top":""}">${RK.R[id]}</span></td><td><b>${nm(t,id)}</b>${t.L.abs[id]?" <small class='mut'>absent</small>":""}</td><td class="n"><b>${RK.P[id]}</b></td><td class="n">${ev>0?`<span class="up">▲ ${ev}</span>`:ev<0?`<span class="down">▼ ${-ev}</span>`:"<span class='mut'>=</span>"}</td><td class="n">${isCo(t)?`${wl[id][0]}–${wl[id][3]||0}–${wl[id][1]}`:`${wl[id][0]}–${wl[id][1]}`}</td>${t.L.arb.on?`<td class="n">${wl[id][2]}</td>`:""}<td class="n noaff-s">${t.L.abs[id]?"":n}</td></tr>`}),rows=rowA.join("");
  const selBox=SEL&&t.ids.includes(SEL)?`<div class="box noaff" style="margin-top:14px;border-color:var(--go)"><h2>${nm(t,SEL)} peut défier</h2>${ch.length?`<div class="chips">${ch.map(id=>`<span class="chip">${nm(t,id)} <small class="mut">${rkS(RK.R[id])} · +${lDelta(t,SEL,id,RK).v}</small></span>`).join("")}</div>`:`<p class="mut">Personne pour l'instant (tous ses adversaires possibles ont déjà été rencontrés pendant ce tour).</p>`}<p class="row" style="margin-top:12px"><button class="btn pri" data-act="defi" data-k="${SEL}">Saisir un défi</button><button class="btn gh" data-act="csel" data-k="">Fermer</button></p></div>`:"";
- return `<div class="box"><div class="scroll"><table class="t"><thead><tr><th>Rang</th><th>${isCo(t)?"Équipe":"Joueur"}</th><th class="n">Points</th><th class="n" title="Depuis la séance précédente">Évol.</th><th class="n">${isCo(t)?"V–N–D":"V–D"}</th>${t.L.arb.on?`<th class="n">Arb.</th>`:""}<th class="n">Défis possibles</th></tr></thead><tbody>${rows}</tbody></table></div>
+ const head=`<thead><tr><th>Rang</th><th>${isCo(t)?"Équipe":"Joueur"}</th><th class="n">Points</th><th class="n" title="Depuis la séance précédente">Évol.</th><th class="n">${isCo(t)?"V–N–D":"V–D"}</th>${t.L.arb.on?`<th class="n">Arb.</th>`:""}<th class="n">Défis possibles</th></tr></thead>`;
+ if(document.body.classList.contains("aff")){const n=rowA.length,c=n>36?3:n>14?2:1,per=Math.ceil(n/c),parts=[];for(let i=0;i<c;i++)parts.push(rowA.slice(i*per,(i+1)*per));
+  return `<div class="box"><div class="affg" style="--c:${c}">${parts.map(p=>`<table class="t">${head}<tbody>${p.join("")}</tbody></table>`).join("")}</div></div>`}
+ return `<div class="box"><div class="scroll"><table class="t">${head}<tbody>${rows}</tbody></table></div>
  <p class="sm mut" style="margin:10px 0 0">Touchez un joueur pour voir qui il peut défier. En or : le haut du classement (les ${t.L.top} premiers), qui peut aussi défier jusqu'à ${t.L.same} place(s) en dessous. Les défiés sont obligés d'accepter. On ne rencontre chaque adversaire qu'une fois par tour.</p></div>${selBox}`}
 ACT.csel=el=>{SEL=el.dataset.k||null;R.classement()};
+ACT.ecran=()=>{let w=null;try{w=window.open(location.pathname+"#ecran","tdfecran","popup=yes,width=1280,height=760")}catch(e){}
+ if(!w){toast("Le navigateur a bloqué la nouvelle fenêtre : autorisez les fenêtres pop-up pour ce site, puis recommencez.",6000);return}
+ try{w.focus()}catch(e){}toast("Faites glisser la nouvelle fenêtre sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».",6000)};
 ACT.aff=()=>{document.body.classList.toggle("aff");if(document.body.classList.contains("aff")){SEL=null;try{(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)}catch(e){}}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}R.classement()};
 function bmBtn(t,m,key,team){const s=(x,me)=>{if(x===null)return `<span class="bye">exempt</span>`;if(x===undefined)return `<span class="mut">…</span>`;return `<span class="${m.w===undefined?"":m.w===x?"w":"l"}">${sideName(t,x,team)}${team?"":rkTag(t,x)}</span>`};
  const sc=side=>m.res&&m.res.sa!=null?`<span class="s">${side==="a"?m.res.sa:m.res.sb}</span>`:"";
@@ -1213,7 +1232,7 @@ R.principe=()=>{$("#v-principe").innerHTML=`<div class="box" style="margin-botto
 <p>Exemple avec trois matchs et des paliers de 7 : le premier simple se joue jusqu'à 7 (7–4), le second simple repart de 7–4 jusqu'à 14 (11–14), le double repart de 11–14 et la rencontre se gagne à 21. Chacun joue pour son équipe : un joueur en difficulté est porté par les autres, et chaque point compte jusqu'au bout.</p>
 <p>C'est le format des rencontres par équipes de l'UGSEL et de nombreuses compétitions UNSS de badminton (par exemple cinq matchs en relais jusqu'à 75 points, ou trois matchs jusqu'à 31 dans certains championnats duos). L'application laisse choisir le nombre de matchs, simple ou double, et le palier.</p></div>
 <div class="grid2" style="margin-top:16px"><div class="box"><h2>Formats des matchs</h2><ul><li><b>En points</b> : le premier qui atteint le nombre de points gagne (3 à 21…).</li><li><b>En temps limité</b> : de 1 à 10 minutes ou plus ; le plus de points gagne, et à égalité on joue un point en or.</li><li><b>Mort subite</b> : le premier qui réussit l'action choisie (par exemple un point direct) gagne tout de suite ; sinon, le premier qui atteint le nombre de points.</li><li><b>Actions bonifiées</b> : une action choisie vaut plusieurs points dans le score du match (un smash gagnant vaut 2, par exemple).</li></ul></div>
-<div class="box"><h2>En classe</h2><ul><li><b>Sur l'appareil de l'enseignant</b> : il saisit chaque résultat, ou compte les points avec les boutons.</li><li><b>Une tablette par terrain</b> : chaque terrain scanne son QR code ; l'arbitre compte les points ; le résultat revient en direct (Internet) ou par QR code.</li><li><b>Fiches papier</b> : feuilles de match et fiche des défis à imprimer, saisies ensuite.</li><li><b>Écran d'affichage</b> et <b>autres écrans</b> : chacun découvre en direct le nouveau classement et qui il peut défier.</li></ul></div></div>`};
+<div class="box"><h2>En classe</h2><ul><li><b>Sur l'appareil de l'enseignant</b> : il saisit chaque résultat, ou compte les points avec les boutons.</li><li><b>Une tablette par terrain</b> : chaque terrain scanne son QR code ; l'arbitre compte les points ; le résultat revient en direct (Internet) ou par QR code.</li><li><b>Fiches papier</b> : feuilles de match et fiche des défis à imprimer, saisies ensuite.</li><li><b>Projeter sur un 2e écran</b> : le classement s'ouvre dans une fenêtre à placer sur le vidéoprojecteur ; il tient sur une seule page et se met à jour seul pendant que l'enseignant saisit les défis sur son écran.</li><li><b>Écran d'affichage</b> et <b>autres écrans</b> : chacun découvre le nouveau classement et qui il peut défier.</li></ul></div></div>`};
 /* ================= QR codes, tablettes, affichage élèves, direct ================= */
 /* Les noms ne passent jamais par la base en ligne : le QR code (lu sur place) porte la liste des participants,
    la base ne transporte que des numéros (rang dans cette liste) et des chiffres. */
@@ -1281,7 +1300,7 @@ function resIn(t,d){if(!d||d.k!=="tdfr"||d.id!==t.id)return "";if(t.applied[d.u]
  if(!W)return `Match nul : ${who(t,A)} – ${who(t,B)}${d.sa!=null?" "+d.sa+"–"+d.sb:""}${d.ter?" (terrain "+d.ter+")":""}`;
  return `${team?rTeam(t,W).name:who(t,W)} bat ${team?rTeam(t,W===A?B:A).name:who(t,W===A?B:A)}${d.sa!=null?" "+Math.max(d.sa,d.sb)+"–"+Math.min(d.sa,d.sb):""}${d.ter?" (terrain "+d.ter+")":""}`}
 /* enseignant : publie l'état (classement, matchs à jouer) pour les tablettes et les téléphones */
-function pushLive(now){if(TB||VW)return;const t=cur();if(!t||!t.launched||!t.live||!t.lk)return;clearTimeout(GL.pt);GL.pt=setTimeout(()=>{glDb().then(db=>db.ref("tdf/"+t.lk+"/r").set({d:JSON.stringify(pubState(t)),ts:firebase.database.ServerValue.TIMESTAMP})).catch(()=>{})},now?50:700)}
+function pushLive(now){if(TB||VW||EC)return;const t=cur();if(!t||!t.launched||!t.live||!t.lk)return;clearTimeout(GL.pt);GL.pt=setTimeout(()=>{glDb().then(db=>db.ref("tdf/"+t.lk+"/r").set({d:JSON.stringify(pubState(t)),ts:firebase.database.ServerValue.TIMESTAMP})).catch(()=>{})},now?50:700)}
 ACT.glclear=async()=>{const t=cur();if(!t||!t.lk)return;if(!confirm("Effacer les données en ligne de ce tournoi ? Il faudra refaire scanner le QR code de chaque terrain et des autres écrans."))return;
  try{const db=await glDb();await db.ref("tdf/"+t.lk).remove();Object.keys(GL.subs).forEach(k=>{try{GL.subs[k].off()}catch(e){}delete GL.subs[k]});t.lk=glKey();save();glSync();toast("Données en ligne effacées. Refaites scanner les QR codes.")}catch(e){toast("Effacement impossible pour l'instant (pas d'Internet ou accès refusé).")}};
 
@@ -1364,7 +1383,7 @@ function drawView(fresh){const c=VW.cfg,st=VW.st,el=$("#tabv");let me="";try{me=
 IN.vme=el=>{try{localStorage.setItem(VKEY+VW.cfg.id,el.value)}catch(e){}drawView()};
 
 /* ================= démarrage ================= */
-function onAct(e){const el=e.target.closest("[data-act]");if(!el||el.disabled)return;const f=ACT[el.dataset.act];if(!f)return;e.preventDefault();f(el,e)}
+function onAct(e){const el=e.target.closest("[data-act]");if(!el||el.disabled)return;if(EC&&el.dataset.act!=="fs")return;const f=ACT[el.dataset.act];if(!f)return;e.preventDefault();f(el,e)}
 document.addEventListener("click",onAct);
 document.addEventListener("input",e=>{const el=e.target.closest("[data-in]");if(!el)return;const f=IN[el.dataset.in];if(f)f(el,e)});
 document.addEventListener("change",e=>{const el=e.target.closest("select[data-in]");if(!el)return;const f=IN[el.dataset.in];if(f)f(el,e)});
@@ -1373,11 +1392,17 @@ $("#clsSel").addEventListener("change",e=>{S.cls=e.target.value;SEL=null;SYN=nul
 const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
 ACT.fs=()=>{try{if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(e){}};
 $("#themeBtn").addEventListener("click",()=>{const c=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=c==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("epsmania-theme",n)}catch(x){}});
-document.addEventListener("fullscreenchange",()=>{if(!fsOn()&&document.body.classList.contains("aff")){document.body.classList.remove("aff");if(S.view==="classement")R.classement()}});
+document.addEventListener("fullscreenchange",()=>{if(EC)return;if(!fsOn()&&document.body.classList.contains("aff")){document.body.classList.remove("aff");if(S.view==="classement")R.classement()}});
 function resHash(h){const m=h.match(/^#res=([A-Za-z0-9_-]+)/);if(!m)return false;history.replaceState(null,"",location.pathname+"#"+S.view);try{const d=b64d(m[1]),t=cur();setTimeout(()=>{if(t&&t.launched&&d.id===t.id){const msg=resIn(t,d);toast(msg?"Résultat enregistré : "+msg:"Ce résultat était déjà enregistré.",5000)}else toast("Ce résultat ne correspond pas au tournoi en cours de la classe choisie.",5000)},300)}catch(e){}return true}
-window.addEventListener("hashchange",()=>{if(TB||VW)return;if(resHash(location.hash))return;const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
+window.addEventListener("hashchange",()=>{if(TB||VW||EC)return;if(resHash(location.hash))return;const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
 /* ouverture par un QR code */
+/* fenêtre du classement à projeter (second écran) */
+function enterEcran(){EC=true;document.body.classList.add("aff","ecran");document.title="Classement · Tournois et défis";
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-classement"));drawEcran();
+ addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n&&Array.isArray(n.classes)){n.T=n.T||{};S=n;drawEcran()}}catch(x){}})}
+function drawEcran(){SEL=null;R.classement();const m=$("#ecmaj");if(m){const d=new Date();m.innerHTML="Mis à jour à <b>"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+"</b>"}}
 (function boot(){const h=location.hash;let m;
+ if(h==="#ecran"){history.replaceState(null,"",location.pathname+"#ecran");enterEcran();return}
  if((m=h.match(/^#tab=([A-Za-z0-9_-]+)/))){try{const cfg=b64d(m[1]);if(cfg.k==="tdft"){if(!TB||TB.cfg.id!==cfg.id||TB.cfg.ter!==cfg.ter||TB.cfg.lk!==cfg.lk)TB={cfg,st:null,out:TB&&TB.cfg.id===cfg.id?TB.out:[]};else TB.cfg=cfg;if(!cfg.lk)TB.st=null;saveTB();history.replaceState(null,"",location.pathname);enterTab();return}}catch(e){toast("QR code illisible.")}}
  if((m=h.match(/^#voir=([A-Za-z0-9_-]+)/))){try{const cfg=b64d(m[1]);if(cfg.k==="tdfv"){enterView(cfg);return}}catch(e){toast("QR code illisible.")}}
  if(TB&&TB.cfg){enterTab();return}
