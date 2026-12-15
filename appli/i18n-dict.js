@@ -1,5 +1,11 @@
 /* Dictionnaire français → anglais des applications de l'enseignant (partagé). Voir i18n.js. */
 EPSM_I18N.add({
+"Toucher la pastille du défi : choisir le niveau réussi, puis le partenaire (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert.": "Tap the challenge's dot: choose the level achieved, then the partner (those already met disappear). Challenges fill up in order: only the next free challenge is open.",
+"Pastilles :": "Dots:",
+"Une par défi": "One per challenge",
+"Une par niveau": "One per level",
+"← Niveau": "← Level",
+": quel niveau ?": ": which level?",
 "📽 Projeter sur un 2e écran": "📽 Project on a 2nd screen",
 "↗ Projeter sur un 2e écran": "↗ Project on a 2nd screen",
 "↗ Sur un 2e écran": "↗ On a 2nd screen",

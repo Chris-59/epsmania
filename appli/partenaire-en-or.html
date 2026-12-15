@@ -235,6 +235,15 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 #pop-list button.cur{outline:3px solid var(--or)}
 #pop-list button small{color:var(--gris);font-weight:400}
 #pop-foot{display:flex;gap:.5rem;padding:.6rem}
+#pop-list .pop-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.5rem;padding:.2rem 0 .3rem}
+#pop-list .pop-lvb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;text-align:center;padding:.8rem .5rem;border-radius:14px;color:#fff;min-height:96px}
+#pop-list .pop-lvb b{font-family:var(--display);font-size:1.35rem;line-height:1.1}
+#pop-list .pop-lvb span{font-size:.85rem}
+#pop-list .pop-lvb small{color:inherit;opacity:.92;font-size:.78rem;font-weight:500}
+#pop-list .pop-lvb.n1,#pop-list .pop-lvb.n1:hover{background:var(--n1)}#pop-list .pop-lvb.n2,#pop-list .pop-lvb.n2:hover{background:var(--n2);color:var(--or-ink)}#pop-list .pop-lvb.n3,#pop-list .pop-lvb.n3:hover{background:var(--n3)}
+#pop-list .pop-lvb:hover{filter:brightness(1.06);background-image:none}
+#pop-list .pop-lvb.cur{outline:3px solid var(--noir);outline-offset:2px}
+.niveau-btn.one{width:34px;height:34px;font-size:.95rem;position:relative}
 #pop-foot button{flex:1;text-align:center}
 .niveau-btn.wp::after{content:"";position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--dark)}
 .td-pts{font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--bleu-t)}
@@ -591,7 +600,7 @@ window.EPSAlias = (function () {
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 15 décembre 2026, 22 h 54 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 15 décembre 2026, 23 h 07 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <div class="classbar" id="classbar"><label for="cls-sel">📚 Classe</label><select id="cls-sel" aria-label="Choisir la classe"></select><button class="btn btn-outline btn-sm" id="cls-new" type="button" title="Une classe vide, avec ses propres élèves, défis et résultats">➕ Nouvelle classe</button><button class="btn btn-ghost btn-sm" id="cls-same" type="button" title="Mêmes élèves, mêmes niveaux, résultats vides">⧉ Nouvelle séance, mêmes élèves</button><button class="btn btn-ghost btn-sm" id="cls-del" type="button" aria-label="Supprimer cette classe">🗑 Supprimer</button></div>
 
@@ -758,7 +767,7 @@ window.EPSAlias = (function () {
   </div>
   <div class="legende" id="legende"></div>
   <details class="ec-aide"><summary>Projeter le classement tout en saisissant</summary><ol><li>Branchez le vidéoprojecteur en mode étendu : touche Windows + P, puis « Étendre » ; sur Mac, Réglages Système › Moniteurs, sans recopie.</li><li>« Projeter sur un 2e écran » ouvre le classement dans une nouvelle fenêtre : faites-la glisser sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».</li><li>Continuez à saisir les défis sur votre écran : le classement projeté se met à jour seul après chaque saisie, sur une seule page.</li></ol><p>Avec un seul écran (vidéoprojecteur en recopie), « Écran de classe » montre le classement en grand ; « Fermer » ramène à la saisie.</p></details>
-  <div class="saisie-tools"><input type="search" id="srch" placeholder="🔍 Chercher un prénom : avec qui doit-il encore jouer ?" autocomplete="off" aria-label="Chercher un élève"><div class="tri-bar">Trier : <button class="btn btn-outline btn-sm" data-tri="prenom" type="button">Prénom</button><button class="btn btn-outline btn-sm" data-tri="nom" type="button">Nom</button><button class="btn btn-outline btn-sm tri-g" data-tri="groupe" type="button" hidden>Groupe</button></div></div>
+  <div class="saisie-tools"><input type="search" id="srch" placeholder="🔍 Chercher un prénom : avec qui doit-il encore jouer ?" autocomplete="off" aria-label="Chercher un élève"><div class="tri-bar">Trier : <button class="btn btn-outline btn-sm" data-tri="prenom" type="button">Prénom</button><button class="btn btn-outline btn-sm" data-tri="nom" type="button">Nom</button><button class="btn btn-outline btn-sm tri-g" data-tri="groupe" type="button" hidden>Groupe</button></div><div class="tri-bar" id="bulle-bar">Pastilles : <button class="btn btn-outline btn-sm" data-bulle="une" type="button">Une par défi</button><button class="btn btn-outline btn-sm" data-bulle="trois" type="button">Une par niveau</button></div></div>
   <div id="srch-res"></div>
     <div class="card" id="table-card" style="padding:0;overflow:hidden">
     <div class="obs-table-wrapper">
@@ -939,7 +948,7 @@ window.EPSAlias = (function () {
 <script>document.getElementById("pied").addEventListener("click",e=>{const b=e.target.closest("button[data-pied]");if(!b)return;const ouvrir=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll("#pied button[data-pied]").forEach(x=>{const on=x===b&&ouvrir;x.setAttribute("aria-expanded",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})});</script>
 </footer>
 
-<div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-score" hidden><label for="pop-val" id="pop-val-l"></label><div class="stp"><button type="button" id="pop-minus" aria-label="Moins un">−</button><input type="number" id="pop-val" inputmode="decimal" min="0" step="any"><button type="button" id="pop-plus" aria-label="Plus un">+</button></div></div><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-clear">Effacer</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
+<div id="pop-bg" hidden><div id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t"><h3 id="pop-t"></h3><div id="pop-score" hidden><label for="pop-val" id="pop-val-l"></label><div class="stp"><button type="button" id="pop-minus" aria-label="Moins un">−</button><input type="number" id="pop-val" inputmode="decimal" min="0" step="any"><button type="button" id="pop-plus" aria-label="Plus un">+</button></div></div><div id="pop-list"></div><div id="pop-foot"><button type="button" id="pop-back" hidden>← Niveau</button><button type="button" id="pop-none">Sans partenaire</button><button type="button" id="pop-clear">Effacer</button><button type="button" id="pop-cancel">Annuler</button></div></div></div>
 <div id="tip" hidden></div>
 <div id="inf-bg" hidden><div id="inf" role="dialog" aria-modal="true" aria-labelledby="inf-t"><h3 id="inf-t" style="font-family:var(--display);font-size:1.02rem;padding:.9rem 1rem .4rem"></h3><div id="inf-body"></div><div id="inf-foot"><button type="button" id="inf-close">Fermer</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -984,7 +993,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function freshState() {
   return { sport: "tt", sportNom: PRESETS.tt.nom, niveaux: clone(PRESETS.tt.niveaux), regle: PRESETS.tt.regle, nbNiv: 3, rejouer: "niveau", reciproque: true, nbGrp: 1, grpMode: "autre", grp: {}, ident: {}, saisie: "niveaux", unite: "échanges", calcul: "somme", topN: 5, ref20: 0, seuilsOn: false, raw: {},
-    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {}, salle: null, recus: {}, live: false, alias: false, aliasPn: false }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
+    eleves: [], nbDefis: 14, classe: "", date: today(), scores: {}, partners: {}, salle: null, recus: {}, live: false, alias: false, aliasPn: false, bulle: "une" }; // scores[nom][défi] = 0|1|2|3 (indice du niveau)
 }
 let state = freshState();
 let QUIET = false, TABLET = false, ECRAN_ONLY = false, VIEW = null; // QUIET : pas de message pendant un rejeu de saisies ; TABLET : écran d'élèves
@@ -1022,6 +1031,7 @@ function readSetup(d, into) { // activité, niveaux, règle : lus dans l'état e
   into.seuilsOn = d.seuilsOn === true;
   into.rejouer = (d.rejouer === true || d.rejouer === "oui") ? "oui" : d.rejouer === "jamais" ? "jamais" : "niveau";
   into.regle = typeof d.regle === "string" ? d.regle.slice(0, 160) : PRESETS[sp].regle;
+  into.bulle = d.bulle === "trois" ? "trois" : "une"; // saisie : une pastille par défi (niveau puis partenaire) ou une par niveau
 }
 function applyData(d) {
   state = freshState();
@@ -1051,6 +1061,7 @@ const fmtN = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2)).replac
 const ptsTxt = p => fmtN(p) + " pt" + (p >= 2 ? "s" : "");
 /* score brut : le nombre saisi (échanges…) est l'information ; le niveau n'en est déduit que si des seuils sont définis */
 const BRUT = () => state.saisie === "brut";
+const UNE = () => !BRUT() && state.bulle !== "trois";
 const rawOf = (nom, d) => (state.raw[nom] || [])[d];
 const lvlRaw = v => { if (!state.seuilsOn || v == null) return 0; let k = 0; LV().forEach(l => { if (v >= state.niveaux[l - 1].seuil) k = l; }); return k; };
 function calcFinal(vals) {
@@ -1730,6 +1741,7 @@ $("#srch-res").addEventListener("click", e => {
 /* ================= SAISIE ================= */
 function hint() {
   return BRUT() ? "Toucher une case ouvre la fenêtre : entrez le score du duo, puis choisissez le partenaire (les partenaires déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre."
+    : UNE() ? "Toucher la pastille du défi : choisir le niveau réussi, puis le partenaire (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert."
     : "Toucher une pastille ouvre la liste des partenaires (ceux déjà rencontrés disparaissent). Les défis se remplissent dans l'ordre : seul le prochain défi libre est ouvert.";
 }
 function renderLegende() {
@@ -1761,7 +1773,14 @@ function renderSaisie() {
   head += `<th class="th-total">${scoreHead()}</th><th class="th-total">Défis</th></tr>`;
   th.innerHTML = head;
   tb.innerHTML = state.eleves.map((nom, i) => rowHTML(nom, i)).join("");
+  bulleBar();
 }
+function bulleBar() {
+  const bar = $("#bulle-bar"); if (!bar) return;
+  bar.hidden = BRUT();
+  bar.querySelectorAll("[data-bulle]").forEach(x => { const on = x.dataset.bulle === (state.bulle === "trois" ? "trois" : "une"); x.classList.toggle("btn-primary", on); x.classList.toggle("btn-outline", !on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-bulle]"); if (!b) return; state.bulle = b.dataset.bulle === "trois" ? "trois" : "une"; save(); renderSaisie(); });
 function cellHTML(v, i, d, ff) {
   const lock = v === 0 && d > ff, nx = v === 0 && d === ff;
   const p = v > 0 ? (state.partners[state.eleves[i]] || [])[d] : "";
@@ -1769,6 +1788,7 @@ function cellHTML(v, i, d, ff) {
     const r = rawOf(state.eleves[i], d), lv = v > 0 ? lvlRaw(r) : 0;
     return `<div class="defi-cell"><button class="niveau-btn sc ${v > 0 ? (lv ? "n" + lv : "nd") : "n0"}${v > 0 && p ? " wp" : ""}${nx ? " nx" : ""}"${lock ? " disabled" : ""} data-i="${i}" data-d="${d}" data-n="1" title="Défi ${d + 1}${v > 0 ? " · " + fmtN(r) + " " + esc(state.unite) + (p ? " · avec " + esc(p) : "") : " · score à saisir"}">${v > 0 ? fmtN(r) : "+"}</button></div>`;
   }
+  if (UNE()) return `<div class="defi-cell"><button class="niveau-btn one ${v > 0 ? "n" + v : "n0"}${v > 0 && p ? " wp" : ""}${nx ? " nx" : ""}"${lock ? " disabled" : ""} data-i="${i}" data-d="${d}" data-n="${v || 0}" data-one="1" title="Défi ${d + 1}${v > 0 ? " · " + esc(nivTitle(v)) + (p ? " · avec " + esc(p) : "") : " · toucher : niveau réussi, puis partenaire"}">${v > 0 ? LABELS[v] : nx ? "+" : ""}</button></div>`;
   return `<div class="defi-cell">${LV().map(k => `<button class="niveau-btn ${v === k ? "n" + k : "n0"}${v === k && p ? " wp" : ""}${nx ? " nx" : ""}"${lock ? " disabled" : ""} data-i="${i}" data-d="${d}" data-n="${k}" aria-pressed="${v === k}" title="Défi ${d + 1} · ${esc(nivTitle(k))}${v === k && p ? " · avec " + esc(p) : ""}">${LABELS[k]}</button>`).join("")}</div>`;
 }
 function rowHTML(nom, i) {
@@ -1780,9 +1800,22 @@ function rowHTML(nom, i) {
 }
 /* toucher une pastille : liste des partenaires possibles */
 let popCtx = null;
+/* une seule pastille par défi : on choisit d'abord le niveau réussi, puis le partenaire */
+function openLevelPop(b) {
+  const i = +b.dataset.i, d = +b.dataset.d, nom = state.eleves[i];
+  if (!state.scores[nom]) return;
+  const v = state.scores[nom][d] || 0;
+  popCtx = { i, d, k: v, lvl: true };
+  $("#pop-t").textContent = nom + " · défi " + (d + 1) + " : quel niveau ?";
+  $("#pop-score").hidden = true;
+  $("#pop-list").innerHTML = `<div class="pop-lv" style="grid-template-columns:repeat(${LV().length},minmax(0,1fr))">${LV().map(k => { const nv = state.niveaux[k - 1]; return `<button type="button" data-lv="${k}" class="pop-lvb n${k}${v === k ? " cur" : ""}"><b>${esc(nv.nom)}</b><span>${esc(ptsTxt(nv.pts))}</span>${nv.desc ? `<small>${esc(nv.desc)}</small>` : ""}</button>`; }).join("")}</div>`;
+  $("#pop-back").hidden = true; $("#pop-none").hidden = true; $("#pop-clear").hidden = !(v > 0);
+  $("#pop-bg").hidden = false;
+}
 function openPartnerPop(b) {
   const i = +b.dataset.i, d = +b.dataset.d, k = +b.dataset.n, nom = state.eleves[i];
   if (!state.scores[nom]) return;
+  $("#pop-back").hidden = true; $("#pop-none").hidden = false;
   popCtx = { i, d, k };
   const AN = BRUT() ? "" : " à ce niveau";
   const sc = state.scores[nom], pa = state.partners[nom], cur = state.scores[nom][d] === k ? pa[d] : "";
@@ -1843,7 +1876,12 @@ function popChoose(name) {
   save(); refreshRows([nom, a, b]); closePop();
   if (name && !b) toast(nom + " : défi validé avec " + name);
 }
-$("#pop-list").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (b) popChoose(b.dataset.p); });
+$("#pop-list").addEventListener("click", e => {
+  const l = e.target.closest("button[data-lv]");
+  if (l && popCtx) { const { i, d } = popCtx; openPartnerPop({ dataset: { i, d, n: l.dataset.lv } }); $("#pop-back").hidden = false; return; }
+  const b = e.target.closest("button[data-p]"); if (b) popChoose(b.dataset.p);
+});
+$("#pop-back").addEventListener("click", () => { if (popCtx) openLevelPop({ dataset: { i: popCtx.i, d: popCtx.d } }); });
 $("#pop-none").addEventListener("click", () => popChoose(""));
 $("#pop-clear").addEventListener("click", () => {
   if (!popCtx) return;
@@ -1861,7 +1899,7 @@ $("#pop-bg").addEventListener("click", e => { if (e.target.id === "pop-bg") clos
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#pop-bg").hidden) closePop(); });
 $("#obs-tbody").addEventListener("click", e => {
   const b = e.target.closest("button[data-i]"); if (!b) return;
-  openPartnerPop(b);
+  if (b.dataset.one) openLevelPop(b); else openPartnerPop(b);
 });
 /* fiche élève */
 const partnersOf = nom => { const sc = state.scores[nom] || [], pa = state.partners[nom] || []; return sc.map((v, d) => v > 0 ? pa[d] : "").filter(Boolean); };
