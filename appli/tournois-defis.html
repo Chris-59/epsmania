@@ -209,6 +209,29 @@ table.t input.inp{min-height:38px;width:100%}
 body.aff>header,body.aff .majtop,body.aff .pied,body.aff .noaff{display:none!important}
 body.aff main{max-width:none;padding:14px 2vw}
 body.aff table.t{font-size:clamp(16px,2.1vw,28px)}
+.tc{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--tc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);margin-right:.4em;vertical-align:-.06em;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.row>.tc{width:1.1em;height:1.1em;margin:0}
+.tcp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.tcs{width:24px;height:24px;border-radius:50%;background:var(--tc);border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.tcs.on{box-shadow:0 0 0 2px var(--sf),0 0 0 4px var(--ink)}
+.podbox h2{margin-bottom:6px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding-top:6px}
+.pd{flex:1 1 0;max-width:300px;display:flex;flex-direction:column;text-align:center;min-width:0}
+.pn{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:0 4px 10px}
+.pnm{font-weight:700;font-size:1.08rem;line-height:1.2;overflow-wrap:anywhere}
+.pnm small{display:block;font-weight:400;font-size:.78rem;color:var(--mu);margin-top:2px}
+.pb{border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12px;color:#1F2328;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pb span{font:800 2.1rem/1 "Barlow Condensed",Barlow,sans-serif}
+.pb small{font-size:.8rem;font-weight:600;margin-top:4px}
+.pd.p1 .pb{height:170px}.pd.p2 .pb{height:125px}.pd.p3 .pb{height:92px}
+.pd.r1 .pb{background:#E8C96E}.pd.r2 .pb{background:#CDD2D8}.pd.r3 .pb{background:#DDA97F}
+.podium.big{min-height:calc(100vh - 190px);gap:2.4vw}
+.podium.big .pd{max-width:30vw}
+.podium.big .pnm{font-size:clamp(20px,4.6vh,62px)}.podium.big .pnm small{font-size:.48em}
+.podium.big .pb span{font-size:clamp(40px,10vh,140px)}.podium.big .pb small{font-size:clamp(14px,2.2vh,30px)}
+.podium.big .pd.p1 .pb{height:54vh}.podium.big .pd.p2 .pb{height:41vh}.podium.big .pd.p3 .pb{height:30vh}
+body.aff .podbox{padding-bottom:0;overflow:hidden}
+@media(max-width:600px){.podium{gap:6px}.pnm{font-size:.92rem}.pd.p1 .pb{height:130px}.pd.p2 .pb{height:96px}.pd.p3 .pb{height:70px}}
 body.aff .affg{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:0 1.4em;align-items:start}
 body.aff .affg table.t{font-size:inherit;width:100%}
 body.aff .affg table.t td,body.aff .affg table.t th{padding:.22em .45em;white-space:nowrap}
@@ -321,7 +344,7 @@ window.EPSAlias = (function () {
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" id="themeBtn" type="button" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" type="button" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 15 décembre 2026, 20 h 30 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 16 décembre 2026, 10 h 15 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-tournoi"></section>
 <section class="view" id="v-matchs"></section>
@@ -473,8 +496,14 @@ function newTour(fmt){
   applied:{}};
 }
 /* noms */
-function who(t,id){if(t&&t.ent&&t.ent.length){const e=t.ent.find(x=>x.id===id);if(e)return (e.name||"").trim()||"?"}if(id===PROF)return (t&&t.prof&&t.prof.name)||"Professeur";const s=cls().students.find(x=>x.id===id);if(s)return s.name;for(const c of S.classes){const x=c.students.find(y=>y.id===id);if(x)return x.name}return "Joueur retiré"}
-const nm=(t,id)=>esc(who(t,id));
+function who(t,id){if(t&&t.ent&&t.ent.length){const e=t.ent.find(x=>x.id===id);if(e)return (e.name||"").trim()||"?"}if(t&&t.fmt==="ronde"&&t.R&&t.R.teams){const T=t.R.teams.find(x=>x.id===id);if(T)return (T.name||"").trim()||"?"}if(id===PROF)return (t&&t.prof&&t.prof.name)||"Professeur";const s=cls().students.find(x=>x.id===id);if(s)return s.name;for(const c of S.classes){const x=c.students.find(y=>y.id===id);if(x)return x.name}return "Joueur retiré"}
+/* couleurs d'équipe (chasubles) : une pastille devant le nom, partout où il s'affiche */
+const TCOL={rouge:["Rouge","#D2584E","rouge"],bleu:["Bleu","#3F78B5","bleue"],jaune:["Jaune","#E3C04A","jaune"],vert:["Vert","#5DA26A","verte"],orange:["Orange","#E38B3C","orange"],violet:["Violet","#8A6BB0","violette"],rose:["Rose","#E48FB0","rose"],ciel:["Bleu ciel","#8EC3E6","bleu ciel"],blanc:["Blanc","#FFFFFF","blanche"],gris:["Gris","#9AA0A6","grise"],noir:["Noir","#2B2B2B","noire"]};
+function entOf(t,id){return (t&&t.ent&&t.ent.find(x=>x.id===id))||(t&&t.R&&t.R.teams&&t.R.teams.find(x=>x.id===id))||null}
+const tdot=(t,id)=>{const e=entOf(t,id),c=e&&TCOL[e.col];return c?`<i class="tc" style="--tc:${c[1]}" title="${c[0]}"></i>`:""};
+const nm=(t,id)=>tdot(t,id)+esc(who(t,id));
+const rnm=(t,id)=>tdot(t,id)+esc((rTeam(t,id)||{}).name||"?");
+const colPick=(id,cur)=>`<div class="tcp" role="group" aria-label="Couleur de l'équipe">${Object.entries(TCOL).map(([k,c])=>`<button type="button" class="tcs${cur===k?" on":""}" data-act="ecol" data-k="${id}" data-c="${k}" style="--tc:${c[1]}" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${cur===k}"></button>`).join("")}</div>`;
 const lvOf=id=>{const t=cur();const e=t&&t.ent&&t.ent.find(x=>x.id===id);if(e){const m=(e.mem||[]).map(x=>{const s=cls().students.find(y=>y.id===x);return s?s.lv||2:2});return m.length?m.reduce((a,b)=>a+b,0)/m.length:2}const s=cls().students.find(x=>x.id===id);return s?s.lv||2:2};
 const actName=t=>t.act==="autre"||t.act==="autreco"?((t.actName||"").trim()||ACTS[t.act].n):ACTS[t.act].n;
 const isCo=t=>!!(ACTS[t.act]&&ACTS[t.act].co);
@@ -726,11 +755,11 @@ function stPart(t){const c=cls(),L=t.launched,ech=t.fmt==="echelle",co=isCo(t),s
  else if(src==="equipes"){const chips=c.students.map(s=>`<button class="chip${t.excl[s.id]?" off":""}" data-act="etog" data-k="${s.id}" aria-pressed="${!t.excl[s.id]}"${L?" disabled":""}>${esc(s.name)}</button>`).join("");
   body=`${L?"":`<p class="sm mut" style="margin-top:0">Touchez un élève absent pour le retirer, puis composez les équipes.</p><div class="chips">${chips}</div>
   <div class="row" style="margin-top:12px">${stp("etsz",t.tsz,"joueurs par équipe")} ${seg("etco",t.tcompo,[["hetero","Hétérogènes (équilibrées)"],["niveau","Par niveau"],["hasard","Au hasard"]])} <button class="btn pri" data-act="ecomp">Composer les équipes</button></div>`}
-  <div class="cards" style="margin-top:14px">${t.ent.map(e=>`<div class="card"><input class="inp" data-in="entn" data-x="${e.id}" value="${esc(e.name)}" aria-label="Nom de l'équipe"><span class="sm">${(e.mem||[]).map(id=>nm(t,id)).join(", ")||"—"}</span></div>`).join("")}</div>
-  <p class="sm mut">${pl(t.ent.length,"équipe")} · ${pl(t.ent.reduce((a,e)=>a+(e.mem||[]).length,0),"élève")}. Vous pouvez renommer chaque équipe, même pendant le tournoi.</p>`}
+  ${t.ent.length?colBar():""}<div class="cards" style="margin-top:14px">${t.ent.map(e=>`<div class="card"><div class="row" style="flex-wrap:nowrap;gap:8px">${tdot(t,e.id)}<input class="inp" data-in="entn" data-x="${e.id}" value="${esc(e.name)}" aria-label="Nom de l'équipe" style="flex:1;min-width:0"></div>${colPick(e.id,e.col)}<span class="sm">${(e.mem||[]).map(id=>nm(t,id)).join(", ")||"—"}</span></div>`).join("")}</div>
+  <p class="sm mut">${pl(t.ent.length,"équipe")} · ${pl(t.ent.reduce((a,e)=>a+(e.mem||[]).length,0),"élève")}. Vous pouvez renommer chaque équipe et changer sa couleur, même pendant le tournoi.</p>`}
  else{body=`<p class="sm mut" style="margin-top:0">Pour un événement où l'on n'a pas encore tous les noms : choisissez le nombre ${co?"d'équipes":"de participants"}. Les noms s'ajoutent quand vous voulez, même pendant le tournoi ; un nom vide affiche « ${co?"Équipe":"Participant"} 1 », « 2 »…</p>
   ${L?(ech?`<p><button class="btn gh" data-act="libadd">+ Ajouter ${co?"une équipe":"un participant"}</button></p>`:""):`<div class="row">${stp("nlib",t.nlib,co?"équipes":"participants")}</div>`}
-  <div class="cards" style="--w:200px;margin-top:12px">${t.ent.map((e,i)=>`<label class="card" style="gap:4px"><span class="sm mut">N° ${i+1}</span><input class="inp" data-in="entn" data-x="${e.id}" value="${esc(e.name)}" aria-label="Nom ${i+1}"></label>`).join("")}</div>`}
+  ${co&&t.ent.length?colBar():""}<div class="cards" style="--w:${co?250:200}px;margin-top:12px">${t.ent.map((e,i)=>`<div class="card" style="gap:6px"><span class="sm mut">N° ${i+1}</span><div class="row" style="flex-wrap:nowrap;gap:8px">${co?tdot(t,e.id):""}<input class="inp" data-in="entn" data-x="${e.id}" value="${esc(e.name)}" aria-label="Nom ${i+1}" style="flex:1;min-width:0"></div>${co?colPick(e.id,e.col):""}</div>`).join("")}</div>`}
  const T=RKT[t.rkType]||RKT.aucun,parts=pres(t).filter(x=>x!==PROF);
  const rkIn=id=>{const v=rkGet(t,id);return T.list?`<select class="inp" style="min-width:100px" data-in="rkv" data-x="${id}" aria-label="Classement"><option value="">—</option>${T.list.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`:`<input class="inp" type="number" inputmode="decimal" data-in="rkv" data-x="${id}" value="${esc(v)}" style="width:120px" aria-label="Classement">`};
  const seeds=[["niveau","Selon le niveau"],["liste","Ordre de la liste"],["hasard","Au hasard"]].concat(t.rkType!=="aucun"?[["classement","Selon le classement"]]:[]).concat(echelleOf()&&!ech&&src==="classe"?[["echelle","Selon l'échelle"]]:[]);
@@ -810,6 +839,14 @@ ACT.etco=el=>{cur().tcompo=el.dataset.k;save();R.tournoi()};
 ACT.ecomp=()=>{const t=cur();entTeams(t);save();R.tournoi();toast(pl(t.ent.length,"équipe")+" composées.")};
 ACT.nlib=el=>{const t=cur();t.nlib=clamp(t.nlib+(+el.dataset.d),2,64);entLibre(t);save();R.tournoi()};
 ACT.libadd=()=>{const t=cur(),co=isCo(t),e={id:"E"+uid(6),name:(co?"Équipe ":"Participant ")+(t.ent.length+1),mem:[]};t.ent.push(e);t.nlib=t.ent.length;t.ids.push(e.id);t.seed.push(e.id);t.L.init[e.id]=t.L.start;save();R.tournoi();toast(who(t,e.id)+" rejoint l'échelle avec "+t.L.start+" points.")};
+/* couleurs d'équipe */
+const colBar=()=>`<div class="row" style="margin-top:12px"><span class="sm mut">Couleurs des équipes (chasubles) :</span><button class="btn sm gh" data-act="ecolauto">Couleurs automatiques</button><button class="btn sm gh" data-act="ecolnone">Sans couleurs</button></div>`;
+const COLORD=["rouge","bleu","jaune","vert","orange","violet","rose","blanc","noir","gris","ciel"];
+function colName(e,old,nw){const def=/^Équipe \d+$/.test(e.name||"")||!(e.name||"").trim()||(old&&TCOL[old]&&e.name==="Équipe "+TCOL[old][2]);if(def)e.name=nw?"Équipe "+TCOL[nw][2]:e.name}
+function colRefresh(){if(S.view==="classement")R.classement();else R.tournoi()}
+ACT.ecol=el=>{const t=cur(),e=entOf(t,el.dataset.k);if(!e)return;const old=e.col,c=el.dataset.c;e.col=old===c?"":c;colName(e,old,e.col);if(!e.col&&old&&e.name==="Équipe "+TCOL[old][2]){const L=(t.ent&&t.ent.includes(e)?t.ent:t.R.teams);e.name="Équipe "+(L.indexOf(e)+1)}save();colRefresh()};
+ACT.ecolauto=()=>{const t=cur(),L=t.fmt==="ronde"&&t.R.teams.length?t.R.teams:(t.ent||[]);L.forEach((e,i)=>{const old=e.col;e.col=COLORD[i%COLORD.length];colName(e,old,e.col)});save();colRefresh();toast("Une couleur par équipe : vous pouvez la changer en touchant une autre pastille.")};
+ACT.ecolnone=()=>{const t=cur(),L=t.fmt==="ronde"&&t.R.teams.length?t.R.teams:(t.ent||[]);L.forEach((e,i)=>{if(e.col&&e.name==="Équipe "+TCOL[e.col][2])e.name="Équipe "+(i+1);e.col=""});save();colRefresh()};
 IN.entn=el=>{const e=cur().ent.find(x=>x.id===el.dataset.x);if(e){e.name=el.value;save()}};
 IN.rkt=el=>{const t=cur();if(t.rkType===el.value)return;t.rkType=el.value;if(!t.launched&&t.rkType!=="aucun")t.seedBy="classement";if(t.rkType==="aucun"&&t.seedBy==="classement")t.seedBy="niveau";save();R.tournoi()};
 IN.rkv=el=>{const t=cur();rkSet(t,el.dataset.x,el.value.trim());save()};
@@ -1076,10 +1113,26 @@ ACT.dfback=()=>{DF.a=null;drawDefi()};
 /* ================= onglet Classement ================= */
 let SEL=null;
 R.classement=()=>{const t=needTour(),el=$("#v-classement");if(!t){el.innerHTML=emptyBox();return}
+ const G=podium(t),aff=document.body.classList.contains("aff");
  const bar=`<div class="affbar"><h2>${esc(FMT[t.fmt].c)} · ${esc(actName(t))}${t.fmt==="echelle"?` · tour ${t.L.tour}`:""}</h2>${EC?`<div class="row"><span class="sm mut" id="ecmaj"></span><button class="btn" data-act="fs">Plein écran</button></div>`:`<div class="row">${t.fmt==="echelle"&&!t.next?`<button class="btn pri" data-act="defi">Saisir un défi</button>`:""}<button class="btn" data-act="aff">Quitter l'affichage</button></div>`}</div>`;
- const tools=`<div class="noaff" style="margin-bottom:12px"><div class="row"><button class="btn pri" data-act="ecran">Projeter sur un 2e écran</button><button class="btn" data-act="aff">Écran d'affichage</button>${t.live?`<button class="btn" data-act="qrvoir">Classement sur un autre écran</button>`:""}<button class="btn gh" data-act="go" data-k="fiches">Imprimer</button></div>
+ const tools=`<div class="noaff" style="margin-bottom:12px"><div class="row"><button class="btn pri" data-act="ecran">Projeter sur un 2e écran</button><button class="btn" data-act="aff">Écran d'affichage</button><button class="btn${t.pod?" pri":""}" data-act="pod"${G?"":` disabled title="${t.fmt==="ronde"?"Le podium s'affiche quand toutes les rencontres sont jouées.":(t.fmt==="atp"&&t.A.third)||(t.fmt==="poules"&&t.P.third)?"Le podium s'affiche quand la finale et le match pour la 3e place sont joués.":"Le podium s'affiche quand la finale est jouée."}"`}>${t.pod?"Masquer le podium":"🏆 Podium"}</button>${t.live?`<button class="btn" data-act="qrvoir">Classement sur un autre écran</button>`:""}<button class="btn gh" data-act="go" data-k="fiches">Imprimer</button></div>
  <details class="sm" style="margin-top:10px"><summary><b>Projeter le classement tout en saisissant</b></summary><ol style="margin:8px 0 0;padding-left:20px"><li>Branchez le vidéoprojecteur en mode étendu : touche Windows + P, puis « Étendre » ; sur Mac, Réglages Système › Moniteurs, sans recopie.</li><li>« Projeter sur un 2e écran » ouvre le classement dans une nouvelle fenêtre : faites-la glisser sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».</li><li>Continuez à saisir les défis sur votre écran : le classement projeté se met à jour seul après chaque résultat, sur une seule page.</li></ol><p style="margin:8px 0 0">Avec un seul écran (vidéoprojecteur en recopie), utilisez « Écran d'affichage » : le bouton « Saisir un défi » y reste disponible.</p></details></div>`;
- el.innerHTML=bar+tools+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t));if(document.body.classList.contains("aff"))requestAnimationFrame(fitAff)};
+ if(t.pod&&G&&aff){el.innerHTML=bar+`<div class="box podbox"><h2>Podium${t.fmt==="echelle"?" · classement actuel":""}</h2>${podHTML(t,G,true)}</div>`;return}
+ const podBox=G&&(t.pod||t.fmt!=="echelle")?`<div class="box podbox"><h2>Podium${t.fmt==="echelle"?" · classement actuel":""}</h2>${podHTML(t,G,false)}</div>`:"";
+ el.innerHTML=bar+tools+podBox+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t));if(document.body.classList.contains("aff"))requestAnimationFrame(fitAff)};
+/* podium : les trois premières places (ex æquo possibles) */
+function podium(t){let G=[];
+ if(t.fmt==="echelle"){const RK=lRank(t),by={};RK.ord.filter(id=>id!==PROF).forEach(id=>{(by[RK.R[id]]=by[RK.R[id]]||[]).push(id)});G=Object.keys(by).map(Number).sort((a,b)=>a-b).map(r=>({r,ids:by[r]}))}
+ else if(t.fmt==="atp"||t.fmt==="poules"){const bk=t.fmt==="atp"?t.A.main:t.P.ko;if(!bk)return null;const V=t.fmt==="atp"?atpViews(t).MV:bkView(bk),P=bkPlaces(bk,V),w=P.find(x=>x.o===1),f=P.find(x=>x.o===2);if(!w)return null;
+  G=[{r:1,ids:[w.id]},{r:2,ids:[f.id]}];const th=bkThird(bk,V);
+  if(th){if(!th.res)return null;G.push({r:3,ids:[th.w]})}else{const sf=P.filter(x=>x.lab==="Demi-finale").map(x=>x.id);if(sf.length)G.push({r:3,ids:sf})}}
+ else if(t.fmt==="ronde"){if(!t.R.renc.length||t.R.renc.some(r=>!r.w))return null;G=rStand(t).slice(0,3).map((x,i)=>({r:i+1,ids:[x.id]}))}
+ G=G.filter(g=>g.ids.length&&g.r<=3).slice(0,3);return G.length?G:null}
+function podHTML(t,G,big){const lab=r=>r===1?"1er":r+"e",mem=id=>{const e=entOf(t,id),m=e&&(e.mem||e.ids);return m&&m.length?`<small>${m.map(x=>esc(who(t,x))).join(", ")}</small>`:""};
+ const cell=g=>{const i=G.indexOf(g),more=g.ids.length>4?g.ids.length-3:0,ids=more?g.ids.slice(0,3):g.ids;return `<div class="pd p${i+1} r${g.r}"><div class="pn">${ids.map(id=>`<div class="pnm">${nm(t,id)}${mem(id)}</div>`).join("")}${more?`<div class="pnm"><small>et ${more} autres</small></div>`:""}</div><div class="pb"><span>${lab(g.r)}</span>${g.ids.length>1?`<small>ex æquo</small>`:""}</div></div>`};
+ const ord=G.length===1?[G[0]]:G.length===2?[G[1],G[0]]:[G[1],G[0],G[2]];
+ return `<div class="podium${big?" big":""}">${ord.map(cell).join("")}</div>`}
+ACT.pod=()=>{const t=cur();if(!t)return;t.pod=!t.pod;save();R.classement();if(t.pod)toast("Le podium remplace le classement sur l'écran projeté.")};
 /* l'écran d'affichage tient sur une seule page : colonnes et taille du texte ajustées */
 function fitAff(){const g=$("#v-classement .affg");if(!g)return;const avail=innerHeight-g.getBoundingClientRect().top-16;let fs=parseFloat(g.style.fontSize)||22;
  for(let i=0;i<10;i++){g.style.fontSize=fs+"px";const h=g.scrollHeight,over=g.scrollWidth>g.clientWidth+1;let r=avail/h;if(over)r=Math.min(r,.93);else r=Math.min(r,1.15);if(!over&&r>=.99&&r<=1.01)break;const n=Math.max(11,Math.min(46,fs*r));if(Math.abs(n-fs)<.2&&!over)break;fs=n}
@@ -1121,9 +1174,9 @@ function cPoules(t){let h=`<div class="cards" style="--w:320px">${t.P.groups.map
  if(t.P.ko){const V=bkView(t.P.ko),th=t.P.third?bkThird(t.P.ko,V):null;h+=`<div class="box" style="margin-top:16px"><h2>Tableau final</h2>${brk(t,t.P.ko,V,"k",bkRoundNames(t.P.ko))}${th?`<h3>Match pour la 3e place</h3><div style="max-width:260px">${bmBtn(t,th,"k3e")}</div>`:""}</div>`+consBox(t,t.P.cons)}
  else h+=`<p class="sm mut">En bleu : les qualifiés si le tournoi s'arrêtait maintenant.</p>`;return h}
 function cRonde(t){const st=rStand(t);
- return `<div class="box"><h2>Classement des équipes</h2><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Rencontres</th><th class="n">Victoires</th><th class="n">Diff.</th></tr></thead><tbody>${st.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td><b>${esc(rTeam(t,x.id).name)}</b></td><td class="n">${x.mj}</td><td class="n"><b>${x.v}</b></td><td class="n">${sgn(x.pf-x.pc)}</td></tr>`).join("")}</tbody></table></div>
- <div class="box"><h2>Équipes</h2><div class="cards">${t.R.teams.map(T=>`<div class="card"><h3><input class="inp" data-in="rtn" data-x="${T.id}" value="${esc(T.name)}" aria-label="Nom de l'équipe" style="width:100%"></h3><p style="margin:0">${T.ids.map(id=>nm(t,id)).join(", ")}</p></div>`).join("")}</div></div>
- <div class="box"><h2>Rencontres</h2><table class="t"><tbody>${t.R.renc.map(r=>{const L=r.legs[r.legs.length-1];return `<tr><td>${esc(rTeam(t,r.a).name)} – ${esc(rTeam(t,r.b).name)}</td><td class="n">${r.w&&L?`${L.ea}–${L.eb}`:`<button class="btn sm pri" data-act="msai" data-k="r${r.id}">Saisir</button>`}</td></tr>`}).join("")}</tbody></table></div>`}
+ return `<div class="box"><h2>Classement des équipes</h2><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Rencontres</th><th class="n">Victoires</th><th class="n">Diff.</th></tr></thead><tbody>${st.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td><b>${rnm(t,x.id)}</b></td><td class="n">${x.mj}</td><td class="n"><b>${x.v}</b></td><td class="n">${sgn(x.pf-x.pc)}</td></tr>`).join("")}</tbody></table></div>
+ <div class="box noaff"><h2>Équipes</h2>${colBar()}<div class="cards" style="margin-top:12px">${t.R.teams.map(T=>`<div class="card"><div class="row" style="flex-wrap:nowrap;gap:8px">${tdot(t,T.id)}<input class="inp" data-in="rtn" data-x="${T.id}" value="${esc(T.name)}" aria-label="Nom de l'équipe" style="flex:1;min-width:0"></div>${colPick(T.id,T.col)}<p style="margin:0">${T.ids.map(id=>nm(t,id)).join(", ")}</p></div>`).join("")}</div></div>
+ <div class="box"><h2>Rencontres</h2><table class="t"><tbody>${t.R.renc.map(r=>{const L=r.legs[r.legs.length-1];return `<tr><td>${rnm(t,r.a)} – ${rnm(t,r.b)}</td><td class="n">${r.w&&L?`${L.ea}–${L.eb}`:`<button class="btn sm pri" data-act="msai" data-k="r${r.id}">Saisir</button>`}</td></tr>`}).join("")}</tbody></table></div>`}
 IN.rtn=el=>{const T=rTeam(cur(),el.dataset.x);T.name=el.value;save()};
 /* ================= onglet Fiches ================= */
 R.fiches=()=>{const t=cur(),el=$("#v-fiches");const L=t&&t.launched;const F=[
@@ -1232,7 +1285,7 @@ R.principe=()=>{$("#v-principe").innerHTML=`<div class="box" style="margin-botto
 <p>Exemple avec trois matchs et des paliers de 7 : le premier simple se joue jusqu'à 7 (7–4), le second simple repart de 7–4 jusqu'à 14 (11–14), le double repart de 11–14 et la rencontre se gagne à 21. Chacun joue pour son équipe : un joueur en difficulté est porté par les autres, et chaque point compte jusqu'au bout.</p>
 <p>C'est le format des rencontres par équipes de l'UGSEL et de nombreuses compétitions UNSS de badminton (par exemple cinq matchs en relais jusqu'à 75 points, ou trois matchs jusqu'à 31 dans certains championnats duos). L'application laisse choisir le nombre de matchs, simple ou double, et le palier.</p></div>
 <div class="grid2" style="margin-top:16px"><div class="box"><h2>Formats des matchs</h2><ul><li><b>En points</b> : le premier qui atteint le nombre de points gagne (3 à 21…).</li><li><b>En temps limité</b> : de 1 à 10 minutes ou plus ; le plus de points gagne, et à égalité on joue un point en or.</li><li><b>Mort subite</b> : le premier qui réussit l'action choisie (par exemple un point direct) gagne tout de suite ; sinon, le premier qui atteint le nombre de points.</li><li><b>Actions bonifiées</b> : une action choisie vaut plusieurs points dans le score du match (un smash gagnant vaut 2, par exemple).</li></ul></div>
-<div class="box"><h2>En classe</h2><ul><li><b>Sur l'appareil de l'enseignant</b> : il saisit chaque résultat, ou compte les points avec les boutons.</li><li><b>Une tablette par terrain</b> : chaque terrain scanne son QR code ; l'arbitre compte les points ; le résultat revient en direct (Internet) ou par QR code.</li><li><b>Fiches papier</b> : feuilles de match et fiche des défis à imprimer, saisies ensuite.</li><li><b>Projeter sur un 2e écran</b> : le classement s'ouvre dans une fenêtre à placer sur le vidéoprojecteur ; il tient sur une seule page et se met à jour seul pendant que l'enseignant saisit les défis sur son écran.</li><li><b>Écran d'affichage</b> et <b>autres écrans</b> : chacun découvre le nouveau classement et qui il peut défier.</li></ul></div></div>`};
+<div class="box"><h2>En classe</h2><ul><li><b>Sur l'appareil de l'enseignant</b> : il saisit chaque résultat, ou compte les points avec les boutons.</li><li><b>Une tablette par terrain</b> : chaque terrain scanne son QR code ; l'arbitre compte les points ; le résultat revient en direct (Internet) ou par QR code.</li><li><b>Fiches papier</b> : feuilles de match et fiche des défis à imprimer, saisies ensuite.</li><li><b>Couleurs d'équipe</b> : une pastille par équipe (couleur des chasubles), devant son nom partout dans l'application et sur les fiches.</li><li><b>Podium</b> : à la fin du tournoi, les trois premières places ; « 🏆 Podium » l'affiche aussi à la place du classement sur l'écran projeté.</li><li><b>Projeter sur un 2e écran</b> : le classement s'ouvre dans une fenêtre à placer sur le vidéoprojecteur ; il tient sur une seule page et se met à jour seul pendant que l'enseignant saisit les défis sur son écran.</li><li><b>Écran d'affichage</b> et <b>autres écrans</b> : chacun découvre le nouveau classement et qui il peut défier.</li></ul></div></div>`};
 /* ================= QR codes, tablettes, affichage élèves, direct ================= */
 /* Les noms ne passent jamais par la base en ligne : le QR code (lu sur place) porte la liste des participants,
    la base ne transporte que des numéros (rang dans cette liste) et des chiffres. */
