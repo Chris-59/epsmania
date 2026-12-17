@@ -347,7 +347,7 @@ window.EPSAlias = (function () {
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" id="themeBtn" type="button" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" type="button" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 16 décembre 2026, 10 h 37 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 17 décembre 2026, 8 h 59 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-tournoi"></section>
 <section class="view" id="v-matchs"></section>
@@ -432,16 +432,18 @@ const FMT={
  echelle:{n:"Échelle à défis (classement ATP)",c:"Échelle à défis",d:"Chacun défie des joueurs au-dessus de lui, qui doivent accepter. Après chaque match, points et classement changent selon l'écart de classement. Se poursuit de séance en séance."},
  atp:{n:"Tableau ATP avec qualifications",c:"Tableau ATP",d:"Les mieux classés entrent directement dans le tableau final ; les autres jouent les qualifications pour les dernières places. De 4 à 64 joueurs."},
  poules:{n:"Poules puis tableau final",c:"Poules puis tableau",d:"Le tournoi classique : poules de 3 à 6 joueurs où chacun rencontre tous les autres, puis élimination directe pour les qualifiés."},
+ clubs:{n:"Rencontres de clubs (équipes)",c:"Rencontres de clubs",d:"Plusieurs clubs de 2 à 5 équipes. Quand deux clubs se rencontrent, leurs équipes s'affrontent en simples puis en doubles : matchs au temps, en points ou en cumul des points (7, 14, 21…), avec des contrats (ZAV, ZAR…)."},
  ronde:{n:"Ronde italienne (équipes)",c:"Ronde italienne",d:"Rencontres par équipes de 4 ou plus, en relais : simple, simple, double… Chaque match reprend le score du précédent jusqu'au palier suivant (par exemple 7, 14, 21)."}
 };
 const FMT_ICO={
+ clubs:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l4 2v5c0 3-2 5-4 6-2-1-4-3-4-6V5zM17 8l4 2v5c0 3-2 5-4 6-2-1-4-3-4-6v-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
  echelle:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V3M17 21V3M7 7h10M7 12h10M7 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  atp:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v4H3zM3 16h5v4H3zM8 6h3v12H8M11 12h4M15 10h5v4h-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
  poules:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10v4h12v-4M12 14v6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
  ronde:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const ACTS={
- bad:{n:"Badminton",bonus:[["Point direct (volant non touché)",2],["Smash gagnant",2],["Amorti gagnant",2],["Point marqué en zone arrière",2]],ms:"Point direct (volant non touché)",
+ bad:{n:"Badminton",bonus:[["Point direct (volant non touché)",2],["Smash gagnant",2],["Amorti gagnant",2],["Point marqué en zone arrière (ZAR)",2],["Point marqué en zone avant (ZAV)",2]],ms:"Point direct (volant non touché)",
   th:["Le point ne compte que s'il est gagné en zone avant ou arrière","Service court obligatoire, rabattement interdit au premier échange","Le smash est interdit : gagner par le placement","Le point gagné par un amorti compte double","Dégagé obligatoire au fond avant toute attaque","Revers seulement côté gauche du terrain","Le point gagné en moins de 4 frappes compte double","Le joueur doit revenir au centre après chaque frappe"]},
  tt:{n:"Tennis de table",bonus:[["Service gagnant",2],["Point gagné en revers",2],["Attaque (top) gagnante",2],["Point gagné sur un changement de rythme",2]],ms:"Service gagnant",
   th:["Le point ne compte que s'il est gagné en revers","Service court obligatoire","Tous les services en coupé","Le point gagné en remise sur la diagonale compte double","Jouer uniquement en poussettes jusqu'à la 3e balle","Le point gagné par une accélération compte double","Varier la longueur : alterner balle courte et balle longue","Le point gagné en moins de 3 frappes compte double"]},
@@ -495,18 +497,18 @@ function newTour(fmt){
   L:{start:20,egal:true,floor0:true,bands:JSON.parse(JSON.stringify(DEF_BANDS)),top:5,same:2,profPts:1,arb:{on:false,v:1},tourSes:true,tour:1,ses:1,sesl:[],ms:[],init:{},abs:{},done:{}},
   A:{draw:16,q:4,third:true,consOn:true,cons:null,seedFrom:"auto",res:{},qres:{},main:null,qual:null},
   P:{size:4,qual:2,third:true,consOn:true,pv:{v:3,n:2,d:1},cons:null,groups:[],res:{},ko:null},
-  R:{tsz:4,legs:["S","S","D"],pal:7,compo:"hetero",teams:[],renc:[]},
+  R:{tsz:4,legs:["S","S","D"],pal:7,compo:"hetero",teams:[],renc:[],nt:3,ktsz:2,mode:"match",pair:"rang",ctr:[],clubs:[]},
   applied:{}};
 }
 /* noms */
-function who(t,id){if(t&&t.ent&&t.ent.length){const e=t.ent.find(x=>x.id===id);if(e)return (e.name||"").trim()||"?"}if(t&&t.fmt==="ronde"&&t.R&&t.R.teams){const T=t.R.teams.find(x=>x.id===id);if(T)return (T.name||"").trim()||"?"}if(id===PROF)return (t&&t.prof&&t.prof.name)||"Professeur";const s=cls().students.find(x=>x.id===id);if(s)return s.name;for(const c of S.classes){const x=c.students.find(y=>y.id===id);if(x)return x.name}return "Joueur retiré"}
+function who(t,id){if(t&&t.ent&&t.ent.length){const e=t.ent.find(x=>x.id===id);if(e)return (e.name||"").trim()||"?"}if(t&&isR(t)&&t.R&&t.R.teams){const T=t.R.teams.find(x=>x.id===id)||(t.R.clubs||[]).find(x=>x.id===id);if(T)return (T.name||"").trim()||"?"}if(id===PROF)return (t&&t.prof&&t.prof.name)||"Professeur";const s=cls().students.find(x=>x.id===id);if(s)return s.name;for(const c of S.classes){const x=c.students.find(y=>y.id===id);if(x)return x.name}return "Joueur retiré"}
 /* couleurs d'équipe (chasubles) : une pastille devant le nom, partout où il s'affiche */
 const TCOL={rouge:["Rouge","#D2584E","rouge"],bleu:["Bleu","#3F78B5","bleue"],jaune:["Jaune","#E3C04A","jaune"],vert:["Vert","#5DA26A","verte"],orange:["Orange","#E38B3C","orange"],violet:["Violet","#8A6BB0","violette"],rose:["Rose","#E48FB0","rose"],ciel:["Bleu ciel","#8EC3E6","bleu ciel"],blanc:["Blanc","#FFFFFF","blanche"],gris:["Gris","#9AA0A6","grise"],noir:["Noir","#2B2B2B","noire"]};
-function entOf(t,id){return (t&&t.ent&&t.ent.find(x=>x.id===id))||(t&&t.R&&t.R.teams&&t.R.teams.find(x=>x.id===id))||null}
+function entOf(t,id){return (t&&t.ent&&t.ent.find(x=>x.id===id))||(t&&t.R&&t.R.teams&&t.R.teams.find(x=>x.id===id))||(t&&t.R&&t.R.clubs&&t.R.clubs.find(x=>x.id===id))||null}
 const tdot=(t,id)=>{const e=entOf(t,id),c=e&&TCOL[e.col];return c?`<i class="tc" style="--tc:${c[1]}" title="${c[0]}"></i>`:""};
 const nm=(t,id)=>tdot(t,id)+esc(who(t,id));
 const rnm=(t,id)=>tdot(t,id)+esc((rTeam(t,id)||{}).name||"?");
-const colPick=(id,cur)=>`<div class="tcp" role="group" aria-label="Couleur de l'équipe">${Object.entries(TCOL).map(([k,c])=>`<button type="button" class="tcs${cur===k?" on":""}" data-act="ecol" data-k="${id}" data-c="${k}" style="--tc:${c[1]}" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${cur===k}"></button>`).join("")}</div>`;
+const colPick=(id,cur,act)=>`<div class="tcp" role="group" aria-label="Couleur de l'équipe">${Object.entries(TCOL).map(([k,c])=>`<button type="button" class="tcs${cur===k?" on":""}" data-act="${act||"ecol"}" data-k="${id}" data-c="${k}" style="--tc:${c[1]}" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${cur===k}"></button>`).join("")}</div>`;
 const lvOf=id=>{const t=cur();const e=t&&t.ent&&t.ent.find(x=>x.id===id);if(e){const m=(e.mem||[]).map(x=>{const s=cls().students.find(y=>y.id===x);return s?s.lv||2:2});return m.length?m.reduce((a,b)=>a+b,0)/m.length:2}const s=cls().students.find(x=>x.id===id);return s?s.lv||2:2};
 const actName=t=>t.act==="autre"||t.act==="autreco"?((t.actName||"").trim()||ACTS[t.act].n):ACTS[t.act].n;
 const isCo=t=>!!(ACTS[t.act]&&ACTS[t.act].co);
@@ -520,7 +522,7 @@ function tbv(t){const a=t&&t.act;
 const unitOf=t=>(ACTS[t.act]&&ACTS[t.act].unit)||"point";
 /* match nul possible : sports collectifs, dans l'échelle et en poule (jamais dans un tableau) */
 const drawOk=(t,key)=>isCo(t)&&(t.mf.coTie||"nul")==="nul"&&(t.fmt==="echelle"||(t.fmt==="poules"&&/^g/.test(key||"")));
-const mfName=t=>{if(t.fmt==="ronde"){const n=t.R.legs.length,tot=t.R.pal*n;return `Rencontre en ${tot} points (${n} matchs, paliers de ${t.R.pal})`}const m=t.mf;
+const mfName=t=>{if(isK(t))return kMfName(t);if(t.fmt==="ronde"){const n=t.R.legs.length,tot=t.R.pal*n;return `Rencontre en ${tot} points (${n} matchs, paliers de ${t.R.pal})`}const m=t.mf;
  if(m.type==="pts")return `Match en ${m.pts} points`+(m.tie==="ecart"?` (deux points d'écart${m.cap?", "+m.cap+" au plus":""})`:"");
  if(m.type==="temps")return `Match en ${m.min} min`+(isCo(t)?` (${{nul:"nul possible",tab:tbv(t).shl,or:"prolongation puis "+tbv(t).shl}[m.coTie||"nul"]})`:"");
  return `Mort subite (${m.ms} points)`};
@@ -541,7 +543,7 @@ function setSrc(t,src){t.src=src;if(src==="classe"){t.ent=[];t.ids=cls().student
 /* réglages propres à l'activité */
 function applyAct(t,k){const a=ACTS[k],was=isCo(t);t.act=k;t.bonus=a.bonus.map(([n,v,on])=>({id:uid(5),n:trD(n),v,on:!!on}));t.themes=a.th.map(trD);t.mf.msc=trD(a.ms);
  if(a.mf){t.mf.type=a.mf[0];if(a.mf[0]==="temps")t.mf.min=a.mf[1];else t.mf.pts=a.mf[1]}
- if(!t.launched){if(a.co){if(t.fmt==="ronde")t.fmt="poules";if(!was||t.src==="classe")setSrc(t,"equipes");else if(t.src==="libre")entLibre(t)}else if(was)setSrc(t,"classe")}}
+ if(!t.launched){if(a.co){if(isR(t))t.fmt="poules";if(!was||t.src==="classe")setSrc(t,"equipes");else if(t.src==="libre")entLibre(t)}else if(was)setSrc(t,"classe")}}
 const bonusOn=t=>t.bonus.filter(b=>b.on&&(b.n||"").trim());
 const pres=t=>t.ids.filter(id=>!t.L.abs[id]);
 
@@ -649,9 +651,9 @@ const rTeam=(t,id)=>t.R.teams.find(x=>x.id===id);
 const rTargets=t=>t.R.legs.map((_,i)=>t.R.pal*(i+1));
 const LEGN={S:"Simple",D:"Double"};
 function rLegName(t,i){const k=t.R.legs[i],n=t.R.legs.slice(0,i+1).filter(x=>x===k).length,tot=t.R.legs.filter(x=>x===k).length;return LEGN[k]+(tot>1?" "+n:"")}
-function rStand(t){const T={};t.R.teams.forEach(x=>T[x.id]={id:x.id,mj:0,v:0,pf:0,pc:0});
- for(const r of t.R.renc){if(!r.w)continue;const L=r.legs[r.legs.length-1];if(!L)continue;for(const [id,f,c] of [[r.a,L.ea,L.eb],[r.b,L.eb,L.ea]]){const x=T[id];if(!x)continue;x.mj++;if(r.w===id)x.v++;x.pf+=f;x.pc+=c}}
- return Object.values(T).sort((a,b)=>b.v-a.v||(b.pf-b.pc)-(a.pf-a.pc)||b.pf-a.pf)}
+function rStand(t){const T={};t.R.teams.forEach(x=>T[x.id]={id:x.id,mj:0,v:0,n:0,d:0,lv:0,pf:0,pc:0});
+ for(const r of t.R.renc){if(!r.w)continue;const s=rSum(t,r);if(!isK(t)&&!(r.legs||[]).length)continue;for(const [id,f,c,l] of [[r.a,s.fa,s.fb,s.la],[r.b,s.fb,s.fa,s.lb]]){const x=T[id];if(!x)continue;x.mj++;if(r.w===id)x.v++;else if(r.w==="nul")x.n++;else x.d++;x.pf+=f;x.pc+=c;x.lv+=l}}
+ return Object.values(T).sort((a,b)=>b.v-a.v||b.n-a.n||(isK(t)?b.lv-a.lv:0)||(b.pf-b.pc)-(a.pf-a.pc)||b.pf-a.pf)}
 
 /* ================= matchs à jouer (toutes formes) ================= */
 /* renvoie [{key,a,b,lab,kind}] pour la saisie, les tablettes et l'affichage */
@@ -664,6 +666,7 @@ function pending(t){const out=[];if(!t||!t.launched)return out;
    if(t.P.third){const th=bkThird(t.P.ko,V);if(th&&th.a&&th.b&&th.w===undefined)out.push({key:"k3e",a:th.a,b:th.b,lab:"Match pour la 3e place"})}}
   else t.P.groups.forEach((g,gi)=>pMatches(t,gi).forEach(m=>{if(!m.res)out.push({key:m.key,a:m.a,b:m.b,lab:"Poule "+(gi+1)})}));
   consPend(t.P.cons,out)}
+ else if(isK(t))kPend(t,out);
  else if(t.fmt==="ronde"){t.R.renc.forEach(r=>{if(!r.w)out.push({key:"r"+r.id,a:r.a,b:r.b,lab:"Rencontre",team:true})})}
  return out}
 function consPend(bk,out){if(!bk)return;const V=bkView(bk),RN=bkRoundNames(bk);V.rounds.forEach((row,r)=>row.forEach(m=>{if(m.a&&m.b&&m.w===undefined)out.push({key:"c"+m.key,a:m.a,b:m.b,lab:"Consolante · "+RN[r]})}))}
@@ -675,12 +678,14 @@ function applyRes(t,key,res){
  if(key[0]==="c"){(t.fmt==="atp"?t.A.cons:t.P.cons).res[key.slice(1)]=r;return ""}
  if(t.fmt==="atp"){if(key[0]==="q")t.A.qual.res[key.slice(1)]=r;else t.A.main.res[key.slice(1)]=r}
  else if(t.fmt==="poules"){if(key[0]==="k")t.P.ko.res[key.slice(1)]=r;else t.P.res[key]=r}
+ else if(isK(t))return kApply(t,key,res);
  else if(t.fmt==="ronde"){const R=t.R.renc.find(x=>"r"+x.id===key);R.legs=res.legs||[];R.w=res.w;R.bk=res.bk||null}
  return ""}
 function undoRes(t,key){
  if(key[0]==="c"){const bk=t.fmt==="atp"?t.A.cons:t.P.cons;if(bk){delete bk.res[key.slice(1)];bkPrune(bk)}return}
  if(t.fmt==="atp"){const bk=key[0]==="q"?t.A.qual:t.A.main;delete bk.res[key.slice(1)];bkPrune(bk)}
  else if(t.fmt==="poules"){if(key[0]==="k"){delete t.P.ko.res[key.slice(1)];bkPrune(t.P.ko)}else{delete t.P.res[key];}}
+ else if(isK(t))kUndo(t,key);
  else if(t.fmt==="ronde"){const R=t.R.renc.find(x=>"r"+x.id===key);if(R){R.legs=[];R.w=null}}}
 /* après une correction : retire les résultats devenus incohérents dans les tours suivants */
 function bkPrune(bk){let ch=true;while(ch){ch=false;const V=bkView(bk);V.rounds.forEach(row=>row.forEach(m=>{const r=bk.res[m.key];if(r&&!(m.a&&m.b&&(r.w===m.a||r.w===m.b))){delete bk.res[m.key];ch=true}}));const th=bkThird(bk,V);if(bk.res["3e"]&&(!th||!(th.a&&th.b&&(bk.res["3e"].w===th.a||bk.res["3e"].w===th.b)))){delete bk.res["3e"];ch=true}}}
@@ -690,6 +695,7 @@ function played(t){const out=[];if(!t)return out;
  const push=(m,lab)=>{if(m.res&&m.a&&m.b)out.push({a:m.a,b:m.b,w:m.res.w,sa:m.res.sa,sb:m.res.sb,tab:m.res.tab,ref:m.res.ref,bk:m.res.bk,lab,key:m.k})};
  if(t.fmt==="atp"){const {QV,MV}=atpViews(t);if(QV)QV.rounds.forEach((row,r)=>row.forEach(m=>push({...m,k:"q"+m.key},"Qualifications · tour "+(r+1))));const RN=bkRoundNames(t.A.main);MV.rounds.forEach((row,r)=>row.forEach(m=>push({...m,k:"m"+m.key},RN[r])));const th=bkThird(t.A.main,MV);if(th&&th.res)push({...th,k:"m3e"},"Match pour la 3e place");consPlayed(t.A.cons,push)}
  else if(t.fmt==="poules"){t.P.groups.forEach((g,gi)=>pMatches(t,gi).forEach(m=>push({...m,k:m.key},"Poule "+(gi+1))));if(t.P.ko){const V=bkView(t.P.ko),RN=bkRoundNames(t.P.ko);V.rounds.forEach((row,r)=>row.forEach(m=>push({...m,k:"k"+m.key},RN[r])));const th=bkThird(t.P.ko,V);if(th&&th.res)push({...th,k:"k3e"},"Match pour la 3e place")}consPlayed(t.P.cons,push)}
+ else if(isK(t))kPlayed(t,out);
  else if(t.fmt==="ronde")t.R.renc.forEach(r=>{if(r.w)(r.legs||[]).forEach((L,i)=>{const pa=(L.pa||[]),pb=(L.pb||[]);const prev=i?r.legs[i-1]:{ea:0,eb:0};out.push({a:pa,b:pb,team:true,ta:r.a,tb:r.b,w:L.ea>L.eb?"a":"b",sa:L.ea-prev.ea,sb:L.eb-prev.eb,lab:rLegName(t,i),ref:""})})});
  return out}
 function consPlayed(bk,push){if(!bk)return;const V=bkView(bk),RN=bkRoundNames(bk);V.rounds.forEach((row,r)=>row.forEach(m=>push({...m,k:"c"+m.key},"Consolante · "+RN[r])))}
@@ -714,11 +720,143 @@ function finalOrder(t){const ids=t.ids.filter(id=>id!==PROF),sd=id=>{const i=t.s
  return ids.sort((a,b)=>{for(let i=0;i<6;i++){const d=K[a][i]-K[b][i];if(d)return d}return 0})}
 function sesClose(t){t.hist=t.hist||[];const n=t.ses||1;
  const e={n,date:today(),fmt:t.fmt,pl:played(t).map(x=>Object.assign({},x,{m:undefined,lab:"Séance "+n+" · "+x.lab}))};
- if(t.fmt==="ronde")e.teams=rStand(t).map(x=>({id:x.id,name:rTeam(t,x.id).name,v:x.v,diff:x.pf-x.pc}));else e.order=finalOrder(t);
+ if(isR(t)){e.teams=rStand(t).map(x=>({id:x.id,name:rTeam(t,x.id).name,v:x.v,diff:x.pf-x.pc}));if(isK(t))e.clubs=kStand(t).map(x=>({id:x.id,name:who(t,x.id),pts:x.pts,v:x.v,n:x.n,d:x.d}))}else e.order=finalOrder(t);
  t.hist.push(e);t.ses=n+1;t.next=true;t.L.abs={};if(e.order)t.seed=e.order.concat(t.seed.filter(id=>!e.order.includes(id)))}
 function sesStart(t){t.next=false;
- if(t.fmt==="atp"){t.A.cons=null;t.A.qres={};atpBuild(t)}else if(t.fmt==="poules"){pBuild(t);t.P.cons=null}else if(t.fmt==="ronde")rRenc(t);
+ if(t.fmt==="atp"){t.A.cons=null;t.A.qres={};atpBuild(t)}else if(t.fmt==="poules"){pBuild(t);t.P.cons=null}else if(isK(t))kRenc(t);else if(t.fmt==="ronde")rRenc(t);
  t.applied={}}
+
+/* ================= RENCONTRES DE CLUBS =================
+   Plusieurs clubs de 2 à 5 équipes. Une rencontre de clubs oppose les équipes de deux clubs
+   (équipe 1 contre équipe 1, 2 contre 2… ou toutes contre toutes). Chaque rencontre d'équipes
+   enchaîne des simples puis des doubles : matchs au temps, en points, ou en cumul des points
+   (relais 7, 14, 21… comme la ronde italienne). Chaque match peut avoir un contrat (ZAV, ZAR…). */
+const isR=t=>!!t&&(t.fmt==="ronde"||t.fmt==="clubs");
+const isK=t=>!!t&&t.fmt==="clubs";
+function kFix(t){const R=t.R;if(R.nt==null)R.nt=3;if(R.ktsz==null)R.ktsz=2;if(!R.mode)R.mode="match";if(!R.pair)R.pair="rang";if(!R.ctr)R.ctr=[];if(!R.clubs)R.clubs=[];return R}
+/* mode d'une rencontre : au temps, en points, ou cumul des points (la ronde italienne est toujours en cumul) */
+const kMode=t=>isK(t)?(t.R.mode==="cumul"?"cumul":t.mf.type==="temps"?"temps":"pts"):"cumul";
+const relay=t=>isR(t)&&kMode(t)==="cumul";
+const kClub=(t,id)=>((t.R&&t.R.clubs)||[]).find(c=>c.id===id);
+const kOf=(t,tid)=>((t.R&&t.R.clubs)||[]).find(c=>c.teams.includes(tid));
+/* contrat d'un match : une action bonifiée choisie pour ce match (point en zone avant, en zone arrière…) */
+function ctrB(t,i){const id=isK(t)&&(t.R.ctr||[])[i];const b=id&&t.bonus.find(x=>x.id===id&&(x.n||"").trim());return b?[{id:b.id,n:b.n,v:b.v}]:null}
+const legBonus=(t,i)=>ctrB(t,i)||bonusOn(t).map(b=>({id:b.id,n:b.n,v:b.v}));
+const bonusMax=t=>Math.max(1,...bonusOn(t).map(b=>b.v),...(isK(t)?t.R.legs.map((_,i)=>(ctrB(t,i)||[{v:1}])[0].v):[]));
+/* noms : « Club rouge », et ses équipes « Club rouge 1 », « Club rouge 2 »… (sauf nom choisi) */
+function kColName(c,i,old,nw){const def=/^Club \d+$/.test(c.name||"")||!(c.name||"").trim()||(old&&TCOL[old]&&c.name==="Club "+TCOL[old][0].toLowerCase());if(def)c.name=nw?"Club "+TCOL[nw][0].toLowerCase():"Club "+(i+1)}
+function kNames(t){(t.R.clubs||[]).forEach(c=>c.teams.forEach((id,i)=>{const T=rTeam(t,id);if(!T)return;T.col=c.col||"";if(!T.custom)T.name=((c.name||"").trim()||"Club")+" "+(i+1)}))}
+/* composition : équipes (hétérogènes, par niveau ou au hasard), puis clubs de même taille.
+   Par niveau, les équipes de même rang dans chaque club ont le même niveau : équipe 1 contre équipe 1. */
+function kSizes(t){const R=kFix(t),N=pres(t).filter(x=>x!==PROF).length,c=Math.max(2,Math.round(N/Math.max(1,R.ktsz*R.nt))),k=c*R.nt;return {N,c,k,lo:Math.floor(N/k),hi:Math.ceil(N/k)}}
+function kBuild(t){const R=kFix(t),ids=t.seed.filter(id=>pres(t).includes(id)&&id!==PROF),{c,k}=kSizes(t),T=Array.from({length:k},()=>[]),cp=R.compo;
+ if(cp==="hetero"){const o=shuf(ids).sort((a,b)=>lvOf(b)-lvOf(a));o.forEach((id,i)=>{const r=Math.floor(i/k),j=i%k;T[r%2?k-1-j:j].push(id)})}
+ else if(cp==="niveau"){const o=shuf(ids).sort((a,b)=>lvOf(b)-lvOf(a)),base=Math.floor(o.length/k),ex=o.length%k;let i=0;T.forEach((x,j)=>{const n=base+(j<ex?1:0);x.push(...o.slice(i,i+n));i+=n})}
+ else shuf(ids).forEach((id,i)=>T[i%k].push(id));
+ R.teams=T.map((x,i)=>({id:"T"+(i+1),name:"",ids:x}));
+ R.clubs=Array.from({length:c},(_,j)=>({id:"C"+(j+1),name:"",col:COLORD[j%COLORD.length],teams:[]}));
+ for(let r=0;r<R.nt;r++)for(let j=0;j<c;j++)R.clubs[j].teams.push(R.teams[r*c+j].id);
+ R.clubs.forEach((cl,j)=>kColName(cl,j,"",cl.col));kNames(t);kRenc(t)}
+function kPairs(t,A,B){const a=A.teams,b=B.teams;if(t.R.pair==="croise")return a.flatMap(x=>b.map(y=>[x,y]));
+ const n=Math.max(a.length,b.length),out=[];for(let i=0;i<n;i++)out.push([a[i%a.length],b[i%b.length]]);return out}
+function kRenc(t){const R=t.R;R.renc=[];rrPairs(R.clubs.map(c=>c.id)).forEach(([x,y])=>kPairs(t,kClub(t,x),kClub(t,y)).forEach(([a,b])=>R.renc.push({id:uid(6),a,b,ck:x+"|"+y,legs:[],lr:{},w:null})))}
+const kLab=(t,r)=>{const [x,y]=r.ck.split("|");return ((kClub(t,x)||{}).name||"?")+" – "+((kClub(t,y)||{}).name||"?")};
+/* bilan d'une rencontre d'équipes : matchs gagnés (la, lb), points marqués (fa, fb) */
+function rSum(t,r){const o={la:0,lb:0,fa:0,fb:0};
+ if(relay(t)){(r.legs||[]).forEach(L=>{if(L.ea==null||L.eb==null)return;if(L.ea>L.eb)o.la++;else if(L.eb>L.ea)o.lb++});const L=(r.legs||[])[(r.legs||[]).length-1];if(L){o.fa=L.ea||0;o.fb=L.eb||0}}
+ else Object.values(r.lr||{}).forEach(x=>{if(x.w===r.a)o.la++;else if(x.w===r.b)o.lb++;o.fa+=x.sa||0;o.fb+=x.sb||0});
+ return o}
+/* matchs séparés : la rencontre d'équipes se termine quand tous ses matchs sont joués.
+   Vainqueur : le plus de matchs gagnés, puis le plus de points ; sinon, rencontre nulle. */
+function kSettle(t,r){if(relay(t))return;if(!t.R.legs.every((_,i)=>r.lr&&r.lr[i])){r.w=null;return}const s=rSum(t,r);r.w=s.la>s.lb?r.a:s.lb>s.la?r.b:s.fa>s.fb?r.a:s.fb>s.fa?r.b:"nul"}
+const kNext=(t,r)=>t.R.legs.findIndex((_,i)=>!(r.lr&&r.lr[i]));
+function kPend(t,out){t.R.renc.forEach(r=>{if(r.w)return;const lab=kLab(t,r);if(relay(t)){out.push({key:"r"+r.id,a:r.a,b:r.b,lab,team:true});return}
+ const i=kNext(t,r);if(i>=0)out.push({key:"r"+r.id+"."+i,a:r.a,b:r.b,lab:lab+" · "+rLegName(t,i),team:true,leg:i})})}
+function kParse(t,key){const m=/^r([a-z0-9]+)(?:\.(\d+))?$/.exec(key||"");const r=m&&t.R.renc.find(x=>x.id===m[1]);return r?{r,i:m[2]==null?null:+m[2]}:null}
+function kApply(t,key,res){const p=kParse(t,key);if(!p)return "Rencontre introuvable.";const r=p.r;
+ if(p.i==null){r.legs=res.legs||[];r.w=res.w;r.bk=res.bk||null;return ""}
+ r.lr=r.lr||{};r.lr[p.i]={w:res.w,sa:res.sa??null,sb:res.sb??null,bk:res.bk||null,ref:res.ref||"",pa:(res.pa||[]).filter(Boolean),pb:(res.pb||[]).filter(Boolean),tab:res.tab||null,ts:Date.now(),src:res.src||""};kSettle(t,r);return ""}
+function kUndo(t,key){const p=kParse(t,key);if(!p)return;const r=p.r;if(p.i==null){r.legs=[];r.w=null;return}if(r.lr)delete r.lr[p.i];kSettle(t,r)}
+function kPlayed(t,out){t.R.renc.forEach(r=>{
+ if(relay(t)){if(r.w)(r.legs||[]).forEach((L,i)=>{const prev=i?r.legs[i-1]:{ea:0,eb:0};out.push({a:L.pa||[],b:L.pb||[],team:true,ta:r.a,tb:r.b,w:L.ea>L.eb?"a":"b",sa:L.ea-prev.ea,sb:L.eb-prev.eb,lab:rLegName(t,i),ref:""})});return}
+ Object.keys(r.lr||{}).sort((a,b)=>a-b).forEach(i=>{const x=r.lr[i];out.push({a:x.pa||[],b:x.pb||[],team:true,ta:r.a,tb:r.b,w:x.w===r.a?"a":"b",sa:x.sa||0,sb:x.sb||0,lab:rLegName(t,+i),ref:x.ref||"",bk:x.bk})})})}
+/* classement des clubs : rencontre de clubs gagnée 3 points, nulle 2, perdue 1 ;
+   puis rencontres d'équipes gagnées, matchs gagnés, différence de points */
+function kMeets(t){const M=[];t.R.renc.forEach(r=>{let m=M.find(x=>x.ck===r.ck);if(!m){const [x,y]=r.ck.split("|");m={ck:r.ck,x,y,L:[],wx:0,wy:0,nul:0};M.push(m)}m.L.push(r);if(r.w==="nul")m.nul++;else if(r.w===r.a)m.wx++;else if(r.w)m.wy++});M.forEach(m=>{m.done=m.L.every(r=>r.w);m.st=m.L.some(r=>r.w||Object.keys(r.lr||{}).length)});return M}
+function kStand(t){const C={};t.R.clubs.forEach(c=>C[c.id]={id:c.id,mj:0,v:0,n:0,d:0,pts:0,rv:0,lv:0,pf:0,pc:0});
+ kMeets(t).forEach(m=>{const X=C[m.x],Y=C[m.y];if(!X||!Y)return;m.L.forEach(r=>{if(!r.w)return;const s=rSum(t,r);X.pf+=s.fa;X.pc+=s.fb;Y.pf+=s.fb;Y.pc+=s.fa;X.lv+=s.la;Y.lv+=s.lb});X.rv+=m.wx;Y.rv+=m.wy;
+  if(m.done){X.mj++;Y.mj++;if(m.wx>m.wy){X.v++;Y.d++}else if(m.wy>m.wx){Y.v++;X.d++}else{X.n++;Y.n++}}});
+ Object.values(C).forEach(c=>c.pts=c.v*3+c.n*2+c.d);
+ return Object.values(C).sort((a,b)=>b.pts-a.pts||b.rv-a.rv||b.lv-a.lv||(b.pf-b.pc)-(a.pf-a.pc)||b.pf-a.pf)}
+/* noms affichés */
+const knm=(t,id)=>tdot(t,id)+esc(who(t,id));
+function kMfName(t){const L=t.R.legs.map((_,i)=>rLegName(t,i)).join(", "),M=kMode(t);
+ return `${L} · `+(M==="cumul"?`cumul des points (${rTargets(t).join(", ")})`:M==="temps"?`matchs de ${t.mf.min} min`:`matchs en ${t.mf.pts} points`+(t.mf.tie==="ecart"?` (deux points d'écart${t.mf.cap?", "+t.mf.cap+" au plus":""})`:""))}
+
+/* ---------- préparation : déroulement d'une rencontre ---------- */
+function kFmt(t){const R=kFix(t),M=kMode(t),tg2=rTargets(t),opts=t.bonus.filter(b=>(b.n||"").trim());
+ return `<div class="box"><h2>Déroulement d'une rencontre</h2><p class="sm mut" style="margin-top:0">Quand deux clubs se rencontrent, leurs équipes s'affrontent deux à deux. Chaque rencontre d'équipes enchaîne les matchs ci-dessous, dans l'ordre (simples d'abord, puis doubles).</p>
+ <label class="lbl">Mode de rencontre</label>${seg("kmode",M,[["temps","Match au temps"],["pts","Match en points"],["cumul","Cumul des points (7, 14, 21…)"]])}
+ <p class="sm mut">${M==="temps"?"Chaque match dure le temps choisi ; à égalité, point en or. L'équipe qui gagne le plus de matchs gagne la rencontre (puis le plus de points marqués).":M==="pts"?"Chaque match se joue en un nombre de points (7, 11…). L'équipe qui gagne le plus de matchs gagne la rencontre (puis le plus de points marqués).":"Les matchs s'enchaînent en relais : chaque match reprend le score du précédent et s'arrête dès qu'une équipe atteint le palier suivant. L'équipe qui atteint la première le dernier palier gagne la rencontre."}</p>
+ ${M==="cumul"?`<label class="lbl">Palier de chaque match</label><div class="row">${stp("rpal",R.pal,"points")}</div><p class="note or">Paliers : ${tg2.join(" · ")}. La rencontre se gagne à ${tg2[tg2.length-1]}.</p>`
+ :M==="pts"?`<div class="row" style="margin-top:6px">${stp("mfp",t.mf.pts,"points : le premier qui les atteint gagne")}</div><p class="sm mut">Raccourcis : ${[7,11,15,21].map(v=>`<button class="btn sm gh" data-act="mfq" data-k="p${v}">${v} points</button>`).join(" ")}</p><label class="lbl">En cas d'égalité à ${t.mf.pts-1}–${t.mf.pts-1}</label>${seg("mtie",t.mf.tie||"or",[["or","Point décisif"],["ecart","Deux points d'écart"]])}`
+ :`<div class="row" style="margin-top:6px">${stp("mfm",t.mf.min,"minutes : le plus de points gagne ; à égalité, point en or")}</div><p class="sm mut">Raccourcis : ${[2,3,4,5,6,8].map(v=>`<button class="btn sm gh" data-act="mfq" data-k="m${v}">${v} min</button>`).join(" ")}</p>`}
+ <label class="lbl">Ordre des matchs et contrats</label>
+ <div class="scroll"><table class="t"><thead><tr><th>Match</th><th>Contrat à respecter (facultatif)</th>${M==="cumul"?`<th class="n">Jusqu'à</th>`:""}</tr></thead><tbody>${R.legs.map((k,i)=>`<tr><td><button class="chip" data-act="rleg" data-x="${i}" aria-pressed="true" title="Changer simple ou double">${i+1}. ${rLegName(t,i)}</button></td><td><select class="inp" data-in="kctr" data-x="${i}" aria-label="Contrat du match ${i+1}" style="width:min(380px,100%)"><option value="">Sans contrat</option>${opts.map(b=>`<option value="${b.id}"${R.ctr[i]===b.id?" selected":""}>${esc(b.n)} (vaut ${b.v})</option>`).join("")}</select></td>${M==="cumul"?`<td class="n">${tg2[i]}</td>`:""}</tr>`).join("")}</tbody></table></div>
+ <div class="chips" style="margin-top:8px"><button class="chip" data-act="rlegadd" data-k="S">+ Simple</button><button class="chip" data-act="rlegadd" data-k="D">+ Double</button>${R.legs.length>1?`<button class="chip" data-act="rlegdel">− Retirer le dernier</button>`:""}</div>
+ <p class="sm mut">Touchez un match pour passer de simple à double. Un contrat est une action bonifiée qui ne vaut que pour ce match : par exemple, en simple, un point marqué en zone arrière (ZAR) vaut 2 ; en double, un point marqué en zone avant (ZAV) vaut 2. Sans contrat, les actions bonifiées actives (ci-dessous) comptent. Les contrats se choisissent parmi les actions bonifiées, dont vous pouvez changer la valeur.</p></div>`}
+/* ---------- préparation : clubs et équipes ---------- */
+function kRegles(t){const R=kFix(t),z=kSizes(t),nr=rrPairs(Array.from({length:z.c},(_,i)=>i)).length,pr=R.pair==="croise"?R.nt*R.nt:R.nt,d=R.legs.includes("D");
+ return `<div class="box"><h2>Clubs et équipes</h2><div class="row">${stp("ktsz",R.ktsz,"joueurs par équipe")}</div><div class="row" style="margin-top:8px">${stp("knt",R.nt,"équipes par club")}</div>
+ <p class="note or">${z.N} élèves : ${pl(z.c,"club")} de ${R.nt} équipes, soit ${z.k} équipes de ${z.lo===z.hi?z.lo:z.lo+" ou "+z.hi} joueurs. ${pl(nr,"rencontre de clubs","rencontres de clubs")} de ${pl(pr,"rencontre d'équipes","rencontres d'équipes")} : ${nr*pr*R.legs.length} matchs en tout.</p>
+ ${d&&z.lo<2?`<p class="note">Attention : des équipes d'un seul joueur ne peuvent pas jouer les doubles. Passez à deux joueurs par équipe ou plus.</p>`:""}
+ <label class="lbl">Composition des équipes</label>${seg("rcompo",R.compo,[["hetero","Hétérogènes (équilibrées)"],["niveau","Par niveau"],["hasard","Au hasard"]])}
+ <p class="sm mut">${R.compo==="niveau"?"Par niveau, chaque club reçoit une équipe de chaque niveau : l'équipe 1 de chaque club est la plus forte, et elle rencontre l'équipe 1 des autres clubs.":"Les clubs sont formés de façon équilibrée. Vous pourrez renommer les clubs et les équipes et changer leurs couleurs."}</p>
+ <label class="lbl">Qui rencontre qui, quand deux clubs se rencontrent ?</label>${seg("kpair",R.pair,[["rang","Équipe 1 contre équipe 1, 2 contre 2…"],["croise","Toutes les équipes des deux clubs"]])}
+ <p class="sm mut">Avec plus de deux clubs, chaque club rencontre tous les autres.</p></div>`}
+const R0=()=>R.tournoi();
+
+/* ---------- onglet Matchs : état des rencontres de clubs ---------- */
+function kMeetBox(t){const M=kMeets(t);
+ return `<div class="box" style="margin-bottom:14px"><h2>Rencontres de clubs</h2><div class="cards" style="--w:260px">${M.map(m=>`<div class="card"><b>${knm(t,m.x)} <span class="mut">contre</span> ${knm(t,m.y)}</b><span style="font-size:22px"><b>${m.wx}</b> – <b>${m.wy}</b>${m.nul?` <small class="mut">(${pl(m.nul,"nulle","nulles")})</small>`:""}</span><span class="sm mut">${m.done?(m.wx===m.wy?"Rencontre nulle":"Victoire : "+esc(who(t,m.wx>m.wy?m.x:m.y))):pl(m.L.filter(r=>r.w).length,"rencontre d'équipes jouée","rencontres d'équipes jouées")+" sur "+m.L.length}</span></div>`).join("")}</div></div>`}
+function kRencList(t){const D=t.R.renc.filter(r=>r.w||Object.keys(r.lr||{}).length);if(!D.length)return `<p class="mut">Aucun résultat.</p>`;
+ return `<div class="scroll"><table class="t"><tbody>${D.map(r=>{const s=rSum(t,r),lab=`<span class="tag">${esc(kLab(t,r))}</span>`;
+  if(relay(t)){const L=r.legs[r.legs.length-1];return `<tr><td>${lab}</td><td><b>${rnm(t,r.w)}</b> bat ${rnm(t,r.w===r.a?r.b:r.a)}</td><td class="n">${L?`${r.w===r.a?L.ea:L.eb}–${r.w===r.a?L.eb:L.ea}`:""}</td><td class="n"><button class="btn sm gh" data-act="mundo" data-k="r${r.id}" aria-label="Annuler">×</button></td></tr>`}
+  const legs=t.R.legs.map((_,i)=>{const x=r.lr&&r.lr[i];if(!x)return "";return `<div class="row" style="gap:6px;margin:2px 0"><small class="mut">${rLegName(t,i)} :</small> ${rnm(t,x.w)} ${x.sa!=null?`<small>${x.w===r.a?x.sa+"–"+x.sb:x.sb+"–"+x.sa}</small>`:""}${(x.pa||[]).length||(x.pb||[]).length?` <small class="mut">(${(x.pa||[]).map(id=>esc(who(t,id))).join(", ")||"?"} – ${(x.pb||[]).map(id=>esc(who(t,id))).join(", ")||"?"})</small>`:""}<button class="btn sm gh" data-act="mundo" data-k="r${r.id}.${i}" aria-label="Annuler ce match">×</button></div>`}).join("");
+  return `<tr><td>${lab}</td><td>${rnm(t,r.a)} – ${rnm(t,r.b)}<br>${legs}</td><td class="n">${r.w?(r.w==="nul"?"Nul":`<b>${esc(who(t,r.w))}</b>`):`<small class="mut">en cours</small>`}<br><small>${s.la}–${s.lb} en matchs</small></td><td></td></tr>`}).join("")}</tbody></table></div>`}
+
+/* ---------- saisie d'un match de rencontre d'équipes : qui a joué ---------- */
+function kLegSel(t){const i=SX.leg,n=t.R.legs[i]==="D"?2:1,TA=rTeam(t,SX.a),TB=rTeam(t,SX.b),c=ctrB(t,i);
+ const sel=(side,T)=>Array.from({length:n},(_,j)=>`<select class="inp" data-in="klp" data-s="${side}" data-j="${j}" aria-label="Joueur"><option value="">—</option>${T.ids.map(id=>`<option value="${id}"${(SX["p"+side][j]===id)?" selected":""}>${esc(who(t,id))}</option>`).join("")}</select>`).join(" ");
+ return `${c?`<p class="note or">Contrat de ce match : <b>${esc(c[0].n)}</b> (vaut ${c[0].v}).</p>`:""}<label class="lbl">Qui joue ce ${t.R.legs[i]==="D"?"double":"simple"} ? (facultatif)</label><div class="grid2"><div><small class="mut">${esc(who(t,SX.a))}</small><div class="row">${sel("a",TA)}</div></div><div><small class="mut">${esc(who(t,SX.b))}</small><div class="row">${sel("b",TB)}</div></div></div>`}
+
+/* ---------- onglet Classement ---------- */
+function cClubs(t){const K=kStand(t),st=rStand(t),M=kMeets(t);
+ return `<div class="box"><h2>Classement des clubs</h2><div class="scroll"><table class="t"><thead><tr><th>Rang</th><th>Club</th><th class="n">Pts</th><th class="n">Rencontres</th><th class="n">V</th><th class="n">N</th><th class="n">D</th><th class="n">Équipes victorieuses</th><th class="n">Matchs gagnés</th><th class="n">Diff.</th></tr></thead><tbody>${K.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td><b>${knm(t,x.id)}</b></td><td class="n"><b>${x.pts}</b></td><td class="n">${x.mj}</td><td class="n">${x.v}</td><td class="n">${x.n}</td><td class="n">${x.d}</td><td class="n">${x.rv}</td><td class="n">${x.lv}</td><td class="n">${sgn(x.pf-x.pc)}</td></tr>`).join("")}</tbody></table></div>
+ <p class="sm mut">Rencontre de clubs gagnée : 3 points, nulle : 2, perdue : 1. À égalité : rencontres d'équipes gagnées, puis matchs gagnés, puis différence de points.</p></div>
+ <div class="box"><h2>Rencontres</h2><div class="cards" style="--w:300px">${M.map(m=>`<div class="card"><b>${knm(t,m.x)} ${m.wx} – ${m.wy} ${knm(t,m.y)}</b><table class="t"><tbody>${m.L.map(r=>{const s=rSum(t,r);return `<tr><td>${rnm(t,r.a)} – ${rnm(t,r.b)}</td><td class="n">${r.w?(r.w==="nul"?"nul":`${s.la}–${s.lb}`):Object.keys(r.lr||{}).length?`<small class="mut">${s.la}–${s.lb}…</small>`:`<small class="mut">à jouer</small>`}</td></tr>`}).join("")}</tbody></table></div>`).join("")}</div></div>
+ <div class="box"><h2>Classement des équipes</h2><div class="scroll"><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Rencontres</th><th class="n">V</th><th class="n">N</th><th class="n">Matchs gagnés</th><th class="n">Diff.</th></tr></thead><tbody>${st.map((x,i)=>`<tr><td><span class="rk">${i+1}</span></td><td>${rnm(t,x.id)}</td><td class="n">${x.mj}</td><td class="n"><b>${x.v}</b></td><td class="n">${x.n}</td><td class="n">${x.lv}</td><td class="n">${sgn(x.pf-x.pc)}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box noaff"><h2>Clubs et équipes</h2>${colBar().replace("Couleurs des équipes","Couleurs des clubs")}<div class="cards" style="--w:300px;margin-top:12px">${t.R.clubs.map((c,ci)=>`<div class="card"><div class="row" style="flex-wrap:nowrap;gap:8px">${tdot(t,c.id)}<input class="inp" data-in="kcn" data-x="${c.id}" value="${esc(c.name)}" aria-label="Nom du club" style="flex:1;min-width:0;font-weight:700"></div>${colPick(c.id,c.col,"kcol")}
+  ${c.teams.map(id=>{const T=rTeam(t,id);return `<div style="border-top:1px solid var(--line,#ddd);padding-top:6px"><input class="inp" data-in="rtn" data-x="${T.id}" value="${esc(T.name)}" aria-label="Nom de l'équipe" style="width:100%"><small>${T.ids.map(x=>esc(who(t,x))).join(", ")||"—"}</small></div>`}).join("")}</div>`).join("")}</div>
+ <p class="sm mut">Le nom des équipes suit celui du club (« ${esc((t.R.clubs[0]||{}).name||"Club")} 1 ») tant que vous ne le changez pas.</p></div>`}
+/* podium des clubs, quand toutes les rencontres sont jouées */
+function kPodium(t){if(!t.R.renc.length||t.R.renc.some(r=>!r.w))return null;return kStand(t).slice(0,3).map((x,i)=>({r:i+1,ids:[x.id]}))}
+
+/* ---------- fiches ---------- */
+function fClubs(t){const R=t.R,M=kMode(t),tg2=rTargets(t);
+ const one=(r,first)=>{const A=r?esc(who(t,r.a)):"Équipe A : ………………",B=r?esc(who(t,r.b)):"Équipe B : ………………";
+  return `<div style="break-inside:avoid">${first?fHead(t,"Feuilles de rencontre · clubs"):""}<h2>${r?esc(kLab(t,r))+" · ":""}${A} contre ${B}</h2>
+  <table><thead><tr><th>Match</th><th>Contrat</th><th>${A} : joueur(s)</th><th>${B} : joueur(s)</th><th>${M==="cumul"?"Score cumulé (palier)":"Score"}</th>${M==="cumul"?"":"<th>Gagnant</th>"}</tr></thead><tbody>${R.legs.map((k,j)=>{const c=ctrB(t,j);return `<tr style="height:30px"><td>${rLegName(t,j)}</td><td>${c?esc(c[0].n)+" ("+c[0].v+")":"—"}</td><td></td><td></td><td>…… – ……${M==="cumul"?" ("+tg2[j]+")":""}</td>${M==="cumul"?"":"<td></td>"}</tr>`}).join("")}</tbody></table>
+  <p style="margin:2px 0;font-size:11px;color:#555">${M==="cumul"?"Chaque match reprend le score du précédent et s'arrête dès qu'une équipe atteint le palier.":M==="temps"?`Matchs de ${t.mf.min} min ; à égalité, point en or.`:`Matchs en ${t.mf.pts} points.`} Matchs gagnés : …… – ……  Arbitre : ………………… Gagnant de la rencontre : …………………</p><hr class="cut"></div>`};
+ const L=t.launched?(R.renc.some(r=>!r.w)?R.renc.filter(r=>!r.w):R.renc):[];
+ return `<div class="fp">${L.length?L.map((r,i)=>one(r,i===0)).join(""):[0,1,2].map(i=>one(null,i===0)).join("")}</div>`}
+function fTabClubs(t){return `<h2>Clubs</h2><table>${t.R.clubs.map(c=>`<tr><th>${esc(c.name)}</th><td>${c.teams.map(id=>{const T=rTeam(t,id);return `<b>${esc(T.name)}</b> : ${T.ids.map(x=>esc(who(t,x))).join(", ")}`}).join("<br>")}</td></tr>`).join("")}</table>
+ <h2>Classement des clubs</h2><table><tr><th>Rang</th><th>Club</th><th>Pts</th><th>V</th><th>N</th><th>D</th></tr>${kStand(t).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(who(t,x.id))}</td><td>${x.pts}</td><td>${x.v}</td><td>${x.n}</td><td>${x.d}</td></tr>`).join("")}</table>
+ <h2>Rencontres</h2><table><tr><th>Rencontre de clubs</th><th>Équipes</th><th>Résultat</th></tr>${t.R.renc.map(r=>{const s=rSum(t,r);return `<tr><td>${esc(kLab(t,r))}</td><td>${esc(who(t,r.a))} – ${esc(who(t,r.b))}</td><td>${r.w?(r.w==="nul"?"nul":esc(who(t,r.w))+" ("+s.la+"–"+s.lb+")"):""}</td></tr>`}).join("")}</table>`}
+
+/* tablettes et autres écrans : les noms des clubs ne passent pas par la base en ligne (codes ~0, ~1…) */
+function kCode(t,p){const r=t.R.renc.find(x=>p.key==="r"+x.id||p.key.indexOf("r"+x.id+".")===0);if(!r)return p.lab;const [x,y]=r.ck.split("|"),ix2=id=>t.R.clubs.findIndex(c=>c.id===id);return "~"+ix2(x)+" – ~"+ix2(y)+(p.leg!=null?" · "+rLegName(t,p.leg):"")}
+const clN=(c,s)=>String(s==null?"":s).replace(/~(\d+)/g,(_,i)=>c&&c.cl&&c.cl[+i]!=null?c.cl[+i]:"?");
 /* ================= interface : outils communs ================= */
 const ACT={},IN={},R={};
 const V=["tournoi","matchs","classement","fiches","suivi","principe","eleves"];
@@ -755,7 +893,7 @@ function stForme(t){const L=t.launched,co=isCo(t);
  return `<div class="box"><h2>Activité</h2><label class="lbl">Sports de raquette et d'opposition</label>${acts(false)}<label class="lbl">Sports collectifs</label>${acts(true)}
  ${t.act==="autre"||t.act==="autreco"?`<p><label class="lbl" for="actn">Nom de l'activité</label><input class="inp" id="actn" data-in="actn" value="${esc(t.actName)}" placeholder="${t.act==="autre"?"Speedminton, pickleball, savate…":"Ultimate, kin-ball, tchoukball…"}" style="width:min(520px,100%)"></p>`:""}
  <p class="sm mut">${co?"En sport collectif, les participants sont des équipes, et le match nul est possible dans l'échelle et en poule. L'activité propose des actions bonifiées que vous pourrez modifier.":"L'activité propose des actions bonifiées et des thèmes de match avec le professeur, que vous pourrez modifier."}</p></div>
- <div class="box"><h2>Forme du tournoi</h2>${L?`<p class="note">La forme ne peut plus changer une fois le tournoi lancé.</p>`:""}<div class="opts">${Object.entries(FMT).map(([k,f])=>{const off=L||(k==="ronde"&&co);return `<button class="opt" data-act="fmt" data-k="${k}" aria-pressed="${t.fmt===k}"${off?" disabled":""}>${FMT_ICO[k]}<b>${f.n}</b><span>${k==="ronde"&&co?"Réservée aux sports de raquette : en sport collectif, les équipes s'affrontent directement.":f.d}</span></button>`}).join("")}</div></div>`}
+ <div class="box"><h2>Forme du tournoi</h2>${L?`<p class="note">La forme ne peut plus changer une fois le tournoi lancé.</p>`:""}<div class="opts">${Object.entries(FMT).map(([k,f])=>{const off=L||((k==="ronde"||k==="clubs")&&co);return `<button class="opt" data-act="fmt" data-k="${k}" aria-pressed="${t.fmt===k}"${off?" disabled":""}>${FMT_ICO[k]}<b>${f.n}</b><span>${(k==="ronde"||k==="clubs")&&co?"Réservée aux sports de raquette : en sport collectif, les équipes s'affrontent directement.":f.d}</span></button>`}).join("")}</div></div>`}
 function srcOpts(t){return isCo(t)?[["equipes","Équipes formées avec la classe"],["libre","Équipes sans nom (nombre)"]]:[["classe","Élèves de la classe"],["libre","Sans nom : nombre de participants"]]}
 function stPart(t){const c=cls(),L=t.launched,ech=t.fmt==="echelle",co=isCo(t),src=t.src||"classe";let body="";
  if(src==="classe"){const chips=c.students.map(s=>{const inn=t.ids.includes(s.id),ab=inn&&t.L.abs[s.id];return `<button class="chip${inn&&!ab?"":" off"}" data-act="ptog" data-k="${s.id}" aria-pressed="${inn&&!ab}">${esc(s.name)}</button>`}).join("");
@@ -782,7 +920,7 @@ function stPart(t){const c=cls(),L=t.launched,ech=t.fmt==="echelle",co=isCo(t),s
  <label class="lbl" for="rkt">Type de classement</label><select class="inp" id="rkt" data-in="rkt" style="width:min(420px,100%)">${Object.entries(RKT).map(([k,x])=>`<option value="${k}"${t.rkType===k?" selected":""}>${esc(x.n)}</option>`).join("")}</select>
  ${t.rkType!=="aucun"?`<div class="cards" style="--w:230px;margin-top:12px">${parts.map(id=>`<label class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px"><b>${nm(t,id)}</b>${rkIn(id)}</label>`).join("")}</div>${src==="classe"?`<p class="sm mut">Les classements des élèves sont gardés pour les tournois suivants.</p>`:""}`:""}</div>`}
 function stMatch(t){const m=t.mf;
- return (t.fmt==="ronde"?rondeFmt(t):`<div class="box"><h2>Format des matchs</h2>${seg("mft",m.type,[["pts","En points"],["temps","En temps limité"],["ms","Mort subite"]])}
+ return (t.fmt==="ronde"?rondeFmt(t):isK(t)?kFmt(t):`<div class="box"><h2>Format des matchs</h2>${seg("mft",m.type,[["pts","En points"],["temps","En temps limité"],["ms","Mort subite"]])}
  <div class="row" style="margin-top:12px">${m.type==="pts"?stp("mfp",m.pts,"points : le premier qui les atteint gagne"):m.type==="temps"?stp("mfm",m.min,isCo(t)?"minutes : le plus de points gagne":"minutes : le plus de points gagne ; à égalité, point en or"):stp("mfs",m.ms,"points au plus")}</div>
  ${m.type==="ms"?`<label class="lbl" for="msc">Action qui fait gagner tout de suite</label><input class="inp" id="msc" data-in="msc" value="${esc(m.msc)}" style="width:min(520px,100%)"><p class="sm mut">Le match s'arrête dès qu'un joueur réussit cette action ; sinon, le premier à ${m.ms} points gagne.</p>`:""}
  <p class="sm mut">Raccourcis : ${[3,5,7,11,15,21].map(v=>`<button class="btn sm gh" data-act="mfq" data-k="p${v}">${v} points</button>`).join(" ")} ${[2,3,4,5].map(v=>`<button class="btn sm gh" data-act="mfq" data-k="m${v}">${v} min</button>`).join(" ")}</p>${m.type==="pts"?`<label class="lbl">En cas d'égalité à ${m.pts-1}–${m.pts-1}</label>${seg("mtie",m.tie||"or",[["or","Point décisif"],["ecart","Deux points d'écart"]])}
@@ -826,6 +964,7 @@ function stRegles(t){const f=t.fmt,N=pres(t).filter(x=>x!==PROF).length;
   return `<div class="box"><h2>Poules</h2><div class="row">${stp("psize",t.P.size,"joueurs par poule (environ)")}</div><p class="note or">${N} joueurs : ${sz.length} poule${sz.length>1?"s":""} de ${[...new Set(sz)].sort().join(" ou ")} joueurs, en ${sz.reduce((a,n)=>a+n*(n-1)/2,0)} matchs.</p>
   <label class="lbl">Qualifiés par poule pour le tableau final</label>${seg("pqual",t.P.qual,[[1,"Le premier"],[2,"Les deux premiers"],[3,"Les trois premiers"]])}
   ${isCo(t)?`<label class="lbl">Points au classement de la poule</label><div class="row">victoire ${stp("ppv",t.P.pv.v,"","v")} ${t.mf.type==="temps"&&(t.mf.coTie||"nul")==="nul"?`nul ${stp("ppv",t.P.pv.n,"","n")} `:""}défaite ${stp("ppv",t.P.pv.d,"","d")}</div>`:""}${tg("pthird",t.P.third,"Match pour la 3e place","")}${tg("pcons",t.P.consOn,"Consolante pour les non-qualifiés","Les joueurs qui ne sortent pas de leur poule disputent leur propre tableau à élimination directe, en même temps que le tableau final.")}<p class="sm mut">Classement dans la poule : ${isCo(t)?(t.mf.type==="temps"&&(t.mf.coTie||"nul")==="nul"?"points (victoire, nul, défaite)":"points (victoire, défaite)"):"victoires"}, puis différence de points, puis points marqués.</p></div>`}
+ if(f==="clubs")return kRegles(t);
  if(f==="ronde"){const tg2=rTargets(t),k=Math.max(2,Math.round(N/Math.max(2,t.R.tsz)));
   return `<div class="box"><h2>Équipes</h2><div class="row">${stp("rtsz",t.R.tsz,"joueurs par équipe")}</div><p class="note or">${N} élèves : ${k} équipes.</p>
   <label class="lbl">Composition</label>${seg("rcompo",t.R.compo,[["hetero","Hétérogènes (équilibrées)"],["niveau","Par niveau"],["hasard","Au hasard"]])}</div>`}
@@ -840,7 +979,7 @@ function stClasse(t){
 
 /* ---------- actions de préparation ---------- */
 ACT.newt=el=>{const t=newTour(el.dataset.k);S.T[cls().id]=t;save();R.tournoi()};
-ACT.fmt=el=>{const t=cur();if(t.launched)return;if(el.dataset.k==="ronde"&&isCo(t))return;t.fmt=el.dataset.k;if(t.fmt!=="echelle")t.prof.on=false;save();R.tournoi()};
+ACT.fmt=el=>{const t=cur();if(t.launched)return;if((el.dataset.k==="ronde"||el.dataset.k==="clubs")&&isCo(t))return;t.fmt=el.dataset.k;if(isK(t)){kFix(t);if(t.R.mode!=="cumul"&&t.mf.type==="ms")t.mf.type="pts"}if(t.fmt!=="echelle")t.prof.on=false;save();R.tournoi()};
 ACT.act=el=>{const t=cur(),k=el.dataset.k;if(t.launched&&!!ACTS[k].co!==isCo(t)){toast("Le tournoi est lancé : on ne peut plus passer d'un sport de raquette à un sport collectif.");return}applyAct(t,k);save();R.tournoi()};
 ACT.src=el=>{const t=cur();if(t.launched)return;setSrc(t,el.dataset.k);save();R.tournoi()};
 ACT.etog=el=>{const t=cur(),id=el.dataset.k;if(t.excl[id])delete t.excl[id];else t.excl[id]=true;save();R.tournoi()};
@@ -855,8 +994,8 @@ const COLORD=["rouge","bleu","jaune","vert","orange","violet","rose","blanc","no
 function colName(e,old,nw){const def=/^Équipe \d+$/.test(e.name||"")||!(e.name||"").trim()||(old&&TCOL[old]&&e.name==="Équipe "+TCOL[old][2]);if(def)e.name=nw?"Équipe "+TCOL[nw][2]:e.name}
 function colRefresh(){if(S.view==="classement")R.classement();else R.tournoi()}
 ACT.ecol=el=>{const t=cur(),e=entOf(t,el.dataset.k);if(!e)return;const old=e.col,c=el.dataset.c;e.col=old===c?"":c;colName(e,old,e.col);if(!e.col&&old&&e.name==="Équipe "+TCOL[old][2]){const L=(t.ent&&t.ent.includes(e)?t.ent:t.R.teams);e.name="Équipe "+(L.indexOf(e)+1)}save();colRefresh()};
-ACT.ecolauto=()=>{const t=cur(),L=t.fmt==="ronde"&&t.R.teams.length?t.R.teams:(t.ent||[]);L.forEach((e,i)=>{const old=e.col;e.col=COLORD[i%COLORD.length];colName(e,old,e.col)});save();colRefresh();toast("Une couleur par équipe : vous pouvez la changer en touchant une autre pastille.")};
-ACT.ecolnone=()=>{const t=cur(),L=t.fmt==="ronde"&&t.R.teams.length?t.R.teams:(t.ent||[]);L.forEach((e,i)=>{if(e.col&&e.name==="Équipe "+TCOL[e.col][2])e.name="Équipe "+(i+1);e.col=""});save();colRefresh()};
+ACT.ecolauto=()=>{const t=cur();if(isK(t)){t.R.clubs.forEach((c,i)=>{const old=c.col;c.col=COLORD[i%COLORD.length];kColName(c,i,old,c.col)});kNames(t);save();colRefresh();toast("Une couleur par club : ses équipes la prennent aussi.");return}const L=t.fmt==="ronde"&&t.R.teams.length?t.R.teams:(t.ent||[]);L.forEach((e,i)=>{const old=e.col;e.col=COLORD[i%COLORD.length];colName(e,old,e.col)});save();colRefresh();toast("Une couleur par équipe : vous pouvez la changer en touchant une autre pastille.")};
+ACT.ecolnone=()=>{const t=cur();if(isK(t)){t.R.clubs.forEach((c,i)=>{const old=c.col;c.col="";kColName(c,i,old,"")});kNames(t);save();colRefresh();return}const L=t.fmt==="ronde"&&t.R.teams.length?t.R.teams:(t.ent||[]);L.forEach((e,i)=>{if(e.col&&e.name==="Équipe "+TCOL[e.col][2])e.name="Équipe "+(i+1);e.col=""});save();colRefresh()};
 IN.entn=el=>{const e=cur().ent.find(x=>x.id===el.dataset.x);if(e){e.name=el.value;save()}};
 IN.rkt=el=>{const t=cur();if(t.rkType===el.value)return;t.rkType=el.value;if(!t.launched&&t.rkType!=="aucun")t.seedBy="classement";if(t.rkType==="aucun"&&t.seedBy==="classement")t.seedBy="niveau";save();R.tournoi()};
 IN.rkv=el=>{const t=cur();rkSet(t,el.dataset.x,el.value.trim());save()};
@@ -923,11 +1062,11 @@ ACT.live=()=>{const t=cur();t.live=!t.live;if(t.live&&!t.lk)t.lk=glKey();save();
 ACT.alias=()=>{const a=cur().alias;a.on=!a.on;save();R.tournoi()};
 ACT.aliaspn=()=>{const a=cur().alias;a.pn=!a.pn;save();R.tournoi()};
 ACT.launch=()=>{const t=cur();if(t.src==="equipes"&&!t.ent.length)entTeams(t);if(t.src==="libre"&&t.ent.length!==t.nlib)entLibre(t);const ids=pres(t).filter(x=>t.fmt==="echelle"||x!==PROF);
- const min=t.fmt==="ronde"?4:t.fmt==="atp"?3:2;if(ids.length<min){toast(`Il faut au moins ${min} participants présents.`);return}
+ const min=isR(t)?4:t.fmt==="atp"?3:2;if(ids.length<min){toast(`Il faut au moins ${min} participants présents.`);return}
  if(t.fmt!=="echelle")t.ids=ids;
  const st=ids.filter(x=>x!==PROF);t.seed=seedOrder(t,st).concat(ids.includes(PROF)?[PROF]:[]);
  if(t.fmt==="echelle"){t.L.init={};t.seed.forEach((id,i)=>t.L.init[id]=t.L.egal?t.L.start:t.L.start+(t.seed.length-1-i));if(t.prof.on)t.L.init[PROF]=t.L.start;t.L.sesl=[{n:1,date:today(),tour0:1,closed:false}]}
- else if(t.fmt==="atp")atpBuild(t);else if(t.fmt==="poules")pBuild(t);else if(t.fmt==="ronde")rTeams(t);
+ else if(t.fmt==="atp")atpBuild(t);else if(t.fmt==="poules")pBuild(t);else if(isK(t))kBuild(t);else if(t.fmt==="ronde")rTeams(t);
  t.launched=true;t.created=today();if(t.live&&!t.lk)t.lk=glKey();save();toast("Tournoi lancé. Bon jeu !");go("matchs")};
 ACT.archive=()=>{const t=cur();if(!confirm("Terminer ce tournoi ? Il sera rangé dans « Tournois terminés » (vous pourrez le rouvrir)."))return;t.ended=today();t.cls=cls().id;S.A.push(t);delete S.T[cls().id];save();go("tournoi")};
 ACT.reopen=el=>{const i=S.A.findIndex(x=>x.id===el.dataset.k);if(i<0)return;if(cur()&&!confirm("Un tournoi est déjà en cours : il sera rangé dans les tournois terminés. Continuer ?"))return;const c=cur();if(c){c.ended=today();c.cls=cls().id;S.A.push(c)}const t=S.A.splice(S.A.findIndex(x=>x.id===el.dataset.k),1)[0];delete t.ended;S.T[cls().id]=t;save();go("tournoi")};
@@ -967,17 +1106,17 @@ let SX=null;/* {t,key,a,b,lab,team,prof,w,sa,sb,ref,th,bk,legs,step} */
 const sideName=(t,x,team)=>team?esc(rTeam(t,x).name):nm(t,x);
 function refOpts(t,ex){return pres(t).filter(id=>!ex.includes(id)&&id!==PROF)}
 function openSaisie(o){const t=cur();SX=Object.assign({t,w:null,sa:null,sb:null,ref:"",th:"",bk:null,legs:null},o);
- if(SX.team&&!SX.legs)SX.legs=t.R.legs.map(()=>({pa:[],pb:[],ea:null,eb:null}));drawSaisie()}
+ SX.relay=!!SX.team&&SX.leg==null;if(SX.relay&&!SX.legs)SX.legs=t.R.legs.map(()=>({pa:[],pb:[],ea:null,eb:null}));if(SX.leg!=null){SX.pa=SX.pa||[];SX.pb=SX.pb||[]}drawSaisie()}
 function drawSaisie(){const t=SX.t,A=sideName(t,SX.a,SX.team),B=sideName(t,SX.b,SX.team),prof=SX.a===PROF||SX.b===PROF;
- let h=`<h2>${esc(SX.lab||"Résultat du match")}</h2><p class="mut" style="margin-top:0">${esc(mfName(t))}${bonusOn(t).length?" · bonus : "+bonusOn(t).map(b=>esc(b.n)+" ("+b.v+")").join(", "):""}</p>`;
+ let h=`<h2>${esc(SX.lab||"Résultat du match")}</h2><p class="mut" style="margin-top:0">${esc(mfName(t))}${SX.leg!=null&&ctrB(t,SX.leg)?"":bonusOn(t).length?" · bonus : "+bonusOn(t).map(b=>esc(b.n)+" ("+b.v+")").join(", "):""}</p>`;
  if(t.fmt==="echelle"&&!SX.team){const RK=lRank(t);if(prof)h+=`<p class="note or">Match pédagogique avec le professeur : ±${t.L.profPts} point${t.L.profPts>1?"s":""}, quel que soit le résultat.</p>`;
   else{const dA=lDelta(t,SX.a,SX.b,RK),dB=lDelta(t,SX.b,SX.a,RK);h+=`<p class="note or">${A} (${rkS(RK.R[SX.a])}) contre ${B} (${rkS(RK.R[SX.b])}) · écart de ${pl(dA.gap,"place")}. Si ${A} gagne : <b>+${dA.v}</b> / −${dA.v}. Si ${B} gagne : <b>+${dB.v}</b> / −${dB.v}.</p>`}}
- if(SX.team){const tg2=rTargets(t),TA=rTeam(t,SX.a),TB=rTeam(t,SX.b);
+ if(SX.relay){const tg2=rTargets(t),TA=rTeam(t,SX.a),TB=rTeam(t,SX.b);
   h+=`<div class="scroll"><table class="t"><thead><tr><th>Match</th><th>${A}</th><th>${B}</th><th class="n">Score cumulé à la fin</th></tr></thead><tbody>${t.R.legs.map((k,i)=>{const L=SX.legs[i],n=k==="D"?2:1;
    const sel=(side,T)=>Array.from({length:n},(_,j)=>`<select class="inp" data-in="rlp" data-x="${i}" data-s="${side}" data-j="${j}" aria-label="Joueur"><option value="">—</option>${T.ids.map(id=>`<option value="${id}"${(L["p"+side][j]===id)?" selected":""}>${nm(t,id)}</option>`).join("")}</select>`).join(" ");
    return `<tr><td><b>${rLegName(t,i)}</b><br><small class="mut">jusqu'à ${tg2[i]}</small></td><td>${sel("a",TA)}</td><td>${sel("b",TB)}</td><td class="n"><input class="inp" type="number" min="0" inputmode="numeric" style="width:76px" data-in="rle" data-x="${i}" data-s="a" value="${L.ea??""}" aria-label="Score ${A}"> – <input class="inp" type="number" min="0" inputmode="numeric" style="width:76px" data-in="rle" data-x="${i}" data-s="b" value="${L.eb??""}" aria-label="Score ${B}"></td></tr>`}).join("")}</tbody></table></div>
   <p class="sm mut">Saisissez le score cumulé à la fin de chaque match du relais (par exemple ${tg2[0]}–5, puis ${tg2[1]||tg2[0]}–11…). Le choix des joueurs est facultatif.</p>`}
- else{h+=`<label class="lbl">Qui a gagné ?</label><div class="opts"><button class="opt" data-act="sxw" data-k="a" aria-pressed="${SX.w===SX.a}"><b>${A}</b><span>gagne le match</span></button><button class="opt" data-act="sxw" data-k="b" aria-pressed="${SX.w===SX.b}"><b>${B}</b><span>gagne le match</span></button>${drawOk(t,SX.key)?`<button class="opt" data-act="sxw" data-k="n" aria-pressed="${SX.w==="nul"}"><b>Match nul</b><span>égalité à la fin du temps</span></button>`:""}</div>${!drawOk(t,SX.key)&&isCo(t)?`<p class="sm mut" style="margin:6px 0 0">À égalité, indiquez l'équipe qui gagne le but ou le point en or.</p>`:""}
+ else{h+=(SX.leg!=null?kLegSel(t):"")+`<label class="lbl">Qui a gagné ?</label><div class="opts"><button class="opt" data-act="sxw" data-k="a" aria-pressed="${SX.w===SX.a}"><b>${A}</b><span>gagne le match</span></button><button class="opt" data-act="sxw" data-k="b" aria-pressed="${SX.w===SX.b}"><b>${B}</b><span>gagne le match</span></button>${drawOk(t,SX.key)?`<button class="opt" data-act="sxw" data-k="n" aria-pressed="${SX.w==="nul"}"><b>Match nul</b><span>égalité à la fin du temps</span></button>`:""}</div>${!drawOk(t,SX.key)&&isCo(t)?`<p class="sm mut" style="margin:6px 0 0">À égalité, indiquez l'équipe qui gagne le but ou le point en or.</p>`:""}
   <label class="lbl">Score (facultatif)</label><div class="row"><span style="min-width:110px">${A}</span>${stp("sxs",SX.sa??"–","","a")}</div><div class="row" style="margin-top:6px"><span style="min-width:110px">${B}</span>${stp("sxs",SX.sb??"–","","b")}</div>${isCo(t)&&SX.sa!=null&&SX.sa===SX.sb&&SX.w!=="nul"?`<label class="lbl">${tbv(t).sh}${tbv(t).lf?" réussis":""}${t.mf.coTie==="or"?", si la prolongation n'a rien donné":""} (facultatif)</label><div class="row"><span style="min-width:110px">${A}</span>${stp("sxt",SX.ta??"–","","a")}</div><div class="row" style="margin-top:6px"><span style="min-width:110px">${B}</span>${stp("sxt",SX.tb??"–","","b")}</div>`:""}`;
   const rf=refOpts(t,[SX.a,SX.b]);h+=`<div class="grid2" style="margin-top:6px"><div><label class="lbl" for="sxref">Arbitre${t.fmt==="echelle"&&t.L.arb.on?` (+${t.L.arb.v})`:""}</label><select class="inp" id="sxref" data-in="sxref" style="width:100%"><option value="">—</option>${rf.map(id=>`<option value="${id}"${SX.ref===id?" selected":""}>${nm(t,id)}</option>`).join("")}</select></div>
   ${prof?`<div><label class="lbl" for="sxth">Thème du match</label><select class="inp" id="sxth" data-in="sxth" style="width:100%"><option value="">—</option>${t.themes.map(x=>`<option${SX.th===x?" selected":""}>${esc(x)}</option>`).join("")}</select></div>`:"<div></div>"}</div>`;
@@ -988,9 +1127,9 @@ function bkTxt(t,bk,A,B){const f=o=>Object.entries(o||{}).filter(([,n])=>n).map(
 ACT.sxw=el=>{const k=el.dataset.k;SX.w=k==="n"?"nul":k==="a"?SX.a:SX.b;drawSaisie()};
 /* score possible selon le format : en points ou en mort subite, le gagnant atteint le nombre de points visé,
    et le dépasse au plus de la valeur d'une action bonifiée moins 1 ; le perdant reste en dessous */
-function scoreCap(t){const m=t.mf;if(t.fmt==="ronde"||m.type==="temps")return Infinity;const B=bonusOn(t).reduce((a,b)=>Math.max(a,b.v),1);if(m.type==="pts"&&m.tie==="ecart")return m.cap?m.cap+B-1:Infinity;return (m.type==="pts"?m.pts:m.ms)+B-1}
-function scoreErr(t,sa,sb,w){const m=t.mf;if(sa==null||sb==null||t.fmt==="ronde"||m.type==="temps")return "";const T=m.type==="pts"?m.pts:m.ms,cap=scoreCap(t),ws=w==="a"?sa:sb,ls=w==="a"?sb:sa;
- if(m.type==="pts"&&m.tie==="ecart"){const B=bonusOn(t).reduce((a,b)=>Math.max(a,b.v),1),capR=m.cap||Infinity,d=ws-ls;
+function scoreCap(t){const m=t.mf;if(relay(t)||m.type==="temps")return Infinity;const B=bonusMax(t);if(m.type==="pts"&&m.tie==="ecart")return m.cap?m.cap+B-1:Infinity;return (m.type==="pts"?m.pts:m.ms)+B-1}
+function scoreErr(t,sa,sb,w){const m=t.mf;if(sa==null||sb==null||relay(t)||m.type==="temps")return "";const T=m.type==="pts"?m.pts:m.ms,cap=scoreCap(t),ws=w==="a"?sa:sb,ls=w==="a"?sb:sa;
+ if(m.type==="pts"&&m.tie==="ecart"){const B=bonusMax(t),capR=m.cap||Infinity,d=ws-ls;
   const ok=ws>=T&&ws>ls&&ws<=cap&&(ls<T-1?ws<=T+B-1:(d>=2&&d<=B+1)||(ws>=capR&&d>=1&&d<=B));
   return ok?"":`Dans un match en ${T} points avec deux points d'écart${m.cap?` (point décisif à ${m.cap})`:""}, le gagnant a au moins ${T} points et deux points de plus que le perdant${m.cap?`, ou atteint ${m.cap} le premier`:""}.`}
  const lim=cap>T?` (jusqu'à ${cap} avec une action bonifiée)`:"";
@@ -1001,16 +1140,16 @@ ACT.sxs=el=>{const k="s"+el.dataset.x,v=SX[k]??-1,cap=scoreCap(SX.t);if(v+(+el.d
 IN.sxref=el=>{SX.ref=el.value};IN.sxth=el=>{SX.th=el.value};
 IN.rlp=el=>{const L=SX.legs[+el.dataset.x];L["p"+el.dataset.s][+el.dataset.j]=el.value};
 IN.rle=el=>{const L=SX.legs[+el.dataset.x];L["e"+el.dataset.s]=el.value===""?null:+el.value};
-ACT.sxcount=()=>{const t=SX.t;openScorer({t,a:SX.a,b:SX.b,team:SX.team,lab:SX.lab,cont:"ovb",draw:drawOk(t,SX.key),onEnd:r=>{SX.sa=r.sa;SX.sb=r.sb;SX.w=r.w===null?"nul":r.w==="a"?SX.a:SX.b;if(r.tab){SX.ta=r.tab.a;SX.tb=r.tab.b}SX.bk=r.bk;if(SX.team)SX.legs=SX.legs.map((L,i)=>Object.assign(L,r.legs[i]||{}));SC=null;drawSaisie()},onCancel:()=>{SC=null;drawSaisie()}})};
+ACT.sxcount=()=>{const t=SX.t;openScorer({t,a:SX.a,b:SX.b,team:SX.relay,leg:SX.leg,na:sideName(t,SX.a,SX.team),nb:sideName(t,SX.b,SX.team),lab:SX.lab,cont:"ovb",draw:drawOk(t,SX.key),onEnd:r=>{SX.sa=r.sa;SX.sb=r.sb;SX.w=r.w===null?"nul":r.w==="a"?SX.a:SX.b;if(r.tab){SX.ta=r.tab.a;SX.tb=r.tab.b}SX.bk=r.bk;if(SX.relay)SX.legs=SX.legs.map((L,i)=>Object.assign(L,r.legs[i]||{}));SC=null;drawSaisie()},onCancel:()=>{SC=null;drawSaisie()}})};
 ACT.sxsave=()=>{const t=SX.t;let res;
- if(SX.team){const tg2=rTargets(t),L=SX.legs;let pa=0,pb=0;for(let i=0;i<L.length;i++){const x=L[i];if(x.ea==null||x.eb==null){toast("Saisissez le score cumulé de chaque match du relais.");return}
+ if(SX.relay){const tg2=rTargets(t),L=SX.legs;let pa=0,pb=0;for(let i=0;i<L.length;i++){const x=L[i];if(x.ea==null||x.eb==null){toast("Saisissez le score cumulé de chaque match du relais.");return}
    if(x.ea<pa||x.eb<pb){toast("Le score cumulé ne peut pas diminuer d'un match à l'autre.");return}if(Math.max(x.ea,x.eb)<tg2[i]){toast(`À la fin du match ${i+1}, une équipe doit avoir atteint ${tg2[i]}.`);return}pa=x.ea;pb=x.eb}
   if(pa===pb){toast("Égalité impossible : une équipe atteint le dernier palier la première.");return}
   res={w:pa>pb?SX.a:SX.b,legs:L.map(x=>({pa:x.pa.filter(Boolean),pb:x.pb.filter(Boolean),ea:x.ea,eb:x.eb})),bk:SX.bk,sa:pa,sb:pb}}
  else{if(!SX.w){toast("Indiquez qui a gagné.");return}if(SX.ta!=null&&SX.tb!=null&&SX.ta!==SX.tb&&SX.w!=="nul"&&(SX.ta>SX.tb)!==(SX.w===SX.a)){toast("Les "+tbv(t).shl+" ne correspondent pas au gagnant choisi.");return}if(SX.w==="nul"){if(SX.sa!=null&&SX.sb!=null&&SX.sa!==SX.sb){toast("Le score ne correspond pas à un match nul.");return}}else if(SX.sa!=null&&SX.sb!=null&&SX.sa!==SX.sb&&(SX.sa>SX.sb)!==(SX.w===SX.a)){toast("Le score ne correspond pas au gagnant choisi.");return}
   else{const e=scoreErr(t,SX.sa,SX.sb,SX.w===SX.a?"a":"b");if(e){toast(e,5000);return}}
   if(t.fmt==="echelle"&&!SX.force&&playedTour(t,SX.a,SX.b)){if(!confirm("Ces deux joueurs se sont déjà rencontrés pendant ce tour. Enregistrer quand même ?"))return}
-  res={a:SX.a,b:SX.b,w:SX.w==="nul"?null:SX.w,sa:SX.sa,sb:SX.sb,ref:SX.ref,th:SX.th,bk:SX.bk,tab:SX.ta!=null&&SX.tb!=null&&SX.ta!==SX.tb?{a:SX.ta,b:SX.tb}:null,src:"prof"}}
+  res={a:SX.a,b:SX.b,w:SX.w==="nul"?null:SX.w,sa:SX.sa,sb:SX.sb,ref:SX.ref,th:SX.th,bk:SX.bk,tab:SX.ta!=null&&SX.tb!=null&&SX.ta!==SX.tb?{a:SX.ta,b:SX.tb}:null,src:"prof",pa:SX.pa,pb:SX.pb}}
  const err=applyRes(t,SX.key,res);if(err){toast(err);return}
  if(t.fmt==="echelle"){const m=t.L.ms[t.L.ms.length-1];if(!m.w)toast(`Match nul entre ${who(t,m.a)} et ${who(t,m.b)} : aucun point échangé.`,4500);else toast(`${who(t,m.w)} gagne : ${sgn(m.w===m.a?m.da:m.db)} ; ${who(t,m.w===m.a?m.b:m.a)} : ${sgn(m.w===m.a?m.db:m.da)}${m.dr?` ; arbitre +${m.dr}`:""}.`,4500)}else toast("Résultat enregistré.");
  afterChange(t);SX=null;ovClose();rerender()};
@@ -1019,7 +1158,7 @@ function afterChange(t){if(t.fmt==="poules"&&!t.P.ko&&pAllDone(t)){toast("Toutes
 /* ================= comptage point par point ================= */
 let SC=null,SCT=0;
 function stopTimer(){clearInterval(SCT);SCT=0;if(SC)SC.run=false}
-function openScorer(o){const t=o.t,m=t.mf;SC=Object.assign({v:tbv(t),lf:{r:1,a:null,b:null},unit:unitOf(t),co:isCo(t),tie:m.tie||"or",cap:m.tie==="ecart"?(m.cap||0):0,coTie:m.coTie||"nul",orMin:m.orMin||3,phase:"jeu",tab:{a:0,b:0},type:m.type,target:m.pts,ms:m.ms,msc:m.msc,rem:m.min*60,run:false,timeUp:false,hist:[],bonus:bonusOn(t).map(b=>({id:b.id,n:b.n,v:b.v})),targets:o.team?rTargets(t):null,legNames:o.team?t.R.legs.map((_,i)=>rLegName(t,i)):null},o,{na:o.na||sideName(t,o.a,o.team),nb:o.nb||sideName(t,o.b,o.team)});
+function openScorer(o){const t=o.t,m=t.mf;SC=Object.assign({v:tbv(t),lf:{r:1,a:null,b:null},unit:unitOf(t),co:isCo(t),tie:m.tie||"or",cap:m.tie==="ecart"?(m.cap||0):0,coTie:m.coTie||"nul",orMin:m.orMin||3,phase:"jeu",tab:{a:0,b:0},type:m.type,target:m.pts,ms:m.ms,msc:m.msc,rem:m.min*60,run:false,timeUp:false,hist:[],bonus:o.leg!=null?legBonus(t,o.leg):bonusOn(t).map(b=>({id:b.id,n:b.n,v:b.v})),legB:o.team&&isK(t)?t.R.legs.map((_,i)=>ctrB(t,i)):null,targets:o.team?rTargets(t):null,legNames:o.team?t.R.legs.map((_,i)=>rLegName(t,i)):null},o,{na:o.na||sideName(t,o.a,o.team),nb:o.nb||sideName(t,o.b,o.team)});
  if(SC.targets){SC.type="relais"}drawScorer()}
 /* état dérivé des points saisis */
 /* égalité : point décisif ou deux points d'écart (avec ou sans limite) ; en sport collectif, en temps limité :
@@ -1041,7 +1180,7 @@ function drawScorer(){if(!SC)return;const s=scState(),c=document.getElementById(
  const side=(k)=>{const sc=k==="a"?s.sa:s.sb,lead=k==="a"?s.sa>s.sb:s.sb>s.sa,dis=s.end||(s.eq&&SC.co)?" disabled":"";
   return `<div class="sbp${lead?" lead":""}"><div class="nmx">${k==="a"?SC.na:SC.nb}</div><div class="big">${sc}</div>
   <button class="btn pri" data-act="scp" data-s="${k}" data-v="1"${dis}>${s.gold||pro?SC.v.g:"+1 "+esc(SC.unit||"point")}</button>
-  ${SC.bonus.map(b=>`<button class="btn bon" data-act="scp" data-s="${k}" data-v="${b.v}" data-b="${b.id}"${dis}>+${b.v} ${esc(b.n)}</button>`).join("")}
+  ${((SC.legB&&SC.legB[s.li])||SC.bonus).map(b=>`<button class="btn bon" data-act="scp" data-s="${k}" data-v="${b.v}" data-b="${b.id}"${dis}>+${b.v} ${esc(b.n)}</button>`).join("")}
   ${SC.type==="ms"?`<button class="btn ms" data-act="scp" data-s="${k}" data-v="1" data-ms="1"${dis}>Mort subite : ${esc(SC.msc)}</button>`:""}</div>`};
  const eqTag=s.gold?"Temps écoulé : point en or":s.mode==="nul"?"Temps écoulé : match nul":s.mode==="or"?"Temps écoulé : prolongation":s.mode==="tab"?"Temps écoulé : "+SC.v.shl:"Temps écoulé";
  const ptsTxt=`Premier à ${SC.target} points${SC.tie==="ecart"?` · deux points d'écart${SC.cap?`, point décisif à ${SC.cap}`:""}`:SC.target>1?` · à ${SC.target-1}–${SC.target-1}, point décisif`:""}`;
@@ -1072,7 +1211,7 @@ ACT.scok=()=>{if(!SC)return;const s=scState();if(!s.end)return;stopTimer();const
 /* ================= onglet Matchs ================= */
 R.matchs=()=>{const t=needTour(),el=$("#v-matchs");if(!t){el.innerHTML=emptyBox();return}
  const tab=t.dev==="tab"?`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tablettes des terrains</h2><div class="row"><button class="btn" data-act="qrter">QR codes des terrains</button><button class="btn gh" data-act="scan">Scanner un résultat</button>${t.live?`<button class="btn gh" data-act="glclear">Effacer les données en ligne</button>`:""}</div></div>${t.live?`<p class="sm" id="glSt" style="margin:10px 0 0"></p>`:`<p class="sm mut" style="margin:10px 0 0">Sans le direct, chaque tablette affiche un QR code à la fin du match : touchez « Scanner un résultat » pour le lire avec la caméra.</p>`}</div>`:"";
- el.innerHTML=tab+({echelle:mEchelle,atp:mList,poules:mList,ronde:mList}[t.fmt])(t);glStatus()};
+ el.innerHTML=tab+({echelle:mEchelle,atp:mList,poules:mList,ronde:mList,clubs:mList}[t.fmt])(t);glStatus()};
 function mEchelle(t){const L=t.L,RK=lRank(t),ms=L.ms.filter(m=>m.ses===L.ses).slice().reverse();
  const line=m=>{if(!m.w)return `<tr><td class="n mut">T${m.tour}</td><td>${nm(t,m.a)} <small class="mut">(${rkS(m.ra)})</small> et ${nm(t,m.b)} <small class="mut">(${rkS(m.rb)})</small> : <b>match nul</b>${m.ref?`<br><small class="mut">Arbitre : ${nm(t,m.ref)}${m.dr?` (+${m.dr})`:""}</small>`:""}</td><td class="n">${m.sa!=null?m.sa+"–"+m.sb:""}</td><td class="n"><span class="dl">0</span></td><td class="n"><button class="btn sm gh" data-act="ldel" data-k="${m.id}" aria-label="Supprimer ce match">×</button></td></tr>`;const W=m.w,Lo=W===m.a?m.b:m.a,dw=W===m.a?m.da:m.db,dl=W===m.a?m.db:m.da,rw=W===m.a?m.ra:m.rb,rl=W===m.a?m.rb:m.ra;
   return `<tr><td class="n mut">T${m.tour}</td><td><b>${nm(t,W)}</b> <small class="mut">(${rkS(rw)})</small> bat ${nm(t,Lo)} <small class="mut">(${rkS(rl)})</small>${m.prof?` <span class="tag or">match à thème</span>${m.th?` <small class="mut">${esc(m.th)}</small>`:""}`:m.up?` <span class="tag bl">exploit</span>`:""}${m.ref?`<br><small class="mut">Arbitre : ${nm(t,m.ref)}${m.dr?` (+${m.dr})`:""}</small>`:""}</td><td class="n">${m.sa!=null?`${W===m.a?m.sa:m.sb}–${W===m.a?m.sb:m.sa}`:""}${m.tab?tabTxt({tab:W===m.a?m.tab:{a:m.tab.b,b:m.tab.a}},t):""}</td><td class="n"><span class="dl p">${sgn(dw)}</span> / <span class="dl m">${sgn(dl)}</span></td><td class="n"><button class="btn sm gh" data-act="ldel" data-k="${m.id}" aria-label="Supprimer ce match">×</button></td></tr>`};
@@ -1085,24 +1224,24 @@ function sesBox(t){const n=t.ses||1,last=(t.hist||[]).slice(-1)[0];
  return `<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Séance ${n}</h2><p class="mut" style="margin:4px 0 0">${last?`L'ordre de départ reprend le classement final de la séance ${last.n} (${frD(last.date)}).`:"À la fin de la séance, son classement final deviendra l'ordre de départ de la suivante."}</p></div><button class="btn gh" data-act="sesclose">Clore la séance</button></div></div>`}
 function sesPrep(t){const last=t.hist[t.hist.length-1],src=t.src||"classe";
  const pool=src==="classe"?t.seed.concat(cls().students.map(s=>s.id).filter(id=>!t.seed.includes(id))):t.seed;
- const order=t.fmt==="ronde"?null:pool;
- return `<div class="box"><h2>Préparer la séance ${t.ses}</h2><p style="margin-top:0">${t.fmt==="ronde"?`Les équipes restent les mêmes ; les rencontres repartent de zéro. Classement de la séance ${last.n} ci-dessous.`:`Ordre de départ : le classement final de la séance ${last.n}. Touchez ${isCo(t)?"une équipe absente":"un absent"} pour ${isCo(t)?"la":"le"} retirer de cette séance${src==="classe"?" ; un élève qui n'avait pas joué s'ajoute à la fin":""}.`}</p>
+ const order=isR(t)?null:pool;
+ return `<div class="box"><h2>Préparer la séance ${t.ses}</h2><p style="margin-top:0">${isR(t)?`Les équipes restent les mêmes ; les rencontres repartent de zéro. Classement de la séance ${last.n} ci-dessous.`:`Ordre de départ : le classement final de la séance ${last.n}. Touchez ${isCo(t)?"une équipe absente":"un absent"} pour ${isCo(t)?"la":"le"} retirer de cette séance${src==="classe"?" ; un élève qui n'avait pas joué s'ajoute à la fin":""}.`}</p>
  ${order?`<div class="chips">${order.map((id,i)=>{const inn=t.ids.includes(id)&&!t.L.abs[id];return `<button class="chip${inn?"":" off"}" data-act="sesabs" data-k="${id}" aria-pressed="${inn}">${i+1}. ${nm(t,id)}${rkTag(t,id)}</button>`}).join("")}</div>`:""}
  <p class="row" style="margin-top:14px"><button class="btn pri big" style="width:auto" data-act="sesstart">Lancer la séance ${t.ses}</button></p></div>`}
-function mList(t){if(t.next)return sesPrep(t)+cHist(t);const P=pending(t),done=played(t).filter(x=>x.key).reverse();let top=sesBox(t); if(t.fmt==="poules"&&!t.P.ko){const all=pAllDone(t);top+=`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Phase de poules</h2><button class="btn ${all?"pri":"gh"}" data-act="pko">Créer le tableau final</button></div><p class="mut" style="margin:6px 0 0">${all?"Toutes les poules sont terminées.":"Le tableau final se crée d'après le classement des poules (vous pouvez le créer avant la fin, les matchs restants seront ignorés)."}</p></div>`}
+function mList(t){if(t.next)return sesPrep(t)+cHist(t);const P=pending(t),done=played(t).filter(x=>x.key).reverse();let top=sesBox(t);if(isK(t))top+=kMeetBox(t); if(t.fmt==="poules"&&!t.P.ko){const all=pAllDone(t);top+=`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Phase de poules</h2><button class="btn ${all?"pri":"gh"}" data-act="pko">Créer le tableau final</button></div><p class="mut" style="margin:6px 0 0">${all?"Toutes les poules sont terminées.":"Le tableau final se crée d'après le classement des poules (vous pouvez le créer avant la fin, les matchs restants seront ignorés)."}</p></div>`}
  if(t.fmt==="poules"&&t.P.ko)top+=`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tableau final${t.P.cons?" et consolante":""}</h2><button class="btn gh" data-act="pkodel">Revenir aux poules</button></div>${t.P.consOn&&!t.P.cons?`<p class="mut" style="margin:6px 0 0">Pas de consolante : moins de deux joueurs non qualifiés.</p>`:""}</div>`;
  if(t.fmt==="atp"&&t.A.consOn){const n=atpConsList(t).length,ready=atpConsReady(t);top+=t.A.cons?`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Consolante · ${pl(bkView(t.A.cons).rounds[0].filter(m=>!m.bye).length*2+bkView(t.A.cons).rounds[0].filter(m=>m.bye&&(m.a||m.b)).length,"joueur")}</h2><button class="btn gh" data-act="aconsdel">Supprimer la consolante</button></div></div>`:`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Consolante</h2><button class="btn ${ready&&n>=2?"pri":"gh"}" data-act="acrea"${n<2?" disabled":""}>Créer la consolante</button></div><p class="mut" style="margin:6px 0 0">${pl(n,"joueur battu","joueurs battus")} dès le premier match pour l'instant. ${ready?"Les qualifications et le premier tour du tableau sont terminés : la consolante peut commencer.":"Elle se crée de préférence quand les qualifications et le premier tour du tableau final sont terminés."}</p></div>`}
- const card=p=>`<div class="card"><span class="tag">${esc(p.lab)}</span><div class="mrow"><span class="who">${sideName(t,p.a,p.team)}</span><span class="vs">contre</span><span class="who" style="text-align:right">${sideName(t,p.b,p.team)}</span></div><div class="row"><button class="btn pri sm" data-act="msai" data-k="${p.key}">Saisir le résultat</button><button class="btn sm gh" data-act="mcnt" data-k="${p.key}">Compter les points</button></div></div>`;
+ const card=p=>`<div class="card"><span class="tag">${esc(p.lab)}</span>${p.leg!=null&&ctrB(t,p.leg)?` <span class="tag or">Contrat : ${esc(ctrB(t,p.leg)[0].n)}</span>`:""}<div class="mrow"><span class="who">${sideName(t,p.a,p.team)}</span><span class="vs">contre</span><span class="who" style="text-align:right">${sideName(t,p.b,p.team)}</span></div><div class="row"><button class="btn pri sm" data-act="msai" data-k="${p.key}">Saisir le résultat</button><button class="btn sm gh" data-act="mcnt" data-k="${p.key}">Compter les points</button></div></div>`;
  const fin=t.fmt==="atp"||t.fmt==="poules"&&t.P.ko?champ(t):"";
  return top+fin+`<div class="box"><h2>Matchs à jouer</h2>${P.length?`<div class="cards">${P.map(card).join("")}</div>`:`<p class="mut">Aucun match en attente.</p>`}</div>
- <div class="box"><h2>Résultats</h2>${done.length?`<div class="scroll"><table class="t"><tbody>${done.map(x=>`<tr><td><span class="tag">${esc(x.lab)}</span></td><td><b>${sideName(t,x.w,false)}</b> bat ${sideName(t,x.w===x.a?x.b:x.a,false)}</td><td class="n">${x.sa!=null?`${x.w===x.a?x.sa:x.sb}–${x.w===x.a?x.sb:x.sa}`:""}${x.tab?tabTxt({tab:x.w===x.a?x.tab:{a:x.tab.b,b:x.tab.a}},t):""}</td><td class="n"><button class="btn sm gh" data-act="mundo" data-k="${x.key}" aria-label="Annuler ce résultat">×</button></td></tr>`).join("")}</tbody></table></div>`:t.fmt==="ronde"?rRencList(t):`<p class="mut">Aucun résultat.</p>`}${t.fmt==="ronde"&&done.length?"":""}</div>`}
+ <div class="box"><h2>Résultats</h2>${done.length?`<div class="scroll"><table class="t"><tbody>${done.map(x=>`<tr><td><span class="tag">${esc(x.lab)}</span></td><td><b>${sideName(t,x.w,false)}</b> bat ${sideName(t,x.w===x.a?x.b:x.a,false)}</td><td class="n">${x.sa!=null?`${x.w===x.a?x.sa:x.sb}–${x.w===x.a?x.sb:x.sa}`:""}${x.tab?tabTxt({tab:x.w===x.a?x.tab:{a:x.tab.b,b:x.tab.a}},t):""}</td><td class="n"><button class="btn sm gh" data-act="mundo" data-k="${x.key}" aria-label="Annuler ce résultat">×</button></td></tr>`).join("")}</tbody></table></div>`:isK(t)?kRencList(t):t.fmt==="ronde"?rRencList(t):`<p class="mut">Aucun résultat.</p>`}${t.fmt==="ronde"&&done.length?"":""}</div>`}
 function rRencList(t){const D=t.R.renc.filter(r=>r.w);if(!D.length)return `<p class="mut">Aucune rencontre jouée.</p>`;
  return `<table class="t"><tbody>${D.map(r=>{const L=r.legs[r.legs.length-1];return `<tr><td><b>${esc(rTeam(t,r.w).name)}</b> bat ${esc(rTeam(t,r.w===r.a?r.b:r.a).name)}</td><td class="n">${L?`${r.w===r.a?L.ea:L.eb}–${r.w===r.a?L.eb:L.ea}`:""}</td><td class="n"><button class="btn sm gh" data-act="mundo" data-k="r${r.id}" aria-label="Annuler">×</button></td></tr>`}).join("")}</tbody></table>`}
 function champ(t){const bk=t.fmt==="atp"?t.A.main:t.P.ko,V=t.fmt==="atp"?atpViews(t).MV:bkView(t.P.ko);const P=bkPlaces(bk,V);const w=P.find(x=>x.o===1);if(!w)return "";
  return `<div class="box" style="margin-bottom:14px;border-color:var(--go)"><h2 style="margin:0">Vainqueur : ${nm(t,w.id)}</h2><p class="mut" style="margin:6px 0 0">${P.filter(x=>x.o<=4).map(x=>esc(x.lab)+" : "+nm(t,x.id)).join(" · ")}${(()=>{const cb=t.fmt==="atp"?t.A.cons:t.P.cons;const cw=cb&&bkView(cb).out[0];return cw?" · Vainqueur de la consolante : "+nm(t,cw):""})()}</p></div>`}
 const findP=(t,k)=>pending(t).find(p=>p.key===k);
-ACT.msai=el=>{const t=cur(),p=findP(t,el.dataset.k);if(!p)return;openSaisie({key:p.key,a:p.a,b:p.b,lab:p.lab,team:!!p.team})};
-ACT.mcnt=el=>{const t=cur(),p=findP(t,el.dataset.k);if(!p)return;openSaisie({key:p.key,a:p.a,b:p.b,lab:p.lab,team:!!p.team});ACT.sxcount()};
+ACT.msai=el=>{const t=cur(),p=findP(t,el.dataset.k);if(!p)return;openSaisie({key:p.key,a:p.a,b:p.b,lab:p.lab,team:!!p.team,leg:p.leg})};
+ACT.mcnt=el=>{const t=cur(),p=findP(t,el.dataset.k);if(!p)return;openSaisie({key:p.key,a:p.a,b:p.b,lab:p.lab,team:!!p.team,leg:p.leg});ACT.sxcount()};
 ACT.mundo=el=>{const t=cur();if(!confirm("Annuler ce résultat ? Les matchs suivants qui en dépendent seront aussi effacés."))return;undoRes(t,el.dataset.k);save();pushLive();rerender()};ACT.pko=()=>{const t=cur();if(!pAllDone(t)&&!confirm("Toutes les poules ne sont pas terminées. Créer quand même le tableau final ?"))return;pKo(t);save();pushLive();rerender()};
 ACT.pkodel=()=>{const t=cur();if((t.P.ko&&Object.keys(t.P.ko.res).length||t.P.cons&&Object.keys(t.P.cons.res).length)&&!confirm("Supprimer le tableau final, la consolante et leurs résultats ?"))return;t.P.ko=null;t.P.cons=null;save();pushLive();rerender()};
 ACT.acrea=()=>{const t=cur();if(!atpConsReady(t)&&!confirm("Les qualifications ou le premier tour du tableau ne sont pas terminés : les joueurs battus ensuite à leur premier match ne seront pas dans la consolante. La créer quand même ?"))return;if(atpCons(t)){save();pushLive();rerender();toast("Consolante créée.")}};
@@ -1132,20 +1271,21 @@ let SEL=null;
 R.classement=()=>{const t=needTour(),el=$("#v-classement");if(!t){el.innerHTML=emptyBox();return}
  const G=podium(t),aff=document.body.classList.contains("aff");
  const bar=`<div class="affbar"><h2>${esc(FMT[t.fmt].c)} · ${esc(actName(t))}${t.fmt==="echelle"?` · tour ${t.L.tour}`:""}</h2>${EC?`<div class="row"><span class="sm mut" id="ecmaj"></span><button class="btn" data-act="fs">Plein écran</button></div>`:`<div class="row">${t.fmt==="echelle"&&!t.next?`<button class="btn pri" data-act="defi">Saisir un défi</button>`:""}<button class="btn" data-act="aff">Quitter l'affichage</button></div>`}</div>`;
- const tools=`<div class="noaff" style="margin-bottom:12px"><div class="row"><button class="btn pri" data-act="ecran">Projeter sur un 2e écran</button><button class="btn" data-act="aff">Écran d'affichage</button><button class="btn${t.pod?" pri":""}" data-act="pod"${G?"":` disabled title="${t.fmt==="ronde"?"Le podium s'affiche quand toutes les rencontres sont jouées.":(t.fmt==="atp"&&t.A.third)||(t.fmt==="poules"&&t.P.third)?"Le podium s'affiche quand la finale et le match pour la 3e place sont joués.":"Le podium s'affiche quand la finale est jouée."}"`}>${t.pod?"Masquer le podium":"🏆 Podium"}</button>${t.live?`<button class="btn" data-act="qrvoir">Classement sur un autre écran</button>`:""}<button class="btn gh" data-act="go" data-k="fiches">Imprimer</button></div>
+ const tools=`<div class="noaff" style="margin-bottom:12px"><div class="row"><button class="btn pri" data-act="ecran">Projeter sur un 2e écran</button><button class="btn" data-act="aff">Écran d'affichage</button><button class="btn${t.pod?" pri":""}" data-act="pod"${G?"":` disabled title="${isR(t)?"Le podium s'affiche quand toutes les rencontres sont jouées.":(t.fmt==="atp"&&t.A.third)||(t.fmt==="poules"&&t.P.third)?"Le podium s'affiche quand la finale et le match pour la 3e place sont joués.":"Le podium s'affiche quand la finale est jouée."}"`}>${t.pod?"Masquer le podium":"🏆 Podium"}</button>${t.live?`<button class="btn" data-act="qrvoir">Classement sur un autre écran</button>`:""}<button class="btn gh" data-act="go" data-k="fiches">Imprimer</button></div>
  <details class="sm" style="margin-top:10px"><summary><b>Projeter le classement tout en saisissant</b></summary><ol style="margin:8px 0 0;padding-left:20px"><li>Branchez le vidéoprojecteur en mode étendu : touche Windows + P, puis « Étendre » ; sur Mac, Réglages Système › Moniteurs, sans recopie.</li><li>« Projeter sur un 2e écran » ouvre le classement dans une nouvelle fenêtre : faites-la glisser sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».</li><li>Continuez à saisir les défis sur votre écran : le classement projeté se met à jour seul après chaque résultat, sur une seule page.</li></ol><p style="margin:8px 0 0">Avec un seul écran (vidéoprojecteur en recopie), utilisez « Écran d'affichage » : le bouton « Saisir un défi » y reste disponible.</p></details></div>`;
  if(t.pod&&G&&aff){el.innerHTML=bar+`<div class="box podbox"><h2>Podium${t.fmt==="echelle"?" · classement actuel":""}</h2>${podHTML(t,G,true)}</div>`;return}
  const podBox=G&&(t.pod||t.fmt!=="echelle")?`<div class="box podbox"><h2>Podium${t.fmt==="echelle"?" · classement actuel":""}</h2>${podHTML(t,G,false)}</div>`:"";
- el.innerHTML=bar+tools+podBox+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t));if(document.body.classList.contains("aff"))requestAnimationFrame(fitAff)};
+ el.innerHTML=bar+tools+podBox+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde,clubs:cClubs}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t));if(document.body.classList.contains("aff"))requestAnimationFrame(fitAff)};
 /* podium : les trois premières places (ex æquo possibles) */
 function podium(t){let G=[];
  if(t.fmt==="echelle"){const RK=lRank(t),by={};RK.ord.filter(id=>id!==PROF).forEach(id=>{(by[RK.R[id]]=by[RK.R[id]]||[]).push(id)});G=Object.keys(by).map(Number).sort((a,b)=>a-b).map(r=>({r,ids:by[r]}))}
  else if(t.fmt==="atp"||t.fmt==="poules"){const bk=t.fmt==="atp"?t.A.main:t.P.ko;if(!bk)return null;const V=t.fmt==="atp"?atpViews(t).MV:bkView(bk),P=bkPlaces(bk,V),w=P.find(x=>x.o===1),f=P.find(x=>x.o===2);if(!w)return null;
   G=[{r:1,ids:[w.id]},{r:2,ids:[f.id]}];const th=bkThird(bk,V);
   if(th){if(!th.res)return null;G.push({r:3,ids:[th.w]})}else{const sf=P.filter(x=>x.lab==="Demi-finale").map(x=>x.id);if(sf.length)G.push({r:3,ids:sf})}}
+ else if(isK(t)){const P=kPodium(t);if(!P)return null;G=P}
  else if(t.fmt==="ronde"){if(!t.R.renc.length||t.R.renc.some(r=>!r.w))return null;G=rStand(t).slice(0,3).map((x,i)=>({r:i+1,ids:[x.id]}))}
  G=G.filter(g=>g.ids.length&&g.r<=3).slice(0,3);return G.length?G:null}
-function podHTML(t,G,big){const lab=r=>r===1?"1er":r+"e",mem=id=>{const e=entOf(t,id),m=e&&(e.mem||e.ids);return m&&m.length?`<small>${m.map(x=>esc(who(t,x))).join(", ")}</small>`:""};
+function podHTML(t,G,big){const lab=r=>r===1?"1er":r+"e",mem=id=>{const e=entOf(t,id),m=e&&(e.mem||e.ids||(e.teams&&e.teams.flatMap(x=>(rTeam(t,x)||{ids:[]}).ids)));return m&&m.length?`<small>${m.map(x=>esc(who(t,x))).join(", ")}</small>`:""};
  const cell=g=>{const i=G.indexOf(g),more=g.ids.length>4?g.ids.length-3:0,ids=more?g.ids.slice(0,3):g.ids;return `<div class="pd p${i+1} r${g.r}"><div class="pn">${ids.map(id=>`<div class="pnm">${nm(t,id)}${mem(id)}</div>`).join("")}${more?`<div class="pnm"><small>et ${more} autres</small></div>`:""}</div><div class="pb"><span>${lab(g.r)}</span>${g.ids.length>1?`<small>ex æquo</small>`:""}</div></div>`};
  const ord=G.length===1?[G[0]]:G.length===2?[G[1],G[0]]:[G[1],G[0],G[2]];
  return `<div class="podium${big?" big":""}">${ord.map(cell).join("")}</div>`}
@@ -1156,11 +1296,11 @@ function fitAff(){const g=$("#v-classement .affg");if(!g)return;const avail=inne
  for(let i=0;i<12&&fs>11&&(document.scrollingElement.scrollHeight>innerHeight+1||g.scrollWidth>g.clientWidth+1);i++){fs=Math.max(11,fs*.97);g.style.fontSize=fs+"px"}}
 addEventListener("resize",()=>{if(document.body.classList.contains("aff")&&(EC||S.view==="classement"))fitAff()});
 function cHist(t){const h=(t.hist||[]).slice(-1)[0];if(!h)return "";
- if(h.teams)return `<div class="box" style="margin-top:16px"><h2>Classement de la séance ${h.n} (${frD(h.date)})</h2><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Victoires</th><th class="n">Diff.</th></tr></thead><tbody>${h.teams.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td>${esc(x.name)}</td><td class="n">${x.v}</td><td class="n">${sgn(x.diff)}</td></tr>`).join("")}</tbody></table></div>`;
+ if(h.teams)return (h.clubs?`<div class="box" style="margin-top:16px"><h2>Clubs · séance ${h.n} (${frD(h.date)})</h2><table class="t"><thead><tr><th>Rang</th><th>Club</th><th class="n">Pts</th><th class="n">V</th><th class="n">N</th><th class="n">D</th></tr></thead><tbody>${h.clubs.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td>${knm(t,x.id)}</td><td class="n"><b>${x.pts}</b></td><td class="n">${x.v}</td><td class="n">${x.n}</td><td class="n">${x.d}</td></tr>`).join("")}</tbody></table></div>`:"")+`<div class="box" style="margin-top:16px"><h2>Classement de la séance ${h.n} (${frD(h.date)})</h2><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Victoires</th><th class="n">Diff.</th></tr></thead><tbody>${h.teams.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td>${esc(x.name)}</td><td class="n">${x.v}</td><td class="n">${sgn(x.diff)}</td></tr>`).join("")}</tbody></table></div>`;
  return `<div class="box" style="margin-top:16px"><h2>Classement de la séance ${h.n} (${frD(h.date)})</h2><p class="sm mut" style="margin-top:0">Il sert d'ordre de départ à la séance ${h.n+1} : têtes de série du tableau ou répartition dans les poules.</p><div class="cards" style="--w:230px">${h.order.map((id,i)=>`<div class="card" style="flex-direction:row;align-items:center;gap:10px"><span class="rk${i<3?" top":""}">${i+1}</span><span>${nm(t,id)}${rkTag(t,id)}</span></div>`).join("")}</div></div>`}
 ACT.sesclose=()=>{const t=cur();const open=pending(t).length;if(!confirm(`Clore la séance ${t.ses||1} ?${open?` Il reste ${pl(open,"match")} à jouer : ${open>1?"ils ne seront pas joués":"il ne sera pas joué"}.`:""}\n\nSon classement final deviendra l'ordre de départ de la séance suivante. Pensez ensuite à télécharger une sauvegarde.`))return;sesClose(t);save();pushLive();rerender();toast("Séance close. Préparez la suivante quand vous voulez.",4000)};
 ACT.sesabs=el=>{const t=cur(),id=el.dataset.k;if(!t.ids.includes(id)){t.ids.push(id);if(!t.seed.includes(id))t.seed.push(id);delete t.L.abs[id]}else if(t.L.abs[id])delete t.L.abs[id];else t.L.abs[id]=true;save();R.matchs()};
-ACT.sesstart=()=>{const t=cur();const n=pres(t).filter(x=>x!==PROF).length;if(t.fmt!=="ronde"&&n<(t.fmt==="atp"?3:2)){toast("Pas assez de participants présents.");return}sesStart(t);save();pushLive();rerender();toast("Séance "+t.ses+" lancée.")};
+ACT.sesstart=()=>{const t=cur();const n=pres(t).filter(x=>x!==PROF).length;if(!isR(t)&&n<(t.fmt==="atp"?3:2)){toast("Pas assez de participants présents.");return}sesStart(t);save();pushLive();rerender();toast("Séance "+t.ses+" lancée.")};
 function cEchelle(t){const RK=lRank(t),st=lSesStart(t),wl={};t.ids.forEach(id=>wl[id]=[0,0,0]);t.L.ms.forEach(m=>{if(!m.w){[m.a,m.b].forEach(x=>{if(wl[x])wl[x][3]=(wl[x][3]||0)+1})}else{const l=m.w===m.a?m.b:m.a;wl[m.w][0]++;wl[l][1]++}if(m.ref&&wl[m.ref])wl[m.ref][2]++});
  const ch=SEL?chList(t,SEL,RK):[];
  const rowA=RK.ord.map(id=>{const ev=st&&st[id]?st[id][1]-RK.R[id]:0,n=t.L.abs[id]?0:chList(t,id,RK).length;
@@ -1194,26 +1334,30 @@ function cRonde(t){const st=rStand(t);
  return `<div class="box"><h2>Classement des équipes</h2><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Rencontres</th><th class="n">Victoires</th><th class="n">Diff.</th></tr></thead><tbody>${st.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td><b>${rnm(t,x.id)}</b></td><td class="n">${x.mj}</td><td class="n"><b>${x.v}</b></td><td class="n">${sgn(x.pf-x.pc)}</td></tr>`).join("")}</tbody></table></div>
  <div class="box noaff"><h2>Équipes</h2>${colBar()}<div class="cards" style="margin-top:12px">${t.R.teams.map(T=>`<div class="card"><div class="row" style="flex-wrap:nowrap;gap:8px">${tdot(t,T.id)}<input class="inp" data-in="rtn" data-x="${T.id}" value="${esc(T.name)}" aria-label="Nom de l'équipe" style="flex:1;min-width:0"></div>${colPick(T.id,T.col)}<p style="margin:0">${T.ids.map(id=>nm(t,id)).join(", ")}</p></div>`).join("")}</div></div>
  <div class="box"><h2>Rencontres</h2><table class="t"><tbody>${t.R.renc.map(r=>{const L=r.legs[r.legs.length-1];return `<tr><td>${rnm(t,r.a)} – ${rnm(t,r.b)}</td><td class="n">${r.w&&L?`${L.ea}–${L.eb}`:`<button class="btn sm pri" data-act="msai" data-k="r${r.id}">Saisir</button>`}</td></tr>`}).join("")}</tbody></table></div>`}
-IN.rtn=el=>{const T=rTeam(cur(),el.dataset.x);T.name=el.value;save()};
+IN.rtn=el=>{const t=cur(),T=rTeam(t,el.dataset.x);T.name=el.value;T.custom=!!el.value.trim();if(!T.custom&&isK(t))kNames(t);save()};
 /* ================= onglet Fiches ================= */
 R.fiches=()=>{const t=cur(),el=$("#v-fiches");const L=t&&t.launched;const F=[
  ["fmatch","Feuilles de match","Pour l'arbitre : cases de score, actions bonifiées, arbitre et signature. "+(L&&pending(t).length?"Préremplies avec les matchs à jouer.":"Quatre feuilles par page.")],
  ...(t&&t.fmt==="echelle"?[["fdefi","Fiche des défis","Une ligne par défi : qui défie qui, arbitre, score, gagnant, thème du match avec le professeur. À remplir au bord du terrain, puis à saisir."],["fclass","Classement et défis possibles","Le classement du moment, avec pour chaque joueur la liste de ceux qu'il peut défier."],["fbar","Barème des points","Le barème en grand, à afficher au mur, avec les règles des défis et les thèmes du professeur."]]:[]),
- ...(L&&t.fmt!=="echelle"?[["ftab",t.fmt==="poules"?"Poules et tableau final":t.fmt==="ronde"?"Équipes et rencontres":"Tableau du tournoi","L'état du tournoi, à afficher ou à remplir à la main."]]:[]),
- ...(t&&t.fmt==="ronde"?[["fronde","Feuilles de rencontre (ronde italienne)","Une feuille par rencontre : ordre des matchs, paliers, joueurs et score cumulé."]]:[]),
+ ...(L&&t.fmt!=="echelle"?[["ftab",t.fmt==="poules"?"Poules et tableau final":isK(t)?"Clubs, équipes et rencontres":t.fmt==="ronde"?"Équipes et rencontres":"Tableau du tournoi","L'état du tournoi, à afficher ou à remplir à la main."]]:[]),
+ ...(t&&isR(t)?[["fronde",isK(t)?"Feuilles de rencontre (clubs)":"Feuilles de rencontre (ronde italienne)",isK(t)?"Une feuille par rencontre d'équipes : ordre des matchs, contrats, joueurs et scores.":"Une feuille par rencontre : ordre des matchs, paliers, joueurs et score cumulé."]]:[]),
  ["fsyn","Synthèse du tournoi","Bilan par élève : matchs, victoires, points, actions bonifiées, arbitrages."]];
  el.innerHTML=`<div class="box"><h2>Fiches à imprimer</h2>${t?"":`<p class="note">Préparez d'abord un tournoi dans l'onglet « Tournoi » : les fiches reprennent son format, ses bonus et ses participants.</p>`}<div class="opts">${F.map(([k,b,s])=>`<button class="opt" data-act="fiche" data-k="${k}"${t?"":" disabled"}><b>${b}</b><span>${s}</span></button>`).join("")}</div></div>`};
-ACT.fiche=el=>{const t=cur();if(!t)return;const k=el.dataset.k;const html=({fmatch:fMatch,fdefi:fDefi,fclass:fClass,fbar:fBar,ftab:fTab,fronde:fRonde,fsyn:fSyn})[k](t);
+ACT.fiche=el=>{const t=cur();if(!t)return;const k=el.dataset.k;const html=({fmatch:fMatch,fdefi:fDefi,fclass:fClass,fbar:fBar,ftab:fTab,fronde:x=>isK(x)?fClubs(x):fRonde(x),fsyn:fSyn})[k](t);
  ovOpen(`<h2>Aperçu</h2><p class="row"><button class="btn pri" data-act="print">Imprimer</button><span class="sm mut">Format A4. Choisissez « Enregistrer en PDF » dans la fenêtre d'impression pour garder un fichier.</span></p><div id="fpv">${html}</div>`)};
 ACT.print=()=>{document.body.classList.add("pfiche");addEventListener("afterprint",()=>document.body.classList.remove("pfiche"),{once:true});setTimeout(()=>window.print(),50)};
 const fHead=(t,titre)=>`<h1>${titre}</h1><p class="sub">${esc(cls().name)} · ${esc(actName(t))} · ${esc(FMT[t.fmt].c)} · ${esc(mfName(t))}</p>`;
-function oneSheet(t,a,b,lab){const m=t.mf,N=m.type==="pts"?(m.tie==="ecart"?(m.cap||m.pts+6):m.pts):m.type==="ms"?m.ms:21,cols=Math.min(N,25),B=bonusOn(t);
+function oneSheet(t,a,b,lab,o){o=o||{};const m=o.mf||t.mf,N=m.type==="pts"?(m.tie==="ecart"?(m.cap||m.pts+6):m.pts):m.type==="ms"?m.ms:21,cols=Math.min(N,25),B=o.bonus||bonusOn(t),co=isCo(t),tps=m.type==="temps";
+ /* en sport collectif, les participants sont des équipes ; au temps, le score n'a pas de limite : une zone pour les barres */
+ const PA=co?"Équipe A":"Joueur A",PB=co?"Équipe B":"Joueur B",A=a||PA+" : ………………",Bn=b||PB+" : ………………";
  const boxes=n=>Array.from({length:n},(_,i)=>`<td>${i+1}</td>`).join("");
- return `<div style="break-inside:avoid"><table><tr><th style="width:28%">${esc(lab||"Match")}</th><th>Terrain : ……</th><th>Arbitre : ………………………</th><th>${m.type==="temps"?"Durée : "+m.min+" min":m.type==="pts"?"En "+m.pts+" points":"Mort subite · "+m.ms+" points"}</th></tr></table>
- <table class="bx"><tr><td><b>${a||"Joueur A : ………………"}</b></td>${boxes(cols)}</tr><tr><td><b>${b||"Joueur B : ………………"}</b></td>${boxes(cols)}</tr></table>
- ${B.length||m.type==="ms"?`<table><tr><th style="width:40%">Action bonifiée</th><th style="width:30%">${a||"Joueur A"} (une barre par action)</th><th style="width:30%">${b||"Joueur B"}</th></tr>${B.map(x=>`<tr><td>${esc(x.n)} (vaut ${x.v})</td><td></td><td></td></tr>`).join("")}${m.type==="ms"?`<tr><td>Mort subite : ${esc(m.msc)}</td><td></td><td></td></tr>`:""}</table>`:""}
- <table><tr><td>Score final : ……… – ………</td><td>Gagnant : ………………………</td><td>Signature de l'arbitre :</td></tr></table><p style="margin:2px 0;font-size:11px;color:#555">Rayez une case à chaque point marqué ; une action bonifiée raye autant de cases qu'elle vaut de points.</p></div><hr class="cut">`}
-function fMatch(t){if(t.fmt==="ronde")return fRonde(t);const P=t.launched?pending(t).filter(p=>!p.team):[];let h=fHead(t,"Feuilles de match");
+ const score=tps?`<table class="bx"><tr><td style="width:28%"><b>${A}</b></td><td style="height:44px"></td></tr><tr><td><b>${Bn}</b></td><td style="height:44px"></td></tr></table>`:`<table class="bx"><tr><td><b>${A}</b></td>${boxes(cols)}</tr><tr><td><b>${Bn}</b></td>${boxes(cols)}</tr></table>`;
+ const tie=tps&&co&&(m.coTie||"nul")!=="nul"?`<table><tr><td>À égalité : ${m.coTie==="or"?esc(tbv(t).g)+" ("+(m.orMin||3)+" min), puis ":""}${esc(tbv(t).shl)}${tbv(t).lf?" (un tireur par équipe à chaque tour)":""}. Réussis : ${a||PA} ……… – ……… ${b||PB}</td></tr></table>`:"";
+ return `<div style="break-inside:avoid"><table><tr><th style="width:28%">${esc(lab||"Match")}</th><th>Terrain : ……</th><th>Arbitre : ………………………</th><th>${tps?"Durée : "+m.min+" min":m.type==="pts"?"En "+m.pts+" points":"Mort subite · "+m.ms+" points"}</th></tr></table>
+ ${score}
+ ${B.length||m.type==="ms"?`<table><tr><th style="width:40%">${o.ctr?"Contrat":"Action bonifiée"}</th><th style="width:30%">${a||PA} (une barre par action)</th><th style="width:30%">${b||PB}</th></tr>${B.map(x=>`<tr><td>${esc(x.n)} (vaut ${x.v})</td><td></td><td></td></tr>`).join("")}${m.type==="ms"?`<tr><td>Mort subite : ${esc(m.msc)}</td><td></td><td></td></tr>`:""}</table>`:""}
+ ${tie}<table><tr><td>Score final : ……… – ………</td><td>Gagnant : ………………………</td><td>Signature de l'arbitre :</td></tr></table><p style="margin:2px 0;font-size:11px;color:#555">${tps?"Faites une barre à chaque point marqué ; une action bonifiée compte autant de barres qu'elle vaut de points.":"Rayez une case à chaque point marqué ; une action bonifiée raye autant de cases qu'elle vaut de points."}</p></div><hr class="cut">`}
+function fMatch(t){if(isK(t))return fClubs(t);if(t.fmt==="ronde")return fRonde(t);const P=t.launched?pending(t).filter(p=>!p.team):[];let h=fHead(t,"Feuilles de match");
  if(P.length)h+=P.map(p=>oneSheet(t,esc(who(t,p.a)),esc(who(t,p.b)),p.lab)).join("");else h+=Array.from({length:4},()=>oneSheet(t,"","","Match")).join("");return `<div class="fp">${h}</div>`}
 function fDefi(t){const RK=lRank(t);
  return `<div class="fp">${fHead(t,"Fiche des défis · séance "+t.L.ses)}<p style="margin:0 0 6px">On défie un joueur classé au-dessus de soi (les ${t.L.top} premiers : aussi jusqu'à ${t.L.same} place(s) en dessous) ; le défié doit accepter. Une seule rencontre par adversaire et par tour.</p>
@@ -1227,7 +1371,7 @@ function fBar(t){let from=0;
  ${t.prof.on?`<h2>Thèmes des matchs avec le professeur</h2><ol style="font-size:15px">${t.themes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>`}
 function fTab(t){let h=fHead(t,"État du tournoi");
  if(t.fmt==="atp"){const {QV,MV}=atpViews(t);if(QV)h+=`<h2>Qualifications</h2>`+brk(t,t.A.qual,QV,"q",bkRoundNames(t.A.qual));h+=`<h2>Tableau final</h2>`+brk(t,t.A.main,MV,"m",bkRoundNames(t.A.main));if(t.A.cons)h+=`<h2>Consolante</h2>`+brk(t,t.A.cons,bkView(t.A.cons),"c",bkRoundNames(t.A.cons))}
- else if(t.fmt==="poules"){h+=t.P.groups.map((g,gi)=>`<h2>Poule ${gi+1}</h2><table><tr><th></th>${g.map(id=>`<th>${nm(t,id)}</th>`).join("")}<th>V</th></tr>${g.map(a=>`<tr><th>${nm(t,a)}</th>${g.map(b=>{if(a===b)return `<td style="background:#ccc"></td>`;const m=pMatches(t,gi).find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));const r=m&&m.res;return `<td>${r&&r.sa!=null?(m.a===a?r.sa+"–"+r.sb:r.sb+"–"+r.sa):r?(r.w===a?"V":"D"):""}</td>`}).join("")}<td></td></tr>`).join("")}</table>`).join("");if(t.P.ko)h+=`<h2>Tableau final</h2>`+brk(t,t.P.ko,bkView(t.P.ko),"k",bkRoundNames(t.P.ko));if(t.P.cons)h+=`<h2>Consolante</h2>`+brk(t,t.P.cons,bkView(t.P.cons),"c",bkRoundNames(t.P.cons))} else if(t.fmt==="ronde"){h+=`<h2>Équipes</h2><table>${t.R.teams.map(T=>`<tr><th>${esc(T.name)}</th><td>${T.ids.map(id=>nm(t,id)).join(", ")}</td></tr>`).join("")}</table><h2>Rencontres</h2><table><tr><th>Rencontre</th><th>Score</th></tr>${t.R.renc.map(r=>{const L=r.legs[r.legs.length-1];return `<tr><td>${esc(rTeam(t,r.a).name)} – ${esc(rTeam(t,r.b).name)}</td><td>${r.w&&L?L.ea+"–"+L.eb:""}</td></tr>`}).join("")}</table>`}
+ else if(t.fmt==="poules"){h+=t.P.groups.map((g,gi)=>`<h2>Poule ${gi+1}</h2><table><tr><th></th>${g.map(id=>`<th>${nm(t,id)}</th>`).join("")}<th>V</th></tr>${g.map(a=>`<tr><th>${nm(t,a)}</th>${g.map(b=>{if(a===b)return `<td style="background:#ccc"></td>`;const m=pMatches(t,gi).find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));const r=m&&m.res;return `<td>${r&&r.sa!=null?(m.a===a?r.sa+"–"+r.sb:r.sb+"–"+r.sa):r?(r.w===a?"V":"D"):""}</td>`}).join("")}<td></td></tr>`).join("")}</table>`).join("");if(t.P.ko)h+=`<h2>Tableau final</h2>`+brk(t,t.P.ko,bkView(t.P.ko),"k",bkRoundNames(t.P.ko));if(t.P.cons)h+=`<h2>Consolante</h2>`+brk(t,t.P.cons,bkView(t.P.cons),"c",bkRoundNames(t.P.cons))} else if(isK(t)){h+=fTabClubs(t)} else if(t.fmt==="ronde"){h+=`<h2>Équipes</h2><table>${t.R.teams.map(T=>`<tr><th>${esc(T.name)}</th><td>${T.ids.map(id=>nm(t,id)).join(", ")}</td></tr>`).join("")}</table><h2>Rencontres</h2><table><tr><th>Rencontre</th><th>Score</th></tr>${t.R.renc.map(r=>{const L=r.legs[r.legs.length-1];return `<tr><td>${esc(rTeam(t,r.a).name)} – ${esc(rTeam(t,r.b).name)}</td><td>${r.w&&L?L.ea+"–"+L.eb:""}</td></tr>`}).join("")}</table>`}
  return `<div class="fp">${h}</div>`}
 function fRonde(t){const tg2=rTargets(t);return `<div class="fp">${t.R.renc.map((r,i)=>`<div style="break-inside:avoid">${i===0?fHead(t,"Feuilles de rencontre · ronde italienne"):""}<h2>${esc(rTeam(t,r.a).name)} contre ${esc(rTeam(t,r.b).name)}</h2>
  <table><thead><tr><th>Match</th><th>Palier</th><th>${esc(rTeam(t,r.a).name)} : joueur(s)</th><th>${esc(rTeam(t,r.b).name)} : joueur(s)</th><th>Score cumulé</th></tr></thead><tbody>${t.R.legs.map((k,j)=>`<tr style="height:30px"><td>${rLegName(t,j)}</td><td>${tg2[j]}</td><td></td><td></td><td>…… – ……</td></tr>`).join("")}</tbody></table>
@@ -1235,7 +1379,7 @@ function fRonde(t){const tg2=rTargets(t);return `<div class="fp">${t.R.renc.map(
 function fSyn(t){const rows=synRows(t);return `<div class="fp">${fHead(t,"Synthèse du tournoi")}<table><thead><tr>${rows.head.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.body.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
 
 /* ================= onglet Suivi et synthèse ================= */
-function stats(t){const T={};const ids=t.fmt==="ronde"?t.R.teams.flatMap(x=>x.ids):t.ids;ids.forEach(id=>T[id]={id,mj:0,v:0,n:0,d:0,pf:0,pc:0,bon:0,arb:0,exp:0,th:0});
+function stats(t){const T={};const ids=isR(t)?t.R.teams.flatMap(x=>x.ids):t.ids;ids.forEach(id=>T[id]={id,mj:0,v:0,n:0,d:0,pf:0,pc:0,bon:0,arb:0,exp:0,th:0});
  for(const x of played(t).concat(...(t.hist||[]).map(h=>h.pl||[]))){
   if(x.team){const A=Array.isArray(x.a)?x.a:[],B=Array.isArray(x.b)?x.b:[];A.forEach(id=>{const s=T[id];if(!s)return;s.mj++;s.pf+=x.sa;s.pc+=x.sb;if(x.w==="a")s.v++;else s.d++});B.forEach(id=>{const s=T[id];if(!s)return;s.mj++;s.pf+=x.sb;s.pc+=x.sa;if(x.w==="b")s.v++;else s.d++});continue}
   for(const [id,f,c,side] of [[x.a,x.sa,x.sb,"a"],[x.b,x.sb,x.sa,"b"]]){const s=T[id];if(!s)continue;s.mj++;if(x.w===id)s.v++;else if(x.w==null)s.n++;else s.d++;if(f!=null){s.pf+=f;s.pc+=c}if(x.bk&&x.bk[side])s.bon+=Object.values(x.bk[side]).reduce((a,b)=>a+b,0);if(x.m){if(x.m.up&&x.w===id)s.exp++;if(x.m.prof)s.th++}}
@@ -1246,7 +1390,7 @@ function synRows(t){const T=stats(t),ech=t.fmt==="echelle";let RK=null,place={};
  if(t.fmt==="atp"){const {MV}=atpViews(t);bkPlaces(t.A.main,MV).forEach(x=>place[x.id]=x.lab)}
  if(t.fmt==="poules"&&t.P.ko)bkPlaces(t.P.ko,bkView(t.P.ko)).forEach(x=>place[x.id]=x.lab);
  {const cb=t.fmt==="atp"?t.A.cons:t.fmt==="poules"?t.P.cons:null;if(cb)bkPlaces(cb,bkView(cb)).forEach(x=>{const l=x.o===1?"vainqueur de la consolante":x.o===2?"finaliste de la consolante":"consolante";place[x.id]=(place[x.id]?place[x.id]+" · ":"")+l})}
- if(t.fmt==="ronde")rStand(t).forEach((x,i)=>rTeam(t,x.id).ids.forEach(id=>place[id]=esc(rTeam(t,x.id).name)+" ("+(i+1)+"e)"));
+ if(isR(t))rStand(t).forEach((x,i)=>rTeam(t,x.id).ids.forEach(id=>place[id]=esc(rTeam(t,x.id).name)+" ("+(i+1)+"e)"));
  const ord=ech?RK.ord:Object.keys(T);
  const head=[isCo(t)?"Équipe":"Joueur",...(ech?["Rang","Points"]:["Résultat"]),"Matchs","V",...(isCo(t)?["N"]:[]),"D","Points marqués","Points encaissés","Actions bonifiées","Arbitrages",...(ech?["Exploits","Matchs à thème"]:[])];
  const body=ord.filter(id=>T[id]).map(id=>{const s=T[id];return [who(t,id),...(ech?[RK.R[id],RK.P[id]]:[place[id]||""]),s.mj,s.v,...(isCo(t)?[s.n]:[]),s.d,s.pf,s.pc,s.bon,s.arb,...(ech?[s.exp,s.th]:[])]});
@@ -1294,13 +1438,18 @@ R.principe=()=>{$("#v-principe").innerHTML=`<div class="box" style="margin-botto
 <h3>Tableau ATP avec qualifications</h3><p>Comme sur le circuit : les mieux classés entrent directement dans le tableau final (4 à 64 places) ; les autres disputent les qualifications pour les dernières places. Les têtes de série sont placées pour que le 1er et le 2e ne puissent se rencontrer qu'en finale. L'ordre de départ peut reprendre le classement de l'échelle. Une consolante, en option, accueille tous les joueurs battus dès leur premier match.</p>
 <h3>Poules puis tableau final</h3><p>Le tournoi classique : chacun rencontre tous les joueurs de sa poule, puis les premiers de chaque poule disputent un tableau à élimination directe. En option, les non-qualifiés disputent une consolante au même moment : personne ne reste sans jouer.</p></div></div>
 <div class="box"><h2>Sports collectifs, événements et classements</h2>
-<p><b>Sports collectifs</b> (basket-ball, football, handball, volley-ball, rugby ou un autre) : les participants sont des équipes, formées avec la classe (hétérogènes, par niveau ou au hasard) ou simplement numérotées. Les quatre formes restent possibles sauf la ronde italienne, qui est un relais propre aux sports de raquette. Les matchs se jouent le plus souvent en temps limité ; le match nul est possible dans l'échelle (aucun point échangé) et en poule (points de victoire, de nul et de défaite réglables), jamais dans un tableau, où l'on joue un but ou un point en or. Les actions bonifiées s'adaptent : panier à 3 points, but après au moins trois passes, essai après une passe de chaque joueur…</p>
+<p><b>Sports collectifs</b> (basket-ball, football, handball, volley-ball, rugby ou un autre) : les participants sont des équipes, formées avec la classe (hétérogènes, par niveau ou au hasard) ou simplement numérotées. Toutes les formes restent possibles sauf la ronde italienne et les rencontres de clubs, propres aux sports de raquette. Les matchs se jouent le plus souvent en temps limité ; le match nul est possible dans l'échelle (aucun point échangé) et en poule (points de victoire, de nul et de défaite réglables), jamais dans un tableau, où l'on joue un but ou un point en or. Les actions bonifiées s'adaptent : panier à 3 points, but après au moins trois passes, essai après une passe de chaque joueur…</p>
 <p><b>Événement sans les noms</b> : choisissez seulement le nombre de participants ou d'équipes. Les noms s'ajoutent plus tard, même pendant le tournoi.</p>
 <p><b>Classements</b> : un classement fédéral (tennis FFT, badminton FFBaD, tennis de table en points) ou libre (un rang ou des points) peut être saisi pour chaque participant. Il place les têtes de série et s'affiche à côté des noms dans les tableaux.</p></div>
 <div class="box"><h2>La ronde italienne</h2>
 <p>Rencontre par équipes, en relais : les matchs (simple, simple, double…) s'enchaînent sans échauffement, et chaque match reprend le score exact où le précédent s'est arrêté. Un match se termine dès qu'une équipe atteint le palier suivant ; l'équipe qui atteint la première le dernier palier gagne la rencontre.</p>
 <p>Exemple avec trois matchs et des paliers de 7 : le premier simple se joue jusqu'à 7 (7–4), le second simple repart de 7–4 jusqu'à 14 (11–14), le double repart de 11–14 et la rencontre se gagne à 21. Chacun joue pour son équipe : un joueur en difficulté est porté par les autres, et chaque point compte jusqu'au bout.</p>
 <p>C'est le format des rencontres par équipes de l'UGSEL et de nombreuses compétitions UNSS de badminton (par exemple cinq matchs en relais jusqu'à 75 points, ou trois matchs jusqu'à 31 dans certains championnats duos). L'application laisse choisir le nombre de matchs, simple ou double, et le palier.</p></div>
+<div class="box"><h2>Les rencontres de clubs</h2>
+<p>Les équipes sont regroupées en clubs de 2 à 5 équipes (par exemple deux clubs de trois équipes de deux joueurs). Quand deux clubs se rencontrent, leurs équipes s'affrontent deux à deux : l'équipe 1 contre l'équipe 1, la 2 contre la 2… ou toutes les équipes des deux clubs. Avec plus de deux clubs, chaque club rencontre tous les autres.</p>
+<p>Chaque rencontre d'équipes enchaîne des simples puis des doubles, dans l'ordre choisi, selon trois modes : <b>match au temps</b> (durée choisie, point en or à égalité), <b>match en points</b> (7, 11…), ou <b>cumul des points</b> (relais 7, 14, 21… comme la ronde italienne). En temps ou en points, l'équipe qui gagne le plus de matchs gagne la rencontre, puis celle qui a marqué le plus de points.</p>
+<p><b>Contrats</b> : chaque match peut avoir un contrat à respecter, choisi parmi les actions bonifiées : par exemple, en simple, un point marqué en zone arrière (ZAR) vaut 2 ; en double, un point marqué en zone avant (ZAV) vaut 2. Sur la tablette et dans le comptage point par point, le bouton du contrat change avec le match.</p>
+<p><b>Classement des clubs</b> : rencontre de clubs gagnée 3 points, nulle 2, perdue 1 ; puis rencontres d'équipes gagnées, matchs gagnés et différence de points. Chaque club a sa couleur, que ses équipes reprennent (« Club rouge 1 », « Club rouge 2 »…).</p></div>
 <div class="grid2" style="margin-top:16px"><div class="box"><h2>Formats des matchs</h2><ul><li><b>En points</b> : le premier qui atteint le nombre de points gagne (3 à 21…).</li><li><b>En temps limité</b> : de 1 à 10 minutes ou plus ; le plus de points gagne, et à égalité on joue un point en or.</li><li><b>Mort subite</b> : le premier qui réussit l'action choisie (par exemple un point direct) gagne tout de suite ; sinon, le premier qui atteint le nombre de points.</li><li><b>Actions bonifiées</b> : une action choisie vaut plusieurs points dans le score du match (un smash gagnant vaut 2, par exemple).</li></ul></div>
 <div class="box"><h2>En classe</h2><ul><li><b>Sur l'appareil de l'enseignant</b> : il saisit chaque résultat, ou compte les points avec les boutons.</li><li><b>Une tablette par terrain</b> : chaque terrain scanne son QR code ; l'arbitre compte les points ; le résultat revient en direct (Internet) ou par QR code.</li><li><b>Fiches papier</b> : feuilles de match et fiche des défis à imprimer, saisies ensuite.</li><li><b>Couleurs d'équipe</b> : une pastille par équipe (couleur des chasubles), devant son nom partout dans l'application et sur les fiches.</li><li><b>Podium</b> : à la fin du tournoi, les trois premières places ; « 🏆 Podium » l'affiche aussi à la place du classement sur l'écran projeté.</li><li><b>Projeter sur un 2e écran</b> : le classement s'ouvre dans une fenêtre à placer sur le vidéoprojecteur ; il tient sur une seule page et se met à jour seul pendant que l'enseignant saisit les défis sur son écran.</li><li><b>Écran d'affichage</b> et <b>autres écrans</b> : chacun découvre le nouveau classement et qui il peut défier.</li></ul></div></div>`};
 /* ================= QR codes, tablettes, affichage élèves, direct ================= */
@@ -1310,7 +1459,7 @@ const b64e=o=>{const s=unescape(encodeURIComponent(JSON.stringify(o)));return bt
 const b64d=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))))};
 const appURL=()=>location.origin+location.pathname;
 let NAMES=null;/* mode tablette ou élève : noms lus dans le QR */
-const _who=who;who=function(t,id){if(NAMES){if(id===PROF)return NAMES.prof||"Professeur";if(NAMES.n[+id]!==undefined)return NAMES.n[+id];return "?"}return _who(t,id)};
+const _who=who;who=function(t,id){if(NAMES){if(t&&t.R&&t.R.teams&&typeof id==="string"){const T=t.R.teams.find(x=>x.id===id);if(T)return (T.name||"").trim()||"?"}if(id===PROF)return NAMES.prof||"Professeur";if(NAMES.n[+id]!==undefined)return NAMES.n[+id];return "?"}return _who(t,id)};
 function rosterNames(t){const c=cls().students;return t.ids.map(id=>{if(id===PROF)return t.prof.name||"Professeur";if(!t.alias.on)return who(t,id);const i=c.findIndex(s=>s.id===id);if(i<0)return "N° "+(t.ids.indexOf(id)+1);return EPSAlias.label(i<0?0:i,who(t,id),t.alias.pn)})}
 const ix=(t,id)=>t.ids.indexOf(id);
 const idOf=(t,i)=>t.ids[i];
@@ -1319,18 +1468,19 @@ function pubState(t){const st={f:t.fmt,v:Date.now()};
  if(t.fmt==="echelle"){const P=lPts(t);st.tour=t.L.tour;st.ses=t.L.ses;st.p=t.ids.map(id=>P[id]);st.ab=t.ids.map((id,i)=>t.L.abs[id]?i:-1).filter(i=>i>=0);
   st.pl=t.L.ms.filter(m=>m.tour===t.L.tour).map(m=>[ix(t,m.a),ix(t,m.b)]);st.last=t.L.ms.slice(-8).map(m=>[ix(t,m.a),ix(t,m.b),ix(t,m.w),m.da,m.db]);return st}
  const T=(id,team)=>team?"@"+t.R.teams.findIndex(x=>x.id===id):"#"+ix(t,id);
- st.pend=pending(t).map(p=>[p.key,p.team?t.R.teams.findIndex(x=>x.id===p.a):ix(t,p.a),p.team?t.R.teams.findIndex(x=>x.id===p.b):ix(t,p.b),p.lab,p.team?1:0]);
+ st.pend=pending(t).map(p=>[p.key,p.team?t.R.teams.findIndex(x=>x.id===p.a):ix(t,p.a),p.team?t.R.teams.findIndex(x=>x.id===p.b):ix(t,p.b),isK(t)?kCode(t,p):p.lab,p.team?(p.leg!=null?2:1):0]);
  st.tb=[];
  if(t.fmt==="poules")t.P.groups.forEach((g,gi)=>st.tb.push({h:"Poule "+(gi+1),c:[isCo(t)?"Équipe":"Joueur",...(isCo(t)?["Pts"]:[]),"V","Diff."],r:pStand(t,gi).map(x=>[T(x.id),...(isCo(t)?[x.pts]:[]),x.v,sgn(x.pf-x.pc)])}));
  if(t.fmt==="atp"||t.fmt==="poules"&&t.P.ko){const bk=t.fmt==="atp"?t.A.main:t.P.ko,V=t.fmt==="atp"?atpViews(t).MV:bkView(bk);const RN=bkRoundNames(bk);
   st.tb.unshift({h:"Tableau final",c:["Tour","Match","Vainqueur"],r:V.rounds.flatMap((row,r)=>row.filter(m=>m.a&&m.b).map(m=>[RN[r],T(m.a)+" – "+T(m.b),m.w?T(m.w):"…"]))})}
  {const cb=t.fmt==="atp"?t.A.cons:t.fmt==="poules"?t.P.cons:null;if(cb){const V=bkView(cb),RN=bkRoundNames(cb);st.tb.push({h:"Consolante",c:["Tour","Match","Vainqueur"],r:V.rounds.flatMap((row,r)=>row.filter(m=>m.a&&m.b).map(m=>[RN[r],T(m.a)+" – "+T(m.b),m.w?T(m.w):"…"]))})}}
- if(t.fmt==="ronde")st.tb.push({h:"Équipes",c:["Rang","Équipe","V","Diff."],r:rStand(t).map((x,i)=>[i+1,T(x.id,1),x.v,sgn(x.pf-x.pc)])});
+ if(isK(t))st.tb.push({h:"Clubs",c:["Rang","Club","Pts","V"],r:kStand(t).map((x,i)=>[i+1,"~"+t.R.clubs.findIndex(c=>c.id===x.id),x.pts,x.v])});
+ if(isR(t))st.tb.push({h:"Équipes",c:["Rang","Équipe","V","Diff."],r:rStand(t).map((x,i)=>[i+1,T(x.id,1),x.v,sgn(x.pf-x.pc)])});
  return st}
 function payload(t,kind,ter){return {k:kind,v:1,id:t.id,f:t.fmt,a:actName(t),ter:ter||0,lk:t.live?t.lk:"",n:rosterNames(t),pi:t.ids.indexOf(PROF),prof:t.ids.includes(PROF)?(t.prof.name||"Professeur"):"",
- mf:{type:t.mf.type,pts:t.mf.pts,min:t.mf.min,ms:t.mf.ms,msc:t.mf.msc,tie:t.mf.tie||"or",cap:t.mf.cap||0,coTie:t.mf.coTie||"nul",orMin:t.mf.orMin||3},u:unitOf(t),co:isCo(t)?1:0,bn:bonusOn(t).map(b=>[b.id,b.n,b.v]),th:t.prof.on?t.themes:[],
- rl:t.fmt==="echelle"?{top:t.L.top,same:t.L.same,pp:t.L.profPts,bd:t.L.bands}:null,tm:t.fmt==="ronde"?t.R.teams.map(x=>[x.name,x.ids.map(id=>ix(t,id))]):null,
- rd:t.fmt==="ronde"?{legs:t.R.legs,pal:t.R.pal}:null,st:pubState(t)}}
+ mf:{type:t.mf.type,pts:t.mf.pts,min:t.mf.min,ms:t.mf.ms,msc:t.mf.msc,tie:t.mf.tie||"or",cap:t.mf.cap||0,coTie:t.mf.coTie||"nul",orMin:t.mf.orMin||3},u:unitOf(t),co:isCo(t)?1:0,bn:bonusOn(t).map(b=>[b.id,b.n,b.v]).concat(isK(t)?t.bonus.filter(b=>!(b.on&&(b.n||"").trim())&&(t.R.ctr||[]).includes(b.id)).map(b=>[b.id,b.n,b.v,0]):[]),th:t.prof.on?t.themes:[],
+ rl:t.fmt==="echelle"?{top:t.L.top,same:t.L.same,pp:t.L.profPts,bd:t.L.bands}:null,tm:isR(t)?t.R.teams.map(x=>[x.name,x.ids.map(id=>ix(t,id))]):null,cl:isK(t)?t.R.clubs.map(c=>c.name):null,
+ rd:isR(t)?{legs:t.R.legs,pal:t.R.pal,mode:isK(t)?t.R.mode:"cumul",ctr:isK(t)?t.R.ctr:[]}:null,st:pubState(t)}}
 function qrSVG(text){try{const q=qrcode(0,"L");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return `<p>QR code trop long : réduisez le nombre de participants ou activez les alias.</p>`}}
 ACT.qrter=()=>{const t=cur();const cards=Array.from({length:t.nter},(_,i)=>{const u=appURL()+"#tab="+b64e(payload(t,"tdft",i+1));return `<div class="qrc" data-url="${esc(u)}"><b>Terrain ${i+1}</b>${qrSVG(u)}<small>Scannez avec l'appareil photo de la tablette du terrain ${i+1}.</small></div>`}).join("");
  ovOpen(`<h2>QR codes des terrains</h2><p style="margin-top:0">Chaque tablette scanne le QR de son terrain : la page s'ouvre en mode tablette.${t.live?" Les résultats reviennent ici en direct.":" À la fin de chaque match, la tablette affiche un QR code de résultat à scanner ici."}</p><p class="row"><button class="btn pri" data-act="printqr">Imprimer</button>${t.alias.on?"":`<span class="sm mut">Les QR codes contiennent les noms des participants. Pour les remplacer par des numéros, activez les alias (Tournoi › En classe).</span>`}</p><div class="qrw">${cards}</div>`)};
@@ -1361,10 +1511,10 @@ function glSync(){if(TB||VW)return;const t=cur();const want=t&&t.launched&&t.liv
  glDb().then(db=>{const q=db.ref("tdf/"+want+"/m");GL.subs[want]=q;q.on("child_added",x=>glIn(want,x.key,x.val()),()=>{GL.st="deny";glStatus();try{q.off()}catch(e){}delete GL.subs[want]});q.once("value").then(()=>{GL.st="ok";glStatus();pushLive(true)}).catch(()=>{})}).catch(()=>{GL.st="err";glStatus();setTimeout(glSync,15000)})}
 function glIn(lk,key,v){const t=cur();if(!t||t.lk!==lk||!v||typeof v.d!=="string")return;let d;try{d=JSON.parse(v.d)}catch(e){return}const msg=resIn(t,d);if(msg){GL.n++;GL.last=msg;glStatus();toast("En direct · "+msg,4000)}}
 /* applique un résultat venu d'une tablette (direct ou QR) ; renvoie un message ou "" */
-function resIn(t,d){if(!d||d.k!=="tdfr"||d.id!==t.id)return "";if(t.applied[d.u])return "";const team=t.fmt==="ronde";
+function resIn(t,d){if(!d||d.k!=="tdfr"||d.id!==t.id)return "";if(t.applied[d.u])return "";const team=isR(t);
  const A=team?t.R.teams[d.a]&&t.R.teams[d.a].id:idOf(t,d.a),B=team?t.R.teams[d.b]&&t.R.teams[d.b].id:idOf(t,d.b);if(!A||!B)return "";
  const W=d.w==="n"?null:d.w==="a"?A:B,res={a:A,b:B,w:W,sa:d.sa,sb:d.sb,ref:d.ref>=0?idOf(t,d.ref):"",th:d.th>=0?(t.themes[d.th]||""):"",bk:d.bk||null,tab:d.tab||null,src:"tab",id:d.u};
- if(team)res.legs=(d.legs||[]).map(L=>({pa:(L.pa||[]).map(i=>idOf(t,i)),pb:(L.pb||[]).map(i=>idOf(t,i)),ea:L.ea,eb:L.eb}));
+ if(team&&d.legs)res.legs=(d.legs||[]).map(L=>({pa:(L.pa||[]).map(i=>idOf(t,i)),pb:(L.pb||[]).map(i=>idOf(t,i)),ea:L.ea,eb:L.eb}));
  let key=d.key||"";if(t.fmt!=="echelle"){if(!findP(t,key)){const p=pending(t).find(p=>pairKey(p.a,p.b)===pairKey(A,B));if(!p){t.applied[d.u]=1;save();return ""}key=p.key}}
  const err=applyRes(t,key,res);t.applied[d.u]=1;if(err)return "";afterChange(t);rerender();
  if(!W)return `Match nul : ${who(t,A)} – ${who(t,B)}${d.sa!=null?" "+d.sa+"–"+d.sb:""}${d.ter?" (terrain "+d.ter+")":""}`;
@@ -1389,9 +1539,9 @@ try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(e){TB=null}
 const saveTB=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(e){}};
 /* tournoi « miroir » reconstruit d'après le QR : permet de réutiliser les calculs du classement */
 function mirror(cfg,st){const ids=cfg.n.map((_,i)=>i===cfg.pi?PROF:String(i));
- const t={id:cfg.id,fmt:cfg.f,ids,seed:ids.slice(),prof:{on:!!cfg.prof,name:cfg.prof},themes:cfg.th||[],mf:cfg.mf,bonus:(cfg.bn||[]).map(([id,n2,v])=>({id,n:n2,v,on:true})),act:cfg.co?"autreco":"autre",actName:cfg.a,alias:{on:false},
+ const t={id:cfg.id,fmt:cfg.f,ids,seed:ids.slice(),prof:{on:!!cfg.prof,name:cfg.prof},themes:cfg.th||[],mf:cfg.mf,bonus:(cfg.bn||[]).map(([id,n2,v,o])=>({id,n:n2,v,on:o!==0})),act:cfg.co?"autreco":"autre",actName:cfg.a,alias:{on:false},
   L:{start:0,init:{},ms:[],abs:{},tour:st&&st.tour||1,top:cfg.rl?cfg.rl.top:5,same:cfg.rl?cfg.rl.same:2,profPts:cfg.rl?cfg.rl.pp:1,bands:cfg.rl?cfg.rl.bd:DEF_BANDS,arb:{on:false,v:0}},
-  R:{teams:(cfg.tm||[]).map((x,i)=>({id:"T"+i,name:x[0],ids:x[1].map(String)})),legs:cfg.rd?cfg.rd.legs:["S"],pal:cfg.rd?cfg.rd.pal:7}};
+  R:{teams:(cfg.tm||[]).map((x,i)=>({id:"T"+i,name:x[0],ids:x[1].map(String)})),legs:cfg.rd?cfg.rd.legs:["S"],pal:cfg.rd?cfg.rd.pal:7,mode:cfg.rd&&cfg.rd.mode||"cumul",ctr:cfg.rd&&cfg.rd.ctr||[],clubs:[]}};
  const pid=i=>ids[i];
  if(st&&cfg.f==="echelle"){(st.p||[]).forEach((p,i)=>t.L.init[ids[i]]=p);(st.ab||[]).forEach(i=>t.L.abs[ids[i]]=true);t.L.ms=(st.pl||[]).map(([a,b])=>({a:pid(a),b:pid(b),tour:t.L.tour,da:0,db:0}))}
  return t}
@@ -1404,7 +1554,7 @@ function tabHome(){const c=TB.cfg,t=tabT(),el=$("#tabv");TB.sel=null;let body=""
  if(c.f==="echelle"){const RK=lRank(t);
   body=`<h2>Nouveau match</h2><p class="mut" style="margin-top:0">Tour ${t.L.tour}. Qui lance le défi ?</p><div class="plist">${RK.ord.filter(id=>!t.L.abs[id]).map(id=>`<button data-act="tba" data-k="${id}">${nm(t,id)}<small>${rkS(RK.R[id])} · ${RK.P[id]} pts</small></button>`).join("")}</div>`}
  else{const P=(TB.st||c.st).pend||[];const N=(x,tm)=>tm?esc(c.tm[x][0]):esc(c.n[x]??"?");
-  body=`<h2>Matchs à jouer</h2>${P.length?`<div class="cards">${P.map(([key,a,b,lab,tm])=>`<button class="card" style="text-align:left" data-act="tbm" data-k="${key}"><span class="tag">${esc(lab)}</span><b style="font-size:18px">${N(a,tm)} – ${N(b,tm)}</b><span class="sm mut">Toucher pour compter les points</span></button>`).join("")}</div>`:`<p class="mut">Aucun match en attente pour l'instant.${c.lk?" La liste se met à jour toute seule.":" Demandez le nouveau QR code à l'enseignant."}</p>`}`}
+  body=`<h2>Matchs à jouer</h2>${P.length?`<div class="cards">${P.map(([key,a,b,lab,tm])=>`<button class="card" style="text-align:left" data-act="tbm" data-k="${key}"><span class="tag">${esc(clN(c,lab))}</span><b style="font-size:18px">${N(a,tm)} – ${N(b,tm)}</b><span class="sm mut">Toucher pour compter les points</span></button>`).join("")}</div>`:`<p class="mut">Aucun match en attente pour l'instant.${c.lk?" La liste se met à jour toute seule.":" Demandez le nouveau QR code à l'enseignant."}</p>`}`}
  const sent=(TB.out||[]).slice(-5).reverse();
  el.innerHTML=tabHead()+`<div class="tabw">${body}${sent.length?`<h3>Derniers résultats</h3><table class="t"><tbody>${sent.map(x=>`<tr><td>${esc(x.txt)}</td><td class="n">${x.ok?"<span class='up'>reçu</span>":c.lk?"<span class='mut'>en attente</span>":`<button class="btn sm" data-act="tbqr" data-k="${x.u}">QR code</button>`}</td></tr>`).join("")}</tbody></table>`:""}</div>`;tabSt()}
 ACT.tabhome=()=>{if(SC&&SC.hist.length&&!SC.end&&!confirm("Abandonner le match en cours ?"))return;SC=null;stopTimer();tabHome()};
@@ -1417,12 +1567,12 @@ ACT.tbb=el=>{const t=tabT(),b=el.dataset.k;TB.sel.b=b;const a=TB.sel.a,prof=a===
  ${prof?`<label class="lbl" for="tbth">Thème du match</label><select class="inp" id="tbth" style="width:100%">${t.themes.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join("")}</select>`:""}
  <p class="row" style="margin-top:16px"><button class="btn pri big" style="width:auto" data-act="tbgo">Commencer le match</button><button class="btn gh" data-act="tabhome">Annuler</button></p></div>`;tabSt()};
 ACT.tbgo=()=>{const t=tabT(),s=TB.sel;s.ref=$("#tbref")?$("#tbref").value:"";s.th=$("#tbth")?+$("#tbth").value:-1;tabScore(t,s.a,s.b,"",false,`${who(t,s.a)} contre ${who(t,s.b)}`)};
-ACT.tbm=el=>{const c=TB.cfg,P=((TB.st||c.st).pend||[]).find(x=>x[0]===el.dataset.k);if(!P)return;const t=tabT();const [key,a,b,lab,tm]=P;const pid=i=>i===c.pi?PROF:String(i);TB.sel={key,a:tm?"T"+a:pid(a),b:tm?"T"+b:pid(b),ia:a,ib:b,tm,ref:"",th:-1};tabScore(t,TB.sel.a,TB.sel.b,key,!!tm,lab)};
+ACT.tbm=el=>{const c=TB.cfg,P=((TB.st||c.st).pend||[]).find(x=>x[0]===el.dataset.k);if(!P)return;const t=tabT();const [key,a,b,lab,tm]=P;const pid=i=>i===c.pi?PROF:String(i);TB.sel={key,a:tm?"T"+a:pid(a),b:tm?"T"+b:pid(b),ia:a,ib:b,tm,ref:"",th:-1};tabScore(t,TB.sel.a,TB.sel.b,key,tm,clN(c,lab))};
 function tabScore(t,a,b,key,team,lab){$("#tabv").innerHTML=tabHead()+`<div class="tabw" id="tabsc"></div>`;tabSt();
- openScorer({t,a,b,team,lab,cont:"tabsc",unit:TB.cfg.u||"point",draw:drawOk(t,key),onEnd:r=>tabEnd(t,r,key,team),onCancel:()=>{SC=null;tabHome()}})}
+ openScorer({t,a,b,team:team===1||team===true,leg:team===2?+String(key).split(".")[1]:undefined,lab,cont:"tabsc",unit:TB.cfg.u||"point",draw:drawOk(t,key),onEnd:r=>tabEnd(t,r,key,team),onCancel:()=>{SC=null;tabHome()}})}
 function tabEnd(t,r,key,team){const s=TB.sel,c=TB.cfg;SC=null;const toI=id=>id===PROF?c.pi:+id;
  const d={k:"tdfr",id:c.id,u:uid(12),key:key||"",ter:c.ter,a:team?s.ia:toI(s.a),b:team?s.ib:toI(s.b),w:r.w===null?"n":r.w,sa:r.sa,sb:r.sb,tab:r.tab||null,ref:s.ref?toI(s.ref):-1,th:s.th>=0?s.th:-1,bk:r.bk};
- if(team)d.legs=r.legs.map(L=>({pa:[],pb:[],ea:L.ea,eb:L.eb}));
+ if(team===1||team===true)d.legs=r.legs.map(L=>({pa:[],pb:[],ea:L.ea,eb:L.eb}));
  const N=x=>team?t.R.teams[+x.slice(1)].name:who(t,x),W=r.w===null?null:r.w==="a"?s.a:s.b,Lo=r.w==="b"?s.a:s.b,txt=W?`${N(W)} bat ${N(Lo)} ${Math.max(r.sa,r.sb)}–${Math.min(r.sa,r.sb)}`:`Match nul : ${N(s.a)} – ${N(s.b)} ${r.sa}–${r.sb}`;
  TB.out=(TB.out||[]).concat([{u:d.u,d,txt,ok:false}]).slice(-30);
  /* mise à jour locale en attendant le classement de l'enseignant */
@@ -1447,8 +1597,8 @@ function drawView(fresh){const c=VW.cfg,st=VW.st,el=$("#tabv");let me="";try{me=
   el.innerHTML=head+`<div class="tabw"><label class="lbl" for="vme">Je suis</label><select class="inp" id="vme" data-in="vme" style="width:100%"><option value="">—</option>${t.ids.map(id=>`<option value="${id}"${me===id?" selected":""}>${nm(t,id)}</option>`).join("")}</select>
   ${me&&t.ids.includes(me)?`<div class="box" style="margin-top:12px;border-color:var(--go)"><h2>${rkS(RK.R[me])} · ${RK.P[me]} points</h2><p style="margin:0 0 6px">Tu peux défier (tour ${t.L.tour}) :</p>${ch.length?`<div class="chips">${ch.map(id=>`<span class="chip">${nm(t,id)} <small class="mut">+${lDelta(t,me,id,RK).v}</small></span>`).join("")}</div>`:`<p class="mut">Personne pour ce tour : tu as déjà rencontré tous tes adversaires possibles.</p>`}</div>`:""}
   <div class="box" style="margin-top:12px"><table class="t"><thead><tr><th>Rang</th><th>${isCo(t)?"Équipe":"Joueur"}</th><th class="n">Points</th></tr></thead><tbody>${RK.ord.map(id=>`<tr class="${id===me?"sel":ch.includes(id)?"can":""}"><td><span class="rk${RK.R[id]<=t.L.top?" top":""}">${RK.R[id]}</span></td><td>${nm(t,id)}</td><td class="n"><b>${RK.P[id]}</b></td></tr>`).join("")}</tbody></table></div></div>`;return}
- const N=s=>String(s).replace(/#(\d+)/g,(_,i)=>esc(c.n[+i]??"?")).replace(/@(\d+)/g,(_,i)=>esc(c.tm&&c.tm[+i]?c.tm[+i][0]:"?"));
- el.innerHTML=head+`<div class="tabw">${(st.pend||[]).length?`<div class="box"><h2>Matchs à jouer</h2><table class="t"><tbody>${st.pend.map(([k,a,b,lab,tm])=>`<tr><td><span class="tag">${esc(lab)}</span></td><td>${N((tm?"@":"#")+a)} – ${N((tm?"@":"#")+b)}</td></tr>`).join("")}</tbody></table></div>`:""}
+ const N=s=>String(s).replace(/#(\d+)/g,(_,i)=>esc(c.n[+i]??"?")).replace(/@(\d+)/g,(_,i)=>esc(c.tm&&c.tm[+i]?c.tm[+i][0]:"?")).replace(/~(\d+)/g,(_,i)=>esc(c.cl&&c.cl[+i]!=null?c.cl[+i]:"?"));
+ el.innerHTML=head+`<div class="tabw">${(st.pend||[]).length?`<div class="box"><h2>Matchs à jouer</h2><table class="t"><tbody>${st.pend.map(([k,a,b,lab,tm])=>`<tr><td><span class="tag">${N(esc(lab))}</span></td><td>${N((tm?"@":"#")+a)} – ${N((tm?"@":"#")+b)}</td></tr>`).join("")}</tbody></table></div>`:""}
  ${(st.tb||[]).map(T=>`<div class="box"><h2>${esc(T.h)}</h2><table class="t"><thead><tr>${T.c.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${T.r.map(r=>`<tr>${r.map(x=>`<td>${N(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")}</div>`}
 IN.vme=el=>{try{localStorage.setItem(VKEY+VW.cfg.id,el.value)}catch(e){}drawView()};
 
@@ -1482,6 +1632,15 @@ function drawEcran(){SEL=null;R.classement();const m=$("#ecmaj");if(m){const d=n
  if(S.lastBk&&Date.now()-S.lastBk>10*864e5&&Object.keys(S.T).length)setTimeout(()=>toast("Pensez à télécharger une sauvegarde (bouton Sauvegarde, en haut)."),2500);
 })();
 if(window.EPSM_I18N)EPSM_I18N.ready();
+/* rencontres de clubs : actions */
+IN.kctr=el=>{const R=cur().R;R.ctr[+el.dataset.x]=el.value;save()};
+ACT.kmode=el=>{const t=cur(),k=el.dataset.k;if(k==="cumul")t.R.mode="cumul";else{t.R.mode="match";t.mf.type=k==="temps"?"temps":"pts"}save();R.tournoi()};
+ACT.ktsz=el=>{const R=kFix(cur());R.ktsz=clamp(R.ktsz+(+el.dataset.d),1,8);save();R0()};
+ACT.knt=el=>{const R=kFix(cur());R.nt=clamp(R.nt+(+el.dataset.d),2,5);save();R0()};
+ACT.kpair=el=>{kFix(cur()).pair=el.dataset.k;save();R0()};
+IN.klp=el=>{SX["p"+el.dataset.s][+el.dataset.j]=el.value};
+IN.kcn=el=>{const t=cur(),c=kClub(t,el.dataset.x);if(!c)return;c.name=el.value;kNames(t);save()};
+ACT.kcol=el=>{const t=cur(),c=kClub(t,el.dataset.k);if(!c)return;const old=c.col,nw=old===el.dataset.c?"":el.dataset.c;c.col=nw;kColName(c,t.R.clubs.indexOf(c),old,nw);kNames(t);save();colRefresh()};
 
 })();
 </script>
