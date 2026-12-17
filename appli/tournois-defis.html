@@ -347,7 +347,7 @@ window.EPSAlias = (function () {
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" id="themeBtn" type="button" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" type="button" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 17 décembre 2026, 8 h 59 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 17 décembre 2026, 23 h 27 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-tournoi"></section>
 <section class="view" id="v-matchs"></section>
@@ -432,7 +432,7 @@ const FMT={
  echelle:{n:"Échelle à défis (classement ATP)",c:"Échelle à défis",d:"Chacun défie des joueurs au-dessus de lui, qui doivent accepter. Après chaque match, points et classement changent selon l'écart de classement. Se poursuit de séance en séance."},
  atp:{n:"Tableau ATP avec qualifications",c:"Tableau ATP",d:"Les mieux classés entrent directement dans le tableau final ; les autres jouent les qualifications pour les dernières places. De 4 à 64 joueurs."},
  poules:{n:"Poules puis tableau final",c:"Poules puis tableau",d:"Le tournoi classique : poules de 3 à 6 joueurs où chacun rencontre tous les autres, puis élimination directe pour les qualifiés."},
- clubs:{n:"Rencontres de clubs (équipes)",c:"Rencontres de clubs",d:"Plusieurs clubs de 2 à 5 équipes. Quand deux clubs se rencontrent, leurs équipes s'affrontent en simples puis en doubles : matchs au temps, en points ou en cumul des points (7, 14, 21…), avec des contrats (ZAV, ZAR…)."},
+ clubs:{n:"Rencontres de clubs (équipes)",c:"Rencontres de clubs",d:"Plusieurs clubs de 2 à 5 équipes. Quand deux clubs se rencontrent, leurs équipes s'affrontent deux à deux, la plus forte contre la plus forte. En raquette : simples puis doubles, au temps, en points ou en cumul (7, 14, 21…), avec des contrats (ZAV, ZAR…). En sport collectif : le club gagne au nombre d'équipes victorieuses ou au total des points."},
  ronde:{n:"Ronde italienne (équipes)",c:"Ronde italienne",d:"Rencontres par équipes de 4 ou plus, en relais : simple, simple, double… Chaque match reprend le score du précédent jusqu'au palier suivant (par exemple 7, 14, 21)."}
 };
 const FMT_ICO={
@@ -521,8 +521,8 @@ function tbv(t){const a=t&&t.act;
  return {sh:"Tirs de départage",shl:"tirs de départage",g:"Point en or",fm:"au premier point",rule:"Comptez les tirs réussis de chaque équipe."}}
 const unitOf=t=>(ACTS[t.act]&&ACTS[t.act].unit)||"point";
 /* match nul possible : sports collectifs, dans l'échelle et en poule (jamais dans un tableau) */
-const drawOk=(t,key)=>isCo(t)&&(t.mf.coTie||"nul")==="nul"&&(t.fmt==="echelle"||(t.fmt==="poules"&&/^g/.test(key||"")));
-const mfName=t=>{if(isK(t))return kMfName(t);if(t.fmt==="ronde"){const n=t.R.legs.length,tot=t.R.pal*n;return `Rencontre en ${tot} points (${n} matchs, paliers de ${t.R.pal})`}const m=t.mf;
+const drawOk=(t,key)=>isCo(t)&&(t.mf.coTie||"nul")==="nul"&&(t.fmt==="echelle"||t.fmt==="clubs"||(t.fmt==="poules"&&/^g/.test(key||"")));
+const mfName=t=>{if(isK(t)&&!isCo(t))return kMfName(t);if(t.fmt==="ronde"){const n=t.R.legs.length,tot=t.R.pal*n;return `Rencontre en ${tot} points (${n} matchs, paliers de ${t.R.pal})`}const m=t.mf;
  if(m.type==="pts")return `Match en ${m.pts} points`+(m.tie==="ecart"?` (deux points d'écart${m.cap?", "+m.cap+" au plus":""})`:"");
  if(m.type==="temps")return `Match en ${m.min} min`+(isCo(t)?` (${{nul:"nul possible",tab:tbv(t).shl,or:"prolongation puis "+tbv(t).shl}[m.coTie||"nul"]})`:"");
  return `Mort subite (${m.ms} points)`};
@@ -543,7 +543,7 @@ function setSrc(t,src){t.src=src;if(src==="classe"){t.ent=[];t.ids=cls().student
 /* réglages propres à l'activité */
 function applyAct(t,k){const a=ACTS[k],was=isCo(t);t.act=k;t.bonus=a.bonus.map(([n,v,on])=>({id:uid(5),n:trD(n),v,on:!!on}));t.themes=a.th.map(trD);t.mf.msc=trD(a.ms);
  if(a.mf){t.mf.type=a.mf[0];if(a.mf[0]==="temps")t.mf.min=a.mf[1];else t.mf.pts=a.mf[1]}
- if(!t.launched){if(a.co){if(isR(t))t.fmt="poules";if(!was||t.src==="classe")setSrc(t,"equipes");else if(t.src==="libre")entLibre(t)}else if(was)setSrc(t,"classe")}}
+ if(!t.launched){if(a.co){if(t.fmt==="ronde")t.fmt="poules";if(!was||t.src==="classe")setSrc(t,"equipes");else if(t.src==="libre")entLibre(t)}else if(was)setSrc(t,"classe")}}
 const bonusOn=t=>t.bonus.filter(b=>b.on&&(b.n||"").trim());
 const pres=t=>t.ids.filter(id=>!t.L.abs[id]);
 
@@ -735,21 +735,35 @@ const isR=t=>!!t&&(t.fmt==="ronde"||t.fmt==="clubs");
 const isK=t=>!!t&&t.fmt==="clubs";
 function kFix(t){const R=t.R;if(R.nt==null)R.nt=3;if(R.ktsz==null)R.ktsz=2;if(!R.mode)R.mode="match";if(!R.pair)R.pair="rang";if(!R.ctr)R.ctr=[];if(!R.clubs)R.clubs=[];return R}
 /* mode d'une rencontre : au temps, en points, ou cumul des points (la ronde italienne est toujours en cumul) */
-const kMode=t=>isK(t)?(t.R.mode==="cumul"?"cumul":t.mf.type==="temps"?"temps":"pts"):"cumul";
+const kMode=t=>isK(t)?(t.R.mode==="cumul"&&!isCo(t)?"cumul":t.mf.type==="temps"?"temps":"pts"):"cumul";
+/* en sport collectif : un seul match par paire d'équipes */
+const kLegs=t=>isK(t)&&isCo(t)?["M"]:t.R.legs;
+const kLegName=(t,i)=>isK(t)&&isCo(t)?"Match":rLegName(t,i);
+/* une rencontre de clubs se gagne au nombre d'équipes victorieuses, ou au total des points de ses équipes */
+const kPts=t=>isK(t)&&t.R.kres==="points";
 const relay=t=>isR(t)&&kMode(t)==="cumul";
 const kClub=(t,id)=>((t.R&&t.R.clubs)||[]).find(c=>c.id===id);
 const kOf=(t,tid)=>((t.R&&t.R.clubs)||[]).find(c=>c.teams.includes(tid));
 /* contrat d'un match : une action bonifiée choisie pour ce match (point en zone avant, en zone arrière…) */
-function ctrB(t,i){const id=isK(t)&&(t.R.ctr||[])[i];const b=id&&t.bonus.find(x=>x.id===id&&(x.n||"").trim());return b?[{id:b.id,n:b.n,v:b.v}]:null}
+function ctrB(t,i){const id=isK(t)&&!isCo(t)&&(t.R.ctr||[])[i];const b=id&&t.bonus.find(x=>x.id===id&&(x.n||"").trim());return b?[{id:b.id,n:b.n,v:b.v}]:null}
 const legBonus=(t,i)=>ctrB(t,i)||bonusOn(t).map(b=>({id:b.id,n:b.n,v:b.v}));
-const bonusMax=t=>Math.max(1,...bonusOn(t).map(b=>b.v),...(isK(t)?t.R.legs.map((_,i)=>(ctrB(t,i)||[{v:1}])[0].v):[]));
+const bonusMax=t=>Math.max(1,...bonusOn(t).map(b=>b.v),...(isK(t)?kLegs(t).map((_,i)=>(ctrB(t,i)||[{v:1}])[0].v):[]));
 /* noms : « Club rouge », et ses équipes « Club rouge 1 », « Club rouge 2 »… (sauf nom choisi) */
 function kColName(c,i,old,nw){const def=/^Club \d+$/.test(c.name||"")||!(c.name||"").trim()||(old&&TCOL[old]&&c.name==="Club "+TCOL[old][0].toLowerCase());if(def)c.name=nw?"Club "+TCOL[nw][0].toLowerCase():"Club "+(i+1)}
 function kNames(t){(t.R.clubs||[]).forEach(c=>c.teams.forEach((id,i)=>{const T=rTeam(t,id);if(!T)return;T.col=c.col||"";if(!T.custom)T.name=((c.name||"").trim()||"Club")+" "+(i+1)}))}
 /* composition : équipes (hétérogènes, par niveau ou au hasard), puis clubs de même taille.
    Par niveau, les équipes de même rang dans chaque club ont le même niveau : équipe 1 contre équipe 1. */
-function kSizes(t){const R=kFix(t),N=pres(t).filter(x=>x!==PROF).length,c=Math.max(2,Math.round(N/Math.max(1,R.ktsz*R.nt))),k=c*R.nt;return {N,c,k,lo:Math.floor(N/k),hi:Math.ceil(N/k)}}
-function kBuild(t){const R=kFix(t),ids=t.seed.filter(id=>pres(t).includes(id)&&id!==PROF),{c,k}=kSizes(t),T=Array.from({length:k},()=>[]),cp=R.compo;
+function kSizes(t){if(isCo(t)){const R=kFix(t),k=pres(t).length,cc=Math.max(2,Math.floor(k/Math.max(2,R.nt)));return {N:k,c:cc,k,lo:Math.floor(k/cc),hi:Math.ceil(k/cc),co:1}}const R=kFix(t),N=pres(t).filter(x=>x!==PROF).length,c=Math.max(2,Math.round(N/Math.max(1,R.ktsz*R.nt))),k=c*R.nt;return {N,c,k,lo:Math.floor(N/k),hi:Math.ceil(N/k)}}
+/* sport collectif : les équipes composées à l'étape Participants, rangées par niveau moyen,
+   puis réparties par niveaux : chaque club reçoit une équipe forte, une moins forte… */
+function kBuildCo(t){const R=kFix(t),avg=e=>(e.mem||[]).length?e.mem.reduce((a,id)=>a+lvOf(id),0)/e.mem.length:0;
+ const E=pres(t).map(id=>t.ent.find(e=>e.id===id)).filter(Boolean).map((e,i)=>({e,i,l:avg(e)})).sort((a,b)=>b.l-a.l||a.i-b.i),{c}=kSizes(t);
+ R.teams=E.map((x,i)=>({id:"T"+(i+1),name:"",ids:(x.e.mem||[]).slice(),ent:x.e.id}));
+ R.clubs=Array.from({length:c},(_,j)=>({id:"C"+(j+1),name:"",col:COLORD[j%COLORD.length],teams:[]}));
+ R.teams.forEach((T,i)=>{const r=Math.floor(i/c),j=i%c;R.clubs[r%2?c-1-j:j].teams.push(T.id)});
+ R.clubs.forEach(cl=>cl.teams.sort((a,b)=>R.teams.findIndex(x=>x.id===a)-R.teams.findIndex(x=>x.id===b)));
+ R.clubs.forEach((cl,j)=>kColName(cl,j,"",cl.col));kNames(t);kRenc(t)}
+function kBuild(t){if(isCo(t))return kBuildCo(t);const R=kFix(t),ids=t.seed.filter(id=>pres(t).includes(id)&&id!==PROF),{c,k}=kSizes(t),T=Array.from({length:k},()=>[]),cp=R.compo;
  if(cp==="hetero"){const o=shuf(ids).sort((a,b)=>lvOf(b)-lvOf(a));o.forEach((id,i)=>{const r=Math.floor(i/k),j=i%k;T[r%2?k-1-j:j].push(id)})}
  else if(cp==="niveau"){const o=shuf(ids).sort((a,b)=>lvOf(b)-lvOf(a)),base=Math.floor(o.length/k),ex=o.length%k;let i=0;T.forEach((x,j)=>{const n=base+(j<ex?1:0);x.push(...o.slice(i,i+n));i+=n})}
  else shuf(ids).forEach((id,i)=>T[i%k].push(id));
@@ -768,10 +782,10 @@ function rSum(t,r){const o={la:0,lb:0,fa:0,fb:0};
  return o}
 /* matchs séparés : la rencontre d'équipes se termine quand tous ses matchs sont joués.
    Vainqueur : le plus de matchs gagnés, puis le plus de points ; sinon, rencontre nulle. */
-function kSettle(t,r){if(relay(t))return;if(!t.R.legs.every((_,i)=>r.lr&&r.lr[i])){r.w=null;return}const s=rSum(t,r);r.w=s.la>s.lb?r.a:s.lb>s.la?r.b:s.fa>s.fb?r.a:s.fb>s.fa?r.b:"nul"}
-const kNext=(t,r)=>t.R.legs.findIndex((_,i)=>!(r.lr&&r.lr[i]));
+function kSettle(t,r){if(relay(t))return;if(!kLegs(t).every((_,i)=>r.lr&&r.lr[i])){r.w=null;return}const s=rSum(t,r);r.w=s.la>s.lb?r.a:s.lb>s.la?r.b:s.fa>s.fb?r.a:s.fb>s.fa?r.b:"nul"}
+const kNext=(t,r)=>kLegs(t).findIndex((_,i)=>!(r.lr&&r.lr[i]));
 function kPend(t,out){t.R.renc.forEach(r=>{if(r.w)return;const lab=kLab(t,r);if(relay(t)){out.push({key:"r"+r.id,a:r.a,b:r.b,lab,team:true});return}
- const i=kNext(t,r);if(i>=0)out.push({key:"r"+r.id+"."+i,a:r.a,b:r.b,lab:lab+" · "+rLegName(t,i),team:true,leg:i})})}
+ const i=kNext(t,r);if(i>=0)out.push({key:"r"+r.id+"."+i,a:r.a,b:r.b,lab:isCo(t)?lab:lab+" · "+kLegName(t,i),team:true,leg:i})})}
 function kParse(t,key){const m=/^r([a-z0-9]+)(?:\.(\d+))?$/.exec(key||"");const r=m&&t.R.renc.find(x=>x.id===m[1]);return r?{r,i:m[2]==null?null:+m[2]}:null}
 function kApply(t,key,res){const p=kParse(t,key);if(!p)return "Rencontre introuvable.";const r=p.r;
  if(p.i==null){r.legs=res.legs||[];r.w=res.w;r.bk=res.bk||null;return ""}
@@ -779,15 +793,16 @@ function kApply(t,key,res){const p=kParse(t,key);if(!p)return "Rencontre introuv
 function kUndo(t,key){const p=kParse(t,key);if(!p)return;const r=p.r;if(p.i==null){r.legs=[];r.w=null;return}if(r.lr)delete r.lr[p.i];kSettle(t,r)}
 function kPlayed(t,out){t.R.renc.forEach(r=>{
  if(relay(t)){if(r.w)(r.legs||[]).forEach((L,i)=>{const prev=i?r.legs[i-1]:{ea:0,eb:0};out.push({a:L.pa||[],b:L.pb||[],team:true,ta:r.a,tb:r.b,w:L.ea>L.eb?"a":"b",sa:L.ea-prev.ea,sb:L.eb-prev.eb,lab:rLegName(t,i),ref:""})});return}
- Object.keys(r.lr||{}).sort((a,b)=>a-b).forEach(i=>{const x=r.lr[i];out.push({a:x.pa||[],b:x.pb||[],team:true,ta:r.a,tb:r.b,w:x.w===r.a?"a":"b",sa:x.sa||0,sb:x.sb||0,lab:rLegName(t,+i),ref:x.ref||"",bk:x.bk})})})}
+ Object.keys(r.lr||{}).sort((a,b)=>a-b).forEach(i=>{const x=r.lr[i],co=isCo(t),A=(x.pa||[]).length?x.pa:co?(rTeam(t,r.a)||{ids:[]}).ids:[],B=(x.pb||[]).length?x.pb:co?(rTeam(t,r.b)||{ids:[]}).ids:[];out.push({a:A,b:B,team:true,ta:r.a,tb:r.b,w:x.w===r.a?"a":x.w===r.b?"b":"nul",sa:x.sa||0,sb:x.sb||0,lab:kLegName(t,+i),ref:x.ref||"",bk:x.bk})})})}
 /* classement des clubs : rencontre de clubs gagnée 3 points, nulle 2, perdue 1 ;
    puis rencontres d'équipes gagnées, matchs gagnés, différence de points */
-function kMeets(t){const M=[];t.R.renc.forEach(r=>{let m=M.find(x=>x.ck===r.ck);if(!m){const [x,y]=r.ck.split("|");m={ck:r.ck,x,y,L:[],wx:0,wy:0,nul:0};M.push(m)}m.L.push(r);if(r.w==="nul")m.nul++;else if(r.w===r.a)m.wx++;else if(r.w)m.wy++});M.forEach(m=>{m.done=m.L.every(r=>r.w);m.st=m.L.some(r=>r.w||Object.keys(r.lr||{}).length)});return M}
+function kMeets(t){const M=[];t.R.renc.forEach(r=>{let m=M.find(x=>x.ck===r.ck);if(!m){const [x,y]=r.ck.split("|");m={ck:r.ck,x,y,L:[],wx:0,wy:0,nul:0};M.push(m)}m.L.push(r);if(r.w==="nul")m.nul++;else if(r.w===r.a)m.wx++;else if(r.w)m.wy++});M.forEach(m=>{m.done=m.L.every(r=>r.w);m.st=m.L.some(r=>r.w||Object.keys(r.lr||{}).length);m.px=0;m.py=0;m.L.forEach(r=>{const s=rSum(t,r);m.px+=s.fa;m.py+=s.fb});
+ const P=kPts(t),a=P?m.px:m.wx,b=P?m.py:m.wy;m.sx=a;m.sy=b;m.win=a>b?"x":b>a?"y":"nul"});return M}
 function kStand(t){const C={};t.R.clubs.forEach(c=>C[c.id]={id:c.id,mj:0,v:0,n:0,d:0,pts:0,rv:0,lv:0,pf:0,pc:0});
  kMeets(t).forEach(m=>{const X=C[m.x],Y=C[m.y];if(!X||!Y)return;m.L.forEach(r=>{if(!r.w)return;const s=rSum(t,r);X.pf+=s.fa;X.pc+=s.fb;Y.pf+=s.fb;Y.pc+=s.fa;X.lv+=s.la;Y.lv+=s.lb});X.rv+=m.wx;Y.rv+=m.wy;
-  if(m.done){X.mj++;Y.mj++;if(m.wx>m.wy){X.v++;Y.d++}else if(m.wy>m.wx){Y.v++;X.d++}else{X.n++;Y.n++}}});
+  if(m.done){X.mj++;Y.mj++;if(m.win==="x"){X.v++;Y.d++}else if(m.win==="y"){Y.v++;X.d++}else{X.n++;Y.n++}}});
  Object.values(C).forEach(c=>c.pts=c.v*3+c.n*2+c.d);
- return Object.values(C).sort((a,b)=>b.pts-a.pts||b.rv-a.rv||b.lv-a.lv||(b.pf-b.pc)-(a.pf-a.pc)||b.pf-a.pf)}
+ return Object.values(C).sort((a,b)=>b.pts-a.pts||(kPts(t)?(b.pf-b.pc)-(a.pf-a.pc)||b.pf-a.pf:0)||b.rv-a.rv||b.lv-a.lv||(b.pf-b.pc)-(a.pf-a.pc)||b.pf-a.pf)}
 /* noms affichés */
 const knm=(t,id)=>tdot(t,id)+esc(who(t,id));
 function kMfName(t){const L=t.R.legs.map((_,i)=>rLegName(t,i)).join(", "),M=kMode(t);
@@ -806,35 +821,43 @@ function kFmt(t){const R=kFix(t),M=kMode(t),tg2=rTargets(t),opts=t.bonus.filter(
  <div class="chips" style="margin-top:8px"><button class="chip" data-act="rlegadd" data-k="S">+ Simple</button><button class="chip" data-act="rlegadd" data-k="D">+ Double</button>${R.legs.length>1?`<button class="chip" data-act="rlegdel">− Retirer le dernier</button>`:""}</div>
  <p class="sm mut">Touchez un match pour passer de simple à double. Un contrat est une action bonifiée qui ne vaut que pour ce match : par exemple, en simple, un point marqué en zone arrière (ZAR) vaut 2 ; en double, un point marqué en zone avant (ZAV) vaut 2. Sans contrat, les actions bonifiées actives (ci-dessous) comptent. Les contrats se choisissent parmi les actions bonifiées, dont vous pouvez changer la valeur.</p></div>`}
 /* ---------- préparation : clubs et équipes ---------- */
-function kRegles(t){const R=kFix(t),z=kSizes(t),nr=rrPairs(Array.from({length:z.c},(_,i)=>i)).length,pr=R.pair==="croise"?R.nt*R.nt:R.nt,d=R.legs.includes("D");
+const kRes=t=>`<label class="lbl">Qui gagne une rencontre de clubs ?</label>${seg("kres",t.R.kres||"equipes",[["equipes","Le club qui a le plus d'équipes victorieuses"],["points","Le club qui a marqué le plus de points (total de ses équipes)"]])}<p class="sm mut">${(t.R.kres||"equipes")==="points"?"Les points marqués par toutes les équipes d'un club s'additionnent : chaque point compte jusqu'au bout.":"Chaque rencontre d'équipes gagnée rapporte une victoire au club."}</p>`;
+function kReglesCo(t){const R=kFix(t),z=kSizes(t),nr=rrPairs(Array.from({length:z.c},(_,i)=>i)).length;
+ return `<div class="box"><h2>Clubs</h2><div class="row">${stp("knt",R.nt,"équipes par club")}</div>
+ <p class="note or">${pl(z.k,"équipe présente","équipes présentes")} (étape Participants) : ${pl(z.c,"club")} de ${z.lo===z.hi?z.lo:z.lo+" ou "+z.hi} équipes, soit ${pl(nr,"rencontre de clubs","rencontres de clubs")}.</p>
+ ${z.k<4?`<p class="note">Il faut au moins 4 équipes pour former 2 clubs.</p>`:""}
+ <p class="sm mut">Les équipes sont rangées de la plus forte à la moins forte (niveau moyen de leurs joueurs), puis réparties : chaque club reçoit une équipe forte, une moins forte… Pour que l'équipe forte d'un club rencontre l'équipe forte de l'autre, composez les équipes « Par niveau » à l'étape Participants.</p>
+ <label class="lbl">Qui rencontre qui, quand deux clubs se rencontrent ?</label>${seg("kpair",R.pair,[["rang","La plus forte contre la plus forte, la 2e contre la 2e…"],["croise","Toutes les équipes des deux clubs"]])}
+ ${kRes(t)}<p class="sm mut">Avec plus de deux clubs, chaque club rencontre tous les autres. Chaque club a sa couleur, que ses équipes reprennent (« Club rouge 1 », « Club rouge 2 »…).</p></div>`}
+function kRegles(t){if(isCo(t))return kReglesCo(t);const R=kFix(t),z=kSizes(t),nr=rrPairs(Array.from({length:z.c},(_,i)=>i)).length,pr=R.pair==="croise"?R.nt*R.nt:R.nt,d=R.legs.includes("D");
  return `<div class="box"><h2>Clubs et équipes</h2><div class="row">${stp("ktsz",R.ktsz,"joueurs par équipe")}</div><div class="row" style="margin-top:8px">${stp("knt",R.nt,"équipes par club")}</div>
  <p class="note or">${z.N} élèves : ${pl(z.c,"club")} de ${R.nt} équipes, soit ${z.k} équipes de ${z.lo===z.hi?z.lo:z.lo+" ou "+z.hi} joueurs. ${pl(nr,"rencontre de clubs","rencontres de clubs")} de ${pl(pr,"rencontre d'équipes","rencontres d'équipes")} : ${nr*pr*R.legs.length} matchs en tout.</p>
  ${d&&z.lo<2?`<p class="note">Attention : des équipes d'un seul joueur ne peuvent pas jouer les doubles. Passez à deux joueurs par équipe ou plus.</p>`:""}
  <label class="lbl">Composition des équipes</label>${seg("rcompo",R.compo,[["hetero","Hétérogènes (équilibrées)"],["niveau","Par niveau"],["hasard","Au hasard"]])}
  <p class="sm mut">${R.compo==="niveau"?"Par niveau, chaque club reçoit une équipe de chaque niveau : l'équipe 1 de chaque club est la plus forte, et elle rencontre l'équipe 1 des autres clubs.":"Les clubs sont formés de façon équilibrée. Vous pourrez renommer les clubs et les équipes et changer leurs couleurs."}</p>
  <label class="lbl">Qui rencontre qui, quand deux clubs se rencontrent ?</label>${seg("kpair",R.pair,[["rang","Équipe 1 contre équipe 1, 2 contre 2…"],["croise","Toutes les équipes des deux clubs"]])}
- <p class="sm mut">Avec plus de deux clubs, chaque club rencontre tous les autres.</p></div>`}
+ ${kRes(t)}<p class="sm mut">Avec plus de deux clubs, chaque club rencontre tous les autres.</p></div>`}
 const R0=()=>R.tournoi();
 
 /* ---------- onglet Matchs : état des rencontres de clubs ---------- */
 function kMeetBox(t){const M=kMeets(t);
- return `<div class="box" style="margin-bottom:14px"><h2>Rencontres de clubs</h2><div class="cards" style="--w:260px">${M.map(m=>`<div class="card"><b>${knm(t,m.x)} <span class="mut">contre</span> ${knm(t,m.y)}</b><span style="font-size:22px"><b>${m.wx}</b> – <b>${m.wy}</b>${m.nul?` <small class="mut">(${pl(m.nul,"nulle","nulles")})</small>`:""}</span><span class="sm mut">${m.done?(m.wx===m.wy?"Rencontre nulle":"Victoire : "+esc(who(t,m.wx>m.wy?m.x:m.y))):pl(m.L.filter(r=>r.w).length,"rencontre d'équipes jouée","rencontres d'équipes jouées")+" sur "+m.L.length}</span></div>`).join("")}</div></div>`}
+ return `<div class="box" style="margin-bottom:14px"><h2>Rencontres de clubs</h2><div class="cards" style="--w:260px">${M.map(m=>`<div class="card"><b>${knm(t,m.x)} <span class="mut">contre</span> ${knm(t,m.y)}</b><span style="font-size:22px"><b>${m.sx}</b> – <b>${m.sy}</b>${kPts(t)?` <small class="mut">points</small>`:m.nul?` <small class="mut">(${pl(m.nul,"nulle","nulles")})</small>`:""}</span><span class="sm mut">${m.done?(m.win==="nul"?"Rencontre nulle":"Victoire : "+esc(who(t,m.win==="x"?m.x:m.y))):pl(m.L.filter(r=>r.w).length,"rencontre d'équipes jouée","rencontres d'équipes jouées")+" sur "+m.L.length}</span></div>`).join("")}</div></div>`}
 function kRencList(t){const D=t.R.renc.filter(r=>r.w||Object.keys(r.lr||{}).length);if(!D.length)return `<p class="mut">Aucun résultat.</p>`;
  return `<div class="scroll"><table class="t"><tbody>${D.map(r=>{const s=rSum(t,r),lab=`<span class="tag">${esc(kLab(t,r))}</span>`;
   if(relay(t)){const L=r.legs[r.legs.length-1];return `<tr><td>${lab}</td><td><b>${rnm(t,r.w)}</b> bat ${rnm(t,r.w===r.a?r.b:r.a)}</td><td class="n">${L?`${r.w===r.a?L.ea:L.eb}–${r.w===r.a?L.eb:L.ea}`:""}</td><td class="n"><button class="btn sm gh" data-act="mundo" data-k="r${r.id}" aria-label="Annuler">×</button></td></tr>`}
-  const legs=t.R.legs.map((_,i)=>{const x=r.lr&&r.lr[i];if(!x)return "";return `<div class="row" style="gap:6px;margin:2px 0"><small class="mut">${rLegName(t,i)} :</small> ${rnm(t,x.w)} ${x.sa!=null?`<small>${x.w===r.a?x.sa+"–"+x.sb:x.sb+"–"+x.sa}</small>`:""}${(x.pa||[]).length||(x.pb||[]).length?` <small class="mut">(${(x.pa||[]).map(id=>esc(who(t,id))).join(", ")||"?"} – ${(x.pb||[]).map(id=>esc(who(t,id))).join(", ")||"?"})</small>`:""}<button class="btn sm gh" data-act="mundo" data-k="r${r.id}.${i}" aria-label="Annuler ce match">×</button></div>`}).join("");
-  return `<tr><td>${lab}</td><td>${rnm(t,r.a)} – ${rnm(t,r.b)}<br>${legs}</td><td class="n">${r.w?(r.w==="nul"?"Nul":`<b>${esc(who(t,r.w))}</b>`):`<small class="mut">en cours</small>`}<br><small>${s.la}–${s.lb} en matchs</small></td><td></td></tr>`}).join("")}</tbody></table></div>`}
+  const legs=kLegs(t).map((_,i)=>{const x=r.lr&&r.lr[i];if(!x)return "";return `<div class="row" style="gap:6px;margin:2px 0"><small class="mut">${kLegName(t,i)} :</small> ${!x.w||x.w==="nul"?"match nul":rnm(t,x.w)} ${x.sa!=null?`<small>${x.w===r.b?x.sb+"–"+x.sa:x.sa+"–"+x.sb}</small>`:""}${(x.pa||[]).length||(x.pb||[]).length?` <small class="mut">(${(x.pa||[]).map(id=>esc(who(t,id))).join(", ")||"?"} – ${(x.pb||[]).map(id=>esc(who(t,id))).join(", ")||"?"})</small>`:""}<button class="btn sm gh" data-act="mundo" data-k="r${r.id}.${i}" aria-label="Annuler ce match">×</button></div>`}).join("");
+  return `<tr><td>${lab}</td><td>${rnm(t,r.a)} – ${rnm(t,r.b)}<br>${legs}</td><td class="n">${r.w?(r.w==="nul"?"Nul":`<b>${esc(who(t,r.w))}</b>`):`<small class="mut">en cours</small>`}<br><small>${isCo(t)?`${s.fa}–${s.fb}`:`${s.la}–${s.lb} en matchs`}</small></td><td></td></tr>`}).join("")}</tbody></table></div>`}
 
 /* ---------- saisie d'un match de rencontre d'équipes : qui a joué ---------- */
-function kLegSel(t){const i=SX.leg,n=t.R.legs[i]==="D"?2:1,TA=rTeam(t,SX.a),TB=rTeam(t,SX.b),c=ctrB(t,i);
+function kLegSel(t){if(isCo(t))return "";const i=SX.leg,n=t.R.legs[i]==="D"?2:1,TA=rTeam(t,SX.a),TB=rTeam(t,SX.b),c=ctrB(t,i);
  const sel=(side,T)=>Array.from({length:n},(_,j)=>`<select class="inp" data-in="klp" data-s="${side}" data-j="${j}" aria-label="Joueur"><option value="">—</option>${T.ids.map(id=>`<option value="${id}"${(SX["p"+side][j]===id)?" selected":""}>${esc(who(t,id))}</option>`).join("")}</select>`).join(" ");
  return `${c?`<p class="note or">Contrat de ce match : <b>${esc(c[0].n)}</b> (vaut ${c[0].v}).</p>`:""}<label class="lbl">Qui joue ce ${t.R.legs[i]==="D"?"double":"simple"} ? (facultatif)</label><div class="grid2"><div><small class="mut">${esc(who(t,SX.a))}</small><div class="row">${sel("a",TA)}</div></div><div><small class="mut">${esc(who(t,SX.b))}</small><div class="row">${sel("b",TB)}</div></div></div>`}
 
 /* ---------- onglet Classement ---------- */
 function cClubs(t){const K=kStand(t),st=rStand(t),M=kMeets(t);
  return `<div class="box"><h2>Classement des clubs</h2><div class="scroll"><table class="t"><thead><tr><th>Rang</th><th>Club</th><th class="n">Pts</th><th class="n">Rencontres</th><th class="n">V</th><th class="n">N</th><th class="n">D</th><th class="n">Équipes victorieuses</th><th class="n">Matchs gagnés</th><th class="n">Diff.</th></tr></thead><tbody>${K.map((x,i)=>`<tr><td><span class="rk${i===0?" top":""}">${i+1}</span></td><td><b>${knm(t,x.id)}</b></td><td class="n"><b>${x.pts}</b></td><td class="n">${x.mj}</td><td class="n">${x.v}</td><td class="n">${x.n}</td><td class="n">${x.d}</td><td class="n">${x.rv}</td><td class="n">${x.lv}</td><td class="n">${sgn(x.pf-x.pc)}</td></tr>`).join("")}</tbody></table></div>
- <p class="sm mut">Rencontre de clubs gagnée : 3 points, nulle : 2, perdue : 1. À égalité : rencontres d'équipes gagnées, puis matchs gagnés, puis différence de points.</p></div>
- <div class="box"><h2>Rencontres</h2><div class="cards" style="--w:300px">${M.map(m=>`<div class="card"><b>${knm(t,m.x)} ${m.wx} – ${m.wy} ${knm(t,m.y)}</b><table class="t"><tbody>${m.L.map(r=>{const s=rSum(t,r);return `<tr><td>${rnm(t,r.a)} – ${rnm(t,r.b)}</td><td class="n">${r.w?(r.w==="nul"?"nul":`${s.la}–${s.lb}`):Object.keys(r.lr||{}).length?`<small class="mut">${s.la}–${s.lb}…</small>`:`<small class="mut">à jouer</small>`}</td></tr>`}).join("")}</tbody></table></div>`).join("")}</div></div>
+ <p class="sm mut">${kPts(t)?"Une rencontre de clubs se gagne au total des points marqués par ses équipes. ":""}Rencontre de clubs gagnée : 3 points, nulle : 2, perdue : 1. À égalité : ${kPts(t)?"différence de points, puis rencontres d'équipes gagnées.":"rencontres d'équipes gagnées, puis matchs gagnés, puis différence de points."}</p></div>
+ <div class="box"><h2>Rencontres</h2><div class="cards" style="--w:300px">${M.map(m=>`<div class="card"><b>${knm(t,m.x)} ${m.sx} – ${m.sy} ${knm(t,m.y)}</b>${kPts(t)?`<small class="mut">Points cumulés des équipes</small>`:""}<table class="t"><tbody>${m.L.map(r=>{const s=rSum(t,r);return `<tr><td>${rnm(t,r.a)} – ${rnm(t,r.b)}</td><td class="n">${r.w?(isCo(t)?`${s.fa}–${s.fb}`:r.w==="nul"?"nul":`${s.la}–${s.lb}`):Object.keys(r.lr||{}).length?`<small class="mut">${s.la}–${s.lb}…</small>`:`<small class="mut">à jouer</small>`}</td></tr>`}).join("")}</tbody></table></div>`).join("")}</div></div>
  <div class="box"><h2>Classement des équipes</h2><div class="scroll"><table class="t"><thead><tr><th>Rang</th><th>Équipe</th><th class="n">Rencontres</th><th class="n">V</th><th class="n">N</th><th class="n">Matchs gagnés</th><th class="n">Diff.</th></tr></thead><tbody>${st.map((x,i)=>`<tr><td><span class="rk">${i+1}</span></td><td>${rnm(t,x.id)}</td><td class="n">${x.mj}</td><td class="n"><b>${x.v}</b></td><td class="n">${x.n}</td><td class="n">${x.lv}</td><td class="n">${sgn(x.pf-x.pc)}</td></tr>`).join("")}</tbody></table></div></div>
  <div class="box noaff"><h2>Clubs et équipes</h2>${colBar().replace("Couleurs des équipes","Couleurs des clubs")}<div class="cards" style="--w:300px;margin-top:12px">${t.R.clubs.map((c,ci)=>`<div class="card"><div class="row" style="flex-wrap:nowrap;gap:8px">${tdot(t,c.id)}<input class="inp" data-in="kcn" data-x="${c.id}" value="${esc(c.name)}" aria-label="Nom du club" style="flex:1;min-width:0;font-weight:700"></div>${colPick(c.id,c.col,"kcol")}
   ${c.teams.map(id=>{const T=rTeam(t,id);return `<div style="border-top:1px solid var(--line,#ddd);padding-top:6px"><input class="inp" data-in="rtn" data-x="${T.id}" value="${esc(T.name)}" aria-label="Nom de l'équipe" style="width:100%"><small>${T.ids.map(x=>esc(who(t,x))).join(", ")||"—"}</small></div>`}).join("")}</div>`).join("")}</div>
@@ -844,6 +867,7 @@ function kPodium(t){if(!t.R.renc.length||t.R.renc.some(r=>!r.w))return null;retu
 
 /* ---------- fiches ---------- */
 function fClubs(t){const R=t.R,M=kMode(t),tg2=rTargets(t);
+ if(isCo(t)){const L=t.launched?(R.renc.some(r=>!r.w)?R.renc.filter(r=>!r.w):R.renc):[];return `<div class="fp">${fHead(t,"Feuilles de match · clubs")}${L.length?L.map(r=>oneSheet(t,esc(who(t,r.a)),esc(who(t,r.b)),kLab(t,r))).join(""):[0,1,2,3].map(()=>oneSheet(t)).join("")}</div>`}
  const one=(r,first)=>{const A=r?esc(who(t,r.a)):"Équipe A : ………………",B=r?esc(who(t,r.b)):"Équipe B : ………………";
   return `<div style="break-inside:avoid">${first?fHead(t,"Feuilles de rencontre · clubs"):""}<h2>${r?esc(kLab(t,r))+" · ":""}${A} contre ${B}</h2>
   <table><thead><tr><th>Match</th><th>Contrat</th><th>${A} : joueur(s)</th><th>${B} : joueur(s)</th><th>${M==="cumul"?"Score cumulé (palier)":"Score"}</th>${M==="cumul"?"":"<th>Gagnant</th>"}</tr></thead><tbody>${R.legs.map((k,j)=>{const c=ctrB(t,j);return `<tr style="height:30px"><td>${rLegName(t,j)}</td><td>${c?esc(c[0].n)+" ("+c[0].v+")":"—"}</td><td></td><td></td><td>…… – ……${M==="cumul"?" ("+tg2[j]+")":""}</td>${M==="cumul"?"":"<td></td>"}</tr>`}).join("")}</tbody></table>
@@ -893,7 +917,7 @@ function stForme(t){const L=t.launched,co=isCo(t);
  return `<div class="box"><h2>Activité</h2><label class="lbl">Sports de raquette et d'opposition</label>${acts(false)}<label class="lbl">Sports collectifs</label>${acts(true)}
  ${t.act==="autre"||t.act==="autreco"?`<p><label class="lbl" for="actn">Nom de l'activité</label><input class="inp" id="actn" data-in="actn" value="${esc(t.actName)}" placeholder="${t.act==="autre"?"Speedminton, pickleball, savate…":"Ultimate, kin-ball, tchoukball…"}" style="width:min(520px,100%)"></p>`:""}
  <p class="sm mut">${co?"En sport collectif, les participants sont des équipes, et le match nul est possible dans l'échelle et en poule. L'activité propose des actions bonifiées que vous pourrez modifier.":"L'activité propose des actions bonifiées et des thèmes de match avec le professeur, que vous pourrez modifier."}</p></div>
- <div class="box"><h2>Forme du tournoi</h2>${L?`<p class="note">La forme ne peut plus changer une fois le tournoi lancé.</p>`:""}<div class="opts">${Object.entries(FMT).map(([k,f])=>{const off=L||((k==="ronde"||k==="clubs")&&co);return `<button class="opt" data-act="fmt" data-k="${k}" aria-pressed="${t.fmt===k}"${off?" disabled":""}>${FMT_ICO[k]}<b>${f.n}</b><span>${(k==="ronde"||k==="clubs")&&co?"Réservée aux sports de raquette : en sport collectif, les équipes s'affrontent directement.":f.d}</span></button>`}).join("")}</div></div>`}
+ <div class="box"><h2>Forme du tournoi</h2>${L?`<p class="note">La forme ne peut plus changer une fois le tournoi lancé.</p>`:""}<div class="opts">${Object.entries(FMT).map(([k,f])=>{const off=L||(k==="ronde"&&co);return `<button class="opt" data-act="fmt" data-k="${k}" aria-pressed="${t.fmt===k}"${off?" disabled":""}>${FMT_ICO[k]}<b>${f.n}</b><span>${k==="ronde"&&co?"Réservée aux sports de raquette : en sport collectif, les équipes s'affrontent directement.":f.d}</span></button>`}).join("")}</div></div>`}
 function srcOpts(t){return isCo(t)?[["equipes","Équipes formées avec la classe"],["libre","Équipes sans nom (nombre)"]]:[["classe","Élèves de la classe"],["libre","Sans nom : nombre de participants"]]}
 function stPart(t){const c=cls(),L=t.launched,ech=t.fmt==="echelle",co=isCo(t),src=t.src||"classe";let body="";
  if(src==="classe"){const chips=c.students.map(s=>{const inn=t.ids.includes(s.id),ab=inn&&t.L.abs[s.id];return `<button class="chip${inn&&!ab?"":" off"}" data-act="ptog" data-k="${s.id}" aria-pressed="${inn&&!ab}">${esc(s.name)}</button>`}).join("");
@@ -920,7 +944,7 @@ function stPart(t){const c=cls(),L=t.launched,ech=t.fmt==="echelle",co=isCo(t),s
  <label class="lbl" for="rkt">Type de classement</label><select class="inp" id="rkt" data-in="rkt" style="width:min(420px,100%)">${Object.entries(RKT).map(([k,x])=>`<option value="${k}"${t.rkType===k?" selected":""}>${esc(x.n)}</option>`).join("")}</select>
  ${t.rkType!=="aucun"?`<div class="cards" style="--w:230px;margin-top:12px">${parts.map(id=>`<label class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px"><b>${nm(t,id)}</b>${rkIn(id)}</label>`).join("")}</div>${src==="classe"?`<p class="sm mut">Les classements des élèves sont gardés pour les tournois suivants.</p>`:""}`:""}</div>`}
 function stMatch(t){const m=t.mf;
- return (t.fmt==="ronde"?rondeFmt(t):isK(t)?kFmt(t):`<div class="box"><h2>Format des matchs</h2>${seg("mft",m.type,[["pts","En points"],["temps","En temps limité"],["ms","Mort subite"]])}
+ return (t.fmt==="ronde"?rondeFmt(t):isK(t)&&!isCo(t)?kFmt(t):`<div class="box"><h2>Format des matchs</h2>${seg("mft",m.type,[["pts","En points"],["temps","En temps limité"],["ms","Mort subite"]])}
  <div class="row" style="margin-top:12px">${m.type==="pts"?stp("mfp",m.pts,"points : le premier qui les atteint gagne"):m.type==="temps"?stp("mfm",m.min,isCo(t)?"minutes : le plus de points gagne":"minutes : le plus de points gagne ; à égalité, point en or"):stp("mfs",m.ms,"points au plus")}</div>
  ${m.type==="ms"?`<label class="lbl" for="msc">Action qui fait gagner tout de suite</label><input class="inp" id="msc" data-in="msc" value="${esc(m.msc)}" style="width:min(520px,100%)"><p class="sm mut">Le match s'arrête dès qu'un joueur réussit cette action ; sinon, le premier à ${m.ms} points gagne.</p>`:""}
  <p class="sm mut">Raccourcis : ${[3,5,7,11,15,21].map(v=>`<button class="btn sm gh" data-act="mfq" data-k="p${v}">${v} points</button>`).join(" ")} ${[2,3,4,5].map(v=>`<button class="btn sm gh" data-act="mfq" data-k="m${v}">${v} min</button>`).join(" ")}</p>${m.type==="pts"?`<label class="lbl">En cas d'égalité à ${m.pts-1}–${m.pts-1}</label>${seg("mtie",m.tie||"or",[["or","Point décisif"],["ecart","Deux points d'écart"]])}
@@ -979,7 +1003,7 @@ function stClasse(t){
 
 /* ---------- actions de préparation ---------- */
 ACT.newt=el=>{const t=newTour(el.dataset.k);S.T[cls().id]=t;save();R.tournoi()};
-ACT.fmt=el=>{const t=cur();if(t.launched)return;if((el.dataset.k==="ronde"||el.dataset.k==="clubs")&&isCo(t))return;t.fmt=el.dataset.k;if(isK(t)){kFix(t);if(t.R.mode!=="cumul"&&t.mf.type==="ms")t.mf.type="pts"}if(t.fmt!=="echelle")t.prof.on=false;save();R.tournoi()};
+ACT.fmt=el=>{const t=cur();if(t.launched)return;if(el.dataset.k==="ronde"&&isCo(t))return;t.fmt=el.dataset.k;if(isK(t)){kFix(t);if(t.R.mode!=="cumul"&&t.mf.type==="ms")t.mf.type="pts"}if(t.fmt!=="echelle")t.prof.on=false;save();R.tournoi()};
 ACT.act=el=>{const t=cur(),k=el.dataset.k;if(t.launched&&!!ACTS[k].co!==isCo(t)){toast("Le tournoi est lancé : on ne peut plus passer d'un sport de raquette à un sport collectif.");return}applyAct(t,k);save();R.tournoi()};
 ACT.src=el=>{const t=cur();if(t.launched)return;setSrc(t,el.dataset.k);save();R.tournoi()};
 ACT.etog=el=>{const t=cur(),id=el.dataset.k;if(t.excl[id])delete t.excl[id];else t.excl[id]=true;save();R.tournoi()};
@@ -1381,7 +1405,7 @@ function fSyn(t){const rows=synRows(t);return `<div class="fp">${fHead(t,"Synth�
 /* ================= onglet Suivi et synthèse ================= */
 function stats(t){const T={};const ids=isR(t)?t.R.teams.flatMap(x=>x.ids):t.ids;ids.forEach(id=>T[id]={id,mj:0,v:0,n:0,d:0,pf:0,pc:0,bon:0,arb:0,exp:0,th:0});
  for(const x of played(t).concat(...(t.hist||[]).map(h=>h.pl||[]))){
-  if(x.team){const A=Array.isArray(x.a)?x.a:[],B=Array.isArray(x.b)?x.b:[];A.forEach(id=>{const s=T[id];if(!s)return;s.mj++;s.pf+=x.sa;s.pc+=x.sb;if(x.w==="a")s.v++;else s.d++});B.forEach(id=>{const s=T[id];if(!s)return;s.mj++;s.pf+=x.sb;s.pc+=x.sa;if(x.w==="b")s.v++;else s.d++});continue}
+  if(x.team){const A=Array.isArray(x.a)?x.a:[],B=Array.isArray(x.b)?x.b:[];A.forEach(id=>{const s=T[id];if(!s)return;s.mj++;s.pf+=x.sa;s.pc+=x.sb;if(x.w==="a")s.v++;else if(x.w==="nul")s.n++;else s.d++});B.forEach(id=>{const s=T[id];if(!s)return;s.mj++;s.pf+=x.sb;s.pc+=x.sa;if(x.w==="b")s.v++;else if(x.w==="nul")s.n++;else s.d++});continue}
   for(const [id,f,c,side] of [[x.a,x.sa,x.sb,"a"],[x.b,x.sb,x.sa,"b"]]){const s=T[id];if(!s)continue;s.mj++;if(x.w===id)s.v++;else if(x.w==null)s.n++;else s.d++;if(f!=null){s.pf+=f;s.pc+=c}if(x.bk&&x.bk[side])s.bon+=Object.values(x.bk[side]).reduce((a,b)=>a+b,0);if(x.m){if(x.m.up&&x.w===id)s.exp++;if(x.m.prof)s.th++}}
   if(x.ref&&T[x.ref])T[x.ref].arb++}
  return T}
@@ -1438,7 +1462,7 @@ R.principe=()=>{$("#v-principe").innerHTML=`<div class="box" style="margin-botto
 <h3>Tableau ATP avec qualifications</h3><p>Comme sur le circuit : les mieux classés entrent directement dans le tableau final (4 à 64 places) ; les autres disputent les qualifications pour les dernières places. Les têtes de série sont placées pour que le 1er et le 2e ne puissent se rencontrer qu'en finale. L'ordre de départ peut reprendre le classement de l'échelle. Une consolante, en option, accueille tous les joueurs battus dès leur premier match.</p>
 <h3>Poules puis tableau final</h3><p>Le tournoi classique : chacun rencontre tous les joueurs de sa poule, puis les premiers de chaque poule disputent un tableau à élimination directe. En option, les non-qualifiés disputent une consolante au même moment : personne ne reste sans jouer.</p></div></div>
 <div class="box"><h2>Sports collectifs, événements et classements</h2>
-<p><b>Sports collectifs</b> (basket-ball, football, handball, volley-ball, rugby ou un autre) : les participants sont des équipes, formées avec la classe (hétérogènes, par niveau ou au hasard) ou simplement numérotées. Toutes les formes restent possibles sauf la ronde italienne et les rencontres de clubs, propres aux sports de raquette. Les matchs se jouent le plus souvent en temps limité ; le match nul est possible dans l'échelle (aucun point échangé) et en poule (points de victoire, de nul et de défaite réglables), jamais dans un tableau, où l'on joue un but ou un point en or. Les actions bonifiées s'adaptent : panier à 3 points, but après au moins trois passes, essai après une passe de chaque joueur…</p>
+<p><b>Sports collectifs</b> (basket-ball, football, handball, volley-ball, rugby ou un autre) : les participants sont des équipes, formées avec la classe (hétérogènes, par niveau ou au hasard) ou simplement numérotées. Toutes les formes restent possibles sauf la ronde italienne, propre aux sports de raquette. Les rencontres de clubs s'y jouent avec un match par paire d'équipes. Les matchs se jouent le plus souvent en temps limité ; le match nul est possible dans l'échelle (aucun point échangé) et en poule (points de victoire, de nul et de défaite réglables), jamais dans un tableau, où l'on joue un but ou un point en or. Les actions bonifiées s'adaptent : panier à 3 points, but après au moins trois passes, essai après une passe de chaque joueur…</p>
 <p><b>Événement sans les noms</b> : choisissez seulement le nombre de participants ou d'équipes. Les noms s'ajoutent plus tard, même pendant le tournoi.</p>
 <p><b>Classements</b> : un classement fédéral (tennis FFT, badminton FFBaD, tennis de table en points) ou libre (un rang ou des points) peut être saisi pour chaque participant. Il place les têtes de série et s'affiche à côté des noms dans les tableaux.</p></div>
 <div class="box"><h2>La ronde italienne</h2>
@@ -1449,6 +1473,7 @@ R.principe=()=>{$("#v-principe").innerHTML=`<div class="box" style="margin-botto
 <p>Les équipes sont regroupées en clubs de 2 à 5 équipes (par exemple deux clubs de trois équipes de deux joueurs). Quand deux clubs se rencontrent, leurs équipes s'affrontent deux à deux : l'équipe 1 contre l'équipe 1, la 2 contre la 2… ou toutes les équipes des deux clubs. Avec plus de deux clubs, chaque club rencontre tous les autres.</p>
 <p>Chaque rencontre d'équipes enchaîne des simples puis des doubles, dans l'ordre choisi, selon trois modes : <b>match au temps</b> (durée choisie, point en or à égalité), <b>match en points</b> (7, 11…), ou <b>cumul des points</b> (relais 7, 14, 21… comme la ronde italienne). En temps ou en points, l'équipe qui gagne le plus de matchs gagne la rencontre, puis celle qui a marqué le plus de points.</p>
 <p><b>Contrats</b> : chaque match peut avoir un contrat à respecter, choisi parmi les actions bonifiées : par exemple, en simple, un point marqué en zone arrière (ZAR) vaut 2 ; en double, un point marqué en zone avant (ZAV) vaut 2. Sur la tablette et dans le comptage point par point, le bouton du contrat change avec le match.</p>
+<p><b>En sport collectif</b>, les équipes sont celles de l'étape Participants. Elles sont rangées de la plus forte à la moins forte, puis réparties pour que chaque club ait une équipe forte, une moins forte… : l'équipe forte d'un club rencontre l'équipe forte de l'autre. Un seul match par paire d'équipes, au temps ou en points, avec la règle d'égalité choisie (match nul, prolongation, tirs au but…). Une rencontre de clubs peut se gagner au total des points marqués par ses équipes.</p>
 <p><b>Classement des clubs</b> : rencontre de clubs gagnée 3 points, nulle 2, perdue 1 ; puis rencontres d'équipes gagnées, matchs gagnés et différence de points. Chaque club a sa couleur, que ses équipes reprennent (« Club rouge 1 », « Club rouge 2 »…).</p></div>
 <div class="grid2" style="margin-top:16px"><div class="box"><h2>Formats des matchs</h2><ul><li><b>En points</b> : le premier qui atteint le nombre de points gagne (3 à 21…).</li><li><b>En temps limité</b> : de 1 à 10 minutes ou plus ; le plus de points gagne, et à égalité on joue un point en or.</li><li><b>Mort subite</b> : le premier qui réussit l'action choisie (par exemple un point direct) gagne tout de suite ; sinon, le premier qui atteint le nombre de points.</li><li><b>Actions bonifiées</b> : une action choisie vaut plusieurs points dans le score du match (un smash gagnant vaut 2, par exemple).</li></ul></div>
 <div class="box"><h2>En classe</h2><ul><li><b>Sur l'appareil de l'enseignant</b> : il saisit chaque résultat, ou compte les points avec les boutons.</li><li><b>Une tablette par terrain</b> : chaque terrain scanne son QR code ; l'arbitre compte les points ; le résultat revient en direct (Internet) ou par QR code.</li><li><b>Fiches papier</b> : feuilles de match et fiche des défis à imprimer, saisies ensuite.</li><li><b>Couleurs d'équipe</b> : une pastille par équipe (couleur des chasubles), devant son nom partout dans l'application et sur les fiches.</li><li><b>Podium</b> : à la fin du tournoi, les trois premières places ; « 🏆 Podium » l'affiche aussi à la place du classement sur l'écran projeté.</li><li><b>Projeter sur un 2e écran</b> : le classement s'ouvre dans une fenêtre à placer sur le vidéoprojecteur ; il tient sur une seule page et se met à jour seul pendant que l'enseignant saisit les défis sur son écran.</li><li><b>Écran d'affichage</b> et <b>autres écrans</b> : chacun découvre le nouveau classement et qui il peut défier.</li></ul></div></div>`};
@@ -1480,7 +1505,7 @@ function pubState(t){const st={f:t.fmt,v:Date.now()};
 function payload(t,kind,ter){return {k:kind,v:1,id:t.id,f:t.fmt,a:actName(t),ter:ter||0,lk:t.live?t.lk:"",n:rosterNames(t),pi:t.ids.indexOf(PROF),prof:t.ids.includes(PROF)?(t.prof.name||"Professeur"):"",
  mf:{type:t.mf.type,pts:t.mf.pts,min:t.mf.min,ms:t.mf.ms,msc:t.mf.msc,tie:t.mf.tie||"or",cap:t.mf.cap||0,coTie:t.mf.coTie||"nul",orMin:t.mf.orMin||3},u:unitOf(t),co:isCo(t)?1:0,bn:bonusOn(t).map(b=>[b.id,b.n,b.v]).concat(isK(t)?t.bonus.filter(b=>!(b.on&&(b.n||"").trim())&&(t.R.ctr||[]).includes(b.id)).map(b=>[b.id,b.n,b.v,0]):[]),th:t.prof.on?t.themes:[],
  rl:t.fmt==="echelle"?{top:t.L.top,same:t.L.same,pp:t.L.profPts,bd:t.L.bands}:null,tm:isR(t)?t.R.teams.map(x=>[x.name,x.ids.map(id=>ix(t,id))]):null,cl:isK(t)?t.R.clubs.map(c=>c.name):null,
- rd:isR(t)?{legs:t.R.legs,pal:t.R.pal,mode:isK(t)?t.R.mode:"cumul",ctr:isK(t)?t.R.ctr:[]}:null,st:pubState(t)}}
+ rd:isR(t)?{legs:kLegs(t),pal:t.R.pal,mode:isK(t)?t.R.mode:"cumul",ctr:isK(t)?t.R.ctr:[]}:null,st:pubState(t)}}
 function qrSVG(text){try{const q=qrcode(0,"L");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return `<p>QR code trop long : réduisez le nombre de participants ou activez les alias.</p>`}}
 ACT.qrter=()=>{const t=cur();const cards=Array.from({length:t.nter},(_,i)=>{const u=appURL()+"#tab="+b64e(payload(t,"tdft",i+1));return `<div class="qrc" data-url="${esc(u)}"><b>Terrain ${i+1}</b>${qrSVG(u)}<small>Scannez avec l'appareil photo de la tablette du terrain ${i+1}.</small></div>`}).join("");
  ovOpen(`<h2>QR codes des terrains</h2><p style="margin-top:0">Chaque tablette scanne le QR de son terrain : la page s'ouvre en mode tablette.${t.live?" Les résultats reviennent ici en direct.":" À la fin de chaque match, la tablette affiche un QR code de résultat à scanner ici."}</p><p class="row"><button class="btn pri" data-act="printqr">Imprimer</button>${t.alias.on?"":`<span class="sm mut">Les QR codes contiennent les noms des participants. Pour les remplacer par des numéros, activez les alias (Tournoi › En classe).</span>`}</p><div class="qrw">${cards}</div>`)};
@@ -1641,6 +1666,7 @@ ACT.kpair=el=>{kFix(cur()).pair=el.dataset.k;save();R0()};
 IN.klp=el=>{SX["p"+el.dataset.s][+el.dataset.j]=el.value};
 IN.kcn=el=>{const t=cur(),c=kClub(t,el.dataset.x);if(!c)return;c.name=el.value;kNames(t);save()};
 ACT.kcol=el=>{const t=cur(),c=kClub(t,el.dataset.k);if(!c)return;const old=c.col,nw=old===el.dataset.c?"":el.dataset.c;c.col=nw;kColName(c,t.R.clubs.indexOf(c),old,nw);kNames(t);save();colRefresh()};
+ACT.kres=el=>{kFix(cur()).kres=el.dataset.k;save();R.tournoi()};
 
 })();
 </script>
