@@ -426,8 +426,8 @@ body.grand .front p.c{font-size:1.5rem}
 body.eleve .lp{display:none}
 body.eleve .le{display:inline}
 body.eleve [data-prof],body.eleve .hsel,body.eleve #b-set,body.eleve #pj-cmd,body.eleve #fi-cmd,body.eleve #rg-cmd,body.eleve #v-saisie .sebar,body.eleve .empty [data-go="classe"]{display:none!important}
-#b-el{display:none}
-body.eleve #b-el{display:grid}
+body.eleve #b-el{background:#E9C46A;border-color:#E9C46A;color:#22262B}
+body.eleve .tabs [data-elhide]{display:none!important}
 .elban{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--oks);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:600}
 body.eleve .elban{display:flex}
 .elcard{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
@@ -472,7 +472,7 @@ body.eleve .elban{display:flex}
     </button>
     <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel"></select></div>
     <div class="tools">
-      <button class="tool" type="button" id="b-el" aria-label="Quitter le mode élève" title="Quitter le mode élève">🎓</button>
+      <button class="tool" type="button" id="b-el" aria-label="Passer en mode élève" title="Passer en mode élève">🎓</button>
       <button class="tool" type="button" id="b-set" aria-label="Sauvegarde et réglages" title="Sauvegarde et réglages">💾</button>
       <button class="tool" type="button" id="b-theme" aria-label="Changer de thème" title="Mode clair ou sombre">🌙</button>
       <button class="tool" type="button" id="b-fs" aria-label="Plein écran" title="Plein écran">⛶</button>
@@ -484,19 +484,19 @@ body.eleve .elban{display:flex}
     <button class="tab" role="tab" data-go="tirage">Tirage</button>
     <button class="tab" role="tab" data-go="cartes">Cartes</button>
     <button class="tab" role="tab" data-go="parametres">Les 5 paramètres</button>
-    <button class="tab" role="tab" data-go="transformer">Transformer un geste</button>
-    <button class="tab" role="tab" data-go="procedes">Procédés</button>
+    <button class="tab" role="tab" data-go="transformer" data-elhide>Transformer un geste</button>
+    <button class="tab" role="tab" data-go="procedes" data-elhide>Procédés</button>
     <button class="tab" role="tab" data-go="construire">Construire</button>
     <button class="tab" role="tab" data-go="video">Se filmer</button>
     <button class="tab" role="tab" data-go="fiche" data-prof>Fiche du public</button>
     <button class="tab" role="tab" data-go="saisie"><span class="lp">Saisie</span><span class="le">Observer</span></button>
     <button class="tab" role="tab" data-go="suivi" data-prof>Suivi</button>
-    <button class="tab" role="tab" data-go="reperes"><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
+    <button class="tab" role="tab" data-go="reperes" data-elhide><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
   </nav>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 12 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 12 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -817,7 +817,7 @@ body.eleve .elban{display:flex}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Mode élève : bouton « Passer en mode élève » (accueil ou 💾). Les élèves gardent le tirage, les cartes, les paramètres, les procédés, le projet du groupe, « Se filmer » et la fiche du spectateur. Vous pouvez choisir un code à 4 chiffres pour en sortir (bouton 🎓). Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 3 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer » ; les autres ateliers restent sur l’accueil. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 3 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -1750,10 +1750,10 @@ function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","É
 
 
 /* ========== MODE ÉLÈVE ========== */
-function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);if(S.mEl)UI.mode="fiche";}
+function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);if(S.mEl)UI.mode="fiche";const b=$("#b-el");if(b){const t=S.mEl?"Quitter le mode élève":"Passer en mode élève";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",!!S.mEl);}}
 function elLink(){return location.origin+location.pathname+"?eleve=1";}
 function elOn(){dlg(`<h3 id="dlg-t">Passer en mode élève</h3>
- <p>Les élèves n’auront que les ateliers utiles : tirage, cartes, paramètres, procédés, projet du groupe, se filmer et la fiche du spectateur. La gestion de la classe, la commande et le suivi seront cachés.</p>
+ <p>Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, se filmer et observer. « Transformer un geste », « Procédés » et « Repères » restent sur l’accueil. La gestion de la classe, la commande et le suivi seront cachés.</p>
  <label class="f" for="el-code" style="margin-top:12px">Code pour en sortir (facultatif, 4 chiffres)</label>
  <input type="text" id="el-code" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" value="">
  <p class="small muted" style="margin-top:6px">Sans code, n’importe qui peut quitter le mode élève avec le bouton 🎓.</p>
@@ -1764,7 +1764,7 @@ function elOff(){const fin=()=>{S.mEl=false;S.elCode="";save();closeDlg();applyE
  dlg(`<h3 id="dlg-t">Quitter le mode élève</h3><p>Tape le code choisi par ton professeur.</p><input type="password" id="el-c2" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" style="margin-top:10px"><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="el-ok2">Quitter</button></div>`);
  const t=()=>{if(($("#el-c2").value||"")===S.elCode)fin();else{$("#el-c2").value="";toast("Ce n’est pas le bon code");}};
  $("#el-ok2").onclick=t;$("#el-c2").onkeydown=e=>{if(e.key==="Enter")t();};}
-$("#b-el").onclick=elOff;
+$("#b-el").onclick=()=>S.mEl?elOff():elOn();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
  if(b.dataset.act==="elon")elOn();
  else if(b.dataset.act==="ellink"){const u=elLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Lien copié : il ouvre l’appli en mode élève"),()=>dlg(`<h3 id="dlg-t">Lien pour les élèves</h3><p>Ce lien ouvre l’appli directement en mode élève, sans code.</p><input type="text" value="${esc(u)}" readonly style="margin-top:10px" onclick="this.select()"><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn main" type="button" data-close>Fermer</button></div>`));}
