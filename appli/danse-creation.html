@@ -435,8 +435,40 @@ body.eleve #b-el{background:#E9C46A;border-color:#E9C46A;color:#22262B}
 body.eleve .elno{display:none!important}
 .elban{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--oks);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:600}
 body.eleve .elban{display:flex}
+/* MODE ÉLÈVE DU PRIMAIRE : pictogrammes, peu de texte */
+.pk,.pt{display:none}
+body.prim .pk{display:inline}
+body.prim .pt{display:inline}
+body.prim .majtop,body.prim .lead,body.prim .view>.eyebrow,body.prim .hero .eyebrow,body.prim .hero>p,body.prim .hero .seg,body.prim .atel button>span:not(.ico),body.prim #v-accueil>.card:last-child,
+body.prim .tir-cats,body.prim [data-act="grtirage"],body.prim #v-tirage .stack,body.prim #b-tobuild,body.prim #b-printdraw,body.prim .slot .p,
+body.prim #v-cartes .card:first-of-type,body.prim #b-shuf,body.prim .deck-wrap>.card,body.prim .face.back .small,
+body.prim #v-video .vd-cfg .f,body.prim .vd-dl,body.prim #vd-st,body.prim .vd-res .small,body.prim .vbar .small,body.prim #v-saisie p.small{display:none!important}
+body.prim .tir-top>div:last-child{display:none}
+body.prim .slot .kt{display:none}
+body.prim .slot .pk{font-size:1.8rem;line-height:1}
+body.prim .slot .v{font-size:1.35rem}
+body.prim #v-saisie .card:has([data-rgph]){display:none}
+body.prim .atel button{min-height:120px;align-content:center;justify-items:center;text-align:center}
+body.prim .atel .ico{font-size:2.6rem}
+body.prim .atel b{font-size:1.15rem}
+body.prim .btn.big{font-size:1.35rem;padding:18px 26px}
+body.prim .elban{font-size:1.6rem;justify-content:center}
+body.prim .elban .eltx{display:none}
+body.prim .tab[data-go]::before{margin-right:4px}
+body.prim .tab[data-go="accueil"]::before{content:"🏠"}
+body.prim .tab[data-go="tirage"]::before{content:"🎲"}
+body.prim .tab[data-go="cartes"]::before{content:"🃏"}
+body.prim .tab[data-go="parametres"]::before{content:"🧭"}
+body.prim .tab[data-go="transformer"]::before{content:"✨"}
+body.prim .tab[data-go="procedes"]::before{content:"🔁"}
+body.prim .tab[data-go="construire"]::before{content:"🛠️"}
+body.prim .tab[data-go="video"]::before{content:"🎥"}
+body.prim .tab[data-go="saisie"]::before{content:"👀"}
+body.prim .tab[data-go="reperes"]::before{content:"📚"}
+
 .elcard{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
 .elcard .ico{font-size:1.8rem;width:52px;height:52px;border-radius:14px;background:var(--oks);display:grid;place-items:center}
+.reco{margin-top:12px;background:var(--gos);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.95rem}
 .codein{font-size:1.4rem;letter-spacing:.3em;text-align:center;max-width:160px}
 /* SE FILMER */
 .vd-cfg{display:grid;gap:14px}
@@ -504,16 +536,16 @@ body.eleve .elban{display:flex}
     <button class="tab" role="tab" data-go="fiche" data-prof>Fiche du public</button>
     <button class="tab" role="tab" data-go="saisie"><span class="lp">Saisie</span><span class="le">Observer</span></button>
     <button class="tab" role="tab" data-go="suivi" data-prof>Suivi</button>
-    <button class="tab" role="tab" data-go="reperes"><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
+    <button class="tab" role="tab" data-go="reperes"><span class="lp">Programmes</span><span class="le">Repères</span></button>
   </nav>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 50 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 15 h 20 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
-  <div class="elban">🎓 Mode élève : tu as les ateliers pour créer, te filmer et observer.</div>
+  <div class="elban"><span class="pt">🎓 💃 🎥 👀</span><span class="eltx">🎓 Mode élève : tu as les ateliers pour créer, te filmer et observer.</span></div>
   <div class="hero">
     <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 150C60 40 140 40 180 150" stroke="#D9A21B" stroke-width="3" fill="none" stroke-dasharray="4 8"/><circle cx="150" cy="60" r="34" fill="#F5E2D8"/><circle cx="60" cy="40" r="14" fill="#DFE8F1"/></svg>
     <div class="eyebrow">Atelier de création chorégraphique</div>
@@ -521,6 +553,7 @@ body.eleve .elban{display:flex}
     <p>Tire au sort un thème et un inducteur, pioche des cartes pour avancer dans ta création, joue avec les cinq paramètres du mouvement, puis compose et présente ta chorégraphie.</p>
     <div class="row">
       <div class="seg" role="group" aria-label="Niveau">
+        <button type="button" data-niv="p">Primaire</button>
         <button type="button" data-niv="c">Collège</button>
         <button type="button" data-niv="l">Lycée</button>
       </div>
@@ -541,13 +574,13 @@ body.eleve .elban{display:flex}
     <button type="button" data-prof data-go="fiche" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">👁️</span><b>Fiche du public</b><span>Choisir le contenu de la fiche du spectateur et l’imprimer, par groupe ou pour toute la séance.</span></button>
     <button type="button" data-go="saisie" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✍️</span><b><span class="lp">Saisie en direct</span><span class="le">Observer un groupe</span></b><span><span class="lp">Les spectateurs remplissent leur fiche sur la tablette ; vous notez l’étape atteinte par chaque groupe.</span><span class="le">Tu regardes un groupe danser et tu remplis ta fiche de spectateur.</span></span></button>
     <button type="button" data-prof data-go="suivi" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">📈</span><b>Suivi des séances</b><span>Ce que le public a vu, groupe par groupe et séance après séance, avec export pour le tableur.</span></button>
-    <button type="button" data-go="reperes" style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b><span class="lp">AFC, AFL et repères</span><span class="le">Repères</span></b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
+    <button type="button" data-go="reperes" style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b><span class="lp">Programmes et repères</span><span class="le">Repères</span></b><span>Programmes du primaire, attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
   </div>
 
   <div class="card elcard" data-prof style="margin-top:22px">
     <span class="ico">🎓</span>
     <div><div class="eyebrow">Pour les élèves</div><h2 class="h2" style="margin:2px 0 6px">Le mode élève</h2>
-    <p class="small muted">Sur la tablette de la classe ou sur leur téléphone, les élèves n’ont que les onglets que vous choisissez : par défaut tirage, cartes, paramètres, projet du groupe, <b>se filmer</b> et observer. La gestion de la classe, la commande et le suivi restent cachés.</p>
+    <p class="small muted">Sur la tablette de la classe ou sur leur téléphone, les élèves n’ont que les onglets que vous choisissez : par défaut tirage, cartes, paramètres, projet du groupe, <b>se filmer</b> et observer (au primaire : tirage, cartes, se filmer et observer, avec des pictogrammes). La gestion de la classe, la commande et le suivi restent cachés.</p>
     <div class="row" style="margin-top:12px"><button class="btn main sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="eltabs">⚙️ Choisir les onglets des élèves</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div></div>
   </div>
 
@@ -810,8 +843,8 @@ body.eleve .elban{display:flex}
 
 <!-- REPÈRES -->
 <section class="view" id="v-reperes" hidden>
-  <div class="eyebrow">Attendus et repères</div>
-  <h2 class="h2">AFC, AFL <span class="acc">et repères.</span></h2>
+  <div class="eyebrow">Programmes et repères</div>
+  <h2 class="h2">Du CP au lycée, <span class="acc">et des repères.</span></h2>
   <div class="card vid"><div class="vi" aria-hidden="true">🎬</div><div>
     <div class="eyebrow" style="margin:0">Vidéo · Doisneau Sport TV · 9 min 13</div>
     <h3>La danse en EPS, info ou intox ? Dix préjugés fréquents démontés</h3>
@@ -836,7 +869,7 @@ body.eleve .elban{display:flex}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Vous choisissez les onglets des élèves (« ⚙️ Onglets des élèves ») ; par défaut : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer ». Le lien pour les élèves reprend votre choix. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 4 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Vous choisissez les onglets des élèves (« ⚙️ Onglets des élèves ») ; par défaut : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer ». Le lien pour les élèves reprend votre choix. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 4 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Primaire : choisissez le niveau « Primaire » (CP au CM2) pour des thèmes, des inducteurs, des situations et une commande adaptés, une fiche du public à deux critères et un mode élève avec des pictogrammes.</li><li>Programmes : l’onglet Programmes présente le programme du primaire (cycles 2 et 3, 2026), les AFC du collège, les AFL du lycée et le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (primaire, collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -869,99 +902,113 @@ body.eleve .elban{display:flex}
 /* ========== DONNÉES ========== */
 /* n : "c" collège, "l" lycée, "cl" les deux */
 const THEMES=[
- {t:"La ville qui s’éveille",p:"Du sommeil à l’agitation : ralentis, accélérations, croisements dans la foule.",n:"cl"},
- {t:"Le musée la nuit",p:"Les statues s’animent quand les visiteurs sont partis, puis se figent au matin.",n:"cl"},
- {t:"La tempête",p:"Le calme, la montée du vent, le chaos, puis l’accalmie.",n:"cl"},
- {t:"La rencontre",p:"Deux mondes qui s’ignorent, s’approchent, se découvrent.",n:"cl"},
- {t:"Les machines",p:"Engrenages, répétitions, gestes mécaniques… et la panne.",n:"cl"},
- {t:"Le sport",p:"Les gestes sportifs ralentis, amplifiés, détournés.",n:"cl"},
+ {t:"La ville qui s’éveille",p:"Du sommeil à l’agitation : ralentis, accélérations, croisements dans la foule.",n:"pcl"},
+ {t:"Le musée la nuit",p:"Les statues s’animent quand les visiteurs sont partis, puis se figent au matin.",n:"pcl"},
+ {t:"La tempête",p:"Le calme, la montée du vent, le chaos, puis l’accalmie.",n:"pcl"},
+ {t:"La rencontre",p:"Deux mondes qui s’ignorent, s’approchent, se découvrent.",n:"pcl"},
+ {t:"Les machines",p:"Engrenages, répétitions, gestes mécaniques… et la panne.",n:"pcl"},
+ {t:"Le sport",p:"Les gestes sportifs ralentis, amplifiés, détournés.",n:"pcl"},
  {t:"L’individu et le groupe",p:"Suivre le groupe ou s’en détacher ? Un danseur qui résiste à l’unisson.",n:"cl"},
  {t:"L’humain et la machine",p:"Le corps vivant et le corps automatique : qui commande qui ?",n:"cl"},
  {t:"Le contact et le rejet",p:"S’attirer, se repousser, se toucher, s’éviter.",n:"cl"},
- {t:"La solidarité",p:"Seul, on tombe ; à plusieurs, on se relève.",n:"cl"},
+ {t:"La solidarité",p:"Seul, on tombe ; à plusieurs, on se relève.",n:"pcl"},
  {t:"Le harcèlement",p:"Le groupe qui isole, puis celui qui protège. Traiter avec délicatesse, sans désigner personne.",n:"cl"},
  {t:"L’emprise du téléphone",p:"Des corps attirés par l’écran, puis qui s’en libèrent.",n:"cl"},
  {t:"La société de consommation",p:"Acheter, accumuler, jeter, recommencer.",n:"l"},
  {t:"Les migrations",p:"Partir, traverser, arriver, être accueilli ou non.",n:"l"},
  {t:"Les droits des femmes",p:"Être empêchée, résister, prendre sa place.",n:"l"},
- {t:"L’environnement",p:"Une nature vivante, abîmée, puis qui reprend ses droits.",n:"cl"},
- {t:"Le voyage",p:"Le départ, le chemin, les obstacles, l’arrivée.",n:"cl"},
- {t:"Les éléments",p:"L’eau, le feu, l’air ou la terre : choisis-en un ou fais-les se rencontrer.",n:"c"},
- {t:"La forêt",p:"Les arbres, le vent dans les branches, les animaux qui se cachent.",n:"c"},
- {t:"La fête foraine",p:"Manèges, tours, chutes, cris et éclats de rire.",n:"c"},
- {t:"Le temps qui passe",p:"L’enfance, la vieillesse ; le jour, la nuit ; l’horloge qui s’emballe.",n:"cl"},
- {t:"Le rêve et le cauchemar",p:"Un rêve paisible qui bascule, puis le réveil.",n:"cl"},
- {t:"La foule",p:"Être pris dans le mouvement de tous, puis en sortir.",n:"cl"},
- {t:"Le miroir",p:"Soi et son reflet : l’un imite, l’autre se rebelle.",n:"c"},
- {t:"Les ombres",p:"Une ombre qui suit, qui grandit, qui se détache.",n:"c"},
+ {t:"L’environnement",p:"Une nature vivante, abîmée, puis qui reprend ses droits.",n:"pcl"},
+ {t:"Le voyage",p:"Le départ, le chemin, les obstacles, l’arrivée.",n:"pcl"},
+ {t:"Les éléments",p:"L’eau, le feu, l’air ou la terre : choisis-en un ou fais-les se rencontrer.",n:"pc"},
+ {t:"La forêt",p:"Les arbres, le vent dans les branches, les animaux qui se cachent.",n:"pc"},
+ {t:"La fête foraine",p:"Manèges, tours, chutes, cris et éclats de rire.",n:"pc"},
+ {t:"Le temps qui passe",p:"L’enfance, la vieillesse ; le jour, la nuit ; l’horloge qui s’emballe.",n:"pcl"},
+ {t:"Le rêve et le cauchemar",p:"Un rêve paisible qui bascule, puis le réveil.",n:"pcl"},
+ {t:"La foule",p:"Être pris dans le mouvement de tous, puis en sortir.",n:"pcl"},
+ {t:"Le miroir",p:"Soi et son reflet : l’un imite, l’autre se rebelle.",n:"pc"},
+ {t:"Les ombres",p:"Une ombre qui suit, qui grandit, qui se détache.",n:"pc"},
  {t:"L’attente",p:"Attendre le bus, une réponse, quelqu’un qui ne vient pas.",n:"cl"},
  {t:"La liberté",p:"Être enfermé, chercher une issue, s’échapper.",n:"cl"},
  {t:"Le conflit",p:"La tension monte, l’affrontement, puis la réconciliation ou la rupture.",n:"cl"},
  {t:"Un fait historique",p:"Un événement étudié en classe, raconté sans mots.",n:"l"},
- {t:"La mémoire",p:"Des souvenirs qui reviennent, se brouillent, s’effacent.",n:"l"}
+ {t:"La mémoire",p:"Des souvenirs qui reviennent, se brouillent, s’effacent.",n:"l"},
+ {t:"Le cirque",p:"Les jongleurs, les funambules, les clowns et les animaux de la piste.",n:"p"},
+ {t:"Les saisons",p:"Le printemps qui pousse, l’été qui brûle, l’automne qui tombe, l’hiver qui gèle.",n:"p"},
+ {t:"Les jouets qui s’animent",p:"La nuit, dans la chambre, les jouets se réveillent, puis se figent au matin.",n:"p"},
+ {t:"Le carnaval",p:"Des masques, des costumes, un défilé et une farandole.",n:"p"},
+ {t:"Dans l’espace",p:"Le décollage, les corps qui flottent, la marche sur la Lune.",n:"p"},
+ {t:"Le jardin",p:"Une graine qui germe, pousse, fleurit, puis se fane.",n:"p"},
+ {t:"Un conte",p:"Une histoire lue en classe, racontée avec le corps, sans les mots.",n:"p"}
 ];
 const CATS={oeuvre:"Œuvre d’art",choreo:"Œuvre chorégraphique",objet:"Objet ou matière",emotion:"Émotion",mots:"Mots, verbes, métaphores",perso:"Personnage ou animal",lieu:"Lieu, environnement",image:"Image, photo",son:"Monde sonore"};
 const INDS=[
- {c:"oeuvre",t:"Tuttomondo, Keith Haring",q:"Observe la fresque, relève des mots (porter, s’entraider, se tordre), traduis-les en gestes.",n:"cl"},
- {c:"oeuvre",t:"One Minute Sculptures, Erwin Wurm",q:"Avec une chaise ou un objet détourné, tiens une posture étonnante, puis anime-la.",n:"cl"},
- {c:"oeuvre",t:"La Danse, Henri Matisse",q:"Reprends la ronde du tableau : les mains qui se lâchent, l’élan, le cercle qui tourne.",n:"cl"},
- {c:"oeuvre",t:"L’Homme qui marche, Alberto Giacometti",q:"Une marche étirée, fine, obstinée : avance, ralentis, repars.",n:"cl"},
+ {c:"oeuvre",t:"Tuttomondo, Keith Haring",q:"Observe la fresque, relève des mots (porter, s’entraider, se tordre), traduis-les en gestes.",n:"pcl"},
+ {c:"oeuvre",t:"One Minute Sculptures, Erwin Wurm",q:"Avec une chaise ou un objet détourné, tiens une posture étonnante, puis anime-la.",n:"pcl"},
+ {c:"oeuvre",t:"La Danse, Henri Matisse",q:"Reprends la ronde du tableau : les mains qui se lâchent, l’élan, le cercle qui tourne.",n:"pcl"},
+ {c:"oeuvre",t:"L’Homme qui marche, Alberto Giacometti",q:"Une marche étirée, fine, obstinée : avance, ralentis, repars.",n:"pcl"},
  {c:"oeuvre",t:"Golconde, René Magritte",q:"Des personnages identiques suspendus : unisson, immobilité, pluie de corps.",n:"l"},
- {c:"oeuvre",t:"La Grande Vague, Hokusai",q:"La vague qui monte, se suspend, retombe et emporte tout.",n:"cl"},
- {c:"oeuvre",t:"Les mobiles d’Alexander Calder",q:"Des corps reliés qui s’équilibrent : quand l’un bouge, tous bougent.",n:"cl"},
+ {c:"oeuvre",t:"La Grande Vague, Hokusai",q:"La vague qui monte, se suspend, retombe et emporte tout.",n:"pcl"},
+ {c:"oeuvre",t:"Les mobiles d’Alexander Calder",q:"Des corps reliés qui s’équilibrent : quand l’un bouge, tous bougent.",n:"pcl"},
  {c:"oeuvre",t:"Relativité, M. C. Escher",q:"Des escaliers impossibles : monter, descendre, changer d’orientation.",n:"l"},
  {c:"oeuvre",t:"Le Cri, Edvard Munch",q:"Une émotion qui déforme tout le corps, puis l’espace autour.",n:"cl"},
  {c:"choreo",t:"Opus 14, Kader Attou",q:"Un grand unisson de groupe, puis des groupes qui se forment et se défont.",n:"cl"},
  {c:"choreo",t:"Café Müller, Pina Bausch",q:"Des chaises sur le chemin, des corps qui tombent et se relèvent.",n:"l"},
  {c:"choreo",t:"Rosas danst Rosas, Anne Teresa De Keersmaeker",q:"Des gestes simples répétés, en accumulation et en canon, sur chaises.",n:"l"},
- {c:"choreo",t:"Accumulation, Trisha Brown",q:"Un geste, puis deux, puis trois : construis ta phrase en accumulation.",n:"cl"},
+ {c:"choreo",t:"Accumulation, Trisha Brown",q:"Un geste, puis deux, puis trois : construis ta phrase en accumulation.",n:"pcl"},
  {c:"choreo",t:"May B, Maguy Marin",q:"Un groupe soudé qui avance en traînant les pieds, en se tenant.",n:"l"},
- {c:"choreo",t:"Pixel, Mourad Merzouki",q:"Des corps qui jouent avec des lignes et des points lumineux imaginaires.",n:"cl"},
- {c:"choreo",t:"Näss, Fouad Boussouf",q:"Énergie, répétition, transe collective : le groupe frappe le sol ensemble.",n:"cl"},
+ {c:"choreo",t:"Pixel, Mourad Merzouki",q:"Des corps qui jouent avec des lignes et des points lumineux imaginaires.",n:"pcl"},
+ {c:"choreo",t:"Näss, Fouad Boussouf",q:"Énergie, répétition, transe collective : le groupe frappe le sol ensemble.",n:"pcl"},
  {c:"choreo",t:"My Rock, Jean-Claude Gallotta",q:"Des duos et des solos portés par des chansons rock : l’élan, la fougue.",n:"l"},
- {c:"objet",t:"Une chaise",q:"Joue avec la chaise, fais comme si elle était autre chose, puis deviens la chaise.",n:"cl"},
- {c:"objet",t:"Un carton",q:"Danse avec le carton, dedans, dessous, autour : il te cache, te porte, t’enferme.",n:"c"},
- {c:"objet",t:"Une balle imaginaire",q:"Elle est fragile, puis lourde, elle se dégonfle, puis devient incontrôlable.",n:"cl"},
- {c:"objet",t:"Un journal",q:"Il vole, se froisse, se déchire, devient une cape ou un mur.",n:"c"},
- {c:"objet",t:"Un grand tissu",q:"Il flotte, enveloppe, relie deux danseurs, se tend et se relâche.",n:"cl"},
- {c:"objet",t:"Un ballon de baudruche",q:"On le gonfle, il s’envole, il éclate.",n:"c"},
- {c:"objet",t:"Une corde",q:"Elle relie, elle tire, elle sépare, elle se tend.",n:"cl"},
- {c:"objet",t:"Un élastique géant imaginaire",q:"Tu es attaché : tu t’éloignes, il te ramène.",n:"cl"},
- {c:"objet",t:"Un parapluie",q:"Il protège, s’envole avec le vent, se retourne.",n:"c"},
- {c:"emotion",t:"De la joie à la peur",q:"Une émotion qui change en cours de route : montre le moment où tout bascule.",n:"cl"},
- {c:"emotion",t:"De la colère au calme",q:"La colère qui explose, puis qui s’apaise petit à petit.",n:"cl"},
- {c:"emotion",t:"La surprise",q:"Le corps qui sursaute, se fige, puis découvre.",n:"cl"},
- {c:"emotion",t:"La tristesse",q:"Un corps lourd qui cherche à se relever.",n:"cl"},
- {c:"emotion",t:"La fraternité",q:"Se tenir, se porter, avancer ensemble.",n:"cl"},
- {c:"emotion",t:"L’ennui",q:"Le temps qui ne passe pas : des gestes lents, répétés, qui s’arrêtent.",n:"cl"},
- {c:"mots",t:"Glisser, tomber, rebondir",q:"Enchaîne les trois verbes, puis change leur ordre.",n:"cl"},
- {c:"mots",t:"S’étirer, tourner, s’effondrer",q:"Trois actions à relier en une phrase.",n:"cl"},
+ {c:"objet",t:"Une chaise",q:"Joue avec la chaise, fais comme si elle était autre chose, puis deviens la chaise.",n:"pcl"},
+ {c:"objet",t:"Un carton",q:"Danse avec le carton, dedans, dessous, autour : il te cache, te porte, t’enferme.",n:"pc"},
+ {c:"objet",t:"Une balle imaginaire",q:"Elle est fragile, puis lourde, elle se dégonfle, puis devient incontrôlable.",n:"pcl"},
+ {c:"objet",t:"Un journal",q:"Il vole, se froisse, se déchire, devient une cape ou un mur.",n:"pc"},
+ {c:"objet",t:"Un grand tissu",q:"Il flotte, enveloppe, relie deux danseurs, se tend et se relâche.",n:"pcl"},
+ {c:"objet",t:"Un ballon de baudruche",q:"On le gonfle, il s’envole, il éclate.",n:"pc"},
+ {c:"objet",t:"Une corde",q:"Elle relie, elle tire, elle sépare, elle se tend.",n:"pcl"},
+ {c:"objet",t:"Un élastique géant imaginaire",q:"Tu es attaché : tu t’éloignes, il te ramène.",n:"pcl"},
+ {c:"objet",t:"Un parapluie",q:"Il protège, s’envole avec le vent, se retourne.",n:"pc"},
+ {c:"emotion",t:"De la joie à la peur",q:"Une émotion qui change en cours de route : montre le moment où tout bascule.",n:"pcl"},
+ {c:"emotion",t:"De la colère au calme",q:"La colère qui explose, puis qui s’apaise petit à petit.",n:"pcl"},
+ {c:"emotion",t:"La surprise",q:"Le corps qui sursaute, se fige, puis découvre.",n:"pcl"},
+ {c:"emotion",t:"La tristesse",q:"Un corps lourd qui cherche à se relever.",n:"pcl"},
+ {c:"emotion",t:"La fraternité",q:"Se tenir, se porter, avancer ensemble.",n:"pcl"},
+ {c:"emotion",t:"L’ennui",q:"Le temps qui ne passe pas : des gestes lents, répétés, qui s’arrêtent.",n:"pcl"},
+ {c:"mots",t:"Glisser, tomber, rebondir",q:"Enchaîne les trois verbes, puis change leur ordre.",n:"pcl"},
+ {c:"mots",t:"S’étirer, tourner, s’effondrer",q:"Trois actions à relier en une phrase.",n:"pcl"},
  {c:"mots",t:"Pousser, tirer, soulever",q:"Des actions avec un partenaire, sans jamais le brusquer.",n:"cl"},
- {c:"mots",t:"Tu es une plume portée par le vent",q:"Laisse le vent décider pour toi : léger, flottant, imprévisible.",n:"cl"},
- {c:"mots",t:"Ton corps est un ballon de baudruche percé",q:"Il se vide petit à petit, puis se regonfle.",n:"cl"},
- {c:"mots",t:"Tes articulations sont de la guimauve",q:"Un corps mou qui cherche à tenir debout.",n:"c"},
- {c:"mots",t:"Le gros mot",q:"Écris un mot de quatre lettres avec quatre parties du corps différentes.",n:"c"},
- {c:"perso",t:"Le robot",q:"Des gestes saccadés, des arrêts nets, une batterie qui faiblit.",n:"c"},
- {c:"perso",t:"La personne âgée",q:"Un corps qui ralentit, mais un regard plein de souvenirs.",n:"cl"},
- {c:"perso",t:"Le sumo",q:"Lourd, ancré dans le sol, puis soudain explosif.",n:"c"},
- {c:"perso",t:"Le mannequin de vitrine",q:"Des poses figées qui changent quand personne ne regarde.",n:"cl"},
- {c:"perso",t:"Le marionnettiste",q:"L’un tire des fils imaginaires, l’autre se laisse guider.",n:"c"},
- {c:"perso",t:"Un animal",q:"Un félin, un oiseau, un serpent : choisis sa façon de bouger, pas son apparence.",n:"c"},
- {c:"perso",t:"Le dompteur et ses lions",q:"Un danseur dirige le groupe à distance, par le geste et le regard.",n:"c"},
- {c:"lieu",t:"Des faisceaux lumineux à franchir",q:"Passe entre des rayons laser imaginaires sans les toucher.",n:"cl"},
- {c:"lieu",t:"Le quai de gare",q:"Attendre, courir, dire au revoir, se retrouver.",n:"cl"},
+ {c:"mots",t:"Tu es une plume portée par le vent",q:"Laisse le vent décider pour toi : léger, flottant, imprévisible.",n:"pcl"},
+ {c:"mots",t:"Ton corps est un ballon de baudruche percé",q:"Il se vide petit à petit, puis se regonfle.",n:"pcl"},
+ {c:"mots",t:"Tes articulations sont de la guimauve",q:"Un corps mou qui cherche à tenir debout.",n:"pc"},
+ {c:"mots",t:"Le gros mot",q:"Écris un mot de quatre lettres avec quatre parties du corps différentes.",n:"pc"},
+ {c:"perso",t:"Le robot",q:"Des gestes saccadés, des arrêts nets, une batterie qui faiblit.",n:"pc"},
+ {c:"perso",t:"La personne âgée",q:"Un corps qui ralentit, mais un regard plein de souvenirs.",n:"pcl"},
+ {c:"perso",t:"Le sumo",q:"Lourd, ancré dans le sol, puis soudain explosif.",n:"pc"},
+ {c:"perso",t:"Le mannequin de vitrine",q:"Des poses figées qui changent quand personne ne regarde.",n:"pcl"},
+ {c:"perso",t:"Le marionnettiste",q:"L’un tire des fils imaginaires, l’autre se laisse guider.",n:"pc"},
+ {c:"perso",t:"Un animal",q:"Un félin, un oiseau, un serpent : choisis sa façon de bouger, pas son apparence.",n:"pc"},
+ {c:"perso",t:"Le dompteur et ses lions",q:"Un danseur dirige le groupe à distance, par le geste et le regard.",n:"pc"},
+ {c:"lieu",t:"Des faisceaux lumineux à franchir",q:"Passe entre des rayons laser imaginaires sans les toucher.",n:"pcl"},
+ {c:"lieu",t:"Le quai de gare",q:"Attendre, courir, dire au revoir, se retrouver.",n:"pcl"},
  {c:"lieu",t:"La salle d’attente",q:"Des gestes de patience, d’agacement, de regard vers la porte.",n:"cl"},
- {c:"lieu",t:"Le labyrinthe",q:"Chercher la sortie, se tromper, revenir sur ses pas.",n:"cl"},
- {c:"lieu",t:"Sous l’eau",q:"Des gestes ralentis, flottants, une respiration retenue.",n:"cl"},
- {c:"lieu",t:"Le désert",q:"La chaleur, le vent de sable, la marche qui épuise.",n:"cl"},
- {c:"image",t:"Trois photos de postures",q:"Prends trois postures photographiées et trouve comment passer de l’une à l’autre.",n:"cl"},
- {c:"image",t:"Une photo de foule",q:"Reproduis la photo, puis anime-la pendant 10 secondes.",n:"cl"},
+ {c:"lieu",t:"Le labyrinthe",q:"Chercher la sortie, se tromper, revenir sur ses pas.",n:"pcl"},
+ {c:"lieu",t:"Sous l’eau",q:"Des gestes ralentis, flottants, une respiration retenue.",n:"pcl"},
+ {c:"lieu",t:"Le désert",q:"La chaleur, le vent de sable, la marche qui épuise.",n:"pcl"},
+ {c:"image",t:"Trois photos de postures",q:"Prends trois postures photographiées et trouve comment passer de l’une à l’autre.",n:"pcl"},
+ {c:"image",t:"Une photo de foule",q:"Reproduis la photo, puis anime-la pendant 10 secondes.",n:"pcl"},
  {c:"image",t:"Une photo de presse",q:"Une image d’actualité étudiée en classe, transformée en tableau dansé.",n:"l"},
  {c:"image",t:"Une affiche de film",q:"Ce qui se passe juste avant et juste après l’image.",n:"cl"},
- {c:"son",t:"Un battement de cœur",q:"Il accélère, ralentit, s’arrête un instant.",n:"cl"},
- {c:"son",t:"La pluie qui tombe",q:"Des gouttes isolées, puis l’averse, puis le silence.",n:"cl"},
- {c:"son",t:"Des bruits de chantier",q:"Frapper, percer, soulever, transporter.",n:"c"},
- {c:"son",t:"Le silence",q:"Danser sans musique, en écoutant les autres pour partir et s’arrêter ensemble.",n:"l"}
+ {c:"son",t:"Un battement de cœur",q:"Il accélère, ralentit, s’arrête un instant.",n:"pcl"},
+ {c:"son",t:"La pluie qui tombe",q:"Des gouttes isolées, puis l’averse, puis le silence.",n:"pcl"},
+ {c:"son",t:"Des bruits de chantier",q:"Frapper, percer, soulever, transporter.",n:"pc"},
+ {c:"son",t:"Le silence",q:"Danser sans musique, en écoutant les autres pour partir et s’arrêter ensemble.",n:"l"},
+ {c:"oeuvre",t:"Danseuses bleues, Edgar Degas",q:"Prends les poses des danseuses du tableau, puis passe de l’une à l’autre.",n:"p"},
+ {c:"emotion",t:"Pressé, fatigué, surpris, joyeux",q:"Marche dans la salle ; au signal, change d’état. Tout ton corps doit le montrer.",n:"p"},
+ {c:"mots",t:"Mou, résistant, lourd",q:"Danse comme de la pâte molle, puis comme un ressort, puis comme un rocher.",n:"p"},
+ {c:"perso",t:"Le chat qui se réveille",q:"Il s’étire, bâille, avance à pas de velours, puis bondit.",n:"p"},
+ {c:"perso",t:"La poupée de chiffon",q:"Ton corps se laisse tomber, se relève et se balance, tout mou.",n:"p"},
+ {c:"image",t:"Une page d’album",q:"Une image d’un album lu en classe : prends la pose, puis fais-la bouger.",n:"p"},
+ {c:"son",t:"Le tambour",q:"Un coup : un geste. Deux coups : un saut. Le tambour s’arrête : statue !",n:"p"}
 ];
 const CTRS=[
  "Chaque danseur passe au moins une fois au sol",
@@ -1044,6 +1091,8 @@ const PARAMS=[
   comp:["Tout le corps ou une partie","Tête, buste, bras, jambes, bassin","Articulations : poignets, coudes, genoux","Formes : arrondie, anguleuse, tordue, étirée","Appuis : pieds, mains, genoux, dos","Actions : sauter, tourner, chuter, rouler","Le regard","Coordination et dissociation","Le point de départ du geste"],
   lev:"Change la partie du corps qui fait le geste, ou la forme du corps.",
   sit:[
+   {t:"Tout le corps danse",d:"La musique joue : l’enseignant annonce une partie du corps (la tête, les mains, le buste, une jambe), elle seule danse, puis tout le corps.",n:"p",s:"Programme du cycle 2"},
+   {t:"Les états",d:"Marche dans la salle. Au signal, tu es pressé, fatigué, surpris ou joyeux : ton corps le montre, sans parler.",n:"p",s:"Programme du cycle 2"},
    {t:"Le gros mot",d:"Écris un mot de quatre lettres dans l’espace avec quatre parties du corps différentes : la tête, le coude, le genou, le bassin.",n:"cl",s:"Top idées"},
    {t:"Le marionnettiste",d:"À deux : l’un tire des fils imaginaires attachés aux articulations de l’autre, qui se laisse guider.",n:"c",s:"Top idées"},
    {t:"Statues de glace",d:"Fige-toi dans une forme, puis fonds lentement en partant d’une seule partie du corps.",n:"c",s:"Top idées"},
@@ -1055,6 +1104,8 @@ const PARAMS=[
   comp:["Niveaux : haut, moyen, sol","Amplitude : petit, grand","Directions : avant, arrière, côté","Orientation : face, profil, dos","Trajets : droit, courbe, diagonale, zigzag","Formations : ligne, cercle, colonne, croix","Près ou loin du public","Près du corps ou loin du corps"],
   lev:"Change le niveau, l’amplitude ou le trajet.",
   sit:[
+   {t:"Très grand, très petit",d:"Danse en prenant toute la place possible, puis en te faisant le plus petit possible. Occupe tout l’espace sans toucher personne.",n:"p",s:"Programme du cycle 2"},
+   {t:"Les repères de la scène",d:"Des repères au sol : devant, fond de scène, côté. Refais ta phrase face au public, puis de profil, puis au fond.",n:"p",s:"Programme du cycle 2"},
    {t:"Les trois zones",d:"La salle est coupée en trois zones : haut, moyen, sol. À chaque zone, ton mouvement change de niveau.",n:"c",s:"Top idées"},
    {t:"De haut en bas",d:"Passe de debout au sol en dix étapes, puis remonte en dix étapes différentes.",n:"cl",s:"Top idées"},
    {t:"Lignes et contours",d:"Dessine un trajet sur une feuille (ligne, courbe, spirale), puis danse-le au sol.",n:"cl",s:"Top idées"},
@@ -1066,6 +1117,8 @@ const PARAMS=[
   comp:["Lent, rapide","Accéléré, ralenti","Arrêts, immobilité","Rythme régulier ou irrégulier","Avec la musique ou contre elle","Le silence","La durée d’un geste","Les comptes et les phrases musicales"],
   lev:"Change la vitesse, ajoute un arrêt ou va contre la musique.",
   sit:[
+   {t:"Statues musicales",d:"Tu danses avec la musique ; quand elle s’arrête, tu deviens statue. Change de statue à chaque arrêt.",n:"p",s:"Primaire"},
+   {t:"Les chemins rythmés",d:"Suis un chemin tracé au sol (ligne droite, cercle, carré) en dansant vite, lentement ou de façon saccadée selon le rythme.",n:"p",s:"Programme du cycle 2"},
    {t:"Les vitesses",d:"Au signal, marche à la vitesse annoncée : de 1 très lent à 4 très rapide, 0 pour l’arrêt net.",n:"cl",s:"TD3 L3, échauffement"},
    {t:"Contre la musique",d:"Sur une musique lente, fais des gestes rapides ; sur une musique rapide, des gestes lents.",n:"cl",s:"Sambolera"},
    {t:"Statues magiques",d:"Danse librement et fige-toi quand la musique s’arrête. Repars dès qu’elle revient.",n:"c",s:"Top idées"},
@@ -1077,6 +1130,8 @@ const PARAMS=[
   comp:["Fluide ou saccadé","Fort ou doux","Lourd ou léger","Soudain ou maintenu","Direct ou sinueux","Tonique ou relâché","Explosif","Bref ou prolongé"],
   lev:"Change la qualité : rends le geste fluide, saccadé, lourd ou explosif.",
   sit:[
+   {t:"Mou, résistant, lourd",d:"Danse comme de la pâte molle, puis comme un ressort, puis comme un rocher. Le public devine la matière.",n:"p",s:"Programme du cycle 2"},
+   {t:"Le robot et la poupée",d:"Un même geste, fait par un robot (saccadé), puis par une poupée de chiffon (tout mou).",n:"p",s:"Primaire"},
    {t:"Le vent",d:"Le vent te caresse, te fait tourbillonner, te secoue, te pousse, puis te plaque au sol.",n:"c",s:"Top idées"},
    {t:"L’eau",d:"Flotte, ruisselle, ondule, puis jaillis et éclabousse.",n:"c",s:"Top idées"},
    {t:"Les métaphores",d:"Tu es une plume portée par le vent ; ton corps est un ballon percé ; tes articulations sont de la guimauve.",n:"cl",s:"Robin et al., 2021"},
@@ -1088,6 +1143,8 @@ const PARAMS=[
   comp:["Seul, en duo, en trio, en groupe","Unisson, canon, cascade","Contact, porté, appui","Face à face, côte à côte, dos à dos","Proche, loin","Rencontrer, se séparer, croiser, frôler, éviter","Un meneur et des suiveurs","Le regard vers le public"],
   lev:"Change la relation : à l’unisson, en canon, en contact ou en opposition.",
   sit:[
+   {t:"Le miroir à deux",d:"Face à face, l’un guide, l’autre fait pareil, comme dans un miroir. Au signal, on change de guide.",n:"p",s:"Primaire"},
+   {t:"La vague",d:"En ligne : le geste part du premier danseur et passe à son voisin, comme des dominos (la cascade).",n:"p",s:"Programme du cycle 2"},
    {t:"Le miroir",d:"Face à face, l’un guide, l’autre reflète. Au signal, on change de guide sans s’arrêter.",n:"cl",s:"Sambolera, corpus"},
    {t:"Voyage main contre main",d:"À deux, mains en contact, traversez la salle sans jamais perdre le contact.",n:"c",s:"Top idées"},
    {t:"Le dompteur et ses lions",d:"Un dompteur dirige le groupe à distance, par le geste et le regard.",n:"c",s:"Top idées"},
@@ -1124,10 +1181,13 @@ const GRILLE={
 };
 const CHECK={
  c:["Un thème lisible pour le public","Un début et une fin immobiles","Chaque danseur passe au moins une fois au sol","Au moins un porté, avec une parade","Au moins deux procédés chorégraphiques","Deux formations et une traversée","Des contrastes de temps et d’énergie","Chacun a un rôle dans le groupe"],
+ p:["Un début et une fin immobiles","Une phrase de deux ou trois mouvements, apprise par cœur","Tout le corps danse : bras, jambes, tête, buste","Danser très grand et très petit","Un moment tous ensemble, à l’unisson","Une émotion que le public reconnaît"],
  l:["Un titre et une intention écrite","Durée entre 1 min 30 et 2 min 30","Une motricité expressive (corps, espace, temps, énergie, relation)","Des procédés de composition variés et au service du propos","Une structure claire : début, développement, fin","Des espaces et des formations choisis","Une préparation individuelle et collective (échauffement, concentration)","Des rôles choisis et assumés au service du groupe"]
 };
 /* la commande : modèles au choix, ou celle de l’enseignant ; 👁️ = aussi observé par le public */
 const CMDP={
+ p:[["cy2","Cycle 2 (CP, CE1, CE2)",CHECK.p,[5]],
+  ["cy3","Cycle 3 (CM1, CM2)",["Un début, un milieu et une fin","Une phrase dansée fluide et mémorisée","Au moins deux procédés (répétition, unisson, cascade, canon)","Des places choisies sur la scène : devant, au fond, de face, de profil","Un changement de vitesse ou d’énergie","Une émotion ou une histoire que le public reconnaît"],[5]]],
  c:[["c4","Cycle 4 (5e à 3e)",CHECK.c,[1,2,3]],
   ["c6","6e, première création",["Un début et une fin immobiles","Une phrase dansée tous ensemble, à l’unisson","Au moins deux formations (ligne, cercle, groupe serré)","Un passage au sol","Un moment en contact avec un partenaire","Un changement de vitesse (lent, rapide, arrêt)"],[0,1,3]],
   ["proc","Les procédés de composition",["Un début et une fin immobiles","Un canon","Une accumulation","Un unisson","Une question-réponse","Un moment de solo pendant que le groupe est immobile"],[1,2,3,4]]],
@@ -1146,12 +1206,12 @@ function cmdName(){const m=cmdOf();const d=CMDP[S.niv].find(x=>x[0]===m.k);retur
 let CMDCB=null;
 function cmdDlg(cb){if(cb)CMDCB=cb;const m=cmdOf(),c=C();
  dlg(`<h3 id="dlg-t">Choisir la commande</h3>
- <p class="small muted">La commande, c’est la liste de ce que la danse doit contenir. Elle vaut pour ${c?"la classe « "+esc(c.nom)+" »":"le "+(S.niv==="c"?"collège":"lycée")} : on la retrouve dans « Construire » et, pour les points marqués 👁️, sur la fiche du public.</p>
+ <p class="small muted">La commande, c’est la liste de ce que la danse doit contenir. Elle vaut pour ${c?"la classe « "+esc(c.nom)+" »":"le "+nivL(S.niv)} : on la retrouve dans « Construire » et, pour les points marqués 👁️, sur la fiche du public.</p>
  <span class="f">Partir d’un modèle</span><div class="seg wrap" role="group" aria-label="Modèles de commande">${CMDP[S.niv].map(d=>`<button type="button" data-cmdp="${d[0]}" aria-pressed="${m.k===d[0]}">${esc(d[1])}</button>`).join("")}<button type="button" data-cmdp="perso" aria-pressed="${m.k==="perso"}">Ma commande</button></div>
  <span class="f" style="margin-top:14px">Les points de la commande</span>
  <div class="cmdl">${m.it.map((x,i)=>`<div class="cmdr"><input type="text" data-ci="${i}" value="${esc(x.t)}" aria-label="Point ${i+1}"><button type="button" class="cmdo" data-co="${i}" aria-pressed="${!!x.o}" title="Observé par le public" aria-label="Observé par le public">👁️</button><button type="button" class="cmdx" data-cx="${i}" aria-label="Retirer ce point">✕</button></div>`).join("")}</div>
  <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="cmd-new" placeholder="Ajouter un point, ex. : un passage au ralenti" style="flex:1;min-width:0"><button class="btn sm" type="button" id="cmd-add">Ajouter</button></div>
- <p class="note" style="margin-top:8px">👁️ allumé : le point est aussi sur la fiche du public (vu, pas vu). Gardez-en trois ou quatre, faciles à voir depuis la place du public.</p>
+ <p class="note" style="margin-top:8px">👁️ allumé : le point est aussi sur la fiche du public (vu, pas vu). ${S.niv==="p"?"Au primaire, un ou deux points 👁️ au maximum : les spectateurs jugent mieux avec peu de critères.":"Gardez-en trois ou quatre, faciles à voir depuis la place du public."}</p>
  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn main" type="button" id="cmd-ok">Terminé</button></div>`);
  const dl=$("#dlg");
  const mod=fn=>{const n=cmdOf();n.it=n.it.map(x=>({t:x.t,o:!!x.o}));fn(n);n.k="perso";cmdSet(n);};
@@ -1159,7 +1219,7 @@ function cmdDlg(cb){if(cb)CMDCB=cb;const m=cmdOf(),c=C();
   const d=CMDP[S.niv].find(x=>x[0]===k);const go=()=>{cmdSet({k,it:d[2].map((t,i)=>({t,o:d[3].indexOf(i)>=0}))});cmdDlg();};
   if(cmdOf().k==="perso")ask("Remplacer votre commande ?","Votre liste sera remplacée par le modèle « "+d[1]+" ».","Remplacer",()=>{go();});else go();});
  dl.querySelectorAll("[data-ci]").forEach(inp=>inp.oninput=()=>mod(n=>{n.it[+inp.dataset.ci].t=inp.value;}));
- dl.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{mod(n=>{const x=n.it[+b.dataset.co];x.o=!x.o;});cmdDlg();});
+ dl.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{const x0=cmdOf().it[+b.dataset.co];if(S.niv==="p"&&!x0.o&&cmdOf().it.filter(x=>x.o).length>=2){toast("Au primaire, deux points 👁️ au maximum");return;}mod(n=>{const x=n.it[+b.dataset.co];x.o=!x.o;});cmdDlg();});
  dl.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{if(cmdOf().it.length<=1){toast("Gardez au moins un point");return;}mod(n=>{n.it.splice(+b.dataset.cx,1);});cmdDlg();});
  const add=()=>{const v=$("#cmd-new").value.trim();if(!v)return;mod(n=>{n.it.push({t:v,o:false});});cmdDlg();const f=$("#cmd-new");if(f)f.focus();};
  $("#cmd-add").onclick=add;$("#cmd-new").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add();}};
@@ -1178,30 +1238,37 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const okN=n=>!n||n==="cl"||n.indexOf(S.niv)>=0;
+const NIVL={p:"primaire",c:"collège",l:"lycée"};
+const nivL=n=>NIVL[n]||"collège";
+const okN=n=>!n||n.indexOf(S.niv)>=0;
+const ntag=n=>n&&n.length===1?({p:"Primaire",c:"Collège",l:"Lycée"}[n]||""):"";
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200);}
 
 /* listes complètes avec identifiants */
-const allT=()=>THEMES.map((x,i)=>Object.assign({id:"t"+i},x)).concat(S.ajT.map(x=>Object.assign({aj:1,n:"cl"},x)));
-const allI=()=>INDS.map((x,i)=>Object.assign({id:"i"+i},x)).concat(S.ajI.map(x=>Object.assign({aj:1,n:"cl"},x)));
+const allT=()=>THEMES.map((x,i)=>Object.assign({id:"t"+i},x)).concat(S.ajT.map(x=>Object.assign({aj:1,n:"pcl"},x)));
+const allI=()=>INDS.map((x,i)=>Object.assign({id:"i"+i},x)).concat(S.ajI.map(x=>Object.assign({aj:1,n:"pcl"},x)));
 const allC=()=>CTRS.map((t,i)=>({id:"c"+i,t}));
 const catOn=c=>S.cats[c]!==false;
 const poolT=()=>allT().filter(x=>!S.off[x.id]&&okN(x.n));
 const poolI=()=>allI().filter(x=>!S.off[x.id]&&okN(x.n)&&catOn(x.c));
-const poolC=()=>allC().filter(x=>!S.off[x.id]);
+const CTNP=["c1"];/* pas de porté au primaire */
+const poolC=()=>allC().filter(x=>!S.off[x.id]&&!(S.niv==="p"&&CTNP.indexOf(x.id)>=0));
 
 /* ========== NAVIGATION ========== */
 const VIEWS=["accueil","classe","tirage","cartes","parametres","transformer","procedes","construire","video","fiche","saisie","suivi","reperes"];
 const PROFV=["classe","fiche","suivi"];
 const ELV=[["tirage","🎲","Tirage"],["cartes","🃏","Cartes"],["parametres","🧭","Les 5 paramètres"],["transformer","✨","Transformer un geste"],["procedes","🔁","Procédés"],["construire","🛠️","Construire"],["video","🎥","Se filmer"],["saisie","✍️","Observer"],["reperes","📚","Repères"]];
 const ELDEF=["tirage","cartes","parametres","construire","video","saisie"];
-function elTabs(){const k=ELV.map(x=>x[0]);const t=Array.isArray(S.elTabs)?S.elTabs.filter(x=>k.indexOf(x)>=0):ELDEF.slice();return t.length?t:ELDEF.slice();}
+const ELDEFP=["tirage","cartes","video","saisie"];/* primaire : encore plus simple */
+const elKey=()=>S.niv==="p"?"elTabsP":"elTabs";
+const elDef=()=>(S.niv==="p"?ELDEFP:ELDEF).slice();
+function elTabs(){const k=ELV.map(x=>x[0]),v=S[elKey()];const t=Array.isArray(v)?v.filter(x=>k.indexOf(x)>=0):elDef();return t.length?t:elDef();}
 function elOk(v){return ELV.every(x=>x[0]!==v)||elTabs().indexOf(v)>=0;}
 function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(S.mEl&&(PROFV.indexOf(v)>=0||!elOk(v)))v="accueil";if(v!=="video"&&typeof vdStop==="function")vdStop(true);if(v==="saisie"&&S.mEl)UI.mode="fiche";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();fillSoon();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
-function setNiv(n){S.niv=n;const c=C();if(c)c.niv=n;save();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
+function setNiv(n){S.niv=n;const c=C();if(c)c.niv=n;save();applyEl();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(b)setNiv(b.dataset.niv);});
 
 /* ========== ACCUEIL ========== */
@@ -1249,9 +1316,9 @@ function renderRes(anim){
  const multi=S.res.length>1;
  box.innerHTML=S.res.map((r,g)=>`<article class="gcard">
   ${multi?`<h3><span class="tag">${esc(gName(g))}</span></h3>`:""}
-  <div class="slot th" data-s="th" data-g="${g}"><div class="k">Thème</div><div class="v">${esc(r.th.t)}</div>${r.th.p?`<div class="p">${esc(r.th.p)}</div>`:""}<button class="lock" type="button" data-lock="lt" data-g="${g}" aria-pressed="${r.lt}" aria-label="Verrouiller le thème">${r.lt?"🔒":"🔓"}</button></div>
-  <div class="slot in" data-s="ind" data-g="${g}"><div class="k">Inducteur · ${esc(CATS[r.ind.c]||"")}</div><div class="v">${esc(r.ind.t)}</div>${r.ind.q?`<div class="p">${esc(r.ind.q)}</div>`:""}${voirLink(r.ind.c,r.ind.t)}<button class="lock" type="button" data-lock="li" data-g="${g}" aria-pressed="${r.li}" aria-label="Verrouiller l’inducteur">${r.li?"🔒":"🔓"}</button></div>
-  ${rCs(r).map((c,i,a)=>{const l=!!rLcs(r)[i];return `<div class="slot ct" data-s="ct" data-ci="${i}" data-g="${g}"><div class="k">Contrainte${a.length>1?" "+(i+1):""}</div><div class="v" style="font-size:1.08rem">${esc(c.t)}</div><button class="lock" type="button" data-lock="lc" data-ci="${i}" data-g="${g}" aria-pressed="${l}" aria-label="Verrouiller la contrainte${a.length>1?" "+(i+1):""}">${l?"🔒":"🔓"}</button></div>`;}).join("")}
+  <div class="slot th" data-s="th" data-g="${g}"><div class="k"><span class="pk">🎭</span><span class="kt">Thème</span></div><div class="v">${esc(r.th.t)}</div>${r.th.p?`<div class="p">${esc(r.th.p)}</div>`:""}<button class="lock" type="button" data-lock="lt" data-g="${g}" aria-pressed="${r.lt}" aria-label="Verrouiller le thème">${r.lt?"🔒":"🔓"}</button></div>
+  <div class="slot in" data-s="ind" data-g="${g}"><div class="k"><span class="pk">${CATI[r.ind.c]||"💡"}</span><span class="kt">Inducteur · ${esc(CATS[r.ind.c]||"")}</span></div><div class="v">${esc(r.ind.t)}</div>${r.ind.q?`<div class="p">${esc(r.ind.q)}</div>`:""}${voirLink(r.ind.c,r.ind.t)}<button class="lock" type="button" data-lock="li" data-g="${g}" aria-pressed="${r.li}" aria-label="Verrouiller l’inducteur">${r.li?"🔒":"🔓"}</button></div>
+  ${rCs(r).map((c,i,a)=>{const l=!!rLcs(r)[i];return `<div class="slot ct" data-s="ct" data-ci="${i}" data-g="${g}"><div class="k"><span class="pk">📌</span><span class="kt">Contrainte${a.length>1?" "+(i+1):""}</span></div><div class="v" style="font-size:1.08rem">${esc(c.t)}</div><button class="lock" type="button" data-lock="lc" data-ci="${i}" data-g="${g}" aria-pressed="${l}" aria-label="Verrouiller la contrainte${a.length>1?" "+(i+1):""}">${l?"🔒":"🔓"}</button></div>`;}).join("")}
  </article>`).join("");
  if(anim&&!RM)spin();
 }
@@ -1273,7 +1340,7 @@ $("#b-clh").onclick=()=>{S.hist=[];save();renderHist();};
 function voirLink(c,t){if(c!=="oeuvre"&&c!=="choreo")return "";const q=encodeURIComponent(String(t).replace(/[’']/g," "));
  const u=c==="oeuvre"?"https://www.google.com/search?tbm=isch&q="+q:"https://www.youtube.com/results?search_query="+q+"+danse+extrait";
  return `<a class="voir noprint" href="${u}" target="_blank" rel="noopener noreferrer">${c==="oeuvre"?"🖼️ Voir l’œuvre":"▶️ Voir un extrait"}</a>`;}
-function itemRow(x,kind){const sub=kind==="i"?(CATS[x.c]||"")+(x.q?" · "+x.q:""):(x.p||"");const nv=x.n==="c"?"Collège":x.n==="l"?"Lycée":"";
+function itemRow(x,kind){const sub=kind==="i"?(CATS[x.c]||"")+(x.q?" · "+x.q:""):(x.p||"");const nv=x.aj?"":ntag(x.n);
  return `<div class="it"><input type="checkbox" data-tog="${esc(x.id)}" ${S.off[x.id]?"":"checked"} aria-label="Tirer ${esc(x.t)}"><div class="tx"><b>${esc(x.t)}</b> ${x.aj?'<span class="tag" style="background:var(--peach);color:var(--peach-ink)">Ajout</span>':""} ${nv?`<span class="tag">${nv}</span>`:""}${sub?`<small>${esc(sub)}</small>`:""}${kind==="i"?voirLink(x.c,x.t):""}</div>${x.aj?`<button class="del" type="button" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.t)}">✕</button>`:""}</div>`;}
 function renderLists(){
  const q=($("#q-list").value||"").trim().toLowerCase();const f=x=>!q||(x.t+" "+(x.p||"")+" "+(x.q||"")).toLowerCase().indexOf(q)>=0;
@@ -1281,7 +1348,7 @@ function renderLists(){
  $("#l-th").innerHTML=T.map(x=>itemRow(x,"t")).join("")||'<p class="muted small">Rien ne correspond.</p>';
  $("#l-in").innerHTML=I.map(x=>itemRow(x,"i")).join("")||'<p class="muted small">Rien ne correspond.</p>';
  $("#l-ct").innerHTML=C.map(x=>itemRow(x,"c")).join("");
- $("#cnt").textContent=poolT().length+" thèmes · "+poolI().length+" inducteurs pour le "+(S.niv==="c"?"collège":"lycée");
+ $("#cnt").textContent=poolT().length+" thèmes · "+poolI().length+" inducteurs pour le "+nivL(S.niv);
 }
 $("#q-list").addEventListener("input",renderLists);
 document.addEventListener("change",e=>{const c=e.target.closest("[data-tog]");if(!c)return;const id=c.dataset.tog;if(c.checked)delete S.off[id];else S.off[id]=1;save();renderLists();});
@@ -1323,10 +1390,10 @@ function renderParam(){
   <div class="phead"><div class="eyebrow">Paramètre ${PARAMS.indexOf(p)+1} sur 5</div><h2>${esc(p.nom)}</h2><div class="q">${esc(p.q)}</div><p>${esc(p.def)}</p><div class="comp">${p.comp.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>
   <div class="grid g2" style="margin-top:14px">
    <div class="card"><h3 style="font-size:1.1rem">Pour transformer</h3><p>${esc(p.lev)}</p><p class="small muted" style="margin-top:6px">Exemple avec « Boire un verre » : ${esc(TRANSF[p.k][0].replace("{g}","Boire un verre"))}</p></div>
-   <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${p.obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
+   <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${(S.niv==="p"?p.obs.slice(0,2):p.obs).map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
   </div>
-  <h3 style="font-size:1.15rem;margin-top:18px">Situations pour le ${S.niv==="c"?"collège":"lycée"}</h3>
-  <div class="grid g2" style="margin-top:10px">${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${s.n==="cl"?"":`<span class="tag">${s.n==="c"?"Collège":"Lycée"}</span>`}<p>${esc(s.d)}</p></div>`).join("")}</div>
+  <h3 style="font-size:1.15rem;margin-top:18px">Situations pour le ${nivL(S.niv)}</h3>
+  <div class="grid g2" style="margin-top:10px">${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${ntag(s.n)?`<span class="tag">${ntag(s.n)}</span>`:""}<p>${esc(s.d)}</p></div>`).join("")}</div>
   </div>`;
 }
 $("#p-ch").addEventListener("click",e=>{const b=e.target.closest("[data-par]");if(!b)return;S.param=b.dataset.par;save();renderParam();});
@@ -1367,7 +1434,7 @@ function renderPj(){
    <div class="grid g2">${fld("musique","Musique","Titre, artiste")}${fld("duree","Durée","Ex. : 1 min 45")}</div>
   </div>
   <div class="stack">
-   <div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 style="font-size:1.15rem">La commande</h3><p class="small muted">${esc(cmdName())} · ${isC?"collège":"lycée"}</p></div><button class="btn sm noprint" type="button" id="pj-cmd">✏️ Choisir la commande</button></div>
+   <div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 style="font-size:1.15rem">La commande</h3><p class="small muted">${esc(cmdName())} · ${nivL(S.niv)}</p></div><button class="btn sm noprint" type="button" id="pj-cmd">✏️ Choisir la commande</button></div>
     <div class="prog" aria-hidden="true"><i style="width:${Math.round(done/Math.max(1,ck.length)*100)}%"></i></div><p class="small muted">${done} sur ${ck.length}</p>
     <ul class="cl">${ck.map((c,i)=>`<li><input type="checkbox" id="ck${i}" data-ck="${esc(ckK(c))}" ${p.check[ckK(c)]?"checked":""}><label for="ck${i}">${esc(c)}</label></li>`).join("")}</ul></div>
    <div class="card stack"><h3 style="font-size:1.15rem">Les rôles dans le groupe</h3>
@@ -1421,12 +1488,40 @@ function prog6Html(){return `<div class="card p6"><div class="eyebrow" style="co
  </div>
  <p class="small" style="margin-top:10px"><b>Conditions favorables citées</b> : accompagner la démarche de création, des espaces de présentation progressifs, des rôles qui tournent (interprète, spectateur, chorégraphe, juge) et des groupements variés.</p>
  <p class="small muted" style="margin-top:6px">Dans l’appli : le tirage, les cartes et les paramètres pour la motricité expressive ; « Construire » et la commande pour la composition ; les œuvres, les vidéos et la fiche du public pour la culture artistique et l’observation. <a href="https://www.education.gouv.fr/sites/default/files/document/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf" target="_blank" rel="noopener noreferrer">Lire le programme complet</a>.</p></div>`;}
+function progPHtml(dim){return `<div class="card pp"${dim?' style="opacity:.92"':""}><div class="eyebrow" style="color:var(--ok)">École élémentaire · cycles 2 et 3</div>
+ <h3 style="font-size:1.2rem;margin:4px 0 6px">Le programme d’EPS du CP au CM2</h3>
+ <p class="small muted">Arrêté du 22 avril 2026, publié au <a href="https://www.education.gouv.fr/bo/2026/Hebdo22/MENE2608631A" target="_blank" rel="noopener noreferrer">BO n° 22 du 28 mai 2026</a>. Il s’applique au CP et au CM1 depuis la rentrée 2026, puis au CE1, au CE2 et au CM2 à la rentrée 2027. Activités proposées : danses, activités gymniques et arts du cirque.</p>
+ <p style="margin-top:10px"><b>Le domaine</b> · « S’exprimer avec son corps pour éprouver et partager des émotions ». Trois blocs d’objectifs, du CP au CM2 : « Développer une motricité à visée artistique », « Créer des enchainements simples et mémorisés », « Éprouver et exprimer des émotions ».</p>
+ <div class="grid g2" style="margin-top:10px">
+  <div><span class="f">CP</span><ul class="dots">
+   <li>Explorer des actions à visée artistique et l’espace scénique : tout le corps danse, très grand, très petit, dans tout l’espace.</li>
+   <li>Reproduire un enchainement artistique : le début, le milieu et la fin d’une phrase.</li>
+   <li>Explorer la posture d’artiste : montrer un état, une émotion, une énergie.</li>
+   <li>Apprécier et décrire une prestation avec un vocabulaire approprié.</li></ul></div>
+  <div><span class="f">CE1 et CE2</span><ul class="dots">
+   <li>Reproduire des actions à visée artistique : répétition, unisson, cascade ; varier sa vitesse selon le rythme.</li>
+   <li>Varier ses actions dans l’espace scénique : devant, fond de scène, face, profil ; chemins droits, en cercle, en carré.</li>
+   <li>S’approprier un enchainement artistique : une phrase de deux ou trois mouvements, mémorisée.</li>
+   <li>Construire une posture d’artiste : participer à un travail collectif montré au public.</li>
+   <li>Apprécier une prestation selon deux ou trois critères (début, milieu, fin).</li></ul></div>
+  <div><span class="f">CM1 et CM2</span><ul class="dots">
+   <li>Enrichir ses actions à visée artistique et les coordonner dans l’espace scénique.</li>
+   <li>Enrichir un enchainement artistique fluide et mémorisé.</li>
+   <li>Se présenter en tant qu’artiste.</li>
+   <li>Apprécier une prestation avec précision et donner des conseils.</li></ul></div>
+  <div><span class="f">Cette année encore au CE1, au CE2 et au CM2</span><p class="small" style="margin:2px 0 4px">Le programme de 2015 s’applique jusqu’à l’été 2027 : « S’exprimer devant les autres par une prestation artistique et/ou acrobatique ».</p><ul class="dots small">
+   <li><b>Fin du cycle 2</b> · « Mobiliser le pouvoir expressif du corps, en reproduisant une séquence simple d’actions apprise ou en présentant une action inventée. » « S’adapter au rythme, mémoriser des pas, des figures, des éléments et des enchaînements pour réaliser des actions individuelles et collectives. »</li>
+   <li><b>Fin du cycle 3</b> · « Réaliser en petits groupes 2 séquences : une à visée acrobatique destinée à être jugée, une autre à visée artistique destinée à être appréciée et à émouvoir. » « Savoir filmer une prestation pour la revoir et la faire évoluer. » « Respecter les prestations des autres et accepter de se produire devant les autres. »</li></ul></div>
+ </div>
+ <div class="reco"><b>💡 Recommandation pour le primaire</b> · Un ou deux critères au maximum pour les élèves qui jugent : avec peu de critères, ils regardent mieux. L’appli s’y tient au primaire : deux critères dans « Mon appréciation », deux points 👁️ au plus dans la commande, une grille courte avec des pictogrammes.</div>
+ <p class="small muted" style="margin-top:8px">Dans l’appli, au niveau Primaire : des thèmes et des inducteurs adaptés, des situations par paramètre, une commande par cycle, et un mode élève avec des pictogrammes. Lire le programme : <a href="https://www.education.gouv.fr/sites/default/files/document/annexe-1-programme-d-education-physique-et-sportive-cycle-2-516770.pdf" target="_blank" rel="noopener noreferrer">cycle 2</a> · <a href="https://www.education.gouv.fr/sites/default/files/document/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf" target="_blank" rel="noopener noreferrer">cycle 3</a>.</p></div>`;}
 function renderRep(){
- const other=S.niv==="c"?"l":"c";const sv=S.niv;S.niv=other;const otherHtml=afxHtml();S.niv=sv;
+ const sv=S.niv;const afxOf=n=>{S.niv=n;const h=afxHtml();S.niv=sv;return h;};
+ const where=`<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p>`;
+ const top=sv==="p"?progPHtml()+`<div class="duo"><div class="card" style="opacity:.92">${afxOf("c")}</div><div class="card" style="opacity:.92">${afxOf("l")}</div></div>`+prog6Html()
+  :`<div class="duo"><div class="afx">${afxOf(sv)}${where}</div><div class="card" style="opacity:.92">${afxOf(sv==="c"?"l":"c")}</div></div>`+(sv==="c"?prog6Html():"")+progPHtml(true);
  $("#rep").innerHTML=`
- <div class="duo"><div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
- <div class="card" style="opacity:.92">${otherHtml}</div></div>
- ${S.niv==="c"?prog6Html():""}
+ ${top}
  <div class="card"><h3 style="font-size:1.15rem">Ce qu’est la danse ici</h3><p style="margin-top:6px">« Une activité motrice de symbolisation, réalisée pour communiquer avec un spectateur par le biais d’une création chorégraphique » (d’après Commandé, 2009).</p>
   <h3 style="font-size:1.05rem;margin-top:12px">Les trois rôles</h3><ul class="dots"><li><b>Danseur</b> : interprète, s’engage, se concentre.</li><li><b>Chorégraphe</b> : cherche, choisit, compose.</li><li><b>Spectateur</b> : regarde, ressent, dit ce qu’il a perçu.</li></ul></div>
  <div class="card"><h3 style="font-size:1.15rem">Les cinq étapes, en spirale</h3><ol class="dots">${ETAPES.map(s=>`<li><b>${esc(s.nom)}</b> : ${esc(s.q)}</li>`).join("")}</ol><p class="small muted" style="margin-top:6px">Un processus qui revient sur lui-même (d’après Duboz, 2020, cité par Pujol, 2022).</p></div>
@@ -1443,7 +1538,7 @@ $("#dlg-bg").addEventListener("click",e=>{if(e.target.id==="dlg-bg"||e.target.cl
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg-bg").hidden)closeDlg();});
 function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="dlg-ok">${esc(ok)}</button></div>`);$("#dlg-ok").onclick=()=>{closeDlg();fn();};}
 $("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Sauvegarde et réglages</h3>
- <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button></div>
+ <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="p" aria-pressed="${S.niv==="p"}">Primaire</button><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button></div>
  <div class="sep"></div><span class="f">Mode élève</span><p class="small muted">Pour la tablette de la classe ou le téléphone des élèves : seulement les ateliers utiles, et un code pour en sortir si vous le souhaitez.</p>
  <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="eltabs">⚙️ Onglets des élèves</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div>
  <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos classes, vos fiches, vos ajouts et vos projets, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
@@ -1462,10 +1557,16 @@ document.addEventListener("fullscreenchange",()=>document.body.classList.toggle(
 /* ========== CLASSES, ÉLÈVES, GROUPES, SÉANCES ========== */
 const APC={
  c:["On comprend le thème de la danse","Les danseurs sont concentrés (regard, immobilités)","L’espace est bien utilisé (niveaux, trajets, formations)","Il y a des contrastes (vitesse, énergie)","Le début et la fin sont nets"],
+ p:["👀 On comprend ce que la danse raconte","🎯 Les danseurs restent concentrés"],
  l:["Le propos est lisible pour le public","L’interprétation est engagée et concentrée","L’espace et les formations sont choisis","Les procédés de composition servent le propos","La danse surprend, elle est originale"]
 };
 const ECH=["Pas encore","Un peu","Oui","Tout à fait"];
-const SECS=[["vu","Ce que j’ai vu","la grille : espace, temps, énergie, relations, émotions"],["cmd","La commande","les points marqués 👁️ dans la commande"],["ap","Mon appréciation","cinq critères sur quatre niveaux"],["coeur","Mon coup de cœur","le moment que je retiens"],["ph","Les trois phrases","j’ai vu, j’ai ressenti, l’inducteur"]];
+const ECHP=["🙁 Pas encore","😐 Un peu","🙂 Oui","😃 Tout à fait"];
+const echOf=n=>n==="p"?ECHP:ECH;
+/* au primaire : une grille courte, avec des pictogrammes */
+const GRILLEP={"Espace":["⬆️ haut","⬇️ bas","🏃 se déplace","🧍 immobile"],"Temps":["🐢 lent","🐇 rapide","✋ arrêts"],"Émotions":["😀 joie","😢 tristesse","😨 peur","😠 colère","😲 surprise"]};
+const grOfN=n=>n==="p"?GRILLEP:GRILLE;
+const SECS=[["vu","Ce que j’ai vu","la grille : espace, temps, énergie, relations, émotions"],["cmd","La commande","les points marqués 👁️ dans la commande"],["ap","Mon appréciation","cinq critères sur quatre niveaux (deux au primaire)"],["coeur","Mon coup de cœur","le moment que je retiens"],["ph","Les trois phrases","j’ai vu, j’ai ressenti, l’inducteur"]];
 const PHR=["J’ai vu…","J’ai ressenti…","Je pense que votre inducteur était…"];
 const UI={step:0,mode:"fiche",sv:"",sg:"",bg:""};
 const uid=p=>(p||"x")+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
@@ -1476,7 +1577,7 @@ const blankRg=()=>({g:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]});
 function blankClass(nom){return{id:uid("c"),nom:nom||"Ma classe",niv:S.niv||"c",el:[],gr:[1,2,3,4].map(i=>({id:uid("g"),nom:"Groupe "+i})),se:[],fi:[],sv:{}};}
 function norm(){
  if(!Array.isArray(S.classes))S.classes=[];
- S.classes.forEach(c=>{["el","gr","se","fi"].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[];});if(!c.sv||typeof c.sv!=="object")c.sv={};if(c.niv!=="l")c.niv="c";});
+ S.classes.forEach(c=>{["el","gr","se","fi"].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[];});if(!c.sv||typeof c.sv!=="object")c.sv={};if(["p","c","l"].indexOf(c.niv)<0)c.niv="c";});
  if(!S.classes.length){const c=blankClass("Ma classe");S.classes.push(c);}
  if(!C()||S.cid!==C().id)S.cid=S.classes[0].id;
  S.rg=Object.assign(blankRg(),S.rg&&typeof S.rg==="object"?S.rg:{});["sel","plots","ap"].forEach(k=>{if(!S.rg[k]||typeof S.rg[k]!=="object")S.rg[k]={};});if(!Array.isArray(S.rg.ph))S.rg.ph=["","",""];
@@ -1499,12 +1600,12 @@ const cleanName=s=>String(s).replace(/[\\/:*?"<>|_]/g," ").replace(/\s+/g," ").t
 function renderClassSel(){const c=C();$("#clsSel").innerHTML=S.classes.map(x=>`<option value="${esc(x.id)}"${c&&x.id===c.id?" selected":""}>${esc(x.nom)} · ${x.el.length} él.</option>`).join("")+`<option value="__new">➕ Nouvelle classe…</option>`;}
 $("#clsSel").addEventListener("change",e=>{const v=e.target.value;if(v==="__new"){newClass();return;}S.cid=v;S.niv=C().niv;UI.sv="";UI.sg="";UI.bg="";save();refreshAll();toast("Classe : "+C().nom);});
 function newClass(){renderClassSel();dlg(`<h3 id="dlg-t">Nouvelle classe</h3><label class="f" for="nc-nom">Nom de la classe</label><input type="text" id="nc-nom" maxlength="40" placeholder="Ex. : 4e B">
- <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-ncn="c" aria-pressed="true">Collège</button><button type="button" data-ncn="l" aria-pressed="false">Lycée</button></div>
+ <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-ncn="p" aria-pressed="false">Primaire</button><button type="button" data-ncn="c" aria-pressed="true">Collège</button><button type="button" data-ncn="l" aria-pressed="false">Lycée</button></div>
  <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="nc-ok">Créer la classe</button></div>`);
  let niv=S.niv||"c";$$("[data-ncn]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.ncn===niv);b.onclick=()=>{niv=b.dataset.ncn;$$("[data-ncn]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ncn===niv));};});
  $("#nc-ok").onclick=()=>{const nom=$("#nc-nom").value.trim();if(!nom){$("#nc-nom").focus();return;}const c=blankClass(nom.slice(0,40));c.niv=niv;S.classes.push(c);S.cid=c.id;S.niv=niv;UI.step=0;UI.sv="";save();closeDlg();refreshAll();go("classe");toast("Classe « "+c.nom+" » créée : importez la liste des élèves.");};
 }
-function refreshAll(){renderClassSel();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));renderLists();renderParam();renderPj();renderRep();renderRes(false);const v=(location.hash||"#accueil").slice(1);if(RENDER[v])RENDER[v]();}
+function refreshAll(){renderClassSel();applyEl();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));renderLists();renderParam();renderPj();renderRep();renderRes(false);const v=(location.hash||"#accueil").slice(1);if(RENDER[v])RENDER[v]();}
 
 /* ---------- import de la liste ---------- */
 function parseRows(txt){
@@ -1537,7 +1638,7 @@ function impApply(replace){const c=C();if(!IMP)return;
 
 /* ---------- vue Classe (3 étapes) ---------- */
 const STEPS=["La classe","Les groupes","Les séances"];
-function stepSum(k){const c=C();const sg=c.el.filter(e=>!e.g).length;return[plur(c.el.length,"élève")+" · "+(c.niv==="l"?"lycée":"collège"),plur(c.gr.length,"groupe")+(c.el.length?" · "+(sg?sg+" sans groupe":"tous placés"):""),plur(c.se.length,"séance")][k];}
+function stepSum(k){const c=C();const sg=c.el.filter(e=>!e.g).length;return[plur(c.el.length,"élève")+" · "+nivL(c.niv),plur(c.gr.length,"groupe")+(c.el.length?" · "+(sg?sg+" sans groupe":"tous placés"):""),plur(c.se.length,"séance")][k];}
 function rClasse(){const c=C(),i=UI.step,v=$("#v-classe");
  v.innerHTML=`<div class="eyebrow">Ma classe</div><h2 class="h2">${esc(c.nom)}</h2>
  <nav class="stn" aria-label="Étapes">${STEPS.map((t,k)=>`<button type="button" data-act="step" data-n="${k}" aria-current="${k===i?"step":"false"}"><span class="sn">${k+1}</span><span class="stt"><b>${t}</b><small>${esc(stepSum(k))}</small></span></button>`).join("")}</nav>
@@ -1548,7 +1649,7 @@ function stClasse(){const c=C();
  return `<div class="grid g2">
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:8px">La classe</h3>
    <div class="row" style="align-items:flex-end"><div style="flex:1 1 200px"><label class="f" for="cl-nom">Nom de la classe</label><input type="text" id="cl-nom" data-cf="nom" value="${esc(c.nom)}" maxlength="40"></div><button class="btn sm" type="button" data-act="newcls">➕ Nouvelle classe</button><button class="btn sm ghost danger" type="button" data-act="delcls">Supprimer la classe</button></div>
-   <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-act="cniv" data-v="c" aria-pressed="${c.niv==="c"}">Collège</button><button type="button" data-act="cniv" data-v="l" aria-pressed="${c.niv==="l"}">Lycée</button></div>
+   <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-act="cniv" data-v="p" aria-pressed="${c.niv==="p"}">Primaire</button><button type="button" data-act="cniv" data-v="c" aria-pressed="${c.niv==="c"}">Collège</button><button type="button" data-act="cniv" data-v="l" aria-pressed="${c.niv==="l"}">Lycée</button></div>
    <p class="note" style="margin-top:10px">Chaque classe garde ses élèves, ses groupes, ses séances et ses fiches. Passez de l’une à l’autre avec le menu « Classe » en haut.</p></div>
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Importer la liste des élèves</h3>
    <p class="small">Fichier CSV de Pronote, de l’ENT ou d’un tableur, ou liste collée (un élève par ligne). Une colonne « Groupe » est reprise si elle existe.</p>
@@ -1626,17 +1727,17 @@ document.addEventListener("change",e=>{const t=e.target,c=C();
 /* ========== FICHE DU PUBLIC : À IMPRIMER ========== */
 const cb='<span class="cb"></span>';
 function ficheSheet(c,g,se){const sec=S.fiche.sec,ap=APC[c.niv],m=g?members(c,g.id):[];
- let h=`<div class="fsheet"><div class="fh"><div><b>Fiche du spectateur</b><span>Danse de création · ${esc(c.nom)} · ${c.niv==="l"?"lycée":"collège"}</span></div><div class="fl">Spectateur : <i></i></div></div>
+ let h=`<div class="fsheet"><div class="fh"><div><b>Fiche du spectateur</b><span>Danse de création · ${esc(c.nom)} · ${nivL(c.niv)}</span></div><div class="fl">Spectateur : <i></i></div></div>
  <div class="fl2"><span>Groupe regardé : <b>${g?esc(g.nom):""}</b>${g?"":"<i></i>"}</span><span>Séance : ${se?esc(seLab(se)):"<i></i>"}</span></div>${m.length?`<p class="fm">Danseurs : ${m.map(e=>esc(e.n)).join(", ")}</p>`:""}`;
- if(sec.vu)h+=`<h4>Ce que j’ai vu <small>(coche)</small></h4>`+Object.keys(GRILLE).map(k=>`<p class="fg"><b>${esc(k)}</b> ${GRILLE[k].map(v=>`<span>${cb}${esc(v)}</span>`).join(" ")}</p>`).join("");
+ const GR=grOfN(c.niv);if(sec.vu)h+=`<h4>Ce que j’ai vu <small>(coche)</small></h4>`+Object.keys(GR).map(k=>`<p class="fg"><b>${esc(k)}</b> ${GR[k].map(v=>`<span>${cb}${esc(v)}</span>`).join(" ")}</p>`).join("");
  if(sec.cmd)h+=`<h4>La commande</h4><table class="ft"><tr><th></th><th>Vu</th><th>Pas vu</th></tr>${PLOTS_().map(p=>`<tr><td>${esc(p)}</td><td>${cb}</td><td>${cb}</td></tr>`).join("")}</table>`;
- if(sec.ap)h+=`<h4>Mon appréciation</h4><table class="ft"><tr><th></th>${ECH.map(x=>`<th>${x}</th>`).join("")}</tr>${ap.map(t=>`<tr><td>${esc(t)}</td>${ECH.map(()=>`<td>${cb}</td>`).join("")}</tr>`).join("")}</table>`;
+ if(sec.ap)h+=`<h4>Mon appréciation</h4><table class="ft"><tr><th></th>${echOf(c.niv).map(x=>`<th>${x}</th>`).join("")}</tr>${ap.map(t=>`<tr><td>${esc(t)}</td>${ECH.map(()=>`<td>${cb}</td>`).join("")}</tr>`).join("")}</table>`;
  if(sec.coeur)h+=`<h4>Mon coup de cœur</h4><div class="lines"><i></i></div>`;
  if(sec.ph)h+=`<h4>Les trois phrases</h4>`+PHR.map(p=>`<p class="ph">${esc(p)}</p><div class="lines"><i></i></div>`).join("");
  return h+`</div>`;}
 function ficheTable(c,se){const sec=S.fiche.sec,gs=c.gr.length?c.gr:[{id:"",nom:"Groupe"}],ap=APC[c.niv];
  const col=gs.map(()=>"<td></td>").join("");let rows="";
- if(sec.vu)Object.keys(GRILLE).forEach(k=>{rows+=`<tr class="sub"><td colspan="${gs.length+1}">${esc(k)}</td></tr>`+GRILLE[k].map(v=>`<tr><td>${esc(v)}</td>${col}</tr>`).join("");});
+ const GR=grOfN(c.niv);if(sec.vu)Object.keys(GR).forEach(k=>{rows+=`<tr class="sub"><td colspan="${gs.length+1}">${esc(k)}</td></tr>`+GR[k].map(v=>`<tr><td>${esc(v)}</td>${col}</tr>`).join("");});
  if(sec.cmd){rows+=`<tr class="sub"><td colspan="${gs.length+1}">La commande (V vu, PV pas vu)</td></tr>`+PLOTS_().map(p=>`<tr><td>${esc(p)}</td>${col}</tr>`).join("");}
  if(sec.ap){rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon appréciation (de 1 « pas encore » à 4 « tout à fait »)</td></tr>`+ap.map(t=>`<tr><td>${esc(t)}</td>${col}</tr>`).join("");}
  if(sec.coeur)rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon coup de cœur</td></tr><tr class="tall"><td>Le moment que je retiens</td>${col}</tr>`;
@@ -1686,9 +1787,9 @@ function szFiche(c){const r=S.rg,sec=S.fiche.sec,se=curSe(c);
  if(!r.g)return h+`<div class="empty" style="margin-top:14px">Choisis d’abord le groupe que tu regardes.</div>`;
  h+=`<div class="grid g2" style="margin-top:14px">`;
  let left="",right="";
- if(sec.vu)left+=`<div class="card gr"><h3 style="font-size:1.15rem;margin-bottom:6px">Ce que j’ai vu</h3>${Object.keys(GRILLE).map(k=>`<div style="margin-top:12px"><h3>${esc(k)}</h3><div class="row">${GRILLE[k].map(v=>{const id=k+"|"+v;return `<button type="button" class="chip" data-gr="${esc(id)}" aria-pressed="${!!r.sel[id]}">${esc(v)}</button>`;}).join("")}</div></div>`).join("")}</div>`;
+ const GR=grOfN(c.niv);if(sec.vu)left+=`<div class="card gr"><h3 style="font-size:1.15rem;margin-bottom:6px">Ce que j’ai vu</h3>${Object.keys(GR).map(k=>`<div style="margin-top:12px"><h3>${esc(k)}</h3><div class="row">${GR[k].map(v=>{const id=k+"|"+v;return `<button type="button" class="chip" data-gr="${esc(id)}" aria-pressed="${!!r.sel[id]}">${esc(v)}</button>`;}).join("")}</div></div>`).join("")}</div>`;
  if(sec.cmd)right+=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:1.15rem">La commande</h3><button class="btn sm ghost" type="button" id="rg-cmd" aria-label="Choisir la commande">✏️</button></div><p class="small muted">Touche un plot : vu, puis pas vu, puis à observer.</p><div class="plots" style="margin-top:10px">${PLOTS_().map((p,i)=>`<button type="button" class="plot" data-plot="${i}" data-v="${r.plots[i]||0}">${esc(p)}<span class="dot"></span><span class="small muted">${["à observer","vu","pas vu"][r.plots[i]||0]}</span></button>`).join("")}</div></div>`;
- if(sec.ap)right+=`<div class="card"><h3 style="font-size:1.15rem;margin-bottom:6px">Mon appréciation</h3>${APC[c.niv].map((t,i)=>`<div class="apr"><span>${esc(t)}</span><div class="seg" role="group" aria-label="${esc(t)}">${ECH.map((x,j)=>`<button type="button" data-ap="${i}" data-v="${j+1}" aria-pressed="${r.ap[t]===j+1}">${x}</button>`).join("")}</div></div>`).join("")}</div>`;
+ if(sec.ap)right+=`<div class="card"><h3 style="font-size:1.15rem;margin-bottom:6px">Mon appréciation</h3>${APC[c.niv].map((t,i)=>`<div class="apr"><span>${esc(t)}</span><div class="seg" role="group" aria-label="${esc(t)}">${echOf(c.niv).map((x,j)=>`<button type="button" data-ap="${i}" data-v="${j+1}" aria-pressed="${r.ap[t]===j+1}">${x}</button>`).join("")}</div></div>`).join("")}</div>`;
  if(sec.coeur)right+=`<div class="card"><label class="f" for="rg-coeur" style="font-size:1.05rem">Mon coup de cœur</label><textarea id="rg-coeur" data-rgf="coeur" placeholder="Le moment que je retiens…">${esc(r.coeur)}</textarea></div>`;
  if(sec.ph)right+=`<div class="card stack"><h3 style="font-size:1.15rem">Les trois phrases</h3>${PHR.map((p,i)=>`<div><label class="f" for="ph${i}">${esc(p)}</label><textarea id="ph${i}" data-rgph="${i}">${esc(r.ph[i]||"")}</textarea></div>`).join("")}</div>`;
  if(!left&&!right)return h+`</div><div class="empty">La fiche est vide : choisissez son contenu dans l’onglet Fiche du public.</div>`;
@@ -1773,15 +1874,15 @@ function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","É
 
 
 /* ========== MODE ÉLÈVE ========== */
-function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);$$("[data-go]").forEach(b=>b.classList.toggle("elno",!elOk(b.dataset.go)));if(S.mEl)UI.mode="fiche";const b=$("#b-el");if(b){const t=S.mEl?"Quitter le mode élève":"Passer en mode élève";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",!!S.mEl);}}
-function elLink(){return location.origin+location.pathname+"?eleve=1&o="+elTabs().join(".");}
-function elPick(){const t=elTabs();return `<span class="f" style="margin-top:12px">Onglets des élèves <small class="muted" id="elp-n">· ${t.length} sur ${ELV.length}</small></span><p class="small muted" style="margin:2px 0 0">Touche un onglet pour le donner aux élèves ou le leur retirer. L’accueil reste toujours ; la classe, la fiche du public et le suivi restent à l’enseignant.</p>
+function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);document.body.classList.toggle("prim",!!S.mEl&&S.niv==="p");$$("[data-go]").forEach(b=>b.classList.toggle("elno",!elOk(b.dataset.go)));if(S.mEl)UI.mode="fiche";const b=$("#b-el");if(b){const t=S.mEl?"Quitter le mode élève":"Passer en mode élève";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",!!S.mEl);}}
+function elLink(){return location.origin+location.pathname+"?eleve=1&n="+S.niv+"&o="+elTabs().join(".");}
+function elPick(){const t=elTabs();return `<span class="f" style="margin-top:12px">Onglets des élèves${S.niv==="p"?" du primaire":""} <small class="muted" id="elp-n">· ${t.length} sur ${ELV.length}</small></span><p class="small muted" style="margin:2px 0 0">Touche un onglet pour le donner aux élèves ou le leur retirer. L’accueil reste toujours ; la classe, la fiche du public et le suivi restent à l’enseignant.${S.niv==="p"?" Au primaire, le mode élève est encore plus simple : des pictogrammes, très peu de texte.":""}</p>
  <div class="tgrid stp" id="elp">${ELV.map(x=>`<button type="button" class="tg st" data-elp="${x[0]}" aria-pressed="${t.indexOf(x[0])>=0}"><span class="n">${x[1]}</span><span><b>${esc(x[2])}</b></span><span class="ck">✓</span></button>`).join("")}</div>
  <div class="row" style="margin-top:8px"><button class="btn sm ghost" type="button" id="elp-def">Revenir à l’essentiel</button><button class="btn sm ghost" type="button" id="elp-all">Tout donner</button></div>`;}
 function elPickSync(){const t=elTabs();$$("[data-elp]").forEach(b=>b.setAttribute("aria-pressed",t.indexOf(b.dataset.elp)>=0));const n=$("#elp-n");if(n)n.textContent="· "+t.length+" sur "+ELV.length;applyEl();}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-elp]");if(b){const t=elTabs(),k=b.dataset.elp,i=t.indexOf(k);if(i>=0){if(t.length<=1){toast("Gardez au moins un onglet");return;}t.splice(i,1);}else t.push(k);S.elTabs=ELV.map(x=>x[0]).filter(x=>t.indexOf(x)>=0);save();elPickSync();return;}
- if(e.target.closest("#elp-def")){S.elTabs=ELDEF.slice();save();elPickSync();return;}
- if(e.target.closest("#elp-all")){S.elTabs=ELV.map(x=>x[0]);save();elPickSync();return;}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-elp]");if(b){const t=elTabs(),k=b.dataset.elp,i=t.indexOf(k);if(i>=0){if(t.length<=1){toast("Gardez au moins un onglet");return;}t.splice(i,1);}else t.push(k);S[elKey()]=ELV.map(x=>x[0]).filter(x=>t.indexOf(x)>=0);save();elPickSync();return;}
+ if(e.target.closest("#elp-def")){S[elKey()]=elDef();save();elPickSync();return;}
+ if(e.target.closest("#elp-all")){S[elKey()]=ELV.map(x=>x[0]);save();elPickSync();return;}});
 function elTabsDlg(){dlg(`<h3 id="dlg-t">Les onglets du mode élève</h3>${elPick()}<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button><button class="btn main" type="button" data-close>OK</button></div>`);}
 function elOn(){dlg(`<h3 id="dlg-t">Passer en mode élève</h3>
  <p>Les élèves n’ont que les onglets choisis ci-dessous. La gestion de la classe, la fiche du public, la commande et le suivi restent cachés.</p>
@@ -2038,7 +2139,7 @@ function fillGrids(){
  document.addEventListener("click",()=>setTimeout(fillSoon,0));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillSoon);})();
 function init(){
  norm();renderClassSel();if(C())S.niv=C().niv;
- if(/[?&]eleve=1\b/.test(location.search)){const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S.elTabs=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
+ if(/[?&]eleve=1\b/.test(location.search)){const mn=location.search.match(/[?&]n=([pcl])\b/);if(mn){S.niv=mn[1];if(C())C().niv=mn[1];}const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S[elKey()]=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
  applyEl();
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
