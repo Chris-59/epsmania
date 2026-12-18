@@ -1560,10 +1560,10 @@ function scLive(){if(!SC||EC||VW)return;const s=scState(),base={sa:s.sa,sb:s.sb,
  if(TB){if(!TB.cfg.lk||!SC.tb)return;ENC.on=true;ENC.pd=Object.assign({k:"tdfl",id:TB.cfg.id,ter:TB.cfg.ter||0},SC.tb,base);encSend();return}
  if(SC.cont!=="ovb")return;const t=cur();if(!t)return;ENC.on=true;try{localStorage.setItem(EKEY,JSON.stringify(Object.assign({id:t.id,lab:SC.lab||"",na:SC.na,nb:SC.nb,at:Date.now()},base)))}catch(e){}}
 /* tablette : le score en cours part dans la même file que les résultats (m), sous une clé par terrain ; si la base refuse de réécrire une clé, une nouvelle clé à chaque envoi */
-function encKey(){return ENC.mode==="new"?"l"+(TB.cfg.ter||0)+"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6):"live"+(TB.cfg.ter||0)}
+function encKey(){return ENC.mode==="new"?uid(12):"livet"+String(TB.cfg.ter||0).padStart(7,"0")}
 function encSend(){if(ENC.pt||ENC.busy)return;ENC.pt=setTimeout(()=>{ENC.pt=0;const x=ENC.pd;if(!x||!TB)return;ENC.pd=null;ENC.busy=true;
- const go=(db,again)=>{const r=db.ref("tdf/"+TB.cfg.lk+"/m/"+encKey());if(ENC.mode!=="new"&&!ENC.od){ENC.od=true;try{r.onDisconnect().set({d:JSON.stringify({k:"tdfl",id:x.id,ter:x.ter,off:1}),ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}}
-  return r.set({d:JSON.stringify(x),ts:firebase.database.ServerValue.TIMESTAMP}).catch(er=>{if(ENC.mode!=="new"&&again){ENC.mode="new";return go(db,false)}throw er})};
+ const go=(db,again)=>{const kk=encKey(),r=db.ref("tdf/"+TB.cfg.lk+"/m/"+kk);if(ENC.mode!=="new"&&!ENC.od){ENC.od=true;try{r.onDisconnect().set({d:JSON.stringify({k:"tdfl",id:x.id,ter:x.ter,off:1}),ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}}
+  return r.set({d:JSON.stringify(Object.assign({u:kk},x)),ts:firebase.database.ServerValue.TIMESTAMP}).catch(er=>{if(ENC.mode!=="new"&&again){ENC.mode="new";return go(db,false)}throw er})};
  glDb().then(db=>go(db,true)).then(()=>{ENC.busy=false;if(ENC.on&&!x.off)encMark(true);if(ENC.pd)encSend()}).catch(()=>{ENC.busy=false;if(!x.off)encMark(false);if(ENC.pd)encSend()})},ENC.pd&&ENC.pd.off?100:ENC.mode==="new"?1500:300)}
 function encClear(){ENC.on=false;
  if(TB){clearTimeout(ENC.pt);ENC.pt=0;if(TB.cfg.lk&&(ENC.pd||ENC.ok||ENC.busy)){ENC.pd={k:"tdfl",id:TB.cfg.id,ter:TB.cfg.ter||0,off:1};encSend()}return}ENC.pd=null;try{localStorage.removeItem(EKEY)}catch(e){}}
