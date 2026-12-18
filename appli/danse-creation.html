@@ -1899,7 +1899,13 @@ function vdRegs(W,H,ts){const out=[],mp=VD.mp,v=VD.v,kx=W/(v.videoWidth||W),ky=H
  if(VD.faces)VD.faces.forEach(f=>out.push(Object.assign({},f)));
  out.forEach(o=>o.t=ts);
  VD.regs.forEach(o=>{if(ts-o.t<500&&!out.some(n=>Math.hypot(n.x-o.x,n.y-o.y)<Math.max(n.r,o.r)))out.push(o);});
- VD.regs=out;VD.detOk=ok;VD.detErr=ok?0:(VD.detErr||0)+1;return out;}
+ VD.regs=vdMerge(out);VD.detOk=ok;VD.detErr=ok?0:(VD.detErr||0)+1;return VD.regs;}
+/* une même tête repérée par les deux détecteurs : on fusionne en une seule pastille qui couvre les deux */
+function vdMerge(L){L=L.map(o=>Object.assign({},o));let go=true;while(go){go=false;
+ for(let i=0;i<L.length&&!go;i++)for(let j=i+1;j<L.length&&!go;j++){const a=L[i],b=L[j],d=Math.hypot(b.x-a.x,b.y-a.y);
+  if(d<Math.max(a.r,b.r)*1.1){let m;if(d+Math.min(a.r,b.r)<=Math.max(a.r,b.r))m=Object.assign({},a.r>=b.r?a:b);else{const R=(d+a.r+b.r)/2,k=(R-a.r)/d;m={x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,r:R};}
+   m.t=Math.max(a.t||0,b.t||0);L.splice(j,1);L[i]=m;go=true;}}}
+ return L;}
 /* sécurité : si la détection échoue, toute l’image est floutée */
 function vdMaskAll(ctx,W,H){if(!VD.pix){VD.pix=document.createElement("canvas");VD.pctx=VD.pix.getContext("2d");}const sw=24,sh=Math.max(8,Math.round(24*H/W));VD.pix.width=sw;VD.pix.height=sh;VD.pctx.drawImage(ctx.canvas,0,0,W,H,0,0,sw,sh);ctx.imageSmoothingEnabled=false;ctx.drawImage(VD.pix,0,0,sw,sh,0,0,W,H);ctx.imageSmoothingEnabled=true;}
 function vdMask(ctx,W,H,regs){const k=vdCfg().mask;
