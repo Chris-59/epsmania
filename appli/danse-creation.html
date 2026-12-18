@@ -411,6 +411,15 @@ body.grand .front p.c{font-size:1.5rem}
 .cmdo{filter:grayscale(1);opacity:.5}
 .cmdo[aria-pressed="true"]{filter:none;opacity:1;background:var(--gos);border-color:var(--go)}
 .cmdx{color:var(--muted)}
+/* étapes des cartes */
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media (max-width:560px){.stp{grid-template-columns:1fr 1fr}}
+.tg.st{color:var(--ink);background:var(--surface)}
+.tg.st .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.tg.st b{display:block;font-size:.92rem}
+.tg.st small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:1px}
+.tg.st[aria-pressed="true"]{background:var(--gos);border-color:var(--go)}
+.tg.st.on{cursor:default}
 </style>
 </head>
 <body>
@@ -579,7 +588,8 @@ body.grand .front p.c{font-size:1.5rem}
       </div>
       <span class="small muted" id="deck-left"></span>
     </div>
-    <div class="row" id="step-f" style="margin-top:12px"></div>
+    <div class="tir-cats"><span class="f" id="step-h" style="margin:0 0 2px">Étape de la démarche</span><p class="small muted" id="step-n" style="margin:0"></p>
+    <div class="stp" id="step-f" role="group" aria-labelledby="step-h"></div></div>
   </div>
 
   <div class="deck-wrap" style="margin-top:16px">
@@ -1137,9 +1147,11 @@ function qKey(){return S.deck==="dem"?"dem-"+S.step:"var";}
 function renderDeckUI(){
  $$("[data-deck]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.deck===S.deck));
  const f=$("#step-f");
- if(S.deck==="dem"){f.innerHTML=`<button type="button" class="chip" data-step="all" aria-pressed="${S.step==="all"}">Toutes les étapes</button>`+ETAPES.map((s,i)=>`<button type="button" class="chip" data-step="${s.k}" aria-pressed="${S.step===s.k}">${i+1}. ${esc(s.nom)}</button>`).join("");
+ if(S.deck==="dem"){$("#step-h").textContent="Étape de la démarche";$("#step-n").textContent="Piochez dans tout le paquet ou dans une seule étape.";
+  f.innerHTML=`<button type="button" class="tg st" data-step="all" aria-pressed="${S.step==="all"}"><span class="n" style="background:var(--sunk);color:var(--ink)">★</span><span><b>Toutes les étapes</b><small>tout le paquet</small></span><span class="ck" aria-hidden="true">✓</span></button>`+ETAPES.map((s,i)=>`<button type="button" class="tg st" data-step="${s.k}" aria-pressed="${S.step===s.k}"><span class="n" style="background:${s.fc};color:${s.fi}">${i+1}</span><span><b>${esc(s.nom)}</b><small>${esc(s.v)}</small></span><span class="ck" aria-hidden="true">✓</span></button>`).join("");
   const q=S.q[qKey()];const left=q?q.length:deckIds(S.step).length;$("#deck-left").textContent=left?left+" carte"+(left>1?"s":"")+" dans le paquet":"Paquet terminé : la prochaine pioche le remélange";}
- else{f.innerHTML=PARAMS.map(p=>`<span class="tag" style="background:var(--${p.k});color:var(--${p.k}-i)">${esc(p.nom)}</span>`).join(" ");$("#deck-left").textContent="Paramètre et composante tirés au hasard";}
+ else{$("#step-h").textContent="Les paramètres du mouvement";$("#step-n").textContent="La carte tire au hasard un de ces paramètres et une de ses composantes.";
+  f.innerHTML=PARAMS.map(p=>`<span class="tg st on"><span class="n" style="background:var(--${p.k});color:var(--${p.k}-i)">${esc(p.nom.replace(/^(L’|Le |La |Les )/,"").charAt(0).toUpperCase())}</span><span><b>${esc(p.nom)}</b></span></span>`).join("");$("#deck-left").textContent="Paramètre et composante tirés au hasard";}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-deck]");if(b){S.deck=b.dataset.deck;save();renderDeckUI();return;}const s=e.target.closest("[data-step]");if(s){S.step=s.dataset.step;save();renderDeckUI();}});
 function cardData(){
