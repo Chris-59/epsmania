@@ -496,7 +496,7 @@ body.eleve .elban{display:flex}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 12 h 15 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 12 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -560,8 +560,8 @@ body.eleve .elban{display:flex}
           <b id="nbg" aria-live="polite">1</b>
           <button type="button" id="nbg-p" aria-label="Un groupe de plus">+</button>
         </div></div>
-      <div><span class="f">Contrainte</span>
-        <label class="sw"><input type="checkbox" id="w-ctr"><span class="sl" aria-hidden="true"></span><span>Ajouter une contrainte</span></label></div>
+      <div><span class="f">Contraintes</span>
+        <div class="seg" role="group" aria-label="Nombre de contraintes" id="w-nct"><button type="button" data-nct="0">Aucune</button><button type="button" data-nct="1">1</button><button type="button" data-nct="2">2</button><button type="button" data-nct="3">3</button></div></div>
     </div>
     <div class="tir-cats">
       <div class="tir-h"><span class="f" style="margin:0">Types d’inducteurs à tirer <small class="muted" id="cat-n"></small></span><button class="btn sm ghost" type="button" id="cat-all">Tout cocher</button></div>
@@ -1150,7 +1150,7 @@ const ROLES=[["chor","Chorégraphe","propose et tranche les choix"],["gard","Gar
 
 /* ========== ÉTAT ========== */
 const KEY="dcrea-v1";
-const DEF=()=>({niv:"c",ajT:[],ajI:[],off:{},cats:{},nbg:1,ctr:true,res:[],hist:[],deck:"dem",step:"all",pile:[],q:{},projets:[],cur:null,param:"corps",tfp:["corps","espace","temps"],rg:{g:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]},classes:[],cid:"",fiche:null});
+const DEF=()=>({niv:"c",ajT:[],ajI:[],off:{},cats:{},nbg:1,ctr:1,res:[],hist:[],deck:"dem",step:"all",pile:[],q:{},projets:[],cur:null,param:"corps",tfp:["corps","espace","temps"],rg:{g:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]},classes:[],cid:"",fiche:null});
 let S=DEF();
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")S=Object.assign(DEF(),o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -1191,7 +1191,20 @@ $("#cat-f").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");
 function setNb(n){S.nbg=Math.max(1,Math.min(8,n));$("#nbg").textContent=S.nbg;save();}
 $("#cat-all").onclick=()=>{Object.keys(CATS).forEach(c=>{S.cats[c]=true;});save();renderCats();};
 $("#nbg-m").onclick=()=>setNb(S.nbg-1);$("#nbg-p").onclick=()=>setNb(S.nbg+1);
-$("#w-ctr").onchange=e=>{S.ctr=e.target.checked;save();};
+function nCt(){const v=S.ctr;return v===true?1:v===false?0:Math.max(0,Math.min(3,Math.floor(+v||0)));}
+function rCs(r){return Array.isArray(r.cs)?r.cs:(r.ct?[r.ct]:[]);}
+function rLcs(r){return Array.isArray(r.lcs)?r.lcs:(r.ct?[!!r.lc]:[]);}
+function ctTxt(r){return rCs(r).map(c=>c.t).join(" ; ");}
+function nctUI(){const k=nCt();$$("[data-nct]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.nct===k));}
+function pickCts(k,keep,locks,used){const pC=poolC();const out=[],lk=[];for(let i=0;i<k;i++){if(locks[i]&&keep[i]){out.push(keep[i]);lk.push(true);}else{out.push(null);lk.push(false);}}
+ const free=out.filter(x=>!x).length;const fresh=pC.length?pickDistinct(pC,free,used.concat(out.filter(Boolean).map(x=>x.id))):[];
+ for(let i=0;i<k;i++)if(!out[i]){const f=fresh.shift();if(f){out[i]=f;used.push(f.id);}}
+ const o2=[],l2=[];out.forEach((x,i)=>{if(x&&o2.every(y=>y.id!==x.id)){o2.push(x);l2.push(lk[i]);}});return{cs:o2,lcs:l2};}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nct]");if(!b)return;S.ctr=+b.dataset.nct;nctUI();
+ if(S.res.length){const k=nCt(),used=[];S.res.forEach(r=>rCs(r).slice(0,k).forEach(c=>used.push(c.id)));
+  S.res.forEach(r=>{const cs=rCs(r).slice(0,k),l=rLcs(r).slice(0,k);const x=pickCts(k,cs,cs.map(()=>true),used);r.cs=x.cs;r.lcs=x.cs.map((c,i)=>i<l.length?!!l[i]:false);delete r.ct;delete r.lc;});
+  if(S.hist[0])S.hist[0].r.forEach((h,g)=>{if(S.res[g])h.ct=ctTxt(S.res[g]);});renderRes(false);renderHist();}
+ save();});
 
 function pickDistinct(pool,n,used){const free=shuffle(pool.filter(x=>used.indexOf(x.id)<0));const out=[];for(let i=0;i<n;i++)out.push(free.length?free.shift():rnd(pool));return out;}
 function draw(keepLocks){
@@ -1199,11 +1212,11 @@ function draw(keepLocks){
  if(!pT.length||!pI.length){toast("Aucun thème ou inducteur disponible : vérifiez les listes et les filtres");return;}
  const old=keepLocks?S.res:[];const n=S.nbg;const res=[];
  const usedT=[],usedI=[],usedC=[];
- for(let g=0;g<n;g++){const o=old[g];if(o){if(o.lt&&o.th)usedT.push(o.th.id);if(o.li&&o.ind)usedI.push(o.ind.id);if(o.lc&&o.ct)usedC.push(o.ct.id);}}
- const nt=pickDistinct(pT,n,usedT),ni=pickDistinct(pI,n,usedI),nc=pC.length?pickDistinct(pC,n,usedC):[];
- for(let g=0;g<n;g++){const o=old[g]||{};res.push({th:o.lt&&o.th?o.th:nt[g],ind:o.li&&o.ind?o.ind:ni[g],ct:S.ctr?(o.lc&&o.ct?o.ct:(nc[g]||null)):null,lt:!!o.lt,li:!!o.li,lc:!!o.lc});}
+ for(let g=0;g<n;g++){const o=old[g];if(o){if(o.lt&&o.th)usedT.push(o.th.id);if(o.li&&o.ind)usedI.push(o.ind.id);const oc=rCs(o),ol=rLcs(o);oc.forEach((c,i)=>{if(ol[i])usedC.push(c.id);});}}
+ const nt=pickDistinct(pT,n,usedT),ni=pickDistinct(pI,n,usedI),k=nCt();
+ for(let g=0;g<n;g++){const o=old[g]||{};const x=pickCts(k,rCs(o),rLcs(o),usedC);res.push({th:o.lt&&o.th?o.th:nt[g],ind:o.li&&o.ind?o.ind:ni[g],cs:x.cs,lcs:x.lcs,lt:!!o.lt,li:!!o.li});}
  S.res=res;
- const d=new Date();S.hist.unshift({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),r:res.map(r=>({th:r.th.t,ind:r.ind.t,ct:r.ct?r.ct.t:""}))});S.hist=S.hist.slice(0,15);
+ const d=new Date();S.hist.unshift({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),r:res.map(r=>({th:r.th.t,ind:r.ind.t,ct:ctTxt(r)}))});S.hist=S.hist.slice(0,15);
  save();renderRes(true);renderHist();
 }
 function gName(g){const c=typeof C==="function"?C():null;return c&&c.gr[g]?c.gr[g].nom:"Groupe "+(g+1);}
@@ -1215,21 +1228,21 @@ function renderRes(anim){
   ${multi?`<h3><span class="tag">${esc(gName(g))}</span></h3>`:""}
   <div class="slot th" data-s="th" data-g="${g}"><div class="k">Thème</div><div class="v">${esc(r.th.t)}</div>${r.th.p?`<div class="p">${esc(r.th.p)}</div>`:""}<button class="lock" type="button" data-lock="lt" data-g="${g}" aria-pressed="${r.lt}" aria-label="Verrouiller le thème">${r.lt?"🔒":"🔓"}</button></div>
   <div class="slot in" data-s="ind" data-g="${g}"><div class="k">Inducteur · ${esc(CATS[r.ind.c]||"")}</div><div class="v">${esc(r.ind.t)}</div>${r.ind.q?`<div class="p">${esc(r.ind.q)}</div>`:""}${voirLink(r.ind.c,r.ind.t)}<button class="lock" type="button" data-lock="li" data-g="${g}" aria-pressed="${r.li}" aria-label="Verrouiller l’inducteur">${r.li?"🔒":"🔓"}</button></div>
-  ${r.ct?`<div class="slot ct" data-s="ct" data-g="${g}"><div class="k">Contrainte</div><div class="v" style="font-size:1.08rem">${esc(r.ct.t)}</div><button class="lock" type="button" data-lock="lc" data-g="${g}" aria-pressed="${r.lc}" aria-label="Verrouiller la contrainte">${r.lc?"🔒":"🔓"}</button></div>`:""}
+  ${rCs(r).map((c,i,a)=>{const l=!!rLcs(r)[i];return `<div class="slot ct" data-s="ct" data-ci="${i}" data-g="${g}"><div class="k">Contrainte${a.length>1?" "+(i+1):""}</div><div class="v" style="font-size:1.08rem">${esc(c.t)}</div><button class="lock" type="button" data-lock="lc" data-ci="${i}" data-g="${g}" aria-pressed="${l}" aria-label="Verrouiller la contrainte${a.length>1?" "+(i+1):""}">${l?"🔒":"🔓"}</button></div>`;}).join("")}
  </article>`).join("");
  if(anim&&!RM)spin();
 }
 function spin(){
  const pT=poolT(),pI=poolI(),pC=poolC();
- $$("#res .slot").forEach(sl=>{const g=+sl.dataset.g,s=sl.dataset.s,r=S.res[g];if((s==="th"&&r.lt)||(s==="ind"&&r.li)||(s==="ct"&&r.lc))return;
+ $$("#res .slot").forEach(sl=>{const g=+sl.dataset.g,s=sl.dataset.s,r=S.res[g];if((s==="th"&&r.lt)||(s==="ind"&&r.li)||(s==="ct"&&rLcs(r)[+sl.dataset.ci]))return;
   const v=sl.querySelector(".v"),fin=v.textContent,src=s==="th"?pT:s==="ind"?pI:pC;let k=0;sl.classList.add("spin");
   const h=setInterval(()=>{v.textContent=rnd(src).t;if(++k>=9+g*2){clearInterval(h);v.textContent=fin;sl.classList.remove("spin");}},70);});
 }
-$("#res").addEventListener("click",e=>{const b=e.target.closest("[data-lock]");if(!b)return;const r=S.res[+b.dataset.g];r[b.dataset.lock]=!r[b.dataset.lock];save();renderRes(false);});
+$("#res").addEventListener("click",e=>{const b=e.target.closest("[data-lock]");if(!b)return;const r=S.res[+b.dataset.g];if(b.dataset.lock==="lc"){r.cs=rCs(r);r.lcs=rLcs(r);const i=+b.dataset.ci||0;r.lcs[i]=!r.lcs[i];delete r.ct;delete r.lc;}else r[b.dataset.lock]=!r[b.dataset.lock];save();renderRes(false);});
 $("#b-draw").onclick=()=>draw(true);
 $("#b-redraw").onclick=()=>draw(true);
 $("#b-printdraw").onclick=()=>window.print();
-$("#b-tobuild").onclick=()=>{S.res.forEach((r,g)=>{const p=newPj();p.nom=S.res.length>1?gName(g):"Mon groupe";p.theme=r.th.t;p.ind=r.ind.t;p.ctr=r.ct?r.ct.t:"";S.projets.push(p);S.cur=p.id;});save();toast(S.res.length>1?S.res.length+" projets créés":"Projet créé");go("construire");};
+$("#b-tobuild").onclick=()=>{S.res.forEach((r,g)=>{const p=newPj();p.nom=S.res.length>1?gName(g):"Mon groupe";p.theme=r.th.t;p.ind=r.ind.t;p.ctr=ctTxt(r);S.projets.push(p);S.cur=p.id;});save();toast(S.res.length>1?S.res.length+" projets créés":"Projet créé");go("construire");};
 function renderHist(){$("#hist").innerHTML=S.hist.length?S.hist.map(h=>`<li><b>${esc(h.d)}</b> · ${h.r.map((r,i)=>`${h.r.length>1?"G"+(i+1)+" : ":""}${esc(r.th)} / ${esc(r.ind)}${r.ct?" / "+esc(r.ct):""}`).join(" · ")}</li>`).join(""):`<li class="muted">Aucun tirage pour l’instant.</li>`;}
 $("#b-clh").onclick=()=>{S.hist=[];save();renderHist();};
 
@@ -1326,7 +1339,7 @@ function renderPj(){
    ${fld("danseurs","Danseurs (prénoms)","Ex. : Léa, Noé, Inès, Sam")}
    ${fld("titre","Titre de la chorégraphie","Ex. : Après l’orage")}
    <div class="grid g2">${fld("theme","Thème","")}${fld("ind","Inducteur","")}</div>
-   ${fld("ctr","Contrainte tirée","")}
+   ${fld("ctr","Contraintes tirées","")}
    ${fld("intention","Notre intention","Ce que nous voulons faire ressentir au spectateur…",1)}
    <div class="grid g2">${fld("musique","Musique","Titre, artiste")}${fld("duree","Durée","Ex. : 1 min 45")}</div>
   </div>
@@ -1941,10 +1954,13 @@ function fillGrids(){
   const left=r.left+bl+pl,width=c.clientWidth-pl-pr,gap=parseFloat(cs.columnGap)||0,cw=(width-gap*(cols-1))/cols;if(cw<=0)return;
   const rows=new Map();
   [...c.children].forEach(k=>{if(!k.offsetParent||getComputedStyle(k).position==="absolute")return;const b=k.getBoundingClientRect();if(!b.width)return;const t=Math.round(b.top);if(!rows.has(t))rows.set(t,[]);rows.get(t).push([k,b]);});
-  rows.forEach(list=>{let last=list[0];list.forEach(x=>{if(x[1].right>last[1].right)last=x;});
+  rows.forEach(list=>{list.sort((a,b)=>a[1].left-b[1].left);const last=list[list.length-1];
    if(left+width-last[1].right<cw*.6)return;
-   const st=Math.max(0,Math.min(cols-1,Math.round((last[1].left-left)/(cw+gap))));
-   const k=last[0];k.dataset.fill=k.style.gridColumn||"-";k.style.gridColumn=(st+1)+" / -1";});
+   const pos=x=>Math.max(0,Math.min(cols-1,Math.round((x[1].left-left)/(cw+gap))));
+   const st=pos(list[0]),m=list.length,av=cols-st;
+   const free=list.every(x=>!x[0].style.gridColumn);
+   if(!free||av<m){const k=last[0];k.dataset.fill=k.style.gridColumn||"-";k.style.gridColumn=(pos(last)+1)+" / -1";return;}
+   let c=st;list.forEach((x,i)=>{const sp=Math.floor(av/m)+(i>=m-av%m?1:0);const k=x[0];k.dataset.fill="-";k.style.gridColumn=(c+1)+" / span "+sp;c+=sp;});});
  });
 }
 (function(){const m=document.querySelector("main");if(window.MutationObserver&&m)new MutationObserver(fillSoon).observe(m,{childList:true,subtree:true});
@@ -1956,7 +1972,7 @@ function init(){
  applyEl();
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
- $("#nbg").textContent=S.nbg;$("#w-ctr").checked=S.ctr;
+ $("#nbg").textContent=S.nbg;nctUI();
  renderCats();renderLists();renderRes(false);renderHist();renderDeckUI();renderPile();renderParam();renderTfp();renderRep();
  $("#pcard").classList.remove("flip");
  go((location.hash||"#accueil").slice(1),true);
