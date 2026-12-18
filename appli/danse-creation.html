@@ -374,6 +374,43 @@ body.grand .front p.c{font-size:1.5rem}
 .a2hs .a2r{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:10px}
 .a2hs .a2b{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--ln,var(--line,#d9d5cc));background:transparent;color:inherit;font:700 15px Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .a2hs .a2b.p{background:var(--ru,var(--rouille,#B4532A));border-color:transparent;color:#fff}
+.p6{grid-column:1/-1;border-left:4px solid var(--ok)}
+.p6 a{color:inherit;text-decoration:underline}
+/* panneau du tirage */
+.tir-top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
+.step button{width:46px;height:42px;border:0;background:transparent;color:inherit;font:inherit;font-size:1.3rem;cursor:pointer}
+.step button:hover{background:var(--sunk)}
+.step b{min-width:38px;text-align:center;font-size:1.2rem}
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:42px;font-weight:600;position:relative}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .sl{flex:none;width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
+.sw .sl::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.sw input:checked+.sl{background:var(--go)}
+.sw input:checked+.sl::after{transform:translateX(20px)}
+.sw input:focus-visible+.sl{outline:2px solid var(--bl);outline-offset:2px}
+.tir-cats{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tir-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
+@media (max-width:560px){.tgrid{grid-template-columns:1fr 1fr}}
+.tg{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--sunk);color:var(--muted);border-radius:12px;padding:9px 10px;min-height:50px;font:inherit;font-size:.88rem;font-weight:600;line-height:1.2;cursor:pointer}
+.tg .e{flex:none;font-size:1.1rem;filter:grayscale(1);opacity:.55}
+.tg .ck{flex:none;margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.72rem;color:transparent}
+.tg[aria-pressed="true"]{background:var(--gos);border-color:var(--go);color:var(--gok)}
+.tg[aria-pressed="true"] .e{filter:none;opacity:1}
+.tg[aria-pressed="true"] .ck{background:var(--go);border-color:var(--go);color:#fff}
+.tir-go{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px;align-items:stretch}
+.tir-go .btn{justify-content:center}
+@media (max-width:560px){.tir-go{grid-template-columns:1fr}}
+/* choix de la commande */
+.seg.wrap{flex-wrap:wrap}
+.cmdl{display:grid;gap:6px;margin-top:6px}
+.cmdr{display:flex;gap:6px;align-items:center}
+.cmdr input{flex:1;min-width:0}
+.cmdo,.cmdx{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font:inherit}
+.cmdo{filter:grayscale(1);opacity:.5}
+.cmdo[aria-pressed="true"]{filter:none;opacity:1;background:var(--gos);border-color:var(--go)}
+.cmdx{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -407,7 +444,7 @@ body.grand .front p.c{font-size:1.5rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 11 h · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 11 h 15 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -454,25 +491,23 @@ body.grand .front p.c{font-size:1.5rem}
   <h2 class="h2">Un thème, un inducteur, <span class="acc">et c’est parti.</span></h2>
   <p class="lead">Le thème, c’est ce dont parle la danse : il doit être lisible pour le public. L’inducteur, c’est le point de départ pour trouver les mouvements : il peut rester secret, le public essaiera de le deviner.</p>
 
-  <div class="card" style="margin-top:16px">
-    <div class="draw-ctrl">
-      <div class="stack">
-        <div class="row">
-          <label class="f" for="nbg" style="margin:0">Nombre de groupes</label>
-          <div class="row" role="group" aria-label="Nombre de groupes">
-            <button class="btn sm" type="button" id="nbg-m" aria-label="Un groupe de moins">−</button>
-            <b id="nbg" style="min-width:24px;text-align:center;font-size:1.2rem">1</b>
-            <button class="btn sm" type="button" id="nbg-p" aria-label="Un groupe de plus">+</button>
-          </div>
-          <span class="chip" style="cursor:default"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="w-ctr" style="accent-color:var(--violet);width:18px;height:18px"> Ajouter une contrainte</label></span>
-        </div>
-        <div>
-          <span class="f">Types d’inducteurs à tirer</span>
-          <div class="row" id="cat-f"></div>
-        </div>
-      </div>
-      <div class="stack" style="text-align:right"><button class="btn main big" type="button" id="b-draw">🎲 Tirer au sort</button><button class="btn sm" type="button" data-act="grtirage">Un tirage par groupe de la classe</button></div>
+  <div class="card tir" style="margin-top:16px">
+    <div class="tir-top">
+      <div><span class="f">Nombre de groupes</span>
+        <div class="step" role="group" aria-label="Nombre de groupes">
+          <button type="button" id="nbg-m" aria-label="Un groupe de moins">−</button>
+          <b id="nbg" aria-live="polite">1</b>
+          <button type="button" id="nbg-p" aria-label="Un groupe de plus">+</button>
+        </div></div>
+      <div><span class="f">Contrainte</span>
+        <label class="sw"><input type="checkbox" id="w-ctr"><span class="sl" aria-hidden="true"></span><span>Ajouter une contrainte</span></label></div>
     </div>
+    <div class="tir-cats">
+      <div class="tir-h"><span class="f" style="margin:0">Types d’inducteurs à tirer <small class="muted" id="cat-n"></small></span><button class="btn sm ghost" type="button" id="cat-all">Tout cocher</button></div>
+      <p class="small muted" style="margin:2px 0 0">Touchez un type pour l’enlever du tirage ou le remettre.</p>
+      <div class="tgrid" id="cat-f"></div>
+    </div>
+    <div class="tir-go"><button class="btn main big" type="button" id="b-draw">🎲 Tirer au sort</button><button class="btn" type="button" data-act="grtirage">👥 Un tirage par groupe de la classe</button></div>
   </div>
 
   <div class="res" id="res"></div>
@@ -663,7 +698,7 @@ body.grand .front p.c{font-size:1.5rem}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -947,11 +982,49 @@ const GRILLE={
  "Relations":["solo","duo","trio","unisson","canon","cascade","face à face","contact","loin","près"],
  "Émotions":["joie","tristesse","peur","colère","surprise","amour","fraternité"]
 };
-const PLOTS=["Passage au sol","Porté","Début et fin"];
 const CHECK={
  c:["Un thème lisible pour le public","Un début et une fin immobiles","Chaque danseur passe au moins une fois au sol","Au moins un porté, avec une parade","Au moins deux procédés chorégraphiques","Deux formations et une traversée","Des contrastes de temps et d’énergie","Chacun a un rôle dans le groupe"],
  l:["Un titre et une intention écrite","Durée entre 1 min 30 et 2 min 30","Une motricité expressive (corps, espace, temps, énergie, relation)","Des procédés de composition variés et au service du propos","Une structure claire : début, développement, fin","Des espaces et des formations choisis","Une préparation individuelle et collective (échauffement, concentration)","Des rôles choisis et assumés au service du groupe"]
 };
+/* la commande : modèles au choix, ou celle de l’enseignant ; 👁️ = aussi observé par le public */
+const CMDP={
+ c:[["c4","Cycle 4 (5e à 3e)",CHECK.c,[1,2,3]],
+  ["c6","6e, première création",["Un début et une fin immobiles","Une phrase dansée tous ensemble, à l’unisson","Au moins deux formations (ligne, cercle, groupe serré)","Un passage au sol","Un moment en contact avec un partenaire","Un changement de vitesse (lent, rapide, arrêt)"],[0,1,3]],
+  ["proc","Les procédés de composition",["Un début et une fin immobiles","Un canon","Une accumulation","Un unisson","Une question-réponse","Un moment de solo pendant que le groupe est immobile"],[1,2,3,4]]],
+ l:[["afl","Lycée, AFL",CHECK.l,[2,4,5]],
+  ["oeuv","Lycée, à partir d’une œuvre",["Une œuvre choisie comme point de départ, citée dans l’intention","Au moins trois procédés de composition","Un solo, un duo et un moment de groupe","Un rapport choisi avec la musique (sur, contre, en silence)","Un début et une fin construits","Durée entre 1 min 30 et 2 min 30"],[1,2,3,4]]]
+};
+const OLDPL=["Chaque danseur passe au moins une fois au sol","Au moins un porté, avec une parade","Un début et une fin immobiles"];
+function cmdHold(){const h=C()||S;if(!h.cmd||typeof h.cmd!=="object")h.cmd={};return h.cmd;}
+function cmdOf(){const m=cmdHold()[S.niv];if(m&&Array.isArray(m.it))return m;const d=CMDP[S.niv][0];return{k:d[0],it:d[2].map((t,i)=>({t,o:d[3].indexOf(i)>=0}))};}
+function cmdSet(m){cmdHold()[S.niv]=m;save();}
+const cmdItems=()=>cmdOf().it.filter(x=>x.t&&x.t.trim());
+const PLOTS_=()=>cmdItems().filter(x=>x.o).map(x=>x.t);
+const fPl=f=>Array.isArray(f.pll)?f.pll:OLDPL;
+function plotV(f,lab){const j=fPl(f).indexOf(lab);return j<0?0:((f.plots||{})[j]||0);}
+function cmdName(){const m=cmdOf();const d=CMDP[S.niv].find(x=>x[0]===m.k);return d?d[1]:"Ma commande";}
+let CMDCB=null;
+function cmdDlg(cb){if(cb)CMDCB=cb;const m=cmdOf(),c=C();
+ dlg(`<h3 id="dlg-t">Choisir la commande</h3>
+ <p class="small muted">La commande, c’est la liste de ce que la danse doit contenir. Elle vaut pour ${c?"la classe « "+esc(c.nom)+" »":"le "+(S.niv==="c"?"collège":"lycée")} : on la retrouve dans « Construire » et, pour les points marqués 👁️, sur la fiche du public.</p>
+ <span class="f">Partir d’un modèle</span><div class="seg wrap" role="group" aria-label="Modèles de commande">${CMDP[S.niv].map(d=>`<button type="button" data-cmdp="${d[0]}" aria-pressed="${m.k===d[0]}">${esc(d[1])}</button>`).join("")}<button type="button" data-cmdp="perso" aria-pressed="${m.k==="perso"}">Ma commande</button></div>
+ <span class="f" style="margin-top:14px">Les points de la commande</span>
+ <div class="cmdl">${m.it.map((x,i)=>`<div class="cmdr"><input type="text" data-ci="${i}" value="${esc(x.t)}" aria-label="Point ${i+1}"><button type="button" class="cmdo" data-co="${i}" aria-pressed="${!!x.o}" title="Observé par le public" aria-label="Observé par le public">👁️</button><button type="button" class="cmdx" data-cx="${i}" aria-label="Retirer ce point">✕</button></div>`).join("")}</div>
+ <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="cmd-new" placeholder="Ajouter un point, ex. : un passage au ralenti" style="flex:1;min-width:0"><button class="btn sm" type="button" id="cmd-add">Ajouter</button></div>
+ <p class="note" style="margin-top:8px">👁️ allumé : le point est aussi sur la fiche du public (vu, pas vu). Gardez-en trois ou quatre, faciles à voir depuis la place du public.</p>
+ <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn main" type="button" id="cmd-ok">Terminé</button></div>`);
+ const dl=$("#dlg");
+ const mod=fn=>{const n=cmdOf();n.it=n.it.map(x=>({t:x.t,o:!!x.o}));fn(n);n.k="perso";cmdSet(n);};
+ dl.querySelectorAll("[data-cmdp]").forEach(b=>b.onclick=()=>{const k=b.dataset.cmdp;if(k==="perso"){if(cmdOf().k!=="perso")mod(()=>{});cmdDlg();return;}
+  const d=CMDP[S.niv].find(x=>x[0]===k);const go=()=>{cmdSet({k,it:d[2].map((t,i)=>({t,o:d[3].indexOf(i)>=0}))});cmdDlg();};
+  if(cmdOf().k==="perso")ask("Remplacer votre commande ?","Votre liste sera remplacée par le modèle « "+d[1]+" ».","Remplacer",()=>{go();});else go();});
+ dl.querySelectorAll("[data-ci]").forEach(inp=>inp.oninput=()=>mod(n=>{n.it[+inp.dataset.ci].t=inp.value;}));
+ dl.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{mod(n=>{const x=n.it[+b.dataset.co];x.o=!x.o;});cmdDlg();});
+ dl.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{if(cmdOf().it.length<=1){toast("Gardez au moins un point");return;}mod(n=>{n.it.splice(+b.dataset.cx,1);});cmdDlg();});
+ const add=()=>{const v=$("#cmd-new").value.trim();if(!v)return;mod(n=>{n.it.push({t:v,o:false});});cmdDlg();const f=$("#cmd-new");if(f)f.focus();};
+ $("#cmd-add").onclick=add;$("#cmd-new").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add();}};
+ $("#cmd-ok").onclick=()=>closeDlg();
+}
 const ROLES=[["chor","Chorégraphe","propose et tranche les choix"],["gard","Gardien de la commande","vérifie la liste de la commande"],["regard","Regard extérieur","regarde depuis la place du public"],["secu","Responsable sécurité","veille aux portés et aux chutes"]];
 
 /* ========== ÉTAT ========== */
@@ -990,9 +1063,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(
 $("#acc-steps").innerHTML=ETAPES.map((s,i)=>`<div class="step" style="background:${s.fc}"><b style="color:${s.fi}">${i+1}. ${esc(s.nom)}</b><span>${esc(s.v)}</span></div>`).join("");
 
 /* ========== TIRAGE ========== */
-function renderCats(){$("#cat-f").innerHTML=Object.keys(CATS).map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="${catOn(c)}">${esc(CATS[c])}</button>`).join("");$("#in-c").innerHTML=Object.keys(CATS).map(c=>`<option value="${c}">${esc(CATS[c])}</option>`).join("");}
+const CATI={oeuvre:"🖼️",choreo:"🩰",objet:"🧺",emotion:"💗",mots:"💬",perso:"🐾",lieu:"🏞️",image:"📷",son:"🎧"};
+function renderCats(){const ks=Object.keys(CATS);$("#cat-f").innerHTML=ks.map(c=>`<button type="button" class="tg" data-cat="${c}" aria-pressed="${catOn(c)}"><span class="e" aria-hidden="true">${CATI[c]||"✨"}</span><span>${esc(CATS[c])}</span><span class="ck" aria-hidden="true">✓</span></button>`).join("");const n=ks.filter(catOn).length;$("#cat-n").textContent="· "+n+" sur "+ks.length;$("#cat-all").hidden=n===ks.length;$("#in-c").innerHTML=Object.keys(CATS).map(c=>`<option value="${c}">${esc(CATS[c])}</option>`).join("");}
 $("#cat-f").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;const c=b.dataset.cat;const on=catOn(c);const nOn=Object.keys(CATS).filter(catOn).length;if(on&&nOn<=1){toast("Gardez au moins un type d’inducteur");return;}S.cats[c]=!on;save();renderCats();});
 function setNb(n){S.nbg=Math.max(1,Math.min(8,n));$("#nbg").textContent=S.nbg;save();}
+$("#cat-all").onclick=()=>{Object.keys(CATS).forEach(c=>{S.cats[c]=true;});save();renderCats();};
 $("#nbg-m").onclick=()=>setNb(S.nbg-1);$("#nbg-p").onclick=()=>setNb(S.nbg+1);
 $("#w-ctr").onchange=e=>{S.ctr=e.target.checked;save();};
 
@@ -1117,7 +1192,8 @@ function renderPj(){
  sel.innerHTML=S.projets.length?S.projets.map(x=>`<option value="${esc(x.id)}"${p&&x.id===p.id?" selected":""}>${esc(x.nom||"Sans nom")}${x.titre?" · "+esc(x.titre):""}</option>`).join(""):"<option>Aucun projet</option>";
  $("#pj-del").disabled=!p;$("#pj-print").disabled=!p;
  if(!p){$("#pj").innerHTML=`<div class="card muted" style="margin-top:14px;text-align:center;padding:30px">Crée un projet, ou fais un tirage puis « Créer les projets des groupes ».</div>`;return;}
- const ck=CHECK[S.niv];const done=ck.filter((c,i)=>p.check[S.niv+i]).length;const isC=S.niv==="c";
+ Object.keys(p.check).forEach(k=>{const mm=/^([cl])(\d+)$/.exec(k);if(mm){const t=(CHECK[mm[1]]||[])[+mm[2]];if(t&&p.check[k])p.check[mm[1]+"|"+t]=true;delete p.check[k];}});
+ const ck=cmdItems().map(x=>x.t);const ckK=t=>S.niv+"|"+t;const done=ck.filter(t=>p.check[ckK(t)]).length;const isC=S.niv==="c";
  $("#pj").innerHTML=`<div class="grid g2" style="margin-top:14px">
   <div class="card stack">
    <h3 style="font-size:1.15rem">L’identité du projet</h3>
@@ -1130,9 +1206,9 @@ function renderPj(){
    <div class="grid g2">${fld("musique","Musique","Titre, artiste")}${fld("duree","Durée","Ex. : 1 min 45")}</div>
   </div>
   <div class="stack">
-   <div class="card"><h3 style="font-size:1.15rem">La commande ${isC?"(collège)":"(lycée)"}</h3>
-    <div class="prog" aria-hidden="true"><i style="width:${Math.round(done/ck.length*100)}%"></i></div><p class="small muted">${done} sur ${ck.length}</p>
-    <ul class="cl">${ck.map((c,i)=>`<li><input type="checkbox" id="ck${i}" data-ck="${S.niv+i}" ${p.check[S.niv+i]?"checked":""}><label for="ck${i}">${esc(c)}</label></li>`).join("")}</ul></div>
+   <div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 style="font-size:1.15rem">La commande</h3><p class="small muted">${esc(cmdName())} · ${isC?"collège":"lycée"}</p></div><button class="btn sm noprint" type="button" id="pj-cmd">✏️ Choisir la commande</button></div>
+    <div class="prog" aria-hidden="true"><i style="width:${Math.round(done/Math.max(1,ck.length)*100)}%"></i></div><p class="small muted">${done} sur ${ck.length}</p>
+    <ul class="cl">${ck.map((c,i)=>`<li><input type="checkbox" id="ck${i}" data-ck="${esc(ckK(c))}" ${p.check[ckK(c)]?"checked":""}><label for="ck${i}">${esc(c)}</label></li>`).join("")}</ul></div>
    <div class="card stack"><h3 style="font-size:1.15rem">Les rôles dans le groupe</h3>
     ${ROLES.map(r=>`<div><label class="f" for="rl-${r[0]}">${esc(r[1])} <span style="font-weight:500">· ${esc(r[2])}</span></label><input type="text" id="rl-${r[0]}" data-rl="${r[0]}" value="${esc(p.roles[r[0]]||"")}" placeholder="Prénom"></div>`).join("")}</div>
   </div>
@@ -1147,15 +1223,16 @@ function renderPj(){
 document.addEventListener("input",e=>{const t=e.target;const p=curPj();if(!p)return;
  if(t.dataset.pk){p[t.dataset.pk]=t.value;save();if(t.dataset.pk==="nom"||t.dataset.pk==="titre"){const o=$("#pj-sel").selectedOptions[0];if(o)o.textContent=(p.nom||"Sans nom")+(p.titre?" · "+p.titre:"");}}
  else if(t.dataset.rl){p.roles[t.dataset.rl]=t.value;save();}});
-document.addEventListener("change",e=>{const t=e.target.closest("[data-ck]");if(!t)return;const p=curPj();p.check[t.dataset.ck]=t.checked;save();const ck=CHECK[S.niv];const done=ck.filter((c,i)=>p.check[S.niv+i]).length;$(".prog i").style.width=Math.round(done/ck.length*100)+"%";$(".prog").nextElementSibling.textContent=done+" sur "+ck.length;});
+document.addEventListener("change",e=>{const t=e.target.closest("[data-ck]");if(!t)return;const p=curPj();p.check[t.dataset.ck]=t.checked;save();const ck=cmdItems().map(x=>S.niv+"|"+x.t);const done=ck.filter(k=>p.check[k]).length;$(".prog i").style.width=Math.round(done/Math.max(1,ck.length)*100)+"%";$(".prog").nextElementSibling.textContent=done+" sur "+ck.length;});
 $("#pj-sel").onchange=e=>{S.cur=e.target.value;save();renderPj();};
 $("#pj-new").onclick=()=>{const p=newPj();S.projets.push(p);S.cur=p.id;save();renderPj();$("#pj-nom").focus();};
 $("#pj-del").onclick=()=>{const p=curPj();if(!p)return;ask("Supprimer ce projet ?","Le projet « "+(p.nom||"Sans nom")+" » sera effacé de ce navigateur.","Supprimer",()=>{S.projets=S.projets.filter(x=>x.id!==p.id);S.cur=null;save();renderPj();});};
 $("#pj-print").onclick=()=>window.print();
+document.addEventListener("click",e=>{if(e.target.closest("#pj-cmd"))cmdDlg(renderPj);else if(e.target.closest("#fi-cmd"))cmdDlg(rFiche);else if(e.target.closest("#rg-cmd"))cmdDlg(rSaisie);});
 
 /* ========== REPÈRES ========== */
 function afxHtml(){
- if(S.niv==="c")return `<div class="eyebrow" style="color:var(--violet)">Cycle 4 · Champ d’apprentissage 3</div><h3 style="margin:4px 0 6px">S’exprimer devant les autres par une prestation artistique et/ou acrobatique</h3><p class="small muted">Attendus de fin de cycle (AFC), programme du cycle 4 :</p><ol>
+ if(S.niv==="c")return `<div class="eyebrow" style="color:var(--violet)">Cycle 4 (5e, 4e, 3e) · Champ d’apprentissage 3</div><h3 style="margin:4px 0 6px">S’exprimer devant les autres par une prestation artistique et/ou acrobatique</h3><p class="small muted">Attendus de fin de cycle (AFC), programme du cycle 4 :</p><ol>
   <li><b>AFC 1</b> · Mobiliser les capacités expressives du corps pour imaginer, composer et interpréter une séquence artistique ou acrobatique.</li>
   <li><b>AFC 2</b> · Participer activement, au sein d’un groupe, à l’élaboration et à la formalisation d’un projet artistique.</li>
   <li><b>AFC 3</b> · Apprécier des prestations en utilisant différents supports d’observation et d’analyse.</li></ol>`;
@@ -1164,10 +1241,30 @@ function afxHtml(){
   <li><b>AFL 2</b> · Se préparer et s’engager, individuellement et collectivement, pour s’exprimer devant un public et susciter des émotions.</li>
   <li><b>AFL 3</b> · Choisir et assumer des rôles au service de la prestation collective.</li></ol>`;
 }
+function prog6Html(){return `<div class="card p6"><div class="eyebrow" style="color:var(--ok)">Nouveau · en 6e à la rentrée 2027</div>
+ <h3 style="font-size:1.2rem;margin:4px 0 6px">Le programme d’EPS de 6e (cycle 3) qui s’applique l’an prochain</h3>
+ <p class="small muted">Arrêté du 22 avril 2026, publié au <a href="https://www.education.gouv.fr/bo/2026/Hebdo22/MENE2608631A" target="_blank" rel="noopener noreferrer">BO n° 22 du 28 mai 2026</a>. Il entre en vigueur en 6e à la rentrée 2027. La 5e, la 4e et la 3e gardent le programme du cycle 4 de 2015 : le nouveau programme du cycle 4 n’est encore qu’un projet.</p>
+ <p style="margin-top:10px"><b>Le champ</b> · « Composer et réaliser une prestation corporelle destinée à être jugée ou appréciée ». Les cinq objectifs de l’EPS et les quatre champs d’apprentissage sont conservés.</p>
+ <div class="grid g2" style="margin-top:10px">
+  <div><span class="f">Les trois blocs d’objectifs du champ</span><ol class="dots">
+   <li>« Acquérir une motricité expressive et une motricité acrobatique pour produire un effet sur un public ou un juge ».</li>
+   <li>« Imaginer et présenter une composition artistique et une composition acrobatique », pour exprimer, communiquer et produire un effet.</li>
+   <li>« S’approprier une culture sportive ouverte sur le monde des arts ».</li></ol></div>
+  <div><span class="f">Les objectifs d’apprentissage, en résumé</span><ul class="dots">
+   <li>Stabiliser des actions et des postures simples pour créer des formes corporelles inhabituelles et variées.</li>
+   <li>Oser expérimenter des formes expressives dans un cadre sécurisé, et reconnaître ses sensations.</li>
+   <li>Produire et reproduire une composition structurée, seul ou en groupe.</li>
+   <li>Mémoriser une suite de formes et la restituer, seul ou avec des partenaires.</li>
+   <li>Choisir des formes adaptées à ses ressources, et aider ses pairs.</li>
+   <li>Observer les prestations avec des indicateurs simples, découvrir des courants artistiques.</li></ul></div>
+ </div>
+ <p class="small" style="margin-top:10px"><b>Conditions favorables citées</b> : accompagner la démarche de création, des espaces de présentation progressifs, des rôles qui tournent (interprète, spectateur, chorégraphe, juge) et des groupements variés.</p>
+ <p class="small muted" style="margin-top:6px">Dans l’appli : le tirage, les cartes et les paramètres pour la motricité expressive ; « Construire » et la commande pour la composition ; les œuvres, les vidéos et la fiche du public pour la culture artistique et l’observation. <a href="https://www.education.gouv.fr/sites/default/files/document/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf" target="_blank" rel="noopener noreferrer">Lire le programme complet</a>.</p></div>`;}
 function renderRep(){
  const other=S.niv==="c"?"l":"c";const sv=S.niv;S.niv=other;const otherHtml=afxHtml();S.niv=sv;
  $("#rep").innerHTML=`
  <div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
+ ${S.niv==="c"?prog6Html():""}
  <div class="card" style="opacity:.92">${otherHtml}</div>
  <div class="card"><h3 style="font-size:1.15rem">Ce qu’est la danse ici</h3><p style="margin-top:6px">« Une activité motrice de symbolisation, réalisée pour communiquer avec un spectateur par le biais d’une création chorégraphique » (d’après Commandé, 2009).</p>
   <h3 style="font-size:1.05rem;margin-top:12px">Les trois rôles</h3><ul class="dots"><li><b>Danseur</b> : interprète, s’engage, se concentre.</li><li><b>Chorégraphe</b> : cherche, choisit, compose.</li><li><b>Spectateur</b> : regarde, ressent, dit ce qu’il a perçu.</li></ul></div>
@@ -1180,7 +1277,7 @@ function renderRep(){
 
 /* ========== DIALOGUES ET RÉGLAGES ========== */
 function dlg(html){$("#dlg").innerHTML=html;$("#dlg-bg").hidden=false;const f=$("#dlg").querySelector("button,input");if(f)f.focus();}
-function closeDlg(){$("#dlg-bg").hidden=true;}
+function closeDlg(){const wasCmd=!!$("#dlg [data-cmdp]");$("#dlg-bg").hidden=true;if(wasCmd&&typeof CMDCB==="function")CMDCB();}
 $("#dlg-bg").addEventListener("click",e=>{if(e.target.id==="dlg-bg"||e.target.closest("[data-close]"))closeDlg();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg-bg").hidden)closeDlg();});
 function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="dlg-ok">${esc(ok)}</button></div>`);$("#dlg-ok").onclick=()=>{closeDlg();fn();};}
@@ -1205,7 +1302,7 @@ const APC={
  l:["Le propos est lisible pour le public","L’interprétation est engagée et concentrée","L’espace et les formations sont choisis","Les procédés de composition servent le propos","La danse surprend, elle est originale"]
 };
 const ECH=["Pas encore","Un peu","Oui","Tout à fait"];
-const SECS=[["vu","Ce que j’ai vu","la grille : espace, temps, énergie, relations, émotions"],["cmd","La commande","passage au sol, porté, début et fin"],["ap","Mon appréciation","cinq critères sur quatre niveaux"],["coeur","Mon coup de cœur","le moment que je retiens"],["ph","Les trois phrases","j’ai vu, j’ai ressenti, l’inducteur"]];
+const SECS=[["vu","Ce que j’ai vu","la grille : espace, temps, énergie, relations, émotions"],["cmd","La commande","les points marqués 👁️ dans la commande"],["ap","Mon appréciation","cinq critères sur quatre niveaux"],["coeur","Mon coup de cœur","le moment que je retiens"],["ph","Les trois phrases","j’ai vu, j’ai ressenti, l’inducteur"]];
 const PHR=["J’ai vu…","J’ai ressenti…","Je pense que votre inducteur était…"];
 const UI={step:0,mode:"fiche",sv:"",sg:"",bg:""};
 const uid=p=>(p||"x")+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
@@ -1369,7 +1466,7 @@ function ficheSheet(c,g,se){const sec=S.fiche.sec,ap=APC[c.niv],m=g?members(c,g.
  let h=`<div class="fsheet"><div class="fh"><div><b>Fiche du spectateur</b><span>Danse de création · ${esc(c.nom)} · ${c.niv==="l"?"lycée":"collège"}</span></div><div class="fl">Spectateur : <i></i></div></div>
  <div class="fl2"><span>Groupe regardé : <b>${g?esc(g.nom):""}</b>${g?"":"<i></i>"}</span><span>Séance : ${se?esc(seLab(se)):"<i></i>"}</span></div>${m.length?`<p class="fm">Danseurs : ${m.map(e=>esc(e.n)).join(", ")}</p>`:""}`;
  if(sec.vu)h+=`<h4>Ce que j’ai vu <small>(coche)</small></h4>`+Object.keys(GRILLE).map(k=>`<p class="fg"><b>${esc(k)}</b> ${GRILLE[k].map(v=>`<span>${cb}${esc(v)}</span>`).join(" ")}</p>`).join("");
- if(sec.cmd)h+=`<h4>La commande</h4><table class="ft"><tr><th></th><th>Vu</th><th>Pas vu</th></tr>${PLOTS.map(p=>`<tr><td>${esc(p)}</td><td>${cb}</td><td>${cb}</td></tr>`).join("")}</table>`;
+ if(sec.cmd)h+=`<h4>La commande</h4><table class="ft"><tr><th></th><th>Vu</th><th>Pas vu</th></tr>${PLOTS_().map(p=>`<tr><td>${esc(p)}</td><td>${cb}</td><td>${cb}</td></tr>`).join("")}</table>`;
  if(sec.ap)h+=`<h4>Mon appréciation</h4><table class="ft"><tr><th></th>${ECH.map(x=>`<th>${x}</th>`).join("")}</tr>${ap.map(t=>`<tr><td>${esc(t)}</td>${ECH.map(()=>`<td>${cb}</td>`).join("")}</tr>`).join("")}</table>`;
  if(sec.coeur)h+=`<h4>Mon coup de cœur</h4><div class="lines"><i></i></div>`;
  if(sec.ph)h+=`<h4>Les trois phrases</h4>`+PHR.map(p=>`<p class="ph">${esc(p)}</p><div class="lines"><i></i></div>`).join("");
@@ -1377,7 +1474,7 @@ function ficheSheet(c,g,se){const sec=S.fiche.sec,ap=APC[c.niv],m=g?members(c,g.
 function ficheTable(c,se){const sec=S.fiche.sec,gs=c.gr.length?c.gr:[{id:"",nom:"Groupe"}],ap=APC[c.niv];
  const col=gs.map(()=>"<td></td>").join("");let rows="";
  if(sec.vu)Object.keys(GRILLE).forEach(k=>{rows+=`<tr class="sub"><td colspan="${gs.length+1}">${esc(k)}</td></tr>`+GRILLE[k].map(v=>`<tr><td>${esc(v)}</td>${col}</tr>`).join("");});
- if(sec.cmd){rows+=`<tr class="sub"><td colspan="${gs.length+1}">La commande (V vu, PV pas vu)</td></tr>`+PLOTS.map(p=>`<tr><td>${esc(p)}</td>${col}</tr>`).join("");}
+ if(sec.cmd){rows+=`<tr class="sub"><td colspan="${gs.length+1}">La commande (V vu, PV pas vu)</td></tr>`+PLOTS_().map(p=>`<tr><td>${esc(p)}</td>${col}</tr>`).join("");}
  if(sec.ap){rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon appréciation (de 1 « pas encore » à 4 « tout à fait »)</td></tr>`+ap.map(t=>`<tr><td>${esc(t)}</td>${col}</tr>`).join("");}
  if(sec.coeur)rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon coup de cœur</td></tr><tr class="tall"><td>Le moment que je retiens</td>${col}</tr>`;
  if(sec.ph)rows+=`<tr class="sub"><td colspan="${gs.length+1}">Les trois phrases</td></tr>`+PHR.map(p=>`<tr class="tall"><td>${esc(p)}</td>${col}</tr>`).join("");
@@ -1393,7 +1490,8 @@ function rFiche(){const c=C(),v=$("#v-fiche"),se=curSe(c);
  <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Ce que contient la fiche</h3>
    <p class="note">Ces choix valent pour la fiche imprimée et pour la saisie en direct.</p>
-   <div class="stack" style="margin-top:10px">${SECS.map(s=>`<label class="opt"><input type="checkbox" data-fs="${s[0]}" ${S.fiche.sec[s[0]]?"checked":""}><span><b>${esc(s[1])}</b><small>${esc(s[2])}</small></span></label>`).join("")}</div></div>
+   <div class="stack" style="margin-top:10px">${SECS.map(s=>`<label class="opt"><input type="checkbox" data-fs="${s[0]}" ${S.fiche.sec[s[0]]?"checked":""}><span><b>${esc(s[1])}</b><small>${s[0]==="cmd"?esc(PLOTS_().join(" · ")||"aucun point marqué 👁️ pour l’instant"):esc(s[2])}</small></span></label>`).join("")}</div>
+   <div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="fi-cmd">✏️ Choisir la commande</button><span class="small muted">${esc(cmdName())}</span></div></div>
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Imprimer</h3>
    <span class="f">Présentation</span><div class="seg" role="group" aria-label="Présentation de la fiche">${[["grp","Une fiche par groupe"],["tab","Un tableau pour la séance"],["blank","Une fiche vierge"]].map(([k,t])=>`<button type="button" data-ff="${k}" aria-pressed="${S.fiche.fmt===k}">${t}</button>`).join("")}</div>
    <p class="note" style="margin-top:8px">${S.fiche.fmt==="grp"?`${plur(Math.max(1,c.gr.length),"page")}, une par groupe de « ${esc(c.nom)} », avec les danseurs. Imprimez-en autant que de spectateurs.`:S.fiche.fmt==="tab"?`Une seule page par spectateur : une colonne par groupe de « ${esc(c.nom)} ». Pratique quand chacun regarde tous les passages.`:"Une page à compléter à la main, sans nom de groupe."}</p>
@@ -1426,7 +1524,7 @@ function szFiche(c){const r=S.rg,sec=S.fiche.sec,se=curSe(c);
  h+=`<div class="grid g2" style="margin-top:14px">`;
  let left="",right="";
  if(sec.vu)left+=`<div class="card gr"><h3 style="font-size:1.15rem;margin-bottom:6px">Ce que j’ai vu</h3>${Object.keys(GRILLE).map(k=>`<div style="margin-top:12px"><h3>${esc(k)}</h3><div class="row">${GRILLE[k].map(v=>{const id=k+"|"+v;return `<button type="button" class="chip" data-gr="${esc(id)}" aria-pressed="${!!r.sel[id]}">${esc(v)}</button>`;}).join("")}</div></div>`).join("")}</div>`;
- if(sec.cmd)right+=`<div class="card"><h3 style="font-size:1.15rem">La commande</h3><p class="small muted">Touche un plot : vu, puis pas vu, puis à observer.</p><div class="plots" style="margin-top:10px">${PLOTS.map((p,i)=>`<button type="button" class="plot" data-plot="${i}" data-v="${r.plots[i]||0}">${esc(p)}<span class="dot"></span><span class="small muted">${["à observer","vu","pas vu"][r.plots[i]||0]}</span></button>`).join("")}</div></div>`;
+ if(sec.cmd)right+=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:1.15rem">La commande</h3><button class="btn sm ghost" type="button" id="rg-cmd" aria-label="Choisir la commande">✏️</button></div><p class="small muted">Touche un plot : vu, puis pas vu, puis à observer.</p><div class="plots" style="margin-top:10px">${PLOTS_().map((p,i)=>`<button type="button" class="plot" data-plot="${i}" data-v="${r.plots[i]||0}">${esc(p)}<span class="dot"></span><span class="small muted">${["à observer","vu","pas vu"][r.plots[i]||0]}</span></button>`).join("")}</div></div>`;
  if(sec.ap)right+=`<div class="card"><h3 style="font-size:1.15rem;margin-bottom:6px">Mon appréciation</h3>${APC[c.niv].map((t,i)=>`<div class="apr"><span>${esc(t)}</span><div class="seg" role="group" aria-label="${esc(t)}">${ECH.map((x,j)=>`<button type="button" data-ap="${i}" data-v="${j+1}" aria-pressed="${r.ap[t]===j+1}">${x}</button>`).join("")}</div></div>`).join("")}</div>`;
  if(sec.coeur)right+=`<div class="card"><label class="f" for="rg-coeur" style="font-size:1.05rem">Mon coup de cœur</label><textarea id="rg-coeur" data-rgf="coeur" placeholder="Le moment que je retiens…">${esc(r.coeur)}</textarea></div>`;
  if(sec.ph)right+=`<div class="card stack"><h3 style="font-size:1.15rem">Les trois phrases</h3>${PHR.map((p,i)=>`<div><label class="f" for="ph${i}">${esc(p)}</label><textarea id="ph${i}" data-rgph="${i}">${esc(r.ph[i]||"")}</textarea></div>`).join("")}</div>`;
@@ -1453,7 +1551,7 @@ document.addEventListener("click",e=>{const t=e.target;const c=C();
  const et=t.closest("[data-et]");if(et){const se=ensureSe(),g=et.dataset.svg;c.sv[se.id]=c.sv[se.id]||{};const o=c.sv[se.id][g]=c.sv[se.id][g]||{};const v=+et.dataset.et;o.et=o.et===v?0:v;et.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",o.et===+x.dataset.et));save();return;}
  if(t.closest("#rg-ok")){const r=S.rg;const empty=!Object.keys(r.sel).length&&!Object.keys(r.plots).some(k=>r.plots[k])&&!Object.keys(r.ap).length&&!r.coeur.trim()&&!r.ph.some(x=>x.trim());
   if(!r.g){toast("Choisis le groupe regardé");return;}if(empty){toast("La fiche est vide");return;}
-  const se=ensureSe();c.fi.push({id:uid("f"),t:Date.now(),se:se.id,g:r.g,obs:r.obs||"",sel:r.sel,plots:r.plots,ap:r.ap,coeur:r.coeur.trim(),ph:r.ph.map(x=>x.trim())});
+  const se=ensureSe();c.fi.push({id:uid("f"),t:Date.now(),se:se.id,g:r.g,obs:r.obs||"",sel:r.sel,plots:r.plots,pll:PLOTS_(),ap:r.ap,coeur:r.coeur.trim(),ph:r.ph.map(x=>x.trim())});
   const g=r.g;S.rg=blankRg();S.rg.g=g;save();rSaisie();window.scrollTo(0,0);const k=c.fi.filter(f=>f.se===se.id&&f.g===g).length;toast("Fiche enregistrée pour "+(grOf(c,g)||{}).nom+" ("+plur(k,"fiche")+")");return;}
  if(t.closest("#rg-clear")){const g=S.rg.g;S.rg=blankRg();S.rg.g=g;save();rSaisie();}
 });
@@ -1469,8 +1567,8 @@ document.addEventListener("change",e=>{const t=e.target;
 });
 
 /* ========== SUIVI (par séance et par groupe) ========== */
-function stats(fis,niv){const n=fis.length,cnt={},pl=PLOTS.map(()=>[0,0]),ap={};
- fis.forEach(f=>{Object.keys(f.sel||{}).forEach(k=>cnt[k]=(cnt[k]||0)+1);PLOTS.forEach((p,i)=>{const v=(f.plots||{})[i];if(v===1)pl[i][0]++;else if(v===2)pl[i][1]++;});Object.keys(f.ap||{}).forEach(k=>{if(!f.ap[k])return;ap[k]=ap[k]||[0,0];ap[k][0]+=f.ap[k];ap[k][1]++;});});
+function stats(fis,niv){const n=fis.length,cnt={},PL=PLOTS_(),pl=PL.map(()=>[0,0]),ap={};
+ fis.forEach(f=>{Object.keys(f.sel||{}).forEach(k=>cnt[k]=(cnt[k]||0)+1);PL.forEach((p,i)=>{const v=plotV(f,p);if(v===1)pl[i][0]++;else if(v===2)pl[i][1]++;});Object.keys(f.ap||{}).forEach(k=>{if(!f.ap[k])return;ap[k]=ap[k]||[0,0];ap[k][0]+=f.ap[k];ap[k][1]++;});});
  const allAp=Object.values(ap).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);
  return{n,top:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,8).map(k=>[k,cnt[k]]),pl,ap,moy:allAp[1]?allAp[0]/allAp[1]:null};}
 function rSuivi(){const c=C(),v=$("#v-suivi");const all=UI.sv==="__all";const se=all?null:curSe(c);
@@ -1487,7 +1585,7 @@ function rSuivi(){const c=C(),v=$("#v-suivi");const all=UI.sv==="__all";const se
 const etLab=n=>n?n+". "+ETAPES[n-1].nom:"—";
 function seTable(c,se,fis){const sv=se?(c.sv[se.id]||{}):{};
  return `<table class="tbl"><thead><tr><th>Groupe</th><th>Étape atteinte</th><th class="n">Fiches</th><th class="n">Appréciation</th><th>Commande vue</th><th>Remarque</th></tr></thead><tbody>${c.gr.map(g=>{const f=fis.filter(x=>x.g===g.id),s=stats(f),o=sv[g.id]||{};
-  return `<tr class="rowb${UI.bg===g.id?" on":""}" data-bg="${esc(g.id)}" tabindex="0"><td><b>${esc(g.nom)}</b></td><td>${esc(etLab(o.et))}</td><td class="n">${s.n}</td><td class="n">${s.moy?bar(s.moy/4)+" "+nf(s.moy):"—"}</td><td>${s.n?PLOTS.map((p,i)=>`<span class="tag${s.pl[i][0]>=s.pl[i][1]&&s.pl[i][0]?" ok":""}" title="${esc(p)}">${esc(p.split(" ")[0])} ${s.pl[i][0]}/${s.pl[i][0]+s.pl[i][1]}</span>`).join(" "):"—"}</td><td class="small">${esc(o.com||"")}</td></tr>`;}).join("")}</tbody></table>`;}
+  return `<tr class="rowb${UI.bg===g.id?" on":""}" data-bg="${esc(g.id)}" tabindex="0"><td><b>${esc(g.nom)}</b></td><td>${esc(etLab(o.et))}</td><td class="n">${s.n}</td><td class="n">${s.moy?bar(s.moy/4)+" "+nf(s.moy):"—"}</td><td>${s.n&&s.pl.length?PLOTS_().map((p,i)=>`<span class="tag${s.pl[i][0]>=s.pl[i][1]&&s.pl[i][0]?" ok":""}" title="${esc(p)}">${esc(p.length>18?p.slice(0,16)+"…":p)} ${s.pl[i][0]}/${s.pl[i][0]+s.pl[i][1]}</span>`).join(" "):"—"}</td><td class="small">${esc(o.com||"")}</td></tr>`;}).join("")}</tbody></table>`;}
 function evoTable(c){return `<table class="tbl"><thead><tr><th>Groupe</th>${c.se.map(s=>`<th>${esc(s.lab)}<br><small>${esc(dfr(s.date))}</small></th>`).join("")}</tr></thead><tbody>${c.gr.map(g=>`<tr class="rowb${UI.bg===g.id?" on":""}" data-bg="${esc(g.id)}" tabindex="0"><td><b>${esc(g.nom)}</b></td>${c.se.map(s=>{const o=(c.sv[s.id]||{})[g.id]||{},st=stats(c.fi.filter(f=>f.se===s.id&&f.g===g.id));return `<td><div>${o.et?`<span class="tag ok">${esc(etLab(o.et))}</span>`:`<span class="small muted">étape —</span>`}</div><div class="small">${st.n?plur(st.n,"fiche")+(st.moy?" · "+nf(st.moy)+" / 4":""):"<span class=\"muted\">pas de fiche</span>"}</div></td>`;}).join("")}</tr>`).join("")}</tbody></table>`;}
 const bar=p=>`<span class="mbar"><i style="width:${Math.round(Math.max(0,Math.min(1,p))*100)}%"></i></span>`;
 function detail(c,g,fis,se){const s=stats(fis,c.niv);
@@ -1495,7 +1593,7 @@ function detail(c,g,fis,se){const s=stats(fis,c.niv);
  <p class="small muted">${esc(members(c,g.id).map(e=>e.n).join(", ")||"Aucun élève")}</p>
  ${!s.n?`<div class="empty" style="margin-top:10px">Aucune fiche du public pour ce groupe.</div>`:`<div class="grid g2" style="margin-top:10px">
   <div><h4 class="dh">Le plus vu par le public</h4>${s.top.map(([k,n])=>`<div class="lb"><span>${esc(k.split("|")[1])} <small class="muted">${esc(k.split("|")[0])}</small></span>${bar(n/s.n)}<b>${n}</b></div>`).join("")||`<p class="small muted">Rien de coché.</p>`}
-   <h4 class="dh">La commande</h4>${PLOTS.map((p,i)=>`<div class="lb"><span>${esc(p)}</span>${bar(s.pl[i][0]/Math.max(1,s.pl[i][0]+s.pl[i][1]))}<b>${s.pl[i][0]}/${s.pl[i][0]+s.pl[i][1]}</b></div>`).join("")}</div>
+   <h4 class="dh">La commande</h4>${PLOTS_().map((p,i)=>`<div class="lb"><span>${esc(p)}</span>${bar(s.pl[i][0]/Math.max(1,s.pl[i][0]+s.pl[i][1]))}<b>${s.pl[i][0]}/${s.pl[i][0]+s.pl[i][1]}</b></div>`).join("")}</div>
   <div><h4 class="dh">Appréciation moyenne</h4>${Object.keys(s.ap).map(k=>`<div class="lb"><span>${esc(k)}</span>${bar(s.ap[k][0]/s.ap[k][1]/4)}<b>${nf(s.ap[k][0]/s.ap[k][1])}</b></div>`).join("")||`<p class="small muted">Pas d’appréciation.</p>`}
    <h4 class="dh">Coups de cœur</h4><ul class="dots small">${fis.filter(f=>f.coeur).map(f=>`<li>${esc(f.coeur)}</li>`).join("")||"<li class=\"muted\">Aucun</li>"}</ul></div></div>
  <h4 class="dh">Les fiches</h4><div class="stack">${fis.slice().sort((a,b)=>b.t-a.t).map(f=>{const o=elOf(c,f.obs);const sx=c.se.find(x=>x.id===f.se);return `<div class="fcard"><div class="hd2"><b>${o?esc(o.n):"Spectateur sans nom"}</b><span class="row"><span class="small muted">${esc(sx?sx.lab:"")} · ${new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><button class="ex" type="button" data-delf="${esc(f.id)}" aria-label="Supprimer cette fiche" title="Supprimer cette fiche">✕</button></span></div>
@@ -1503,8 +1601,8 @@ function detail(c,g,fis,se){const s=stats(fis,c.niv);
 document.addEventListener("click",e=>{const r=e.target.closest("[data-bg]");if(r&&$("#v-suivi").contains(r)){UI.bg=r.dataset.bg===UI.bg?"":r.dataset.bg;rSuivi();if(UI.bg){const d=$("#v-suivi .card:last-child");if(d&&d.scrollIntoView)d.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}return;}
  const d=e.target.closest("[data-delf]");if(d){const c=C();ask("Supprimer cette fiche ?","La fiche sera effacée du suivi.","Supprimer",()=>{c.fi=c.fi.filter(f=>f.id!==d.dataset.delf);save();rSuivi();});}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest&&e.target.closest("tr[data-bg]");if(r)r.click();});
-function csvFiches(c){const ap=APC[c.niv];const L=[["Classe","Séance","Date","Groupe","Spectateur","Heure","Ce que j’ai vu",...PLOTS,...ap,"Coup de cœur",...PHR]];
- c.fi.slice().sort((a,b)=>a.t-b.t).forEach(f=>{const se=c.se.find(x=>x.id===f.se)||{},g=grOf(c,f.g)||{},o=elOf(c,f.obs);L.push([c.nom,se.lab||"",dfr(se.date||""),g.nom||"",o?o.n:"",new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),Object.keys(f.sel||{}).map(k=>k.split("|")[1]).join(" / "),...PLOTS.map((p,i)=>["","vu","pas vu"][(f.plots||{})[i]||0]),...ap.map(t=>(f.ap||{})[t]?ECH[f.ap[t]-1]:""),f.coeur||"",...PHR.map((p,i)=>(f.ph||[])[i]||"")]);});
+function csvFiches(c){const ap=APC[c.niv];const L=[["Classe","Séance","Date","Groupe","Spectateur","Heure","Ce que j’ai vu",...PLOTS_(),...ap,"Coup de cœur",...PHR]];
+ c.fi.slice().sort((a,b)=>a.t-b.t).forEach(f=>{const se=c.se.find(x=>x.id===f.se)||{},g=grOf(c,f.g)||{},o=elOf(c,f.obs);L.push([c.nom,se.lab||"",dfr(se.date||""),g.nom||"",o?o.n:"",new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),Object.keys(f.sel||{}).map(k=>k.split("|")[1]).join(" / "),...PLOTS_().map(p=>["","vu","pas vu"][plotV(f,p)]),...ap.map(t=>(f.ap||{})[t]?ECH[f.ap[t]-1]:""),f.coeur||"",...PHR.map((p,i)=>(f.ph||[])[i]||"")]);});
  download("Danse de création "+cleanName(c.nom)+" fiches du public.csv","\uFEFF"+L.map(csvLine).join("\r\n"),"text/csv;charset=utf-8");}
 function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","Étape atteinte","Remarque","Fiches du public","Appréciation moyenne (sur 4)"]];
  c.gr.forEach(g=>c.se.forEach(se=>{const o=(c.sv[se.id]||{})[g.id]||{},s=stats(c.fi.filter(f=>f.se===se.id&&f.g===g.id));L.push([c.nom,g.nom,members(c,g.id).map(e=>e.n).join(", "),se.lab,dfr(se.date),o.et?ETAPES[o.et-1].nom:"",o.com||"",s.n,s.moy?nf(s.moy,2):""]);}));
