@@ -1,0 +1,32 @@
+{
+  "id": "/appli/danse-creation.html",
+  "name": "Danse de création",
+  "short_name": "Danse création",
+  "description": "Atelier de danse de création pour le collège et le lycée : tirage au sort, cartes de création, paramètres du mouvement, procédés, fiche du public, classes et suivi par séance.",
+  "lang": "fr",
+  "start_url": "/appli/danse-creation.html",
+  "scope": "/appli/danse-creation.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {
+      "src": "icones/dc-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/dc-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/dc-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
