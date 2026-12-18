@@ -87,6 +87,10 @@ section.view{animation:fade .25s ease}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#proc{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){#proc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){#proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){#proc{grid-template-columns:1fr}}
 .stack>*+*{margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);font-weight:700;text-decoration:none}
 .btn:hover{filter:brightness(.97)}
@@ -155,7 +159,13 @@ details.box>.in{padding:0 20px 20px}
 .spin .v{opacity:.55}
 .spin .voir{visibility:hidden}
 a.voir{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.88rem;text-decoration:none}
-a.voir:hover{border-color:var(--ru)}
+a.voir:hover,button.voir:hover{border-color:var(--ru)}
+button.voir{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+.oeu{margin:10px 0 0;text-align:center}
+.oeu img{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:12px;background:var(--sunk)}
+.oeu figcaption{margin-top:10px;font-size:.85rem;color:var(--muted);line-height:1.45}
+.oeu-ko{display:none;padding:40px 16px;background:var(--sunk);border-radius:12px;color:var(--muted)}
+.oeu.ko img{display:none}.oeu.ko .oeu-ko{display:block}
 .vid{display:flex;gap:16px;align-items:flex-start;margin-top:14px;border-left:4px solid var(--ru)}
 .vid .vi{flex:none;width:52px;height:52px;border-radius:14px;background:var(--rus);display:grid;place-items:center;font-size:1.5rem}
 .vid h3{margin:0 0 4px}.vid p{margin:4px 0}.vid .cr{font-size:.85rem;color:var(--muted)}
@@ -372,6 +382,7 @@ label.opt small{color:var(--muted)}
 /* DIALOGUE */
 #dlg-bg{position:fixed;inset:0;background:rgba(20,22,26,.5);display:grid;place-items:center;z-index:90;padding:16px}
 #dlg{background:var(--surface);border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#dlg:has(.oeu){max-width:900px}
 #dlg h3{font-size:1.3rem;margin-bottom:10px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600;z-index:99;transition:transform .25s;max-width:92vw}
 #toast.on{transform:translateX(-50%) translateY(0)}
@@ -589,7 +600,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 16 h · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 16 h 10 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -917,7 +928,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Vous choisissez les onglets des élèves (« ⚙️ Onglets des élèves ») ; par défaut : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer ». Le lien pour les élèves reprend votre choix. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 4 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Primaire : choisissez le niveau « Primaire » (CP au CM2) pour des thèmes, des inducteurs, des situations et une commande adaptés, une fiche du public à deux critères et un mode élève avec des pictogrammes.</li><li>Programmes : l’onglet Programmes présente le programme du primaire (cycles 2 et 3, 2026), les AFC du collège, les AFL du lycée et le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (primaire, collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Vous choisissez les onglets des élèves (« ⚙️ Onglets des élèves ») ; par défaut : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer ». Le lien pour les élèves reprend votre choix. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 4 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Primaire : choisissez le niveau « Primaire » (CP au CM2) pour des thèmes, des inducteurs, des situations et une commande adaptés, une fiche du public à trois critères au plus, comme le programme, et un mode élève avec des pictogrammes.</li><li>Programmes : l’onglet Programmes présente le programme du primaire (cycles 2 et 3, 2026), les AFC du collège, les AFL du lycée et le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (primaire, collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -1218,7 +1229,9 @@ const PROCS=[
  {n:"Contrepoint",s:"A / B",d:"Plusieurs phrases différentes en même temps.",e:"Plusieurs histoires à la fois, richesse du tableau.",x:"Pendant que trois danseurs font la phrase, un autre fait l’inverse."},
  {n:"Contraste",s:"lent / rapide",d:"Opposer deux qualités d’un même paramètre.",e:"Attire l’œil, crée la surprise.",x:"La moitié du groupe au ralenti, l’autre moitié très vite."},
  {n:"Question-réponse",s:"A ? → B !",d:"Un danseur ou un groupe propose, l’autre répond.",e:"Dialogue, relation, conflit.",x:"Deux groupes face à face se répondent geste par geste."},
- {n:"Amplification",s:"a → A",d:"Agrandir ou réduire un geste : amplitude, vitesse, nombre de danseurs.",e:"Fait grandir une idée, ou la fait disparaître.",x:"Un geste minuscule, repris de plus en plus grand par tout le groupe."}
+ {n:"Amplification",s:"a → A",d:"Agrandir ou réduire un geste : amplitude, vitesse, nombre de danseurs.",e:"Fait grandir une idée, ou la fait disparaître.",x:"Un geste minuscule, repris de plus en plus grand par tout le groupe."},
+ {n:"Transposition",s:"main → pied",d:"Refaire la même phrase avec une autre partie du corps, à un autre niveau ou dans une autre direction.",e:"On reconnaît la phrase, mais elle surprend.",x:"Dansez la phrase des bras avec les jambes, puis au sol."},
+ {n:"Rondo",s:"A · B · A · C · A",d:"Revenir à une même phrase entre des passages nouveaux.",e:"Donne un repère au public, comme un refrain.",x:"Choisissez une phrase refrain et glissez-la entre deux trouvailles."}
 ];
 const GRILLE={
  "Espace":["statique","en déplacement","traversée","diagonale","cercle","ligne","colonne","bas","moyen","haut","sauts","portés","immobilité"],
@@ -1259,7 +1272,7 @@ function cmdDlg(cb){if(cb)CMDCB=cb;const m=cmdOf(),c=C();
  <span class="f" style="margin-top:14px">Les points de la commande</span>
  <div class="cmdl">${m.it.map((x,i)=>`<div class="cmdr"><input type="text" data-ci="${i}" value="${esc(x.t)}" aria-label="Point ${i+1}"><button type="button" class="cmdo" data-co="${i}" aria-pressed="${!!x.o}" title="Observé par le public" aria-label="Observé par le public">👁️</button><button type="button" class="cmdx" data-cx="${i}" aria-label="Retirer ce point">✕</button></div>`).join("")}</div>
  <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="cmd-new" placeholder="Ajouter un point, ex. : un passage au ralenti" style="flex:1;min-width:0"><button class="btn sm" type="button" id="cmd-add">Ajouter</button></div>
- <p class="note" style="margin-top:8px">👁️ allumé : le point est aussi sur la fiche du public (vu, pas vu). ${S.niv==="p"?"Au primaire, un ou deux points 👁️ au maximum : les spectateurs jugent mieux avec peu de critères.":"Gardez-en trois ou quatre, faciles à voir depuis la place du public."}</p>
+ <p class="note" style="margin-top:8px">👁️ allumé : le point est aussi sur la fiche du public (vu, pas vu). ${S.niv==="p"?"Au primaire, deux ou trois points 👁️ au maximum, comme le programme du CE1 et du CE2 (« selon deux ou trois critères »).":"Gardez-en trois ou quatre, faciles à voir depuis la place du public."}</p>
  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn main" type="button" id="cmd-ok">Terminé</button></div>`);
  const dl=$("#dlg");
  const mod=fn=>{const n=cmdOf();n.it=n.it.map(x=>({t:x.t,o:!!x.o}));fn(n);n.k="perso";cmdSet(n);};
@@ -1267,7 +1280,7 @@ function cmdDlg(cb){if(cb)CMDCB=cb;const m=cmdOf(),c=C();
   const d=CMDP[S.niv].find(x=>x[0]===k);const go=()=>{cmdSet({k,it:d[2].map((t,i)=>({t,o:d[3].indexOf(i)>=0}))});cmdDlg();};
   if(cmdOf().k==="perso")ask("Remplacer votre commande ?","Votre liste sera remplacée par le modèle « "+d[1]+" ».","Remplacer",()=>{go();});else go();});
  dl.querySelectorAll("[data-ci]").forEach(inp=>inp.oninput=()=>mod(n=>{n.it[+inp.dataset.ci].t=inp.value;}));
- dl.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{const x0=cmdOf().it[+b.dataset.co];if(S.niv==="p"&&!x0.o&&cmdOf().it.filter(x=>x.o).length>=2){toast("Au primaire, deux points 👁️ au maximum");return;}mod(n=>{const x=n.it[+b.dataset.co];x.o=!x.o;});cmdDlg();});
+ dl.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{const x0=cmdOf().it[+b.dataset.co];if(S.niv==="p"&&!x0.o&&cmdOf().it.filter(x=>x.o).length>=3){toast("Au primaire, trois points 👁️ au maximum");return;}mod(n=>{const x=n.it[+b.dataset.co];x.o=!x.o;});cmdDlg();});
  dl.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{if(cmdOf().it.length<=1){toast("Gardez au moins un point");return;}mod(n=>{n.it.splice(+b.dataset.cx,1);});cmdDlg();});
  const add=()=>{const v=$("#cmd-new").value.trim();if(!v)return;mod(n=>{n.it.push({t:v,o:false});});cmdDlg();const f=$("#cmd-new");if(f)f.focus();};
  $("#cmd-add").onclick=add;$("#cmd-new").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add();}};
@@ -1316,7 +1329,7 @@ function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accue
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
-function nivFirst(){dlg(`<h3 id="dlg-t">Avec qui dansez-vous ?</h3><p class="small muted">Choisissez le niveau : thèmes, situations, commande, fiche du public et programmes s’adaptent. Vous pourrez le changer à tout moment sur l’accueil.</p><div class="nivch"><button type="button" data-niv0="p"><span class="e" aria-hidden="true">🧒</span><span><b>Primaire</b><small>Du CP au CM2 : peu de texte, deux critères pour le public</small></span></button><button type="button" data-niv0="c"><span class="e" aria-hidden="true">🧑‍🎓</span><span><b>Collège</b><small>Cycle 4 et 6e : attendus de fin de cycle</small></span></button><button type="button" data-niv0="l"><span class="e" aria-hidden="true">🎓</span><span><b>Lycée</b><small>Attendus de fin de lycée (AFL)</small></span></button></div>`);}
+function nivFirst(){dlg(`<h3 id="dlg-t">Avec qui dansez-vous ?</h3><p class="small muted">Choisissez le niveau : thèmes, situations, commande, fiche du public et programmes s’adaptent. Vous pourrez le changer à tout moment sur l’accueil.</p><div class="nivch"><button type="button" data-niv0="p"><span class="e" aria-hidden="true">🧒</span><span><b>Primaire</b><small>Du CP au CM2 : peu de texte, deux ou trois critères pour le public</small></span></button><button type="button" data-niv0="c"><span class="e" aria-hidden="true">🧑‍🎓</span><span><b>Collège</b><small>Cycle 4 et 6e : attendus de fin de cycle</small></span></button><button type="button" data-niv0="l"><span class="e" aria-hidden="true">🎓</span><span><b>Lycée</b><small>Attendus de fin de lycée (AFL)</small></span></button></div>`);}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-niv0]");if(!b)return;S.nivOk=true;setNiv(b.dataset.niv0);closeDlg();toast("Niveau : "+nivL(b.dataset.niv0));});
 function setNiv(n){S.niv=n;const c=C();if(c)c.niv=n;save();applyEl();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(b){S.nivOk=true;setNiv(b.dataset.niv);}});
@@ -1387,9 +1400,22 @@ function renderHist(){$("#hist").innerHTML=S.hist.length?S.hist.map(h=>`<li><b>$
 $("#b-clh").onclick=()=>{S.hist=[];save();renderHist();};
 
 /* voir l’œuvre : recherche d’images (œuvre d’art) ou de vidéos (œuvre chorégraphique), dans un nouvel onglet */
-function voirLink(c,t){if(c!=="oeuvre"&&c!=="choreo")return "";const q=encodeURIComponent(String(t).replace(/[’']/g," "));
+/* Œuvres du domaine public : image affichée dans l'appli (Wikimedia Commons), avec l'auteur et la licence */
+const OEUV={
+ "La Danse, Henri Matisse":{f:"Henri_Matisse_-_Dance_1910.jpg",t:"Henri Matisse, La Danse (II), 1910",l:"Musée de l’Ermitage, Saint-Pétersbourg. Œuvre dans le domaine public ; reproduction photographique dans le domaine public (PD-Art), Wikimedia Commons."},
+ "La Grande Vague, Hokusai":{f:"冨嶽三十六景 神奈川沖浪裏-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_also_known_as_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanjūrokkei)_MET_DP141063.jpg",t:"Katsushika Hokusai, La Grande Vague de Kanagawa, vers 1830-1832",l:"Metropolitan Museum of Art, New York. Photo du musée, licence CC0 (domaine public), Wikimedia Commons."},
+ "Le Cri, Edvard Munch":{f:"Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",t:"Edvard Munch, Le Cri, 1893",l:"Musée national d’art, d’architecture et de design, Oslo. Œuvre dans le domaine public ; reproduction dans le domaine public (PD-Art), Wikimedia Commons."},
+ "Danseuses bleues, Edgar Degas":{f:"Edgar_Germain_Hilaire_Degas_071.jpg",t:"Edgar Degas, Danseuses bleues, vers 1890",l:"Musée d’Orsay, Paris. Œuvre dans le domaine public ; reproduction dans le domaine public (PD-Art), Wikimedia Commons."}
+};
+const oeuSrc=o=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(o.f)+"?width=960";
+function oeuDlg(k){const o=OEUV[k];if(!o)return;
+ dlg(`<h3 id="dlg-t">${esc(o.t)}</h3><figure class="oeu"><img src="${oeuSrc(o)}" alt="${esc(o.t)}" loading="lazy" onerror="this.closest('figure').classList.add('ko')"><span class="oeu-ko">L’image ne s’affiche pas sans connexion internet.</span><figcaption>${esc(o.t)}. ${esc(o.l)}</figcaption></figure><div class="row" style="margin-top:12px;justify-content:center"><button class="btn main" type="button" data-close style="min-width:200px;justify-content:center">Fermer</button></div>`);}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-oeu]");if(b){e.preventDefault();oeuDlg(b.dataset.oeu);}});
+function voirLink(c,t){if(c!=="oeuvre"&&c!=="choreo")return "";
+ if(c==="oeuvre"&&OEUV[t])return `<button type="button" class="voir noprint" data-oeu="${esc(t)}">🖼️ Voir l’œuvre</button>`;
+ const q=encodeURIComponent(String(t).replace(/[’']/g," "));
  const u=c==="oeuvre"?"https://www.google.com/search?tbm=isch&q="+q:"https://www.youtube.com/results?search_query="+q+"+danse+extrait";
- return `<a class="voir noprint" href="${u}" target="_blank" rel="noopener noreferrer">${c==="oeuvre"?"🖼️ Voir l’œuvre":"▶️ Voir un extrait"}</a>`;}
+ return `<a class="voir noprint" href="${u}" target="_blank" rel="noopener noreferrer" title="Œuvre encore protégée par le droit d’auteur : elle s’ouvre sur un site extérieur">${c==="oeuvre"?"🔗 Voir l’œuvre en ligne":"▶️ Voir un extrait"}</a>`;}
 function itemRow(x,kind){const sub=kind==="i"?(CATS[x.c]||"")+(x.q?" · "+x.q:""):(x.p||"");const nv=x.aj?"":ntag(x.n);
  return `<div class="it"><input type="checkbox" data-tog="${esc(x.id)}" ${S.off[x.id]?"":"checked"} aria-label="Tirer ${esc(x.t)}"><div class="tx"><b>${esc(x.t)}</b> ${x.aj?'<span class="tag" style="background:var(--peach);color:var(--peach-ink)">Ajout</span>':""} ${nv?`<span class="tag">${nv}</span>`:""}${sub?`<small>${esc(sub)}</small>`:""}${kind==="i"?voirLink(x.c,x.t):""}</div>${x.aj?`<button class="del" type="button" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.t)}">✕</button>`:""}</div>`;}
 function renderLists(){
@@ -1440,7 +1466,7 @@ function renderParam(){
   <div class="phead"><div class="eyebrow">Paramètre ${PARAMS.indexOf(p)+1} sur 5</div><h2>${esc(p.nom)}</h2><div class="q">${esc(p.q)}</div><p>${esc(p.def)}</p><div class="comp">${p.comp.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>
   <div class="grid g2" style="margin-top:14px">
    <div class="card"><h3 style="font-size:1.1rem">Pour transformer</h3><p>${esc(p.lev)}</p><p class="small muted" style="margin-top:6px">Exemple avec « Boire un verre » : ${esc(TRANSF[p.k][0].replace("{g}","Boire un verre"))}</p></div>
-   <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${(S.niv==="p"?p.obs.slice(0,2):p.obs).map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
+   <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${(S.niv==="p"?p.obs.slice(0,3):p.obs).map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
   </div>
   <h3 style="font-size:1.15rem;margin-top:18px">Situations pour le ${nivL(S.niv)}</h3>
   <div class="grid g2" style="margin-top:10px">${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${ntag(s.n)?`<span class="tag">${ntag(s.n)}</span>`:""}<p>${esc(s.d)}</p></div>`).join("")}</div>
@@ -1563,7 +1589,7 @@ function progPHtml(dim){return `<div class="card pp"${dim?' style="opacity:.92"'
    <li><b>Fin du cycle 2</b> · « Mobiliser le pouvoir expressif du corps, en reproduisant une séquence simple d’actions apprise ou en présentant une action inventée. » « S’adapter au rythme, mémoriser des pas, des figures, des éléments et des enchaînements pour réaliser des actions individuelles et collectives. »</li>
    <li><b>Fin du cycle 3</b> · « Réaliser en petits groupes 2 séquences : une à visée acrobatique destinée à être jugée, une autre à visée artistique destinée à être appréciée et à émouvoir. » « Savoir filmer une prestation pour la revoir et la faire évoluer. » « Respecter les prestations des autres et accepter de se produire devant les autres. »</li></ul></div>
  </div>
- <div class="reco"><b>💡 Recommandation pour le primaire</b> · Un ou deux critères au maximum pour les élèves qui jugent : avec peu de critères, ils regardent mieux. L’appli s’y tient au primaire : deux critères dans « Mon appréciation », deux points 👁️ au plus dans la commande, une grille courte avec des pictogrammes.</div>
+ <div class="reco"><b>💡 Recommandation pour le primaire</b> · Deux ou trois critères au maximum pour les élèves qui jugent, comme le demande le programme du CE1 et du CE2 : « apprécier une prestation selon deux ou trois critères ». L’appli s’y tient au primaire : trois critères dans « Mon appréciation », trois points 👁️ au plus dans la commande, une grille courte avec des pictogrammes.</div>
  <p class="small muted" style="margin-top:8px">Dans l’appli, au niveau Primaire : des thèmes et des inducteurs adaptés, des situations par paramètre, une commande par cycle, et un mode élève avec des pictogrammes. Lire le programme : <a href="https://www.education.gouv.fr/sites/default/files/document/annexe-1-programme-d-education-physique-et-sportive-cycle-2-516770.pdf" target="_blank" rel="noopener noreferrer">cycle 2</a> · <a href="https://www.education.gouv.fr/sites/default/files/document/annexe-2-programme-d-education-physique-et-sportive-cycle-3-516773.pdf" target="_blank" rel="noopener noreferrer">cycle 3</a>.</p></div>`;}
 function renderRep(){
  const sv=S.niv;const afxOf=n=>{S.niv=n;const h=afxHtml();S.niv=sv;return h;};
@@ -1607,7 +1633,7 @@ document.addEventListener("fullscreenchange",()=>document.body.classList.toggle(
 /* ========== CLASSES, ÉLÈVES, GROUPES, SÉANCES ========== */
 const APC={
  c:["On comprend le thème de la danse","Les danseurs sont concentrés (regard, immobilités)","L’espace est bien utilisé (niveaux, trajets, formations)","Il y a des contrastes (vitesse, énergie)","Le début et la fin sont nets"],
- p:["👀 On comprend ce que la danse raconte","🎯 Les danseurs restent concentrés"],
+ p:["👀 On comprend ce que la danse raconte","🎯 Les danseurs restent concentrés","🎬 On voit un début, un milieu et une fin"],
  l:["Le propos est lisible pour le public","L’interprétation est engagée et concentrée","L’espace et les formations sont choisis","Les procédés de composition servent le propos","La danse surprend, elle est originale"]
 };
 const ECH=["Pas encore","Un peu","Oui","Tout à fait"];
@@ -1616,7 +1642,7 @@ const echOf=n=>n==="p"?ECHP:ECH;
 /* au primaire : une grille courte, avec des pictogrammes */
 const GRILLEP={"Espace":["⬆️ haut","⬇️ bas","🏃 se déplace","🧍 immobile"],"Temps":["🐢 lent","🐇 rapide","✋ arrêts"],"Émotions":["😀 joie","😢 tristesse","😨 peur","😠 colère","😲 surprise"]};
 const grOfN=n=>n==="p"?GRILLEP:GRILLE;
-const SECS=[["vu","Ce que j’ai vu","la grille : espace, temps, énergie, relations, émotions"],["cmd","La commande","les points marqués 👁️ dans la commande"],["ap","Mon appréciation","cinq critères sur quatre niveaux (deux au primaire)"],["coeur","Mon coup de cœur","le moment que je retiens"],["ph","Les trois phrases","j’ai vu, j’ai ressenti, l’inducteur"]];
+const SECS=[["vu","Ce que j’ai vu","la grille : espace, temps, énergie, relations, émotions"],["cmd","La commande","les points marqués 👁️ dans la commande"],["ap","Mon appréciation","cinq critères sur quatre niveaux (trois au primaire)"],["coeur","Mon coup de cœur","le moment que je retiens"],["ph","Les trois phrases","j’ai vu, j’ai ressenti, l’inducteur"]];
 const PHR=["J’ai vu…","J’ai ressenti…","Je pense que votre inducteur était…"];
 const UI={step:0,mode:"fiche",sv:"",sg:"",bg:""};
 const uid=p=>(p||"x")+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
