@@ -507,7 +507,7 @@ body.eleve .elban{display:flex}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 35 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -2005,7 +2005,11 @@ let fillRaf=0;
 function fillSoon(){if(fillRaf)return;fillRaf=requestAnimationFrame(()=>{fillRaf=0;try{fillGrids();}catch(e){}});}
 function fillGrids(){
  const boxes=$$(FILLSEL).filter(c=>c.offsetWidth>0&&getComputedStyle(c).display==="grid");
- boxes.forEach(c=>{[...c.children].forEach(k=>{if(k.dataset.fill){k.style.gridColumn=k.dataset.fill==="-"?"":k.dataset.fill;delete k.dataset.fill;}});});
+ boxes.forEach(c=>{if(c.dataset.bal){c.style.gridTemplateColumns="";delete c.dataset.bal;}[...c.children].forEach(k=>{if(k.dataset.fill){k.style.gridColumn=k.dataset.fill==="-"?"":k.dataset.fill;delete k.dataset.fill;}});});
+ /* cases : une colonne de moins si cela équilibre mieux les rangées */
+ boxes.filter(c=>c.matches(".comp,.tgrid,.gr .row,.vd-chips,.pchips")).forEach(c=>{const cols=getComputedStyle(c).gridTemplateColumns.split(" ").filter(Boolean).length;if(cols<3)return;
+  const n=[...c.children].filter(k=>k.offsetParent&&!k.style.gridColumn).length;if(n<=cols)return;const em=x=>(x-n%x)%x;
+  if(em(cols-1)<em(cols)){c.dataset.bal="1";c.style.gridTemplateColumns="repeat("+(cols-1)+",minmax(0,1fr))";}});
  boxes.forEach(c=>{
   const cs=getComputedStyle(c);const cols=cs.gridTemplateColumns.split(" ").filter(Boolean).length;if(cols<2)return;
   const r=c.getBoundingClientRect();const pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,bl=parseFloat(cs.borderLeftWidth)||0;
