@@ -496,7 +496,7 @@ body.eleve .elban{display:flex}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 11 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 11 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -685,7 +685,7 @@ body.eleve .elban{display:flex}
       <div><label class="f" for="tf-g">Geste quotidien</label><select id="tf-g"></select></div>
       <div><label class="f" for="tf-own">Ou ton propre geste</label><input type="text" id="tf-own" maxlength="60" placeholder="Ex. : Mettre son manteau"></div>
     </div>
-    <div style="margin-top:12px"><span class="f">Paramètres à transformer</span><div class="row" id="tf-p"></div></div>
+    <div style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="f" style="margin:0">Paramètres à transformer <span class="muted" id="tf-n" style="font-weight:500"></span></span><button class="btn sm ghost" type="button" id="tf-all">Tout cocher</button></div><p class="small muted" style="margin-top:2px">Touche un paramètre pour l’ajouter ou l’enlever.</p><div class="tgrid stp" id="tf-p"></div></div>
     <div class="row" style="margin-top:14px">
       <button class="btn main" type="button" id="b-tf">✨ Transformer</button>
       <button class="btn" type="button" id="b-tf-r">🎲 Geste et transformations au hasard</button>
@@ -1297,7 +1297,8 @@ $("#p-ch").addEventListener("click",e=>{const b=e.target.closest("[data-par]");i
 
 /* ========== TRANSFORMER ========== */
 $("#tf-g").innerHTML=GESTES.map(g=>`<option>${esc(g)}</option>`).join("");
-function renderTfp(){$("#tf-p").innerHTML=PARAMS.map(p=>`<button type="button" class="chip" data-tfp="${p.k}" aria-pressed="${S.tfp.indexOf(p.k)>=0}">${esc(p.nom)}</button>`).join("");}
+function renderTfp(){$("#tf-p").innerHTML=PARAMS.map(p=>`<button type="button" class="tg st" data-tfp="${p.k}" aria-pressed="${S.tfp.indexOf(p.k)>=0}"><span class="n" style="background:var(--${p.k});color:var(--${p.k}-i)">${esc(p.nom.replace(/^(L’|Le |La |Les )/,"").charAt(0).toUpperCase())}</span><span><b>${esc(p.nom)}</b><small>${esc(p.q||"")}</small></span><span class="ck">✓</span></button>`).join("");const n=S.tfp.length;$("#tf-n").textContent="· "+n+" sur "+PARAMS.length;$("#tf-all").hidden=n===PARAMS.length;}
+$("#tf-all").onclick=()=>{S.tfp=PARAMS.map(p=>p.k);save();renderTfp();};
 $("#tf-p").addEventListener("click",e=>{const b=e.target.closest("[data-tfp]");if(!b)return;const k=b.dataset.tfp;const i=S.tfp.indexOf(k);if(i>=0){if(S.tfp.length<=1){toast("Gardez au moins un paramètre");return;}S.tfp.splice(i,1);}else S.tfp.push(k);save();renderTfp();});
 function transform(g,keys){$("#tf-out").innerHTML=`<p><b>Geste de départ :</b> ${esc(g)}</p>`+PARAMS.filter(p=>keys.indexOf(p.k)>=0).map(p=>`<div class="tf" style="--pc:var(--${p.k});--pi:var(--${p.k}-i);background:var(--pc)"><small>${esc(p.nom)}</small><div>${esc(rnd(TRANSF[p.k]).split("{g}").join(g))}</div></div>`).join("")+`<p class="small muted">Enchaîne maintenant ces versions pour créer ta phrase dansée.</p>`;}
 $("#b-tf").onclick=()=>{const g=$("#tf-own").value.trim()||$("#tf-g").value;transform(g,S.tfp);};
