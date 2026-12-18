@@ -171,6 +171,13 @@ table.t input.inp{min-height:38px;width:100%}
 .tag.or{background:color-mix(in srgb,var(--go) 30%,var(--sf));color:var(--gok)}
 .tag.ru{background:color-mix(in srgb,var(--ru) 16%,var(--sf));color:var(--ru)}
 .tag.bl{background:color-mix(in srgb,var(--bl) 16%,var(--sf));color:var(--bl)}
+.encb{margin-bottom:14px}.encb h2{margin:0 0 10px}
+.enc{display:flex;flex-direction:column;gap:8px;border:1px solid color-mix(in srgb,var(--bl) 30%,var(--ln));border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--bl) 7%,var(--sf))}
+.enc .es{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.enc .en{font-weight:700;font-size:1.15em;line-height:1.2}.enc .en.r{text-align:right}
+.enc .ev{font-size:2.6em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.enc .ec{font-weight:700;font-variant-numeric:tabular-nums}
+body.aff .encb{font-size:1.2em}
 /* tableau final */
 .brk{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px}
 .brc{flex:1 0 190px;display:flex;flex-direction:column;min-width:190px}
@@ -1123,7 +1130,7 @@ ACT.cdel=()=>{if(S.classes.length<2){toast("Gardez au moins une classe.");return
 function ovOpen(html){$("#ovb").innerHTML=`<button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>`+html;$("#ov").classList.add("on");document.body.style.overflow="hidden"}
 function ovClose(){stopTimer();$("#ov").classList.remove("on");$("#ovb").innerHTML="";document.body.style.overflow="";camStop()}
 ACT.ovclose=()=>{if(SC&&SC.hist.length&&!SC.end&&!confirm("Fermer le comptage en cours ? Les points comptés seront perdus."))return;SC=null;ovClose()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on"))ACT.ovclose()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on")){ACT.ovclose();if(!SC&&ENC.on)encClear()}});
 
 /* ================= saisie d'un résultat ================= */
 let SX=null;/* {t,key,a,b,lab,team,prof,w,sa,sb,ref,th,bk,legs,step} */
@@ -1213,7 +1220,7 @@ function drawScorer(){if(!SC)return;const s=scState(),c=document.getElementById(
  const tabP=s.mode!=="tab"?"":SC.v.lf?lfPanel():`<div class="note or"><b>${SC.v.sh}</b> : ${SC.v.rule}<div class="sb" style="margin-top:8px">${["a","b"].map(k=>`<div class="sbp"><div class="nmx">${k==="a"?SC.na:SC.nb}</div><div class="row" style="justify-content:center">${stp("sctab",SC.tab[k],"",k)}</div></div>`).join("")}</div><p style="margin:6px 0 0"><button class="btn pri" data-act="sctabok"${SC.tab.a!==SC.tab.b?"":" disabled"}>Valider les ${SC.v.shl}</button></p></div>`;
  const ban=s.end?`<div class="note or" style="text-align:center;font-size:18px"><b>${s.end==="a"?SC.na:SC.nb}</b> gagne ${s.sa}–${s.sb}.</div>`:"";
  c.innerHTML=`${SC.cont==="ovb"?`<button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>`:""}<h2 style="margin-bottom:4px">${esc(SC.lab||"Comptage des points")}</h2>${head}<div class="sb">${side("a")}${side("b")}</div>${ban}${tabP}
- <div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn gh" data-act="scundo"${SC.hist.length?"":" disabled"}>Annuler le dernier point</button><div class="row"><button class="btn gh" data-act="sccancel">Retour</button>${s.nul?`<button class="btn" data-act="scnul">Valider le match nul</button>`:""}${s.mode==="or"?`<button class="btn" data-act="scpro">Prolongation (${SC.orMin} min, ${SC.v.g.toLowerCase()})</button>`:""}<button class="btn pri big" style="width:auto" data-act="scok"${s.end?"":" disabled"}>Valider le résultat</button></div></div>`}
+ <div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn gh" data-act="scundo"${SC.hist.length?"":" disabled"}>Annuler le dernier point</button><div class="row"><button class="btn gh" data-act="sccancel">Retour</button>${s.nul?`<button class="btn" data-act="scnul">Valider le match nul</button>`:""}${s.mode==="or"?`<button class="btn" data-act="scpro">Prolongation (${SC.orMin} min, ${SC.v.g.toLowerCase()})</button>`:""}<button class="btn pri big" style="width:auto" data-act="scok"${s.end?"":" disabled"}>Valider le résultat</button></div></div>`;scLive()}
 ACT.scp=el=>{if(!SC||SC.end)return;if(SC.type==="temps"&&!SC.go&&!SC.timeUp)return;const s0=scState();if(s0.eq&&SC.co)return;SC.hist.push({s:el.dataset.s,v:+el.dataset.v,bid:el.dataset.b||"",ms:!!el.dataset.ms,gold:!!(s0.gold||SC.phase==="prolong")});if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
  const s=scState();if(s.end){stopTimer()}drawScorer();if(SC.onPoint)SC.onPoint()};
 ACT.scundo=()=>{if(!SC)return;SC.hist.pop();drawScorer();if(SC.onPoint)SC.onPoint()};
@@ -1236,7 +1243,7 @@ ACT.scok=()=>{if(!SC)return;const s=scState();if(!s.end)return;stopTimer();const
 /* ================= onglet Matchs ================= */
 R.matchs=()=>{const t=needTour(),el=$("#v-matchs");if(!t){el.innerHTML=emptyBox();return}
  const tab=t.dev==="tab"?`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tablettes des terrains</h2><div class="row"><button class="btn" data-act="qrter">QR codes des terrains</button><button class="btn gh" data-act="scan">Scanner un résultat</button>${t.live?`<button class="btn gh" data-act="glclear">Effacer les données en ligne</button>`:""}</div></div>${t.live?`<p class="sm" id="glSt" style="margin:10px 0 0"></p>`:`<p class="sm mut" style="margin:10px 0 0">Sans le direct, chaque tablette affiche un QR code à la fin du match : touchez « Scanner un résultat » pour le lire avec la caméra.</p>`}</div>`:"";
- el.innerHTML=tab+({echelle:mEchelle,atp:mList,poules:mList,ronde:mList,clubs:mList}[t.fmt])(t);glStatus()};
+ el.innerHTML=tab+`<div id="encw">${encHTML(t)}</div>`+({echelle:mEchelle,atp:mList,poules:mList,ronde:mList,clubs:mList}[t.fmt])(t);glStatus()};
 function mEchelle(t){const L=t.L,RK=lRank(t),ms=L.ms.filter(m=>m.ses===L.ses).slice().reverse();
  const line=m=>{if(!m.w)return `<tr><td class="n mut">T${m.tour}</td><td>${nm(t,m.a)} <small class="mut">(${rkS(m.ra)})</small> et ${nm(t,m.b)} <small class="mut">(${rkS(m.rb)})</small> : <b>match nul</b>${m.ref?`<br><small class="mut">Arbitre : ${nm(t,m.ref)}${m.dr?` (+${m.dr})`:""}</small>`:""}</td><td class="n">${m.sa!=null?m.sa+"–"+m.sb:""}</td><td class="n"><span class="dl">0</span></td><td class="n"><button class="btn sm gh" data-act="ldel" data-k="${m.id}" aria-label="Supprimer ce match">×</button></td></tr>`;const W=m.w,Lo=W===m.a?m.b:m.a,dw=W===m.a?m.da:m.db,dl=W===m.a?m.db:m.da,rw=W===m.a?m.ra:m.rb,rl=W===m.a?m.rb:m.ra;
   return `<tr><td class="n mut">T${m.tour}</td><td><b>${nm(t,W)}</b> <small class="mut">(${rkS(rw)})</small> bat ${nm(t,Lo)} <small class="mut">(${rkS(rl)})</small>${m.prof?` <span class="tag or">match à thème</span>${m.th?` <small class="mut">${esc(m.th)}</small>`:""}`:m.up?` <span class="tag bl">exploit</span>`:""}${m.ref?`<br><small class="mut">Arbitre : ${nm(t,m.ref)}${m.dr?` (+${m.dr})`:""}</small>`:""}</td><td class="n">${m.sa!=null?`${W===m.a?m.sa:m.sb}–${W===m.a?m.sb:m.sa}`:""}${m.tab?tabTxt({tab:W===m.a?m.tab:{a:m.tab.b,b:m.tab.a}},t):""}</td><td class="n"><span class="dl p">${sgn(dw)}</span> / <span class="dl m">${sgn(dl)}</span></td><td class="n"><button class="btn sm gh" data-act="ldel" data-k="${m.id}" aria-label="Supprimer ce match">×</button></td></tr>`};
@@ -1300,7 +1307,7 @@ R.classement=()=>{const t=needTour(),el=$("#v-classement");if(!t){el.innerHTML=e
  <details class="sm" style="margin-top:10px"><summary><b>Projeter le classement tout en saisissant</b></summary><ol style="margin:8px 0 0;padding-left:20px"><li>Branchez le vidéoprojecteur en mode étendu : touche Windows + P, puis « Étendre » ; sur Mac, Réglages Système › Moniteurs, sans recopie.</li><li>« Projeter sur un 2e écran » ouvre le classement dans une nouvelle fenêtre : faites-la glisser sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».</li><li>Continuez à saisir les défis sur votre écran : le classement projeté se met à jour seul après chaque résultat, sur une seule page.</li></ol><p style="margin:8px 0 0">Avec un seul écran (vidéoprojecteur en recopie), utilisez « Écran d'affichage » : le bouton « Saisir un défi » y reste disponible.</p></details></div>`;
  if(t.pod&&G&&aff){el.innerHTML=bar+`<div class="box podbox"><h2>Podium${t.fmt==="echelle"?" · classement actuel":""}</h2>${podHTML(t,G,true)}</div>`;return}
  const podBox=G&&(t.pod||t.fmt!=="echelle")?`<div class="box podbox"><h2>Podium${t.fmt==="echelle"?" · classement actuel":""}</h2>${podHTML(t,G,false)}</div>`:"";
- el.innerHTML=bar+tools+podBox+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde,clubs:cClubs}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t));if(document.body.classList.contains("aff"))requestAnimationFrame(fitAff)};
+ el.innerHTML=bar+tools+`<div id="encw">${encHTML(t)}</div>`+podBox+(t.next?`<p class="note or">Séance ${(t.hist||[]).slice(-1)[0].n} close : préparez la séance ${t.ses} dans « Matchs ».</p>`:({echelle:cEchelle,atp:cAtp,poules:cPoules,ronde:cRonde,clubs:cClubs}[t.fmt])(t))+(t.fmt==="echelle"?"":cHist(t));if(document.body.classList.contains("aff"))requestAnimationFrame(fitAff)};
 /* podium : les trois premières places (ex æquo possibles) */
 function podium(t){let G=[];
  if(t.fmt==="echelle"){const RK=lRank(t),by={};RK.ord.filter(id=>id!==PROF).forEach(id=>{(by[RK.R[id]]=by[RK.R[id]]||[]).push(id)});G=Object.keys(by).map(Number).sort((a,b)=>a-b).map(r=>({r,ids:by[r]}))}
@@ -1531,7 +1538,7 @@ function glStatus(){const b=document.getElementById("glSt");if(!b)return;let txt
  else txt="<b>En direct</b> : les résultats des tablettes arrivent seuls, et les autres écrans reçoivent le nouveau classement."+(GL.n?` ${pl(GL.n,"résultat reçu","résultats reçus")}.`:"")+(GL.last?" Dernier : "+esc(GL.last)+".":"");
  b.innerHTML=glDot()+txt}
 /* enseignant : écoute les résultats envoyés par les tablettes */
-function glSync(){if(TB||VW)return;const t=cur();const want=t&&t.launched&&t.live&&t.lk?t.lk:null;
+function glSync(){if(TB||VW)return;encSync();const t=cur();const want=t&&t.launched&&t.live&&t.lk?t.lk:null;
  Object.keys(GL.subs).forEach(k=>{if(k!==want){try{GL.subs[k].off()}catch(e){}delete GL.subs[k]}});if(!want){GL.st="off";glStatus();return}if(GL.subs[want]||GL.ing===want||GL.no===want)return;GL.ing=want;
  GL.st="conn";glStatus();setTimeout(()=>{if(GL.st==="conn"&&!GL.online){GL.st="err";glStatus()}},12000);
  glDb().then(db=>{GL.ing=null;const q=db.ref("tdf/"+want+"/m");GL.subs[want]=q;q.on("child_added",x=>glIn(want,x.key,x.val()),()=>{GL.st="deny";GL.no=want;glStatus();try{q.off()}catch(e){}delete GL.subs[want]});q.once("value").then(()=>{GL.st="ok";glStatus();pushLive(true)}).catch(()=>{})}).catch(()=>{GL.ing=null;GL.st="err";glStatus();setTimeout(glSync,15000)})}
@@ -1547,6 +1554,34 @@ function resIn(t,d){if(!d||d.k!=="tdfr"||d.id!==t.id)return "";if(t.applied[d.u]
  return `${team?rTeam(t,W).name:who(t,W)} bat ${team?rTeam(t,W===A?B:A).name:who(t,W===A?B:A)}${d.sa!=null?" "+Math.max(d.sa,d.sb)+"–"+Math.min(d.sa,d.sb):""}${d.ter?" (terrain "+d.ter+")":""}`}
 /* enseignant : publie l'état (classement, matchs à jouer) pour les tablettes et les téléphones */
 function pushLive(now){if(TB||VW||EC)return;const t=cur();if(!t||!t.launched||!t.live||!t.lk)return;clearTimeout(GL.pt);GL.pt=setTimeout(()=>{glDb().then(db=>db.ref("tdf/"+t.lk+"/r").set({d:JSON.stringify(pubState(t)),ts:firebase.database.ServerValue.TIMESTAMP})).catch(()=>{})},now?50:700)}
+/* matchs en cours : la tablette publie le score pendant le match ; l'enseignant et l'écran projeté l'affichent */
+const EKEY="tdf-encours",ENC={tab:{},rx:{},raw:{},sub:null,lk:null,tk:0,pt:0,pd:null,on:false,ok:false,od:false};
+function scLive(){if(!SC||EC||VW)return;const s=scState(),base={sa:s.sa,sb:s.sb,ty:SC.type,rem:Math.round(SC.rem),run:SC.run?1:0,go:SC.go?1:0,ph:SC.phase==="prolong"?1:0,end:s.end?1:0};
+ if(TB){if(!TB.cfg.lk||!SC.tb)return;ENC.on=true;ENC.pd=Object.assign({id:TB.cfg.id,ter:TB.cfg.ter||0},SC.tb,base);if(ENC.pt)return;
+  ENC.pt=setTimeout(()=>{ENC.pt=0;const x=ENC.pd;if(!x||!TB)return;glDb().then(db=>{const r=db.ref("tdf/"+TB.cfg.lk+"/c/t"+(TB.cfg.ter||0));if(!ENC.od){ENC.od=true;r.onDisconnect().remove().catch(()=>{})}return r.set({d:JSON.stringify(x),ts:firebase.database.ServerValue.TIMESTAMP})}).then(()=>{if(ENC.on)encMark(true)}).catch(()=>encMark(false))},300);return}
+ if(SC.cont!=="ovb")return;const t=cur();if(!t)return;ENC.on=true;try{localStorage.setItem(EKEY,JSON.stringify(Object.assign({id:t.id,lab:SC.lab||"",na:SC.na,nb:SC.nb,at:Date.now()},base)))}catch(e){}}
+function encClear(){ENC.on=false;clearTimeout(ENC.pt);ENC.pt=0;ENC.pd=null;
+ if(TB){if(TB.cfg.lk)glDb().then(db=>db.ref("tdf/"+TB.cfg.lk+"/c/t"+(TB.cfg.ter||0)).remove()).catch(()=>{});return}try{localStorage.removeItem(EKEY)}catch(e){}}
+function encMark(ok){ENC.ok=ok;const b=document.getElementById("encok");if(b)b.innerHTML=ok?`<span class="lvdot on"></span>Le score s'affiche en direct chez l'enseignant.`:""}
+/* enseignant et écran projeté : écoute les matchs en cours des tablettes */
+function encSync(){if(TB||VW)return;const t=cur(),want=t&&t.launched&&t.live&&t.lk?t.lk:null;if(want===ENC.lk)return;
+ if(ENC.sub){try{ENC.sub.off()}catch(e){}ENC.sub=null}ENC.lk=want;ENC.tab={};ENC.raw={};encDraw();if(!want)return;
+ glDb().then(db=>{if(ENC.lk!==want)return;const q=db.ref("tdf/"+want+"/c");ENC.sub=q;q.on("value",x=>{const v=x.val()||{},T={},now=Date.now();
+  Object.keys(v).forEach(k=>{const e=v[k];if(!e||typeof e.d!=="string")return;try{T[k]=JSON.parse(e.d)}catch(er){return}if(ENC.raw[k]!==e.d){ENC.raw[k]=e.d;ENC.rx[k]=now}});ENC.tab=T;encDraw()},()=>{})}).catch(()=>{})}
+function encList(t){if(!t)return [];const L=[];
+ Object.keys(ENC.tab).sort((x,y)=>(ENC.tab[x].ter||0)-(ENC.tab[y].ter||0)).forEach(k=>{const d=ENC.tab[k];if(!d||d.id!==t.id)return;const team=!!d.tm;
+  const name=i=>{if(team){const T=t.R&&t.R.teams&&t.R.teams[i];return T?esc(T.name):"?"}const id=idOf(t,i);return id?nm(t,id):"?"};const p=d.key?findP(t,d.key):null;
+  L.push(Object.assign({},d,{lab:p?p.lab:"",na:name(d.a),nb:name(d.b),at:ENC.rx[k]||Date.now(),src:"Terrain "+(d.ter||"?")}))});
+ if(EC){let o=null;try{o=JSON.parse(localStorage.getItem(EKEY)||"null")}catch(e){}if(o&&o.id===t.id&&Date.now()-o.at<3*36e5)L.push(Object.assign({},o,{src:"Enseignant"}))}
+ return L}
+const encRem=e=>e.run?Math.max(0,e.rem-(Date.now()-e.at)/1000):e.rem;
+function encHTML(t){const L=encList(t);if(!L.length)return "";
+ return `<div class="box encb"><h2>${L.length>1?"Matchs en cours":"Match en cours"}</h2><div class="cards" style="--w:320px">${L.map(e=>{
+  const clk=e.ty==="temps"?(e.go||e.ph?`<span class="ec${e.run?"":" mut"}" data-encr="${e.rem}" data-enca="${e.at}" data-encx="${e.run}">${mmss(encRem(e))}${e.run?"":" · pause"}</span>`:`<span class="ec mut">Chrono pas lancé</span>`):"";
+  return `<div class="enc"><div class="row" style="justify-content:space-between;gap:8px"><span class="tag bl">${esc(e.src)}${e.lab?" · "+esc(e.lab):""}</span>${e.ph?`<span class="tag or">Prolongation</span>`:""}${clk}</div>
+  <div class="es"><span class="en r">${e.na}</span><span class="ev">${e.sa} – ${e.sb}</span><span class="en">${e.nb}</span></div>${e.end?`<p class="sm mut" style="margin:0;text-align:center">Fin du match : résultat en cours de validation.</p>`:""}</div>`}).join("")}</div></div>`}
+function encDraw(){const w=document.getElementById("encw");if(!w)return;w.innerHTML=encHTML(cur());if(document.body.classList.contains("aff")&&S.view==="classement"||EC)requestAnimationFrame(fitAff);
+ if(!ENC.tk)ENC.tk=setInterval(()=>{document.querySelectorAll("[data-encr]").forEach(x=>{if(x.dataset.encx!=="1")return;x.firstChild.textContent=mmss(Math.max(0,+x.dataset.encr-(Date.now()-+x.dataset.enca)/1000))})},500)}
 ACT.glclear=async()=>{const t=cur();if(!t||!t.lk)return;if(!confirm("Effacer les données en ligne de ce tournoi ? Il faudra refaire scanner le QR code de chaque terrain et des autres écrans."))return;
  try{const db=await glDb();await db.ref("tdf/"+t.lk).remove();Object.keys(GL.subs).forEach(k=>{try{GL.subs[k].off()}catch(e){}delete GL.subs[k]});t.lk=glKey();save();glSync();toast("Données en ligne effacées. Refaites scanner les QR codes.")}catch(e){toast("Effacement impossible pour l'instant (pas d'Internet ou accès refusé).")}};
 
@@ -1594,8 +1629,8 @@ ACT.tbb=el=>{const t=tabT(),b=el.dataset.k;TB.sel.b=b;const a=TB.sel.a,prof=a===
  <p class="row" style="margin-top:16px"><button class="btn pri big" style="width:auto" data-act="tbgo">Commencer le match</button><button class="btn gh" data-act="tabhome">Annuler</button></p></div>`;tabSt()};
 ACT.tbgo=()=>{const t=tabT(),s=TB.sel;s.ref=$("#tbref")?$("#tbref").value:"";s.th=$("#tbth")?+$("#tbth").value:-1;tabScore(t,s.a,s.b,"",false,`${who(t,s.a)} contre ${who(t,s.b)}`)};
 ACT.tbm=el=>{const c=TB.cfg,P=((TB.st||c.st).pend||[]).find(x=>x[0]===el.dataset.k);if(!P)return;const t=tabT();const [key,a,b,lab,tm]=P;const pid=i=>i===c.pi?PROF:String(i);TB.sel={key,a:tm?"T"+a:pid(a),b:tm?"T"+b:pid(b),ia:a,ib:b,tm,ref:"",th:-1};tabScore(t,TB.sel.a,TB.sel.b,key,tm,clN(c,lab))};
-function tabScore(t,a,b,key,team,lab){$("#tabv").innerHTML=tabHead()+`<div class="tabw" id="tabsc"></div>`;tabSt();
- openScorer({t,a,b,team:team===1||team===true,leg:team===2?+String(key).split(".")[1]:undefined,lab,cont:"tabsc",unit:TB.cfg.u||"point",draw:drawOk(t,key),onEnd:r=>tabEnd(t,r,key,team),onCancel:()=>{SC=null;tabHome()}})}
+function tabScore(t,a,b,key,team,lab){$("#tabv").innerHTML=tabHead()+`<div class="tabw" id="tabsc"></div><p class="sm" id="encok" style="text-align:center"></p>`;tabSt();const s=TB.sel,c=TB.cfg,toI=id=>id===PROF?c.pi:+id;ENC.ok=false;
+ openScorer({tb:s.tm?{key:key||"",a:s.ia,b:s.ib,tm:1}:{key:key||"",a:toI(a),b:toI(b),tm:0},t,a,b,team:team===1||team===true,leg:team===2?+String(key).split(".")[1]:undefined,lab,cont:"tabsc",unit:TB.cfg.u||"point",draw:drawOk(t,key),onEnd:r=>tabEnd(t,r,key,team),onCancel:()=>{SC=null;tabHome()}})}
 function tabEnd(t,r,key,team){const s=TB.sel,c=TB.cfg;SC=null;const toI=id=>id===PROF?c.pi:+id;
  const d={k:"tdfr",id:c.id,u:uid(12),key:key||"",ter:c.ter,a:team?s.ia:toI(s.a),b:team?s.ib:toI(s.b),w:r.w===null?"n":r.w,sa:r.sa,sb:r.sb,tab:r.tab||null,ref:s.ref?toI(s.ref):-1,th:s.th>=0?s.th:-1,bk:r.bk};
  if(team===1||team===true)d.legs=r.legs.map(L=>({pa:[],pb:[],ea:L.ea,eb:L.eb}));
@@ -1629,7 +1664,7 @@ function drawView(fresh){const c=VW.cfg,st=VW.st,el=$("#tabv");let me="";try{me=
 IN.vme=el=>{try{localStorage.setItem(VKEY+VW.cfg.id,el.value)}catch(e){}drawView()};
 
 /* ================= démarrage ================= */
-function onAct(e){const el=e.target.closest("[data-act]");if(!el||el.disabled)return;if(EC&&el.dataset.act!=="fs")return;const f=ACT[el.dataset.act];if(!f)return;e.preventDefault();f(el,e)}
+function onAct(e){const el=e.target.closest("[data-act]");if(!el||el.disabled)return;if(EC&&el.dataset.act!=="fs")return;const f=ACT[el.dataset.act];if(!f)return;e.preventDefault();f(el,e);if(!SC&&ENC.on)encClear()}
 document.addEventListener("click",onAct);
 document.addEventListener("input",e=>{const el=e.target.closest("[data-in]");if(!el)return;const f=IN[el.dataset.in];if(f)f(el,e)});
 document.addEventListener("change",e=>{const el=e.target.closest("select[data-in]");if(!el)return;const f=IN[el.dataset.in];if(f)f(el,e)});
@@ -1645,8 +1680,8 @@ window.addEventListener("hashchange",()=>{if(TB||VW||EC)return;if(resHash(locati
 /* fenêtre du classement à projeter (second écran) */
 function enterEcran(){EC=true;document.body.classList.add("aff","ecran");document.title="Classement · Tournois et défis";
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-classement"));drawEcran();
- addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n&&Array.isArray(n.classes)){n.T=n.T||{};S=n;drawEcran()}}catch(x){}})}
-function drawEcran(){SEL=null;R.classement();const m=$("#ecmaj");if(m){const d=new Date();m.innerHTML="Mis à jour à <b>"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+"</b>"}}
+ addEventListener("storage",e=>{if(e.key===EKEY){encDraw();return}if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);if(n&&Array.isArray(n.classes)){n.T=n.T||{};S=n;drawEcran()}}catch(x){}})}
+function drawEcran(){SEL=null;R.classement();encSync();const m=$("#ecmaj");if(m){const d=new Date();m.innerHTML="Mis à jour à <b>"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+"</b>"}}
 (function boot(){const h=location.hash;let m;
  if(h==="#ecran"){history.replaceState(null,"",location.pathname+"#ecran");enterEcran();return}
  if((m=h.match(/^#tab=([A-Za-z0-9_-]+)/))){try{const cfg=b64d(m[1]);if(cfg.k==="tdft"){if(!TB||TB.cfg.id!==cfg.id||TB.cfg.ter!==cfg.ter||TB.cfg.lk!==cfg.lk)TB={cfg,st:null,out:TB&&TB.cfg.id===cfg.id?TB.out:[]};else TB.cfg=cfg;if(!cfg.lk)TB.st=null;saveTB();history.replaceState(null,"",location.pathname);enterTab();return}}catch(e){toast("QR code illisible.")}}
@@ -1657,6 +1692,7 @@ function drawEcran(){SEL=null;R.classement();const m=$("#ecmaj");if(m){const d=n
  const h0=isRes?"":location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"tournoi"));setTimeout(glSync,600);
  if(S.lastBk&&Date.now()-S.lastBk>10*864e5&&Object.keys(S.T).length)setTimeout(()=>toast("Pensez à télécharger une sauvegarde (bouton Sauvegarde, en haut)."),2500);
 })();
+addEventListener("pagehide",()=>{if(ENC.on&&!TB)encClear()});
 if(window.EPSM_I18N)EPSM_I18N.ready();
 /* rencontres de clubs : actions */
 IN.kctr=el=>{const R=cur().R;R.ctr[+el.dataset.x]=el.value;save()};
