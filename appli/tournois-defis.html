@@ -879,7 +879,7 @@ function fTabClubs(t){return `<h2>Clubs</h2><table>${t.R.clubs.map(c=>`<tr><th>$
  <h2>Rencontres</h2><table><tr><th>Rencontre de clubs</th><th>Équipes</th><th>Résultat</th></tr>${t.R.renc.map(r=>{const s=rSum(t,r);return `<tr><td>${esc(kLab(t,r))}</td><td>${esc(who(t,r.a))} – ${esc(who(t,r.b))}</td><td>${r.w?(r.w==="nul"?"nul":esc(who(t,r.w))+" ("+s.la+"–"+s.lb+")"):""}</td></tr>`}).join("")}</table>`}
 
 /* tablettes et autres écrans : les noms des clubs ne passent pas par la base en ligne (codes ~0, ~1…) */
-function kCode(t,p){const r=t.R.renc.find(x=>p.key==="r"+x.id||p.key.indexOf("r"+x.id+".")===0);if(!r)return p.lab;const [x,y]=r.ck.split("|"),ix2=id=>t.R.clubs.findIndex(c=>c.id===id);return "~"+ix2(x)+" – ~"+ix2(y)+(p.leg!=null?" · "+rLegName(t,p.leg):"")}
+function kCode(t,p){const r=t.R.renc.find(x=>p.key==="r"+x.id||p.key.indexOf("r"+x.id+".")===0);if(!r)return p.lab;const [x,y]=r.ck.split("|"),ix2=id=>t.R.clubs.findIndex(c=>c.id===id);return "~"+ix2(x)+" – ~"+ix2(y)+(p.leg!=null&&!isCo(t)?" · "+kLegName(t,p.leg):"")}
 const clN=(c,s)=>String(s==null?"":s).replace(/~(\d+)/g,(_,i)=>c&&c.cl&&c.cl[+i]!=null?c.cl[+i]:"?");
 /* ================= interface : outils communs ================= */
 const ACT={},IN={},R={};
@@ -890,7 +890,7 @@ const swt=(act,on,extra)=>`<button type="button" class="sw" data-act="${act}"${e
 const tg=(act,on,b,s,extra)=>`<div class="tg">${swt(act,on,extra)}<div><b>${b}</b>${s?`<small>${s}</small>`:""}</div></div>`;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function go(v){if(!V.includes(v))v="tournoi";S.view=v;save();document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===v)));
- document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));R[v]();if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);pushLive()}
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));R[v]();if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);pushLive();glSync()}
 function rerender(){const y=scrollY;R[S.view]();scrollTo(0,y)}
 function hdr(){const sel=$("#clsSel");sel.innerHTML=S.classes.map(c=>`<option value="${c.id}"${c.id===S.cls?" selected":""}>${esc(c.name)} · ${c.students.length} él.</option>`).join("")}
 function needTour(){const t=cur();if(t&&t.launched)return t;
@@ -1082,7 +1082,7 @@ ACT.rlegdel=()=>{const L=cur().R.legs;if(L.length>1)L.pop();save();R.tournoi()};
 ACT.rpal=el=>{const Rr=cur().R;Rr.pal=clamp(Rr.pal+(+el.dataset.d),1,30);save();R.tournoi()};
 ACT.dev=el=>{const t=cur();t.dev=el.dataset.k;if(t.dev!=="tab")t.live=false;save();R.tournoi()};
 ACT.nter=el=>{const t=cur();t.nter=clamp(t.nter+(+el.dataset.d),1,20);save();R.tournoi()};
-ACT.live=()=>{const t=cur();t.live=!t.live;if(t.live&&!t.lk)t.lk=glKey();save();R.tournoi();glSync()};
+ACT.live=()=>{const t=cur();t.live=!t.live;GL.no=null;if(t.live&&!t.lk)t.lk=glKey();save();R.tournoi();glSync()};
 ACT.alias=()=>{const a=cur().alias;a.on=!a.on;save();R.tournoi()};
 ACT.aliaspn=()=>{const a=cur().alias;a.pn=!a.pn;save();R.tournoi()};
 ACT.launch=()=>{const t=cur();if(t.src==="equipes"&&!t.ent.length)entTeams(t);if(t.src==="libre"&&t.ent.length!==t.nlib)entLibre(t);const ids=pres(t).filter(x=>t.fmt==="echelle"||x!==PROF);
@@ -1182,7 +1182,7 @@ function afterChange(t){if(t.fmt==="poules"&&!t.P.ko&&pAllDone(t)){toast("Toutes
 /* ================= comptage point par point ================= */
 let SC=null,SCT=0;
 function stopTimer(){clearInterval(SCT);SCT=0;if(SC)SC.run=false}
-function openScorer(o){const t=o.t,m=t.mf;SC=Object.assign({v:tbv(t),lf:{r:1,a:null,b:null},unit:unitOf(t),co:isCo(t),tie:m.tie||"or",cap:m.tie==="ecart"?(m.cap||0):0,coTie:m.coTie||"nul",orMin:m.orMin||3,phase:"jeu",tab:{a:0,b:0},type:m.type,target:m.pts,ms:m.ms,msc:m.msc,rem:m.min*60,run:false,timeUp:false,hist:[],bonus:o.leg!=null?legBonus(t,o.leg):bonusOn(t).map(b=>({id:b.id,n:b.n,v:b.v})),legB:o.team&&isK(t)?t.R.legs.map((_,i)=>ctrB(t,i)):null,targets:o.team?rTargets(t):null,legNames:o.team?t.R.legs.map((_,i)=>rLegName(t,i)):null},o,{na:o.na||sideName(t,o.a,o.team),nb:o.nb||sideName(t,o.b,o.team)});
+function openScorer(o){const t=o.t,m=t.mf;SC=Object.assign({v:tbv(t),lf:{r:1,a:null,b:null},unit:unitOf(t),co:isCo(t),tie:m.tie||"or",cap:m.tie==="ecart"?(m.cap||0):0,coTie:m.coTie||"nul",orMin:m.orMin||3,phase:"jeu",tab:{a:0,b:0},type:m.type,target:m.pts,ms:m.ms,msc:m.msc,rem:m.min*60,run:false,go:false,timeUp:false,hist:[],bonus:o.leg!=null?legBonus(t,o.leg):bonusOn(t).map(b=>({id:b.id,n:b.n,v:b.v})),legB:o.team&&isK(t)?t.R.legs.map((_,i)=>ctrB(t,i)):null,targets:o.team?rTargets(t):null,legNames:o.team?t.R.legs.map((_,i)=>rLegName(t,i)):null},o,{na:o.na||sideName(t,o.a,o.team),nb:o.nb||sideName(t,o.b,o.team)});
  if(SC.targets){SC.type="relais"}drawScorer()}
 /* état dérivé des points saisis */
 /* égalité : point décisif ou deux points d'écart (avec ou sans limite) ; en sport collectif, en temps limité :
@@ -1201,24 +1201,25 @@ const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const enOr=u=>u==="but"?"But en or":u==="essai"?"Essai en or":"Point en or";
 const tabTxt=(r,t)=>r&&r.tab?` <small class="mut">(${tbv(t||cur()).shl} ${r.tab.a}–${r.tab.b})</small>`:"";
 function drawScorer(){if(!SC)return;const s=scState(),c=document.getElementById(SC.cont);if(!c)return;SC.end=s.end;const pro=SC.phase==="prolong";
- const side=(k)=>{const sc=k==="a"?s.sa:s.sb,lead=k==="a"?s.sa>s.sb:s.sb>s.sa,dis=s.end||(s.eq&&SC.co)?" disabled":"";
+ const wait=SC.type==="temps"&&!SC.go&&!SC.timeUp;
+ const side=(k)=>{const sc=k==="a"?s.sa:s.sb,lead=k==="a"?s.sa>s.sb:s.sb>s.sa,dis=s.end||(s.eq&&SC.co)||wait?" disabled":"";
   return `<div class="sbp${lead?" lead":""}"><div class="nmx">${k==="a"?SC.na:SC.nb}</div><div class="big">${sc}</div>
   <button class="btn pri" data-act="scp" data-s="${k}" data-v="1"${dis}>${s.gold||pro?SC.v.g:"+1 "+esc(SC.unit||"point")}</button>
   ${((SC.legB&&SC.legB[s.li])||SC.bonus).map(b=>`<button class="btn bon" data-act="scp" data-s="${k}" data-v="${b.v}" data-b="${b.id}"${dis}>+${b.v} ${esc(b.n)}</button>`).join("")}
   ${SC.type==="ms"?`<button class="btn ms" data-act="scp" data-s="${k}" data-v="1" data-ms="1"${dis}>Mort subite : ${esc(SC.msc)}</button>`:""}</div>`};
  const eqTag=s.gold?"Temps écoulé : point en or":s.mode==="nul"?"Temps écoulé : match nul":s.mode==="or"?"Temps écoulé : prolongation":s.mode==="tab"?"Temps écoulé : "+SC.v.shl:"Temps écoulé";
  const ptsTxt=`Premier à ${SC.target} points${SC.tie==="ecart"?` · deux points d'écart${SC.cap?`, point décisif à ${SC.cap}`:""}`:SC.target>1?` · à ${SC.target-1}–${SC.target-1}, point décisif`:""}`;
- const head=SC.type==="temps"?`<div class="chr${SC.rem<=30?" low":""}">${pro?`<span class="tag or">Prolongation · ${SC.v.g.toLowerCase()}</span>`:""}<b id="scclock">${mmss(SC.rem)}</b>${SC.timeUp?`<span class="tag ru">${eqTag}</span>`:`<button class="btn" data-act="sctime">${SC.run?"Pause":pro?"Démarrer la prolongation":"Démarrer le chrono"}</button>`}</div>`:SC.type==="relais"?`<div class="legbar">${SC.legNames.map((n,i)=>`<span class="${i===s.li?"on":i<s.li?"ok":""}">${esc(n)} · ${SC.targets[i]}</span>`).join("")}</div>`:`<p class="mut" style="text-align:center;margin:0">${SC.type==="pts"?ptsTxt:`Mort subite : ${esc(SC.msc)} · ou premier à ${SC.ms} points`}</p>`;
+ const head=SC.type==="temps"?`<div class="chr${SC.rem<=30?" low":""}">${pro?`<span class="tag or">Prolongation · ${SC.v.g.toLowerCase()}</span>`:""}<b id="scclock">${mmss(SC.rem)}</b>${SC.timeUp?`<span class="tag ru">${eqTag}</span>`:`<button class="btn" data-act="sctime">${SC.run?"Pause":pro?"Démarrer la prolongation":"Démarrer le chrono"}</button>`}</div>${wait?`<p class="sm mut" style="text-align:center;margin:4px 0 0">${pro?"Démarrez la prolongation":"Démarrez le chrono"} pour compter les points.</p>`:""}`:SC.type==="relais"?`<div class="legbar">${SC.legNames.map((n,i)=>`<span class="${i===s.li?"on":i<s.li?"ok":""}">${esc(n)} · ${SC.targets[i]}</span>`).join("")}</div>`:`<p class="mut" style="text-align:center;margin:0">${SC.type==="pts"?ptsTxt:`Mort subite : ${esc(SC.msc)} · ou premier à ${SC.ms} points`}</p>`;
  const tabP=s.mode!=="tab"?"":SC.v.lf?lfPanel():`<div class="note or"><b>${SC.v.sh}</b> : ${SC.v.rule}<div class="sb" style="margin-top:8px">${["a","b"].map(k=>`<div class="sbp"><div class="nmx">${k==="a"?SC.na:SC.nb}</div><div class="row" style="justify-content:center">${stp("sctab",SC.tab[k],"",k)}</div></div>`).join("")}</div><p style="margin:6px 0 0"><button class="btn pri" data-act="sctabok"${SC.tab.a!==SC.tab.b?"":" disabled"}>Valider les ${SC.v.shl}</button></p></div>`;
  const ban=s.end?`<div class="note or" style="text-align:center;font-size:18px"><b>${s.end==="a"?SC.na:SC.nb}</b> gagne ${s.sa}–${s.sb}.</div>`:"";
  c.innerHTML=`${SC.cont==="ovb"?`<button class="ovx" data-act="ovclose" aria-label="Fermer">×</button>`:""}<h2 style="margin-bottom:4px">${esc(SC.lab||"Comptage des points")}</h2>${head}<div class="sb">${side("a")}${side("b")}</div>${ban}${tabP}
  <div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn gh" data-act="scundo"${SC.hist.length?"":" disabled"}>Annuler le dernier point</button><div class="row"><button class="btn gh" data-act="sccancel">Retour</button>${s.nul?`<button class="btn" data-act="scnul">Valider le match nul</button>`:""}${s.mode==="or"?`<button class="btn" data-act="scpro">Prolongation (${SC.orMin} min, ${SC.v.g.toLowerCase()})</button>`:""}<button class="btn pri big" style="width:auto" data-act="scok"${s.end?"":" disabled"}>Valider le résultat</button></div></div>`}
-ACT.scp=el=>{if(!SC||SC.end)return;const s0=scState();if(s0.eq&&SC.co)return;SC.hist.push({s:el.dataset.s,v:+el.dataset.v,bid:el.dataset.b||"",ms:!!el.dataset.ms,gold:!!(s0.gold||SC.phase==="prolong")});if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+ACT.scp=el=>{if(!SC||SC.end)return;if(SC.type==="temps"&&!SC.go&&!SC.timeUp)return;const s0=scState();if(s0.eq&&SC.co)return;SC.hist.push({s:el.dataset.s,v:+el.dataset.v,bid:el.dataset.b||"",ms:!!el.dataset.ms,gold:!!(s0.gold||SC.phase==="prolong")});if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
  const s=scState();if(s.end){stopTimer()}drawScorer();if(SC.onPoint)SC.onPoint()};
 ACT.scundo=()=>{if(!SC)return;SC.hist.pop();drawScorer();if(SC.onPoint)SC.onPoint()};
-ACT.sctime=()=>{if(!SC)return;if(SC.run){stopTimer();drawScorer();return}SC.run=true;let last=Date.now();SCT=setInterval(()=>{if(!SC){clearInterval(SCT);return}const n=Date.now();SC.rem=Math.max(0,SC.rem-(n-last)/1000);last=n;
+ACT.sctime=()=>{if(!SC)return;if(SC.run){stopTimer();drawScorer();return}SC.run=true;SC.go=true;let last=Date.now();SCT=setInterval(()=>{if(!SC){clearInterval(SCT);return}const n=Date.now();SC.rem=Math.max(0,SC.rem-(n-last)/1000);last=n;
  if(SC.rem<=0){SC.timeUp=true;stopTimer();if(navigator.vibrate)try{navigator.vibrate([300,100,300])}catch(e){}drawScorer();return}const k=document.getElementById("scclock");if(k)k.textContent=mmss(SC.rem)},250);drawScorer()};
-ACT.scpro=()=>{if(!SC)return;SC.phase="prolong";SC.timeUp=false;SC.rem=SC.orMin*60;drawScorer()};
+ACT.scpro=()=>{if(!SC)return;SC.phase="prolong";SC.timeUp=false;SC.go=false;SC.rem=SC.orMin*60;drawScorer()};
 /* basket : lancers francs en or, un tireur par équipe à chaque tour */
 function lfPanel(){const L=SC.lf,done=SC.tab.a!==SC.tab.b,W=done?(SC.tab.a>SC.tab.b?SC.na:SC.nb):"";
  const btn=(k,d,lab)=>`<button class="btn${L[k]===d?" pri":""}" data-act="sclf" data-x="${k}" data-d="${d}"${done?" disabled":""}>${lab}</button>`;
@@ -1531,9 +1532,9 @@ function glStatus(){const b=document.getElementById("glSt");if(!b)return;let txt
  b.innerHTML=glDot()+txt}
 /* enseignant : écoute les résultats envoyés par les tablettes */
 function glSync(){if(TB||VW)return;const t=cur();const want=t&&t.launched&&t.live&&t.lk?t.lk:null;
- Object.keys(GL.subs).forEach(k=>{if(k!==want){try{GL.subs[k].off()}catch(e){}delete GL.subs[k]}});if(!want){GL.st="off";glStatus();return}if(GL.subs[want])return;
+ Object.keys(GL.subs).forEach(k=>{if(k!==want){try{GL.subs[k].off()}catch(e){}delete GL.subs[k]}});if(!want){GL.st="off";glStatus();return}if(GL.subs[want]||GL.ing===want||GL.no===want)return;GL.ing=want;
  GL.st="conn";glStatus();setTimeout(()=>{if(GL.st==="conn"&&!GL.online){GL.st="err";glStatus()}},12000);
- glDb().then(db=>{const q=db.ref("tdf/"+want+"/m");GL.subs[want]=q;q.on("child_added",x=>glIn(want,x.key,x.val()),()=>{GL.st="deny";glStatus();try{q.off()}catch(e){}delete GL.subs[want]});q.once("value").then(()=>{GL.st="ok";glStatus();pushLive(true)}).catch(()=>{})}).catch(()=>{GL.st="err";glStatus();setTimeout(glSync,15000)})}
+ glDb().then(db=>{GL.ing=null;const q=db.ref("tdf/"+want+"/m");GL.subs[want]=q;q.on("child_added",x=>glIn(want,x.key,x.val()),()=>{GL.st="deny";GL.no=want;glStatus();try{q.off()}catch(e){}delete GL.subs[want]});q.once("value").then(()=>{GL.st="ok";glStatus();pushLive(true)}).catch(()=>{})}).catch(()=>{GL.ing=null;GL.st="err";glStatus();setTimeout(glSync,15000)})}
 function glIn(lk,key,v){const t=cur();if(!t||t.lk!==lk||!v||typeof v.d!=="string")return;let d;try{d=JSON.parse(v.d)}catch(e){return}const msg=resIn(t,d);if(msg){GL.n++;GL.last=msg;glStatus();toast("En direct · "+msg,4000)}}
 /* applique un résultat venu d'une tablette (direct ou QR) ; renvoie un message ou "" */
 function resIn(t,d){if(!d||d.k!=="tdfr"||d.id!==t.id)return "";if(t.applied[d.u])return "";const team=isR(t);

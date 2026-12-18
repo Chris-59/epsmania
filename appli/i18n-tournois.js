@@ -572,6 +572,8 @@ EPSM_I18N.add({
 "Point en or": "Golden point",
 "Mort subite :": "Sudden death:",
 "Démarrer le chrono": "Start the clock",
+"Démarrez le chrono pour compter les points.": "Start the clock to count the points.",
+"Démarrez la prolongation pour compter les points.": "Start extra time to count the points.",
 "Pause": "Pause",
 "Temps écoulé : point en or": "Time up: golden point",
 "Temps écoulé": "Time up",
