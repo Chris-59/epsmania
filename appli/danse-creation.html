@@ -323,6 +323,11 @@ label.opt small{color:var(--muted)}
 .gpick button small{color:var(--muted);font-size:.8rem;line-height:1.3}
 .gpick button .tag{align-self:flex-start;margin-top:3px}
 .gpick button[aria-pressed="true"]{border:2px solid var(--ru);padding:9px 11px;background:var(--rus)}
+.gpick.og{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.gpick.og button{min-height:48px;align-items:center;justify-content:center;text-align:center}
+.gpick.og button .tag{align-self:center}
+.gpick.og button[aria-pressed="true"]{border-color:var(--go);background:var(--gos)}
+.gpick button:disabled{opacity:.38;cursor:not-allowed}
 .optg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .optg>.opt{margin:0}
 .szl{display:flex;flex-direction:column}.szl>.card{flex:1}
@@ -600,7 +605,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 16 h 10 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 16 h 25 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -1290,7 +1295,7 @@ const ROLES=[["chor","Chorégraphe","propose et tranche les choix"],["gard","Gar
 
 /* ========== ÉTAT ========== */
 const KEY="dcrea-v1";
-const DEF=()=>({niv:"c",ajT:[],ajI:[],off:{},cats:{},nbg:1,ctr:1,res:[],hist:[],deck:"dem",step:"all",pile:[],q:{},projets:[],cur:null,param:"corps",tfp:["corps","espace","temps"],rg:{g:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]},classes:[],cid:"",fiche:null});
+const DEF=()=>({niv:"c",ajT:[],ajI:[],off:{},cats:{},nbg:1,ctr:1,res:[],hist:[],deck:"dem",step:"all",pile:[],q:{},projets:[],cur:null,param:"corps",tfp:["corps","espace","temps"],rg:{g:"",og:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]},classes:[],cid:"",fiche:null});
 let S=DEF();
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")S=Object.assign(DEF(),o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -1415,7 +1420,7 @@ function voirLink(c,t){if(c!=="oeuvre"&&c!=="choreo")return "";
  if(c==="oeuvre"&&OEUV[t])return `<button type="button" class="voir noprint" data-oeu="${esc(t)}">🖼️ Voir l’œuvre</button>`;
  const q=encodeURIComponent(String(t).replace(/[’']/g," "));
  const u=c==="oeuvre"?"https://www.google.com/search?tbm=isch&q="+q:"https://www.youtube.com/results?search_query="+q+"+danse+extrait";
- return `<a class="voir noprint" href="${u}" target="_blank" rel="noopener noreferrer" title="Œuvre encore protégée par le droit d’auteur : elle s’ouvre sur un site extérieur">${c==="oeuvre"?"🔗 Voir l’œuvre en ligne":"▶️ Voir un extrait"}</a>`;}
+ return `<a class="voir noprint" href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${c==="oeuvre"?"Voir l’œuvre en ligne, sur un site extérieur (œuvre encore protégée par le droit d’auteur)":"Voir un extrait, sur un site extérieur"}">${c==="oeuvre"?"🔗 Voir l’œuvre en ligne":"▶️ Voir un extrait"}</a>`;}
 function itemRow(x,kind){const sub=kind==="i"?(CATS[x.c]||"")+(x.q?" · "+x.q:""):(x.p||"");const nv=x.aj?"":ntag(x.n);
  return `<div class="it"><input type="checkbox" data-tog="${esc(x.id)}" ${S.off[x.id]?"":"checked"} aria-label="Tirer ${esc(x.t)}"><div class="tx"><b>${esc(x.t)}</b> ${x.aj?'<span class="tag" style="background:var(--peach);color:var(--peach-ink)">Ajout</span>':""} ${nv?`<span class="tag">${nv}</span>`:""}${sub?`<small>${esc(sub)}</small>`:""}${kind==="i"?voirLink(x.c,x.t):""}</div>${x.aj?`<button class="del" type="button" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.t)}">✕</button>`:""}</div>`;}
 function renderLists(){
@@ -1649,7 +1654,7 @@ const uid=p=>(p||"x")+Date.now().toString(36)+Math.floor(Math.random()*1e6).toSt
 const plur=(n,w)=>n+" "+w+(n>1?"s":"");
 const nf=(x,d)=>Number(x).toLocaleString("fr-FR",{maximumFractionDigits:d==null?1:d});
 const C=()=>S.classes.find(c=>c.id===S.cid)||S.classes[0]||null;
-const blankRg=()=>({g:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]});
+const blankRg=()=>({g:"",og:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]});
 function blankClass(nom){return{id:uid("c"),nom:nom||"Ma classe",niv:S.niv||"c",el:[],gr:[1,2,3,4].map(i=>({id:uid("g"),nom:"Groupe "+i})),se:[],fi:[],sv:{}};}
 function norm(){
  if(!Array.isArray(S.classes))S.classes=[];
@@ -1662,6 +1667,9 @@ function norm(){
 }
 const grOf=(c,id)=>c.gr.find(g=>g.id===id);
 const elOf=(c,id)=>c.el.find(e=>e.id===id);
+/* Le spectateur est un groupe (og). Les anciennes fiches notaient un élève (obs) : on affiche son groupe et son nom. */
+function obsLab(c,f){if(f.og==="x")return "Autre public";const g=f.og&&grOf(c,f.og);if(g)return g.nom;const o=f.obs&&elOf(c,f.obs);if(o){const og=o.g&&grOf(c,o.g);return og?og.nom+" ("+o.n+")":o.n;}return "Public sans groupe";}
+function obsKey(c,f){if(f.og)return f.og;const o=f.obs&&elOf(c,f.obs);return o&&o.g?o.g:"";}
 const members=(c,gid)=>c.el.filter(e=>e.g===gid);
 const today=()=>new Date().toISOString().slice(0,10);
 const dfr=d=>{if(!d)return"";const p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d;};
@@ -1707,7 +1715,7 @@ function impPreview(list){IMP=list;const box=$("#impBox");if(!box)return;
  box.innerHTML=`<div class="afx" style="margin-top:10px"><b>${plur(list.length,"élève")} trouvé${list.length>1?"s":""}</b>${ng?` · ${plur(ng,"groupe")} repris de la colonne « Groupe »`:""}<p class="small muted" style="margin:4px 0 8px">${list.slice(0,6).map(x=>esc(x.n)).join(", ")}${list.length>6?"…":""}</p>
  <div class="row"><button class="btn sm main" type="button" data-act="impadd">Ajouter à la classe</button><button class="btn sm" type="button" data-act="imprep">Remplacer la liste</button><button class="btn sm ghost" type="button" data-act="impcancel">Annuler</button></div></div>`;}
 function impApply(replace){const c=C();if(!IMP)return;
- if(replace){c.el=[];c.fi=c.fi.filter(f=>!f.obs);}
+ if(replace){c.el=[];c.fi.forEach(f=>{const k=obsKey(c,f);if(k)f.og=k;f.obs="";});}
  const gmap={};c.gr.forEach(g=>gmap[g.nom.toLowerCase()]=g.id);
  IMP.forEach(x=>{let gid="";if(x.g){const k=("Groupe "+x.g).toLowerCase(),k2=x.g.toLowerCase();gid=gmap[k2]||gmap[k]||"";if(!gid){const g={id:uid("g"),nom:/^\d+$/.test(x.g)?"Groupe "+x.g:x.g};c.gr.push(g);gid=g.id;gmap[g.nom.toLowerCase()]=g.id;gmap[k2]=g.id;}}c.el.push({id:uid("e"),n:x.n,g:gid});});
  const n=IMP.length;IMP=null;save();renderClassSel();rClasse();toast(plur(n,"élève")+" ajouté"+(n>1?"s":""));}
@@ -1766,8 +1774,8 @@ function demoClass(){const noms=["Léa D.","Hugo M.","Inès B.","Noé L.","Jade 
  const d=new Date();const d1=new Date(d.getTime()-7*864e5).toISOString().slice(0,10);c.se=[{id:uid("s"),lab:"Séance 1",date:d1},{id:uid("s"),lab:"Séance 2",date:today()}];
  const items=[];Object.keys(GRILLE).forEach(k=>GRILLE[k].forEach(v=>items.push(k+"|"+v)));const ap=APC.c;
  c.se.forEach((se,si)=>c.gr.forEach((g,gi)=>{c.sv[se.id]=c.sv[se.id]||{};c.sv[se.id][g.id]={et:Math.min(5,1+si*2+(gi%2)),com:si?"Phrase fixée, structure à construire":""};
-  for(let k=0;k<3;k++){const sel={};shuffle(items).slice(0,7).forEach(x=>sel[x]=1);const a={};ap.forEach((t,j)=>a[t]=Math.min(4,1+((gi+j+k+si*2)%4)));const obs=c.el.filter(e=>e.g!==g.id)[(gi*3+k+si)%18];
-   c.fi.push({id:uid("f"),t:Date.now()-((1-si)*7*864e5)+k*6e4,se:se.id,g:g.id,obs:obs?obs.id:"",sel,plots:{0:1,1:(gi+k)%3===0?2:1,2:1},ap:a,coeur:["Le porté à la fin","Le canon au début","La traversée lente","Le contraste vite / lent"][(gi+k)%4],ph:["Une diagonale et un cercle","De la tension","La tempête"]});}}));
+  for(let k=0;k<3;k++){const sel={};shuffle(items).slice(0,7).forEach(x=>sel[x]=1);const a={};ap.forEach((t,j)=>a[t]=Math.min(4,1+((gi+j+k+si*2)%4)));const og=c.gr[(gi+1+k+si)%6];
+   c.fi.push({id:uid("f"),t:Date.now()-((1-si)*7*864e5)+k*6e4,se:se.id,g:g.id,og:og.id===g.id?c.gr[(gi+3)%6].id:og.id,sel,plots:{0:1,1:(gi+k)%3===0?2:1,2:1},ap:a,coeur:["Le porté à la fin","Le canon au début","La traversée lente","Le contraste vite / lent"][(gi+k)%4],ph:["Une diagonale et un cercle","De la tension","La tempête"]});}}));
  S.classes.push(c);S.cid=c.id;S.niv="c";UI.sv="";save();refreshAll();toast("Classe d’exemple ajoutée");}
 
 /* ---------- actions ---------- */
@@ -1781,7 +1789,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(
  else if(a==="imppaste"){$("#impPaste").hidden=false;$("#impText").focus();}
  else if(a==="impread")impPreview(readList($("#impText").value));
  else if(a==="impadd")impApply(false);
- else if(a==="imprep")ask("Remplacer la liste ?","Les élèves de la classe seront remplacés par la nouvelle liste. Les fiches déjà remplies restent, sans le nom du spectateur.","Remplacer",()=>impApply(true));
+ else if(a==="imprep")ask("Remplacer la liste ?","Les élèves de la classe seront remplacés par la nouvelle liste. Les fiches déjà remplies restent, avec leur groupe spectateur.","Remplacer",()=>impApply(true));
  else if(a==="impcancel"){IMP=null;$("#impBox").innerHTML="";}
  else if(a==="addel"){const el={id:uid("e"),n:"Nouvel élève",g:""};c.el.push(el);save();renderClassSel();rClasse();const i=$(`[data-en="${el.id}"]`);if(i){i.focus();i.select();}}
  else if(a==="sortel"){c.el.sort((x,y)=>x.n.localeCompare(y.n,"fr"));save();rClasse();}
@@ -1809,7 +1817,7 @@ document.addEventListener("change",e=>{const t=e.target,c=C();
 /* ========== FICHE DU PUBLIC : À IMPRIMER ========== */
 const cb='<span class="cb"></span>';
 function ficheSheet(c,g,se){const sec=S.fiche.sec,ap=APC[c.niv],m=g?members(c,g.id):[];
- let h=`<div class="fsheet"><div class="fh"><div><b>Fiche du spectateur</b><span>Danse de création · ${esc(c.nom)} · ${nivL(c.niv)}</span></div><div class="fl">Spectateur : <i></i></div></div>
+ let h=`<div class="fsheet"><div class="fh"><div><b>Fiche du spectateur</b><span>Danse de création · ${esc(c.nom)} · ${nivL(c.niv)}</span></div><div class="fl">Groupe spectateur : <i></i></div></div>
  <div class="fl2"><span>Groupe regardé : <b>${g?esc(g.nom):""}</b>${g?"":"<i></i>"}</span><span>Séance : ${se?esc(seLab(se)):"<i></i>"}</span></div>${m.length?`<p class="fm">Danseurs : ${m.map(e=>esc(e.n)).join(", ")}</p>`:""}`;
  const GR=grOfN(c.niv);if(sec.vu)h+=`<h4>Ce que j’ai vu <small>(coche)</small></h4>`+Object.keys(GR).map(k=>`<p class="fg"><b>${esc(k)}</b> ${GR[k].map(v=>`<span>${cb}${esc(v)}</span>`).join(" ")}</p>`).join("");
  if(sec.cmd)h+=`<h4>La commande</h4><table class="ft"><tr><th></th><th>Vu</th><th>Pas vu</th></tr>${PLOTS_().map(p=>`<tr><td>${esc(p)}</td><td>${cb}</td><td>${cb}</td></tr>`).join("")}</table>`;
@@ -1824,7 +1832,7 @@ function ficheTable(c,se){const sec=S.fiche.sec,gs=c.gr.length?c.gr:[{id:"",nom:
  if(sec.ap){rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon appréciation (de 1 « pas encore » à 4 « tout à fait »)</td></tr>`+ap.map(t=>`<tr><td>${esc(t)}</td>${col}</tr>`).join("");}
  if(sec.coeur)rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon coup de cœur</td></tr><tr class="tall"><td>Le moment que je retiens</td>${col}</tr>`;
  if(sec.ph)rows+=`<tr class="sub"><td colspan="${gs.length+1}">Les trois phrases</td></tr>`+PHR.map(p=>`<tr class="tall"><td>${esc(p)}</td>${col}</tr>`).join("");
- return `<div class="fsheet wide"><div class="fh"><div><b>Fiche du spectateur · toute la séance</b><span>Danse de création · ${esc(c.nom)}${se?" · "+esc(seLab(se)):""}</span></div><div class="fl">Spectateur : <i></i></div></div>
+ return `<div class="fsheet wide"><div class="fh"><div><b>Fiche du spectateur · toute la séance</b><span>Danse de création · ${esc(c.nom)}${se?" · "+esc(seLab(se)):""}</span></div><div class="fl">Groupe spectateur : <i></i></div></div>
  <table class="ft grid"><tr><th></th>${gs.map(g=>`<th>${esc(g.nom)}</th>`).join("")}</tr>${rows}</table></div>`;}
 function ficheHtml(){const c=C(),se=curSe(c);
  if(S.fiche.fmt==="tab")return ficheTable(c,se);
@@ -1832,7 +1840,7 @@ function ficheHtml(){const c=C(),se=curSe(c);
  return (c.gr.length?c.gr:[null]).map(g=>ficheSheet(c,g,se)).join("");}
 function rFiche(){const c=C(),v=$("#v-fiche"),se=curSe(c);
  v.innerHTML=`<div class="eyebrow">Le rôle de spectateur</div><h2 class="h2">La fiche <span class="acc">du public.</span></h2>
- <p class="lead">Pendant le passage d’un groupe, les spectateurs cochent ce qu’ils voient. Après, ils utilisent les trois phrases pour en parler avec bienveillance. La fiche s’imprime, ou se remplit en direct dans l’onglet Saisie.</p>
+ <p class="lead">Pendant le passage d’un groupe, un ou plusieurs groupes spectateurs cochent ce qu’ils voient. Après, ils utilisent les trois phrases pour en parler avec bienveillance. La fiche s’imprime, ou se remplit en direct dans l’onglet Saisie.</p>
  <div class="stack" style="margin-top:14px">
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Ce que contient la fiche</h3>
    <p class="note">Ces choix valent pour la fiche imprimée et pour la saisie en direct.</p>
@@ -1840,7 +1848,7 @@ function rFiche(){const c=C(),v=$("#v-fiche"),se=curSe(c);
    <div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="fi-cmd">✏️ Choisir la commande</button><span class="small muted">${esc(cmdName())}</span></div></div>
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Imprimer</h3>
    <span class="f">Présentation</span><div class="seg" role="group" aria-label="Présentation de la fiche">${[["grp","Une fiche par groupe"],["tab","Un tableau pour la séance"],["blank","Une fiche vierge"]].map(([k,t])=>`<button type="button" data-ff="${k}" aria-pressed="${S.fiche.fmt===k}">${t}</button>`).join("")}</div>
-   <p class="note" style="margin-top:8px">${S.fiche.fmt==="grp"?`${plur(Math.max(1,c.gr.length),"page")}, une par groupe de « ${esc(c.nom)} », avec les danseurs. Imprimez-en autant que de spectateurs.`:S.fiche.fmt==="tab"?`Une seule page par spectateur : une colonne par groupe de « ${esc(c.nom)} ». Pratique quand chacun regarde tous les passages.`:"Une page à compléter à la main, sans nom de groupe."}</p>
+   <p class="note" style="margin-top:8px">${S.fiche.fmt==="grp"?`${plur(Math.max(1,c.gr.length),"page")}, une par groupe de « ${esc(c.nom)} », avec les danseurs. Imprimez-en une par groupe spectateur.`:S.fiche.fmt==="tab"?`Une seule page par groupe spectateur : une colonne par groupe de « ${esc(c.nom)} ». Pratique quand un groupe regarde tous les passages.`:"Une page à compléter à la main, sans nom de groupe."}</p>
    <p class="note">Séance : ${se?esc(seLab(se)):"aucune (la ligne restera à compléter)"}.</p>
    <div class="row" style="margin-top:10px"><button class="btn main" type="button" id="fi-print" style="flex:1 1 220px;justify-content:center">🖨️ Imprimer la fiche</button><button class="btn" type="button" data-go="saisie" style="flex:1 1 220px;justify-content:center">✍️ Saisir en direct</button></div></div>
  </div>
@@ -1857,16 +1865,18 @@ function seBar(c){const se=curSe(c);
  <div class="seg" role="group" aria-label="Type de saisie" style="margin-top:12px"><button type="button" data-sm="fiche" aria-pressed="${UI.mode==="fiche"}">👁️ Fiche du spectateur</button><button type="button" data-sm="suivi" aria-pressed="${UI.mode==="suivi"}">📋 Suivi des groupes</button></div></div>`;}
 function rSaisie(){const c=C(),v=$("#v-saisie");
  v.innerHTML=`<div class="eyebrow">Saisie en direct</div><h2 class="h2">${UI.mode==="fiche"?`Regarder, ressentir, <span class="acc">dire.</span>`:`Le suivi <span class="acc">des groupes.</span>`}</h2>
- <p class="lead">${UI.mode==="fiche"?"Sur la tablette qui passe de main en main : le spectateur choisit le groupe regardé, remplit sa fiche et la valide. La fiche suivante repart à zéro.":"Pour vous, à chaque séance : l’étape de la démarche atteinte par chaque groupe et une remarque."}</p>
+ <p class="lead">${UI.mode==="fiche"?"Une tablette par groupe spectateur : le groupe se choisit, choisit le groupe qu’il regarde, remplit la fiche et la valide. Plusieurs groupes peuvent regarder le même groupe.":"Pour vous, à chaque séance : l’étape de la démarche atteinte par chaque groupe et une remarque."}</p>
  ${seBar(c)}<div id="sz">${UI.mode==="fiche"?szFiche(c):szSuivi(c)}</div>`;}
 function szFiche(c){const r=S.rg,sec=S.fiche.sec,se=curSe(c);
  if(!c.gr.length)return `<div class="empty" style="margin-top:14px">Aucun groupe dans « ${esc(c.nom)} ». <button class="btn sm" type="button" data-go="classe">Créer les groupes</button></div>`;
  if(r.g&&!grOf(c,r.g))r.g="";
  const n=se?c.fi.filter(f=>f.se===se.id).length:0;
- const obsOpts=`<option value="">— sans nom —</option>`+c.el.filter(e=>!r.g||e.g!==r.g).map(e=>`<option value="${esc(e.id)}"${r.obs===e.id?" selected":""}>${esc(e.n)}</option>`).join("");
- let h=`<div class="card" style="margin-top:14px"><span class="f">Groupe regardé</span><div class="gpick">${c.gr.map(g=>{const k=se?c.fi.filter(f=>f.se===se.id&&f.g===g.id).length:0;return `<button type="button" data-rgg="${esc(g.id)}" aria-pressed="${r.g===g.id}"><b>${esc(g.nom)}</b><small>${esc(members(c,g.id).map(e=>e.n.split(" ")[0]).join(", ")||"—")}</small>${k?`<span class="tag">${plur(k,"fiche")}</span>`:""}</button>`;}).join("")}</div>
-  ${c.el.length?`<div style="margin-top:12px"><label class="f" for="rg-obs">Spectateur</label><select id="rg-obs">${obsOpts}</select></div>`:""}</div>`;
- if(!r.g)return h+`<div class="empty" style="margin-top:14px">Choisis d’abord le groupe que tu regardes.</div>`;
+ if(r.og&&r.og!=="x"&&!grOf(c,r.og))r.og="";if(r.og&&r.og===r.g)r.g="";
+ const done=se&&r.g?c.fi.filter(f=>f.se===se.id&&f.g===r.g).map(f=>obsKey(c,f)):[];
+ let h=`<div class="card" style="margin-top:14px"><span class="f">👀 Groupe spectateur</span><div class="gpick og">${c.gr.map(g=>`<button type="button" data-rgo="${esc(g.id)}" aria-pressed="${r.og===g.id}"${r.g===g.id?" disabled":""}><b>${esc(g.nom)}</b>${done.includes(g.id)?`<span class="tag ok">✓ déjà vu</span>`:""}</button>`).join("")}<button type="button" data-rgo="x" aria-pressed="${r.og==="x"}"><b>Autre public</b></button></div>
+  <span class="f" style="margin-top:14px">💃 Groupe regardé</span><div class="gpick">${c.gr.map(g=>{const k=se?c.fi.filter(f=>f.se===se.id&&f.g===g.id).length:0;return `<button type="button" data-rgg="${esc(g.id)}" aria-pressed="${r.g===g.id}"${r.og===g.id?" disabled":""}><b>${esc(g.nom)}</b><small>${esc(members(c,g.id).map(e=>e.n.split(" ")[0]).join(", ")||"—")}</small>${k?`<span class="tag">${plur(k,"fiche")}</span>`:""}</button>`;}).join("")}</div>
+  </div>`;
+ if(!r.og||!r.g)return h+`<div class="empty" style="margin-top:14px">${!r.og?"Choisis d’abord ton groupe, puis le groupe que tu regardes.":"Choisis maintenant le groupe que tu regardes."}</div>`;
  h+=`<div class="grid g2" style="margin-top:14px">`;
  let left="",right="";
  const GR=grOfN(c.niv);if(sec.vu)left+=`<div class="card gr"><h3 style="font-size:1.15rem;margin-bottom:6px">Ce que j’ai vu</h3>${Object.keys(GR).map(k=>`<div style="margin-top:12px"><h3>${esc(k)}</h3><div class="row">${GR[k].map(v=>{const id=k+"|"+v;return `<button type="button" class="chip" data-gr="${esc(id)}" aria-pressed="${!!r.sel[id]}">${esc(v)}</button>`;}).join("")}</div></div>`).join("")}</div>`;
@@ -1890,16 +1900,17 @@ function ensureSe(){const c=C();return curSe(c)||addSe(c);}
 document.addEventListener("click",e=>{const t=e.target;const c=C();
  const sm=t.closest("[data-sm]");if(sm){UI.mode=sm.dataset.sm;rSaisie();return;}
  const a2=t.closest("[data-act2]");if(a2&&a2.dataset.act2==="newse"){addSe(c);rSaisie();toast("Nouvelle séance créée");return;}
- const gg=t.closest("[data-rgg]");if(gg){S.rg.g=gg.dataset.rgg;if(S.rg.obs&&(elOf(c,S.rg.obs)||{}).g===S.rg.g)S.rg.obs="";save();rSaisie();return;}
+ const go_=t.closest("[data-rgo]");if(go_){if(go_.disabled)return;const v=go_.dataset.rgo;S.rg.og=S.rg.og===v?"":v;if(S.rg.g===S.rg.og)S.rg.g="";save();rSaisie();return;}
+ const gg=t.closest("[data-rgg]");if(gg){if(gg.disabled)return;S.rg.g=gg.dataset.rgg;save();rSaisie();return;}
  const ch=t.closest("#v-saisie [data-gr]");if(ch){const id=ch.dataset.gr;if(S.rg.sel[id])delete S.rg.sel[id];else S.rg.sel[id]=1;ch.setAttribute("aria-pressed",!!S.rg.sel[id]);save();return;}
  const pl=t.closest("#v-saisie [data-plot]");if(pl){const i=pl.dataset.plot;S.rg.plots[i]=((S.rg.plots[i]||0)+1)%3;pl.dataset.v=S.rg.plots[i];pl.querySelector(".small").textContent=["à observer","vu","pas vu"][S.rg.plots[i]];save();return;}
  const ap=t.closest("[data-ap]");if(ap){const k=APC[c.niv][+ap.dataset.ap],v=+ap.dataset.v;S.rg.ap[k]=S.rg.ap[k]===v?0:v;if(!S.rg.ap[k])delete S.rg.ap[k];ap.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",S.rg.ap[k]===+x.dataset.v));save();return;}
  const et=t.closest("[data-et]");if(et){const se=ensureSe(),g=et.dataset.svg;c.sv[se.id]=c.sv[se.id]||{};const o=c.sv[se.id][g]=c.sv[se.id][g]||{};const v=+et.dataset.et;o.et=o.et===v?0:v;et.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",o.et===+x.dataset.et));save();return;}
  if(t.closest("#rg-ok")){const r=S.rg;const empty=!Object.keys(r.sel).length&&!Object.keys(r.plots).some(k=>r.plots[k])&&!Object.keys(r.ap).length&&!r.coeur.trim()&&!r.ph.some(x=>x.trim());
-  if(!r.g){toast("Choisis le groupe regardé");return;}if(empty){toast("La fiche est vide");return;}
-  const se=ensureSe();c.fi.push({id:uid("f"),t:Date.now(),se:se.id,g:r.g,obs:r.obs||"",sel:r.sel,plots:r.plots,pll:PLOTS_(),ap:r.ap,coeur:r.coeur.trim(),ph:r.ph.map(x=>x.trim())});
-  const g=r.g;S.rg=blankRg();S.rg.g=g;save();rSaisie();window.scrollTo(0,0);const k=c.fi.filter(f=>f.se===se.id&&f.g===g).length;toast("Fiche enregistrée pour "+(grOf(c,g)||{}).nom+" ("+plur(k,"fiche")+")");return;}
- if(t.closest("#rg-clear")){const g=S.rg.g;S.rg=blankRg();S.rg.g=g;save();rSaisie();}
+  if(!r.og){toast("Choisis ton groupe spectateur");return;}if(!r.g){toast("Choisis le groupe regardé");return;}if(empty){toast("La fiche est vide");return;}
+  const se=ensureSe();c.fi.push({id:uid("f"),t:Date.now(),se:se.id,g:r.g,og:r.og,sel:r.sel,plots:r.plots,pll:PLOTS_(),ap:r.ap,coeur:r.coeur.trim(),ph:r.ph.map(x=>x.trim())});
+  const g=r.g,og=r.og;S.rg=blankRg();S.rg.g=g;S.rg.og=og;save();rSaisie();window.scrollTo(0,0);const k=c.fi.filter(f=>f.se===se.id&&f.g===g).length;toast("Fiche de "+obsLab(c,{og})+" pour "+(grOf(c,g)||{}).nom+" ("+plur(k,"fiche")+")");return;}
+ if(t.closest("#rg-clear")){const g=S.rg.g,og=S.rg.og;S.rg=blankRg();S.rg.g=g;S.rg.og=og;save();rSaisie();}
 });
 document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.rgf){S.rg[t.dataset.rgf]=t.value;save();}
@@ -1908,7 +1919,6 @@ document.addEventListener("input",e=>{const t=e.target;
 });
 document.addEventListener("change",e=>{const t=e.target;
  if(t.id==="se-sel"){UI.sv=t.value;const v=(location.hash||"").slice(1);if(RENDER[v])RENDER[v]();}
- else if(t.id==="rg-obs"){S.rg.obs=t.value;save();}
  else if(t.id==="sv-sel"){UI.sv=t.value;rSuivi();}
 });
 
@@ -1942,13 +1952,13 @@ function detail(c,g,fis,se){const s=stats(fis,c.niv);
    <h4 class="dh">La commande</h4>${PLOTS_().map((p,i)=>`<div class="lb"><span>${esc(p)}</span>${bar(s.pl[i][0]/Math.max(1,s.pl[i][0]+s.pl[i][1]))}<b>${s.pl[i][0]}/${s.pl[i][0]+s.pl[i][1]}</b></div>`).join("")}</div>
   <div><h4 class="dh">Appréciation moyenne</h4>${Object.keys(s.ap).map(k=>`<div class="lb"><span>${esc(k)}</span>${bar(s.ap[k][0]/s.ap[k][1]/4)}<b>${nf(s.ap[k][0]/s.ap[k][1])}</b></div>`).join("")||`<p class="small muted">Pas d’appréciation.</p>`}
    <h4 class="dh">Coups de cœur</h4><ul class="dots small">${fis.filter(f=>f.coeur).map(f=>`<li>${esc(f.coeur)}</li>`).join("")||"<li class=\"muted\">Aucun</li>"}</ul></div></div>
- <h4 class="dh">Les fiches</h4><div class="stack">${fis.slice().sort((a,b)=>b.t-a.t).map(f=>{const o=elOf(c,f.obs);const sx=c.se.find(x=>x.id===f.se);return `<div class="fcard"><div class="hd2"><b>${o?esc(o.n):"Spectateur sans nom"}</b><span class="row"><span class="small muted">${esc(sx?sx.lab:"")} · ${new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><button class="ex" type="button" data-delf="${esc(f.id)}" aria-label="Supprimer cette fiche" title="Supprimer cette fiche">✕</button></span></div>
+ <h4 class="dh">Les fiches</h4>${(()=>{const m={};fis.forEach(f=>{const k=obsKey(c,f),g=k&&k!=="x"&&grOf(c,k),l=g?g.nom:obsLab(c,f);m[l]=(m[l]||0)+1;});return `<p class="small muted" style="margin-bottom:8px">Regardé par : ${Object.keys(m).map(l=>esc(l)+(m[l]>1?" ("+plur(m[l],"fiche")+")":"")).join(" · ")}</p>`;})()}<div class="stack">${fis.slice().sort((a,b)=>b.t-a.t).map(f=>{const sx=c.se.find(x=>x.id===f.se);return `<div class="fcard"><div class="hd2"><b>👀 ${esc(obsLab(c,f))}</b><span class="row"><span class="small muted">${esc(sx?sx.lab:"")} · ${new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><button class="ex" type="button" data-delf="${esc(f.id)}" aria-label="Supprimer cette fiche" title="Supprimer cette fiche">✕</button></span></div>
   ${PHR.map((p,i)=>f.ph&&f.ph[i]?`<p class="small"><b>${esc(p)}</b> ${esc(f.ph[i])}</p>`:"").join("")}${f.coeur?`<p class="small"><b>Coup de cœur :</b> ${esc(f.coeur)}</p>`:""}${Object.keys(f.sel||{}).length?`<p class="small muted">${Object.keys(f.sel).map(k=>esc(k.split("|")[1])).join(" · ")}</p>`:""}</div>`;}).join("")}</div>`}</div>`;}
 document.addEventListener("click",e=>{const r=e.target.closest("[data-bg]");if(r&&$("#v-suivi").contains(r)){UI.bg=r.dataset.bg===UI.bg?"":r.dataset.bg;rSuivi();if(UI.bg){const d=$("#v-suivi .card:last-child");if(d&&d.scrollIntoView)d.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}return;}
  const d=e.target.closest("[data-delf]");if(d){const c=C();ask("Supprimer cette fiche ?","La fiche sera effacée du suivi.","Supprimer",()=>{c.fi=c.fi.filter(f=>f.id!==d.dataset.delf);save();rSuivi();});}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest&&e.target.closest("tr[data-bg]");if(r)r.click();});
-function csvFiches(c){const ap=APC[c.niv];const L=[["Classe","Séance","Date","Groupe","Spectateur","Heure","Ce que j’ai vu",...PLOTS_(),...ap,"Coup de cœur",...PHR]];
- c.fi.slice().sort((a,b)=>a.t-b.t).forEach(f=>{const se=c.se.find(x=>x.id===f.se)||{},g=grOf(c,f.g)||{},o=elOf(c,f.obs);L.push([c.nom,se.lab||"",dfr(se.date||""),g.nom||"",o?o.n:"",new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),Object.keys(f.sel||{}).map(k=>k.split("|")[1]).join(" / "),...PLOTS_().map(p=>["","vu","pas vu"][plotV(f,p)]),...ap.map(t=>(f.ap||{})[t]?ECH[f.ap[t]-1]:""),f.coeur||"",...PHR.map((p,i)=>(f.ph||[])[i]||"")]);});
+function csvFiches(c){const ap=APC[c.niv];const L=[["Classe","Séance","Date","Groupe regardé","Groupe spectateur","Heure","Ce que j’ai vu",...PLOTS_(),...ap,"Coup de cœur",...PHR]];
+ c.fi.slice().sort((a,b)=>a.t-b.t).forEach(f=>{const se=c.se.find(x=>x.id===f.se)||{},g=grOf(c,f.g)||{};L.push([c.nom,se.lab||"",dfr(se.date||""),g.nom||"",obsLab(c,f),new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),Object.keys(f.sel||{}).map(k=>k.split("|")[1]).join(" / "),...PLOTS_().map(p=>["","vu","pas vu"][plotV(f,p)]),...ap.map(t=>(f.ap||{})[t]?ECH[f.ap[t]-1]:""),f.coeur||"",...PHR.map((p,i)=>(f.ph||[])[i]||"")]);});
  download("Danse de création "+cleanName(c.nom)+" fiches du public.csv","\uFEFF"+L.map(csvLine).join("\r\n"),"text/csv;charset=utf-8");}
 function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","Étape atteinte","Remarque","Fiches du public","Appréciation moyenne (sur 4)"]];
  c.gr.forEach(g=>c.se.forEach(se=>{const o=(c.sv[se.id]||{})[g.id]||{},s=stats(c.fi.filter(f=>f.se===se.id&&f.g===g.id));L.push([c.nom,g.nom,members(c,g.id).map(e=>e.n).join(", "),se.lab,dfr(se.date),o.et?ETAPES[o.et-1].nom:"",o.com||"",s.n,s.moy?nf(s.moy,2):""]);}));
