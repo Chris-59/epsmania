@@ -2205,7 +2205,7 @@ function fillGrids(){
  boxes.filter(c=>c.matches(".optg,.comp,.tgrid,.gr .row,.vd-chips,.pchips,.egrid,.ggrid,.gpick,.atel,.sgrid,.grid")).forEach(c=>{const cs=getComputedStyle(c),cols=cs.gridTemplateColumns.split(" ").filter(x=>x&&x!=="0px").length;if(cols<2)return;
   const n=[...c.children].filter(k=>k.offsetParent&&!k.style.gridColumn&&getComputedStyle(k).gridColumnEnd!=="-1").length;if(n<=cols)return;const em=x=>(x-n%x)%x;
   const gap=parseFloat(cs.columnGap)||0,w=c.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0),cw=(w-gap*(cols-1))/cols,up=(w-gap*cols)/(cols+1);
-  let b=cols;const cand=[cols+1,cols-1,cols-2].filter(x=>x>=2&&(x<=cols||up>=Math.min(200,cw*.8)));cand.forEach(x=>{if(em(x)<em(b))b=x;});
+  let b=cols;const cand=[cols+1];for(let x=cols-1;x>=Math.max(2,Math.ceil(cols/2));x--)cand.push(x);cand.filter(x=>x>=2&&(x<=cols||up>=Math.min(200,cw*.8))).forEach(x=>{if(em(x)<em(b))b=x;});
   if(b!==cols){c.dataset.bal="1";c.style.gridTemplateColumns="repeat("+b+",minmax(0,1fr))";}});
  boxes.forEach(c=>{
   const cs=getComputedStyle(c);const cols=cs.gridTemplateColumns.split(" ").filter(Boolean).length;if(cols<2)return;
