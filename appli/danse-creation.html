@@ -420,6 +420,47 @@ body.grand .front p.c{font-size:1.5rem}
 .tg.st small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:1px}
 .tg.st[aria-pressed="true"]{background:var(--gos);border-color:var(--go)}
 .tg.st.on{cursor:default}
+
+/* MODE ÉLÈVE */
+.le{display:none}
+body.eleve .lp{display:none}
+body.eleve .le{display:inline}
+body.eleve [data-prof],body.eleve .hsel,body.eleve #b-set,body.eleve #pj-cmd,body.eleve #fi-cmd,body.eleve #rg-cmd,body.eleve #v-saisie .sebar,body.eleve .empty [data-go="classe"]{display:none!important}
+#b-el{display:none}
+body.eleve #b-el{display:grid}
+.elban{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--oks);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:600}
+body.eleve .elban{display:flex}
+.elcard{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.elcard .ico{font-size:1.8rem;width:52px;height:52px;border-radius:14px;background:var(--oks);display:grid;place-items:center}
+.codein{font-size:1.4rem;letter-spacing:.3em;text-align:center;max-width:160px}
+/* SE FILMER */
+.vd-cfg{display:grid;gap:14px}
+.vd-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.vd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vd-chips button{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:7px 14px;min-height:40px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.vd-chips button[aria-pressed="true"]{background:var(--gos);border-color:var(--go);color:var(--gok)}
+.vd-dl{display:flex;align-items:center;gap:12px;margin-top:8px}
+.vd-dl input[type=range]{flex:1;accent-color:var(--go)}
+.vd-dl output{min-width:64px;font-weight:800;font-size:1.15rem;text-align:right}
+.vd-stage{position:relative;margin-top:14px;background:#1F2328;border-radius:16px;overflow:hidden;min-height:220px;display:grid;place-items:center}
+.vd-stage canvas{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain}
+.vd-stage canvas.mir{transform:scaleX(-1)}
+.vd-ph{color:#C9C5BD;text-align:center;padding:40px 20px;font-weight:600}
+.vd-ph .big{font-size:2.4rem;display:block;margin-bottom:8px}
+.vd-ov{position:absolute;left:10px;top:10px;background:rgba(31,35,40,.78);color:#F3F1EC;border-radius:10px;padding:6px 12px;font-weight:700;font-size:.95rem}
+.vd-ov.rec{background:rgba(180,83,42,.9)}
+.vd-cd{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:min(30vw,170px);font-weight:800;text-shadow:0 2px 20px rgba(0,0,0,.6);pointer-events:none}
+.vd-prog{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.15)}
+.vd-prog i{display:block;height:100%;background:var(--go);width:0}
+.vd-x{display:none;position:absolute;right:10px;top:10px;min-width:48px;min-height:48px;border-radius:12px;border:0;background:rgba(31,35,40,.78);color:#fff;font-size:1.3rem}
+.vd-stage.vd-full{position:fixed;inset:0;z-index:80;border-radius:0;margin:0}
+.vd-stage.vd-full canvas{width:100%;height:100%;max-height:none}
+.vd-stage.vd-full .vd-x{display:block}
+.vd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vd-btns .btn.main{flex:1 1 220px}
+.vd-res video{width:100%;max-height:60vh;border-radius:14px;background:#1F2328;margin-top:10px}
+.vd-st{min-height:1.3em}
+.vd-st.err{color:var(--ru);font-weight:600}
 </style>
 </head>
 <body>
@@ -431,6 +472,7 @@ body.grand .front p.c{font-size:1.5rem}
     </button>
     <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel"></select></div>
     <div class="tools">
+      <button class="tool" type="button" id="b-el" aria-label="Quitter le mode élève" title="Quitter le mode élève">🎓</button>
       <button class="tool" type="button" id="b-set" aria-label="Sauvegarde et réglages" title="Sauvegarde et réglages">💾</button>
       <button class="tool" type="button" id="b-theme" aria-label="Changer de thème" title="Mode clair ou sombre">🌙</button>
       <button class="tool" type="button" id="b-fs" aria-label="Plein écran" title="Plein écran">⛶</button>
@@ -438,25 +480,27 @@ body.grand .front p.c{font-size:1.5rem}
   </div>
   <nav class="tabs" role="tablist" aria-label="Ateliers">
     <button class="tab" role="tab" data-go="accueil">Accueil</button>
-    <button class="tab" role="tab" data-go="classe">Classe</button>
+    <button class="tab" role="tab" data-go="classe" data-prof>Classe</button>
     <button class="tab" role="tab" data-go="tirage">Tirage</button>
     <button class="tab" role="tab" data-go="cartes">Cartes</button>
     <button class="tab" role="tab" data-go="parametres">Les 5 paramètres</button>
     <button class="tab" role="tab" data-go="transformer">Transformer un geste</button>
     <button class="tab" role="tab" data-go="procedes">Procédés</button>
     <button class="tab" role="tab" data-go="construire">Construire</button>
-    <button class="tab" role="tab" data-go="fiche">Fiche du public</button>
-    <button class="tab" role="tab" data-go="saisie">Saisie</button>
-    <button class="tab" role="tab" data-go="suivi">Suivi</button>
-    <button class="tab" role="tab" data-go="reperes">AFC · AFL</button>
+    <button class="tab" role="tab" data-go="video">Se filmer</button>
+    <button class="tab" role="tab" data-go="fiche" data-prof>Fiche du public</button>
+    <button class="tab" role="tab" data-go="saisie"><span class="lp">Saisie</span><span class="le">Observer</span></button>
+    <button class="tab" role="tab" data-go="suivi" data-prof>Suivi</button>
+    <button class="tab" role="tab" data-go="reperes"><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
   </nav>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 11 h 15 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 11 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
+  <div class="elban">🎓 Mode élève : tu as les ateliers pour créer, te filmer et observer.</div>
   <div class="hero">
     <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 150C60 40 140 40 180 150" stroke="#D9A21B" stroke-width="3" fill="none" stroke-dasharray="4 8"/><circle cx="150" cy="60" r="34" fill="#F5E2D8"/><circle cx="60" cy="40" r="14" fill="#DFE8F1"/></svg>
     <div class="eyebrow">Atelier de création chorégraphique</div>
@@ -473,17 +517,25 @@ body.grand .front p.c{font-size:1.5rem}
 
   <h2 class="h2" style="margin-top:26px">Choisis ton atelier</h2>
   <div class="atel">
-    <button type="button" data-go="classe" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">🧑‍🤝‍🧑</span><b>Ma classe</b><span>Importer la liste des élèves, former les groupes, créer les séances.</span></button>
+    <button type="button" data-prof data-go="classe" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">🧑‍🤝‍🧑</span><b>Ma classe</b><span>Importer la liste des élèves, former les groupes, créer les séances.</span></button>
     <button type="button" data-go="tirage" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">🎲</span><b>Tirage au sort</b><span>Un thème, un inducteur et une contrainte pour chaque groupe. Ajoute tes propres idées.</span></button>
     <button type="button" data-go="cartes" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">🃏</span><b>Cartes de création</b><span>Pioche une carte à chaque étape : improviser, fixer, créer une phrase, composer, présenter.</span></button>
     <button type="button" data-go="parametres" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">🧭</span><b>Les 5 paramètres</b><span>Corps, espace, temps, énergie, relation : définitions, exemples et situations.</span></button>
     <button type="button" data-go="transformer" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✨</span><b>Transformer un geste</b><span>Du geste quotidien au geste dansé, en jouant sur les paramètres.</span></button>
     <button type="button" data-go="procedes" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">🔁</span><b>Procédés chorégraphiques</b><span>Répétition, accumulation, canon, unisson, contrepoint… avec un essai pour chacun.</span></button>
     <button type="button" data-go="construire" style="--c:#2E6B48;--ci:var(--oks)"><span class="ico">🛠️</span><b>Construire</b><span>Le projet du groupe : intention, structure, rôles et liste de la commande.</span></button>
-    <button type="button" data-go="fiche" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">👁️</span><b>Fiche du public</b><span>Choisir le contenu de la fiche du spectateur et l’imprimer, par groupe ou pour toute la séance.</span></button>
-    <button type="button" data-go="saisie" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✍️</span><b>Saisie en direct</b><span>Les spectateurs remplissent leur fiche sur la tablette ; vous notez l’étape atteinte par chaque groupe.</span></button>
-    <button type="button" data-go="suivi" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">📈</span><b>Suivi des séances</b><span>Ce que le public a vu, groupe par groupe et séance après séance, avec export pour le tableur.</span></button>
-    <button type="button" data-go="reperes" style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b>AFC, AFL et repères</b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
+    <button type="button" data-go="video" style="--c:#2E6B48;--ci:var(--oks)"><span class="ico">🎥</span><b>Se filmer</b><span>Te voir danser en différé, jusqu’à 3 minutes, ou enregistrer une vidéo avec les visages floutés.</span></button>
+    <button type="button" data-prof data-go="fiche" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">👁️</span><b>Fiche du public</b><span>Choisir le contenu de la fiche du spectateur et l’imprimer, par groupe ou pour toute la séance.</span></button>
+    <button type="button" data-go="saisie" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✍️</span><b><span class="lp">Saisie en direct</span><span class="le">Observer un groupe</span></b><span><span class="lp">Les spectateurs remplissent leur fiche sur la tablette ; vous notez l’étape atteinte par chaque groupe.</span><span class="le">Tu regardes un groupe danser et tu remplis ta fiche de spectateur.</span></span></button>
+    <button type="button" data-prof data-go="suivi" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">📈</span><b>Suivi des séances</b><span>Ce que le public a vu, groupe par groupe et séance après séance, avec export pour le tableur.</span></button>
+    <button type="button" data-go="reperes" style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b><span class="lp">AFC, AFL et repères</span><span class="le">Repères</span></b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
+  </div>
+
+  <div class="card elcard" data-prof style="margin-top:22px">
+    <span class="ico">🎓</span>
+    <div><div class="eyebrow">Pour les élèves</div><h2 class="h2" style="margin:2px 0 6px">Le mode élève</h2>
+    <p class="small muted">Sur la tablette de la classe ou sur leur téléphone, les élèves n’ont que ce qui leur sert : tirage, cartes, paramètres, procédés, projet du groupe, <b>se filmer</b> et la fiche du spectateur. La gestion de la classe, la commande et le suivi sont cachés.</p>
+    <div class="row" style="margin-top:12px"><button class="btn main sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div></div>
   </div>
 
   <div class="card" style="margin-top:22px">
@@ -675,6 +727,63 @@ body.grand .front p.c{font-size:1.5rem}
 </section>
 
 <!-- CLASSE, FICHE DU PUBLIC, SAISIE, SUIVI (construits par le script) -->
+<!-- SE FILMER -->
+<section class="view" id="v-video" hidden>
+  <div class="eyebrow">Se filmer</div>
+  <h2 class="h2">Te voir danser, <span class="acc">en différé.</span></h2>
+  <p class="lead">Pose l’appareil face à l’espace de danse. Avec le miroir en différé, tu danses puis tu te regardes avec le délai choisi : rien n’est enregistré. Pour garder une vidéo, choisis l’enregistrement : les visages sont floutés et la vidéo reste sur l’appareil.</p>
+  <div class="seg" role="group" aria-label="Mode" style="margin-top:6px"><button type="button" data-vdm="dif" aria-pressed="true">⏱️ Miroir en différé</button><button type="button" data-vdm="rec" aria-pressed="false">🎥 Enregistrer, visages floutés</button></div>
+  <div class="card vd-cfg" style="margin-top:14px">
+    <div class="vd-row">
+      <div><span class="f">Caméra</span><div class="seg" role="group" aria-label="Caméra"><button type="button" data-vdc="user">🤳 Avant</button><button type="button" data-vdc="environment">📷 Arrière</button></div></div>
+      <label class="sw"><input type="checkbox" id="vd-mir"><span class="sl"></span>Effet miroir à l’écran</label>
+    </div>
+    <div id="vd-pd">
+      <span class="f">Délai</span>
+      <div class="vd-chips" role="group" aria-label="Délai">
+        <button type="button" data-vdd="5">5 s</button><button type="button" data-vdd="10">10 s</button><button type="button" data-vdd="20">20 s</button><button type="button" data-vdd="30">30 s</button><button type="button" data-vdd="60">1 min</button><button type="button" data-vdd="120">2 min</button><button type="button" data-vdd="180">3 min</button>
+      </div>
+      <div class="vd-dl"><input type="range" id="vd-dl" min="2" max="180" step="1" aria-label="Délai en secondes"><output id="vd-dv" for="vd-dl"></output></div>
+    </div>
+    <div id="vd-pr" hidden>
+      <div class="vd-row">
+        <div><span class="f">Visages</span><div class="seg" role="group" aria-label="Masquage des visages"><button type="button" data-vdk="flou">🔲 Floutés</button><button type="button" data-vdk="pastille">🟠 Cachés par une pastille</button></div></div>
+        <div><span class="f">Départ</span><div class="seg" role="group" aria-label="Retardateur"><button type="button" data-vdr="0">Tout de suite</button><button type="button" data-vdr="5">Dans 5 s</button><button type="button" data-vdr="10">Dans 10 s</button></div></div>
+        <label class="sw"><input type="checkbox" id="vd-snd"><span class="sl"></span>Enregistrer le son</label>
+      </div>
+    </div>
+    <p class="small muted vd-st" id="vd-st" aria-live="polite"></p>
+  </div>
+  <div class="vd-stage" id="vd-stage">
+    <div class="vd-ph" id="vd-ph"><span class="big">🎥</span>La caméra est éteinte.</div>
+    <canvas id="vd-cv" hidden></canvas>
+    <div class="vd-ov" id="vd-ov" hidden></div>
+    <div class="vd-cd" id="vd-cd" hidden></div>
+    <div class="vd-prog" id="vd-prog" hidden><i></i></div>
+    <button class="vd-x" type="button" id="vd-x" aria-label="Quitter le plein écran">✕</button>
+  </div>
+  <div class="vd-btns">
+    <button class="btn main big" type="button" id="vd-go">▶️ Démarrer</button>
+    <button class="btn" type="button" id="vd-rec" hidden>⏺️ Enregistrer</button>
+    <button class="btn" type="button" id="vd-fs">⛶ Plein écran</button>
+  </div>
+  <div class="card vd-res" id="vd-res" hidden style="margin-top:14px">
+    <h3 style="font-size:1.15rem">Ta vidéo</h3>
+    <p class="small muted">Regarde-la en entier avant de la garder : si un visage n’est pas flouté à un moment, supprime-la et recommence.</p>
+    <video id="vd-out" controls playsinline></video>
+    <div class="row" style="margin-top:10px"><button class="btn main" type="button" id="vd-save">💾 Enregistrer sur l’appareil</button><button class="btn" type="button" id="vd-del">🗑️ Supprimer</button></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="font-size:1.1rem">Conseils</h3>
+    <ul class="small" style="margin:8px 0 0 18px;line-height:1.55">
+      <li>Pose l’appareil bien stable, à 3 ou 4 mètres, à hauteur de poitrine, et mets-toi dos à la lumière plutôt que face à elle.</li>
+      <li>Le miroir en différé garde seulement les dernières secondes en mémoire, puis les efface : aucune vidéo n’est créée.</li>
+      <li>Le floutage marche mieux quand on voit le corps en entier. Vérifie toujours la vidéo avant de la partager.</li>
+      <li>On ne filme et on ne partage personne sans son accord.</li>
+    </ul>
+  </div>
+  <video id="vd-src" playsinline muted autoplay hidden></video>
+</section>
 <section class="view" id="v-classe" hidden></section>
 <section class="view" id="v-fiche" hidden></section>
 <section class="view" id="v-saisie" hidden></section>
@@ -708,7 +817,7 @@ body.grand .front p.c{font-size:1.5rem}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Mode élève : bouton « Passer en mode élève » (accueil ou 💾). Les élèves gardent le tirage, les cartes, les paramètres, les procédés, le projet du groupe, « Se filmer » et la fiche du spectateur. Vous pouvez choisir un code à 4 chiffres pour en sortir (bouton 🎓). Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 3 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -720,8 +829,10 @@ body.grand .front p.c{font-size:1.5rem}
 <p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
 <h4>Ce qui est enregistré, et où</h4>
 <p>Vos classes (noms des élèves et groupes), les fiches du public, vos projets de groupe et vos tirages sont enregistrés dans le navigateur de votre appareil, et nulle part ailleurs : rien n’est envoyé. Il n’y a ni compte, ni publicité, ni mesure d’audience dans l’application. Un prénom et l’initiale du nom suffisent ; n’y écrivez pas d’autres informations personnelles sur les élèves.</p>
+<h4>Caméra et vidéos</h4>
+<p>Les images de la caméra sont traitées sur l’appareil et ne sont envoyées nulle part. Le miroir en différé garde seulement les dernières secondes en mémoire et les efface au fur et à mesure : aucune vidéo n’est créée. Pour l’enregistrement, la détection des corps et des visages (MediaPipe, Google, licence Apache 2.0) fonctionne sur l’appareil ; la vidéo floutée n’existe que dans l’appareil, et seulement si l’utilisateur choisit de l’enregistrer. Filmer et diffuser l’image d’un élève suppose les autorisations prévues par l’établissement ; le floutage peut manquer un visage, la vidéo doit donc être vérifiée avant tout partage.</p>
 <h4>Services tiers</h4>
-<p>GitHub (hébergement) et Google (polices de caractères) reçoivent l’adresse IP de l’appareil.</p>
+<p>GitHub (hébergement), Google (polices de caractères) et jsDelivr (outil de détection, seulement pour l’enregistrement flouté) reçoivent l’adresse IP de l’appareil.</p>
 <h4>Durée et effacement</h4>
 <p>Les données restent sur l’appareil tant que vous ne les supprimez pas. Le bouton « Tout effacer » (💾) les supprime. Vous pouvez aussi supprimer les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
 <h4>Vos droits</h4>
@@ -1061,8 +1172,9 @@ const poolI=()=>allI().filter(x=>!S.off[x.id]&&okN(x.n)&&catOn(x.c));
 const poolC=()=>allC().filter(x=>!S.off[x.id]);
 
 /* ========== NAVIGATION ========== */
-const VIEWS=["accueil","classe","tirage","cartes","parametres","transformer","procedes","construire","fiche","saisie","suivi","reperes"];
-function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();}
+const VIEWS=["accueil","classe","tirage","cartes","parametres","transformer","procedes","construire","video","fiche","saisie","suivi","reperes"];
+const PROFV=["classe","fiche","suivi"];
+function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(S.mEl&&PROFV.indexOf(v)>=0)v="accueil";if(v!=="video"&&typeof vdStop==="function")vdStop(true);if(v==="saisie"&&S.mEl)UI.mode="fiche";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
@@ -1295,6 +1407,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg-bg").hidde
 function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="dlg-ok">${esc(ok)}</button></div>`);$("#dlg-ok").onclick=()=>{closeDlg();fn();};}
 $("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Sauvegarde et réglages</h3>
  <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button></div>
+ <div class="sep"></div><span class="f">Mode élève</span><p class="small muted">Pour la tablette de la classe ou le téléphone des élèves : seulement les ateliers utiles, et un code pour en sortir si vous le souhaitez.</p>
+ <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div>
  <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos classes, vos fiches, vos ajouts et vos projets, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
  <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="s-exp">⬇️ Télécharger une sauvegarde</button><label class="btn sm" for="s-imp" style="cursor:pointer">⬆️ Ouvrir une sauvegarde</label><input type="file" id="s-imp" accept=".json,application/json" hidden></div>
  <div class="sep"></div><span class="f">Effacer</span><div class="row"><button class="btn sm" type="button" id="s-rst">Tout effacer</button></div>
@@ -1620,11 +1734,200 @@ function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","É
  c.gr.forEach(g=>c.se.forEach(se=>{const o=(c.sv[se.id]||{})[g.id]||{},s=stats(c.fi.filter(f=>f.se===se.id&&f.g===g.id));L.push([c.nom,g.nom,members(c,g.id).map(e=>e.n).join(", "),se.lab,dfr(se.date),o.et?ETAPES[o.et-1].nom:"",o.com||"",s.n,s.moy?nf(s.moy,2):""]);}));
  download("Danse de création "+cleanName(c.nom)+" suivi des groupes.csv","\uFEFF"+L.map(csvLine).join("\r\n"),"text/csv;charset=utf-8");}
 
-const RENDER={classe:rClasse,fiche:rFiche,saisie:rSaisie,suivi:rSuivi};
+
+/* ========== MODE ÉLÈVE ========== */
+function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);if(S.mEl)UI.mode="fiche";}
+function elLink(){return location.origin+location.pathname+"?eleve=1";}
+function elOn(){dlg(`<h3 id="dlg-t">Passer en mode élève</h3>
+ <p>Les élèves n’auront que les ateliers utiles : tirage, cartes, paramètres, procédés, projet du groupe, se filmer et la fiche du spectateur. La gestion de la classe, la commande et le suivi seront cachés.</p>
+ <label class="f" for="el-code" style="margin-top:12px">Code pour en sortir (facultatif, 4 chiffres)</label>
+ <input type="text" id="el-code" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" value="">
+ <p class="small muted" style="margin-top:6px">Sans code, n’importe qui peut quitter le mode élève avec le bouton 🎓.</p>
+ <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="el-ok">🎓 Passer en mode élève</button></div>`);
+ $("#el-ok").onclick=()=>{const v=($("#el-code").value||"").replace(/\D/g,"");if(v&&v.length!==4){toast("Le code doit avoir 4 chiffres");return;}S.mEl=true;S.elCode=v;save();closeDlg();applyEl();go("accueil");toast(v?"Mode élève : code "+v+" pour en sortir":"Mode élève activé");};}
+function elOff(){const fin=()=>{S.mEl=false;S.elCode="";save();closeDlg();applyEl();go((location.hash||"#accueil").slice(1),true);toast("Mode élève terminé");};
+ if(!S.elCode){ask("Quitter le mode élève ?","Tous les onglets de l’enseignant réapparaîtront.","Quitter",fin);return;}
+ dlg(`<h3 id="dlg-t">Quitter le mode élève</h3><p>Tape le code choisi par ton professeur.</p><input type="password" id="el-c2" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" style="margin-top:10px"><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="el-ok2">Quitter</button></div>`);
+ const t=()=>{if(($("#el-c2").value||"")===S.elCode)fin();else{$("#el-c2").value="";toast("Ce n’est pas le bon code");}};
+ $("#el-ok2").onclick=t;$("#el-c2").onkeydown=e=>{if(e.key==="Enter")t();};}
+$("#b-el").onclick=elOff;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
+ if(b.dataset.act==="elon")elOn();
+ else if(b.dataset.act==="ellink"){const u=elLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Lien copié : il ouvre l’appli en mode élève"),()=>dlg(`<h3 id="dlg-t">Lien pour les élèves</h3><p>Ce lien ouvre l’appli directement en mode élève, sans code.</p><input type="text" value="${esc(u)}" readonly style="margin-top:10px" onclick="this.select()"><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn main" type="button" data-close>Fermer</button></div>`));}
+});
+
+/* ========== SE FILMER : miroir en différé et enregistrement flouté ========== */
+const MPV="1.4.0",MPB="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@"+MPV;
+const VD={on:false,mode:"dif",stream:null,v:null,cv:null,ctx:null,frames:[],t0:0,raf:0,tmr:0,busy:0,drawing:false,shown:null,cap:null,cctx:null,wl:null,rec:null,chunks:[],blob:null,url:"",type:"",mp:null,mpP:null,regs:[],lastTs:0,fc:0,recT0:0,cdT:0,starting:false};
+function vdCfg(){if(!S.vd||typeof S.vd!=="object")S.vd={};const d={cam:"user",mir:true,dl:10,mask:"flou",ret:5,snd:true};for(const k in d)if(S.vd[k]===undefined)S.vd[k]=d[k];return S.vd;}
+function vdSt(m,err){const e=$("#vd-st");e.textContent=m||"";e.classList.toggle("err",!!err);}
+function vdUI(){const c=vdCfg();
+ $$("[data-vdm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vdm===VD.mode));
+ $$("[data-vdc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vdc===c.cam));
+ $$("[data-vdk]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vdk===c.mask));
+ $$("[data-vdr]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.vdr===c.ret));
+ $$("[data-vdd]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.vdd===c.dl));
+ $("#vd-mir").checked=c.mir;$("#vd-snd").checked=c.snd;$("#vd-dl").value=c.dl;$("#vd-dv").textContent=vdFmt(c.dl);
+ $("#vd-pd").hidden=VD.mode!=="dif";$("#vd-pr").hidden=VD.mode!=="rec";
+ const rec=VD.rec&&VD.rec.state==="recording";
+ $("#vd-go").textContent=VD.on?(VD.mode==="rec"?"⏹️ Éteindre la caméra":"⏹️ Arrêter"):(VD.mode==="rec"?"📷 Allumer la caméra":"▶️ Démarrer");
+ $("#vd-go").hidden=rec||!!VD.cdT;
+ $("#vd-rec").hidden=!(VD.mode==="rec"&&VD.on);$("#vd-rec").textContent=rec||VD.cdT?"⏹️ Arrêter l’enregistrement":"⏺️ Enregistrer";$("#vd-rec").className="btn "+(VD.on?"main big":"");
+ $("#vd-cv").classList.toggle("mir",c.mir);}
+function vdFmt(s){s=Math.round(s);return s<60?s+" s":Math.floor(s/60)+" min"+(s%60?" "+String(s%60).padStart(2,"0"):"");}
+function rVideo(){vdCfg();vdUI();}
+async function vdCam(){const c=vdCfg();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw {name:"NoMedia"};
+ const want=VD.mode==="rec"&&c.snd;
+ const opt=(cam)=>({video:{facingMode:cam?{ideal:c.cam}:undefined,width:{ideal:1280},height:{ideal:720}},audio:want});
+ let st;try{st=await navigator.mediaDevices.getUserMedia(opt(true));}catch(e){if(e&&e.name==="OverconstrainedError")st=await navigator.mediaDevices.getUserMedia(opt(false));else if(want&&e&&e.name==="NotFoundError"){st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:c.cam}}});}else throw e;}
+ VD.stream=st;const v=$("#vd-src");v.srcObject=st;v.muted=true;try{await v.play();}catch(e){}
+ for(let i=0;i<50&&!v.videoWidth;i++)await new Promise(r=>setTimeout(r,100));
+ if(!v.videoWidth)throw {name:"NoVideo"};VD.v=v;}
+function vdErr(e){const n=e&&e.name;
+ return n==="NotAllowedError"||n==="SecurityError"?"L’accès à la caméra a été refusé. Autorise la caméra pour epsmania.com dans les réglages du navigateur, puis recommence."
+  :n==="NotFoundError"?"Aucune caméra trouvée sur cet appareil."
+  :n==="NotReadableError"?"La caméra est déjà utilisée par une autre application. Ferme-la, puis recommence."
+  :n==="NoMedia"?"Ce navigateur ne donne pas accès à la caméra. Essaie avec Safari, Chrome ou Edge à jour."
+  :"La caméra n’a pas pu démarrer. Recommence, ou essaie l’autre caméra.";}
+async function vdWake(){try{if(navigator.wakeLock&&!VD.wl)VD.wl=await navigator.wakeLock.request("screen");}catch(e){}}
+function vdShowStage(on){$("#vd-ph").hidden=on;$("#vd-cv").hidden=!on;if(!on){$("#vd-ov").hidden=true;$("#vd-prog").hidden=true;$("#vd-cd").hidden=true;}}
+async function vdStart(){if(VD.on||VD.starting)return;VD.starting=true;vdSt(VD.mode==="rec"?"Préparation de la caméra et du floutage…":"Démarrage de la caméra…");
+ try{
+  if(VD.mode==="rec"){vdMP().catch(()=>{});}
+  await vdCam();
+  VD.on=true;VD.cv=$("#vd-cv");VD.ctx=VD.cv.getContext("2d");vdShowStage(true);vdWake();
+  if(VD.mode==="dif")vdDifStart();else await vdRecStart();
+ }catch(e){vdStop();vdSt(e&&e.msg?e.msg:vdErr(e),true);}
+ VD.starting=false;vdUI();}
+function vdStop(keep){
+ if(VD.rec&&VD.rec.state!=="inactive"){try{VD.rec.stop();}catch(e){}}
+ clearTimeout(VD.cdT);VD.cdT=0;cancelAnimationFrame(VD.raf);VD.raf=0;clearInterval(VD.tmr);VD.tmr=0;
+ if(VD.stream){VD.stream.getTracks().forEach(t=>t.stop());VD.stream=null;}
+ const v=$("#vd-src");if(v)v.srcObject=null;
+ VD.frames=[];VD.shown=null;VD.regs=[];VD.on=false;
+ if(VD.wl){try{VD.wl.release();}catch(e){}VD.wl=null;}
+ vdShowStage(false);vdFull(false);if(!keep)vdSt("");vdUI();}
+
+/* --- miroir en différé : images gardées en mémoire, effacées dès qu’elles sont montrées --- */
+function vdDifStart(){const v=VD.v,c=vdCfg();
+ const w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);
+ VD.cap=document.createElement("canvas");VD.cap.width=w;VD.cap.height=h;VD.cctx=VD.cap.getContext("2d");
+ VD.cv.width=w;VD.cv.height=h;VD.ctx.fillStyle="#1F2328";VD.ctx.fillRect(0,0,w,h);
+ VD.frames=[];VD.shown=null;VD.t0=performance.now();
+ const fps=10,q=.55;
+ VD.tmr=setInterval(()=>{if(!VD.on||VD.busy>3||!v.videoWidth)return;VD.cctx.drawImage(v,0,0,w,h);VD.busy++;const t=performance.now();VD.cap.toBlob(b=>{VD.busy--;if(b&&VD.on)VD.frames.push({t,b});},"image/jpeg",q);},1000/fps);
+ vdSt("Danse ! Tu te verras avec "+vdFmt(c.dl)+" de retard. Rien n’est enregistré.");
+ const loop=()=>{if(!VD.on)return;VD.raf=requestAnimationFrame(loop);
+  const now=performance.now(),dl=vdCfg().dl*1000,target=now-dl,F=VD.frames;
+  let i=-1;for(let k=0;k<F.length;k++){if(F[k].t<=target)i=k;else break;}
+  if(i>0)F.splice(0,i);
+  const ov=$("#vd-ov"),pg=$("#vd-prog");
+  if(i>=0){const f=F[0];if(f!==VD.shown&&!VD.drawing){VD.drawing=true;VD.shown=f;vdDraw(f.b).finally(()=>{VD.drawing=false;});}
+   ov.hidden=false;ov.textContent="⏱️ Différé : "+vdFmt(vdCfg().dl);pg.hidden=true;}
+  else{const first=F.length?F[0].t:now,wait=Math.max(0,first-target),tot=Math.min(dl,now-VD.t0+wait)||dl;
+   ov.hidden=false;ov.textContent="⏳ Tu te verras dans "+Math.ceil(wait/1000)+" s";pg.hidden=false;pg.firstChild.style.width=Math.max(0,Math.min(100,100-wait/tot*100))+"%";}
+ };loop();}
+async function vdDraw(b){const cv=VD.cv,ctx=VD.ctx;
+ try{if(window.createImageBitmap){const bm=await createImageBitmap(b);if(cv.width!==bm.width){cv.width=bm.width;cv.height=bm.height;}ctx.drawImage(bm,0,0);if(bm.close)bm.close();return;}}catch(e){}
+ await new Promise(r=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{ctx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);r();};im.onerror=()=>{URL.revokeObjectURL(u);r();};im.src=u;});}
+
+/* --- enregistrement : détection du corps et des visages sur l’appareil (MediaPipe), aucune image envoyée --- */
+function vdModel(n){const loc=/epsmania\.com$/.test(location.hostname);
+ return loc?new URL("modeles/"+(n==="pose"?"pose-lite.task":"visage-proche.tflite"),location.href).href
+  :(n==="pose"?"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task":"https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite");}
+function vdMP(){if(VD.mp)return Promise.resolve(VD.mp);
+ if(!VD.mpP)VD.mpP=(async()=>{const m=await import(MPB+"/vision_bundle.mjs");const fs=await m.FilesetResolver.forVisionTasks(MPB+"/wasm");
+  const mk=async dg=>{const pose=await m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:vdModel("pose"),delegate:dg},runningMode:"VIDEO",numPoses:6,minPoseDetectionConfidence:.3,minPosePresenceConfidence:.3,minTrackingConfidence:.3});
+   const face=await m.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:vdModel("face"),delegate:dg},runningMode:"VIDEO",minDetectionConfidence:.35});return {pose,face};};
+  let r;try{r=await mk("GPU");}catch(e){r=await mk("CPU");}
+  VD.mp=r;return r;})().catch(e=>{VD.mpP=null;throw e;});
+ return VD.mpP;}
+function vdRegs(W,H,ts){const out=[],mp=VD.mp,v=VD.v;
+ try{const r=mp.pose.detectForVideo(v,ts);(r.landmarks||[]).forEach(lm=>{const P=lm.slice(0,11);let cx=0,cy=0;P.forEach(p=>{cx+=p.x;cy+=p.y;});cx=cx/P.length*W;cy=cy/P.length*H;
+  let sp=0;P.forEach(p=>{sp=Math.max(sp,Math.hypot(p.x*W-cx,p.y*H-cy));});
+  const sh=lm[11]&&lm[12]?Math.hypot((lm[11].x-lm[12].x)*W,(lm[11].y-lm[12].y)*H):0;
+  const r0=Math.max(sp*1.7,sh*.42,Math.min(W,H)*.025);out.push({x:cx,y:cy-r0*.08,r:r0});});}catch(e){}
+ if(VD.fc%2===0){try{const f=mp.face.detectForVideo(v,ts),L=[];(f.detections||[]).forEach(d=>{const b=d.boundingBox;if(!b)return;L.push({x:b.originX+b.width/2,y:b.originY+b.height/2,r:Math.max(b.width,b.height)*.8});});VD.faces=L;}catch(e){}}
+ if(VD.faces)VD.faces.forEach(f=>out.push(Object.assign({},f)));
+ out.forEach(o=>o.t=ts);
+ VD.regs.forEach(o=>{if(ts-o.t<500&&!out.some(n=>Math.hypot(n.x-o.x,n.y-o.y)<Math.max(n.r,o.r)))out.push(o);});
+ VD.regs=out;return out;}
+function vdMask(ctx,W,H,regs){const k=vdCfg().mask;
+ if(!VD.pix){VD.pix=document.createElement("canvas");VD.pctx=VD.pix.getContext("2d");}
+ regs.forEach(o=>{const rx=o.r*1.12,ry=o.r*1.38;const x0=Math.max(0,Math.floor(o.x-rx)),y0=Math.max(0,Math.floor(o.y-ry)),x1=Math.min(W,Math.ceil(o.x+rx)),y1=Math.min(H,Math.ceil(o.y+ry)),bw=x1-x0,bh=y1-y0;if(bw<2||bh<2)return;
+  ctx.save();ctx.beginPath();ctx.ellipse(o.x,o.y,rx,ry,0,0,Math.PI*2);ctx.clip();
+  if(k==="pastille"){ctx.fillStyle="#F5E2D8";ctx.fillRect(x0,y0,bw,bh);ctx.restore();ctx.save();ctx.beginPath();ctx.ellipse(o.x,o.y,rx,ry,0,0,Math.PI*2);ctx.lineWidth=Math.max(2,rx*.08);ctx.strokeStyle="#D9A21B";ctx.stroke();}
+  else{const sw=5,shh=Math.max(5,Math.round(sw*bh/bw));VD.pix.width=sw;VD.pix.height=shh;VD.pctx.drawImage(ctx.canvas,x0,y0,bw,bh,0,0,sw,shh);ctx.imageSmoothingEnabled=false;ctx.drawImage(VD.pix,0,0,sw,shh,x0,y0,bw,bh);ctx.imageSmoothingEnabled=true;}
+  ctx.restore();});}
+async function vdRecStart(){const v=VD.v;
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw {msg:"Ce navigateur ne sait pas enregistrer de vidéo. Essaie avec Safari, Chrome ou Edge à jour. Le miroir en différé reste disponible."};
+ const sc=Math.min(1,1280/v.videoWidth),W=Math.round(v.videoWidth*sc),H=Math.round(v.videoHeight*sc);VD.cv.width=W;VD.cv.height=H;
+ const ctx=VD.ctx;ctx.fillStyle="#1F2328";ctx.fillRect(0,0,W,H);
+ const ov=$("#vd-ov");ov.hidden=false;ov.textContent="⏳ Préparation du floutage…";
+ vdSt("Préparation du floutage… La première fois, l’appareil télécharge l’outil de détection (environ 20 Mo).");
+ try{await vdMP();}catch(e){throw {msg:"Le floutage n’a pas pu se charger : vérifie la connexion à Internet, puis recommence. Le miroir en différé marche sans."};}
+ if(!VD.on)return;
+ vdSt("Les visages sont floutés dès maintenant. Vérifie l’image, puis appuie sur « Enregistrer ».");
+ VD.lastTs=0;VD.fc=0;VD.regs=[];VD.faces=null;
+ const loop=()=>{if(!VD.on)return;VD.raf=requestAnimationFrame(loop);if(!v.videoWidth||v.readyState<2)return;
+  let ts=performance.now();if(ts<=VD.lastTs)ts=VD.lastTs+1;VD.lastTs=ts;VD.fc++;
+  ctx.drawImage(v,0,0,W,H);const regs=vdRegs(W,H,ts);vdMask(ctx,W,H,regs);
+  const rec=VD.rec&&VD.rec.state==="recording";
+  if(rec){const s=Math.floor((Date.now()-VD.recT0)/1000);ov.className="vd-ov rec";ov.textContent="● Enregistrement "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s>=600)vdRecStop();}
+  else if(!VD.cdT){ov.className="vd-ov";ov.textContent=regs.length?"🔲 "+plur(regs.length,"visage")+" masqué"+(regs.length>1?"s":""):"🔲 Aucun visage repéré";}
+ };loop();}
+function vdMime(){const L=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];for(const t of L){try{if(MediaRecorder.isTypeSupported(t))return t;}catch(e){}}return "";}
+function vdRecGo(){const c=vdCfg();
+ if(VD.rec&&VD.rec.state==="recording"){vdRecStop();return;}
+ if(VD.cdT){clearTimeout(VD.cdT);VD.cdT=0;$("#vd-cd").hidden=true;vdUI();return;}
+ if(!VD.mp){toast("Le floutage n’est pas encore prêt");return;}
+ let n=c.ret;const cd=$("#vd-cd");
+ const tick=()=>{if(!VD.on){VD.cdT=0;return;}if(n<=0){cd.hidden=true;VD.cdT=0;vdRecBegin();vdUI();return;}cd.hidden=false;cd.textContent=n;n--;VD.cdT=setTimeout(tick,1000);};
+ if(n>0){VD.cdT=setTimeout(tick,0);vdUI();}else vdRecBegin();vdUI();}
+function vdRecBegin(){const st=VD.cv.captureStream(30);if(VD.stream)VD.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+ const mt=vdMime();VD.type=mt||"video/webm";VD.chunks=[];
+ try{VD.rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:2500000}:{});}catch(e){try{VD.rec=new MediaRecorder(st);}catch(x){vdSt("L’enregistrement n’a pas pu démarrer sur ce navigateur.",true);return;}}
+ VD.rec.ondataavailable=e=>{if(e.data&&e.data.size)VD.chunks.push(e.data);};
+ VD.rec.onstop=()=>{const b=new Blob(VD.chunks,{type:(VD.rec&&VD.rec.mimeType)||VD.type});VD.chunks=[];if(b.size)vdResult(b);};
+ VD.rec.start(1000);VD.recT0=Date.now();vdSt("Enregistrement en cours. Appuie sur « Arrêter l’enregistrement » à la fin.");vdUI();}
+function vdRecStop(){if(VD.rec&&VD.rec.state==="recording"){VD.rec.stop();}vdStop(true);vdSt("Vidéo prête : regarde-la ci-dessous avant de la garder.");}
+function vdResult(b){if(VD.url)URL.revokeObjectURL(VD.url);VD.blob=b;VD.url=URL.createObjectURL(b);const o=$("#vd-out");o.src=VD.url;$("#vd-res").hidden=false;setTimeout(()=>$("#vd-res").scrollIntoView({behavior:"smooth",block:"start"}),100);}
+function vdName(){const d=new Date(),p=n=>String(n).padStart(2,"0");const ext=/mp4/.test(VD.blob.type)?"mp4":"webm";return "Danse "+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+" h "+p(d.getMinutes())+"."+ext;}
+async function vdSave(){if(!VD.blob)return;const nm=vdName();
+ try{const f=new File([VD.blob],nm,{type:VD.blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ const a=document.createElement("a");a.href=VD.url;a.download=nm;document.body.appendChild(a);a.click();a.remove();toast("Vidéo téléchargée");}
+function vdFull(on){const st=$("#vd-stage");if(!st)return;if(on===undefined)on=!st.classList.contains("vd-full");
+ st.classList.toggle("vd-full",on);document.body.style.overflow=on?"hidden":"";
+ if(on&&st.requestFullscreen&&!document.fullscreenElement)st.requestFullscreen().catch(()=>{});
+ if(!on&&document.fullscreenElement===st)document.exitFullscreen().catch(()=>{});}
+document.addEventListener("fullscreenchange",()=>{const st=$("#vd-stage");if(st&&!document.fullscreenElement&&st.classList.contains("vd-full"))vdFull(false);});
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest("#v-video"))return;const c=vdCfg();
+ const m=t.closest("[data-vdm]");if(m){if(VD.mode!==m.dataset.vdm){vdStop();VD.mode=m.dataset.vdm;if(VD.mode==="rec")vdMP().catch(()=>{});}vdUI();return;}
+ const cm=t.closest("[data-vdc]");if(cm){c.cam=cm.dataset.vdc;c.mir=c.cam==="user";save();const was=VD.on;vdUI();if(was){vdStop(true);vdStart();}return;}
+ const dd=t.closest("[data-vdd]");if(dd){c.dl=+dd.dataset.vdd;save();vdUI();if(VD.on&&VD.mode==="dif")vdSt("Délai : "+vdFmt(c.dl)+". Rien n’est enregistré.");return;}
+ const mk=t.closest("[data-vdk]");if(mk){c.mask=mk.dataset.vdk;save();vdUI();return;}
+ const rt=t.closest("[data-vdr]");if(rt){c.ret=+rt.dataset.vdr;save();vdUI();return;}
+ if(t.closest("#vd-go")){if(VD.on)vdStop();else vdStart();return;}
+ if(t.closest("#vd-rec")){vdRecGo();return;}
+ if(t.closest("#vd-fs")||t.closest("#vd-x")){vdFull();return;}
+ if(t.closest("#vd-save")){vdSave();return;}
+ if(t.closest("#vd-del")){ask("Supprimer la vidéo ?","Elle n’a pas été gardée sur l’appareil : elle sera perdue.","Supprimer",()=>{if(VD.url)URL.revokeObjectURL(VD.url);VD.url="";VD.blob=null;$("#vd-out").removeAttribute("src");$("#vd-out").load();$("#vd-res").hidden=true;toast("Vidéo supprimée");});return;}
+});
+document.addEventListener("input",e=>{if(e.target.id==="vd-dl"){const c=vdCfg();c.dl=+e.target.value;$("#vd-dv").textContent=vdFmt(c.dl);$$("[data-vdd]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.vdd===c.dl));}});
+document.addEventListener("change",e=>{const c=vdCfg();
+ if(e.target.id==="vd-dl"){save();if(VD.on&&VD.mode==="dif")vdSt("Délai : "+vdFmt(c.dl)+". Rien n’est enregistré.");}
+ else if(e.target.id==="vd-mir"){c.mir=e.target.checked;save();vdUI();}
+ else if(e.target.id==="vd-snd"){c.snd=e.target.checked;save();if(VD.on&&VD.mode==="rec"&&!(VD.rec&&VD.rec.state==="recording")){vdStop(true);vdStart();}}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&VD.on){if(VD.rec&&VD.rec.state==="recording")vdRecStop();else vdStop();}});
+
+const RENDER={classe:rClasse,fiche:rFiche,saisie:rSaisie,suivi:rSuivi,video:rVideo};
 
 /* ========== DÉMARRAGE ========== */
 function init(){
  norm();renderClassSel();if(C())S.niv=C().niv;
+ if(/[?&]eleve=1\b/.test(location.search)&&!S.mEl){S.mEl=true;S.elCode="";save();}
+ applyEl();
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
  $("#nbg").textContent=S.nbg;$("#w-ctr").checked=S.ctr;
