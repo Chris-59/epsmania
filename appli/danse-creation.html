@@ -461,6 +461,14 @@ body.eleve .elban{display:flex}
 .vd-stage.vd-full .vd-x{display:block}
 .vd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .vd-btns .btn.main{flex:1 1 220px}
+.vd-hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.vd-hist button{display:flex;flex-direction:column;align-items:stretch;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:0;overflow:hidden;font:inherit;color:inherit;cursor:pointer}
+.vd-hist .th{position:relative;aspect-ratio:16/9;background:#1F2328;display:grid;place-items:center;color:#F3F1EC;font-size:1.6rem}
+.vd-hist .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vd-hist .th i{position:absolute;right:6px;bottom:6px;background:rgba(31,35,40,.78);color:#F3F1EC;font-style:normal;font-size:.75rem;font-weight:700;border-radius:6px;padding:2px 6px}
+.vd-hist .tx{padding:8px 10px;font-size:.86rem;line-height:1.3}
+.vd-hist .tx b{display:block;font-size:.92rem}
+.vd-play video{width:100%;max-height:62vh;border-radius:14px;background:#1F2328;margin-top:10px}
 .vd-res video{width:100%;max-height:60vh;border-radius:14px;background:#1F2328;margin-top:10px}
 .vd-st{min-height:1.3em}
 .vd-st.err{color:var(--ru);font-weight:600}
@@ -499,7 +507,7 @@ body.eleve .elban{display:flex}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 00 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 20 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -527,7 +535,7 @@ body.eleve .elban{display:flex}
     <button type="button" data-go="transformer" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✨</span><b>Transformer un geste</b><span>Du geste quotidien au geste dansé, en jouant sur les paramètres.</span></button>
     <button type="button" data-go="procedes" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">🔁</span><b>Procédés chorégraphiques</b><span>Répétition, accumulation, canon, unisson, contrepoint… avec un essai pour chacun.</span></button>
     <button type="button" data-go="construire" style="--c:#2E6B48;--ci:var(--oks)"><span class="ico">🛠️</span><b>Construire</b><span>Le projet du groupe : intention, structure, rôles et liste de la commande.</span></button>
-    <button type="button" data-go="video" style="--c:#2E6B48;--ci:var(--oks)"><span class="ico">🎥</span><b>Se filmer</b><span>Te voir danser en différé, jusqu’à 3 minutes, ou enregistrer une vidéo avec les visages floutés.</span></button>
+    <button type="button" data-go="video" style="--c:#2E6B48;--ci:var(--oks)"><span class="ico">🎥</span><b>Se filmer</b><span>Te voir danser en différé, jusqu’à 4 minutes, ou enregistrer une vidéo avec les visages floutés.</span></button>
     <button type="button" data-prof data-go="fiche" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">👁️</span><b>Fiche du public</b><span>Choisir le contenu de la fiche du spectateur et l’imprimer, par groupe ou pour toute la séance.</span></button>
     <button type="button" data-go="saisie" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✍️</span><b><span class="lp">Saisie en direct</span><span class="le">Observer un groupe</span></b><span><span class="lp">Les spectateurs remplissent leur fiche sur la tablette ; vous notez l’étape atteinte par chaque groupe.</span><span class="le">Tu regardes un groupe danser et tu remplis ta fiche de spectateur.</span></span></button>
     <button type="button" data-prof data-go="suivi" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">📈</span><b>Suivi des séances</b><span>Ce que le public a vu, groupe par groupe et séance après séance, avec export pour le tableur.</span></button>
@@ -744,9 +752,9 @@ body.eleve .elban{display:flex}
     <div id="vd-pd">
       <span class="f">Délai</span>
       <div class="vd-chips" role="group" aria-label="Délai">
-        <button type="button" data-vdd="5">5 s</button><button type="button" data-vdd="10">10 s</button><button type="button" data-vdd="20">20 s</button><button type="button" data-vdd="30">30 s</button><button type="button" data-vdd="60">1 min</button><button type="button" data-vdd="120">2 min</button><button type="button" data-vdd="180">3 min</button>
+        <button type="button" data-vdd="5">5 s</button><button type="button" data-vdd="10">10 s</button><button type="button" data-vdd="20">20 s</button><button type="button" data-vdd="30">30 s</button><button type="button" data-vdd="60">1 min</button><button type="button" data-vdd="120">2 min</button><button type="button" data-vdd="180">3 min</button><button type="button" data-vdd="240">4 min</button>
       </div>
-      <div class="vd-dl"><input type="range" id="vd-dl" min="2" max="180" step="1" aria-label="Délai en secondes"><output id="vd-dv" for="vd-dl"></output></div>
+      <div class="vd-dl"><input type="range" id="vd-dl" min="2" max="240" step="1" aria-label="Délai en secondes"><output id="vd-dv" for="vd-dl"></output></div>
     </div>
     <div id="vd-pr" hidden>
       <div class="vd-row">
@@ -775,6 +783,12 @@ body.eleve .elban{display:flex}
     <p class="small muted">Regarde-la en entier avant de la garder : si un visage n’est pas flouté à un moment, supprime-la et recommence.</p>
     <video id="vd-out" controls playsinline></video>
     <div class="row" style="margin-top:10px"><button class="btn main" type="button" id="vd-save">💾 Enregistrer sur l’appareil</button><button class="btn" type="button" id="vd-del">🗑️ Supprimer</button></div>
+    <p class="small muted" style="margin-top:8px">Elle est aussi rangée dans « Mes vidéos », plus bas, sur cet appareil.</p>
+  </div>
+  <div class="card" id="vd-hc" style="margin-top:14px">
+    <div class="row" style="justify-content:space-between"><h3 style="font-size:1.15rem">🎞️ Mes vidéos <small class="muted" id="vd-hn"></small></h3><button class="btn sm ghost" type="button" id="vd-hclr" hidden>Tout effacer</button></div>
+    <p class="small muted" id="vd-hinfo">Chaque vidéo enregistrée est gardée ici, dans ce navigateur, sur cet appareil. Touche une vignette pour la revoir, l’enregistrer ou la supprimer.</p>
+    <div class="vd-hist" id="vd-hist"></div>
   </div>
   <div class="card" style="margin-top:14px">
     <h3 style="font-size:1.1rem">Conseils</h3>
@@ -820,7 +834,7 @@ body.eleve .elban{display:flex}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer » ; « Transformer un geste » et « Procédés » restent sur l’accueil ; les repères (AFC · AFL) sont cachés. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 3 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer » ; « Transformer un geste » et « Procédés » restent sur l’accueil ; les repères (AFC · AFL) sont cachés. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 4 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -833,7 +847,7 @@ body.eleve .elban{display:flex}
 <h4>Ce qui est enregistré, et où</h4>
 <p>Vos classes (noms des élèves et groupes), les fiches du public, vos projets de groupe et vos tirages sont enregistrés dans le navigateur de votre appareil, et nulle part ailleurs : rien n’est envoyé. Il n’y a ni compte, ni publicité, ni mesure d’audience dans l’application. Un prénom et l’initiale du nom suffisent ; n’y écrivez pas d’autres informations personnelles sur les élèves.</p>
 <h4>Caméra et vidéos</h4>
-<p>Les images de la caméra sont traitées sur l’appareil et ne sont envoyées nulle part. Le miroir en différé garde seulement les dernières secondes en mémoire et les efface au fur et à mesure : aucune vidéo n’est créée. Pour l’enregistrement, la détection des corps et des visages (MediaPipe, Google, licence Apache 2.0) fonctionne sur l’appareil ; la vidéo floutée n’existe que dans l’appareil, et seulement si l’utilisateur choisit de l’enregistrer. Filmer et diffuser l’image d’un élève suppose les autorisations prévues par l’établissement ; le floutage peut manquer un visage, la vidéo doit donc être vérifiée avant tout partage.</p>
+<p>Les images de la caméra sont traitées sur l’appareil et ne sont envoyées nulle part. Le miroir en différé garde seulement les dernières secondes en mémoire et les efface au fur et à mesure : aucune vidéo n’est créée. Pour l’enregistrement, la détection des corps et des visages (MediaPipe, Google, licence Apache 2.0) fonctionne sur l’appareil ; la vidéo floutée n’existe que dans l’appareil : elle est rangée dans « Mes vidéos », dans le stockage de ce navigateur, jusqu’à ce qu’on la supprime, et elle n’est copiée dans les photos ou les fichiers que si l’utilisateur le choisit. Filmer et diffuser l’image d’un élève suppose les autorisations prévues par l’établissement ; le floutage peut manquer un visage, la vidéo doit donc être vérifiée avant tout partage.</p>
 <h4>Services tiers</h4>
 <p>GitHub (hébergement), Google (polices de caractères) et jsDelivr (outil de détection, seulement pour l’enregistrement flouté) reçoivent l’adresse IP de l’appareil.</p>
 <h4>Durée et effacement</h4>
@@ -1418,7 +1432,7 @@ function renderRep(){
 
 /* ========== DIALOGUES ET RÉGLAGES ========== */
 function dlg(html){$("#dlg").innerHTML=html;$("#dlg-bg").hidden=false;const f=$("#dlg").querySelector("button,input");if(f)f.focus();}
-function closeDlg(){const wasCmd=!!$("#dlg [data-cmdp]");$("#dlg-bg").hidden=true;if(wasCmd&&typeof CMDCB==="function")CMDCB();}
+function closeDlg(){const wasCmd=!!$("#dlg [data-cmdp]");$$("#dlg video").forEach(v=>{try{v.pause();}catch(e){}});$("#dlg-bg").hidden=true;if(wasCmd&&typeof CMDCB==="function")CMDCB();}
 $("#dlg-bg").addEventListener("click",e=>{if(e.target.id==="dlg-bg"||e.target.closest("[data-close]"))closeDlg();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg-bg").hidden)closeDlg();});
 function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="dlg-ok">${esc(ok)}</button></div>`);$("#dlg-ok").onclick=()=>{closeDlg();fn();};}
@@ -1792,7 +1806,7 @@ function vdUI(){const c=vdCfg();
  $("#vd-rec").hidden=!(VD.mode==="rec"&&VD.on);$("#vd-rec").textContent=rec||VD.cdT?"⏹️ Arrêter l’enregistrement":"⏺️ Enregistrer";$("#vd-rec").className="btn "+(VD.on?"main big":"");
  $("#vd-cv").classList.toggle("mir",c.mir);}
 function vdFmt(s){s=Math.round(s);return s<60?s+" s":Math.floor(s/60)+" min"+(s%60?" "+String(s%60).padStart(2,"0"):"");}
-function rVideo(){vdCfg();vdUI();}
+function rVideo(){vdCfg();vdUI();vhRender();}
 async function vdCam(){const c=vdCfg();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw {name:"NoMedia"};
  const want=VD.mode==="rec"&&c.snd;
@@ -1908,14 +1922,41 @@ function vdRecBegin(){const st=VD.cv.captureStream(30);if(VD.stream)VD.stream.ge
  const mt=vdMime();VD.type=mt||"video/webm";VD.chunks=[];
  try{VD.rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:2500000}:{});}catch(e){try{VD.rec=new MediaRecorder(st);}catch(x){vdSt("L’enregistrement n’a pas pu démarrer sur ce navigateur.",true);return;}}
  VD.rec.ondataavailable=e=>{if(e.data&&e.data.size)VD.chunks.push(e.data);};
- VD.rec.onstop=()=>{const b=new Blob(VD.chunks,{type:(VD.rec&&VD.rec.mimeType)||VD.type});VD.chunks=[];if(b.size)vdResult(b);};
- VD.rec.start(1000);VD.recT0=Date.now();vdSt("Enregistrement en cours. Appuie sur « Arrêter l’enregistrement » à la fin.");vdUI();}
+ VD.rec.onstop=()=>{const b=new Blob(VD.chunks,{type:(VD.rec&&VD.rec.mimeType)||VD.type});VD.chunks=[];if(b.size){vdResult(b);vhAdd(b,(Date.now()-VD.recT0)/1000);}};
+ VD.rec.start(1000);VD.recT0=Date.now();VD.thumb="";setTimeout(vhThumb,700);vdSt("Enregistrement en cours. Appuie sur « Arrêter l’enregistrement » à la fin.");vdUI();}
 function vdRecStop(){if(VD.rec&&VD.rec.state==="recording"){VD.rec.stop();}vdStop(true);vdSt("Vidéo prête : regarde-la ci-dessous avant de la garder.");}
 function vdResult(b){if(VD.url)URL.revokeObjectURL(VD.url);VD.blob=b;VD.url=URL.createObjectURL(b);const o=$("#vd-out");o.src=VD.url;$("#vd-res").hidden=false;setTimeout(()=>$("#vd-res").scrollIntoView({behavior:"smooth",block:"start"}),100);}
-function vdName(){const d=new Date(),p=n=>String(n).padStart(2,"0");const ext=/mp4/.test(VD.blob.type)?"mp4":"webm";return "Danse "+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+" h "+p(d.getMinutes())+"."+ext;}
-async function vdSave(){if(!VD.blob)return;const nm=vdName();
- try{const f=new File([VD.blob],nm,{type:VD.blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});return;}}catch(e){if(e&&e.name==="AbortError")return;}
- const a=document.createElement("a");a.href=VD.url;a.download=nm;document.body.appendChild(a);a.click();a.remove();toast("Vidéo téléchargée");}
+function vdName(b,dt){const d=dt?new Date(dt):new Date(),p=n=>String(n).padStart(2,"0");const ext=/mp4/.test((b||VD.blob).type)?"mp4":"webm";return "Danse "+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+" h "+p(d.getMinutes())+"."+ext;}
+async function vdSave(){if(!VD.blob)return;return vdShare(VD.blob,VD.url,vdName(VD.blob,VD.recT0));}
+async function vdShare(b,url,nm){
+ try{const f=new File([b],nm,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+ const u=url||URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();if(!url)setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Vidéo téléchargée");}
+/* --- Mes vidéos : historique gardé dans ce navigateur (IndexedDB) --- */
+const VH={db:null,list:[],cur:""};
+function vhDb(){if(VH.db)return Promise.resolve(VH.db);return new Promise((ok,ko)=>{if(!window.indexedDB){ko(new Error("idb"));return;}const r=indexedDB.open("dcrea-videos",1);r.onupgradeneeded=()=>{r.result.createObjectStore("v",{keyPath:"id"});};r.onsuccess=()=>{VH.db=r.result;ok(VH.db);};r.onerror=()=>ko(r.error);});}
+function vhTx(mode,fn){return vhDb().then(db=>new Promise((ok,ko)=>{const t=db.transaction("v",mode),st=t.objectStore("v");let res;const q=fn(st);if(q)q.onsuccess=()=>{res=q.result;};t.oncomplete=()=>ok(res);t.onerror=()=>ko(t.error);t.onabort=()=>ko(t.error);}));}
+function vhThumb(){try{if(!VD.cv||!VD.cv.width)return;const c=document.createElement("canvas"),w=320;c.width=w;c.height=Math.round(w*VD.cv.height/VD.cv.width);c.getContext("2d").drawImage(VD.cv,0,0,c.width,c.height);VD.thumb=c.toDataURL("image/jpeg",.6);}catch(e){VD.thumb="";}}
+function vhAdd(b,dur){const it={id:"v"+Date.now(),d:VD.recT0||Date.now(),dur:Math.max(1,Math.round(dur||0)),type:b.type,size:b.size,th:VD.thumb||"",blob:b};VD.hid=it.id;
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ vhTx("readwrite",st=>st.put(it)).then(vhRender).catch(()=>{toast("La vidéo n’a pas pu être rangée dans « Mes vidéos » : pense à l’enregistrer sur l’appareil.");});}
+function vhWhen(d){const x=new Date(d);return x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" · "+x.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":"," h ");}
+function vhMo(n){return n>=1e9?(n/1e9).toFixed(1).replace(".",",")+" Go":Math.max(1,Math.round(n/1e6))+" Mo";}
+function vhRender(){const box=$("#vd-hist");if(!box)return;
+ vhTx("readonly",st=>st.getAll()).then(all=>{VH.list=(all||[]).map(x=>({id:x.id,d:x.d,dur:x.dur,size:x.size,th:x.th})).sort((a,b)=>b.d-a.d);vhPaint();}).catch(()=>{VH.list=[];vhPaint(true);});}
+function vhPaint(err){const box=$("#vd-hist");const L=VH.list;const tot=L.reduce((a,x)=>a+(x.size||0),0);
+ $("#vd-hn").textContent=L.length?"· "+plur(L.length,"vidéo","vidéos")+" · "+vhMo(tot):"";$("#vd-hclr").hidden=!L.length;
+ if(err){box.innerHTML=`<p class="small muted">Ce navigateur ne peut pas garder les vidéos : enregistre-les sur l’appareil après chaque prise.</p>`;return;}
+ box.innerHTML=L.length?L.map(x=>`<button type="button" data-vh="${esc(x.id)}" aria-label="Revoir la vidéo du ${esc(vhWhen(x.d))}"><span class="th">${x.th?`<img src="${x.th}" alt="">`:"🎬"}<i>${esc(vdFmt(x.dur))}</i></span><span class="tx"><b>${esc(vhWhen(x.d))}</b><span class="muted">${esc(vhMo(x.size||0))}</span></span></button>`).join(""):`<p class="small muted" style="grid-column:1/-1">Aucune vidéo pour l’instant. Passe en « Enregistrer flouté » pour en créer une.</p>`;}
+function vhOpen(id){vhTx("readonly",st=>st.get(id)).then(it=>{if(!it){toast("Vidéo introuvable");vhRender();return;}
+ if(VH.url)URL.revokeObjectURL(VH.url);VH.url=URL.createObjectURL(it.blob);VH.cur=id;
+ dlg(`<h3 id="dlg-t">Vidéo du ${esc(vhWhen(it.d))}</h3><p class="small muted">${esc(vdFmt(it.dur))} · ${esc(vhMo(it.size||0))}. Vérifie les visages avant de la partager.</p><div class="vd-play"><video controls playsinline src="${VH.url}"></video></div>
+ <div class="row" style="margin-top:14px;justify-content:space-between"><div class="row"><button class="btn main" type="button" id="vh-save">💾 Enregistrer sur l’appareil</button><button class="btn" type="button" id="vh-del">🗑️ Supprimer</button></div><button class="btn" type="button" data-close>Fermer</button></div>`);
+ $("#vh-save").onclick=()=>vdShare(it.blob,VH.url,vdName(it.blob,it.d));
+ $("#vh-del").onclick=()=>ask("Supprimer la vidéo ?","Elle sera effacée de « Mes vidéos » sur cet appareil.","Supprimer",()=>vhDel(id));
+ }).catch(()=>toast("Impossible d’ouvrir la vidéo"));}
+function vhDel(id,quiet){return vhTx("readwrite",st=>st.delete(id)).then(()=>{if(!quiet)toast("Vidéo supprimée");vhRender();}).catch(()=>toast("Suppression impossible"));}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vh]");if(b){vhOpen(b.dataset.vh);return;}
+ if(e.target.closest("#vd-hclr"))ask("Effacer toutes les vidéos ?","Les "+plur(VH.list.length,"vidéo","vidéos")+" de « Mes vidéos » seront effacées de cet appareil. Celles déjà enregistrées dans les photos ou les fichiers ne bougent pas.","Tout effacer",()=>{vhTx("readwrite",st=>st.clear()).then(()=>{toast("Vidéos effacées");vhRender();});});});
 function vdFull(on){const st=$("#vd-stage");if(!st)return;if(on===undefined)on=!st.classList.contains("vd-full");
  st.classList.toggle("vd-full",on);document.body.style.overflow=on?"hidden":"";
  if(on&&st.requestFullscreen&&!document.fullscreenElement)st.requestFullscreen().catch(()=>{});
@@ -1931,7 +1972,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest("#v-video")
  if(t.closest("#vd-rec")){vdRecGo();return;}
  if(t.closest("#vd-fs")||t.closest("#vd-x")){vdFull();return;}
  if(t.closest("#vd-save")){vdSave();return;}
- if(t.closest("#vd-del")){ask("Supprimer la vidéo ?","Elle n’a pas été gardée sur l’appareil : elle sera perdue.","Supprimer",()=>{if(VD.url)URL.revokeObjectURL(VD.url);VD.url="";VD.blob=null;$("#vd-out").removeAttribute("src");$("#vd-out").load();$("#vd-res").hidden=true;toast("Vidéo supprimée");});return;}
+ if(t.closest("#vd-del")){ask("Supprimer la vidéo ?","Elle sera aussi effacée de « Mes vidéos ». Si tu ne l’as pas enregistrée sur l’appareil, elle sera perdue.","Supprimer",()=>{if(VD.hid){vhDel(VD.hid,true);VD.hid="";}if(VD.url)URL.revokeObjectURL(VD.url);VD.url="";VD.blob=null;$("#vd-out").removeAttribute("src");$("#vd-out").load();$("#vd-res").hidden=true;toast("Vidéo supprimée");});return;}
 });
 document.addEventListener("input",e=>{if(e.target.id==="vd-dl"){const c=vdCfg();c.dl=+e.target.value;$("#vd-dv").textContent=vdFmt(c.dl);$$("[data-vdd]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.vdd===c.dl));}});
 document.addEventListener("change",e=>{const c=vdCfg();
