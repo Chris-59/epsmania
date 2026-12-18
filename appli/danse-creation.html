@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Danse de création · collège et lycée | EPS Mania</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('epsmania-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+<link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+<style>
+/* Danse de création : atelier de création chorégraphique pour le collège et le lycée.
+   Palette pastel : lavande, pêche, et une couleur douce par paramètre du mouvement. Mode clair et mode sombre. */
+:root{
+  --bg:#F7F5FC; --surface:#FFFFFF; --sunk:#F0EDF8; --ink:#221E3A; --muted:#625E78; --line:#E4E0F0;
+  --lav:#E7E2FA; --violet:#5A48B0; --violet-soft:#EEEAFB; --peach:#FCEADF; --peach-ink:#8A3E22;
+  --corps:#FBE3D6; --corps-i:#8E4526; --espace:#DCEAF6; --espace-i:#2C5D88; --temps:#F6EBC8; --temps-i:#7A5A0C;
+  --energie:#F6DCE5; --energie-i:#94365A; --relation:#DCEEE2; --relation-i:#2D6B4A;
+  --ok:#2D6B4A; --shadow:0 1px 2px rgba(34,30,58,.04),0 6px 22px rgba(34,30,58,.06);
+  --display:'Outfit',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif; --accent:'Fraunces',Georgia,serif;
+  --r:18px; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#17151F; --surface:#211E2C; --sunk:#2A2637; --ink:#ECE9F6; --muted:#ABA6C0; --line:#363146;
+  --lav:#2E2944; --violet:#B7A9F2; --violet-soft:#2E2944; --peach:#3A2A26; --peach-ink:#F2B597;
+  --corps:#3B2A24; --corps-i:#F0B08F; --espace:#1F2E3B; --espace-i:#9CC6EA; --temps:#36301C; --temps-i:#E8CB7C;
+  --energie:#3A2430; --energie-i:#EFA2BF; --relation:#1F3329; --relation-i:#97D3B0;
+  --ok:#97D3B0; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+a{color:var(--violet)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+
+/* EN-TÊTE */
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.hw{max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:inherit;background:none;border:0;text-align:left}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-family:var(--display);font-weight:800;font-size:1.15rem}
+.brand small{display:block;font-size:.74rem;color:var(--muted)}
+.tools{display:flex;gap:6px}
+.tool{min-width:42px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:1.05rem;display:grid;place-items:center}
+.tool:hover{background:var(--sunk)}
+nav.tabs{max-width:1240px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.92rem;color:var(--muted);min-height:40px;white-space:nowrap}
+.tab:hover{color:var(--ink);background:var(--sunk)}
+.tab[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#17151F}
+
+main{max-width:1240px;margin:0 auto;padding:18px 18px 10px}
+.majtop{font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.majtop a{color:inherit}
+section.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* BLOCS COMMUNS */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--peach-ink)}
+.h2{font-size:1.55rem;font-weight:800;margin:4px 0 6px}
+.lead{color:var(--muted);max-width:70ch}
+.acc{font-family:var(--accent);font-style:italic;font-weight:600;color:var(--violet)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.stack>*+*{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:700}
+.btn:hover{background:var(--sunk)}
+.btn.main{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.main:hover{filter:brightness(1.07)}
+:root[data-theme="dark"] .btn.main{color:#17151F}
+.btn.big{font-size:1.1rem;min-height:54px;padding:12px 26px;border-radius:16px}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.88rem;border-radius:11px}
+.btn.ghost{background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.9rem;font-weight:600;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--lav);border-color:var(--violet);color:var(--violet)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--sunk);color:var(--muted);vertical-align:middle}
+.seg{display:inline-flex;background:var(--sunk);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:7px 14px;font-weight:700;color:var(--muted);min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+label.f{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.sep{height:1px;background:var(--line);margin:16px 0}
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details.box>summary{list-style:none;padding:16px 20px;font-family:var(--display);font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;gap:10px}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary::after{content:"＋";margin-left:auto;color:var(--muted)}
+details.box[open]>summary::after{content:"－"}
+details.box>.in{padding:0 20px 20px}
+
+/* ACCUEIL */
+.hero{background:var(--peach);border-radius:24px;padding:34px 30px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:900;margin:8px 0 10px}
+.hero p{max-width:60ch;color:var(--ink);opacity:.85}
+.hero svg.deco{position:absolute;right:-30px;top:-20px;width:260px;opacity:.5;pointer-events:none}
+.hero .row{margin-top:16px}
+.atel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.atel button{text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--violet));border-radius:var(--r);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-height:150px}
+.atel button:hover{transform:translateY(-2px);transition:transform .15s}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:var(--ci,var(--lav))}
+.atel b{font-family:var(--display);font-size:1.12rem}
+.atel span{color:var(--muted);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.step{border-radius:14px;padding:12px;background:var(--sunk);text-align:center}
+.step b{display:block;font-family:var(--display)}
+.step span{font-size:.8rem;color:var(--muted)}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}.hero{padding:26px 20px}}
+
+/* TIRAGE */
+.draw-ctrl{display:grid;gap:14px;grid-template-columns:1fr auto;align-items:end}
+@media (max-width:760px){.draw-ctrl{grid-template-columns:1fr}}
+.res{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:16px}
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.gcard h3{font-size:1rem;color:var(--muted);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.slot{border-radius:16px;padding:14px 14px 12px;margin-top:10px;position:relative}
+.slot.th{background:var(--lav)}
+.slot.in{background:var(--peach)}
+.slot.ct{background:var(--sunk)}
+.slot .k{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.slot .v{font-family:var(--display);font-weight:800;font-size:1.32rem;margin:2px 40px 2px 0}
+.slot .p{font-size:.9rem;color:var(--muted)}
+.slot .lock{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.95rem}
+.slot .lock[aria-pressed="true"]{background:var(--violet);border-color:var(--violet)}
+.spin .v{opacity:.55}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.lists{grid-template-columns:1fr}}
+.it{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--violet)}
+.it .tx{flex:1;min-width:0}
+.it .tx b{font-weight:600}
+.it .tx small{display:block;color:var(--muted)}
+.it .del{border:0;background:transparent;color:var(--muted);font-size:1.1rem;min-width:34px;min-height:34px;border-radius:9px}
+.it .del:hover{background:var(--sunk);color:var(--ink)}
+.scroll{max-height:380px;overflow:auto;margin-top:8px;padding-right:4px}
+.hist li{list-style:none;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+
+/* CARTES */
+.deck-wrap{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:22px;align-items:start}
+@media (max-width:860px){.deck-wrap{grid-template-columns:1fr}}
+.scene{perspective:1200px}
+.pcard{position:relative;width:100%;aspect-ratio:5/7;max-height:560px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:var(--shadow)}
+.back{background:var(--lav);align-items:center;justify-content:center;text-align:center;gap:10px}
+.back .motif{width:62%;opacity:.8}
+.back b{font-family:var(--display);font-size:1.3rem}
+.front{transform:rotateY(180deg);background:var(--fc,var(--surface))}
+.front .k{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fi,var(--muted))}
+.front h3{font-size:1.9rem;font-weight:900;margin:10px 0 14px;color:var(--fi,var(--ink))}
+.front p.c{font-size:1.12rem;line-height:1.5}
+.front .q{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(128,128,128,.35);font-size:.92rem;color:var(--muted)}
+.front .q b{font-family:var(--accent);font-style:italic;font-weight:600;color:var(--fi,var(--violet))}
+.pile{display:grid;gap:10px;margin-top:10px}
+.mini{border-radius:14px;padding:10px 14px;background:var(--fc,var(--sunk));border:1px solid var(--line)}
+.mini small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem;color:var(--fi,var(--muted))}
+.mini b{display:block;font-family:var(--display)}
+.mini span{font-size:.88rem;color:var(--muted)}
+
+/* PARAMÈTRES */
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pbtn{border:1px solid var(--line);border-radius:16px;padding:10px 16px;background:var(--surface);font-weight:800;font-family:var(--display);min-height:48px;display:flex;align-items:center;gap:8px}
+.pbtn i{width:12px;height:12px;border-radius:50%;background:var(--pi)}
+.pbtn[aria-pressed="true"]{background:var(--pc);border-color:var(--pi);color:var(--pi)}
+.phead{background:var(--pc);border-radius:22px;padding:24px;margin-top:14px}
+.phead .eyebrow{color:var(--pi)}
+.phead h2{font-size:2rem;font-weight:900;color:var(--pi)}
+.phead .q{font-family:var(--accent);font-style:italic;font-size:1.25rem;color:var(--pi);margin:2px 0 8px}
+.comp{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.comp span{background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.88rem;border:1px solid var(--line)}
+.sit{border-left:4px solid var(--pi);padding:12px 14px;background:var(--surface);border-radius:0 14px 14px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sit b{font-family:var(--display);font-size:1.05rem}
+.sit p{margin:3px 0}
+.sit small{color:var(--muted)}
+ul.dots{padding-left:20px}
+ul.dots li{margin:4px 0}
+
+/* TRANSFORMER */
+.tf-out{display:grid;gap:10px;margin-top:14px}
+.tf{border-radius:16px;padding:14px 16px;background:var(--pc);color:var(--ink)}
+.tf small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;color:var(--pi)}
+
+/* PROCÉDÉS */
+.proc .sch{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--violet);background:var(--violet-soft);border-radius:12px;padding:8px 12px;display:inline-block;margin:6px 0 10px;letter-spacing:.04em}
+.proc h3{font-size:1.2rem}
+.proc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.93rem}
+.proc dt{font-weight:700;color:var(--muted)}
+
+/* CONSTRUIRE */
+.cl{list-style:none}
+.cl li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.cl input{width:22px;height:22px;flex:none;accent-color:var(--violet);margin-top:2px}
+.prog{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden;margin:8px 0 2px}
+.prog i{display:block;height:100%;background:var(--violet);border-radius:99px;transition:width .3s}
+.afx{background:var(--violet-soft);border-radius:16px;padding:14px 16px}
+.afx li{margin:6px 0 6px 18px}
+
+/* REGARDER */
+.gr h3{font-size:1.05rem;margin-bottom:8px}
+.gr .row .chip{font-weight:500}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plot{border-radius:16px;border:1px solid var(--line);background:var(--surface);padding:14px;text-align:center;font-weight:700;min-height:88px}
+.plot .dot{display:block;margin:6px auto 0;width:28px;height:28px;border-radius:50%;background:var(--sunk);border:2px dashed var(--line)}
+.plot[data-v="1"] .dot{background:#9CC0E4;border:0}
+.plot[data-v="2"] .dot{background:#E8A9A0;border:0}
+@media (max-width:560px){.plots{grid-template-columns:1fr}}
+
+/* DIALOGUE */
+#dlg-bg{position:fixed;inset:0;background:rgba(20,16,36,.42);display:grid;place-items:center;z-index:90;padding:16px}
+#dlg{background:var(--surface);border-radius:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#dlg h3{font-size:1.3rem;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600;z-index:99;transition:transform .25s;max-width:92vw}
+#toast.on{transform:translateX(-50%) translateY(0)}
+
+/* PRÉSENTATION EN CLASSE (plein écran) */
+:fullscreen main{max-width:none}
+body.grand .slot .v{font-size:2rem}
+body.grand .front h3{font-size:2.6rem}
+body.grand .front p.c{font-size:1.5rem}
+
+/* IMPRESSION */
+@media print{
+  header,nav.tabs,.majtop,.noprint,#toast{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.gcard{box-shadow:none;break-inside:avoid}
+  section.view{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hw">
+    <button class="brand" type="button" data-go="accueil" aria-label="Accueil Danse de création">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#E7E2FA"/><circle cx="27" cy="11.5" r="4.2" fill="#5A48B0"/><path d="M26 17c-3 3-5 7-5 11l-6 9M21 28l7 3 3 9M25 20l9-4M24 21l-9 1" stroke="#5A48B0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 40c8-3 24-3 32 0" stroke="#E8A98C" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      <span><b>Danse de création</b><small>Une proposition de Christophe Honthaas</small></span>
+    </button>
+    <div class="tools">
+      <button class="tool" type="button" id="b-set" aria-label="Réglages" title="Réglages">⚙️</button>
+      <button class="tool" type="button" id="b-theme" aria-label="Changer de thème" title="Mode clair ou sombre">🌙</button>
+      <button class="tool" type="button" id="b-fs" aria-label="Plein écran" title="Plein écran">⛶</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Ateliers">
+    <button class="tab" role="tab" data-go="accueil">Accueil</button>
+    <button class="tab" role="tab" data-go="tirage">🎲 Tirage</button>
+    <button class="tab" role="tab" data-go="cartes">🃏 Cartes</button>
+    <button class="tab" role="tab" data-go="parametres">Les 5 paramètres</button>
+    <button class="tab" role="tab" data-go="transformer">Transformer un geste</button>
+    <button class="tab" role="tab" data-go="procedes">Procédés chorégraphiques</button>
+    <button class="tab" role="tab" data-go="construire">Construire</button>
+    <button class="tab" role="tab" data-go="regarder">Regarder</button>
+    <button class="tab" role="tab" data-go="reperes">AFC · AFL et repères</button>
+  </nav>
+</header>
+
+<main>
+<p class="majtop">Mise à jour : 18 décembre 2026, 9 h 15 · Vos ajouts et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+
+<!-- ACCUEIL -->
+<section class="view" id="v-accueil">
+  <div class="hero">
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 150C60 40 140 40 180 150" stroke="#E8A98C" stroke-width="3" fill="none" stroke-dasharray="4 8"/><circle cx="150" cy="60" r="34" fill="#F6D6C4"/><circle cx="60" cy="40" r="14" fill="#E7E2FA"/></svg>
+    <div class="eyebrow">Atelier de création chorégraphique</div>
+    <h1>Invente ta <span class="acc">danse.</span></h1>
+    <p>Tire au sort un thème et un inducteur, pioche des cartes pour avancer dans ta création, joue avec les cinq paramètres du mouvement, puis compose et présente ta chorégraphie.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Niveau">
+        <button type="button" data-niv="c">Collège</button>
+        <button type="button" data-niv="l">Lycée</button>
+      </div>
+      <button class="btn main" type="button" data-go="tirage">🎲 Lancer un tirage</button>
+    </div>
+  </div>
+
+  <h2 class="h2" style="margin-top:26px">Choisis ton atelier</h2>
+  <div class="atel">
+    <button type="button" data-go="tirage" style="--c:#B9AEEA;--ci:var(--lav)"><span class="ico">🎲</span><b>Tirage au sort</b><span>Un thème, un inducteur et une contrainte pour chaque groupe. Ajoute tes propres idées.</span></button>
+    <button type="button" data-go="cartes" style="--c:#EDB89C;--ci:var(--peach)"><span class="ico">🃏</span><b>Cartes de création</b><span>Pioche une carte à chaque étape : improviser, fixer, créer une phrase, composer, présenter.</span></button>
+    <button type="button" data-go="parametres" style="--c:#E9B6C8;--ci:var(--energie)"><span class="ico">🧭</span><b>Les 5 paramètres</b><span>Corps, espace, temps, énergie, relation : définitions, exemples et situations.</span></button>
+    <button type="button" data-go="transformer" style="--c:#E6CF8E;--ci:var(--temps)"><span class="ico">✨</span><b>Transformer un geste</b><span>Du geste quotidien au geste dansé, en jouant sur les paramètres.</span></button>
+    <button type="button" data-go="procedes" style="--c:#A9C9E6;--ci:var(--espace)"><span class="ico">🔁</span><b>Procédés chorégraphiques</b><span>Répétition, accumulation, canon, unisson, contrepoint… avec un essai pour chacun.</span></button>
+    <button type="button" data-go="construire" style="--c:#A8D3B8;--ci:var(--relation)"><span class="ico">🛠️</span><b>Construire</b><span>Le projet du groupe : intention, structure, rôles et liste de la commande.</span></button>
+    <button type="button" data-go="regarder" style="--c:#C9C2E8;--ci:var(--violet-soft)"><span class="ico">👁️</span><b>Regarder</b><span>La grille du spectateur, les plots et les trois phrases pour parler d’une danse.</span></button>
+    <button type="button" data-go="reperes" style="--c:#D9D4E6;--ci:var(--sunk)"><span class="ico">📚</span><b>AFC, AFL et repères</b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <div class="eyebrow">La démarche de création</div>
+    <h2 class="h2">Cinq étapes, en spirale</h2>
+    <p class="lead small" style="margin-bottom:12px">On avance, on revient en arrière, on recommence : la création n’est pas une ligne droite. Les cartes t’aident à chaque étape.</p>
+    <div class="steps" id="acc-steps"></div>
+  </div>
+</section>
+
+<!-- TIRAGE -->
+<section class="view" id="v-tirage" hidden>
+  <div class="eyebrow">Tirage au sort</div>
+  <h2 class="h2">Un thème, un inducteur, <span class="acc">et c’est parti.</span></h2>
+  <p class="lead">Le thème, c’est ce dont parle la danse : il doit être lisible pour le public. L’inducteur, c’est le point de départ pour trouver les mouvements : il peut rester secret, le public essaiera de le deviner.</p>
+
+  <div class="card" style="margin-top:16px">
+    <div class="draw-ctrl">
+      <div class="stack">
+        <div class="row">
+          <label class="f" for="nbg" style="margin:0">Nombre de groupes</label>
+          <div class="row" role="group" aria-label="Nombre de groupes">
+            <button class="btn sm" type="button" id="nbg-m" aria-label="Un groupe de moins">−</button>
+            <b id="nbg" style="min-width:24px;text-align:center;font-size:1.2rem">1</b>
+            <button class="btn sm" type="button" id="nbg-p" aria-label="Un groupe de plus">+</button>
+          </div>
+          <span class="chip" style="cursor:default"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="w-ctr" style="accent-color:var(--violet);width:18px;height:18px"> Ajouter une contrainte</label></span>
+        </div>
+        <div>
+          <span class="f">Types d’inducteurs à tirer</span>
+          <div class="row" id="cat-f"></div>
+        </div>
+      </div>
+      <button class="btn main big" type="button" id="b-draw">🎲 Tirer au sort</button>
+    </div>
+  </div>
+
+  <div class="res" id="res"></div>
+  <div class="row noprint" id="res-act" style="margin-top:12px" hidden>
+    <button class="btn sm" type="button" id="b-redraw">Retirer ce qui n’est pas verrouillé</button>
+    <button class="btn sm" type="button" id="b-tobuild">🛠️ Créer les projets des groupes</button>
+    <button class="btn sm ghost" type="button" id="b-printdraw">🖨️ Imprimer</button>
+  </div>
+
+  <div class="stack" style="margin-top:22px">
+    <details class="box" id="mes-listes">
+      <summary>✍️ Ajouter mes thèmes et mes inducteurs</summary>
+      <div class="in">
+        <div class="lists">
+          <div>
+            <h3 style="font-size:1.05rem;margin-bottom:8px">Nouveau thème</h3>
+            <form id="f-th" class="stack">
+              <div><label class="f" for="th-t">Thème</label><input type="text" id="th-t" maxlength="90" required placeholder="Ex. : Le marché du matin"></div>
+              <div><label class="f" for="th-p">Piste pour les élèves (facultatif)</label><input type="text" id="th-p" maxlength="160" placeholder="Ex. : l’agitation, les échanges, les cris des marchands"></div>
+              <button class="btn sm main" type="submit">Ajouter le thème</button>
+            </form>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem;margin-bottom:8px">Nouvel inducteur</h3>
+            <form id="f-in" class="stack">
+              <div><label class="f" for="in-c">Type</label><select id="in-c"></select></div>
+              <div><label class="f" for="in-t">Inducteur</label><input type="text" id="in-t" maxlength="90" required placeholder="Ex. : Une bulle de savon"></div>
+              <div><label class="f" for="in-q">Consigne (facultatif)</label><input type="text" id="in-q" maxlength="160" placeholder="Ex. : Elle grossit, flotte, puis éclate."></div>
+              <button class="btn sm main" type="submit">Ajouter l’inducteur</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="box">
+      <summary>📋 Voir et trier les listes <span class="tag" id="cnt"></span></summary>
+      <div class="in">
+        <p class="small muted">Décochez ce que vous ne voulez pas tirer. Vos ajouts portent l’étiquette « Ajout » et peuvent être supprimés.</p>
+        <div class="row" style="margin-top:8px"><input type="text" id="q-list" placeholder="Rechercher dans les listes" style="max-width:320px"></div>
+        <div class="lists" style="margin-top:10px">
+          <div><h3 style="font-size:1.05rem">Thèmes</h3><div class="scroll" id="l-th"></div></div>
+          <div><h3 style="font-size:1.05rem">Inducteurs</h3><div class="scroll" id="l-in"></div></div>
+        </div>
+        <div class="sep"></div>
+        <h3 style="font-size:1.05rem">Contraintes</h3>
+        <div class="scroll" id="l-ct" style="max-height:220px"></div>
+      </div>
+    </details>
+
+    <details class="box">
+      <summary>🕘 Derniers tirages</summary>
+      <div class="in"><ul class="hist" id="hist"></ul><button class="btn sm ghost" type="button" id="b-clh" style="margin-top:8px">Effacer l’historique</button></div>
+    </details>
+  </div>
+</section>
+
+<!-- CARTES -->
+<section class="view" id="v-cartes" hidden>
+  <div class="eyebrow">Cartes de création</div>
+  <h2 class="h2">Pioche une carte, <span class="acc">avance d’un pas.</span></h2>
+  <p class="lead">Chaque carte donne une consigne pour une étape de la démarche. Les cartes « Variation » font tirer un paramètre du mouvement pour transformer ta phrase.</p>
+
+  <div class="card" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" role="group" aria-label="Paquet">
+        <button type="button" data-deck="dem" aria-pressed="true">Démarche</button>
+        <button type="button" data-deck="var" aria-pressed="false">Variation</button>
+      </div>
+      <span class="small muted" id="deck-left"></span>
+    </div>
+    <div class="row" id="step-f" style="margin-top:12px"></div>
+  </div>
+
+  <div class="deck-wrap" style="margin-top:16px">
+    <div>
+      <div class="scene"><div class="pcard" id="pcard">
+        <div class="face back">
+          <svg class="motif" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#B9AEEA" stroke-width="2" stroke-dasharray="3 7"/><circle cx="60" cy="60" r="30" fill="#F6D6C4"/><path d="M45 72c6-14 24-14 30 0" stroke="#5A48B0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="48" r="6" fill="#5A48B0"/></svg>
+          <b>Pioche une carte</b><span class="muted small">Appuie sur le bouton</span>
+        </div>
+        <div class="face front" id="cfront"></div>
+      </div></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn main big" type="button" id="b-pick">🃏 Piocher</button>
+        <button class="btn sm" type="button" id="b-shuf">Remélanger</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:1.1rem">Cartes piochées</h3>
+      <p class="small muted">Les cinq dernières, pour garder le fil de la séance.</p>
+      <div class="pile" id="pile"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARAMÈTRES -->
+<section class="view" id="v-parametres" hidden>
+  <div class="eyebrow">Les paramètres du mouvement</div>
+  <h2 class="h2">Cinq façons de <span class="acc">changer un geste.</span></h2>
+  <p class="lead">Le corps, l’espace, le temps, l’énergie et la relation : en faisant varier un seul paramètre, un même geste raconte autre chose.</p>
+  <div class="pchips" id="p-ch" style="margin-top:16px"></div>
+  <div id="p-view"></div>
+</section>
+
+<!-- TRANSFORMER -->
+<section class="view" id="v-transformer" hidden>
+  <div class="eyebrow">Du geste quotidien au geste dansé</div>
+  <h2 class="h2">Prends un geste de tous les jours, <span class="acc">fais-en une danse.</span></h2>
+  <p class="lead">Choisis un geste, puis transforme-le en jouant sur les paramètres. Les leviers : la partie du corps, l’amplitude, la vitesse et le rythme, le niveau et l’orientation, l’énergie.</p>
+  <div class="card" style="margin-top:16px">
+    <div class="grid g2">
+      <div><label class="f" for="tf-g">Geste quotidien</label><select id="tf-g"></select></div>
+      <div><label class="f" for="tf-own">Ou ton propre geste</label><input type="text" id="tf-own" maxlength="60" placeholder="Ex. : Mettre son manteau"></div>
+    </div>
+    <div style="margin-top:12px"><span class="f">Paramètres à transformer</span><div class="row" id="tf-p"></div></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn main" type="button" id="b-tf">✨ Transformer</button>
+      <button class="btn" type="button" id="b-tf-r">🎲 Geste et transformations au hasard</button>
+    </div>
+    <div class="tf-out" id="tf-out"></div>
+  </div>
+</section>
+
+<!-- PROCÉDÉS -->
+<section class="view" id="v-procedes" hidden>
+  <div class="eyebrow">Procédés chorégraphiques</div>
+  <h2 class="h2">Organiser les mouvements <span class="acc">pour composer.</span></h2>
+  <p class="lead">Un procédé, c’est une manière d’organiser une phrase dans le temps et entre les danseurs. Choisis-en au moins deux pour ta chorégraphie.</p>
+  <div class="row" style="margin-top:12px"><button class="btn" type="button" id="b-proc-r">🎲 Tirer deux procédés</button><span id="proc-r" class="small"></span></div>
+  <div class="grid g3" id="proc" style="margin-top:14px"></div>
+</section>
+
+<!-- CONSTRUIRE -->
+<section class="view" id="v-construire" hidden>
+  <div class="eyebrow">Construire la chorégraphie</div>
+  <h2 class="h2">Le projet <span class="acc">du groupe.</span></h2>
+  <div class="card noprint" style="margin-top:14px">
+    <div class="row">
+      <label class="f" for="pj-sel" style="margin:0">Projet</label>
+      <select id="pj-sel" style="max-width:320px"></select>
+      <button class="btn sm" type="button" id="pj-new">＋ Nouveau projet</button>
+      <button class="btn sm ghost" type="button" id="pj-del">Supprimer</button>
+      <button class="btn sm ghost" type="button" id="pj-print">🖨️ Imprimer la fiche</button>
+    </div>
+  </div>
+  <div id="pj"></div>
+</section>
+
+<!-- REGARDER -->
+<section class="view" id="v-regarder" hidden>
+  <div class="eyebrow">Le rôle de spectateur</div>
+  <h2 class="h2">Regarder, ressentir, <span class="acc">dire.</span></h2>
+  <p class="lead">Pendant le passage d’un groupe, coche ce que tu vois. Après, utilise les trois phrases pour en parler avec bienveillance.</p>
+  <div class="row noprint" style="margin-top:12px"><label class="f" for="rg-g" style="margin:0">Groupe regardé</label><input type="text" id="rg-g" maxlength="40" style="max-width:260px" placeholder="Ex. : Groupe 2"><button class="btn sm ghost" type="button" id="rg-reset">Nouvelle grille</button></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card gr" id="grille"></div>
+    <div class="stack">
+      <div class="card">
+        <h3 style="font-size:1.1rem">Les plots</h3>
+        <p class="small muted">Touche un plot : bleu si tu l’as vu, rouge si tu ne l’as pas vu, gris pour effacer.</p>
+        <div class="plots" id="plots" style="margin-top:10px"></div>
+      </div>
+      <div class="card stack">
+        <h3 style="font-size:1.1rem">Les trois phrases</h3>
+        <div><label class="f" for="ph0">J’ai vu…</label><textarea id="ph0" data-ph="0"></textarea></div>
+        <div><label class="f" for="ph1">J’ai ressenti…</label><textarea id="ph1" data-ph="1"></textarea></div>
+        <div><label class="f" for="ph2">Je pense que votre inducteur était…</label><textarea id="ph2" data-ph="2"></textarea></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPÈRES -->
+<section class="view" id="v-reperes" hidden>
+  <div class="eyebrow">Attendus et repères</div>
+  <h2 class="h2">AFC, AFL <span class="acc">et repères.</span></h2>
+  <div class="grid g2" style="margin-top:14px" id="rep"></div>
+</section>
+</main>
+
+<footer class="pied" id="pied">
+<style>.pied{box-sizing:border-box;width:min(1240px,100% - 20px);margin:26px auto 18px;font-size:14px;line-height:1.5}.pied-o{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pied-o button{font:inherit;font-weight:700;line-height:1.3;min-height:48px;margin:0;padding:8px 12px;border:1.5px solid rgba(128,128,128,.32);border-radius:12px;background:transparent;color:inherit;cursor:pointer}.pied-o button[aria-expanded=true]{background:rgba(128,128,128,.16);border-color:rgba(128,128,128,.6)}.pied-p{margin-top:10px;border:1.5px solid rgba(128,128,128,.32);border-radius:12px;padding:16px 20px 8px}.pied-p[hidden]{display:none}.pied h4{font-size:14px;font-weight:700;margin:12px 0 2px;text-transform:none;letter-spacing:0;color:inherit}.pied h4:first-child{margin-top:0}.pied p,.pied ul{margin:0 0 8px;max-width:none}.pied ul{padding-left:20px}.pied a{color:inherit}@media (max-width:700px){.pied-o{grid-template-columns:repeat(2,1fr)}}@media print{.pied{display:none!important}}</style>
+<div class="pied-o">
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-0">Objectifs pédagogiques</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-1">Aide</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-2">Contact</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-3">Mentions légales et gestion des données</button>
+</div>
+<div class="pied-p" id="pied-0" hidden>
+<p>Engager les élèves dans un processus de création artistique : chercher, choisir, composer et présenter une chorégraphie collective porteuse de sens, devant des spectateurs.</p>
+<p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
+</div>
+<div class="pied-p" id="pied-1" hidden>
+<ul><li>Choisissez le niveau (collège ou lycée) sur l’accueil ou dans les réglages ⚙️ : les listes, les situations et la liste de la commande s’adaptent.</li><li>Tirage : réglez le nombre de groupes, tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<p>Pour garder vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » dans les réglages ⚙️.</p>
+</div>
+<div class="pied-p" id="pied-2" hidden>
+<p>Une question, une idée de thème ou d’inducteur, un problème : écrivez à EPS Mania.</p>
+<p><a href="mailto:collectifepsmania@gmail.com">collectifepsmania@gmail.com</a></p>
+</div>
+<div class="pied-p" id="pied-3" hidden>
+<h4>Éditeur et hébergement</h4>
+<p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
+<h4>Ce qui est enregistré, et où</h4>
+<p>Vos ajouts, vos projets de groupe, vos grilles et vos tirages sont enregistrés dans le navigateur de votre appareil. Il n’y a ni compte, ni publicité, ni mesure d’audience dans l’application. Évitez d’y écrire des informations personnelles sur les élèves.</p>
+<h4>Services tiers</h4>
+<p>GitHub (hébergement) et Google (polices de caractères) reçoivent l’adresse IP de l’appareil.</p>
+<h4>Durée et effacement</h4>
+<p>Les données restent sur l’appareil tant que vous ne les supprimez pas. Le bouton « Tout effacer » des réglages ⚙️ les supprime. Vous pouvez aussi supprimer les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
+<h4>Vos droits</h4>
+<p>L’éditeur ne reçoit aucune donnée saisie dans l’application. En cas de difficulté, il est possible de saisir la CNIL (cnil.fr).</p>
+</div>
+<script>document.getElementById("pied").addEventListener("click",e=>{const b=e.target.closest("button[data-pied]");if(!b)return;const ouvrir=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll("#pied button[data-pied]").forEach(x=>{const on=x===b&&ouvrir;x.setAttribute("aria-expanded",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})});</script>
+</footer>
+
+<div id="dlg-bg" hidden><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ========== DONNÉES ========== */
+/* n : "c" collège, "l" lycée, "cl" les deux */
+const THEMES=[
+ {t:"La ville qui s’éveille",p:"Du sommeil à l’agitation : ralentis, accélérations, croisements dans la foule.",n:"cl"},
+ {t:"Le musée la nuit",p:"Les statues s’animent quand les visiteurs sont partis, puis se figent au matin.",n:"cl"},
+ {t:"La tempête",p:"Le calme, la montée du vent, le chaos, puis l’accalmie.",n:"cl"},
+ {t:"La rencontre",p:"Deux mondes qui s’ignorent, s’approchent, se découvrent.",n:"cl"},
+ {t:"Les machines",p:"Engrenages, répétitions, gestes mécaniques… et la panne.",n:"cl"},
+ {t:"Le sport",p:"Les gestes sportifs ralentis, amplifiés, détournés.",n:"cl"},
+ {t:"L’individu et le groupe",p:"Suivre le groupe ou s’en détacher ? Un danseur qui résiste à l’unisson.",n:"cl"},
+ {t:"L’humain et la machine",p:"Le corps vivant et le corps automatique : qui commande qui ?",n:"cl"},
+ {t:"Le contact et le rejet",p:"S’attirer, se repousser, se toucher, s’éviter.",n:"cl"},
+ {t:"La solidarité",p:"Seul, on tombe ; à plusieurs, on se relève.",n:"cl"},
+ {t:"Le harcèlement",p:"Le groupe qui isole, puis celui qui protège. Traiter avec délicatesse, sans désigner personne.",n:"cl"},
+ {t:"L’emprise du téléphone",p:"Des corps attirés par l’écran, puis qui s’en libèrent.",n:"cl"},
+ {t:"La société de consommation",p:"Acheter, accumuler, jeter, recommencer.",n:"l"},
+ {t:"Les migrations",p:"Partir, traverser, arriver, être accueilli ou non.",n:"l"},
+ {t:"Les droits des femmes",p:"Être empêchée, résister, prendre sa place.",n:"l"},
+ {t:"L’environnement",p:"Une nature vivante, abîmée, puis qui reprend ses droits.",n:"cl"},
+ {t:"Le voyage",p:"Le départ, le chemin, les obstacles, l’arrivée.",n:"cl"},
+ {t:"Les éléments",p:"L’eau, le feu, l’air ou la terre : choisis-en un ou fais-les se rencontrer.",n:"c"},
+ {t:"La forêt",p:"Les arbres, le vent dans les branches, les animaux qui se cachent.",n:"c"},
+ {t:"La fête foraine",p:"Manèges, tours, chutes, cris et éclats de rire.",n:"c"},
+ {t:"Le temps qui passe",p:"L’enfance, la vieillesse ; le jour, la nuit ; l’horloge qui s’emballe.",n:"cl"},
+ {t:"Le rêve et le cauchemar",p:"Un rêve paisible qui bascule, puis le réveil.",n:"cl"},
+ {t:"La foule",p:"Être pris dans le mouvement de tous, puis en sortir.",n:"cl"},
+ {t:"Le miroir",p:"Soi et son reflet : l’un imite, l’autre se rebelle.",n:"c"},
+ {t:"Les ombres",p:"Une ombre qui suit, qui grandit, qui se détache.",n:"c"},
+ {t:"L’attente",p:"Attendre le bus, une réponse, quelqu’un qui ne vient pas.",n:"cl"},
+ {t:"La liberté",p:"Être enfermé, chercher une issue, s’échapper.",n:"cl"},
+ {t:"Le conflit",p:"La tension monte, l’affrontement, puis la réconciliation ou la rupture.",n:"cl"},
+ {t:"Un fait historique",p:"Un événement étudié en classe, raconté sans mots.",n:"l"},
+ {t:"La mémoire",p:"Des souvenirs qui reviennent, se brouillent, s’effacent.",n:"l"}
+];
+const CATS={oeuvre:"Œuvre d’art",choreo:"Œuvre chorégraphique",objet:"Objet ou matière",emotion:"Émotion",mots:"Mots, verbes, métaphores",perso:"Personnage ou animal",lieu:"Lieu, environnement",image:"Image, photo",son:"Monde sonore"};
+const INDS=[
+ {c:"oeuvre",t:"Tuttomondo, Keith Haring",q:"Observe la fresque, relève des mots (porter, s’entraider, se tordre), traduis-les en gestes.",n:"cl"},
+ {c:"oeuvre",t:"One Minute Sculptures, Erwin Wurm",q:"Avec une chaise ou un objet détourné, tiens une posture étonnante, puis anime-la.",n:"cl"},
+ {c:"oeuvre",t:"La Danse, Henri Matisse",q:"Reprends la ronde du tableau : les mains qui se lâchent, l’élan, le cercle qui tourne.",n:"cl"},
+ {c:"oeuvre",t:"L’Homme qui marche, Alberto Giacometti",q:"Une marche étirée, fine, obstinée : avance, ralentis, repars.",n:"cl"},
+ {c:"oeuvre",t:"Golconde, René Magritte",q:"Des personnages identiques suspendus : unisson, immobilité, pluie de corps.",n:"l"},
+ {c:"oeuvre",t:"La Grande Vague, Hokusai",q:"La vague qui monte, se suspend, retombe et emporte tout.",n:"cl"},
+ {c:"oeuvre",t:"Les mobiles d’Alexander Calder",q:"Des corps reliés qui s’équilibrent : quand l’un bouge, tous bougent.",n:"cl"},
+ {c:"oeuvre",t:"Relativité, M. C. Escher",q:"Des escaliers impossibles : monter, descendre, changer d’orientation.",n:"l"},
+ {c:"oeuvre",t:"Le Cri, Edvard Munch",q:"Une émotion qui déforme tout le corps, puis l’espace autour.",n:"cl"},
+ {c:"choreo",t:"Opus 14, Kader Attou",q:"Un grand unisson de groupe, puis des groupes qui se forment et se défont.",n:"cl"},
+ {c:"choreo",t:"Café Müller, Pina Bausch",q:"Des chaises sur le chemin, des corps qui tombent et se relèvent.",n:"l"},
+ {c:"choreo",t:"Rosas danst Rosas, Anne Teresa De Keersmaeker",q:"Des gestes simples répétés, en accumulation et en canon, sur chaises.",n:"l"},
+ {c:"choreo",t:"Accumulation, Trisha Brown",q:"Un geste, puis deux, puis trois : construis ta phrase en accumulation.",n:"cl"},
+ {c:"choreo",t:"May B, Maguy Marin",q:"Un groupe soudé qui avance en traînant les pieds, en se tenant.",n:"l"},
+ {c:"choreo",t:"Pixel, Mourad Merzouki",q:"Des corps qui jouent avec des lignes et des points lumineux imaginaires.",n:"cl"},
+ {c:"choreo",t:"Näss, Fouad Boussouf",q:"Énergie, répétition, transe collective : le groupe frappe le sol ensemble.",n:"cl"},
+ {c:"choreo",t:"My Rock, Jean-Claude Gallotta",q:"Des duos et des solos portés par des chansons rock : l’élan, la fougue.",n:"l"},
+ {c:"objet",t:"Une chaise",q:"Joue avec la chaise, fais comme si elle était autre chose, puis deviens la chaise.",n:"cl"},
+ {c:"objet",t:"Un carton",q:"Danse avec le carton, dedans, dessous, autour : il te cache, te porte, t’enferme.",n:"c"},
+ {c:"objet",t:"Une balle imaginaire",q:"Elle est fragile, puis lourde, elle se dégonfle, puis devient incontrôlable.",n:"cl"},
+ {c:"objet",t:"Un journal",q:"Il vole, se froisse, se déchire, devient une cape ou un mur.",n:"c"},
+ {c:"objet",t:"Un grand tissu",q:"Il flotte, enveloppe, relie deux danseurs, se tend et se relâche.",n:"cl"},
+ {c:"objet",t:"Un ballon de baudruche",q:"On le gonfle, il s’envole, il éclate.",n:"c"},
+ {c:"objet",t:"Une corde",q:"Elle relie, elle tire, elle sépare, elle se tend.",n:"cl"},
+ {c:"objet",t:"Un élastique géant imaginaire",q:"Tu es attaché : tu t’éloignes, il te ramène.",n:"cl"},
+ {c:"objet",t:"Un parapluie",q:"Il protège, s’envole avec le vent, se retourne.",n:"c"},
+ {c:"emotion",t:"De la joie à la peur",q:"Une émotion qui change en cours de route : montre le moment où tout bascule.",n:"cl"},
+ {c:"emotion",t:"De la colère au calme",q:"La colère qui explose, puis qui s’apaise petit à petit.",n:"cl"},
+ {c:"emotion",t:"La surprise",q:"Le corps qui sursaute, se fige, puis découvre.",n:"cl"},
+ {c:"emotion",t:"La tristesse",q:"Un corps lourd qui cherche à se relever.",n:"cl"},
+ {c:"emotion",t:"La fraternité",q:"Se tenir, se porter, avancer ensemble.",n:"cl"},
+ {c:"emotion",t:"L’ennui",q:"Le temps qui ne passe pas : des gestes lents, répétés, qui s’arrêtent.",n:"cl"},
+ {c:"mots",t:"Glisser, tomber, rebondir",q:"Enchaîne les trois verbes, puis change leur ordre.",n:"cl"},
+ {c:"mots",t:"S’étirer, tourner, s’effondrer",q:"Trois actions à relier en une phrase.",n:"cl"},
+ {c:"mots",t:"Pousser, tirer, soulever",q:"Des actions avec un partenaire, sans jamais le brusquer.",n:"cl"},
+ {c:"mots",t:"Tu es une plume portée par le vent",q:"Laisse le vent décider pour toi : léger, flottant, imprévisible.",n:"cl"},
+ {c:"mots",t:"Ton corps est un ballon de baudruche percé",q:"Il se vide petit à petit, puis se regonfle.",n:"cl"},
+ {c:"mots",t:"Tes articulations sont de la guimauve",q:"Un corps mou qui cherche à tenir debout.",n:"c"},
+ {c:"mots",t:"Le gros mot",q:"Écris un mot de quatre lettres avec quatre parties du corps différentes.",n:"c"},
+ {c:"perso",t:"Le robot",q:"Des gestes saccadés, des arrêts nets, une batterie qui faiblit.",n:"c"},
+ {c:"perso",t:"La personne âgée",q:"Un corps qui ralentit, mais un regard plein de souvenirs.",n:"cl"},
+ {c:"perso",t:"Le sumo",q:"Lourd, ancré dans le sol, puis soudain explosif.",n:"c"},
+ {c:"perso",t:"Le mannequin de vitrine",q:"Des poses figées qui changent quand personne ne regarde.",n:"cl"},
+ {c:"perso",t:"Le marionnettiste",q:"L’un tire des fils imaginaires, l’autre se laisse guider.",n:"c"},
+ {c:"perso",t:"Un animal",q:"Un félin, un oiseau, un serpent : choisis sa façon de bouger, pas son apparence.",n:"c"},
+ {c:"perso",t:"Le dompteur et ses lions",q:"Un danseur dirige le groupe à distance, par le geste et le regard.",n:"c"},
+ {c:"lieu",t:"Des faisceaux lumineux à franchir",q:"Passe entre des rayons laser imaginaires sans les toucher.",n:"cl"},
+ {c:"lieu",t:"Le quai de gare",q:"Attendre, courir, dire au revoir, se retrouver.",n:"cl"},
+ {c:"lieu",t:"La salle d’attente",q:"Des gestes de patience, d’agacement, de regard vers la porte.",n:"cl"},
+ {c:"lieu",t:"Le labyrinthe",q:"Chercher la sortie, se tromper, revenir sur ses pas.",n:"cl"},
+ {c:"lieu",t:"Sous l’eau",q:"Des gestes ralentis, flottants, une respiration retenue.",n:"cl"},
+ {c:"lieu",t:"Le désert",q:"La chaleur, le vent de sable, la marche qui épuise.",n:"cl"},
+ {c:"image",t:"Trois photos de postures",q:"Prends trois postures photographiées et trouve comment passer de l’une à l’autre.",n:"cl"},
+ {c:"image",t:"Une photo de foule",q:"Reproduis la photo, puis anime-la pendant 10 secondes.",n:"cl"},
+ {c:"image",t:"Une photo de presse",q:"Une image d’actualité étudiée en classe, transformée en tableau dansé.",n:"l"},
+ {c:"image",t:"Une affiche de film",q:"Ce qui se passe juste avant et juste après l’image.",n:"cl"},
+ {c:"son",t:"Un battement de cœur",q:"Il accélère, ralentit, s’arrête un instant.",n:"cl"},
+ {c:"son",t:"La pluie qui tombe",q:"Des gouttes isolées, puis l’averse, puis le silence.",n:"cl"},
+ {c:"son",t:"Des bruits de chantier",q:"Frapper, percer, soulever, transporter.",n:"c"},
+ {c:"son",t:"Le silence",q:"Danser sans musique, en écoutant les autres pour partir et s’arrêter ensemble.",n:"l"}
+];
+const CTRS=[
+ "Chaque danseur passe au moins une fois au sol",
+ "Au moins un porté, avec une parade",
+ "Un début et une fin immobiles",
+ "Une traversée de la scène",
+ "Un passage à l’unisson",
+ "Un passage en canon",
+ "Une phrase construite en accumulation",
+ "Un contraste de vitesse et d’énergie",
+ "Un moment où un seul danseur bouge",
+ "Toujours au moins un contact entre deux danseurs",
+ "Un passage dos au public",
+ "Commencer en cercle, finir en ligne",
+ "Un arrêt de 5 secondes, tous ensemble",
+ "Un passage sans musique"
+];
+const ETAPES=[
+ {k:"imp",nom:"Improviser",v:"Chercher",q:"Qu’est-ce que je pourrais essayer d’autre ?",fc:"var(--lav)",fi:"var(--violet)"},
+ {k:"fix",nom:"Fixer",v:"Choisir",q:"Qu’est-ce que je garde ?",fc:"var(--espace)",fi:"var(--espace-i)"},
+ {k:"phr",nom:"Créer une phrase",v:"Relier",q:"Comment je relie mes gestes ?",fc:"var(--temps)",fi:"var(--temps-i)"},
+ {k:"com",nom:"Composer",v:"Organiser",q:"Comment on s’organise à plusieurs ?",fc:"var(--relation)",fi:"var(--relation-i)"},
+ {k:"pre",nom:"Présenter",v:"Partager",q:"Qu’est-ce que le spectateur va voir et ressentir ?",fc:"var(--peach)",fi:"var(--peach-ink)"}
+];
+const CARTES={
+ imp:[
+  ["Trois réponses","Trouve trois façons différentes de traduire ton inducteur. Garde la plus étonnante."],
+  ["Une seule partie du corps","Improvise 30 secondes en ne bougeant qu’une partie du corps, puis passe la danse à une autre partie."],
+  ["Les yeux fermés","Dans un espace dégagé, improvise les yeux fermés, en silence. Rouvre les yeux et refais ce qui t’a plu."],
+  ["Le contraire","Fais l’inverse de ce que tu viens de faire : le lent devient rapide, le haut devient bas."],
+  ["La métaphore","Ton corps est un ballon qui se dégonfle. Improvise, puis invente ta propre image."],
+  ["Question, réponse","À deux : l’un propose un geste, l’autre répond, sans parler."],
+  ["Le miroir","Face à face, l’un guide, l’autre reflète. Au signal, on change de guide."],
+  ["Le sculpteur","L’un modèle le corps de l’autre en statue. La statue s’anime à partir de cette forme."]
+ ],
+ fix:[
+  ["Garde trois gestes","Parmi tout ce que tu as trouvé, garde trois gestes et donne un nom à chacun."],
+  ["Le début et la fin","Fixe ta position de départ et ta position d’arrivée : immobiles et nettes."],
+  ["À l’identique","Refais ta séquence trois fois de suite. Ce qui change encore n’est pas fixé."],
+  ["Compte-la","Mets des comptes sur ta séquence, de 1 à 8 : chaque geste tombe sur un temps."],
+  ["L’orientation","Pour chaque geste, décide vers où regarde ton corps : face, profil ou dos."],
+  ["Note-la","Dessine ou écris ta séquence en mots-clés pour la retrouver la prochaine fois."],
+  ["Le regard","Décide où va ton regard à chaque geste. Le regard fait partie de la danse."],
+  ["Apprends-la","Apprends ta séquence à un camarade. S’il hésite, c’est qu’elle doit être plus claire."]
+ ],
+ phr:[
+  ["Les transitions","Enchaîne tes gestes fixés : comment passe-t-on de l’un à l’autre sans s’arrêter ?"],
+  ["Un passage au sol","Ajoute un passage au sol à ta phrase, en restant en mouvement."],
+  ["Un trajet","Fais voyager ta phrase dans l’espace : en ligne, en courbe ou en diagonale."],
+  ["Un seul paramètre","Rejoue ta phrase en ne changeant qu’un paramètre : le temps, l’énergie ou l’espace."],
+  ["L’arrêt","Place un arrêt de trois secondes au moment le plus fort de ta phrase."],
+  ["L’accumulation","Construis ta phrase en accumulation : A, puis A B, puis A B C."],
+  ["Grand et petit","Rends un geste immense, puis un autre minuscule. Ta phrase gagne en contrastes."],
+  ["Le titre","Donne un titre à ta phrase. Est-ce qu’on le comprend en la regardant ?"]
+ ],
+ com:[
+  ["Unisson ou canon","Dansez la phrase à l’unisson, puis en canon. Lequel sert le mieux votre propos ?"],
+  ["Deux formations","Choisissez deux formations (ligne, cercle, colonne, groupe serré) et le moment où l’on passe de l’une à l’autre."],
+  ["La traversée","Ajoutez une traversée de la scène. Qui traverse, quand, et pourquoi ?"],
+  ["Le porté","Intégrez un porté, toujours avec une parade, jamais sur le dos."],
+  ["Le contrepoint","Pendant que le groupe danse la phrase, un danseur fait autre chose. Qu’est-ce que ça raconte ?"],
+  ["Dialogue","Coupez le groupe en deux : une moitié propose, l’autre répond."],
+  ["Le silence","Ajoutez un moment sans musique ou sans mouvement. Que ressent le spectateur ?"],
+  ["Le moment fort","Repérez le moment le plus fort de votre danse. Est-il préparé ? Est-il à la bonne place ?"]
+ ],
+ pre:[
+  ["L’entrée en scène","Répétez l’entrée : la danse commence avant le premier geste, dès que vous êtes vus."],
+  ["Le regard au public","Décidez à quel moment vous regardez les spectateurs. Ce regard doit être voulu."],
+  ["La concentration","Avant de danser, dix secondes immobiles, les yeux fermés. Puis entrez dans votre rôle."],
+  ["L’avis du public","Montrez votre danse à un autre groupe. Il dit : J’ai vu…, J’ai ressenti…, Je pense que votre inducteur était…"],
+  ["Une seule amélioration","Après le passage, choisissez une seule chose à améliorer, et refaites."],
+  ["Jusqu’au bout","Tenez l’immobilité finale trois secondes, jusqu’aux applaudissements."],
+  ["Le titre annoncé","Annoncez le titre de votre chorégraphie avant de danser. Le public doit pouvoir le relier à ce qu’il voit."],
+  ["Le film","Filmez votre passage et regardez-le : qu’est-ce qu’on voit vraiment depuis le public ?"]
+ ]
+};
+const PARAMS=[
+ {k:"corps",nom:"Le corps",q:"Qu’est-ce qui bouge ?",
+  def:"Le corps qui danse : les parties du corps engagées, les formes, les appuis, le regard et les actions comme sauter, tourner, chuter, se tordre.",
+  comp:["Tout le corps ou une partie","Tête, buste, bras, jambes, bassin","Articulations : poignets, coudes, genoux","Formes : arrondie, anguleuse, tordue, étirée","Appuis : pieds, mains, genoux, dos","Actions : sauter, tourner, chuter, rouler","Le regard","Coordination et dissociation","Le point de départ du geste"],
+  lev:"Change la partie du corps qui fait le geste, ou la forme du corps.",
+  sit:[
+   {t:"Le gros mot",d:"Écris un mot de quatre lettres dans l’espace avec quatre parties du corps différentes : la tête, le coude, le genou, le bassin.",n:"cl",s:"Top idées"},
+   {t:"Le marionnettiste",d:"À deux : l’un tire des fils imaginaires attachés aux articulations de l’autre, qui se laisse guider.",n:"c",s:"Top idées"},
+   {t:"Statues de glace",d:"Fige-toi dans une forme, puis fonds lentement en partant d’une seule partie du corps.",n:"c",s:"Top idées"},
+   {t:"Qui commence ?",d:"Refais un même geste en le faisant partir d’une autre partie du corps : la main, puis le coude, puis le bassin.",n:"l",s:"Composantes du corps, ressource académique"},
+   {t:"Les appuis",d:"Traverse la salle en changeant d’appuis : pieds, mains et pieds, genoux, dos, sans t’arrêter.",n:"cl",s:"EPS 93"}],
+  obs:["Tout le corps est-il engagé dans le geste ?","Les formes sont-elles nettes et tenues ?","Le regard accompagne-t-il le mouvement ?"]},
+ {k:"espace",nom:"L’espace",q:"Où ça bouge ?",
+  def:"L’espace du corps (amplitude, niveaux haut, moyen et sol) et l’espace de la scène (trajets, formations, orientations).",
+  comp:["Niveaux : haut, moyen, sol","Amplitude : petit, grand","Directions : avant, arrière, côté","Orientation : face, profil, dos","Trajets : droit, courbe, diagonale, zigzag","Formations : ligne, cercle, colonne, croix","Près ou loin du public","Près du corps ou loin du corps"],
+  lev:"Change le niveau, l’amplitude ou le trajet.",
+  sit:[
+   {t:"Les trois zones",d:"La salle est coupée en trois zones : haut, moyen, sol. À chaque zone, ton mouvement change de niveau.",n:"c",s:"Top idées"},
+   {t:"De haut en bas",d:"Passe de debout au sol en dix étapes, puis remonte en dix étapes différentes.",n:"cl",s:"Top idées"},
+   {t:"Lignes et contours",d:"Dessine un trajet sur une feuille (ligne, courbe, spirale), puis danse-le au sol.",n:"cl",s:"Top idées"},
+   {t:"Le gruyère",d:"Franchis des trous et des portes imaginaires sans les toucher : dessous, à travers, autour.",n:"c",s:"EPS 93"},
+   {t:"Changer de face",d:"Danse la même phrase face au public, de profil, puis de dos. Laquelle raconte le mieux ton propos ?",n:"l",s:"TD3 L3"}],
+  obs:["Les trois niveaux sont-ils utilisés ?","Les trajets sont-ils clairs et voulus ?","Toute la scène est-elle utilisée ?"]},
+ {k:"temps",nom:"Le temps",q:"Quand, et à quelle vitesse ?",
+  def:"La vitesse, le rythme, l’accélération, le ralenti et l’arrêt, avec la musique ou contre elle.",
+  comp:["Lent, rapide","Accéléré, ralenti","Arrêts, immobilité","Rythme régulier ou irrégulier","Avec la musique ou contre elle","Le silence","La durée d’un geste","Les comptes et les phrases musicales"],
+  lev:"Change la vitesse, ajoute un arrêt ou va contre la musique.",
+  sit:[
+   {t:"Les vitesses",d:"Au signal, marche à la vitesse annoncée : de 1 très lent à 4 très rapide, 0 pour l’arrêt net.",n:"cl",s:"TD3 L3, échauffement"},
+   {t:"Contre la musique",d:"Sur une musique lente, fais des gestes rapides ; sur une musique rapide, des gestes lents.",n:"cl",s:"Sambolera"},
+   {t:"Statues magiques",d:"Danse librement et fige-toi quand la musique s’arrête. Repars dès qu’elle revient.",n:"c",s:"Top idées"},
+   {t:"Le ralenti",d:"Rejoue une chute ou une rencontre au ralenti, comme dans un film.",n:"cl",s:"TD3 L3"},
+   {t:"Le silence",d:"Dansez sans musique, en vous écoutant pour partir et vous arrêter ensemble.",n:"l",s:"Guinot"}],
+  obs:["Y a-t-il des contrastes de vitesse ?","Les arrêts sont-ils nets ?","Le rapport à la musique est-il voulu ?"]},
+ {k:"energie",nom:"L’énergie",q:"Comment ça bouge ?",
+  def:"La qualité du mouvement : saccadé, fluide, fort, léger, explosif, relâché.",
+  comp:["Fluide ou saccadé","Fort ou doux","Lourd ou léger","Soudain ou maintenu","Direct ou sinueux","Tonique ou relâché","Explosif","Bref ou prolongé"],
+  lev:"Change la qualité : rends le geste fluide, saccadé, lourd ou explosif.",
+  sit:[
+   {t:"Le vent",d:"Le vent te caresse, te fait tourbillonner, te secoue, te pousse, puis te plaque au sol.",n:"c",s:"Top idées"},
+   {t:"L’eau",d:"Flotte, ruisselle, ondule, puis jaillis et éclabousse.",n:"c",s:"Top idées"},
+   {t:"Les métaphores",d:"Tu es une plume portée par le vent ; ton corps est un ballon percé ; tes articulations sont de la guimauve.",n:"cl",s:"Robin et al., 2021"},
+   {t:"Le combat",d:"À distance, sans contact : un coup part, l’autre le reçoit au ralenti.",n:"cl",s:"Top idées"},
+   {t:"Lourd et léger",d:"Portez à quatre un objet imaginaire très lourd, qui devient soudain léger comme une bulle.",n:"cl",s:"Corpus de situations"}],
+  obs:["Les qualités de mouvement sont-elles contrastées ?","L’énergie sert-elle le propos ?","Le geste est-il mené jusqu’au bout ?"]},
+ {k:"relation",nom:"La relation",q:"Avec qui ?",
+  def:"La relation aux autres danseurs (contact, porté, unisson, canon…) et au spectateur.",
+  comp:["Seul, en duo, en trio, en groupe","Unisson, canon, cascade","Contact, porté, appui","Face à face, côte à côte, dos à dos","Proche, loin","Rencontrer, se séparer, croiser, frôler, éviter","Un meneur et des suiveurs","Le regard vers le public"],
+  lev:"Change la relation : à l’unisson, en canon, en contact ou en opposition.",
+  sit:[
+   {t:"Le miroir",d:"Face à face, l’un guide, l’autre reflète. Au signal, on change de guide sans s’arrêter.",n:"cl",s:"Sambolera, corpus"},
+   {t:"Voyage main contre main",d:"À deux, mains en contact, traversez la salle sans jamais perdre le contact.",n:"c",s:"Top idées"},
+   {t:"Le dompteur et ses lions",d:"Un dompteur dirige le groupe à distance, par le geste et le regard.",n:"c",s:"Top idées"},
+   {t:"Le cercle",d:"En cercle, un danseur propose un geste, qui se transmet en cascade.",n:"cl",s:"Top idées"},
+   {t:"Rencontre et rejet",d:"Deux groupes s’approchent, se croisent, s’évitent, puis se rencontrent.",n:"l",s:"Ressource académique, cycle 4"}],
+  obs:["Les relations entre danseurs sont-elles lisibles ?","Les placements sont-ils maîtrisés ?","Le groupe est-il à l’écoute ?"]}
+];
+const GESTES=["Boire un verre","Se coiffer","Faire ses lacets","Écrire un message sur son téléphone","Ouvrir une porte","Saluer quelqu’un","Porter un sac lourd","Attendre le bus","Se brosser les dents","Applaudir","Bâiller et s’étirer","Lancer une balle"];
+const TRANSF={
+ corps:["Fais « {g} » avec une autre partie du corps : le coude, le genou ou la tête.","Fais « {g} » en engageant tout le corps.","Fais « {g} » en faisant partir le geste du bassin."],
+ espace:["Fais « {g} » en immense, puis en minuscule.","Fais « {g} » au sol.","Fais « {g} » en te déplaçant en diagonale.","Fais « {g} » dos au public."],
+ temps:["Fais « {g} » au ralenti.","Fais « {g} » très vite, puis arrête-toi net.","Répète « {g} » trois fois en accélérant."],
+ energie:["Fais « {g} » de façon saccadée, comme un robot.","Fais « {g} » de façon fluide, comme sous l’eau.","Fais « {g} » de façon explosive, puis relâchée."],
+ relation:["Fais « {g} » en miroir avec un partenaire.","Faites « {g} » en canon à trois.","Fais « {g} » vers un partenaire, qui te répond par un autre geste."]
+};
+const PROCS=[
+ {n:"Répétition",s:"A · A · A",d:"Refaire le même geste ou la même phrase.",e:"Insiste sur une idée, installe une ambiance.",x:"Répétez un geste trois fois en changeant sa vitesse à chaque fois."},
+ {n:"Accumulation",s:"A · AB · ABC",d:"Ajouter un nouveau geste à chaque reprise.",e:"Construit la phrase, fait monter la tension.",x:"Chacun apporte un geste : on reprend tout depuis le début à chaque ajout."},
+ {n:"Inversion",s:"ABC → CBA",d:"Danser la phrase à l’envers, de la fin vers le début.",e:"Surprend, donne une impression de retour en arrière.",x:"Rejouez votre phrase en commençant par le dernier geste."},
+ {n:"Unisson",s:"A A A A",d:"Tous font le même geste, en même temps.",e:"Force, unité, puissance du groupe.",x:"Sans compter à voix haute, partez et arrêtez-vous ensemble."},
+ {n:"Canon",s:"A · · A · · A",d:"La même phrase, avec des départs décalés.",e:"Effet de vague, d’écho.",x:"Départ décalé de deux temps entre chaque danseur."},
+ {n:"Cascade",s:"A → A → A",d:"Le geste passe d’un danseur à l’autre, comme des dominos.",e:"Un mouvement qui se propage dans le groupe.",x:"En ligne, le geste part d’un bout et arrive à l’autre."},
+ {n:"Contrepoint",s:"A / B",d:"Plusieurs phrases différentes en même temps.",e:"Plusieurs histoires à la fois, richesse du tableau.",x:"Pendant que trois danseurs font la phrase, un autre fait l’inverse."},
+ {n:"Contraste",s:"lent / rapide",d:"Opposer deux qualités d’un même paramètre.",e:"Attire l’œil, crée la surprise.",x:"La moitié du groupe au ralenti, l’autre moitié très vite."},
+ {n:"Question-réponse",s:"A ? → B !",d:"Un danseur ou un groupe propose, l’autre répond.",e:"Dialogue, relation, conflit.",x:"Deux groupes face à face se répondent geste par geste."},
+ {n:"Amplification",s:"a → A",d:"Agrandir ou réduire un geste : amplitude, vitesse, nombre de danseurs.",e:"Fait grandir une idée, ou la fait disparaître.",x:"Un geste minuscule, repris de plus en plus grand par tout le groupe."}
+];
+const GRILLE={
+ "Espace":["statique","en déplacement","traversée","diagonale","cercle","ligne","colonne","bas","moyen","haut","sauts","portés","immobilité"],
+ "Temps":["avec la musique","contre la musique","lent","rapide","accéléré","ralenti","arrêts"],
+ "Énergie":["tonique","relâchée","fluide","saccadée","soudaine","maintenue","lourde","légère"],
+ "Relations":["solo","duo","trio","unisson","canon","cascade","face à face","contact","loin","près"],
+ "Émotions":["joie","tristesse","peur","colère","surprise","amour","fraternité"]
+};
+const PLOTS=["Passage au sol","Porté","Début et fin"];
+const CHECK={
+ c:["Un thème lisible pour le public","Un début et une fin immobiles","Chaque danseur passe au moins une fois au sol","Au moins un porté, avec une parade","Au moins deux procédés chorégraphiques","Deux formations et une traversée","Des contrastes de temps et d’énergie","Chacun a un rôle dans le groupe"],
+ l:["Un titre et une intention écrite","Durée entre 1 min 30 et 2 min 30","Une motricité expressive (corps, espace, temps, énergie, relation)","Des procédés de composition variés et au service du propos","Une structure claire : début, développement, fin","Des espaces et des formations choisis","Une préparation individuelle et collective (échauffement, concentration)","Des rôles choisis et assumés au service du groupe"]
+};
+const ROLES=[["chor","Chorégraphe","propose et tranche les choix"],["gard","Gardien de la commande","vérifie la liste de la commande"],["regard","Regard extérieur","regarde depuis la place du public"],["secu","Responsable sécurité","veille aux portés et aux chutes"]];
+
+/* ========== ÉTAT ========== */
+const KEY="dcrea-v1";
+const DEF=()=>({niv:"c",ajT:[],ajI:[],off:{},cats:{},nbg:1,ctr:true,res:[],hist:[],deck:"dem",step:"all",pile:[],q:{},projets:[],cur:null,param:"corps",tfp:["corps","espace","temps"],rg:{g:"",sel:{},plots:{},ph:["","",""]}});
+let S=DEF();
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")S=Object.assign(DEF(),o);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const okN=n=>!n||n==="cl"||n.indexOf(S.niv)>=0;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200);}
+
+/* listes complètes avec identifiants */
+const allT=()=>THEMES.map((x,i)=>Object.assign({id:"t"+i},x)).concat(S.ajT.map(x=>Object.assign({aj:1,n:"cl"},x)));
+const allI=()=>INDS.map((x,i)=>Object.assign({id:"i"+i},x)).concat(S.ajI.map(x=>Object.assign({aj:1,n:"cl"},x)));
+const allC=()=>CTRS.map((t,i)=>({id:"c"+i,t}));
+const catOn=c=>S.cats[c]!==false;
+const poolT=()=>allT().filter(x=>!S.off[x.id]&&okN(x.n));
+const poolI=()=>allI().filter(x=>!S.off[x.id]&&okN(x.n)&&catOn(x.c));
+const poolC=()=>allC().filter(x=>!S.off[x.id]);
+
+/* ========== NAVIGATION ========== */
+const VIEWS=["accueil","tirage","cartes","parametres","transformer","procedes","construire","regarder","reperes"];
+function go(v,noHash){if(VIEWS.indexOf(v)<0)v="accueil";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
+
+/* ========== NIVEAU ========== */
+function setNiv(n){S.niv=n;save();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(b)setNiv(b.dataset.niv);});
+
+/* ========== ACCUEIL ========== */
+$("#acc-steps").innerHTML=ETAPES.map((s,i)=>`<div class="step" style="background:${s.fc}"><b style="color:${s.fi}">${i+1}. ${esc(s.nom)}</b><span>${esc(s.v)}</span></div>`).join("");
+
+/* ========== TIRAGE ========== */
+function renderCats(){$("#cat-f").innerHTML=Object.keys(CATS).map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="${catOn(c)}">${esc(CATS[c])}</button>`).join("");$("#in-c").innerHTML=Object.keys(CATS).map(c=>`<option value="${c}">${esc(CATS[c])}</option>`).join("");}
+$("#cat-f").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;const c=b.dataset.cat;const on=catOn(c);const nOn=Object.keys(CATS).filter(catOn).length;if(on&&nOn<=1){toast("Gardez au moins un type d’inducteur");return;}S.cats[c]=!on;save();renderCats();});
+function setNb(n){S.nbg=Math.max(1,Math.min(8,n));$("#nbg").textContent=S.nbg;save();}
+$("#nbg-m").onclick=()=>setNb(S.nbg-1);$("#nbg-p").onclick=()=>setNb(S.nbg+1);
+$("#w-ctr").onchange=e=>{S.ctr=e.target.checked;save();};
+
+function pickDistinct(pool,n,used){const free=shuffle(pool.filter(x=>used.indexOf(x.id)<0));const out=[];for(let i=0;i<n;i++)out.push(free.length?free.shift():rnd(pool));return out;}
+function draw(keepLocks){
+ const pT=poolT(),pI=poolI(),pC=poolC();
+ if(!pT.length||!pI.length){toast("Aucun thème ou inducteur disponible : vérifiez les listes et les filtres");return;}
+ const old=keepLocks?S.res:[];const n=S.nbg;const res=[];
+ const usedT=[],usedI=[],usedC=[];
+ for(let g=0;g<n;g++){const o=old[g];if(o){if(o.lt&&o.th)usedT.push(o.th.id);if(o.li&&o.ind)usedI.push(o.ind.id);if(o.lc&&o.ct)usedC.push(o.ct.id);}}
+ const nt=pickDistinct(pT,n,usedT),ni=pickDistinct(pI,n,usedI),nc=pC.length?pickDistinct(pC,n,usedC):[];
+ for(let g=0;g<n;g++){const o=old[g]||{};res.push({th:o.lt&&o.th?o.th:nt[g],ind:o.li&&o.ind?o.ind:ni[g],ct:S.ctr?(o.lc&&o.ct?o.ct:(nc[g]||null)):null,lt:!!o.lt,li:!!o.li,lc:!!o.lc});}
+ S.res=res;
+ const d=new Date();S.hist.unshift({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),r:res.map(r=>({th:r.th.t,ind:r.ind.t,ct:r.ct?r.ct.t:""}))});S.hist=S.hist.slice(0,15);
+ save();renderRes(true);renderHist();
+}
+function renderRes(anim){
+ const box=$("#res");$("#res-act").hidden=!S.res.length;
+ if(!S.res.length){box.innerHTML=`<div class="card muted" style="grid-column:1/-1;text-align:center;padding:34px">Appuie sur « Tirer au sort » pour découvrir ton thème et ton inducteur.</div>`;return;}
+ const multi=S.res.length>1;
+ box.innerHTML=S.res.map((r,g)=>`<article class="gcard">
+  ${multi?`<h3><span class="tag">Groupe ${g+1}</span></h3>`:""}
+  <div class="slot th" data-s="th" data-g="${g}"><div class="k">Thème</div><div class="v">${esc(r.th.t)}</div>${r.th.p?`<div class="p">${esc(r.th.p)}</div>`:""}<button class="lock" type="button" data-lock="lt" data-g="${g}" aria-pressed="${r.lt}" aria-label="Verrouiller le thème">${r.lt?"🔒":"🔓"}</button></div>
+  <div class="slot in" data-s="ind" data-g="${g}"><div class="k">Inducteur · ${esc(CATS[r.ind.c]||"")}</div><div class="v">${esc(r.ind.t)}</div>${r.ind.q?`<div class="p">${esc(r.ind.q)}</div>`:""}<button class="lock" type="button" data-lock="li" data-g="${g}" aria-pressed="${r.li}" aria-label="Verrouiller l’inducteur">${r.li?"🔒":"🔓"}</button></div>
+  ${r.ct?`<div class="slot ct" data-s="ct" data-g="${g}"><div class="k">Contrainte</div><div class="v" style="font-size:1.08rem">${esc(r.ct.t)}</div><button class="lock" type="button" data-lock="lc" data-g="${g}" aria-pressed="${r.lc}" aria-label="Verrouiller la contrainte">${r.lc?"🔒":"🔓"}</button></div>`:""}
+ </article>`).join("");
+ if(anim&&!RM)spin();
+}
+function spin(){
+ const pT=poolT(),pI=poolI(),pC=poolC();
+ $$("#res .slot").forEach(sl=>{const g=+sl.dataset.g,s=sl.dataset.s,r=S.res[g];if((s==="th"&&r.lt)||(s==="ind"&&r.li)||(s==="ct"&&r.lc))return;
+  const v=sl.querySelector(".v"),fin=v.textContent,src=s==="th"?pT:s==="ind"?pI:pC;let k=0;sl.classList.add("spin");
+  const h=setInterval(()=>{v.textContent=rnd(src).t;if(++k>=9+g*2){clearInterval(h);v.textContent=fin;sl.classList.remove("spin");}},70);});
+}
+$("#res").addEventListener("click",e=>{const b=e.target.closest("[data-lock]");if(!b)return;const r=S.res[+b.dataset.g];r[b.dataset.lock]=!r[b.dataset.lock];save();renderRes(false);});
+$("#b-draw").onclick=()=>draw(true);
+$("#b-redraw").onclick=()=>draw(true);
+$("#b-printdraw").onclick=()=>window.print();
+$("#b-tobuild").onclick=()=>{S.res.forEach((r,g)=>{const p=newPj();p.nom=S.res.length>1?"Groupe "+(g+1):"Mon groupe";p.theme=r.th.t;p.ind=r.ind.t;p.ctr=r.ct?r.ct.t:"";S.projets.push(p);S.cur=p.id;});save();toast(S.res.length>1?S.res.length+" projets créés":"Projet créé");go("construire");};
+function renderHist(){$("#hist").innerHTML=S.hist.length?S.hist.map(h=>`<li><b>${esc(h.d)}</b> · ${h.r.map((r,i)=>`${h.r.length>1?"G"+(i+1)+" : ":""}${esc(r.th)} / ${esc(r.ind)}${r.ct?" / "+esc(r.ct):""}`).join(" · ")}</li>`).join(""):`<li class="muted">Aucun tirage pour l’instant.</li>`;}
+$("#b-clh").onclick=()=>{S.hist=[];save();renderHist();};
+
+function itemRow(x,kind){const sub=kind==="i"?(CATS[x.c]||"")+(x.q?" · "+x.q:""):(x.p||"");const nv=x.n==="c"?"Collège":x.n==="l"?"Lycée":"";
+ return `<div class="it"><input type="checkbox" data-tog="${esc(x.id)}" ${S.off[x.id]?"":"checked"} aria-label="Tirer ${esc(x.t)}"><div class="tx"><b>${esc(x.t)}</b> ${x.aj?'<span class="tag" style="background:var(--peach);color:var(--peach-ink)">Ajout</span>':""} ${nv?`<span class="tag">${nv}</span>`:""}${sub?`<small>${esc(sub)}</small>`:""}</div>${x.aj?`<button class="del" type="button" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.t)}">✕</button>`:""}</div>`;}
+function renderLists(){
+ const q=($("#q-list").value||"").trim().toLowerCase();const f=x=>!q||(x.t+" "+(x.p||"")+" "+(x.q||"")).toLowerCase().indexOf(q)>=0;
+ const T=allT().filter(f),I=allI().filter(f),C=allC().filter(f);
+ $("#l-th").innerHTML=T.map(x=>itemRow(x,"t")).join("")||'<p class="muted small">Rien ne correspond.</p>';
+ $("#l-in").innerHTML=I.map(x=>itemRow(x,"i")).join("")||'<p class="muted small">Rien ne correspond.</p>';
+ $("#l-ct").innerHTML=C.map(x=>itemRow(x,"c")).join("");
+ $("#cnt").textContent=poolT().length+" thèmes · "+poolI().length+" inducteurs pour le "+(S.niv==="c"?"collège":"lycée");
+}
+$("#q-list").addEventListener("input",renderLists);
+document.addEventListener("change",e=>{const c=e.target.closest("[data-tog]");if(!c)return;const id=c.dataset.tog;if(c.checked)delete S.off[id];else S.off[id]=1;save();renderLists();});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del;S.ajT=S.ajT.filter(x=>x.id!==id);S.ajI=S.ajI.filter(x=>x.id!==id);delete S.off[id];save();renderLists();toast("Supprimé");});
+$("#f-th").addEventListener("submit",e=>{e.preventDefault();const t=$("#th-t").value.trim();if(!t)return;S.ajT.push({id:"u"+Date.now(),t,p:$("#th-p").value.trim()});save();e.target.reset();renderLists();toast("Thème ajouté au tirage");});
+$("#f-in").addEventListener("submit",e=>{e.preventDefault();const t=$("#in-t").value.trim();if(!t)return;const c=$("#in-c").value;S.ajI.push({id:"u"+Date.now(),c,t,q:$("#in-q").value.trim()});S.cats[c]=true;save();e.target.reset();renderLists();renderCats();toast("Inducteur ajouté au tirage");});
+
+/* ========== CARTES ========== */
+function deckIds(step){const st=step==="all"?ETAPES.map(s=>s.k):[step];const ids=[];st.forEach(k=>CARTES[k].forEach((c,i)=>ids.push(k+":"+i)));return ids;}
+function qKey(){return S.deck==="dem"?"dem-"+S.step:"var";}
+function renderDeckUI(){
+ $$("[data-deck]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.deck===S.deck));
+ const f=$("#step-f");
+ if(S.deck==="dem"){f.innerHTML=`<button type="button" class="chip" data-step="all" aria-pressed="${S.step==="all"}">Toutes les étapes</button>`+ETAPES.map((s,i)=>`<button type="button" class="chip" data-step="${s.k}" aria-pressed="${S.step===s.k}">${i+1}. ${esc(s.nom)}</button>`).join("");
+  const q=S.q[qKey()];const left=q?q.length:deckIds(S.step).length;$("#deck-left").textContent=left?left+" carte"+(left>1?"s":"")+" dans le paquet":"Paquet terminé : la prochaine pioche le remélange";}
+ else{f.innerHTML=PARAMS.map(p=>`<span class="tag" style="background:var(--${p.k});color:var(--${p.k}-i)">${esc(p.nom)}</span>`).join(" ");$("#deck-left").textContent="Paramètre et composante tirés au hasard";}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-deck]");if(b){S.deck=b.dataset.deck;save();renderDeckUI();return;}const s=e.target.closest("[data-step]");if(s){S.step=s.dataset.step;save();renderDeckUI();}});
+function cardData(){
+ if(S.deck==="var"){const p=rnd(PARAMS);const c=rnd(p.comp);return{k:"Variation · "+p.nom,h:c,c:"Rejoue ta phrase en la transformant avec ce paramètre : « "+c.toLowerCase()+" ».",q:p.q,fc:"var(--"+p.k+")",fi:"var(--"+p.k+"-i)"};}
+ const key=qKey();let q=S.q[key];if(!q||!q.length){q=shuffle(deckIds(S.step));}
+ const id=q.shift();S.q[key]=q;const [k,i]=id.split(":");const et=ETAPES.find(x=>x.k===k);const c=CARTES[k][+i];const n=ETAPES.indexOf(et)+1;
+ return{k:"Étape "+n+" · "+et.nom,h:c[0],c:c[1],q:et.q,fc:et.fc,fi:et.fi};
+}
+function showCard(d){const fr=$("#cfront");fr.style.setProperty("--fc",d.fc);fr.style.setProperty("--fi",d.fi);fr.innerHTML=`<div class="k">${esc(d.k)}</div><h3>${esc(d.h)}</h3><p class="c">${esc(d.c)}</p><div class="q"><b>${esc(d.q)}</b></div>`;}
+$("#b-pick").onclick=()=>{const pc=$("#pcard");const d=cardData();S.pile.unshift(d);S.pile=S.pile.slice(0,5);save();
+ if(pc.classList.contains("flip")&&!RM){pc.classList.remove("flip");setTimeout(()=>{showCard(d);pc.classList.add("flip");},330);}else{showCard(d);pc.classList.add("flip");}
+ renderPile();renderDeckUI();};
+$("#b-shuf").onclick=()=>{S.q={};save();$("#pcard").classList.remove("flip");renderDeckUI();toast("Paquet remélangé");};
+function renderPile(){$("#pile").innerHTML=S.pile.length?S.pile.map(d=>`<div class="mini" style="--fc:${d.fc};--fi:${d.fi}"><small>${esc(d.k)}</small><b>${esc(d.h)}</b><span>${esc(d.c)}</span></div>`).join(""):'<p class="muted small">Aucune carte piochée.</p>';}
+
+/* ========== PARAMÈTRES ========== */
+function renderParam(){
+ $("#p-ch").innerHTML=PARAMS.map(p=>`<button type="button" class="pbtn" data-par="${p.k}" aria-pressed="${S.param===p.k}" style="--pc:var(--${p.k});--pi:var(--${p.k}-i)"><i></i>${esc(p.nom)}</button>`).join("");
+ const p=PARAMS.find(x=>x.k===S.param)||PARAMS[0];const sit=p.sit.filter(x=>okN(x.n));
+ $("#p-view").innerHTML=`<div style="--pc:var(--${p.k});--pi:var(--${p.k}-i)">
+  <div class="phead"><div class="eyebrow">Paramètre ${PARAMS.indexOf(p)+1} sur 5</div><h2>${esc(p.nom)}</h2><div class="q">${esc(p.q)}</div><p>${esc(p.def)}</p><div class="comp">${p.comp.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>
+  <div class="grid g2" style="margin-top:14px">
+   <div class="stack"><h3 style="font-size:1.15rem">Situations pour le ${S.niv==="c"?"collège":"lycée"}</h3>${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${s.n==="cl"?"":`<span class="tag">${s.n==="c"?"Collège":"Lycée"}</span>`}<p>${esc(s.d)}</p><small>D’après : ${esc(s.s)}</small></div>`).join("")}</div>
+   <div class="stack">
+    <div class="card"><h3 style="font-size:1.1rem">Pour transformer</h3><p>${esc(p.lev)}</p><p class="small muted" style="margin-top:6px">Exemple avec « Boire un verre » : ${esc(TRANSF[p.k][0].replace("{g}","Boire un verre"))}</p></div>
+    <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${p.obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
+   </div>
+  </div></div>`;
+}
+$("#p-ch").addEventListener("click",e=>{const b=e.target.closest("[data-par]");if(!b)return;S.param=b.dataset.par;save();renderParam();});
+
+/* ========== TRANSFORMER ========== */
+$("#tf-g").innerHTML=GESTES.map(g=>`<option>${esc(g)}</option>`).join("");
+function renderTfp(){$("#tf-p").innerHTML=PARAMS.map(p=>`<button type="button" class="chip" data-tfp="${p.k}" aria-pressed="${S.tfp.indexOf(p.k)>=0}">${esc(p.nom)}</button>`).join("");}
+$("#tf-p").addEventListener("click",e=>{const b=e.target.closest("[data-tfp]");if(!b)return;const k=b.dataset.tfp;const i=S.tfp.indexOf(k);if(i>=0){if(S.tfp.length<=1){toast("Gardez au moins un paramètre");return;}S.tfp.splice(i,1);}else S.tfp.push(k);save();renderTfp();});
+function transform(g,keys){$("#tf-out").innerHTML=`<p><b>Geste de départ :</b> ${esc(g)}</p>`+PARAMS.filter(p=>keys.indexOf(p.k)>=0).map(p=>`<div class="tf" style="--pc:var(--${p.k});--pi:var(--${p.k}-i);background:var(--pc)"><small>${esc(p.nom)}</small><div>${esc(rnd(TRANSF[p.k]).split("{g}").join(g))}</div></div>`).join("")+`<p class="small muted">Enchaîne maintenant ces versions pour créer ta phrase dansée.</p>`;}
+$("#b-tf").onclick=()=>{const g=$("#tf-own").value.trim()||$("#tf-g").value;transform(g,S.tfp);};
+$("#b-tf-r").onclick=()=>{const g=rnd(GESTES);$("#tf-g").value=g;$("#tf-own").value="";const ks=shuffle(PARAMS.map(p=>p.k)).slice(0,3);S.tfp=ks;save();renderTfp();transform(g,ks);};
+
+/* ========== PROCÉDÉS ========== */
+$("#proc").innerHTML=PROCS.map(p=>`<div class="card proc"><h3>${esc(p.n)}</h3><div class="sch">${esc(p.s)}</div><dl><dt>Quoi</dt><dd>${esc(p.d)}</dd><dt>Effet</dt><dd>${esc(p.e)}</dd><dt>À essayer</dt><dd>${esc(p.x)}</dd></dl></div>`).join("");
+$("#b-proc-r").onclick=()=>{const t=shuffle(PROCS).slice(0,2);$("#proc-r").innerHTML="Votre combinaison : <b>"+esc(t[0].n)+"</b> et <b>"+esc(t[1].n)+"</b>";};
+
+/* ========== CONSTRUIRE ========== */
+function newPj(){return{id:"p"+Date.now()+Math.floor(Math.random()*1000),nom:"Mon groupe",danseurs:"",titre:"",theme:"",ind:"",ctr:"",intention:"",musique:"",duree:"",debut:"",dev:"",fin:"",procedes:"",roles:{},check:{}};}
+function curPj(){let p=S.projets.find(x=>x.id===S.cur);if(!p&&S.projets.length){p=S.projets[0];S.cur=p.id;}return p;}
+function fld(k,l,ph,ta){const p=curPj();return `<div><label class="f" for="pj-${k}">${l}</label>${ta?`<textarea id="pj-${k}" data-pk="${k}" placeholder="${esc(ph)}">${esc(p[k])}</textarea>`:`<input type="text" id="pj-${k}" data-pk="${k}" value="${esc(p[k])}" placeholder="${esc(ph)}">`}</div>`;}
+function renderPj(){
+ const sel=$("#pj-sel");const p=curPj();
+ sel.innerHTML=S.projets.length?S.projets.map(x=>`<option value="${esc(x.id)}"${p&&x.id===p.id?" selected":""}>${esc(x.nom||"Sans nom")}${x.titre?" · "+esc(x.titre):""}</option>`).join(""):"<option>Aucun projet</option>";
+ $("#pj-del").disabled=!p;$("#pj-print").disabled=!p;
+ if(!p){$("#pj").innerHTML=`<div class="card muted" style="margin-top:14px;text-align:center;padding:30px">Crée un projet, ou fais un tirage puis « Créer les projets des groupes ».</div>`;return;}
+ const ck=CHECK[S.niv];const done=ck.filter((c,i)=>p.check[S.niv+i]).length;const isC=S.niv==="c";
+ $("#pj").innerHTML=`<div class="grid g2" style="margin-top:14px">
+  <div class="card stack">
+   <h3 style="font-size:1.15rem">L’identité du projet</h3>
+   ${fld("nom","Nom du groupe","Ex. : Groupe 3")}
+   ${fld("danseurs","Danseurs (prénoms)","Ex. : Léa, Noé, Inès, Sam")}
+   ${fld("titre","Titre de la chorégraphie","Ex. : Après l’orage")}
+   <div class="grid g2">${fld("theme","Thème","")}${fld("ind","Inducteur","")}</div>
+   ${fld("ctr","Contrainte tirée","")}
+   ${fld("intention","Notre intention","Ce que nous voulons faire ressentir au spectateur…",1)}
+   <div class="grid g2">${fld("musique","Musique","Titre, artiste")}${fld("duree","Durée","Ex. : 1 min 45")}</div>
+  </div>
+  <div class="stack">
+   <div class="card"><h3 style="font-size:1.15rem">La commande ${isC?"(collège)":"(lycée)"}</h3>
+    <div class="prog" aria-hidden="true"><i style="width:${Math.round(done/ck.length*100)}%"></i></div><p class="small muted">${done} sur ${ck.length}</p>
+    <ul class="cl">${ck.map((c,i)=>`<li><input type="checkbox" id="ck${i}" data-ck="${S.niv+i}" ${p.check[S.niv+i]?"checked":""}><label for="ck${i}">${esc(c)}</label></li>`).join("")}</ul></div>
+   <div class="card stack"><h3 style="font-size:1.15rem">Les rôles dans le groupe</h3>
+    ${ROLES.map(r=>`<div><label class="f" for="rl-${r[0]}">${esc(r[1])} <span style="font-weight:500">· ${esc(r[2])}</span></label><input type="text" id="rl-${r[0]}" data-rl="${r[0]}" value="${esc(p.roles[r[0]]||"")}" placeholder="Prénom"></div>`).join("")}</div>
+  </div>
+ </div>
+ <div class="card stack" style="margin-top:14px">
+  <h3 style="font-size:1.15rem">La structure</h3>
+  <div class="grid g3">${fld("debut","Début","Position de départ, entrée…",1)}${fld("dev","Développement","Phrases, formations, moment fort…",1)}${fld("fin","Fin","Position finale, immobilité…",1)}</div>
+  ${fld("procedes","Procédés utilisés","Ex. : accumulation, canon")}
+ </div>
+ <div class="afx" style="margin-top:14px">${afxHtml()}</div>`;
+}
+document.addEventListener("input",e=>{const t=e.target;const p=curPj();if(!p)return;
+ if(t.dataset.pk){p[t.dataset.pk]=t.value;save();if(t.dataset.pk==="nom"||t.dataset.pk==="titre"){const o=$("#pj-sel").selectedOptions[0];if(o)o.textContent=(p.nom||"Sans nom")+(p.titre?" · "+p.titre:"");}}
+ else if(t.dataset.rl){p.roles[t.dataset.rl]=t.value;save();}});
+document.addEventListener("change",e=>{const t=e.target.closest("[data-ck]");if(!t)return;const p=curPj();p.check[t.dataset.ck]=t.checked;save();const ck=CHECK[S.niv];const done=ck.filter((c,i)=>p.check[S.niv+i]).length;$(".prog i").style.width=Math.round(done/ck.length*100)+"%";$(".prog").nextElementSibling.textContent=done+" sur "+ck.length;});
+$("#pj-sel").onchange=e=>{S.cur=e.target.value;save();renderPj();};
+$("#pj-new").onclick=()=>{const p=newPj();S.projets.push(p);S.cur=p.id;save();renderPj();$("#pj-nom").focus();};
+$("#pj-del").onclick=()=>{const p=curPj();if(!p)return;ask("Supprimer ce projet ?","Le projet « "+(p.nom||"Sans nom")+" » sera effacé de ce navigateur.","Supprimer",()=>{S.projets=S.projets.filter(x=>x.id!==p.id);S.cur=null;save();renderPj();});};
+$("#pj-print").onclick=()=>window.print();
+
+/* ========== REGARDER ========== */
+function renderRg(){
+ $("#rg-g").value=S.rg.g||"";
+ $("#grille").innerHTML=`<h3 style="font-size:1.1rem;margin-bottom:6px">La grille du spectateur</h3>`+Object.keys(GRILLE).map(k=>`<div style="margin-top:12px"><h3>${esc(k)}</h3><div class="row">${GRILLE[k].map(v=>{const id=k+"|"+v;return `<button type="button" class="chip" data-gr="${esc(id)}" aria-pressed="${!!S.rg.sel[id]}">${esc(v)}</button>`;}).join("")}</div></div>`).join("");
+ $("#plots").innerHTML=PLOTS.map((p,i)=>`<button type="button" class="plot" data-plot="${i}" data-v="${S.rg.plots[i]||0}">${esc(p)}<span class="dot"></span><span class="small muted">${["à observer","vu","pas vu"][S.rg.plots[i]||0]}</span></button>`).join("");
+ [0,1,2].forEach(i=>{$("#ph"+i).value=S.rg.ph[i]||"";});
+}
+$("#grille").addEventListener("click",e=>{const b=e.target.closest("[data-gr]");if(!b)return;const id=b.dataset.gr;if(S.rg.sel[id])delete S.rg.sel[id];else S.rg.sel[id]=1;b.setAttribute("aria-pressed",!!S.rg.sel[id]);save();});
+$("#plots").addEventListener("click",e=>{const b=e.target.closest("[data-plot]");if(!b)return;const i=b.dataset.plot;S.rg.plots[i]=((S.rg.plots[i]||0)+1)%3;save();renderRg();});
+$("#rg-g").addEventListener("input",e=>{S.rg.g=e.target.value;save();});
+$$("[data-ph]").forEach(t=>t.addEventListener("input",()=>{S.rg.ph[+t.dataset.ph]=t.value;save();}));
+$("#rg-reset").onclick=()=>{S.rg={g:"",sel:{},plots:{},ph:["","",""]};save();renderRg();toast("Nouvelle grille");};
+
+/* ========== REPÈRES ========== */
+function afxHtml(){
+ if(S.niv==="c")return `<div class="eyebrow" style="color:var(--violet)">Cycle 4 · Champ d’apprentissage 3</div><h3 style="margin:4px 0 6px">S’exprimer devant les autres par une prestation artistique et/ou acrobatique</h3><p class="small muted">Attendus de fin de cycle (AFC), programme du cycle 4 :</p><ol>
+  <li><b>AFC 1</b> · Mobiliser les capacités expressives du corps pour imaginer, composer et interpréter une séquence artistique ou acrobatique.</li>
+  <li><b>AFC 2</b> · Participer activement, au sein d’un groupe, à l’élaboration et à la formalisation d’un projet artistique.</li>
+  <li><b>AFC 3</b> · Apprécier des prestations en utilisant différents supports d’observation et d’analyse.</li></ol>`;
+ return `<div class="eyebrow" style="color:var(--violet)">Lycée général et technologique · Champ d’apprentissage 3</div><h3 style="margin:4px 0 6px">Réaliser une prestation corporelle destinée à être vue et appréciée</h3><p class="small muted">Attendus de fin de lycée (AFL) pour la danse :</p><ol>
+  <li><b>AFL 1</b> · S’engager pour composer et interpréter une chorégraphie collective, selon un projet artistique, en mobilisant une motricité expressive et des procédés de composition.</li>
+  <li><b>AFL 2</b> · Se préparer et s’engager, individuellement et collectivement, pour s’exprimer devant un public et susciter des émotions.</li>
+  <li><b>AFL 3</b> · Choisir et assumer des rôles au service de la prestation collective.</li></ol>`;
+}
+function renderRep(){
+ const other=S.niv==="c"?"l":"c";const sv=S.niv;S.niv=other;const otherHtml=afxHtml();S.niv=sv;
+ $("#rep").innerHTML=`
+ <div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Regarder » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
+ <div class="card" style="opacity:.92">${otherHtml}</div>
+ <div class="card"><h3 style="font-size:1.15rem">Ce qu’est la danse ici</h3><p style="margin-top:6px">« Une activité motrice de symbolisation, réalisée pour communiquer avec un spectateur par le biais d’une création chorégraphique » (d’après Commandé, 2009).</p>
+  <h3 style="font-size:1.05rem;margin-top:12px">Les trois rôles</h3><ul class="dots"><li><b>Danseur</b> : interprète, s’engage, se concentre.</li><li><b>Chorégraphe</b> : cherche, choisit, compose.</li><li><b>Spectateur</b> : regarde, ressent, dit ce qu’il a perçu.</li></ul></div>
+ <div class="card"><h3 style="font-size:1.15rem">Les cinq étapes, en spirale</h3><ol class="dots">${ETAPES.map(s=>`<li><b>${esc(s.nom)}</b> : ${esc(s.q)}</li>`).join("")}</ol><p class="small muted" style="margin-top:6px">Un processus qui revient sur lui-même (d’après Duboz, 2020, cité par Pujol, 2022).</p></div>
+ <div class="card"><h3 style="font-size:1.15rem">Sécurité</h3><ul class="dots"><li><b>Passive</b> : espace dégagé, tenue adaptée, pieds nus ou chaussons, sol propre.</li><li><b>Active</b> : échauffement, apprentissage des chutes et des portés.</li><li><b>Affective</b> : on ne se moque pas, on ose, on a le droit d’essayer.</li></ul><p style="margin-top:8px"><b>Les deux règles du porté :</b> toujours une parade, jamais sur le dos.</p></div>
+ <div class="card"><h3 style="font-size:1.15rem">Pour s’échauffer</h3><ul class="dots"><li><b>Les vitesses</b> : de 1 à 4, et 0 pour l’arrêt.</li><li><b>Le peintre</b> : peindre l’espace avec une partie du corps.</li><li><b>Les animaux</b> : changer de qualité de mouvement.</li><li><b>Le sculpteur</b> : modeler un partenaire.</li><li><b>Le totem</b> : une statue collective qui s’anime.</li></ul></div>
+ <div class="card"><h3 style="font-size:1.15rem">Des musiques qui marchent bien</h3><ul class="dots"><li>Art of Noise, <i>Peter Gunn</i></li><li>Khadja Nin, <i>Sambolera</i></li><li>René Aubry, <i>Steppe</i></li><li>Yann Tiersen, <i>J’y suis jamais allé</i></li><li>Philip Glass, <i>The Photographer</i></li><li>Prokofiev, <i>Danse des chevaliers</i></li></ul><p class="small muted" style="margin-top:6px">Préférer des musiques sans paroles, pour que les gestes ne miment pas les mots.</p></div>
+ <div class="card"><h3 style="font-size:1.15rem">Sources</h3><ul class="dots small"><li>TD3 Danse, UE 506.2, L3 ; corpus de situations solo, duo, groupe ; Top idées d’activités.</li><li>USEP 44, <i>La chaise</i> ; EPS 93, <i>Inducteurs et danser avec un carton</i> ; <i>Sambolera</i>.</li><li>Articles de Guinot, Braon, Robin et al., Pujol.</li><li>Ressources académiques de Nancy-Metz (lycée), Besançon (cycle 4), Strasbourg (inducteurs) et Normandie (composantes du corps).</li></ul></div>`;
+}
+
+/* ========== DIALOGUES ET RÉGLAGES ========== */
+function dlg(html){$("#dlg").innerHTML=html;$("#dlg-bg").hidden=false;const f=$("#dlg").querySelector("button,input");if(f)f.focus();}
+function closeDlg(){$("#dlg-bg").hidden=true;}
+$("#dlg-bg").addEventListener("click",e=>{if(e.target.id==="dlg-bg"||e.target.closest("[data-close]"))closeDlg();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg-bg").hidden)closeDlg();});
+function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="dlg-ok">${esc(ok)}</button></div>`);$("#dlg-ok").onclick=()=>{closeDlg();fn();};}
+$("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Réglages</h3>
+ <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button></div>
+ <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos ajouts, vos projets et vos réglages, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
+ <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="s-exp">⬇️ Télécharger une sauvegarde</button><label class="btn sm" for="s-imp" style="cursor:pointer">⬆️ Ouvrir une sauvegarde</label><input type="file" id="s-imp" accept=".json,application/json" hidden></div>
+ <div class="sep"></div><span class="f">Effacer</span><div class="row"><button class="btn sm" type="button" id="s-rst">Tout effacer</button></div>
+ <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn main" type="button" data-close>Fermer</button></div>`);
+ $("#s-exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Danse de création sauvegarde "+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+ $("#s-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object"||!Array.isArray(o.projets))throw 0;S=Object.assign(DEF(),o);save();closeDlg();init();toast("Sauvegarde ouverte");}catch(x){toast("Ce fichier n’est pas une sauvegarde de Danse de création");}};r.readAsText(f);};
+ $("#s-rst").onclick=()=>ask("Tout effacer ?","Vos ajouts, vos projets, vos grilles et l’historique seront supprimés de ce navigateur.","Tout effacer",()=>{S=DEF();save();init();toast("Tout est effacé");});
+};
+$("#b-theme").onclick=()=>{const r=document.documentElement;const t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("epsmania-theme",t);}catch(e){}$("#b-theme").textContent=t==="dark"?"☀️":"🌙";};
+$("#b-fs").onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}};
+document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("grand",!!document.fullscreenElement));
+
+/* ========== DÉMARRAGE ========== */
+function init(){
+ $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
+ $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
+ $("#nbg").textContent=S.nbg;$("#w-ctr").checked=S.ctr;
+ renderCats();renderLists();renderRes(false);renderHist();renderDeckUI();renderPile();renderParam();renderTfp();renderRg();renderRep();
+ $("#pcard").classList.remove("flip");
+ go((location.hash||"#accueil").slice(1),true);
+}
+init();
+</script>
+</body>
+</html>
