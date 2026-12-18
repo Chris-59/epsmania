@@ -9,25 +9,27 @@
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Danse de création : atelier de création chorégraphique pour le collège et le lycée.
-   Palette pastel : lavande, pêche, et une couleur douce par paramètre du mouvement. Mode clair et mode sombre. */
+   Couleurs et ergonomie des applications EPS Mania (Allure juste, Gagner ou perdre avec la manière) : fond grès, rouille, or, bleu ardoise. Mode clair et mode sombre. */
 :root{
-  --bg:#F7F5FC; --surface:#FFFFFF; --sunk:#F0EDF8; --ink:#221E3A; --muted:#625E78; --line:#E4E0F0;
-  --lav:#E7E2FA; --violet:#5A48B0; --violet-soft:#EEEAFB; --peach:#FCEADF; --peach-ink:#8A3E22;
-  --corps:#FBE3D6; --corps-i:#8E4526; --espace:#DCEAF6; --espace-i:#2C5D88; --temps:#F6EBC8; --temps-i:#7A5A0C;
-  --energie:#F6DCE5; --energie-i:#94365A; --relation:#DCEEE2; --relation-i:#2D6B4A;
-  --ok:#2D6B4A; --shadow:0 1px 2px rgba(34,30,58,.04),0 6px 22px rgba(34,30,58,.06);
-  --display:'Outfit',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif; --accent:'Fraunces',Georgia,serif;
-  --r:18px; color-scheme:light;
+  --bg:#F3F1EC; --surface:#FFFFFF; --sunk:#E9E6DF; --ink:#1C1E21; --muted:#5B6067; --line:#D8D3CA;
+  --ru:#B4532A; --ruk:#9A4421; --rus:#F5E2D8; --go:#D9A21B; --gok:#8A6500; --gos:#F7EDCF; --bl:#2F6690; --bls:#DFE8F1;
+  --lav:#F5E2D8; --violet:#B4532A; --violet-soft:#F5E2D8; --peach:#F7EDCF; --peach-ink:#9A4421;
+  --corps:#F5E2D8; --corps-i:#9A4421; --espace:#DFE8F1; --espace-i:#2F6690; --temps:#F7EDCF; --temps-i:#8A6500;
+  --energie:#EFE1E7; --energie-i:#8A3A5A; --relation:#DFECE3; --relation-i:#2E6B48;
+  --ok:#2E6B48; --oks:#DFECE3; --shadow:none;
+  --display:"Barlow Condensed",Barlow,"Arial Narrow",sans-serif; --body:Barlow,system-ui,sans-serif; --accent:var(--display);
+  --r:16px; color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#17151F; --surface:#211E2C; --sunk:#2A2637; --ink:#ECE9F6; --muted:#ABA6C0; --line:#363146;
-  --lav:#2E2944; --violet:#B7A9F2; --violet-soft:#2E2944; --peach:#3A2A26; --peach-ink:#F2B597;
-  --corps:#3B2A24; --corps-i:#F0B08F; --espace:#1F2E3B; --espace-i:#9CC6EA; --temps:#36301C; --temps-i:#E8CB7C;
-  --energie:#3A2430; --energie-i:#EFA2BF; --relation:#1F3329; --relation-i:#97D3B0;
-  --ok:#97D3B0; --shadow:none; color-scheme:dark;
+  --bg:#15171A; --surface:#1F2226; --sunk:#2A2E33; --ink:#ECEBE7; --muted:#A4A8AE; --line:#3A3F46;
+  --ru:#D0683D; --ruk:#F0A27C; --rus:#3A2519; --go:#E0AE33; --gok:#F0C55A; --gos:#3A3114; --bl:#5B8FBF; --bls:#1E2D3B;
+  --lav:#3A2519; --violet:#D0683D; --violet-soft:#3A2519; --peach:#3A3114; --peach-ink:#F0A27C;
+  --corps:#3A2519; --corps-i:#F0A27C; --espace:#1E2D3B; --espace-i:#9CC3E6; --temps:#3A3114; --temps-i:#F0C55A;
+  --energie:#352330; --energie-i:#E3A7C1; --relation:#1D3127; --relation-i:#97D3B0;
+  --ok:#97D3B0; --oks:#1D3127; --shadow:none; color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -35,26 +37,30 @@ html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ru);outline-offset:2px}
 a{color:var(--violet)}
-h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.01em}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;letter-spacing:0;font-weight:700}
 
-/* EN-TÊTE */
-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
-.hw{max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:inherit;background:none;border:0;text-align:left}
+/* EN-TÊTE (identique aux applications EPS Mania) */
+header.top{background:#1F2328;color:#F3F1EC;border-bottom:4px solid #B4532A;position:sticky;top:0;z-index:50}
+.hw{max-width:1240px;margin:0 auto;padding:10px 18px 4px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:inherit;background:none;border:0;text-align:left;padding:0}
 .brand svg{width:40px;height:40px;flex:none}
-.brand b{display:block;font-family:var(--display);font-weight:800;font-size:1.15rem}
-.brand small{display:block;font-size:.74rem;color:var(--muted)}
+.brand b{display:block;font:700 26px/1 var(--display);color:#fff;letter-spacing:.01em}
+.brand small{display:block;font-size:14px;font-weight:700;color:#D9A21B;margin-top:3px}
+.hsel{display:flex;align-items:center;gap:8px}
+.hsel label{font-size:13px;font-weight:600;color:#C9C5BD}
+.hsel select{background:#2C3137;border:1px solid #4A5058;border-radius:10px;color:#F3F1EC;min-height:44px;padding:8px 10px;width:auto;max-width:240px;font-weight:600}
 .tools{display:flex;gap:6px}
-.tool{min-width:42px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:1.05rem;display:grid;place-items:center}
-.tool:hover{background:var(--sunk)}
-nav.tabs{max-width:1240px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tool{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #4A5058;background:#2C3137;color:#F3F1EC;font-size:1.05rem;display:grid;place-items:center}
+.tool:hover{background:#3A4047}
+nav.tabs{max-width:1240px;margin:0 auto;padding:0 8px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.92rem;color:var(--muted);min-height:40px;white-space:nowrap}
-.tab:hover{color:var(--ink);background:var(--sunk)}
-.tab[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
-:root[data-theme="dark"] .tab[aria-selected="true"]{color:#17151F}
+.tab{flex:none;background:none;border:0;color:#C9C5BD;padding:0 13px;min-height:44px;font:600 16px/1 var(--body);white-space:nowrap}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{color:#fff;box-shadow:inset 0 -3px 0 #D9A21B}
+:focus-visible{outline:3px solid #D9A21B;outline-offset:2px}
+@media (max-width:640px){.brand b{font-size:22px}.brand small{font-size:12px}.hsel label{display:none}.hsel select{max-width:150px}}
 
 main{max-width:1240px;margin:0 auto;padding:18px 18px 10px}
 .majtop{font-size:.8rem;color:var(--muted);margin-bottom:14px}
@@ -65,31 +71,34 @@ section.view{animation:fade .25s ease}
 
 /* BLOCS COMMUNS */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
-.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--peach-ink)}
-.h2{font-size:1.55rem;font-weight:800;margin:4px 0 6px}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ru)}
+.h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;margin:4px 0 6px}
 .lead{color:var(--muted);max-width:70ch}
-.acc{font-family:var(--accent);font-style:italic;font-weight:600;color:var(--violet)}
+.acc{font-family:var(--display);font-style:normal;font-weight:700;color:var(--ru)}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .stack>*+*{margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:700}
-.btn:hover{background:var(--sunk)}
-.btn.main{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(.97)}
+.btn.main{background:var(--ru);border-color:var(--ru);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.gold{background:var(--go);border-color:var(--go);color:#1C1E21}
+.btn.danger{color:var(--ruk)}
 .btn.main:hover{filter:brightness(1.07)}
-:root[data-theme="dark"] .btn.main{color:#17151F}
-.btn.big{font-size:1.1rem;min-height:54px;padding:12px 26px;border-radius:16px}
+.btn.big{font-size:1.1rem;min-height:54px;padding:12px 26px;border-radius:14px}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:.88rem;border-radius:11px}
 .btn.ghost{background:transparent}
+.btn.sm.main,.btn.main.sm{color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.9rem;font-weight:600;min-height:38px}
-.chip[aria-pressed="true"]{background:var(--lav);border-color:var(--violet);color:var(--violet)}
+.chip[aria-pressed="true"]{background:var(--gos);border-color:var(--go);color:var(--gok)}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--sunk);color:var(--muted);vertical-align:middle}
-.seg{display:inline-flex;background:var(--sunk);border-radius:14px;padding:4px;gap:4px}
-.seg button{border:0;background:transparent;border-radius:10px;padding:7px 14px;font-weight:700;color:var(--muted);min-height:38px}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:7px 14px;font-weight:600;color:var(--muted);min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 label.f{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
-input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:44px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;min-height:44px}
 textarea{min-height:76px;resize:vertical}
 .muted{color:var(--muted)}
 .small{font-size:.86rem}
@@ -102,16 +111,16 @@ details.box[open]>summary::after{content:"－"}
 details.box>.in{padding:0 20px 20px}
 
 /* ACCUEIL */
-.hero{background:var(--peach);border-radius:24px;padding:34px 30px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:900;margin:8px 0 10px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px 30px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(38px,6vw,58px);font-weight:800;margin:8px 0 10px;line-height:1}
 .hero p{max-width:60ch;color:var(--ink);opacity:.85}
-.hero svg.deco{position:absolute;right:-30px;top:-20px;width:260px;opacity:.5;pointer-events:none}
+.hero svg.deco{position:absolute;right:-20px;top:-10px;width:250px;opacity:.55;pointer-events:none}
 .hero .row{margin-top:16px}
 .atel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
-.atel button{text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--violet));border-radius:var(--r);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-height:150px}
+.atel button{text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--ru));border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;min-height:150px}
 .atel button:hover{transform:translateY(-2px);transition:transform .15s}
 .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:var(--ci,var(--lav))}
-.atel b{font-family:var(--display);font-size:1.12rem}
+.atel b{font-family:var(--display);font-size:1.3rem;font-weight:700}
 .atel span{color:var(--muted);font-size:.9rem}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .step{border-radius:14px;padding:12px;background:var(--sunk);text-align:center}
@@ -133,7 +142,7 @@ details.box>.in{padding:0 20px 20px}
 .slot .v{font-family:var(--display);font-weight:800;font-size:1.32rem;margin:2px 40px 2px 0}
 .slot .p{font-size:.9rem;color:var(--muted)}
 .slot .lock{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.95rem}
-.slot .lock[aria-pressed="true"]{background:var(--violet);border-color:var(--violet)}
+.slot .lock[aria-pressed="true"]{background:var(--gos);border-color:var(--go)}
 .spin .v{opacity:.55}
 .spin .p{visibility:hidden}
 .lists{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -156,15 +165,15 @@ details.box>.in{padding:0 20px 20px}
 .pcard{position:relative;width:100%;aspect-ratio:4/5;max-height:450px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .pcard.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:var(--shadow)}
-.back{background:var(--lav);align-items:center;justify-content:center;text-align:center;gap:10px}
+.back{background:var(--sunk);align-items:center;justify-content:center;text-align:center;gap:10px}
 .back .motif{width:62%;opacity:.8}
 .back b{font-family:var(--display);font-size:1.3rem}
 .front{transform:rotateY(180deg);background:var(--fc,var(--surface))}
 .front .k{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--fi,var(--muted))}
-.front h3{font-size:1.9rem;font-weight:900;margin:10px 0 14px;color:var(--fi,var(--ink))}
+.front h3{font-size:2.1rem;font-weight:800;margin:10px 0 14px;color:var(--fi,var(--ink))}
 .front p.c{font-size:1.12rem;line-height:1.5}
 .front .q{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(128,128,128,.35);font-size:.92rem;color:var(--muted)}
-.front .q b{font-family:var(--accent);font-style:italic;font-weight:600;color:var(--fi,var(--violet))}
+.front .q b{font-family:var(--display);font-weight:700;color:var(--fi,var(--ru))}
 .pile{display:grid;gap:10px;margin-top:10px}
 .mini{border-radius:14px;padding:10px 14px;background:var(--fc,var(--sunk));border:1px solid var(--line)}
 .mini small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem;color:var(--fi,var(--muted))}
@@ -178,8 +187,8 @@ details.box>.in{padding:0 20px 20px}
 .pbtn[aria-pressed="true"]{background:var(--pc);border-color:var(--pi);color:var(--pi)}
 .phead{background:var(--pc);border-radius:22px;padding:24px;margin-top:14px}
 .phead .eyebrow{color:var(--pi)}
-.phead h2{font-size:2rem;font-weight:900;color:var(--pi)}
-.phead .q{font-family:var(--accent);font-style:italic;font-size:1.25rem;color:var(--pi);margin:2px 0 8px}
+.phead h2{font-size:2.3rem;font-weight:800;color:var(--pi)}
+.phead .q{font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--pi);margin:2px 0 8px}
 .comp{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .comp span{background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.88rem;border:1px solid var(--line)}
 .sit{border-left:4px solid var(--pi);padding:12px 14px;background:var(--surface);border-radius:0 14px 14px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -215,13 +224,111 @@ ul.dots li{margin:4px 0}
 .plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .plot{border-radius:16px;border:1px solid var(--line);background:var(--surface);padding:14px;text-align:center;font-weight:700;min-height:88px}
 .plot .dot{display:block;margin:6px auto 0;width:28px;height:28px;border-radius:50%;background:var(--sunk);border:2px dashed var(--line)}
-.plot[data-v="1"] .dot{background:#9CC0E4;border:0}
-.plot[data-v="2"] .dot{background:#E8A9A0;border:0}
+.plot[data-v="1"] .dot{background:#8FB3D3;border:0}
+.plot[data-v="2"] .dot{background:#DDA58E;border:0}
 @media (max-width:560px){.plots{grid-template-columns:1fr}}
 
+/* CLASSE, FICHE, SAISIE, SUIVI (ergonomie des applications EPS Mania) */
+.note{font-size:.88rem;color:var(--muted)}
+.tag.ok{background:var(--gos);color:var(--gok)}
+.hd2{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.stn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stn button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px}
+.stn button[aria-current="step"]{border:2px solid var(--ru);padding:11px 13px}
+.sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--sunk);color:var(--muted);font:700 17px/1 var(--display)}
+.stn button[aria-current="step"] .sn{background:var(--ru);color:#fff}
+.stt b{display:block;font:700 1.15rem/1.1 var(--display)}
+.stt small{display:block;color:var(--muted);font-size:.82rem}
+.stf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.stf .btn:last-child{margin-left:auto}
+@media (max-width:700px){.stn{grid-template-columns:1fr}}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.ecard{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 8px}
+.ini{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--gos);color:var(--gok);font:700 15px/1 var(--display)}
+input.en{border:1px solid transparent;background:transparent;min-height:38px;padding:6px 8px;font-weight:600}
+input.en:hover,input.en:focus{border-color:var(--line);background:var(--bg)}
+.ex{border:0;background:transparent;color:var(--muted);min-width:36px;min-height:36px;border-radius:9px;font-size:1rem;flex:none}
+.ex:hover{background:var(--sunk);color:var(--ink)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gbox{border:1px solid var(--line);border-radius:14px;padding:8px 10px 12px;background:var(--surface);border-top:4px solid var(--go)}
+.gbox .eh{display:flex;align-items:center;gap:4px}
+.gbox .eh input.en{font:700 1.15rem/1 var(--display)}
+.mem{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.tbl th{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:700;padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl .n{text-align:right;white-space:nowrap}
+.tbl select,.tbl input{min-height:40px;padding:6px 10px}
+tr.rowb{cursor:pointer}
+tr.rowb:hover td{background:var(--bg)}
+tr.rowb.on td{background:var(--gos)}
+label.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+label.opt input{width:22px;height:22px;flex:none;accent-color:var(--ru);margin-top:2px}
+label.opt b{display:block}
+label.opt small{color:var(--muted)}
+.prev{background:var(--sunk);border-radius:12px;padding:14px;max-height:620px;overflow:auto}
+.prev .fsheet{background:#fff;color:#1C1E21;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:0 auto 14px;max-width:760px;padding:22px 26px}
+.sebar{margin-top:14px}
+.gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:6px}
+.gpick button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:64px;display:flex;flex-direction:column;gap:2px}
+.gpick button b{font:700 1.2rem/1.1 var(--display)}
+.gpick button small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.gpick button .tag{align-self:flex-start;margin-top:3px}
+.gpick button[aria-pressed="true"]{border:2px solid var(--ru);padding:9px 11px;background:var(--rus)}
+.apr{padding:10px 0;border-bottom:1px solid var(--line)}
+.apr:last-child{border-bottom:0}
+.apr>span{display:block;font-weight:600;margin-bottom:6px}
+.apr .seg button{padding:6px 10px;font-size:.88rem}
+.vbar{position:sticky;bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.seg.et button{font-size:.84rem;padding:6px 9px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.kv>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kv b{display:block;font:700 26px/1.1 var(--display)}
+.kv span{font-size:.85rem;color:var(--muted)}
+.mbar{display:inline-block;width:90px;height:8px;border-radius:99px;background:var(--sunk);overflow:hidden;vertical-align:middle}
+.mbar i{display:block;height:100%;background:var(--go);border-radius:99px}
+.lb{display:grid;grid-template-columns:1fr 90px 44px;gap:8px;align-items:center;padding:4px 0;font-size:.92rem}
+.lb b{text-align:right}
+.dh{font-size:1.1rem;margin:14px 0 6px}
+.fcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.fcard .hd2{margin-bottom:4px}
+/* fiche à imprimer */
+#printzone{display:none}
+.fsheet{font-family:Barlow,Arial,sans-serif;font-size:12.5px;line-height:1.35;color:#1C1E21}
+.fsheet .fh{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-bottom:2px solid #1C1E21;padding-bottom:6px;margin-bottom:8px}
+.fsheet .fh b{display:block;font:700 22px/1.1 "Barlow Condensed",Arial,sans-serif}
+.fsheet .fh span{font-size:12px;color:#5B6067}
+.fsheet i{display:inline-block;min-width:170px;border-bottom:1px solid #8A8F96;height:14px;vertical-align:bottom}
+.fsheet .fl{white-space:nowrap}
+.fsheet .fl2{display:flex;gap:26px;flex-wrap:wrap;margin:4px 0}
+.fsheet .fm{font-size:11.5px;color:#5B6067;margin:2px 0 4px}
+.fsheet h4{font:700 15px/1.2 "Barlow Condensed",Arial,sans-serif;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.fsheet h4 small{font:400 11px Barlow,Arial,sans-serif;text-transform:none;letter-spacing:0;color:#5B6067}
+.fsheet .fg{margin:2px 0;display:flex;flex-wrap:wrap;gap:3px 12px}
+.fsheet .fg b{min-width:70px}
+.fsheet .fg span{white-space:nowrap}
+.fsheet .cb{display:inline-block;width:11px;height:11px;border:1.3px solid #1C1E21;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.fsheet .ft{border-collapse:collapse;width:100%}
+.fsheet .ft th,.fsheet .ft td{border:1px solid #B9B3A8;padding:3px 6px;text-align:center}
+.fsheet .ft th{font-size:11px;font-weight:700;background:#F3F1EC}
+.fsheet .ft td:first-child{text-align:left}
+.fsheet .ft.grid td{height:17px}
+.fsheet .ft .sub td{background:#E9E6DF;font-weight:700;text-align:left}
+.fsheet .ft .tall td{height:40px}
+.fsheet .lines{height:46px;background:repeating-linear-gradient(transparent 0 22px,#8A8F96 22px 23px)}
+.fsheet .lines i{display:none}
+.fsheet .ph{margin:6px 0 0;font-weight:600}
+@media print{
+  #printzone .fsheet{page-break-after:always;break-after:page;max-width:none;padding:0}
+  #printzone .fsheet:last-child{page-break-after:auto;break-after:auto}
+  body.pzl #printzone .fsheet{font-size:10.5px}
+}
+
 /* DIALOGUE */
-#dlg-bg{position:fixed;inset:0;background:rgba(20,16,36,.42);display:grid;place-items:center;z-index:90;padding:16px}
-#dlg{background:var(--surface);border-radius:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+#dlg-bg{position:fixed;inset:0;background:rgba(20,22,26,.5);display:grid;place-items:center;z-index:90;padding:16px}
+#dlg{background:var(--surface);border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 #dlg h3{font-size:1.3rem;margin-bottom:10px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:600;z-index:99;transition:transform .25s;max-width:92vw}
 #toast.on{transform:translateX(-50%) translateY(0)}
@@ -235,45 +342,52 @@ body.grand .front p.c{font-size:1.5rem}
 /* IMPRESSION */
 @media print{
   header,nav.tabs,.majtop,.noprint,#toast{display:none!important}
+  body.pz>*:not(#printzone){display:none!important}
+  body.pz #printzone{display:block}
   body{background:#fff;color:#000}
   .card,.gcard{box-shadow:none;break-inside:avoid}
   section.view{animation:none}
 }
+@page{margin:12mm}
 </style>
 </head>
 <body>
-<header>
+<header class="top">
   <div class="hw">
     <button class="brand" type="button" data-go="accueil" aria-label="Accueil Danse de création">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#E7E2FA"/><circle cx="27" cy="11.5" r="4.2" fill="#5A48B0"/><path d="M26 17c-3 3-5 7-5 11l-6 9M21 28l7 3 3 9M25 20l9-4M24 21l-9 1" stroke="#5A48B0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 40c8-3 24-3 32 0" stroke="#E8A98C" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#F3F1EC" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M9.5 31C14 15 22 14 24 24S34 33 38.5 17" fill="none" stroke="#B4532A" stroke-width="4.5" stroke-linecap="round"/><circle cx="9.5" cy="31" r="3.2" fill="#D9A21B"/><circle cx="24" cy="24" r="3.2" fill="#D9A21B"/><circle cx="38.5" cy="17" r="3.2" fill="#D9A21B"/></svg>
       <span><b>Danse de création</b><small>Une proposition de Christophe Honthaas</small></span>
     </button>
+    <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel"></select></div>
     <div class="tools">
-      <button class="tool" type="button" id="b-set" aria-label="Réglages" title="Réglages">⚙️</button>
+      <button class="tool" type="button" id="b-set" aria-label="Sauvegarde et réglages" title="Sauvegarde et réglages">💾</button>
       <button class="tool" type="button" id="b-theme" aria-label="Changer de thème" title="Mode clair ou sombre">🌙</button>
       <button class="tool" type="button" id="b-fs" aria-label="Plein écran" title="Plein écran">⛶</button>
     </div>
   </div>
   <nav class="tabs" role="tablist" aria-label="Ateliers">
     <button class="tab" role="tab" data-go="accueil">Accueil</button>
-    <button class="tab" role="tab" data-go="tirage">🎲 Tirage</button>
-    <button class="tab" role="tab" data-go="cartes">🃏 Cartes</button>
+    <button class="tab" role="tab" data-go="classe">Classe</button>
+    <button class="tab" role="tab" data-go="tirage">Tirage</button>
+    <button class="tab" role="tab" data-go="cartes">Cartes</button>
     <button class="tab" role="tab" data-go="parametres">Les 5 paramètres</button>
     <button class="tab" role="tab" data-go="transformer">Transformer un geste</button>
-    <button class="tab" role="tab" data-go="procedes">Procédés chorégraphiques</button>
+    <button class="tab" role="tab" data-go="procedes">Procédés</button>
     <button class="tab" role="tab" data-go="construire">Construire</button>
-    <button class="tab" role="tab" data-go="regarder">Regarder</button>
-    <button class="tab" role="tab" data-go="reperes">AFC · AFL et repères</button>
+    <button class="tab" role="tab" data-go="fiche">Fiche du public</button>
+    <button class="tab" role="tab" data-go="saisie">Saisie</button>
+    <button class="tab" role="tab" data-go="suivi">Suivi</button>
+    <button class="tab" role="tab" data-go="reperes">AFC · AFL</button>
   </nav>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 9 h 30 · Vos ajouts et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 10 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
   <div class="hero">
-    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 150C60 40 140 40 180 150" stroke="#E8A98C" stroke-width="3" fill="none" stroke-dasharray="4 8"/><circle cx="150" cy="60" r="34" fill="#F6D6C4"/><circle cx="60" cy="40" r="14" fill="#E7E2FA"/></svg>
+    <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 150C60 40 140 40 180 150" stroke="#D9A21B" stroke-width="3" fill="none" stroke-dasharray="4 8"/><circle cx="150" cy="60" r="34" fill="#F5E2D8"/><circle cx="60" cy="40" r="14" fill="#DFE8F1"/></svg>
     <div class="eyebrow">Atelier de création chorégraphique</div>
     <h1>Invente ta <span class="acc">danse.</span></h1>
     <p>Tire au sort un thème et un inducteur, pioche des cartes pour avancer dans ta création, joue avec les cinq paramètres du mouvement, puis compose et présente ta chorégraphie.</p>
@@ -288,14 +402,17 @@ body.grand .front p.c{font-size:1.5rem}
 
   <h2 class="h2" style="margin-top:26px">Choisis ton atelier</h2>
   <div class="atel">
-    <button type="button" data-go="tirage" style="--c:#B9AEEA;--ci:var(--lav)"><span class="ico">🎲</span><b>Tirage au sort</b><span>Un thème, un inducteur et une contrainte pour chaque groupe. Ajoute tes propres idées.</span></button>
-    <button type="button" data-go="cartes" style="--c:#EDB89C;--ci:var(--peach)"><span class="ico">🃏</span><b>Cartes de création</b><span>Pioche une carte à chaque étape : improviser, fixer, créer une phrase, composer, présenter.</span></button>
-    <button type="button" data-go="parametres" style="--c:#E9B6C8;--ci:var(--energie)"><span class="ico">🧭</span><b>Les 5 paramètres</b><span>Corps, espace, temps, énergie, relation : définitions, exemples et situations.</span></button>
-    <button type="button" data-go="transformer" style="--c:#E6CF8E;--ci:var(--temps)"><span class="ico">✨</span><b>Transformer un geste</b><span>Du geste quotidien au geste dansé, en jouant sur les paramètres.</span></button>
-    <button type="button" data-go="procedes" style="--c:#A9C9E6;--ci:var(--espace)"><span class="ico">🔁</span><b>Procédés chorégraphiques</b><span>Répétition, accumulation, canon, unisson, contrepoint… avec un essai pour chacun.</span></button>
-    <button type="button" data-go="construire" style="--c:#A8D3B8;--ci:var(--relation)"><span class="ico">🛠️</span><b>Construire</b><span>Le projet du groupe : intention, structure, rôles et liste de la commande.</span></button>
-    <button type="button" data-go="regarder" style="--c:#C9C2E8;--ci:var(--violet-soft)"><span class="ico">👁️</span><b>Regarder</b><span>La grille du spectateur, les plots et les trois phrases pour parler d’une danse.</span></button>
-    <button type="button" data-go="reperes" style="--c:#D9D4E6;--ci:var(--sunk)"><span class="ico">📚</span><b>AFC, AFL et repères</b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
+    <button type="button" data-go="classe" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">🧑‍🤝‍🧑</span><b>Ma classe</b><span>Importer la liste des élèves, former les groupes, créer les séances.</span></button>
+    <button type="button" data-go="tirage" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">🎲</span><b>Tirage au sort</b><span>Un thème, un inducteur et une contrainte pour chaque groupe. Ajoute tes propres idées.</span></button>
+    <button type="button" data-go="cartes" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">🃏</span><b>Cartes de création</b><span>Pioche une carte à chaque étape : improviser, fixer, créer une phrase, composer, présenter.</span></button>
+    <button type="button" data-go="parametres" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">🧭</span><b>Les 5 paramètres</b><span>Corps, espace, temps, énergie, relation : définitions, exemples et situations.</span></button>
+    <button type="button" data-go="transformer" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✨</span><b>Transformer un geste</b><span>Du geste quotidien au geste dansé, en jouant sur les paramètres.</span></button>
+    <button type="button" data-go="procedes" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">🔁</span><b>Procédés chorégraphiques</b><span>Répétition, accumulation, canon, unisson, contrepoint… avec un essai pour chacun.</span></button>
+    <button type="button" data-go="construire" style="--c:#2E6B48;--ci:var(--oks)"><span class="ico">🛠️</span><b>Construire</b><span>Le projet du groupe : intention, structure, rôles et liste de la commande.</span></button>
+    <button type="button" data-go="fiche" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">👁️</span><b>Fiche du public</b><span>Choisir le contenu de la fiche du spectateur et l’imprimer, par groupe ou pour toute la séance.</span></button>
+    <button type="button" data-go="saisie" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✍️</span><b>Saisie en direct</b><span>Les spectateurs remplissent leur fiche sur la tablette ; vous notez l’étape atteinte par chaque groupe.</span></button>
+    <button type="button" data-go="suivi" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">📈</span><b>Suivi des séances</b><span>Ce que le public a vu, groupe par groupe et séance après séance, avec export pour le tableur.</span></button>
+    <button type="button" data-go="reperes" style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b>AFC, AFL et repères</b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
   </div>
 
   <div class="card" style="margin-top:22px">
@@ -329,7 +446,7 @@ body.grand .front p.c{font-size:1.5rem}
           <div class="row" id="cat-f"></div>
         </div>
       </div>
-      <button class="btn main big" type="button" id="b-draw">🎲 Tirer au sort</button>
+      <div class="stack" style="text-align:right"><button class="btn main big" type="button" id="b-draw">🎲 Tirer au sort</button><button class="btn sm" type="button" data-act="grtirage">Un tirage par groupe de la classe</button></div>
     </div>
   </div>
 
@@ -413,7 +530,7 @@ body.grand .front p.c{font-size:1.5rem}
       </div>
       <div class="scene"><div class="pcard" id="pcard">
         <div class="face back">
-          <svg class="motif" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#B9AEEA" stroke-width="2" stroke-dasharray="3 7"/><circle cx="60" cy="60" r="30" fill="#F6D6C4"/><circle cx="63" cy="40" r="5" fill="#5A48B0"/><path d="M62 47c-4 5-6 10-6 15l-8 11M56 62l9 4 4 11M60 51l12-5M59 52l-12 1" stroke="#5A48B0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg class="motif" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#D9A21B" stroke-width="2" stroke-dasharray="3 7"/><path d="M24 74C34 38 52 36 60 60S86 82 96 46" fill="none" stroke="#B4532A" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="74" r="6" fill="#D9A21B"/><circle cx="60" cy="60" r="6" fill="#D9A21B"/><circle cx="96" cy="46" r="6" fill="#D9A21B"/></svg>
           <b>Pioche une carte</b><span class="muted small">Appuie sur le bouton</span>
         </div>
         <div class="face front" id="cfront"></div>
@@ -480,29 +597,11 @@ body.grand .front p.c{font-size:1.5rem}
   <div id="pj"></div>
 </section>
 
-<!-- REGARDER -->
-<section class="view" id="v-regarder" hidden>
-  <div class="eyebrow">Le rôle de spectateur</div>
-  <h2 class="h2">Regarder, ressentir, <span class="acc">dire.</span></h2>
-  <p class="lead">Pendant le passage d’un groupe, coche ce que tu vois. Après, utilise les trois phrases pour en parler avec bienveillance.</p>
-  <div class="row noprint" style="margin-top:12px"><label class="f" for="rg-g" style="margin:0">Groupe regardé</label><input type="text" id="rg-g" maxlength="40" style="max-width:260px" placeholder="Ex. : Groupe 2"><button class="btn sm ghost" type="button" id="rg-reset">Nouvelle grille</button></div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card gr" id="grille"></div>
-    <div class="stack">
-      <div class="card">
-        <h3 style="font-size:1.1rem">Les plots</h3>
-        <p class="small muted">Touche un plot : bleu si tu l’as vu, rouge si tu ne l’as pas vu, gris pour effacer.</p>
-        <div class="plots" id="plots" style="margin-top:10px"></div>
-      </div>
-      <div class="card stack">
-        <h3 style="font-size:1.1rem">Les trois phrases</h3>
-        <div><label class="f" for="ph0">J’ai vu…</label><textarea id="ph0" data-ph="0"></textarea></div>
-        <div><label class="f" for="ph1">J’ai ressenti…</label><textarea id="ph1" data-ph="1"></textarea></div>
-        <div><label class="f" for="ph2">Je pense que votre inducteur était…</label><textarea id="ph2" data-ph="2"></textarea></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- CLASSE, FICHE DU PUBLIC, SAISIE, SUIVI (construits par le script) -->
+<section class="view" id="v-classe" hidden></section>
+<section class="view" id="v-fiche" hidden></section>
+<section class="view" id="v-saisie" hidden></section>
+<section class="view" id="v-suivi" hidden></section>
 
 <!-- REPÈRES -->
 <section class="view" id="v-reperes" hidden>
@@ -525,8 +624,8 @@ body.grand .front p.c{font-size:1.5rem}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Choisissez le niveau (collège ou lycée) sur l’accueil ou dans les réglages ⚙️ : les listes, les situations et la liste de la commande s’adaptent.</li><li>Tirage : réglez le nombre de groupes, tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
-<p>Pour garder vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » dans les réglages ⚙️.</p>
+<ul><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
 <p>Une question, une idée de thème ou d’inducteur, un problème : écrivez à EPS Mania.</p>
@@ -536,17 +635,18 @@ body.grand .front p.c{font-size:1.5rem}
 <h4>Éditeur et hébergement</h4>
 <p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
 <h4>Ce qui est enregistré, et où</h4>
-<p>Vos ajouts, vos projets de groupe, vos grilles et vos tirages sont enregistrés dans le navigateur de votre appareil. Il n’y a ni compte, ni publicité, ni mesure d’audience dans l’application. Évitez d’y écrire des informations personnelles sur les élèves.</p>
+<p>Vos classes (noms des élèves et groupes), les fiches du public, vos projets de groupe et vos tirages sont enregistrés dans le navigateur de votre appareil, et nulle part ailleurs : rien n’est envoyé. Il n’y a ni compte, ni publicité, ni mesure d’audience dans l’application. Un prénom et l’initiale du nom suffisent ; n’y écrivez pas d’autres informations personnelles sur les élèves.</p>
 <h4>Services tiers</h4>
 <p>GitHub (hébergement) et Google (polices de caractères) reçoivent l’adresse IP de l’appareil.</p>
 <h4>Durée et effacement</h4>
-<p>Les données restent sur l’appareil tant que vous ne les supprimez pas. Le bouton « Tout effacer » des réglages ⚙️ les supprime. Vous pouvez aussi supprimer les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
+<p>Les données restent sur l’appareil tant que vous ne les supprimez pas. Le bouton « Tout effacer » (💾) les supprime. Vous pouvez aussi supprimer les données du site epsmania.com dans les réglages du navigateur (cela concerne toutes les applications EPS Mania de cet appareil).</p>
 <h4>Vos droits</h4>
 <p>L’éditeur ne reçoit aucune donnée saisie dans l’application. En cas de difficulté, il est possible de saisir la CNIL (cnil.fr).</p>
 </div>
 <script>document.getElementById("pied").addEventListener("click",e=>{const b=e.target.closest("button[data-pied]");if(!b)return;const ouvrir=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll("#pied button[data-pied]").forEach(x=>{const on=x===b&&ouvrir;x.setAttribute("aria-expanded",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on})});</script>
 </footer>
 
+<div id="printzone"></div>
 <div id="dlg-bg" hidden><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -817,7 +917,7 @@ const ROLES=[["chor","Chorégraphe","propose et tranche les choix"],["gard","Gar
 
 /* ========== ÉTAT ========== */
 const KEY="dcrea-v1";
-const DEF=()=>({niv:"c",ajT:[],ajI:[],off:{},cats:{},nbg:1,ctr:true,res:[],hist:[],deck:"dem",step:"all",pile:[],q:{},projets:[],cur:null,param:"corps",tfp:["corps","espace","temps"],rg:{g:"",sel:{},plots:{},ph:["","",""]}});
+const DEF=()=>({niv:"c",ajT:[],ajI:[],off:{},cats:{},nbg:1,ctr:true,res:[],hist:[],deck:"dem",step:"all",pile:[],q:{},projets:[],cur:null,param:"corps",tfp:["corps","espace","temps"],rg:{g:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]},classes:[],cid:"",fiche:null});
 let S=DEF();
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")S=Object.assign(DEF(),o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -839,12 +939,12 @@ const poolI=()=>allI().filter(x=>!S.off[x.id]&&okN(x.n)&&catOn(x.c));
 const poolC=()=>allC().filter(x=>!S.off[x.id]);
 
 /* ========== NAVIGATION ========== */
-const VIEWS=["accueil","tirage","cartes","parametres","transformer","procedes","construire","regarder","reperes"];
-function go(v,noHash){if(VIEWS.indexOf(v)<0)v="accueil";VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();}
+const VIEWS=["accueil","classe","tirage","cartes","parametres","transformer","procedes","construire","fiche","saisie","suivi","reperes"];
+function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
-function setNiv(n){S.niv=n;save();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
+function setNiv(n){S.niv=n;const c=C();if(c)c.niv=n;save();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(b)setNiv(b.dataset.niv);});
 
 /* ========== ACCUEIL ========== */
@@ -870,12 +970,13 @@ function draw(keepLocks){
  const d=new Date();S.hist.unshift({d:d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),r:res.map(r=>({th:r.th.t,ind:r.ind.t,ct:r.ct?r.ct.t:""}))});S.hist=S.hist.slice(0,15);
  save();renderRes(true);renderHist();
 }
+function gName(g){const c=typeof C==="function"?C():null;return c&&c.gr[g]?c.gr[g].nom:"Groupe "+(g+1);}
 function renderRes(anim){
  const box=$("#res");$("#res-act").hidden=!S.res.length;
  if(!S.res.length){box.innerHTML=`<div class="card muted" style="grid-column:1/-1;text-align:center;padding:34px">Appuie sur « Tirer au sort » pour découvrir ton thème et ton inducteur.</div>`;return;}
  const multi=S.res.length>1;
  box.innerHTML=S.res.map((r,g)=>`<article class="gcard">
-  ${multi?`<h3><span class="tag">Groupe ${g+1}</span></h3>`:""}
+  ${multi?`<h3><span class="tag">${esc(gName(g))}</span></h3>`:""}
   <div class="slot th" data-s="th" data-g="${g}"><div class="k">Thème</div><div class="v">${esc(r.th.t)}</div>${r.th.p?`<div class="p">${esc(r.th.p)}</div>`:""}<button class="lock" type="button" data-lock="lt" data-g="${g}" aria-pressed="${r.lt}" aria-label="Verrouiller le thème">${r.lt?"🔒":"🔓"}</button></div>
   <div class="slot in" data-s="ind" data-g="${g}"><div class="k">Inducteur · ${esc(CATS[r.ind.c]||"")}</div><div class="v">${esc(r.ind.t)}</div>${r.ind.q?`<div class="p">${esc(r.ind.q)}</div>`:""}<button class="lock" type="button" data-lock="li" data-g="${g}" aria-pressed="${r.li}" aria-label="Verrouiller l’inducteur">${r.li?"🔒":"🔓"}</button></div>
   ${r.ct?`<div class="slot ct" data-s="ct" data-g="${g}"><div class="k">Contrainte</div><div class="v" style="font-size:1.08rem">${esc(r.ct.t)}</div><button class="lock" type="button" data-lock="lc" data-g="${g}" aria-pressed="${r.lc}" aria-label="Verrouiller la contrainte">${r.lc?"🔒":"🔓"}</button></div>`:""}
@@ -892,7 +993,7 @@ $("#res").addEventListener("click",e=>{const b=e.target.closest("[data-lock]");i
 $("#b-draw").onclick=()=>draw(true);
 $("#b-redraw").onclick=()=>draw(true);
 $("#b-printdraw").onclick=()=>window.print();
-$("#b-tobuild").onclick=()=>{S.res.forEach((r,g)=>{const p=newPj();p.nom=S.res.length>1?"Groupe "+(g+1):"Mon groupe";p.theme=r.th.t;p.ind=r.ind.t;p.ctr=r.ct?r.ct.t:"";S.projets.push(p);S.cur=p.id;});save();toast(S.res.length>1?S.res.length+" projets créés":"Projet créé");go("construire");};
+$("#b-tobuild").onclick=()=>{S.res.forEach((r,g)=>{const p=newPj();p.nom=S.res.length>1?gName(g):"Mon groupe";p.theme=r.th.t;p.ind=r.ind.t;p.ctr=r.ct?r.ct.t:"";S.projets.push(p);S.cur=p.id;});save();toast(S.res.length>1?S.res.length+" projets créés":"Projet créé");go("construire");};
 function renderHist(){$("#hist").innerHTML=S.hist.length?S.hist.map(h=>`<li><b>${esc(h.d)}</b> · ${h.r.map((r,i)=>`${h.r.length>1?"G"+(i+1)+" : ":""}${esc(r.th)} / ${esc(r.ind)}${r.ct?" / "+esc(r.ct):""}`).join(" · ")}</li>`).join(""):`<li class="muted">Aucun tirage pour l’instant.</li>`;}
 $("#b-clh").onclick=()=>{S.hist=[];save();renderHist();};
 
@@ -943,7 +1044,7 @@ function renderParam(){
  $("#p-view").innerHTML=`<div style="--pc:var(--${p.k});--pi:var(--${p.k}-i)">
   <div class="phead"><div class="eyebrow">Paramètre ${PARAMS.indexOf(p)+1} sur 5</div><h2>${esc(p.nom)}</h2><div class="q">${esc(p.q)}</div><p>${esc(p.def)}</p><div class="comp">${p.comp.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>
   <div class="grid g2" style="margin-top:14px">
-   <div class="stack"><h3 style="font-size:1.15rem">Situations pour le ${S.niv==="c"?"collège":"lycée"}</h3>${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${s.n==="cl"?"":`<span class="tag">${s.n==="c"?"Collège":"Lycée"}</span>`}<p>${esc(s.d)}</p><small>D’après : ${esc(s.s)}</small></div>`).join("")}</div>
+   <div class="stack"><h3 style="font-size:1.15rem">Situations pour le ${S.niv==="c"?"collège":"lycée"}</h3>${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${s.n==="cl"?"":`<span class="tag">${s.n==="c"?"Collège":"Lycée"}</span>`}<p>${esc(s.d)}</p></div>`).join("")}</div>
    <div class="stack">
     <div class="card"><h3 style="font-size:1.1rem">Pour transformer</h3><p>${esc(p.lev)}</p><p class="small muted" style="margin-top:6px">Exemple avec « Boire un verre » : ${esc(TRANSF[p.k][0].replace("{g}","Boire un verre"))}</p></div>
     <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${p.obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
@@ -1009,19 +1110,6 @@ $("#pj-new").onclick=()=>{const p=newPj();S.projets.push(p);S.cur=p.id;save();re
 $("#pj-del").onclick=()=>{const p=curPj();if(!p)return;ask("Supprimer ce projet ?","Le projet « "+(p.nom||"Sans nom")+" » sera effacé de ce navigateur.","Supprimer",()=>{S.projets=S.projets.filter(x=>x.id!==p.id);S.cur=null;save();renderPj();});};
 $("#pj-print").onclick=()=>window.print();
 
-/* ========== REGARDER ========== */
-function renderRg(){
- $("#rg-g").value=S.rg.g||"";
- $("#grille").innerHTML=`<h3 style="font-size:1.1rem;margin-bottom:6px">La grille du spectateur</h3>`+Object.keys(GRILLE).map(k=>`<div style="margin-top:12px"><h3>${esc(k)}</h3><div class="row">${GRILLE[k].map(v=>{const id=k+"|"+v;return `<button type="button" class="chip" data-gr="${esc(id)}" aria-pressed="${!!S.rg.sel[id]}">${esc(v)}</button>`;}).join("")}</div></div>`).join("");
- $("#plots").innerHTML=PLOTS.map((p,i)=>`<button type="button" class="plot" data-plot="${i}" data-v="${S.rg.plots[i]||0}">${esc(p)}<span class="dot"></span><span class="small muted">${["à observer","vu","pas vu"][S.rg.plots[i]||0]}</span></button>`).join("");
- [0,1,2].forEach(i=>{$("#ph"+i).value=S.rg.ph[i]||"";});
-}
-$("#grille").addEventListener("click",e=>{const b=e.target.closest("[data-gr]");if(!b)return;const id=b.dataset.gr;if(S.rg.sel[id])delete S.rg.sel[id];else S.rg.sel[id]=1;b.setAttribute("aria-pressed",!!S.rg.sel[id]);save();});
-$("#plots").addEventListener("click",e=>{const b=e.target.closest("[data-plot]");if(!b)return;const i=b.dataset.plot;S.rg.plots[i]=((S.rg.plots[i]||0)+1)%3;save();renderRg();});
-$("#rg-g").addEventListener("input",e=>{S.rg.g=e.target.value;save();});
-$$("[data-ph]").forEach(t=>t.addEventListener("input",()=>{S.rg.ph[+t.dataset.ph]=t.value;save();}));
-$("#rg-reset").onclick=()=>{S.rg={g:"",sel:{},plots:{},ph:["","",""]};save();renderRg();toast("Nouvelle grille");};
-
 /* ========== REPÈRES ========== */
 function afxHtml(){
  if(S.niv==="c")return `<div class="eyebrow" style="color:var(--violet)">Cycle 4 · Champ d’apprentissage 3</div><h3 style="margin:4px 0 6px">S’exprimer devant les autres par une prestation artistique et/ou acrobatique</h3><p class="small muted">Attendus de fin de cycle (AFC), programme du cycle 4 :</p><ol>
@@ -1036,7 +1124,7 @@ function afxHtml(){
 function renderRep(){
  const other=S.niv==="c"?"l":"c";const sv=S.niv;S.niv=other;const otherHtml=afxHtml();S.niv=sv;
  $("#rep").innerHTML=`
- <div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Regarder » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
+ <div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
  <div class="card" style="opacity:.92">${otherHtml}</div>
  <div class="card"><h3 style="font-size:1.15rem">Ce qu’est la danse ici</h3><p style="margin-top:6px">« Une activité motrice de symbolisation, réalisée pour communiquer avec un spectateur par le biais d’une création chorégraphique » (d’après Commandé, 2009).</p>
   <h3 style="font-size:1.05rem;margin-top:12px">Les trois rôles</h3><ul class="dots"><li><b>Danseur</b> : interprète, s’engage, se concentre.</li><li><b>Chorégraphe</b> : cherche, choisit, compose.</li><li><b>Spectateur</b> : regarde, ressent, dit ce qu’il a perçu.</li></ul></div>
@@ -1053,26 +1141,341 @@ function closeDlg(){$("#dlg-bg").hidden=true;}
 $("#dlg-bg").addEventListener("click",e=>{if(e.target.id==="dlg-bg"||e.target.closest("[data-close]"))closeDlg();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg-bg").hidden)closeDlg();});
 function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="dlg-ok">${esc(ok)}</button></div>`);$("#dlg-ok").onclick=()=>{closeDlg();fn();};}
-$("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Réglages</h3>
+$("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Sauvegarde et réglages</h3>
  <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button></div>
- <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos ajouts, vos projets et vos réglages, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
+ <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos classes, vos fiches, vos ajouts et vos projets, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
  <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="s-exp">⬇️ Télécharger une sauvegarde</button><label class="btn sm" for="s-imp" style="cursor:pointer">⬆️ Ouvrir une sauvegarde</label><input type="file" id="s-imp" accept=".json,application/json" hidden></div>
  <div class="sep"></div><span class="f">Effacer</span><div class="row"><button class="btn sm" type="button" id="s-rst">Tout effacer</button></div>
  <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn main" type="button" data-close>Fermer</button></div>`);
  $("#s-exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Danse de création sauvegarde "+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
- $("#s-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object"||!Array.isArray(o.projets))throw 0;S=Object.assign(DEF(),o);save();closeDlg();init();toast("Sauvegarde ouverte");}catch(x){toast("Ce fichier n’est pas une sauvegarde de Danse de création");}};r.readAsText(f);};
- $("#s-rst").onclick=()=>ask("Tout effacer ?","Vos ajouts, vos projets, vos grilles et l’historique seront supprimés de ce navigateur.","Tout effacer",()=>{S=DEF();save();init();toast("Tout est effacé");});
+ $("#s-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object"||!(Array.isArray(o.projets)||Array.isArray(o.classes)))throw 0;S=Object.assign(DEF(),o);save();closeDlg();init();toast("Sauvegarde ouverte");}catch(x){toast("Ce fichier n’est pas une sauvegarde de Danse de création");}};r.readAsText(f);};
+ $("#s-rst").onclick=()=>ask("Tout effacer ?","Vos classes, vos fiches, vos ajouts, vos projets et l’historique seront supprimés de ce navigateur.","Tout effacer",()=>{S=DEF();save();init();toast("Tout est effacé");});
 };
 $("#b-theme").onclick=()=>{const r=document.documentElement;const t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("epsmania-theme",t);}catch(e){}$("#b-theme").textContent=t==="dark"?"☀️":"🌙";};
 $("#b-fs").onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}};
 document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("grand",!!document.fullscreenElement));
 
+
+/* ========== CLASSES, ÉLÈVES, GROUPES, SÉANCES ========== */
+const APC={
+ c:["On comprend le thème de la danse","Les danseurs sont concentrés (regard, immobilités)","L’espace est bien utilisé (niveaux, trajets, formations)","Il y a des contrastes (vitesse, énergie)","Le début et la fin sont nets"],
+ l:["Le propos est lisible pour le public","L’interprétation est engagée et concentrée","L’espace et les formations sont choisis","Les procédés de composition servent le propos","La danse surprend, elle est originale"]
+};
+const ECH=["Pas encore","Un peu","Oui","Tout à fait"];
+const SECS=[["vu","Ce que j’ai vu","la grille : espace, temps, énergie, relations, émotions"],["cmd","La commande","passage au sol, porté, début et fin"],["ap","Mon appréciation","cinq critères sur quatre niveaux"],["coeur","Mon coup de cœur","le moment que je retiens"],["ph","Les trois phrases","j’ai vu, j’ai ressenti, l’inducteur"]];
+const PHR=["J’ai vu…","J’ai ressenti…","Je pense que votre inducteur était…"];
+const UI={step:0,mode:"fiche",sv:"",sg:"",bg:""};
+const uid=p=>(p||"x")+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+const plur=(n,w)=>n+" "+w+(n>1?"s":"");
+const nf=(x,d)=>Number(x).toLocaleString("fr-FR",{maximumFractionDigits:d==null?1:d});
+const C=()=>S.classes.find(c=>c.id===S.cid)||S.classes[0]||null;
+const blankRg=()=>({g:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","",""]});
+function blankClass(nom){return{id:uid("c"),nom:nom||"Ma classe",niv:S.niv||"c",el:[],gr:[1,2,3,4].map(i=>({id:uid("g"),nom:"Groupe "+i})),se:[],fi:[],sv:{}};}
+function norm(){
+ if(!Array.isArray(S.classes))S.classes=[];
+ S.classes.forEach(c=>{["el","gr","se","fi"].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[];});if(!c.sv||typeof c.sv!=="object")c.sv={};if(c.niv!=="l")c.niv="c";});
+ if(!S.classes.length){const c=blankClass("Ma classe");S.classes.push(c);}
+ if(!C()||S.cid!==C().id)S.cid=S.classes[0].id;
+ S.rg=Object.assign(blankRg(),S.rg&&typeof S.rg==="object"?S.rg:{});["sel","plots","ap"].forEach(k=>{if(!S.rg[k]||typeof S.rg[k]!=="object")S.rg[k]={};});if(!Array.isArray(S.rg.ph))S.rg.ph=["","",""];
+ const df={sec:{vu:true,cmd:true,ap:true,coeur:true,ph:true},fmt:"grp"};
+ S.fiche=Object.assign(df,S.fiche&&typeof S.fiche==="object"?S.fiche:{});S.fiche.sec=Object.assign({vu:true,cmd:true,ap:true,coeur:true,ph:true},S.fiche.sec||{});
+}
+const grOf=(c,id)=>c.gr.find(g=>g.id===id);
+const elOf=(c,id)=>c.el.find(e=>e.id===id);
+const members=(c,gid)=>c.el.filter(e=>e.g===gid);
+const today=()=>new Date().toISOString().slice(0,10);
+const dfr=d=>{if(!d)return"";const p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d;};
+const seLab=se=>se?(se.lab||"Séance")+(se.date?" · "+dfr(se.date):""):"";
+function curSe(c){c=c||C();let se=c.se.find(s=>s.id===UI.sv);if(!se&&c.se.length){se=c.se[c.se.length-1];UI.sv=se.id;}return se||null;}
+function addSe(c){c=c||C();const se={id:uid("s"),lab:"Séance "+(c.se.length+1),date:today()};c.se.push(se);UI.sv=se.id;save();return se;}
+function download(name,txt,type){const b=new Blob([txt],{type:type||"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+const csvLine=r=>r.map(x=>{x=String(x==null?"":x);return /[;"\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;}).join(";");
+const cleanName=s=>String(s).replace(/[\\/:*?"<>|_]/g," ").replace(/\s+/g," ").trim();
+
+/* sélecteur de classe dans l'en-tête */
+function renderClassSel(){const c=C();$("#clsSel").innerHTML=S.classes.map(x=>`<option value="${esc(x.id)}"${c&&x.id===c.id?" selected":""}>${esc(x.nom)} · ${x.el.length} él.</option>`).join("")+`<option value="__new">➕ Nouvelle classe…</option>`;}
+$("#clsSel").addEventListener("change",e=>{const v=e.target.value;if(v==="__new"){newClass();return;}S.cid=v;S.niv=C().niv;UI.sv="";UI.sg="";UI.bg="";save();refreshAll();toast("Classe : "+C().nom);});
+function newClass(){renderClassSel();dlg(`<h3 id="dlg-t">Nouvelle classe</h3><label class="f" for="nc-nom">Nom de la classe</label><input type="text" id="nc-nom" maxlength="40" placeholder="Ex. : 4e B">
+ <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-ncn="c" aria-pressed="true">Collège</button><button type="button" data-ncn="l" aria-pressed="false">Lycée</button></div>
+ <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="nc-ok">Créer la classe</button></div>`);
+ let niv=S.niv||"c";$$("[data-ncn]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.ncn===niv);b.onclick=()=>{niv=b.dataset.ncn;$$("[data-ncn]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ncn===niv));};});
+ $("#nc-ok").onclick=()=>{const nom=$("#nc-nom").value.trim();if(!nom){$("#nc-nom").focus();return;}const c=blankClass(nom.slice(0,40));c.niv=niv;S.classes.push(c);S.cid=c.id;S.niv=niv;UI.step=0;UI.sv="";save();closeDlg();refreshAll();go("classe");toast("Classe « "+c.nom+" » créée : importez la liste des élèves.");};
+}
+function refreshAll(){renderClassSel();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));renderLists();renderParam();renderPj();renderRep();renderRes(false);const v=(location.hash||"#accueil").slice(1);if(RENDER[v])RENDER[v]();}
+
+/* ---------- import de la liste ---------- */
+function parseRows(txt){
+ const lines=txt.replace(/\r\n?/g,"\n").split("\n").filter(l=>l.trim());if(!lines.length)return[];
+ const first=lines[0];const sep=first.indexOf("\t")>=0?"\t":first.indexOf(";")>=0?";":(first.split(",").length>1&&!/^[^,]+,\s*[^,]+$/.test(first.trim())?",":null);
+ return lines.map(l=>{if(!sep)return[l.trim()];const out=[];let cell="",q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=ch;}else if(ch==='"'&&!cell.trim()){q=true;cell="";}else if(ch===sep){out.push(cell.trim());cell="";}else cell+=ch;}out.push(cell.trim());return out;});
+}
+const HNOM=/^(nom|nom de famille|élève|eleve|élèves|eleves|nom prénom|nom et prénom|nom prenom|identité)$/i,HPRE=/^(prénom|prenom|prénoms|prenoms)$/i,HGRP=/^(groupe|groupes|group|équipe|equipe)$/i;
+function readList(txt){
+ const rows=parseRows(txt);if(!rows.length)return[];
+ const h=rows[0].map(x=>x.replace(/^\uFEFF/,"").trim());let iN=h.findIndex(x=>HNOM.test(x)),iP=h.findIndex(x=>HPRE.test(x)),iG=h.findIndex(x=>HGRP.test(x));
+ const hasH=iN>=0||iP>=0||iG>=0;const data=hasH?rows.slice(1):rows;const out=[];
+ data.forEach(r=>{let n="";
+  if(hasH){const a=iN>=0?(r[iN]||""):"",b=iP>=0?(r[iP]||""):"";n=(a&&b)?a+" "+b:(a||b);}
+  else{const txt=r.filter(x=>x&&!/^[\d\s.,:/-]+$/.test(x));n=txt.length>=2&&txt[0]===txt[0].toUpperCase()&&/[A-ZÀ-Ý]/.test(txt[0])?txt[0]+" "+txt[1]:(txt[0]||"");}
+  n=n.replace(/\s+/g," ").trim().slice(0,60);if(n&&!/^(nom|élève|eleve)$/i.test(n))out.push({n,g:iG>=0?(r[iG]||"").trim().slice(0,30):""});});
+ return out;
+}
+let IMP=null;
+function impPreview(list){IMP=list;const box=$("#impBox");if(!box)return;
+ if(!list.length){box.innerHTML=`<p class="note" style="margin-top:10px">Aucun élève trouvé dans cette liste.</p>`;return;}
+ const ng=new Set(list.map(x=>x.g).filter(Boolean)).size;
+ box.innerHTML=`<div class="afx" style="margin-top:10px"><b>${plur(list.length,"élève")} trouvé${list.length>1?"s":""}</b>${ng?` · ${plur(ng,"groupe")} repris de la colonne « Groupe »`:""}<p class="small muted" style="margin:4px 0 8px">${list.slice(0,6).map(x=>esc(x.n)).join(", ")}${list.length>6?"…":""}</p>
+ <div class="row"><button class="btn sm main" type="button" data-act="impadd">Ajouter à la classe</button><button class="btn sm" type="button" data-act="imprep">Remplacer la liste</button><button class="btn sm ghost" type="button" data-act="impcancel">Annuler</button></div></div>`;}
+function impApply(replace){const c=C();if(!IMP)return;
+ if(replace){c.el=[];c.fi=c.fi.filter(f=>!f.obs);}
+ const gmap={};c.gr.forEach(g=>gmap[g.nom.toLowerCase()]=g.id);
+ IMP.forEach(x=>{let gid="";if(x.g){const k=("Groupe "+x.g).toLowerCase(),k2=x.g.toLowerCase();gid=gmap[k2]||gmap[k]||"";if(!gid){const g={id:uid("g"),nom:/^\d+$/.test(x.g)?"Groupe "+x.g:x.g};c.gr.push(g);gid=g.id;gmap[g.nom.toLowerCase()]=g.id;gmap[k2]=g.id;}}c.el.push({id:uid("e"),n:x.n,g:gid});});
+ const n=IMP.length;IMP=null;save();renderClassSel();rClasse();toast(plur(n,"élève")+" ajouté"+(n>1?"s":""));}
+
+/* ---------- vue Classe (3 étapes) ---------- */
+const STEPS=["La classe","Les groupes","Les séances"];
+function stepSum(k){const c=C();const sg=c.el.filter(e=>!e.g).length;return[plur(c.el.length,"élève")+" · "+(c.niv==="l"?"lycée":"collège"),plur(c.gr.length,"groupe")+(c.el.length?" · "+(sg?sg+" sans groupe":"tous placés"):""),plur(c.se.length,"séance")][k];}
+function rClasse(){const c=C(),i=UI.step,v=$("#v-classe");
+ v.innerHTML=`<div class="eyebrow">Ma classe</div><h2 class="h2">${esc(c.nom)}</h2>
+ <nav class="stn" aria-label="Étapes">${STEPS.map((t,k)=>`<button type="button" data-act="step" data-n="${k}" aria-current="${k===i?"step":"false"}"><span class="sn">${k+1}</span><span class="stt"><b>${t}</b><small>${esc(stepSum(k))}</small></span></button>`).join("")}</nav>
+ <div>${[stClasse,stGroupes,stSeances][i]()}</div>
+ <div class="stf">${i?`<button class="btn" type="button" data-act="step" data-n="${i-1}">← ${STEPS[i-1]}</button>`:""}${i<2?`<button class="btn dark" type="button" data-act="step" data-n="${i+1}">Suivant : ${STEPS[i+1]} →</button>`:`<button class="btn main" type="button" data-go="saisie">Ouvrir la saisie →</button>`}</div>`;
+}
+function stClasse(){const c=C();
+ return `<div class="grid g2">
+  <div class="card"><h3 style="font-size:1.2rem;margin-bottom:8px">La classe</h3>
+   <div class="row" style="align-items:flex-end"><div style="flex:1 1 200px"><label class="f" for="cl-nom">Nom de la classe</label><input type="text" id="cl-nom" data-cf="nom" value="${esc(c.nom)}" maxlength="40"></div><button class="btn sm" type="button" data-act="newcls">➕ Nouvelle classe</button><button class="btn sm ghost danger" type="button" data-act="delcls">Supprimer la classe</button></div>
+   <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-act="cniv" data-v="c" aria-pressed="${c.niv==="c"}">Collège</button><button type="button" data-act="cniv" data-v="l" aria-pressed="${c.niv==="l"}">Lycée</button></div>
+   <p class="note" style="margin-top:10px">Chaque classe garde ses élèves, ses groupes, ses séances et ses fiches. Passez de l’une à l’autre avec le menu « Classe » en haut.</p></div>
+  <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Importer la liste des élèves</h3>
+   <p class="small">Fichier CSV de Pronote, de l’ENT ou d’un tableur, ou liste collée (un élève par ligne). Une colonne « Groupe » est reprise si elle existe.</p>
+   <div class="row" style="margin-top:8px"><button class="btn sm main" type="button" data-act="impfile">📄 Choisir un fichier CSV</button><button class="btn sm" type="button" data-act="imppaste">📋 Coller une liste</button><input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain" hidden></div>
+   <div id="impPaste" hidden style="margin-top:10px"><textarea id="impText" placeholder="DUPONT Léa&#10;MARTIN Hugo&#10;…"></textarea><div class="row" style="margin-top:6px"><button class="btn sm dark" type="button" data-act="impread">Lire la liste</button></div></div>
+   <div id="impBox"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="hd2"><h3 style="font-size:1.2rem">Élèves <span class="tag">${c.el.length}</span></h3><div class="row"><button class="btn sm main" type="button" data-act="addel">➕ Ajouter un élève</button>${c.el.length?`<button class="btn sm ghost" type="button" data-act="sortel">Trier de A à Z</button>`:""}</div></div>
+  ${c.el.length?`<div class="egrid">${c.el.map(e=>`<div class="ecard"><span class="ini">${esc(e.n.split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase())}</span><input type="text" class="en" data-en="${esc(e.id)}" value="${esc(e.n)}" maxlength="60" aria-label="Nom de l’élève"><button class="ex" type="button" data-act="delel" data-id="${esc(e.id)}" aria-label="Retirer ${esc(e.n)}" title="Retirer">✕</button></div>`).join("")}</div>`:`<div class="empty">Aucun élève pour l’instant. Importez la liste, ou ajoutez les élèves un par un.<div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm" type="button" data-act="demo">Essayer avec une classe d’exemple</button></div></div>`}
+ </div>`;
+}
+function stGroupes(){const c=C();const free=c.el.filter(e=>!e.g);
+ const opt=e=>`<option value="">— sans groupe —</option>`+c.gr.map(g=>`<option value="${esc(g.id)}"${e.g===g.id?" selected":""}>${esc(g.nom)}</option>`).join("");
+ return `<div class="card"><div class="hd2"><h3 style="font-size:1.2rem">Les groupes <span class="tag">${c.gr.length}</span></h3><div class="row"><button class="btn sm main" type="button" data-act="addgr">➕ Ajouter un groupe</button></div></div>
+  <div class="row" style="margin:4px 0 10px"><span class="small" style="font-weight:700">Former les groupes au hasard :</span><div class="seg" role="group" aria-label="Taille des groupes">${[3,4,5,6].map(n=>`<button type="button" data-act="mkgr" data-n="${n}">par ${n}</button>`).join("")}</div><button class="btn sm ghost" type="button" data-act="cleargr">Vider les groupes</button></div>
+  <p class="note">Touchez le nom d’un groupe pour le renommer. Les groupes servent au tirage, aux projets, à la fiche du public et au suivi.</p>
+  <div class="ggrid" style="margin-top:12px">${c.gr.map(g=>{const m=members(c,g.id);return `<div class="gbox"><div class="eh"><input type="text" class="en" data-gn="${esc(g.id)}" value="${esc(g.nom)}" maxlength="30" aria-label="Nom du groupe"><button class="ex" type="button" data-act="delgr" data-id="${esc(g.id)}" aria-label="Supprimer ${esc(g.nom)}" title="Supprimer le groupe">✕</button></div><div class="mem">${m.length?m.map(e=>`<span class="tag">${esc(e.n)}</span>`).join(""):`<span class="small muted">Aucun élève</span>`}</div></div>`;}).join("")||`<div class="empty">Aucun groupe.</div>`}</div>
+ </div>
+ ${c.el.length?`<div class="card" style="margin-top:14px"><div class="hd2"><h3 style="font-size:1.2rem">Placer les élèves</h3>${free.length?`<span class="tag">${plur(free.length,"élève")} sans groupe</span>`:`<span class="tag ok">Tous les élèves sont placés</span>`}</div>
+  <div class="scroll" style="max-height:none"><table class="tbl"><thead><tr><th>Élève</th><th>Groupe</th></tr></thead><tbody>${c.el.map(e=>`<tr><td>${esc(e.n)}</td><td><select data-eg="${esc(e.id)}" aria-label="Groupe de ${esc(e.n)}">${opt(e)}</select></td></tr>`).join("")}</tbody></table></div></div>`:`<div class="empty" style="margin-top:14px">Importez d’abord la liste des élèves (étape 1) pour les placer dans les groupes. Les groupes peuvent aussi rester sans élèves.</div>`}`;
+}
+function stSeances(){const c=C();
+ return `<div class="card"><div class="hd2"><h3 style="font-size:1.2rem">Les séances <span class="tag">${c.se.length}</span></h3><button class="btn sm main" type="button" data-act="addse">➕ Nouvelle séance</button></div>
+ <p class="note">Chaque fiche du public et chaque suivi des groupes est rangé dans une séance. Une séance est créée d’elle-même à la première saisie du jour.</p>
+ ${c.se.length?`<table class="tbl" style="margin-top:10px"><thead><tr><th>Séance</th><th>Date</th><th class="n">Fiches</th><th></th></tr></thead><tbody>${c.se.map(se=>`<tr><td><input type="text" data-sl="${esc(se.id)}" value="${esc(se.lab)}" maxlength="40" aria-label="Nom de la séance"></td><td><input type="date" data-sd="${esc(se.id)}" value="${esc(se.date)}" aria-label="Date de la séance"></td><td class="n">${c.fi.filter(f=>f.se===se.id).length}</td><td class="n"><button class="ex" type="button" data-act="delse" data-id="${esc(se.id)}" aria-label="Supprimer ${esc(se.lab)}" title="Supprimer la séance">✕</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty" style="margin-top:10px">Aucune séance pour l’instant.</div>`}</div>`;
+}
+function randomGroups(n){const c=C();if(!c.el.length){toast("Importez d’abord la liste des élèves");return;}
+ const k=Math.max(1,Math.round(c.el.length/n));while(c.gr.length<k)c.gr.push({id:uid("g"),nom:"Groupe "+(c.gr.length+1)});
+ const gs=c.gr.slice(0,k);shuffle(c.el).forEach((e,i)=>{e.g=gs[i%k].id;});save();rClasse();toast(plur(k,"groupe")+" formé"+(k>1?"s":"")+" au hasard");}
+function demoClass(){const noms=["Léa D.","Hugo M.","Inès B.","Noé L.","Jade R.","Sacha P.","Lina F.","Tom G.","Maëlys C.","Adam V.","Chloé T.","Nathan H.","Zoé K.","Ethan S.","Manon A.","Yanis O.","Camille E.","Lucas N.","Rose J.","Malo W.","Alice Q.","Gabin U.","Louise Y.","Rayan Z."];
+ const c=blankClass("4e B (exemple)");c.demo=true;c.niv="c";c.gr=[1,2,3,4,5,6].map(i=>({id:uid("g"),nom:"Groupe "+i}));c.el=noms.map((n,i)=>({id:uid("e"),n,g:c.gr[i%6].id}));
+ const d=new Date();const d1=new Date(d.getTime()-7*864e5).toISOString().slice(0,10);c.se=[{id:uid("s"),lab:"Séance 1",date:d1},{id:uid("s"),lab:"Séance 2",date:today()}];
+ const items=[];Object.keys(GRILLE).forEach(k=>GRILLE[k].forEach(v=>items.push(k+"|"+v)));const ap=APC.c;
+ c.se.forEach((se,si)=>c.gr.forEach((g,gi)=>{c.sv[se.id]=c.sv[se.id]||{};c.sv[se.id][g.id]={et:Math.min(5,1+si*2+(gi%2)),com:si?"Phrase fixée, structure à construire":""};
+  for(let k=0;k<3;k++){const sel={};shuffle(items).slice(0,7).forEach(x=>sel[x]=1);const a={};ap.forEach((t,j)=>a[t]=Math.min(4,1+((gi+j+k+si*2)%4)));const obs=c.el.filter(e=>e.g!==g.id)[(gi*3+k+si)%18];
+   c.fi.push({id:uid("f"),t:Date.now()-((1-si)*7*864e5)+k*6e4,se:se.id,g:g.id,obs:obs?obs.id:"",sel,plots:{0:1,1:(gi+k)%3===0?2:1,2:1},ap:a,coeur:["Le porté à la fin","Le canon au début","La traversée lente","Le contraste vite / lent"][(gi+k)%4],ph:["Une diagonale et un cercle","De la tension","La tempête"]});}}));
+ S.classes.push(c);S.cid=c.id;S.niv="c";UI.sv="";save();refreshAll();toast("Classe d’exemple ajoutée");}
+
+/* ---------- actions ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const c=C(),a=b.dataset.act;
+ if(a==="step"){UI.step=+b.dataset.n;rClasse();window.scrollTo(0,0);}
+ else if(a==="newcls")newClass();
+ else if(a==="demo")demoClass();
+ else if(a==="delcls")ask("Supprimer la classe ?","« "+c.nom+" », ses élèves, ses groupes, ses séances et ses fiches seront effacés de ce navigateur.","Supprimer",()=>{S.classes=S.classes.filter(x=>x.id!==c.id);S.cid="";norm();UI.step=0;save();refreshAll();toast("Classe supprimée");});
+ else if(a==="cniv"){c.niv=b.dataset.v;S.niv=c.niv;save();refreshAll();}
+ else if(a==="impfile")$("#impFile").click();
+ else if(a==="imppaste"){$("#impPaste").hidden=false;$("#impText").focus();}
+ else if(a==="impread")impPreview(readList($("#impText").value));
+ else if(a==="impadd")impApply(false);
+ else if(a==="imprep")ask("Remplacer la liste ?","Les élèves de la classe seront remplacés par la nouvelle liste. Les fiches déjà remplies restent, sans le nom du spectateur.","Remplacer",()=>impApply(true));
+ else if(a==="impcancel"){IMP=null;$("#impBox").innerHTML="";}
+ else if(a==="addel"){const el={id:uid("e"),n:"Nouvel élève",g:""};c.el.push(el);save();renderClassSel();rClasse();const i=$(`[data-en="${el.id}"]`);if(i){i.focus();i.select();}}
+ else if(a==="sortel"){c.el.sort((x,y)=>x.n.localeCompare(y.n,"fr"));save();rClasse();}
+ else if(a==="delel"){const el=elOf(c,b.dataset.id);if(!el)return;c.el=c.el.filter(x=>x.id!==el.id);save();renderClassSel();rClasse();toast(el.n+" retiré de la classe");}
+ else if(a==="addgr"){c.gr.push({id:uid("g"),nom:"Groupe "+(c.gr.length+1)});save();rClasse();}
+ else if(a==="delgr"){const g=grOf(c,b.dataset.id);if(!g)return;ask("Supprimer ce groupe ?","« "+g.nom+" » sera supprimé. Ses élèves passent sans groupe ; les fiches déjà remplies pour ce groupe sont aussi effacées.","Supprimer",()=>{c.gr=c.gr.filter(x=>x.id!==g.id);c.el.forEach(x=>{if(x.g===g.id)x.g="";});c.fi=c.fi.filter(f=>f.g!==g.id);save();rClasse();});}
+ else if(a==="mkgr")ask("Former les groupes au hasard ?","Les élèves seront répartis au hasard dans des groupes de "+b.dataset.n+" environ. Les groupes actuels sont gardés et complétés si besoin.","Former les groupes",()=>randomGroups(+b.dataset.n));
+ else if(a==="cleargr"){c.el.forEach(x=>x.g="");save();rClasse();toast("Tous les élèves sont sans groupe");}
+ else if(a==="addse"){addSe(c);rClasse();}
+ else if(a==="delse"){const se=c.se.find(x=>x.id===b.dataset.id);if(!se)return;ask("Supprimer cette séance ?","« "+se.lab+" », ses fiches et son suivi seront effacés.","Supprimer",()=>{c.se=c.se.filter(x=>x.id!==se.id);c.fi=c.fi.filter(f=>f.se!==se.id);delete c.sv[se.id];if(UI.sv===se.id)UI.sv="";save();rClasse();});}
+ else if(a==="grtirage"){if(!c.gr.length){toast("Créez d’abord des groupes dans l’onglet Classe");return;}setNb(c.gr.length);draw(true);}
+});
+document.addEventListener("input",e=>{const t=e.target,c=C();
+ if(t.dataset.cf==="nom"){c.nom=t.value.slice(0,40)||"Ma classe";save();renderClassSel();}
+ else if(t.dataset.en){const el=elOf(c,t.dataset.en);if(el){el.n=t.value.slice(0,60);save();}}
+ else if(t.dataset.gn){const g=grOf(c,t.dataset.gn);if(g){g.nom=t.value.slice(0,30)||"Groupe";save();}}
+ else if(t.dataset.sl){const se=c.se.find(x=>x.id===t.dataset.sl);if(se){se.lab=t.value.slice(0,40);save();}}
+});
+document.addEventListener("change",e=>{const t=e.target,c=C();
+ if(t.dataset.eg!=null&&t.dataset.eg!==""){const el=elOf(c,t.dataset.eg);if(el){el.g=t.value;save();const st=$$(".stn small")[1];if(st)st.textContent=stepSum(1);$$(".gbox").forEach(()=>{});rClasse();}}
+ else if(t.dataset.sd){const se=c.se.find(x=>x.id===t.dataset.sd);if(se){se.date=t.value;save();}}
+ else if(t.id==="impFile"){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let txt=String(r.result);if(/\uFFFD/.test(txt)){const r2=new FileReader();r2.onload=()=>impPreview(readList(String(r2.result)));r2.readAsText(f,"windows-1252");return;}impPreview(readList(txt));};r.readAsText(f,"utf-8");t.value="";}
+});
+
+/* ========== FICHE DU PUBLIC : À IMPRIMER ========== */
+const cb='<span class="cb"></span>';
+function ficheSheet(c,g,se){const sec=S.fiche.sec,ap=APC[c.niv],m=g?members(c,g.id):[];
+ let h=`<div class="fsheet"><div class="fh"><div><b>Fiche du spectateur</b><span>Danse de création · ${esc(c.nom)} · ${c.niv==="l"?"lycée":"collège"}</span></div><div class="fl">Spectateur : <i></i></div></div>
+ <div class="fl2"><span>Groupe regardé : <b>${g?esc(g.nom):""}</b>${g?"":"<i></i>"}</span><span>Séance : ${se?esc(seLab(se)):"<i></i>"}</span></div>${m.length?`<p class="fm">Danseurs : ${m.map(e=>esc(e.n)).join(", ")}</p>`:""}`;
+ if(sec.vu)h+=`<h4>Ce que j’ai vu <small>(coche)</small></h4>`+Object.keys(GRILLE).map(k=>`<p class="fg"><b>${esc(k)}</b> ${GRILLE[k].map(v=>`<span>${cb}${esc(v)}</span>`).join(" ")}</p>`).join("");
+ if(sec.cmd)h+=`<h4>La commande</h4><table class="ft"><tr><th></th><th>Vu</th><th>Pas vu</th></tr>${PLOTS.map(p=>`<tr><td>${esc(p)}</td><td>${cb}</td><td>${cb}</td></tr>`).join("")}</table>`;
+ if(sec.ap)h+=`<h4>Mon appréciation</h4><table class="ft"><tr><th></th>${ECH.map(x=>`<th>${x}</th>`).join("")}</tr>${ap.map(t=>`<tr><td>${esc(t)}</td>${ECH.map(()=>`<td>${cb}</td>`).join("")}</tr>`).join("")}</table>`;
+ if(sec.coeur)h+=`<h4>Mon coup de cœur</h4><div class="lines"><i></i></div>`;
+ if(sec.ph)h+=`<h4>Les trois phrases</h4>`+PHR.map(p=>`<p class="ph">${esc(p)}</p><div class="lines"><i></i></div>`).join("");
+ return h+`</div>`;}
+function ficheTable(c,se){const sec=S.fiche.sec,gs=c.gr.length?c.gr:[{id:"",nom:"Groupe"}],ap=APC[c.niv];
+ const col=gs.map(()=>"<td></td>").join("");let rows="";
+ if(sec.vu)Object.keys(GRILLE).forEach(k=>{rows+=`<tr class="sub"><td colspan="${gs.length+1}">${esc(k)}</td></tr>`+GRILLE[k].map(v=>`<tr><td>${esc(v)}</td>${col}</tr>`).join("");});
+ if(sec.cmd){rows+=`<tr class="sub"><td colspan="${gs.length+1}">La commande (V vu, PV pas vu)</td></tr>`+PLOTS.map(p=>`<tr><td>${esc(p)}</td>${col}</tr>`).join("");}
+ if(sec.ap){rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon appréciation (de 1 « pas encore » à 4 « tout à fait »)</td></tr>`+ap.map(t=>`<tr><td>${esc(t)}</td>${col}</tr>`).join("");}
+ if(sec.coeur)rows+=`<tr class="sub"><td colspan="${gs.length+1}">Mon coup de cœur</td></tr><tr class="tall"><td>Le moment que je retiens</td>${col}</tr>`;
+ if(sec.ph)rows+=`<tr class="sub"><td colspan="${gs.length+1}">Les trois phrases</td></tr>`+PHR.map(p=>`<tr class="tall"><td>${esc(p)}</td>${col}</tr>`).join("");
+ return `<div class="fsheet wide"><div class="fh"><div><b>Fiche du spectateur · toute la séance</b><span>Danse de création · ${esc(c.nom)}${se?" · "+esc(seLab(se)):""}</span></div><div class="fl">Spectateur : <i></i></div></div>
+ <table class="ft grid"><tr><th></th>${gs.map(g=>`<th>${esc(g.nom)}</th>`).join("")}</tr>${rows}</table></div>`;}
+function ficheHtml(){const c=C(),se=curSe(c);
+ if(S.fiche.fmt==="tab")return ficheTable(c,se);
+ if(S.fiche.fmt==="blank")return ficheSheet(c,null,se);
+ return (c.gr.length?c.gr:[null]).map(g=>ficheSheet(c,g,se)).join("");}
+function rFiche(){const c=C(),v=$("#v-fiche"),se=curSe(c);
+ v.innerHTML=`<div class="eyebrow">Le rôle de spectateur</div><h2 class="h2">La fiche <span class="acc">du public.</span></h2>
+ <p class="lead">Pendant le passage d’un groupe, les spectateurs cochent ce qu’ils voient. Après, ils utilisent les trois phrases pour en parler avec bienveillance. La fiche s’imprime, ou se remplit en direct dans l’onglet Saisie.</p>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Ce que contient la fiche</h3>
+   <p class="note">Ces choix valent pour la fiche imprimée et pour la saisie en direct.</p>
+   <div class="stack" style="margin-top:10px">${SECS.map(s=>`<label class="opt"><input type="checkbox" data-fs="${s[0]}" ${S.fiche.sec[s[0]]?"checked":""}><span><b>${esc(s[1])}</b><small>${esc(s[2])}</small></span></label>`).join("")}</div></div>
+  <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Imprimer</h3>
+   <span class="f">Présentation</span><div class="seg" role="group" aria-label="Présentation de la fiche">${[["grp","Une fiche par groupe"],["tab","Un tableau pour la séance"],["blank","Une fiche vierge"]].map(([k,t])=>`<button type="button" data-ff="${k}" aria-pressed="${S.fiche.fmt===k}">${t}</button>`).join("")}</div>
+   <p class="note" style="margin-top:8px">${S.fiche.fmt==="grp"?`${plur(Math.max(1,c.gr.length),"page")}, une par groupe de « ${esc(c.nom)} », avec les danseurs. Imprimez-en autant que de spectateurs.`:S.fiche.fmt==="tab"?`Une seule page par spectateur : une colonne par groupe de « ${esc(c.nom)} ». Pratique quand chacun regarde tous les passages.`:"Une page à compléter à la main, sans nom de groupe."}</p>
+   <p class="note">Séance : ${se?esc(seLab(se)):"aucune (la ligne restera à compléter)"}.</p>
+   <div class="row" style="margin-top:10px"><button class="btn main" type="button" id="fi-print">🖨️ Imprimer la fiche</button><button class="btn" type="button" data-go="saisie">✍️ Saisir en direct</button></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 style="font-size:1.2rem;margin-bottom:10px">Aperçu</h3><div class="prev">${ficheHtml()}</div></div>`;
+ $("#fi-print").onclick=printFiche;}
+function printFiche(){const z=$("#printzone");z.innerHTML=ficheHtml();document.body.classList.add("pz");let st=null;if(S.fiche.fmt==="tab"){document.body.classList.add("pzl");st=document.createElement("style");st.textContent="@page{size:A4 landscape;margin:10mm}";document.head.appendChild(st);}
+ const done=()=>{document.body.classList.remove("pz","pzl");z.innerHTML="";if(st)st.remove();window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();setTimeout(()=>{if(!matchMedia("print").matches&&document.body.classList.contains("pz")&&!("onafterprint" in window))done();},1500);}
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.fs){S.fiche.sec[t.dataset.fs]=t.checked;save();rFiche();}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ff]");if(!b)return;S.fiche.fmt=b.dataset.ff;save();rFiche();});
+
+/* ========== SAISIE (fiche du spectateur en direct, suivi des groupes) ========== */
+function seBar(c){const se=curSe(c);
+ return `<div class="card sebar"><div class="row" style="align-items:flex-end"><div style="flex:1 1 220px"><label class="f" for="se-sel">Séance</label><select id="se-sel">${c.se.length?c.se.map(s=>`<option value="${esc(s.id)}"${se&&s.id===se.id?" selected":""}>${esc(seLab(s))}</option>`).join(""):`<option value="">Aucune séance : elle sera créée à la première saisie</option>`}</select></div><button class="btn sm" type="button" data-act2="newse">➕ Nouvelle séance</button></div>
+ <div class="seg" role="group" aria-label="Type de saisie" style="margin-top:12px"><button type="button" data-sm="fiche" aria-pressed="${UI.mode==="fiche"}">👁️ Fiche du spectateur</button><button type="button" data-sm="suivi" aria-pressed="${UI.mode==="suivi"}">📋 Suivi des groupes</button></div></div>`;}
+function rSaisie(){const c=C(),v=$("#v-saisie");
+ v.innerHTML=`<div class="eyebrow">Saisie en direct</div><h2 class="h2">${UI.mode==="fiche"?`Regarder, ressentir, <span class="acc">dire.</span>`:`Le suivi <span class="acc">des groupes.</span>`}</h2>
+ <p class="lead">${UI.mode==="fiche"?"Sur la tablette qui passe de main en main : le spectateur choisit le groupe regardé, remplit sa fiche et la valide. La fiche suivante repart à zéro.":"Pour vous, à chaque séance : l’étape de la démarche atteinte par chaque groupe et une remarque."}</p>
+ ${seBar(c)}<div id="sz">${UI.mode==="fiche"?szFiche(c):szSuivi(c)}</div>`;}
+function szFiche(c){const r=S.rg,sec=S.fiche.sec,se=curSe(c);
+ if(!c.gr.length)return `<div class="empty" style="margin-top:14px">Aucun groupe dans « ${esc(c.nom)} ». <button class="btn sm" type="button" data-go="classe">Créer les groupes</button></div>`;
+ if(r.g&&!grOf(c,r.g))r.g="";
+ const n=se?c.fi.filter(f=>f.se===se.id).length:0;
+ const obsOpts=`<option value="">— sans nom —</option>`+c.el.filter(e=>!r.g||e.g!==r.g).map(e=>`<option value="${esc(e.id)}"${r.obs===e.id?" selected":""}>${esc(e.n)}</option>`).join("");
+ let h=`<div class="card" style="margin-top:14px"><span class="f">Groupe regardé</span><div class="gpick">${c.gr.map(g=>{const k=se?c.fi.filter(f=>f.se===se.id&&f.g===g.id).length:0;return `<button type="button" data-rgg="${esc(g.id)}" aria-pressed="${r.g===g.id}"><b>${esc(g.nom)}</b><small>${esc(members(c,g.id).map(e=>e.n.split(" ")[0]).join(", ")||"—")}</small>${k?`<span class="tag">${plur(k,"fiche")}</span>`:""}</button>`;}).join("")}</div>
+  ${c.el.length?`<div style="margin-top:12px;max-width:360px"><label class="f" for="rg-obs">Spectateur</label><select id="rg-obs">${obsOpts}</select></div>`:""}</div>`;
+ if(!r.g)return h+`<div class="empty" style="margin-top:14px">Choisis d’abord le groupe que tu regardes.</div>`;
+ h+=`<div class="grid g2" style="margin-top:14px">`;
+ let left="",right="";
+ if(sec.vu)left+=`<div class="card gr"><h3 style="font-size:1.15rem;margin-bottom:6px">Ce que j’ai vu</h3>${Object.keys(GRILLE).map(k=>`<div style="margin-top:12px"><h3>${esc(k)}</h3><div class="row">${GRILLE[k].map(v=>{const id=k+"|"+v;return `<button type="button" class="chip" data-gr="${esc(id)}" aria-pressed="${!!r.sel[id]}">${esc(v)}</button>`;}).join("")}</div></div>`).join("")}</div>`;
+ if(sec.cmd)right+=`<div class="card"><h3 style="font-size:1.15rem">La commande</h3><p class="small muted">Touche un plot : vu, puis pas vu, puis à observer.</p><div class="plots" style="margin-top:10px">${PLOTS.map((p,i)=>`<button type="button" class="plot" data-plot="${i}" data-v="${r.plots[i]||0}">${esc(p)}<span class="dot"></span><span class="small muted">${["à observer","vu","pas vu"][r.plots[i]||0]}</span></button>`).join("")}</div></div>`;
+ if(sec.ap)right+=`<div class="card"><h3 style="font-size:1.15rem;margin-bottom:6px">Mon appréciation</h3>${APC[c.niv].map((t,i)=>`<div class="apr"><span>${esc(t)}</span><div class="seg" role="group" aria-label="${esc(t)}">${ECH.map((x,j)=>`<button type="button" data-ap="${i}" data-v="${j+1}" aria-pressed="${r.ap[t]===j+1}">${x}</button>`).join("")}</div></div>`).join("")}</div>`;
+ if(sec.coeur)right+=`<div class="card"><label class="f" for="rg-coeur" style="font-size:1.05rem">Mon coup de cœur</label><textarea id="rg-coeur" data-rgf="coeur" placeholder="Le moment que je retiens…">${esc(r.coeur)}</textarea></div>`;
+ if(sec.ph)right+=`<div class="card stack"><h3 style="font-size:1.15rem">Les trois phrases</h3>${PHR.map((p,i)=>`<div><label class="f" for="ph${i}">${esc(p)}</label><textarea id="ph${i}" data-rgph="${i}">${esc(r.ph[i]||"")}</textarea></div>`).join("")}</div>`;
+ if(!left&&!right)return h+`</div><div class="empty">La fiche est vide : choisissez son contenu dans l’onglet Fiche du public.</div>`;
+ h+=(left?`<div>${left}</div><div class="stack">${right}</div>`:`<div class="stack">${right}</div><div></div>`)+`</div>`;
+ h+=`<div class="vbar"><button class="btn main big" type="button" id="rg-ok">✅ Valider ma fiche</button><button class="btn ghost" type="button" id="rg-clear">Effacer</button><span class="small muted">${se?esc(seLab(se))+" · "+plur(n,"fiche")+" reçue"+(n>1?"s":""):"Première fiche : la séance du jour sera créée."}</span></div>`;
+ return h;}
+function szSuivi(c){const se=curSe(c);
+ if(!c.gr.length)return `<div class="empty" style="margin-top:14px">Aucun groupe dans « ${esc(c.nom)} ». <button class="btn sm" type="button" data-go="classe">Créer les groupes</button></div>`;
+ if(!se)return `<div class="empty" style="margin-top:14px">Aucune séance. <button class="btn sm main" type="button" data-act2="newse">Créer la séance du jour</button></div>`;
+ const sv=c.sv[se.id]||{};
+ return `<div class="sgrid" style="margin-top:14px">${c.gr.map(g=>{const o=sv[g.id]||{},m=members(c,g.id),k=c.fi.filter(f=>f.se===se.id&&f.g===g.id).length;return `<div class="card"><div class="hd2"><h3 style="font-size:1.2rem">${esc(g.nom)}</h3>${k?`<span class="tag">${plur(k,"fiche")} du public</span>`:""}</div>
+  <p class="small muted">${esc(m.map(e=>e.n).join(", ")||"Aucun élève")}</p>
+  <span class="f" style="margin-top:10px">Étape atteinte</span><div class="seg et" role="group" aria-label="Étape atteinte par ${esc(g.nom)}">${ETAPES.map((s,i)=>`<button type="button" data-svg="${esc(g.id)}" data-et="${i+1}" aria-pressed="${o.et===i+1}" title="${esc(s.nom)}">${i+1}. ${esc(s.nom)}</button>`).join("")}</div>
+  <label class="f" for="sv-${esc(g.id)}" style="margin-top:10px">Remarque</label><input type="text" id="sv-${esc(g.id)}" data-svc="${esc(g.id)}" value="${esc(o.com||"")}" maxlength="140" placeholder="Ex. : phrase fixée, structure à construire"></div>`;}).join("")}</div>`;}
+function ensureSe(){const c=C();return curSe(c)||addSe(c);}
+document.addEventListener("click",e=>{const t=e.target;const c=C();
+ const sm=t.closest("[data-sm]");if(sm){UI.mode=sm.dataset.sm;rSaisie();return;}
+ const a2=t.closest("[data-act2]");if(a2&&a2.dataset.act2==="newse"){addSe(c);rSaisie();toast("Nouvelle séance créée");return;}
+ const gg=t.closest("[data-rgg]");if(gg){S.rg.g=gg.dataset.rgg;if(S.rg.obs&&(elOf(c,S.rg.obs)||{}).g===S.rg.g)S.rg.obs="";save();rSaisie();return;}
+ const ch=t.closest("#v-saisie [data-gr]");if(ch){const id=ch.dataset.gr;if(S.rg.sel[id])delete S.rg.sel[id];else S.rg.sel[id]=1;ch.setAttribute("aria-pressed",!!S.rg.sel[id]);save();return;}
+ const pl=t.closest("#v-saisie [data-plot]");if(pl){const i=pl.dataset.plot;S.rg.plots[i]=((S.rg.plots[i]||0)+1)%3;pl.dataset.v=S.rg.plots[i];pl.querySelector(".small").textContent=["à observer","vu","pas vu"][S.rg.plots[i]];save();return;}
+ const ap=t.closest("[data-ap]");if(ap){const k=APC[c.niv][+ap.dataset.ap],v=+ap.dataset.v;S.rg.ap[k]=S.rg.ap[k]===v?0:v;if(!S.rg.ap[k])delete S.rg.ap[k];ap.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",S.rg.ap[k]===+x.dataset.v));save();return;}
+ const et=t.closest("[data-et]");if(et){const se=ensureSe(),g=et.dataset.svg;c.sv[se.id]=c.sv[se.id]||{};const o=c.sv[se.id][g]=c.sv[se.id][g]||{};const v=+et.dataset.et;o.et=o.et===v?0:v;et.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",o.et===+x.dataset.et));save();return;}
+ if(t.closest("#rg-ok")){const r=S.rg;const empty=!Object.keys(r.sel).length&&!Object.keys(r.plots).some(k=>r.plots[k])&&!Object.keys(r.ap).length&&!r.coeur.trim()&&!r.ph.some(x=>x.trim());
+  if(!r.g){toast("Choisis le groupe regardé");return;}if(empty){toast("La fiche est vide");return;}
+  const se=ensureSe();c.fi.push({id:uid("f"),t:Date.now(),se:se.id,g:r.g,obs:r.obs||"",sel:r.sel,plots:r.plots,ap:r.ap,coeur:r.coeur.trim(),ph:r.ph.map(x=>x.trim())});
+  const g=r.g;S.rg=blankRg();S.rg.g=g;save();rSaisie();window.scrollTo(0,0);const k=c.fi.filter(f=>f.se===se.id&&f.g===g).length;toast("Fiche enregistrée pour "+(grOf(c,g)||{}).nom+" ("+plur(k,"fiche")+")");return;}
+ if(t.closest("#rg-clear")){const g=S.rg.g;S.rg=blankRg();S.rg.g=g;save();rSaisie();}
+});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.rgf){S.rg[t.dataset.rgf]=t.value;save();}
+ else if(t.dataset.rgph!=null&&t.dataset.rgph!==""){S.rg.ph[+t.dataset.rgph]=t.value;save();}
+ else if(t.dataset.svc){const c=C(),se=ensureSe(),g=t.dataset.svc;c.sv[se.id]=c.sv[se.id]||{};const o=c.sv[se.id][g]=c.sv[se.id][g]||{};o.com=t.value;save();}
+});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id==="se-sel"){UI.sv=t.value;const v=(location.hash||"").slice(1);if(RENDER[v])RENDER[v]();}
+ else if(t.id==="rg-obs"){S.rg.obs=t.value;save();}
+ else if(t.id==="sv-sel"){UI.sv=t.value;rSuivi();}
+});
+
+/* ========== SUIVI (par séance et par groupe) ========== */
+function stats(fis,niv){const n=fis.length,cnt={},pl=PLOTS.map(()=>[0,0]),ap={};
+ fis.forEach(f=>{Object.keys(f.sel||{}).forEach(k=>cnt[k]=(cnt[k]||0)+1);PLOTS.forEach((p,i)=>{const v=(f.plots||{})[i];if(v===1)pl[i][0]++;else if(v===2)pl[i][1]++;});Object.keys(f.ap||{}).forEach(k=>{if(!f.ap[k])return;ap[k]=ap[k]||[0,0];ap[k][0]+=f.ap[k];ap[k][1]++;});});
+ const allAp=Object.values(ap).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);
+ return{n,top:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,8).map(k=>[k,cnt[k]]),pl,ap,moy:allAp[1]?allAp[0]/allAp[1]:null};}
+function rSuivi(){const c=C(),v=$("#v-suivi");const all=UI.sv==="__all";const se=all?null:curSe(c);
+ const fis=c.fi.filter(f=>all||!se||f.se===se.id);
+ const gsel=UI.bg&&grOf(c,UI.bg)?UI.bg:"";
+ v.innerHTML=`<div class="eyebrow">Suivi</div><h2 class="h2">Séance après séance, <span class="acc">groupe par groupe.</span></h2>
+ <div class="card sebar" style="margin-top:14px"><div class="row" style="align-items:flex-end"><div style="flex:1 1 220px"><label class="f" for="sv-sel">Séance</label><select id="sv-sel"><option value="__all"${all?" selected":""}>Toutes les séances</option>${c.se.map(s=>`<option value="${esc(s.id)}"${se&&s.id===se.id?" selected":""}>${esc(seLab(s))}</option>`).join("")}</select></div>
+  <button class="btn sm" type="button" id="sv-csv">⬇️ Télécharger les fiches (CSV)</button><button class="btn sm" type="button" id="sv-csv2">⬇️ Télécharger le suivi (CSV)</button></div></div>
+ ${!c.fi.length&&!Object.keys(c.sv).length?`<div class="empty" style="margin-top:14px">Aucune fiche ni suivi pour « ${esc(c.nom)} ». Remplissez des fiches dans l’onglet Saisie.<div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm main" type="button" data-go="saisie">Ouvrir la saisie</button>${S.classes.some(x=>x.demo)?"":`<button class="btn sm" type="button" data-act="demo">Voir avec une classe d’exemple</button>`}</div></div>`:`
+ <div class="kv">${(()=>{const s=stats(fis,c.niv);return `<div><b>${s.n}</b><span>fiches du public</span></div><div><b>${s.moy?nf(s.moy)+" / 4":"—"}</b><span>appréciation moyenne</span></div><div><b>${plur(c.gr.length,"groupe")}</b><span>${plur(c.el.length,"élève")}</span></div><div><b>${c.se.length}</b><span>séance${c.se.length>1?"s":""}</span></div>`;})()}</div>
+ <div class="card" style="margin-top:4px"><h3 style="font-size:1.2rem;margin-bottom:8px">${all?"Évolution des groupes":"Les groupes pendant la séance"}</h3><div class="scroll" style="max-height:none">${all?evoTable(c):seTable(c,se,fis)}</div><p class="note" style="margin-top:6px">Touchez un groupe pour voir le détail des fiches.</p></div>
+ ${gsel?detail(c,grOf(c,gsel),fis.filter(f=>f.g===gsel),all?null:se):""}`}`;
+ const b1=$("#sv-csv"),b2=$("#sv-csv2");if(b1)b1.onclick=()=>csvFiches(c);if(b2)b2.onclick=()=>csvSuivi(c);}
+const etLab=n=>n?n+". "+ETAPES[n-1].nom:"—";
+function seTable(c,se,fis){const sv=se?(c.sv[se.id]||{}):{};
+ return `<table class="tbl"><thead><tr><th>Groupe</th><th>Étape atteinte</th><th class="n">Fiches</th><th class="n">Appréciation</th><th>Commande vue</th><th>Remarque</th></tr></thead><tbody>${c.gr.map(g=>{const f=fis.filter(x=>x.g===g.id),s=stats(f),o=sv[g.id]||{};
+  return `<tr class="rowb${UI.bg===g.id?" on":""}" data-bg="${esc(g.id)}" tabindex="0"><td><b>${esc(g.nom)}</b></td><td>${esc(etLab(o.et))}</td><td class="n">${s.n}</td><td class="n">${s.moy?bar(s.moy/4)+" "+nf(s.moy):"—"}</td><td>${s.n?PLOTS.map((p,i)=>`<span class="tag${s.pl[i][0]>=s.pl[i][1]&&s.pl[i][0]?" ok":""}" title="${esc(p)}">${esc(p.split(" ")[0])} ${s.pl[i][0]}/${s.pl[i][0]+s.pl[i][1]}</span>`).join(" "):"—"}</td><td class="small">${esc(o.com||"")}</td></tr>`;}).join("")}</tbody></table>`;}
+function evoTable(c){return `<table class="tbl"><thead><tr><th>Groupe</th>${c.se.map(s=>`<th>${esc(s.lab)}<br><small>${esc(dfr(s.date))}</small></th>`).join("")}</tr></thead><tbody>${c.gr.map(g=>`<tr class="rowb${UI.bg===g.id?" on":""}" data-bg="${esc(g.id)}" tabindex="0"><td><b>${esc(g.nom)}</b></td>${c.se.map(s=>{const o=(c.sv[s.id]||{})[g.id]||{},st=stats(c.fi.filter(f=>f.se===s.id&&f.g===g.id));return `<td><div>${o.et?`<span class="tag ok">${esc(etLab(o.et))}</span>`:`<span class="small muted">étape —</span>`}</div><div class="small">${st.n?plur(st.n,"fiche")+(st.moy?" · "+nf(st.moy)+" / 4":""):"<span class=\"muted\">pas de fiche</span>"}</div></td>`;}).join("")}</tr>`).join("")}</tbody></table>`;}
+const bar=p=>`<span class="mbar"><i style="width:${Math.round(Math.max(0,Math.min(1,p))*100)}%"></i></span>`;
+function detail(c,g,fis,se){const s=stats(fis,c.niv);
+ return `<div class="card" style="margin-top:14px"><div class="hd2"><h3 style="font-size:1.25rem">${esc(g.nom)} · ${se?esc(seLab(se)):"toutes les séances"}</h3><button class="btn sm ghost" type="button" data-bg="">Fermer</button></div>
+ <p class="small muted">${esc(members(c,g.id).map(e=>e.n).join(", ")||"Aucun élève")}</p>
+ ${!s.n?`<div class="empty" style="margin-top:10px">Aucune fiche du public pour ce groupe.</div>`:`<div class="grid g2" style="margin-top:10px">
+  <div><h4 class="dh">Le plus vu par le public</h4>${s.top.map(([k,n])=>`<div class="lb"><span>${esc(k.split("|")[1])} <small class="muted">${esc(k.split("|")[0])}</small></span>${bar(n/s.n)}<b>${n}</b></div>`).join("")||`<p class="small muted">Rien de coché.</p>`}
+   <h4 class="dh">La commande</h4>${PLOTS.map((p,i)=>`<div class="lb"><span>${esc(p)}</span>${bar(s.pl[i][0]/Math.max(1,s.pl[i][0]+s.pl[i][1]))}<b>${s.pl[i][0]}/${s.pl[i][0]+s.pl[i][1]}</b></div>`).join("")}</div>
+  <div><h4 class="dh">Appréciation moyenne</h4>${Object.keys(s.ap).map(k=>`<div class="lb"><span>${esc(k)}</span>${bar(s.ap[k][0]/s.ap[k][1]/4)}<b>${nf(s.ap[k][0]/s.ap[k][1])}</b></div>`).join("")||`<p class="small muted">Pas d’appréciation.</p>`}
+   <h4 class="dh">Coups de cœur</h4><ul class="dots small">${fis.filter(f=>f.coeur).map(f=>`<li>${esc(f.coeur)}</li>`).join("")||"<li class=\"muted\">Aucun</li>"}</ul></div></div>
+ <h4 class="dh">Les fiches</h4><div class="stack">${fis.slice().sort((a,b)=>b.t-a.t).map(f=>{const o=elOf(c,f.obs);const sx=c.se.find(x=>x.id===f.se);return `<div class="fcard"><div class="hd2"><b>${o?esc(o.n):"Spectateur sans nom"}</b><span class="row"><span class="small muted">${esc(sx?sx.lab:"")} · ${new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><button class="ex" type="button" data-delf="${esc(f.id)}" aria-label="Supprimer cette fiche" title="Supprimer cette fiche">✕</button></span></div>
+  ${PHR.map((p,i)=>f.ph&&f.ph[i]?`<p class="small"><b>${esc(p)}</b> ${esc(f.ph[i])}</p>`:"").join("")}${f.coeur?`<p class="small"><b>Coup de cœur :</b> ${esc(f.coeur)}</p>`:""}${Object.keys(f.sel||{}).length?`<p class="small muted">${Object.keys(f.sel).map(k=>esc(k.split("|")[1])).join(" · ")}</p>`:""}</div>`;}).join("")}</div>`}</div>`;}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-bg]");if(r&&$("#v-suivi").contains(r)){UI.bg=r.dataset.bg===UI.bg?"":r.dataset.bg;rSuivi();if(UI.bg){const d=$("#v-suivi .card:last-child");if(d&&d.scrollIntoView)d.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}return;}
+ const d=e.target.closest("[data-delf]");if(d){const c=C();ask("Supprimer cette fiche ?","La fiche sera effacée du suivi.","Supprimer",()=>{c.fi=c.fi.filter(f=>f.id!==d.dataset.delf);save();rSuivi();});}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const r=e.target.closest&&e.target.closest("tr[data-bg]");if(r)r.click();});
+function csvFiches(c){const ap=APC[c.niv];const L=[["Classe","Séance","Date","Groupe","Spectateur","Heure","Ce que j’ai vu",...PLOTS,...ap,"Coup de cœur",...PHR]];
+ c.fi.slice().sort((a,b)=>a.t-b.t).forEach(f=>{const se=c.se.find(x=>x.id===f.se)||{},g=grOf(c,f.g)||{},o=elOf(c,f.obs);L.push([c.nom,se.lab||"",dfr(se.date||""),g.nom||"",o?o.n:"",new Date(f.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),Object.keys(f.sel||{}).map(k=>k.split("|")[1]).join(" / "),...PLOTS.map((p,i)=>["","vu","pas vu"][(f.plots||{})[i]||0]),...ap.map(t=>(f.ap||{})[t]?ECH[f.ap[t]-1]:""),f.coeur||"",...PHR.map((p,i)=>(f.ph||[])[i]||"")]);});
+ download("Danse de création "+cleanName(c.nom)+" fiches du public.csv","\uFEFF"+L.map(csvLine).join("\r\n"),"text/csv;charset=utf-8");}
+function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","Étape atteinte","Remarque","Fiches du public","Appréciation moyenne (sur 4)"]];
+ c.gr.forEach(g=>c.se.forEach(se=>{const o=(c.sv[se.id]||{})[g.id]||{},s=stats(c.fi.filter(f=>f.se===se.id&&f.g===g.id));L.push([c.nom,g.nom,members(c,g.id).map(e=>e.n).join(", "),se.lab,dfr(se.date),o.et?ETAPES[o.et-1].nom:"",o.com||"",s.n,s.moy?nf(s.moy,2):""]);}));
+ download("Danse de création "+cleanName(c.nom)+" suivi des groupes.csv","\uFEFF"+L.map(csvLine).join("\r\n"),"text/csv;charset=utf-8");}
+
+const RENDER={classe:rClasse,fiche:rFiche,saisie:rSaisie,suivi:rSuivi};
+
 /* ========== DÉMARRAGE ========== */
 function init(){
+ norm();renderClassSel();if(C())S.niv=C().niv;
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
  $("#nbg").textContent=S.nbg;$("#w-ctr").checked=S.ctr;
- renderCats();renderLists();renderRes(false);renderHist();renderDeckUI();renderPile();renderParam();renderTfp();renderRg();renderRep();
+ renderCats();renderLists();renderRes(false);renderHist();renderDeckUI();renderPile();renderParam();renderTfp();renderRep();
  $("#pcard").classList.remove("flip");
  go((location.hash||"#accueil").slice(1),true);
 }
