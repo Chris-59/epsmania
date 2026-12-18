@@ -430,7 +430,7 @@ body.eleve .lp{display:none}
 body.eleve .le{display:inline}
 body.eleve [data-prof],body.eleve .hsel,body.eleve #b-set,body.eleve #pj-cmd,body.eleve #fi-cmd,body.eleve #rg-cmd,body.eleve #v-saisie .sebar,body.eleve .empty [data-go="classe"]{display:none!important}
 body.eleve #b-el{background:#E9C46A;border-color:#E9C46A;color:#22262B}
-body.eleve .tabs [data-elhide]{display:none!important}
+body.eleve .elno{display:none!important}
 .elban{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--oks);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:600}
 body.eleve .elban{display:flex}
 .elcard{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
@@ -495,19 +495,19 @@ body.eleve .elban{display:flex}
     <button class="tab" role="tab" data-go="tirage">Tirage</button>
     <button class="tab" role="tab" data-go="cartes">Cartes</button>
     <button class="tab" role="tab" data-go="parametres">Les 5 paramètres</button>
-    <button class="tab" role="tab" data-go="transformer" data-elhide>Transformer un geste</button>
-    <button class="tab" role="tab" data-go="procedes" data-elhide>Procédés</button>
+    <button class="tab" role="tab" data-go="transformer">Transformer un geste</button>
+    <button class="tab" role="tab" data-go="procedes">Procédés</button>
     <button class="tab" role="tab" data-go="construire">Construire</button>
     <button class="tab" role="tab" data-go="video">Se filmer</button>
     <button class="tab" role="tab" data-go="fiche" data-prof>Fiche du public</button>
     <button class="tab" role="tab" data-go="saisie"><span class="lp">Saisie</span><span class="le">Observer</span></button>
     <button class="tab" role="tab" data-go="suivi" data-prof>Suivi</button>
-    <button class="tab" role="tab" data-go="reperes" data-prof><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
+    <button class="tab" role="tab" data-go="reperes"><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
   </nav>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 20 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 35 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -539,14 +539,14 @@ body.eleve .elban{display:flex}
     <button type="button" data-prof data-go="fiche" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">👁️</span><b>Fiche du public</b><span>Choisir le contenu de la fiche du spectateur et l’imprimer, par groupe ou pour toute la séance.</span></button>
     <button type="button" data-go="saisie" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✍️</span><b><span class="lp">Saisie en direct</span><span class="le">Observer un groupe</span></b><span><span class="lp">Les spectateurs remplissent leur fiche sur la tablette ; vous notez l’étape atteinte par chaque groupe.</span><span class="le">Tu regardes un groupe danser et tu remplis ta fiche de spectateur.</span></span></button>
     <button type="button" data-prof data-go="suivi" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">📈</span><b>Suivi des séances</b><span>Ce que le public a vu, groupe par groupe et séance après séance, avec export pour le tableur.</span></button>
-    <button type="button" data-go="reperes" data-prof style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b><span class="lp">AFC, AFL et repères</span><span class="le">Repères</span></b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
+    <button type="button" data-go="reperes" style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b><span class="lp">AFC, AFL et repères</span><span class="le">Repères</span></b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
   </div>
 
   <div class="card elcard" data-prof style="margin-top:22px">
     <span class="ico">🎓</span>
     <div><div class="eyebrow">Pour les élèves</div><h2 class="h2" style="margin:2px 0 6px">Le mode élève</h2>
-    <p class="small muted">Sur la tablette de la classe ou sur leur téléphone, les élèves n’ont que ce qui leur sert : tirage, cartes, paramètres, procédés, projet du groupe, <b>se filmer</b> et la fiche du spectateur. La gestion de la classe, la commande et le suivi sont cachés.</p>
-    <div class="row" style="margin-top:12px"><button class="btn main sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div></div>
+    <p class="small muted">Sur la tablette de la classe ou sur leur téléphone, les élèves n’ont que les onglets que vous choisissez : par défaut tirage, cartes, paramètres, projet du groupe, <b>se filmer</b> et observer. La gestion de la classe, la commande et le suivi restent cachés.</p>
+    <div class="row" style="margin-top:12px"><button class="btn main sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="eltabs">⚙️ Choisir les onglets des élèves</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div></div>
   </div>
 
   <div class="card" style="margin-top:22px">
@@ -834,7 +834,7 @@ body.eleve .elban{display:flex}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer » ; « Transformer un geste » et « Procédés » restent sur l’accueil ; les repères (AFC · AFL) sont cachés. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 4 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Vous choisissez les onglets des élèves (« ⚙️ Onglets des élèves ») ; par défaut : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer ». Le lien pour les élèves reprend votre choix. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 4 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -1190,8 +1190,12 @@ const poolC=()=>allC().filter(x=>!S.off[x.id]);
 
 /* ========== NAVIGATION ========== */
 const VIEWS=["accueil","classe","tirage","cartes","parametres","transformer","procedes","construire","video","fiche","saisie","suivi","reperes"];
-const PROFV=["classe","fiche","suivi","reperes"];
-function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(S.mEl&&PROFV.indexOf(v)>=0)v="accueil";if(v!=="video"&&typeof vdStop==="function")vdStop(true);if(v==="saisie"&&S.mEl)UI.mode="fiche";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();fillSoon();}
+const PROFV=["classe","fiche","suivi"];
+const ELV=[["tirage","🎲","Tirage"],["cartes","🃏","Cartes"],["parametres","🧭","Les 5 paramètres"],["transformer","✨","Transformer un geste"],["procedes","🔁","Procédés"],["construire","🛠️","Construire"],["video","🎥","Se filmer"],["saisie","✍️","Observer"],["reperes","📚","Repères"]];
+const ELDEF=["tirage","cartes","parametres","construire","video","saisie"];
+function elTabs(){const k=ELV.map(x=>x[0]);const t=Array.isArray(S.elTabs)?S.elTabs.filter(x=>k.indexOf(x)>=0):ELDEF.slice();return t.length?t:ELDEF.slice();}
+function elOk(v){return ELV.every(x=>x[0]!==v)||elTabs().indexOf(v)>=0;}
+function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(S.mEl&&(PROFV.indexOf(v)>=0||!elOk(v)))v="accueil";if(v!=="video"&&typeof vdStop==="function")vdStop(true);if(v==="saisie"&&S.mEl)UI.mode="fiche";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();fillSoon();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
@@ -1439,7 +1443,7 @@ function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div c
 $("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Sauvegarde et réglages</h3>
  <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button></div>
  <div class="sep"></div><span class="f">Mode élève</span><p class="small muted">Pour la tablette de la classe ou le téléphone des élèves : seulement les ateliers utiles, et un code pour en sortir si vous le souhaitez.</p>
- <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="eltabs">⚙️ Onglets des élèves</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div>
  <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos classes, vos fiches, vos ajouts et vos projets, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
  <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="s-exp">⬇️ Télécharger une sauvegarde</button><label class="btn sm" for="s-imp" style="cursor:pointer">⬆️ Ouvrir une sauvegarde</label><input type="file" id="s-imp" accept=".json,application/json" hidden></div>
  <div class="sep"></div><span class="f">Effacer</span><div class="row"><button class="btn sm" type="button" id="s-rst">Tout effacer</button></div>
@@ -1767,10 +1771,19 @@ function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","É
 
 
 /* ========== MODE ÉLÈVE ========== */
-function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);if(S.mEl)UI.mode="fiche";const b=$("#b-el");if(b){const t=S.mEl?"Quitter le mode élève":"Passer en mode élève";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",!!S.mEl);}}
-function elLink(){return location.origin+location.pathname+"?eleve=1";}
+function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);$$("[data-go]").forEach(b=>b.classList.toggle("elno",!elOk(b.dataset.go)));if(S.mEl)UI.mode="fiche";const b=$("#b-el");if(b){const t=S.mEl?"Quitter le mode élève":"Passer en mode élève";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",!!S.mEl);}}
+function elLink(){return location.origin+location.pathname+"?eleve=1&o="+elTabs().join(".");}
+function elPick(){const t=elTabs();return `<span class="f" style="margin-top:12px">Onglets des élèves <small class="muted" id="elp-n">· ${t.length} sur ${ELV.length}</small></span><p class="small muted" style="margin:2px 0 0">Touche un onglet pour le donner aux élèves ou le leur retirer. L’accueil reste toujours ; la classe, la fiche du public et le suivi restent à l’enseignant.</p>
+ <div class="tgrid stp" id="elp">${ELV.map(x=>`<button type="button" class="tg st" data-elp="${x[0]}" aria-pressed="${t.indexOf(x[0])>=0}"><span class="n">${x[1]}</span><span><b>${esc(x[2])}</b></span><span class="ck">✓</span></button>`).join("")}</div>
+ <div class="row" style="margin-top:8px"><button class="btn sm ghost" type="button" id="elp-def">Revenir à l’essentiel</button><button class="btn sm ghost" type="button" id="elp-all">Tout donner</button></div>`;}
+function elPickSync(){const t=elTabs();$$("[data-elp]").forEach(b=>b.setAttribute("aria-pressed",t.indexOf(b.dataset.elp)>=0));const n=$("#elp-n");if(n)n.textContent="· "+t.length+" sur "+ELV.length;applyEl();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-elp]");if(b){const t=elTabs(),k=b.dataset.elp,i=t.indexOf(k);if(i>=0){if(t.length<=1){toast("Gardez au moins un onglet");return;}t.splice(i,1);}else t.push(k);S.elTabs=ELV.map(x=>x[0]).filter(x=>t.indexOf(x)>=0);save();elPickSync();return;}
+ if(e.target.closest("#elp-def")){S.elTabs=ELDEF.slice();save();elPickSync();return;}
+ if(e.target.closest("#elp-all")){S.elTabs=ELV.map(x=>x[0]);save();elPickSync();return;}});
+function elTabsDlg(){dlg(`<h3 id="dlg-t">Les onglets du mode élève</h3>${elPick()}<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button><button class="btn main" type="button" data-close>OK</button></div>`);}
 function elOn(){dlg(`<h3 id="dlg-t">Passer en mode élève</h3>
- <p>Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, se filmer et observer. « Transformer un geste » et « Procédés » restent sur l’accueil. La gestion de la classe, la commande, le suivi et les repères (AFC · AFL) seront cachés.</p>
+ <p>Les élèves n’ont que les onglets choisis ci-dessous. La gestion de la classe, la fiche du public, la commande et le suivi restent cachés.</p>
+ ${elPick()}
  <label class="f" for="el-code" style="margin-top:12px">Code pour en sortir (facultatif, 4 chiffres)</label>
  <input type="text" id="el-code" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" value="">
  <p class="small muted" style="margin-top:6px">Sans code, n’importe qui peut quitter le mode élève avec le bouton 🎓.</p>
@@ -1784,6 +1797,7 @@ function elOff(){const fin=()=>{S.mEl=false;S.elCode="";save();closeDlg();applyE
 $("#b-el").onclick=()=>S.mEl?elOff():elOn();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
  if(b.dataset.act==="elon")elOn();
+ else if(b.dataset.act==="eltabs")elTabsDlg();
  else if(b.dataset.act==="ellink"){const u=elLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Lien copié : il ouvre l’appli en mode élève"),()=>dlg(`<h3 id="dlg-t">Lien pour les élèves</h3><p>Ce lien ouvre l’appli directement en mode élève, sans code.</p><input type="text" value="${esc(u)}" readonly style="margin-top:10px" onclick="this.select()"><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn main" type="button" data-close>Fermer</button></div>`));}
 });
 
@@ -2012,7 +2026,7 @@ function fillGrids(){
  document.addEventListener("click",()=>setTimeout(fillSoon,0));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillSoon);})();
 function init(){
  norm();renderClassSel();if(C())S.niv=C().niv;
- if(/[?&]eleve=1\b/.test(location.search)&&!S.mEl){S.mEl=true;S.elCode="";save();}
+ if(/[?&]eleve=1\b/.test(location.search)){const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S.elTabs=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
  applyEl();
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
