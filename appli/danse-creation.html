@@ -378,10 +378,10 @@ body.grand .front p.c{font-size:1.5rem}
 .p6 a{color:inherit;text-decoration:underline}
 /* panneau du tirage */
 .tir-top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end}
-.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
-.step button{width:46px;height:42px;border:0;background:transparent;color:inherit;font:inherit;font-size:1.3rem;cursor:pointer}
-.step button:hover{background:var(--sunk)}
-.step b{min-width:38px;text-align:center;font-size:1.2rem}
+.nbs{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
+.nbs button{width:46px;height:42px;border:0;background:transparent;color:inherit;font:inherit;font-size:1.3rem;cursor:pointer}
+.nbs button:hover{background:var(--sunk)}
+.nbs b{min-width:38px;text-align:center;font-size:1.2rem}
 .sw{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:42px;font-weight:600;position:relative}
 .sw input{position:absolute;opacity:0;width:1px;height:1px}
 .sw .sl{flex:none;width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
@@ -503,7 +503,7 @@ body.grand .front p.c{font-size:1.5rem}
   <div class="card tir" style="margin-top:16px">
     <div class="tir-top">
       <div><span class="f">Nombre de groupes</span>
-        <div class="step" role="group" aria-label="Nombre de groupes">
+        <div class="nbs" role="group" aria-label="Nombre de groupes">
           <button type="button" id="nbg-m" aria-label="Un groupe de moins">−</button>
           <b id="nbg" aria-live="polite">1</b>
           <button type="button" id="nbg-p" aria-label="Un groupe de plus">+</button>
@@ -1203,7 +1203,7 @@ function renderPj(){
  const sel=$("#pj-sel");const p=curPj();
  sel.innerHTML=S.projets.length?S.projets.map(x=>`<option value="${esc(x.id)}"${p&&x.id===p.id?" selected":""}>${esc(x.nom||"Sans nom")}${x.titre?" · "+esc(x.titre):""}</option>`).join(""):"<option>Aucun projet</option>";
  $("#pj-del").disabled=!p;$("#pj-print").disabled=!p;
- if(!p){$("#pj").innerHTML=`<div class="card muted" style="margin-top:14px;text-align:center;padding:30px">Crée un projet, ou fais un tirage puis « Créer les projets des groupes ».</div>`;return;}
+ if(!p){$("#pj").innerHTML=`<div class="card muted" style="margin-top:14px;text-align:center;padding:30px">Crée un projet, ou fais un tirage puis « Créer les projets des groupes ».<div style="margin-top:14px"><button class="btn sm" type="button" id="pj-cmd">✏️ Choisir la commande</button> <span class="small">${esc(cmdName())}</span></div></div>`;return;}
  Object.keys(p.check).forEach(k=>{const mm=/^([cl])(\d+)$/.exec(k);if(mm){const t=(CHECK[mm[1]]||[])[+mm[2]];if(t&&p.check[k])p.check[mm[1]+"|"+t]=true;delete p.check[k];}});
  const ck=cmdItems().map(x=>x.t);const ckK=t=>S.niv+"|"+t;const done=ck.filter(t=>p.check[ckK(t)]).length;const isC=S.niv==="c";
  $("#pj").innerHTML=`<div class="grid g2" style="margin-top:14px">
