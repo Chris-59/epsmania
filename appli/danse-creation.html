@@ -1843,16 +1843,18 @@ function vdMP(){if(VD.mp)return Promise.resolve(VD.mp);
   let r;try{r=await mk("GPU");}catch(e){r=await mk("CPU");}
   VD.mp=r;return r;})().catch(e=>{VD.mpP=null;throw e;});
  return VD.mpP;}
-function vdRegs(W,H,ts){const out=[],mp=VD.mp,v=VD.v;
+function vdRegs(W,H,ts){const out=[],mp=VD.mp,v=VD.v,kx=W/(v.videoWidth||W),ky=H/(v.videoHeight||H);let ok=true;
  try{const r=mp.pose.detectForVideo(v,ts);(r.landmarks||[]).forEach(lm=>{const P=lm.slice(0,11);let cx=0,cy=0;P.forEach(p=>{cx+=p.x;cy+=p.y;});cx=cx/P.length*W;cy=cy/P.length*H;
   let sp=0;P.forEach(p=>{sp=Math.max(sp,Math.hypot(p.x*W-cx,p.y*H-cy));});
   const sh=lm[11]&&lm[12]?Math.hypot((lm[11].x-lm[12].x)*W,(lm[11].y-lm[12].y)*H):0;
-  const r0=Math.max(sp*1.7,sh*.42,Math.min(W,H)*.025);out.push({x:cx,y:cy-r0*.08,r:r0});});}catch(e){}
- if(VD.fc%2===0){try{const f=mp.face.detectForVideo(v,ts),L=[];(f.detections||[]).forEach(d=>{const b=d.boundingBox;if(!b)return;L.push({x:b.originX+b.width/2,y:b.originY+b.height/2,r:Math.max(b.width,b.height)*.8});});VD.faces=L;}catch(e){}}
+  const r0=Math.max(sp*1.7,sh*.42,Math.min(W,H)*.025);out.push({x:cx,y:cy-r0*.08,r:r0});});}catch(e){ok=false;}
+ if(VD.fc%2===0){try{const f=mp.face.detectForVideo(v,ts),L=[];(f.detections||[]).forEach(d=>{const b=d.boundingBox;if(!b)return;L.push({x:(b.originX+b.width/2)*kx,y:(b.originY+b.height/2)*ky,r:Math.max(b.width*kx,b.height*ky)*.8});});VD.faces=L;}catch(e){ok=false;}}
  if(VD.faces)VD.faces.forEach(f=>out.push(Object.assign({},f)));
  out.forEach(o=>o.t=ts);
  VD.regs.forEach(o=>{if(ts-o.t<500&&!out.some(n=>Math.hypot(n.x-o.x,n.y-o.y)<Math.max(n.r,o.r)))out.push(o);});
- VD.regs=out;return out;}
+ VD.regs=out;VD.detOk=ok;VD.detErr=ok?0:(VD.detErr||0)+1;return out;}
+/* sécurité : si la détection échoue, toute l’image est floutée */
+function vdMaskAll(ctx,W,H){if(!VD.pix){VD.pix=document.createElement("canvas");VD.pctx=VD.pix.getContext("2d");}const sw=24,sh=Math.max(8,Math.round(24*H/W));VD.pix.width=sw;VD.pix.height=sh;VD.pctx.drawImage(ctx.canvas,0,0,W,H,0,0,sw,sh);ctx.imageSmoothingEnabled=false;ctx.drawImage(VD.pix,0,0,sw,sh,0,0,W,H);ctx.imageSmoothingEnabled=true;}
 function vdMask(ctx,W,H,regs){const k=vdCfg().mask;
  if(!VD.pix){VD.pix=document.createElement("canvas");VD.pctx=VD.pix.getContext("2d");}
  regs.forEach(o=>{const rx=o.r*1.12,ry=o.r*1.38;const x0=Math.max(0,Math.floor(o.x-rx)),y0=Math.max(0,Math.floor(o.y-ry)),x1=Math.min(W,Math.ceil(o.x+rx)),y1=Math.min(H,Math.ceil(o.y+ry)),bw=x1-x0,bh=y1-y0;if(bw<2||bh<2)return;
@@ -1872,10 +1874,10 @@ async function vdRecStart(){const v=VD.v;
  VD.lastTs=0;VD.fc=0;VD.regs=[];VD.faces=null;
  const loop=()=>{if(!VD.on)return;VD.raf=requestAnimationFrame(loop);if(!v.videoWidth||v.readyState<2)return;
   let ts=performance.now();if(ts<=VD.lastTs)ts=VD.lastTs+1;VD.lastTs=ts;VD.fc++;
-  ctx.drawImage(v,0,0,W,H);const regs=vdRegs(W,H,ts);vdMask(ctx,W,H,regs);
+  ctx.drawImage(v,0,0,W,H);const regs=vdRegs(W,H,ts);if(VD.detOk)vdMask(ctx,W,H,regs);else{vdMaskAll(ctx,W,H);if(VD.detErr===15){vdSt("Le floutage ne fonctionne pas sur cet appareil : toute l’image est floutée. Essaie avec un autre navigateur ou un autre appareil.",true);}}
   const rec=VD.rec&&VD.rec.state==="recording";
   if(rec){const s=Math.floor((Date.now()-VD.recT0)/1000);ov.className="vd-ov rec";ov.textContent="● Enregistrement "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s>=600)vdRecStop();}
-  else if(!VD.cdT){ov.className="vd-ov";ov.textContent=regs.length?"🔲 "+plur(regs.length,"visage")+" masqué"+(regs.length>1?"s":""):"🔲 Aucun visage repéré";}
+  else if(!VD.cdT){ov.className="vd-ov";ov.textContent=!VD.detOk?"⚠️ Floutage en panne : image entièrement floutée":regs.length?"🔲 "+plur(regs.length,"visage")+" masqué"+(regs.length>1?"s":""):"🔲 Aucun visage repéré";}
  };loop();}
 function vdMime(){const L=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];for(const t of L){try{if(MediaRecorder.isTypeSupported(t))return t;}catch(e){}}return "";}
 function vdRecGo(){const c=vdCfg();
