@@ -196,7 +196,8 @@ a.voir:hover{border-color:var(--ru)}
 .mini span{font-size:.88rem;color:var(--muted)}
 
 /* PARAMÈTRES */
-.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:760px){.pchips{grid-template-columns:repeat(2,1fr)}}
 .pbtn{border:1px solid var(--line);border-radius:16px;padding:10px 16px;background:var(--surface);font-weight:800;font-family:var(--display);min-height:48px;display:flex;align-items:center;gap:8px}
 .pbtn i{width:12px;height:12px;border-radius:50%;background:var(--pi)}
 .pbtn[aria-pressed="true"]{background:var(--pc);border-color:var(--pi);color:var(--pi)}
@@ -204,8 +205,9 @@ a.voir:hover{border-color:var(--ru)}
 .phead .eyebrow{color:var(--pi)}
 .phead h2{font-size:2.3rem;font-weight:800;color:var(--pi)}
 .phead .q{font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--pi);margin:2px 0 8px}
-.comp{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.comp span{background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.88rem;border:1px solid var(--line)}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.comp span{background:var(--surface);border-radius:12px;padding:9px 12px;font-size:.9rem;border:1px solid var(--line);display:flex;align-items:center;min-height:44px;line-height:1.3}
+@media (max-width:560px){.comp{grid-template-columns:1fr 1fr}}
 .sit{border-left:4px solid var(--pi);padding:12px 14px;background:var(--surface);border-radius:0 14px 14px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sit b{font-family:var(--display);font-size:1.05rem}
 .sit p{margin:3px 0}
@@ -235,7 +237,8 @@ ul.dots li{margin:4px 0}
 
 /* REGARDER */
 .gr h3{font-size:1.05rem;margin-bottom:8px}
-.gr .row .chip{font-weight:500}
+.gr .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.gr .row .chip{font-weight:500;border-radius:12px;justify-content:flex-start;text-align:left;width:100%;line-height:1.3;padding:8px 12px}
 .plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .plot{border-radius:16px;border:1px solid var(--line);background:var(--surface);padding:14px;text-align:center;font-weight:700;min-height:88px}
 .plot .dot{display:block;margin:6px auto 0;width:28px;height:28px;border-radius:50%;background:var(--sunk);border:2px dashed var(--line)}
@@ -436,7 +439,7 @@ body.eleve .elban{display:flex}
 /* SE FILMER */
 .vd-cfg{display:grid;gap:14px}
 .vd-row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
-.vd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vd-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:6px}
 .vd-chips button{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:7px 14px;min-height:40px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
 .vd-chips button[aria-pressed="true"]{background:var(--gos);border-color:var(--go);color:var(--gok)}
 .vd-dl{display:flex;align-items:center;gap:12px;margin-top:8px}
@@ -491,12 +494,12 @@ body.eleve .elban{display:flex}
     <button class="tab" role="tab" data-go="fiche" data-prof>Fiche du public</button>
     <button class="tab" role="tab" data-go="saisie"><span class="lp">Saisie</span><span class="le">Observer</span></button>
     <button class="tab" role="tab" data-go="suivi" data-prof>Suivi</button>
-    <button class="tab" role="tab" data-go="reperes" data-elhide><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
+    <button class="tab" role="tab" data-go="reperes" data-prof><span class="lp">AFC · AFL</span><span class="le">Repères</span></button>
   </nav>
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 12 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 00 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -528,7 +531,7 @@ body.eleve .elban{display:flex}
     <button type="button" data-prof data-go="fiche" style="--c:#B4532A;--ci:var(--rus)"><span class="ico">👁️</span><b>Fiche du public</b><span>Choisir le contenu de la fiche du spectateur et l’imprimer, par groupe ou pour toute la séance.</span></button>
     <button type="button" data-go="saisie" style="--c:#D9A21B;--ci:var(--gos)"><span class="ico">✍️</span><b><span class="lp">Saisie en direct</span><span class="le">Observer un groupe</span></b><span><span class="lp">Les spectateurs remplissent leur fiche sur la tablette ; vous notez l’étape atteinte par chaque groupe.</span><span class="le">Tu regardes un groupe danser et tu remplis ta fiche de spectateur.</span></span></button>
     <button type="button" data-prof data-go="suivi" style="--c:#2F6690;--ci:var(--bls)"><span class="ico">📈</span><b>Suivi des séances</b><span>Ce que le public a vu, groupe par groupe et séance après séance, avec export pour le tableur.</span></button>
-    <button type="button" data-go="reperes" style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b><span class="lp">AFC, AFL et repères</span><span class="le">Repères</span></b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
+    <button type="button" data-go="reperes" data-prof style="--c:#5B6067;--ci:var(--sunk)"><span class="ico">📚</span><b><span class="lp">AFC, AFL et repères</span><span class="le">Repères</span></b><span>Attendus du collège et du lycée, sécurité, échauffements et musiques.</span></button>
   </div>
 
   <div class="card elcard" data-prof style="margin-top:22px">
@@ -817,7 +820,7 @@ body.eleve .elban{display:flex}
 <p>Faire vivre les trois rôles (danseur, chorégraphe, spectateur) et s’appuyer sur les cinq paramètres du mouvement : corps, espace, temps, énergie, relation.</p>
 </div>
 <div class="pied-p" id="pied-1" hidden>
-<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer » ; les autres ateliers restent sur l’accueil. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 3 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
+<ul><li>Mode élève : bouton 🎓 en haut de l’écran (ou sur l’accueil, ou dans 💾). Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, « Se filmer » et « Observer » ; « Transformer un geste » et « Procédés » restent sur l’accueil ; les repères (AFC · AFL) sont cachés. Vous pouvez choisir un code à 4 chiffres pour en sortir avec le même bouton 🎓. Le lien « Copier le lien pour les élèves » ouvre l’appli directement en mode élève sur leur téléphone.</li><li>Se filmer : le miroir en différé (de 2 s à 3 min) montre la danse avec un retard, sans rien enregistrer. L’enregistrement floute ou cache les visages pendant le tournage et garde la vidéo sur l’appareil ; il faut Internet la première fois pour télécharger l’outil de détection.</li><li>Commande : le bouton « Choisir la commande » (dans « Construire » ou « Fiche du public ») propose plusieurs modèles ou votre propre liste ; les points marqués 👁️ passent sur la fiche du public.</li><li>Programme : l’onglet AFC · AFL présente le programme de 6e qui s’applique à la rentrée 2027.</li><li>Vidéos : deux vidéos de Doisneau Sport TV sont proposées, « Les procédés de composition en danse » dans l’onglet Procédés et « Info ou intox ? Dix préjugés sur la danse » dans l’onglet AFC · AFL.</li><li>Œuvres : quand le tirage donne une œuvre d’art ou une œuvre chorégraphique, le bouton « Voir l’œuvre » ou « Voir un extrait » ouvre une recherche d’images ou de vidéos dans un nouvel onglet, à projeter à la classe.</li><li>Installer : l’appli s’ajoute à l’écran d’accueil du téléphone ou de la tablette, ou à l’ordinateur, comme les autres applications EPS Mania ; une fenêtre l’explique à la première ouverture.</li><li>Classe : importez la liste des élèves (fichier CSV ou liste collée), formez les groupes et créez les séances. Le menu « Classe » en haut passe d’une classe à l’autre ; le niveau (collège ou lycée) suit la classe.</li><li>Fiche du public : choisissez ce que contient la fiche, puis imprimez-la (une par groupe, un tableau pour la séance ou une fiche vierge), ou faites-la remplir en direct dans « Saisie ».</li><li>Suivi : l’étape atteinte par chaque groupe et ce que le public a vu, séance par séance, avec un export CSV pour le tableur.</li><li>Tirage : réglez le nombre de groupes, choisissez les types d’inducteurs (touchez une case pour l’enlever ou la remettre), tirez, puis verrouillez 🔒 ce que vous gardez avant de retirer le reste. Vos thèmes et inducteurs s’ajoutent dans « Ajouter mes thèmes et mes inducteurs ».</li><li>Cartes : choisissez une étape ou piochez dans tout le paquet ; une carte n’est pas tirée deux fois avant que le paquet soit remélangé.</li><li>Le bouton ⛶ affiche l’application en plein écran pour la projeter en classe.</li></ul>
 <p>Pour garder vos classes et vos ajouts sur un autre appareil, utilisez « Télécharger une sauvegarde » avec le bouton 💾.</p>
 </div>
 <div class="pied-p" id="pied-2" hidden>
@@ -1173,7 +1176,7 @@ const poolC=()=>allC().filter(x=>!S.off[x.id]);
 
 /* ========== NAVIGATION ========== */
 const VIEWS=["accueil","classe","tirage","cartes","parametres","transformer","procedes","construire","video","fiche","saisie","suivi","reperes"];
-const PROFV=["classe","fiche","suivi"];
+const PROFV=["classe","fiche","suivi","reperes"];
 function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(S.mEl&&PROFV.indexOf(v)>=0)v="accueil";if(v!=="video"&&typeof vdStop==="function")vdStop(true);if(v==="saisie"&&S.mEl)UI.mode="fiche";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();fillSoon();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
@@ -1299,12 +1302,12 @@ function renderParam(){
  $("#p-view").innerHTML=`<div style="--pc:var(--${p.k});--pi:var(--${p.k}-i)">
   <div class="phead"><div class="eyebrow">Paramètre ${PARAMS.indexOf(p)+1} sur 5</div><h2>${esc(p.nom)}</h2><div class="q">${esc(p.q)}</div><p>${esc(p.def)}</p><div class="comp">${p.comp.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>
   <div class="grid g2" style="margin-top:14px">
-   <div class="stack"><h3 style="font-size:1.15rem">Situations pour le ${S.niv==="c"?"collège":"lycée"}</h3>${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${s.n==="cl"?"":`<span class="tag">${s.n==="c"?"Collège":"Lycée"}</span>`}<p>${esc(s.d)}</p></div>`).join("")}</div>
-   <div class="stack">
-    <div class="card"><h3 style="font-size:1.1rem">Pour transformer</h3><p>${esc(p.lev)}</p><p class="small muted" style="margin-top:6px">Exemple avec « Boire un verre » : ${esc(TRANSF[p.k][0].replace("{g}","Boire un verre"))}</p></div>
-    <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${p.obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
-   </div>
-  </div></div>`;
+   <div class="card"><h3 style="font-size:1.1rem">Pour transformer</h3><p>${esc(p.lev)}</p><p class="small muted" style="margin-top:6px">Exemple avec « Boire un verre » : ${esc(TRANSF[p.k][0].replace("{g}","Boire un verre"))}</p></div>
+   <div class="card"><h3 style="font-size:1.1rem">Ce que le spectateur observe</h3><ul class="dots">${p.obs.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>
+  </div>
+  <h3 style="font-size:1.15rem;margin-top:18px">Situations pour le ${S.niv==="c"?"collège":"lycée"}</h3>
+  <div class="grid g2" style="margin-top:10px">${sit.map(s=>`<div class="sit"><b>${esc(s.t)}</b> ${s.n==="cl"?"":`<span class="tag">${s.n==="c"?"Collège":"Lycée"}</span>`}<p>${esc(s.d)}</p></div>`).join("")}</div>
+  </div>`;
 }
 $("#p-ch").addEventListener("click",e=>{const b=e.target.closest("[data-par]");if(!b)return;S.param=b.dataset.par;save();renderParam();});
 
@@ -1753,7 +1756,7 @@ function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","É
 function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);if(S.mEl)UI.mode="fiche";const b=$("#b-el");if(b){const t=S.mEl?"Quitter le mode élève":"Passer en mode élève";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",!!S.mEl);}}
 function elLink(){return location.origin+location.pathname+"?eleve=1";}
 function elOn(){dlg(`<h3 id="dlg-t">Passer en mode élève</h3>
- <p>Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, se filmer et observer. « Transformer un geste », « Procédés » et « Repères » restent sur l’accueil. La gestion de la classe, la commande et le suivi seront cachés.</p>
+ <p>Le menu des élèves garde l’essentiel : tirage, cartes, paramètres, projet du groupe, se filmer et observer. « Transformer un geste » et « Procédés » restent sur l’accueil. La gestion de la classe, la commande, le suivi et les repères (AFC · AFL) seront cachés.</p>
  <label class="f" for="el-code" style="margin-top:12px">Code pour en sortir (facultatif, 4 chiffres)</label>
  <input type="text" id="el-code" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" value="">
  <p class="small muted" style="margin-top:6px">Sans code, n’importe qui peut quitter le mode élève avec le bouton 🎓.</p>
@@ -1942,7 +1945,7 @@ const RENDER={classe:rClasse,fiche:rFiche,saisie:rSaisie,suivi:rSuivi,video:rVid
 /* ========== DÉMARRAGE ========== */
 /* ========== PAS DE VIDE DANS LES GRILLES ========== */
 /* La dernière case d'une rangée incomplète s'étire jusqu'au bord. */
-const FILLSEL=".grid,.atel,.res,.sgrid,.kv,.ggrid,.tgrid,.stp,.plots,.stn,.steps";
+const FILLSEL=".comp,.pchips,.vd-chips,.gr .row,.grid,.atel,.res,.sgrid,.kv,.ggrid,.tgrid,.stp,.plots,.stn,.steps";
 let fillRaf=0;
 function fillSoon(){if(fillRaf)return;fillRaf=requestAnimationFrame(()=>{fillRaf=0;try{fillGrids();}catch(e){}});}
 function fillGrids(){
