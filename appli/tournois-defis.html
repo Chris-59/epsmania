@@ -1555,23 +1555,30 @@ function resIn(t,d){if(!d||d.k!=="tdfr"||d.id!==t.id)return "";if(t.applied[d.u]
 /* enseignant : publie l'état (classement, matchs à jouer) pour les tablettes et les téléphones */
 function pushLive(now){if(TB||VW||EC)return;const t=cur();if(!t||!t.launched||!t.live||!t.lk)return;clearTimeout(GL.pt);GL.pt=setTimeout(()=>{glDb().then(db=>db.ref("tdf/"+t.lk+"/r").set({d:JSON.stringify(pubState(t)),ts:firebase.database.ServerValue.TIMESTAMP})).catch(()=>{})},now?50:700)}
 /* matchs en cours : la tablette publie le score pendant le match ; l'enseignant et l'écran projeté l'affichent */
-const EKEY="tdf-encours",ENC={tab:{},rx:{},raw:{},sub:null,lk:null,tk:0,pt:0,pd:null,on:false,ok:false,od:false};
+const EKEY="tdf-encours",ENC={tab:{},rx:{},sub:null,cb:null,lk:null,tk:0,pt:0,dt:0,pd:null,on:false,ok:false,od:false,busy:false,mode:"key"};
 function scLive(){if(!SC||EC||VW)return;const s=scState(),base={sa:s.sa,sb:s.sb,ty:SC.type,rem:Math.round(SC.rem),run:SC.run?1:0,go:SC.go?1:0,ph:SC.phase==="prolong"?1:0,end:s.end?1:0};
- if(TB){if(!TB.cfg.lk||!SC.tb)return;ENC.on=true;ENC.pd=Object.assign({id:TB.cfg.id,ter:TB.cfg.ter||0},SC.tb,base);if(ENC.pt)return;
-  ENC.pt=setTimeout(()=>{ENC.pt=0;const x=ENC.pd;if(!x||!TB)return;glDb().then(db=>{const r=db.ref("tdf/"+TB.cfg.lk+"/c/t"+(TB.cfg.ter||0));if(!ENC.od){ENC.od=true;r.onDisconnect().remove().catch(()=>{})}return r.set({d:JSON.stringify(x),ts:firebase.database.ServerValue.TIMESTAMP})}).then(()=>{if(ENC.on)encMark(true)}).catch(()=>encMark(false))},300);return}
+ if(TB){if(!TB.cfg.lk||!SC.tb)return;ENC.on=true;ENC.pd=Object.assign({k:"tdfl",id:TB.cfg.id,ter:TB.cfg.ter||0},SC.tb,base);encSend();return}
  if(SC.cont!=="ovb")return;const t=cur();if(!t)return;ENC.on=true;try{localStorage.setItem(EKEY,JSON.stringify(Object.assign({id:t.id,lab:SC.lab||"",na:SC.na,nb:SC.nb,at:Date.now()},base)))}catch(e){}}
-function encClear(){ENC.on=false;clearTimeout(ENC.pt);ENC.pt=0;ENC.pd=null;
- if(TB){if(TB.cfg.lk)glDb().then(db=>db.ref("tdf/"+TB.cfg.lk+"/c/t"+(TB.cfg.ter||0)).remove()).catch(()=>{});return}try{localStorage.removeItem(EKEY)}catch(e){}}
+/* tablette : le score en cours part dans la même file que les résultats (m), sous une clé par terrain ; si la base refuse de réécrire une clé, une nouvelle clé à chaque envoi */
+function encKey(){return ENC.mode==="new"?"l"+(TB.cfg.ter||0)+"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6):"live"+(TB.cfg.ter||0)}
+function encSend(){if(ENC.pt||ENC.busy)return;ENC.pt=setTimeout(()=>{ENC.pt=0;const x=ENC.pd;if(!x||!TB)return;ENC.pd=null;ENC.busy=true;
+ const go=(db,again)=>{const r=db.ref("tdf/"+TB.cfg.lk+"/m/"+encKey());if(ENC.mode!=="new"&&!ENC.od){ENC.od=true;try{r.onDisconnect().set({d:JSON.stringify({k:"tdfl",id:x.id,ter:x.ter,off:1}),ts:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}}
+  return r.set({d:JSON.stringify(x),ts:firebase.database.ServerValue.TIMESTAMP}).catch(er=>{if(ENC.mode!=="new"&&again){ENC.mode="new";return go(db,false)}throw er})};
+ glDb().then(db=>go(db,true)).then(()=>{ENC.busy=false;if(ENC.on&&!x.off)encMark(true);if(ENC.pd)encSend()}).catch(()=>{ENC.busy=false;if(!x.off)encMark(false);if(ENC.pd)encSend()})},ENC.pd&&ENC.pd.off?100:ENC.mode==="new"?1500:300)}
+function encClear(){ENC.on=false;
+ if(TB){clearTimeout(ENC.pt);ENC.pt=0;if(TB.cfg.lk&&(ENC.pd||ENC.ok||ENC.busy)){ENC.pd={k:"tdfl",id:TB.cfg.id,ter:TB.cfg.ter||0,off:1};encSend()}return}ENC.pd=null;try{localStorage.removeItem(EKEY)}catch(e){}}
 function encMark(ok){ENC.ok=ok;const b=document.getElementById("encok");if(b)b.innerHTML=ok?`<span class="lvdot on"></span>Le score s'affiche en direct chez l'enseignant.`:`<span class="lvdot"></span>Le score en cours n'arrive pas chez l'enseignant pour l'instant. Le résultat final sera bien envoyé.`}
-/* enseignant et écran projeté : écoute les matchs en cours des tablettes */
+/* enseignant et écran projeté : écoute les matchs en cours des tablettes (dernier envoi de chaque terrain) */
 function encSync(){if(TB||VW)return;const t=cur(),want=t&&t.launched&&t.live&&t.lk?t.lk:null;if(want===ENC.lk)return;
- if(ENC.sub){try{ENC.sub.off()}catch(e){}ENC.sub=null}ENC.lk=want;ENC.tab={};ENC.raw={};encDraw();if(!want)return;
- glDb().then(db=>{if(ENC.lk!==want)return;const q=db.ref("tdf/"+want+"/c");ENC.sub=q;q.on("value",x=>{const v=x.val()||{},T={},now=Date.now();
-  Object.keys(v).forEach(k=>{const e=v[k];if(!e||typeof e.d!=="string")return;try{T[k]=JSON.parse(e.d)}catch(er){return}if(ENC.raw[k]!==e.d){ENC.raw[k]=e.d;ENC.rx[k]=now}});ENC.tab=T;encDraw()},()=>{})}).catch(()=>{})}
+ if(ENC.sub){try{ENC.sub.off("child_added",ENC.cb);ENC.sub.off("child_changed",ENC.cb)}catch(e){}ENC.sub=null}ENC.lk=want;ENC.tab={};ENC.rx={};encDraw();if(!want)return;
+ glDb().then(db=>{if(ENC.lk!==want)return;const q=db.ref("tdf/"+want+"/m");ENC.sub=q;
+  ENC.cb=x=>{const e=x.val();if(!e||typeof e.d!=="string"||e.d.indexOf('"tdfl"')<0)return;let d;try{d=JSON.parse(e.d)}catch(er){return}if(!d||d.k!=="tdfl")return;
+   const k="t"+(d.ter||0),ts=+e.ts||Date.now(),now=Date.now();if(ENC.rx[k]&&ENC.rx[k].ts>ts)return;ENC.rx[k]={ts,at:now-ts<15000?now:ts};if(d.off||now-ts>20*6e4)delete ENC.tab[k];else ENC.tab[k]=d;clearTimeout(ENC.dt);ENC.dt=setTimeout(encDraw,60)};
+  q.on("child_added",ENC.cb,()=>{});q.on("child_changed",ENC.cb,()=>{})}).catch(()=>{})}
 function encList(t){if(!t)return [];const L=[];
- Object.keys(ENC.tab).sort((x,y)=>(ENC.tab[x].ter||0)-(ENC.tab[y].ter||0)).forEach(k=>{const d=ENC.tab[k];if(!d||d.id!==t.id)return;const team=!!d.tm;
+ Object.keys(ENC.tab).sort((x,y)=>(ENC.tab[x].ter||0)-(ENC.tab[y].ter||0)).forEach(k=>{const d=ENC.tab[k];if(!d||d.id!==t.id||ENC.rx[k]&&Date.now()-ENC.rx[k].ts>20*6e4)return;const team=!!d.tm;
   const name=i=>{if(team){const T=t.R&&t.R.teams&&t.R.teams[i];return T?esc(T.name):"?"}const id=idOf(t,i);return id?nm(t,id):"?"};const p=d.key?findP(t,d.key):null;
-  L.push(Object.assign({},d,{lab:p?p.lab:"",na:name(d.a),nb:name(d.b),at:ENC.rx[k]||Date.now(),src:"Terrain "+(d.ter||"?")}))});
+  L.push(Object.assign({},d,{lab:p?p.lab:"",na:name(d.a),nb:name(d.b),at:ENC.rx[k]?ENC.rx[k].at:Date.now(),src:"Terrain "+(d.ter||"?")}))});
  if(EC){let o=null;try{o=JSON.parse(localStorage.getItem(EKEY)||"null")}catch(e){}if(o&&o.id===t.id&&Date.now()-o.at<3*36e5)L.push(Object.assign({},o,{src:"Enseignant"}))}
  return L}
 const encRem=e=>e.run?Math.max(0,e.rem-(Date.now()-e.at)/1000):e.rem;
@@ -1692,7 +1699,7 @@ function drawEcran(){SEL=null;R.classement();encSync();const m=$("#ecmaj");if(m)
  const h0=isRes?"":location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"tournoi"));setTimeout(glSync,600);
  if(S.lastBk&&Date.now()-S.lastBk>10*864e5&&Object.keys(S.T).length)setTimeout(()=>toast("Pensez à télécharger une sauvegarde (bouton Sauvegarde, en haut)."),2500);
 })();
-addEventListener("pagehide",()=>{if(ENC.on&&!TB)encClear()});
+addEventListener("pagehide",()=>{if(ENC.on)encClear()});
 if(window.EPSM_I18N)EPSM_I18N.ready();
 /* rencontres de clubs : actions */
 IN.kctr=el=>{const R=cur().R;R.ctr[+el.dataset.x]=el.value;save()};
