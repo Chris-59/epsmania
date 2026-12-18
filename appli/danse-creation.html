@@ -506,6 +506,12 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 .vd-res video{width:100%;max-height:60vh;border-radius:14px;background:#1F2328;margin-top:10px}
 .vd-st{min-height:1.3em}
 .vd-st.err{color:var(--ru);font-weight:600}
+#dlg .nivch{display:grid;gap:10px;margin-top:14px}
+#dlg .nivch button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:inherit;font:inherit;cursor:pointer}
+#dlg .nivch button:hover,#dlg .nivch button:focus-visible{border-color:var(--violet,#8a7fb8)}
+#dlg .nivch .e{font-size:2rem;line-height:1}
+#dlg .nivch b{display:block;font-size:1.08rem}
+#dlg .nivch small{opacity:.75}
 </style>
 </head>
 <body>
@@ -541,7 +547,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 15 h 20 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 15 h 40 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -1268,8 +1274,10 @@ function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accue
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
+function nivFirst(){dlg(`<h3 id="dlg-t">Avec qui dansez-vous ?</h3><p class="small muted">Choisissez le niveau : thèmes, situations, commande, fiche du public et programmes s’adaptent. Vous pourrez le changer à tout moment sur l’accueil.</p><div class="nivch"><button type="button" data-niv0="p"><span class="e" aria-hidden="true">🧒</span><span><b>Primaire</b><small>Du CP au CM2 : peu de texte, deux critères pour le public</small></span></button><button type="button" data-niv0="c"><span class="e" aria-hidden="true">🧑‍🎓</span><span><b>Collège</b><small>Cycle 4 et 6e : attendus de fin de cycle</small></span></button><button type="button" data-niv0="l"><span class="e" aria-hidden="true">🎓</span><span><b>Lycée</b><small>Attendus de fin de lycée (AFL)</small></span></button></div>`);}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-niv0]");if(!b)return;S.nivOk=true;setNiv(b.dataset.niv0);closeDlg();toast("Niveau : "+nivL(b.dataset.niv0));});
 function setNiv(n){S.niv=n;const c=C();if(c)c.niv=n;save();applyEl();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(b)setNiv(b.dataset.niv);});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(b){S.nivOk=true;setNiv(b.dataset.niv);}});
 
 /* ========== ACCUEIL ========== */
 $("#acc-steps").innerHTML=ETAPES.map((s,i)=>`<div class="step" style="background:${s.fc}"><b style="color:${s.fi}">${i+1}. ${esc(s.nom)}</b><span>${esc(s.v)}</span></div>`).join("");
@@ -2139,7 +2147,7 @@ function fillGrids(){
  document.addEventListener("click",()=>setTimeout(fillSoon,0));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillSoon);})();
 function init(){
  norm();renderClassSel();if(C())S.niv=C().niv;
- if(/[?&]eleve=1\b/.test(location.search)){const mn=location.search.match(/[?&]n=([pcl])\b/);if(mn){S.niv=mn[1];if(C())C().niv=mn[1];}const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S[elKey()]=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
+ if(/[?&]eleve=1\b/.test(location.search)){const mn=location.search.match(/[?&]n=([pcl])\b/);if(mn){S.niv=mn[1];S.nivOk=true;if(C())C().niv=mn[1];}const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S[elKey()]=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
  applyEl();
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
@@ -2147,6 +2155,7 @@ function init(){
  renderCats();renderLists();renderRes(false);renderHist();renderDeckUI();renderPile();renderParam();renderTfp();renderRep();
  $("#pcard").classList.remove("flip");
  go((location.hash||"#accueil").slice(1),true);
+ if(!S.nivOk&&!S.mEl)nivFirst();
 }
 init();
 </script>
