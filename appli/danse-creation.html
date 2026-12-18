@@ -496,7 +496,7 @@ body.eleve .elban{display:flex}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 11 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 12 h 15 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -1174,7 +1174,7 @@ const poolC=()=>allC().filter(x=>!S.off[x.id]);
 /* ========== NAVIGATION ========== */
 const VIEWS=["accueil","classe","tirage","cartes","parametres","transformer","procedes","construire","video","fiche","saisie","suivi","reperes"];
 const PROFV=["classe","fiche","suivi"];
-function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(S.mEl&&PROFV.indexOf(v)>=0)v="accueil";if(v!=="video"&&typeof vdStop==="function")vdStop(true);if(v==="saisie"&&S.mEl)UI.mode="fiche";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();}
+function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accueil";if(S.mEl&&PROFV.indexOf(v)>=0)v="accueil";if(v!=="video"&&typeof vdStop==="function")vdStop(true);if(v==="saisie"&&S.mEl)UI.mode="fiche";if(RENDER[v])RENDER[v]();VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v;});$$(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===v));if(!noHash)history.replaceState(null,"","#"+v);window.scrollTo(0,0);if(v==="construire")renderPj();fillSoon();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
@@ -1389,8 +1389,8 @@ function renderRep(){
  const other=S.niv==="c"?"l":"c";const sv=S.niv;S.niv=other;const otherHtml=afxHtml();S.niv=sv;
  $("#rep").innerHTML=`
  <div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
- ${S.niv==="c"?prog6Html():""}
  <div class="card" style="opacity:.92">${otherHtml}</div>
+ ${S.niv==="c"?prog6Html():""}
  <div class="card"><h3 style="font-size:1.15rem">Ce qu’est la danse ici</h3><p style="margin-top:6px">« Une activité motrice de symbolisation, réalisée pour communiquer avec un spectateur par le biais d’une création chorégraphique » (d’après Commandé, 2009).</p>
   <h3 style="font-size:1.05rem;margin-top:12px">Les trois rôles</h3><ul class="dots"><li><b>Danseur</b> : interprète, s’engage, se concentre.</li><li><b>Chorégraphe</b> : cherche, choisit, compose.</li><li><b>Spectateur</b> : regarde, ressent, dit ce qu’il a perçu.</li></ul></div>
  <div class="card"><h3 style="font-size:1.15rem">Les cinq étapes, en spirale</h3><ol class="dots">${ETAPES.map(s=>`<li><b>${esc(s.nom)}</b> : ${esc(s.q)}</li>`).join("")}</ol><p class="small muted" style="margin-top:6px">Un processus qui revient sur lui-même (d’après Duboz, 2020, cité par Pujol, 2022).</p></div>
@@ -1927,6 +1927,29 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&VD.on){if(
 const RENDER={classe:rClasse,fiche:rFiche,saisie:rSaisie,suivi:rSuivi,video:rVideo};
 
 /* ========== DÉMARRAGE ========== */
+/* ========== PAS DE VIDE DANS LES GRILLES ========== */
+/* La dernière case d'une rangée incomplète s'étire jusqu'au bord. */
+const FILLSEL=".grid,.atel,.res,.sgrid,.kv,.ggrid,.tgrid,.stp,.plots,.stn,.steps";
+let fillRaf=0;
+function fillSoon(){if(fillRaf)return;fillRaf=requestAnimationFrame(()=>{fillRaf=0;try{fillGrids();}catch(e){}});}
+function fillGrids(){
+ const boxes=$$(FILLSEL).filter(c=>c.offsetWidth>0&&getComputedStyle(c).display==="grid");
+ boxes.forEach(c=>{[...c.children].forEach(k=>{if(k.dataset.fill){k.style.gridColumn=k.dataset.fill==="-"?"":k.dataset.fill;delete k.dataset.fill;}});});
+ boxes.forEach(c=>{
+  const cs=getComputedStyle(c);const cols=cs.gridTemplateColumns.split(" ").filter(Boolean).length;if(cols<2)return;
+  const r=c.getBoundingClientRect();const pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,bl=parseFloat(cs.borderLeftWidth)||0;
+  const left=r.left+bl+pl,width=c.clientWidth-pl-pr,gap=parseFloat(cs.columnGap)||0,cw=(width-gap*(cols-1))/cols;if(cw<=0)return;
+  const rows=new Map();
+  [...c.children].forEach(k=>{if(!k.offsetParent||getComputedStyle(k).position==="absolute")return;const b=k.getBoundingClientRect();if(!b.width)return;const t=Math.round(b.top);if(!rows.has(t))rows.set(t,[]);rows.get(t).push([k,b]);});
+  rows.forEach(list=>{let last=list[0];list.forEach(x=>{if(x[1].right>last[1].right)last=x;});
+   if(left+width-last[1].right<cw*.6)return;
+   const st=Math.max(0,Math.min(cols-1,Math.round((last[1].left-left)/(cw+gap))));
+   const k=last[0];k.dataset.fill=k.style.gridColumn||"-";k.style.gridColumn=(st+1)+" / -1";});
+ });
+}
+(function(){const m=document.querySelector("main");if(window.MutationObserver&&m)new MutationObserver(fillSoon).observe(m,{childList:true,subtree:true});
+ if(window.ResizeObserver&&m)new ResizeObserver(fillSoon).observe(m);else window.addEventListener("resize",fillSoon);
+ document.addEventListener("click",()=>setTimeout(fillSoon,0));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillSoon);})();
 function init(){
  norm();renderClassSel();if(C())S.niv=C().niv;
  if(/[?&]eleve=1\b/.test(location.search)&&!S.mEl){S.mEl=true;S.elCode="";save();}
