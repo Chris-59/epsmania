@@ -354,7 +354,7 @@ window.EPSAlias = (function () {
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" id="themeBtn" type="button" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" type="button" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 18 décembre 2026, 14 h 15 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 18 décembre 2026, 14 h 35 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-tournoi"></section>
 <section class="view" id="v-matchs"></section>
@@ -1347,7 +1347,7 @@ ACT.csel=el=>{SEL=el.dataset.k||null;R.classement()};
 ACT.ecran=()=>{let w=null;try{w=window.open(location.pathname+"#ecran","tdfecran","popup=yes,width=1280,height=760")}catch(e){}
  if(!w){toast("Le navigateur a bloqué la nouvelle fenêtre : autorisez les fenêtres pop-up pour ce site, puis recommencez.",6000);return}
  try{w.focus()}catch(e){}toast("Faites glisser la nouvelle fenêtre sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».",6000)};
-ACT.aff=()=>{document.body.classList.toggle("aff");if(document.body.classList.contains("aff")){SEL=null;try{(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)}catch(e){}}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}R.classement()};
+ACT.aff=()=>{document.body.classList.toggle("aff");if(document.body.classList.contains("aff")){SEL=null;try{(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)}catch(e){}}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}R.classement();encWake()};
 function bmBtn(t,m,key,team){const s=(x,me)=>{if(x===null)return `<span class="bye">exempt</span>`;if(x===undefined)return `<span class="mut">…</span>`;return `<span class="${m.w===undefined?"":m.w===x?"w":"l"}">${sideName(t,x,team)}${team?"":rkTag(t,x)}</span>`};
  const sc=side=>m.res&&m.res.sa!=null?`<span class="s">${side==="a"?m.res.sa:m.res.sb}</span>`:"";
  const pend=m.a&&m.b&&m.w===undefined;return `<button class="bm${pend?" pend":""}" ${pend?`data-act="msai" data-k="${key}"`:"disabled"}><span>${s(m.a)}${sc("a")}</span><span>${s(m.b)}${sc("b")}</span></button>`}
@@ -1529,7 +1529,7 @@ function glKey(){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01
 function glScript(src){return new Promise((ok,ko)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>ko(new Error("sdk"));document.head.appendChild(e)})}
 function glDb(){if(GL.dbp)return GL.dbp;GL.dbp=(async()=>{if(!window.firebase||!window.firebase.database){await glScript(GL_SDK+"firebase-app-compat.js");await glScript(GL_SDK+"firebase-database-compat.js")}
  let app;try{app=firebase.app("tdf")}catch(e){app=firebase.initializeApp({databaseURL:GL_FB},"tdf")}const db=firebase.database(app);
- db.ref(".info/connected").on("value",x=>{GL.online=x.val()===true;glStatus();tabSt()});return db})();GL.dbp.catch(()=>{GL.dbp=null});return GL.dbp}
+ db.ref(".info/connected").on("value",x=>{const was=GL.online;GL.online=x.val()===true;glStatus();tabSt();if(GL.online&&was===false)encBack()});return db})();GL.dbp.catch(()=>{GL.dbp=null});return GL.dbp}
 const glDot=()=>`<span class="lvdot ${(GL.st==="deny"||GL.st==="err")?"bad":(GL.online&&GL.st==="ok")?"on":""}"></span>`;
 function glStatus(){const b=document.getElementById("glSt");if(!b)return;let txt;
  if(GL.st==="deny")txt="Le direct est refusé par la base en ligne d'EPS Mania : récupérez les résultats par QR code.";
@@ -1567,11 +1567,14 @@ function encSend(){if(ENC.pt||ENC.busy)return;ENC.pt=setTimeout(()=>{ENC.pt=0;co
  glDb().then(db=>go(db,true)).then(()=>{ENC.busy=false;if(ENC.on&&!x.off)encMark(true);if(ENC.pd)encSend()}).catch(()=>{ENC.busy=false;if(!x.off)encMark(false);if(ENC.pd)encSend()})},ENC.pd&&ENC.pd.off?100:ENC.mode==="new"?1500:300)}
 function encClear(){ENC.on=false;
  if(TB){clearTimeout(ENC.pt);ENC.pt=0;if(TB.cfg.lk&&(ENC.pd||ENC.ok||ENC.busy)){ENC.pd={k:"tdfl",id:TB.cfg.id,ter:TB.cfg.ter||0,off:1};encSend()}return}ENC.pd=null;try{localStorage.removeItem(EKEY)}catch(e){}}
+/* retour du réseau ou de veille : la tablette renvoie son score, l'enseignant se réabonne */
+function encBack(){if(VW)return;if(TB){if(ENC.on&&SC&&SC.tb){ENC.od=false;scLive()}return}encWake()}
+function encWake(){if(TB||VW)return;if(ENC.sub){try{ENC.sub.off("child_added",ENC.cb);ENC.sub.off("child_changed",ENC.cb)}catch(e){}ENC.sub=null}ENC.lk=null;encSync();encDraw()}
 function encMark(ok){ENC.ok=ok;const b=document.getElementById("encok");if(b)b.innerHTML=ok?`<span class="lvdot on"></span>Le score s'affiche en direct chez l'enseignant.`:`<span class="lvdot"></span>Le score en cours n'arrive pas chez l'enseignant pour l'instant. Le résultat final sera bien envoyé.`}
 /* enseignant et écran projeté : écoute les matchs en cours des tablettes (dernier envoi de chaque terrain) */
 function encSync(){if(TB||VW)return;const t=cur(),want=t&&t.launched&&t.live&&t.lk?t.lk:null;if(want===ENC.lk)return;
- if(ENC.sub){try{ENC.sub.off("child_added",ENC.cb);ENC.sub.off("child_changed",ENC.cb)}catch(e){}ENC.sub=null}ENC.lk=want;ENC.tab={};ENC.rx={};encDraw();if(!want)return;
- glDb().then(db=>{if(ENC.lk!==want)return;const q=db.ref("tdf/"+want+"/m");ENC.sub=q;
+ if(ENC.sub){try{ENC.sub.off("child_added",ENC.cb);ENC.sub.off("child_changed",ENC.cb)}catch(e){}ENC.sub=null}ENC.lk=want;ENC.tab={};ENC.rx={};const gen=ENC.gen=(ENC.gen||0)+1;encDraw();if(!want)return;
+ glDb().then(db=>{if(ENC.lk!==want||ENC.gen!==gen)return;const q=db.ref("tdf/"+want+"/m");ENC.sub=q;
   ENC.cb=x=>{const e=x.val();if(!e||typeof e.d!=="string"||e.d.indexOf('"tdfl"')<0)return;let d;try{d=JSON.parse(e.d)}catch(er){return}if(!d||d.k!=="tdfl")return;
    const k="t"+(d.ter||0),ts=+e.ts||Date.now(),now=Date.now();if(ENC.rx[k]&&ENC.rx[k].ts>ts)return;ENC.rx[k]={ts,at:now-ts<15000?now:ts};if(d.off||now-ts>20*6e4)delete ENC.tab[k];else ENC.tab[k]=d;clearTimeout(ENC.dt);ENC.dt=setTimeout(encDraw,60)};
   q.on("child_added",ENC.cb,()=>{});q.on("child_changed",ENC.cb,()=>{})}).catch(()=>{})}
@@ -1680,7 +1683,7 @@ $("#clsSel").addEventListener("change",e=>{S.cls=e.target.value;SEL=null;SYN=nul
 const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
 ACT.fs=()=>{try{if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(e){}};
 $("#themeBtn").addEventListener("click",()=>{const c=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=c==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("epsmania-theme",n)}catch(x){}});
-document.addEventListener("fullscreenchange",()=>{if(EC)return;if(!fsOn()&&document.body.classList.contains("aff")){document.body.classList.remove("aff");if(S.view==="classement")R.classement()}});
+document.addEventListener("fullscreenchange",()=>{encWake();if(EC)return;if(!fsOn()&&document.body.classList.contains("aff")){document.body.classList.remove("aff");if(S.view==="classement")R.classement()}});
 function resHash(h){const m=h.match(/^#res=([A-Za-z0-9_-]+)/);if(!m)return false;history.replaceState(null,"",location.pathname+"#"+S.view);try{const d=b64d(m[1]),t=cur();setTimeout(()=>{if(t&&t.launched&&d.id===t.id){const msg=resIn(t,d);toast(msg?"Résultat enregistré : "+msg:"Ce résultat était déjà enregistré.",5000)}else toast("Ce résultat ne correspond pas au tournoi en cours de la classe choisie.",5000)},300)}catch(e){}return true}
 window.addEventListener("hashchange",()=>{if(TB||VW||EC)return;if(resHash(location.hash))return;const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
 /* ouverture par un QR code */
@@ -1760,7 +1763,7 @@ function montrer(){
 navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.type==="epsm-maj")montrer()});
 function verif(){if(navigator.onLine===false)return;fetch(F,{cache:"no-store"}).catch(function(){})}
 setInterval(verif,300000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)verif()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){verif();encBack()}});setInterval(function(){if(!TB&&!VW&&document.getElementById("encw"))encDraw()},15000);
 window.__epsmVerif=verif;
 })();</script>
 </body>
