@@ -49,7 +49,8 @@ header{background:var(--surface);border-bottom:1px solid var(--line);position:st
 .tools{display:flex;gap:6px}
 .tool{min-width:42px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:1.05rem;display:grid;place-items:center}
 .tool:hover{background:var(--sunk)}
-nav.tabs{max-width:1240px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs{max-width:1240px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.92rem;color:var(--muted);min-height:40px;white-space:nowrap}
 .tab:hover{color:var(--ink);background:var(--sunk)}
 .tab[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
@@ -134,6 +135,7 @@ details.box>.in{padding:0 20px 20px}
 .slot .lock{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.95rem}
 .slot .lock[aria-pressed="true"]{background:var(--violet);border-color:var(--violet)}
 .spin .v{opacity:.55}
+.spin .p{visibility:hidden}
 .lists{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:860px){.lists{grid-template-columns:1fr}}
 .it{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid var(--line)}
@@ -148,10 +150,10 @@ details.box>.in{padding:0 20px 20px}
 .hist li{list-style:none;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
 
 /* CARTES */
-.deck-wrap{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:22px;align-items:start}
+.deck-wrap{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:22px;align-items:start}
 @media (max-width:860px){.deck-wrap{grid-template-columns:1fr}}
 .scene{perspective:1200px}
-.pcard{position:relative;width:100%;aspect-ratio:5/7;max-height:560px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pcard{position:relative;width:100%;aspect-ratio:4/5;max-height:450px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .pcard.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:var(--shadow)}
 .back{background:var(--lav);align-items:center;justify-content:center;text-align:center;gap:10px}
@@ -266,7 +268,7 @@ body.grand .front p.c{font-size:1.5rem}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 9 h 15 · Vos ajouts et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 9 h 30 · Vos ajouts et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -405,17 +407,17 @@ body.grand .front p.c{font-size:1.5rem}
 
   <div class="deck-wrap" style="margin-top:16px">
     <div>
+      <div class="row" style="margin-bottom:14px">
+        <button class="btn main big" type="button" id="b-pick">🃏 Piocher</button>
+        <button class="btn sm" type="button" id="b-shuf">Remélanger</button>
+      </div>
       <div class="scene"><div class="pcard" id="pcard">
         <div class="face back">
-          <svg class="motif" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#B9AEEA" stroke-width="2" stroke-dasharray="3 7"/><circle cx="60" cy="60" r="30" fill="#F6D6C4"/><path d="M45 72c6-14 24-14 30 0" stroke="#5A48B0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="48" r="6" fill="#5A48B0"/></svg>
+          <svg class="motif" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#B9AEEA" stroke-width="2" stroke-dasharray="3 7"/><circle cx="60" cy="60" r="30" fill="#F6D6C4"/><circle cx="63" cy="40" r="5" fill="#5A48B0"/><path d="M62 47c-4 5-6 10-6 15l-8 11M56 62l9 4 4 11M60 51l12-5M59 52l-12 1" stroke="#5A48B0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
           <b>Pioche une carte</b><span class="muted small">Appuie sur le bouton</span>
         </div>
         <div class="face front" id="cfront"></div>
       </div></div>
-      <div class="row" style="margin-top:14px">
-        <button class="btn main big" type="button" id="b-pick">🃏 Piocher</button>
-        <button class="btn sm" type="button" id="b-shuf">Remélanger</button>
-      </div>
     </div>
     <div class="card">
       <h3 style="font-size:1.1rem">Cartes piochées</h3>
