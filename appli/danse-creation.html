@@ -232,6 +232,8 @@ ul.dots li{margin:4px 0}
 .cl input{width:22px;height:22px;flex:none;accent-color:var(--violet);margin-top:2px}
 .prog{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden;margin:8px 0 2px}
 .prog i{display:block;height:100%;background:var(--violet);border-radius:99px;transition:width .3s}
+.duo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
 .afx{background:var(--violet-soft);border-radius:16px;padding:14px 16px}
 .afx li{margin:6px 0 6px 18px}
 
@@ -507,7 +509,7 @@ body.eleve .elban{display:flex}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 18 décembre 2026, 13 h 50 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -1422,8 +1424,8 @@ function prog6Html(){return `<div class="card p6"><div class="eyebrow" style="co
 function renderRep(){
  const other=S.niv==="c"?"l":"c";const sv=S.niv;S.niv=other;const otherHtml=afxHtml();S.niv=sv;
  $("#rep").innerHTML=`
- <div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
- <div class="card" style="opacity:.92">${otherHtml}</div>
+ <div class="duo"><div class="afx">${afxHtml()}<p class="small" style="margin-top:8px">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>
+ <div class="card" style="opacity:.92">${otherHtml}</div></div>
  ${S.niv==="c"?prog6Html():""}
  <div class="card"><h3 style="font-size:1.15rem">Ce qu’est la danse ici</h3><p style="margin-top:6px">« Une activité motrice de symbolisation, réalisée pour communiquer avec un spectateur par le biais d’une création chorégraphique » (d’après Commandé, 2009).</p>
   <h3 style="font-size:1.05rem;margin-top:12px">Les trois rôles</h3><ul class="dots"><li><b>Danseur</b> : interprète, s’engage, se concentre.</li><li><b>Chorégraphe</b> : cherche, choisit, compose.</li><li><b>Spectateur</b> : regarde, ressent, dit ce qu’il a perçu.</li></ul></div>
