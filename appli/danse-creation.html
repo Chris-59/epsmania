@@ -1867,7 +1867,7 @@ function seBar(c){const se=curSe(c);
  <div class="seg" role="group" aria-label="Type de saisie" style="margin-top:12px"><button type="button" data-sm="fiche" aria-pressed="${UI.mode==="fiche"}">👁️ Fiche du spectateur</button><button type="button" data-sm="suivi" aria-pressed="${UI.mode==="suivi"}">📋 Suivi des groupes</button></div></div>`;}
 function rSaisie(){const c=C(),v=$("#v-saisie");
  v.innerHTML=`<div class="eyebrow">Saisie en direct</div><h2 class="h2">${UI.mode==="fiche"?`Regarder, ressentir, <span class="acc">dire.</span>`:`Le suivi <span class="acc">des groupes.</span>`}</h2>
- <p class="lead">${UI.mode==="fiche"?"Une tablette par groupe spectateur : le groupe se choisit, choisit le groupe qu’il regarde, remplit la fiche et la valide. Plusieurs groupes peuvent regarder le même groupe.":"Pour vous, à chaque séance : l’étape de la démarche atteinte par chaque groupe et une remarque."}</p>
+ <p class="lead">${UI.mode==="fiche"?"Sur la tablette, on touche son groupe spectateur (ou plusieurs, s’ils regardent ensemble), puis le groupe regardé, et on valide la fiche. Plusieurs groupes peuvent regarder le même groupe, chacun avec sa fiche ou tous sur la même.":"Pour vous, à chaque séance : l’étape de la démarche atteinte par chaque groupe et une remarque."}</p>
  ${seBar(c)}<div id="sz">${UI.mode==="fiche"?szFiche(c):szSuivi(c)}</div>`;}
 function szFiche(c){const r=S.rg,sec=S.fiche.sec,se=curSe(c);
  if(!c.gr.length)return `<div class="empty" style="margin-top:14px">Aucun groupe dans « ${esc(c.nom)} ». <button class="btn sm" type="button" data-go="classe">Créer les groupes</button></div>`;
