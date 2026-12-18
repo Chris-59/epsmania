@@ -1562,7 +1562,7 @@ function scLive(){if(!SC||EC||VW)return;const s=scState(),base={sa:s.sa,sb:s.sb,
  if(SC.cont!=="ovb")return;const t=cur();if(!t)return;ENC.on=true;try{localStorage.setItem(EKEY,JSON.stringify(Object.assign({id:t.id,lab:SC.lab||"",na:SC.na,nb:SC.nb,at:Date.now()},base)))}catch(e){}}
 function encClear(){ENC.on=false;clearTimeout(ENC.pt);ENC.pt=0;ENC.pd=null;
  if(TB){if(TB.cfg.lk)glDb().then(db=>db.ref("tdf/"+TB.cfg.lk+"/c/t"+(TB.cfg.ter||0)).remove()).catch(()=>{});return}try{localStorage.removeItem(EKEY)}catch(e){}}
-function encMark(ok){ENC.ok=ok;const b=document.getElementById("encok");if(b)b.innerHTML=ok?`<span class="lvdot on"></span>Le score s'affiche en direct chez l'enseignant.`:""}
+function encMark(ok){ENC.ok=ok;const b=document.getElementById("encok");if(b)b.innerHTML=ok?`<span class="lvdot on"></span>Le score s'affiche en direct chez l'enseignant.`:`<span class="lvdot"></span>Le score en cours n'arrive pas chez l'enseignant pour l'instant. Le résultat final sera bien envoyé.`}
 /* enseignant et écran projeté : écoute les matchs en cours des tablettes */
 function encSync(){if(TB||VW)return;const t=cur(),want=t&&t.launched&&t.live&&t.lk?t.lk:null;if(want===ENC.lk)return;
  if(ENC.sub){try{ENC.sub.off()}catch(e){}ENC.sub=null}ENC.lk=want;ENC.tab={};ENC.raw={};encDraw();if(!want)return;

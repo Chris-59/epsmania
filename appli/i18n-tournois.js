@@ -577,6 +577,7 @@ EPSM_I18N.add({
 "Chrono pas lancé": "Clock not started",
 "Fin du match : résultat en cours de validation.": "Match over: result being confirmed.",
 "Le score s'affiche en direct chez l'enseignant.": "The score shows live on the teacher's screen.",
+"Le score en cours n'arrive pas chez l'enseignant pour l'instant. Le résultat final sera bien envoyé.": "The live score is not reaching the teacher right now. The final result will still be sent.",
 "Enseignant": "Teacher",
 "Démarrez le chrono pour compter les points.": "Start the clock to count the points.",
 "Démarrez la prolongation pour compter les points.": "Start extra time to count the points.",
