@@ -160,6 +160,7 @@ table.t input.inp{min-height:38px;width:100%}
 /* cartes */
 .cards{display:flex;flex-wrap:wrap;gap:10px}
 .cards>*{flex:1 1 var(--w,250px)}
+.lvr{display:flex;align-items:center;justify-content:space-between;gap:6px}.lvr+.lvr{margin-top:6px}.lvb{display:flex;gap:4px;flex:none}.lvb .btn{min-width:34px;padding-left:0;padding-right:0}
 .cards.cg{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}@media(max-width:860px){.cards.cg{grid-template-columns:repeat(min(2,var(--cols,3)),minmax(0,1fr))}}@media(max-width:560px){.cards.cg{grid-template-columns:1fr}}
 .card{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--sf);display:flex;flex-direction:column;gap:6px}
 .card h3{font-size:20px;margin:0}
@@ -356,7 +357,7 @@ window.EPSAlias = (function () {
  <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
  <div class="tools"><button class="tool" data-act="bkopen" type="button" title="Sauvegarde : copier, télécharger ou restaurer vos données" aria-label="Sauvegarde"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v5h7V3M8 21v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button class="tool" id="themeBtn" type="button" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="tool fsb" type="button" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></header>
-<p class="wrap majtop">Mise à jour : 19 décembre 2026, 16 h 00 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 19 décembre 2026, 16 h 15 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 <main class="wrap">
 <section class="view" id="v-tournoi"></section>
 <section class="view" id="v-matchs"></section>
@@ -656,7 +657,7 @@ function lvGroups(t){const P=t.P,on=id=>pres(t).includes(id)&&id!==PROF;
  return G.filter(g=>g.length)}
 /* montées et descentes entre deux poules voisines : les mv premiers de la poule du dessous montent, les mv derniers de celle du dessus descendent ;
    une poule où aucun match n'a été joué ne bouge pas */
-function lvMoves(t){const G=t.P.groups,mv=Math.max(1,t.P.mv||1),ST=G.map((g,gi)=>pStand(t,gi)),N=ST.map(s=>s.map(x=>x.id)),ok=G.map((g,gi)=>pMatches(t,gi).some(m=>m.res));
+function lvMoves(t){const G=t.P.groups,mv=lvMv(t),ST=G.map((g,gi)=>pStand(t,gi)),N=ST.map(s=>s.map(x=>x.id)),ok=G.map((g,gi)=>pMatches(t,gi).some(m=>m.res));
  const up=new Set(),dn=new Set(),NG=N.map(g=>g.slice());
  for(let i=0;i+1<N.length;i++){const k=ok[i]&&ok[i+1]?Math.min(mv,Math.floor(N[i].length/2),Math.floor(N[i+1].length/2)):0;if(!k)continue;
   const d=N[i].slice(-k),u=N[i+1].slice(0,k);d.forEach(id=>dn.add(id));u.forEach(id=>up.add(id));
@@ -669,7 +670,8 @@ function lvClose(t,e){const M=lvMoves(t),old=t.P.lvlG||[],NG=M.NG.map(g=>g.slice
  t.P.lvlG=NG;e.order=NG.flat()}
 /* cartes en grille équilibrée : n cartes, au plus mx par rangée, rangées aussi pleines que possible */
 const gCols=(n,mx)=>n<=mx?Math.max(1,n):Math.ceil(n/Math.ceil(n/mx));
-const lvMvTxt=t=>{const m=t.P.mv||1;return m>1?`les ${m} premiers de chaque poule montent dans la poule du dessus et les ${m} derniers descendent dans celle du dessous`:"le premier de chaque poule monte dans la poule du dessus et le dernier descend dans celle du dessous"};
+const lvMv=t=>Math.min(2,Math.max(1,+t.P.mv||1));
+const lvMvTxt=t=>{const m=lvMv(t);return m>1?`les ${m} premiers de chaque poule montent dans la poule du dessus et les ${m} derniers descendent dans celle du dessous`:"le premier de chaque poule monte dans la poule du dessus et le dernier descend dans celle du dessous"};
 function rrPairs(ids){const a=ids.slice();if(a.length%2)a.push(null);const n=a.length,out=[];for(let r=0;r<n-1;r++){for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x!==null&&y!==null)out.push([x,y])}a.splice(1,0,a.pop())}return out}
 function pMatches(t,gi){const g=t.P.groups[gi];return rrPairs(g).map(([a,b],j)=>{const key="g"+gi+"-"+j,res=t.P.res[key];return {key,a,b,w:res?res.w:undefined,res,grp:gi}})}
 function pStand(t,gi){const g=t.P.groups[gi],T={};g.forEach(id=>T[id]={id,mj:0,v:0,pf:0,pc:0,qf:0,qc:0});
@@ -1029,9 +1031,9 @@ function stRegles(t){const f=t.fmt,N=pres(t).filter(x=>x!==PROF).length;
   <label class="lbl">Places pour les qualifiés</label>${seg("aq",q,[1,2,4,8,16].filter(v=>v<=D/2).map(v=>[v,String(v)]))}
   <p class="note or">${prev}</p>${tg("third",t.A.third,"Match pour la 3e place","Les deux demi-finalistes battus jouent pour la 3e place.")}${tg("acons",t.A.consOn,"Consolante","Les joueurs battus dès leur premier match (en qualifications ou au premier tour du tableau final) disputent un second tableau à élimination directe : personne ne s'arrête après un seul match.")}
   <p class="sm mut">Les têtes de série sont placées comme sur le circuit : le 1er et le 2e ne peuvent se rencontrer qu'en finale.</p></div>`}
- if(f==="poules"&&isLv(t)){const sz=sizes(N,t.P.size),mv=t.P.mv||1;
+ if(f==="poules"&&isLv(t)){const sz=sizes(N,t.P.size),mv=lvMv(t);
   return `<div class="box"><h2>Poules de niveau</h2><div class="row">${stp("psize",t.P.size,"joueurs par poule (environ)")}</div><p class="note or">${N} joueurs : ${sz.length} poule${sz.length>1?"s":""} de ${[...new Set(sz)].sort().join(" ou ")} joueurs, en ${sz.reduce((a,n)=>a+n*(n-1)/2,0)} matchs.</p>
-  <label class="lbl">Montées et descentes entre deux poules</label><div class="row">${stp("pmv",mv,mv>1?"joueurs montent et autant descendent":"joueur monte et un descend")}</div>
+  <label class="lbl">Montées et descentes entre deux poules</label>${seg("pmv",mv,[[1,"1 joueur monte, 1 descend"],[2,"2 joueurs montent, 2 descendent"]])}
   <p class="sm mut">La poule 1 réunit les mieux placés de l'ordre de départ, la poule 2 les suivants, et ainsi de suite. Il n'y a pas de tableau final : à la fin de chaque séance (« Clore la séance » dans « Matchs »), ${lvMvTxt(t)}.</p>
   ${isCo(t)?`<label class="lbl">Points au classement de la poule</label><div class="row">victoire ${stp("ppv",t.P.pv.v,"","v")} ${t.mf.type==="temps"&&(t.mf.coTie||"nul")==="nul"?`nul ${stp("ppv",t.P.pv.n,"","n")} `:""}défaite ${stp("ppv",t.P.pv.d,"","d")}</div>`:""}<p class="sm mut">Classement dans la poule : ${isCo(t)?(t.mf.type==="temps"&&(t.mf.coTie||"nul")==="nul"?"points (victoire, nul, défaite)":"points (victoire, défaite)"):"victoires"}, puis différence ${nSets(t)>1?"de sets, puis de points":"de points"}, puis points marqués.</p></div>`}
  if(f==="poules"){const sz=sizes(N,t.P.size);
@@ -1123,7 +1125,7 @@ ACT.acons=()=>{const A=cur().A;A.consOn=!A.consOn;save();R.tournoi()};
 ACT.pcons=()=>{const P=cur().P;P.consOn=!P.consOn;save();R.tournoi()};
 ACT.psize=el=>{const P=cur().P;P.size=clamp(P.size+(+el.dataset.d),3,6);save();R.tournoi()};
 ACT.pqual=el=>{cur().P.qual=+el.dataset.k;save();R.tournoi()};
-ACT.pmv=el=>{const P=cur().P;P.mv=clamp((P.mv||1)+(+el.dataset.d),1,3);save();R.tournoi()};
+ACT.pmv=el=>{const P=cur().P;P.mv=el.dataset.k==="2"?2:1;save();R.tournoi()};
 ACT.msets=el=>{cur().mf.sets=+el.dataset.k;save();R.tournoi()};
 ACT.ppv=el=>{const P=cur().P;P.pv=P.pv||{v:3,n:2,d:1};P.pv[el.dataset.x]=clamp(P.pv[el.dataset.x]+(+el.dataset.d),0,10);save();R.tournoi()};
 ACT.pthird=()=>{const P=cur().P;P.third=!P.third;save();R.tournoi()};ACT.rtsz=el=>{const Rr=cur().R;Rr.tsz=clamp(Rr.tsz+(+el.dataset.d),2,10);save();R.tournoi()};
@@ -1298,7 +1300,7 @@ function mEchelle(t){const L=t.L,RK=lRank(t),ms=L.ms.filter(m=>m.ses===L.ses).sl
  <div class="box"><h2>Matchs de la séance</h2>${ms.length?`<div class="scroll"><table class="t"><thead><tr><th class="n">Tour</th><th>Match</th><th class="n">Score</th><th class="n">Points</th><th></th></tr></thead><tbody>${ms.map(line).join("")}</tbody></table></div>`:`<p class="mut">Aucun match pour l'instant. Touchez « Nouveau défi ».</p>`}
  ${L.ses>1?`<details style="margin-top:12px"><summary class="btn sm gh">Séances précédentes</summary><div class="scroll"><table class="t"><tbody>${L.ms.filter(m=>m.ses<L.ses).slice().reverse().map(line).join("")}</tbody></table></div></details>`:""}</div>`}
 function sesBox(t){const n=t.ses||1,last=(t.hist||[]).slice(-1)[0];
- if(isLv(t)){const all=pAllDone(t);return `<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Poules de niveau · séance ${n}</h2><p class="mut" style="margin:4px 0 0">${last?`Les poules tiennent compte des montées et descentes de la séance ${last.n} (${frD(last.date)}). `:""}À la fin de la séance, ${lvMvTxt(t)}.</p></div><button class="btn ${all?"pri":"gh"}" data-act="sesclose">Clore la séance</button></div>${all?`<p class="sm mut" style="margin:8px 0 0">Tous les matchs sont joués : closez la séance pour préparer les poules suivantes.</p>`:""}</div>`}
+ if(isLv(t)){const all=pAllDone(t);return `<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Poules de niveau · séance ${n}</h2><p class="mut" style="margin:4px 0 0">${last?`Les poules tiennent compte des montées et descentes de la séance ${last.n} (${frD(last.date)}). `:""}À la fin de la séance, ${lvMvTxt(t)}.</p></div><div class="row"><button class="btn${LVR?" pri":""}" data-act="lvreg">Régler les poules</button><button class="btn ${all?"pri":"gh"}" data-act="sesclose">Clore la séance</button></div></div>${all?`<p class="sm mut" style="margin:8px 0 0">Tous les matchs sont joués : closez la séance pour préparer les poules suivantes.</p>`:""}</div>`}
  return `<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Séance ${n}</h2><p class="mut" style="margin:4px 0 0">${last?`L'ordre de départ reprend le classement final de la séance ${last.n} (${frD(last.date)}).`:"À la fin de la séance, son classement final deviendra l'ordre de départ de la suivante."}</p></div><button class="btn gh" data-act="sesclose">Clore la séance</button></div></div>`}
 function sesPrep(t){const last=t.hist[t.hist.length-1],src=t.src||"classe";if(isLv(t))return lvPrep(t,last,src);
  const pool=src==="classe"?t.seed.concat(cls().students.map(s=>s.id).filter(id=>!t.seed.includes(id))):t.seed;
@@ -1306,7 +1308,7 @@ function sesPrep(t){const last=t.hist[t.hist.length-1],src=t.src||"classe";if(is
  return `<div class="box"><h2>Préparer la séance ${t.ses}</h2><p style="margin-top:0">${isR(t)?`Les équipes restent les mêmes ; les rencontres repartent de zéro. Classement de la séance ${last.n} ci-dessous.`:`Ordre de départ : le classement final de la séance ${last.n}. Touchez ${isCo(t)?"une équipe absente":"un absent"} pour ${isCo(t)?"la":"le"} retirer de cette séance${src==="classe"?" ; un élève qui n'avait pas joué s'ajoute à la fin":""}.`}</p>
  ${order?`<div class="chips">${order.map((id,i)=>{const inn=t.ids.includes(id)&&!t.L.abs[id];return `<button class="chip${inn?"":" off"}" data-act="sesabs" data-k="${id}" aria-pressed="${inn}">${i+1}. ${nm(t,id)}${rkTag(t,id)}</button>`}).join("")}</div>`:""}
  <p class="row" style="margin-top:14px"><button class="btn pri big" style="width:auto" data-act="sesstart">Lancer la séance ${t.ses}</button></p></div>`}
-function mList(t){if(t.next)return sesPrep(t)+cHist(t);const P=pending(t),done=played(t).filter(x=>x.key).reverse();let top=sesBox(t);if(isK(t))top+=kMeetBox(t); if(t.fmt==="poules"&&!t.P.ko&&!isLv(t)){const all=pAllDone(t);top+=`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Phase de poules</h2><button class="btn ${all?"pri":"gh"}" data-act="pko">Créer le tableau final</button></div><p class="mut" style="margin:6px 0 0">${all?"Toutes les poules sont terminées.":"Le tableau final se crée d'après le classement des poules (vous pouvez le créer avant la fin, les matchs restants seront ignorés)."}</p></div>`}
+function mList(t){if(t.next)return sesPrep(t)+cHist(t);const P=pending(t),done=played(t).filter(x=>x.key).reverse();let top=sesBox(t);if(isK(t))top+=kMeetBox(t); if(isLv(t)&&LVR)top+=lvRegBox(t);if(t.fmt==="poules"&&!t.P.ko&&!isLv(t)){const all=pAllDone(t);top+=`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Phase de poules</h2><button class="btn ${all?"pri":"gh"}" data-act="pko">Créer le tableau final</button></div><p class="mut" style="margin:6px 0 0">${all?"Toutes les poules sont terminées.":"Le tableau final se crée d'après le classement des poules (vous pouvez le créer avant la fin, les matchs restants seront ignorés)."}</p></div>`}
  if(t.fmt==="poules"&&t.P.ko)top+=`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tableau final${t.P.cons?" et consolante":""}</h2><button class="btn gh" data-act="pkodel">Revenir aux poules</button></div>${t.P.consOn&&!t.P.cons?`<p class="mut" style="margin:6px 0 0">Pas de consolante : moins de deux joueurs non qualifiés.</p>`:""}</div>`;
  if(t.fmt==="atp"&&t.A.consOn){const n=atpConsList(t).length,ready=atpConsReady(t);top+=t.A.cons?`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Consolante · ${pl(bkView(t.A.cons).rounds[0].filter(m=>!m.bye).length*2+bkView(t.A.cons).rounds[0].filter(m=>m.bye&&(m.a||m.b)).length,"joueur")}</h2><button class="btn gh" data-act="aconsdel">Supprimer la consolante</button></div></div>`:`<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Consolante</h2><button class="btn ${ready&&n>=2?"pri":"gh"}" data-act="acrea"${n<2?" disabled":""}>Créer la consolante</button></div><p class="mut" style="margin:6px 0 0">${pl(n,"joueur battu","joueurs battus")} dès le premier match pour l'instant. ${ready?"Les qualifications et le premier tour du tableau sont terminés : la consolante peut commencer.":"Elle se crée de préférence quand les qualifications et le premier tour du tableau final sont terminés."}</p></div>`}
  const card=p=>`<div class="card"><span class="tag">${esc(p.lab)}</span>${p.leg!=null&&ctrB(t,p.leg)?` <span class="tag or">Contrat : ${esc(ctrB(t,p.leg)[0].n)}</span>`:""}<div class="mrow"><span class="who">${sideName(t,p.a,p.team)}</span><span class="vs">contre</span><span class="who" style="text-align:right">${sideName(t,p.b,p.team)}</span></div><div class="row"><button class="btn pri sm" data-act="msai" data-k="${p.key}">Saisir le résultat</button><button class="btn sm gh" data-act="mcnt" data-k="${p.key}">Compter les points</button></div></div>`;
@@ -1376,11 +1378,38 @@ function fitAff(){const g=$("#v-classement .affg");if(!g)return;const avail=inne
 addEventListener("resize",()=>{if(document.body.classList.contains("aff")&&(EC||S.view==="classement"))fitAff()});
 /* poules de niveau : préparer la séance suivante et historique des séances */
 function lvArrow(lv,id){return lv&&lv.up.includes(id)?` <span class="up" title="Monte">▲</span>`:lv&&lv.dn.includes(id)?` <span class="down" title="Descend">▼</span>`:""}
+/* régler les poules : un élève absent ou présent, passer dans la poule du dessus ou du dessous */
+let LVR=false;
+function lvCards(t,lv){const G=t.P.lvlG||[],src=t.src||"classe",out=src==="classe"?cls().students.map(s=>s.id).filter(id=>!t.ids.includes(id)):[];
+ const row=(id,gi)=>{const inn=t.ids.includes(id)&&!t.L.abs[id];return `<div class="lvr"><button class="chip${inn?"":" off"}" data-act="lvabs" data-k="${id}" aria-pressed="${inn}" title="${inn?"Présent : toucher pour marquer absent":"Absent : toucher pour remettre présent"}">${nm(t,id)}${lvArrow(lv,id)}</button><span class="lvb"><button class="btn sm gh" data-act="lvmv" data-k="${id}" data-d="-1" aria-label="Passer dans la poule du dessus"${gi?"":" disabled"}>▲</button><button class="btn sm gh" data-act="lvmv" data-k="${id}" data-d="1" aria-label="Passer dans la poule du dessous"${gi<G.length-1?"":" disabled"}>▼</button></span></div>`};
+ return `<div class="cards cg" style="--cols:${gCols(G.length,5)}">${G.map((g,gi)=>`<div class="card"><h3>Poule ${gi+1} <small class="mut">· ${pl(g.filter(id=>!t.L.abs[id]).length,"présent")}</small></h3>${g.map(id=>row(id,gi)).join("")}</div>`).join("")}</div>
+ ${out.length?`<p class="sm mut" style="margin:12px 0 6px">Élèves qui n'ont pas encore joué : touchez pour les ajouter à la dernière poule.</p><div class="chips">${out.map(id=>`<button class="chip off" data-act="lvabs" data-k="${id}" aria-pressed="false">${nm(t,id)}</button>`).join("")}</div>`:""}`}
+function lvRegBox(t){return `<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Régler les poules</h2><button class="btn pri" data-act="lvreg">Terminé</button></div>
+ <p class="sm mut" style="margin:6px 0 12px">Touchez un élève pour le marquer absent ou présent ; les flèches le font passer dans la poule du dessus ou du dessous. Les poules du jour se réajustent aussitôt, et un résultat déjà saisi est gardé si les deux joueurs restent dans la même poule.</p>${lvCards(t,null)}</div>`}
+/* reconstruit les poules du jour d'après les niveaux, en gardant chaque résultat dont les deux joueurs restent ensemble */
+function lvRebuild(t){const old=t.P.groups,res=t.P.res,keep={};
+ old.forEach((g,gi)=>rrPairs(g).forEach(([a,b],j)=>{const r=res["g"+gi+"-"+j];if(r)keep[pairKey(a,b)]={a,r}}));
+ const G=lvGroups(t),nr={};
+ G.forEach((g,gi)=>rrPairs(g).forEach(([a,b],j)=>{const k=keep[pairKey(a,b)];if(!k)return;let r=k.r;
+  if(k.a!==a){r=Object.assign({},r,{sa:r.sb,sb:r.sa,st:r.st?r.st.map(x=>[x[1],x[0]]):r.st,tab:r.tab?{a:r.tab.b,b:r.tab.a}:r.tab,bk:r.bk?{a:r.bk.b,b:r.bk.a}:r.bk})}
+  nr["g"+gi+"-"+j]=r}));
+ t.P.groups=G;t.P.res=nr}
+/* applique un changement de niveaux ou d'absents ; pendant une séance, prévient si des résultats seraient effacés */
+function lvApply(t,mut){if(t.next||!t.launched){mut(t);return true}
+ const c=JSON.parse(JSON.stringify(t));mut(c);lvRebuild(c);const lost=Object.keys(t.P.res).length-Object.keys(c.P.res).length;
+ if(lost>0&&!confirm(`${pl(lost,"résultat déjà saisi","résultats déjà saisis")} ne ${lost>1?"correspondent":"correspond"} plus aux nouvelles poules et ${lost>1?"seront effacés":"sera effacé"}. Continuer ?`))return false;
+ mut(t);lvRebuild(t);return true}
+ACT.lvreg=()=>{LVR=!LVR;R.matchs()};
+ACT.lvabs=el=>{const t=cur(),id=el.dataset.k;if(!isLv(t))return;
+ const ok=lvApply(t,x=>{if(!x.ids.includes(id)){x.ids.push(id);if(!x.seed.includes(id))x.seed.push(id);delete x.L.abs[id];const G=x.P.lvlG;if(G&&G.length&&!G.flat().includes(id))G[G.length-1].push(id)}else if(x.L.abs[id])delete x.L.abs[id];else x.L.abs[id]=true});
+ if(ok){save();pushLive()}R.matchs()};
+ACT.lvmv=el=>{const t=cur(),id=el.dataset.k,d=+el.dataset.d;if(!isLv(t))return;
+ const ok=lvApply(t,x=>{const G=x.P.lvlG,li=G.findIndex(g=>g.includes(id)),to=li+d;if(li<0||to<0||to>=G.length)return;G[li]=G[li].filter(y=>y!==id);if(d<0)G[to].push(id);else G[to].unshift(id);if(!G[li].length)G.splice(li,1)});
+ if(ok){save();pushLive()}R.matchs()};
 function lvPrep(t,last,src){const lv=last.lv,G=t.P.lvlG||[],out=src==="classe"?cls().students.map(s=>s.id).filter(id=>!t.ids.includes(id)):[];
  const chip=id=>{const inn=t.ids.includes(id)&&!t.L.abs[id];return `<button class="chip${inn?"":" off"}" data-act="sesabs" data-k="${id}" aria-pressed="${inn}">${nm(t,id)}${lvArrow(lv,id)}</button>`};
- return `<div class="box"><h2>Préparer la séance ${t.ses}</h2><p style="margin-top:0">Les poules de la séance ${t.ses} suivent les montées (▲) et les descentes (▼) de la séance ${last.n}. Touchez ${isCo(t)?"une équipe absente":"un absent"} pour ${isCo(t)?"la":"le"} retirer de cette séance : ${isCo(t)?"elle garde sa place":"il garde sa place"} dans sa poule pour la suivante.</p>
- <div class="cards cg" style="--cols:${gCols(G.length,5)}">${G.map((g,gi)=>`<div class="card"><h3>Poule ${gi+1}</h3><div class="chips">${g.map(chip).join("")}</div></div>`).join("")}</div>
- ${out.length?`<p class="sm mut" style="margin:12px 0 6px">Élèves qui n'ont pas encore joué : touchez pour les ajouter à la dernière poule.</p><div class="chips">${out.map(chip).join("")}</div>`:""}
+ return `<div class="box"><h2>Préparer la séance ${t.ses}</h2><p style="margin-top:0">Les poules de la séance ${t.ses} suivent les montées (▲) et les descentes (▼) de la séance ${last.n}. Touchez ${isCo(t)?"une équipe absente":"un absent"} pour ${isCo(t)?"la":"le"} retirer de cette séance : ${isCo(t)?"elle garde sa place":"il garde sa place"} dans sa poule pour la suivante. Les flèches font passer dans la poule du dessus ou du dessous.</p>
+ ${lvCards(t,lv)}
  <p class="row" style="margin-top:14px"><button class="btn pri big" style="width:auto" data-act="sesstart">Lancer la séance ${t.ses}</button></p></div>`}
 function lvHist(t){const H=(t.hist||[]).filter(h=>h.lv);if(!H.length)return "";
  const one=h=>`<div class="cards cg" style="--cols:${gCols(h.lv.g.length,3)}">${h.lv.g.map((g,gi)=>`<div class="card"><h3>Poule ${gi+1}</h3><table class="t"><thead><tr><th>#</th><th>${isCo(t)?"Équipe":"Joueur"}</th>${isCo(t)?`<th class="n">Pts</th>`:""}<th class="n">V</th><th class="n">Diff.</th></tr></thead><tbody>${g.map((x,i)=>`<tr><td>${i+1}</td><td>${nm(t,x.id)}${lvArrow(h.lv,x.id)}</td>${isCo(t)?`<td class="n"><b>${x.pts}</b></td>`:""}<td class="n">${isCo(t)?x.v:`<b>${x.v}</b>`}</td><td class="n">${sgn(x.d)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
