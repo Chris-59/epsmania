@@ -292,6 +292,7 @@ body.lit .toast{bottom:146px}
 .player .seg button{padding:6px 12px}
 .tb.stoplec-h{background:#B9605A;color:#fff}.tb.stoplec-h[hidden]{display:none}.tb.stoplec-h .carre{width:12px;height:12px;border-radius:3px;background:#fff;display:inline-block}
 @media (max-height:520px){body.lit .top{position:sticky}}
+.player .suivi{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3326,7 +3327,7 @@ function brancherLecteur(zone,texte,o={}){const lect=zone.querySelector(".lect")
    const markP=k=>{const a=phr[k].k,b=a+phr[k].t.length;let first=null;W.forEach((w,i)=>{const on=P2[i]>=a&&P2[i]<b;w.classList.toggle("lu",on);if(on&&!first)first=w});lect.classList.add("suivi-phrase");if(o.suivre!==false&&first){const r=first.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)first.scrollIntoView({block:"center",behavior:"smooth"})}};
    return lireSuite(phr.map(x=>x.t),{vitesse,debut:k=>suiviMode()==="phrase"?markP(k):mark(phr[k].k),mot:(k,c)=>{if(suiviMode()!=="phrase")mark(phr[k].k+c)},fin:()=>{W.forEach(w=>w.classList.remove("lu"));o.fin&&o.fin()}})},
   efface(){W.forEach(w=>w.classList.remove("lu"))}}}
-function lecteurHTML(id){return `<div class="player" id="${id}"><button class="btn sm pri" data-act="lire">${ic("play")} Écouter</button><button class="btn sm" data-act="stop">${ic("stop")} Arrêter</button><label>Vitesse <input type="range" min=".5" max="1.3" step=".05" value="${S.reglages.vitesse||.9}" data-act="vit"></label><span class="small">Suivre</span><div class="seg" data-act="suivi">${["mot","phrase"].map(v=>`<button type="button" data-v="${v}" class="${suiviMode()===v?"on":""}">${v==="mot"?"le mot":"la phrase"}</button>`).join("")}</div><span class="mute small">Touchez un mot pour l'entendre seul.</span></div>`}
+function lecteurHTML(id){return `<div class="player" id="${id}"><button class="btn sm pri" data-act="lire">${ic("play")} Écouter</button><button class="btn sm" data-act="stop">${ic("stop")} Arrêter</button><label>Vitesse <input type="range" min=".5" max="1.3" step=".05" value="${S.reglages.vitesse||.9}" data-act="vit"></label><span class="suivi"><span class="small">Suivre</span><div class="seg" data-act="suivi">${["mot","phrase"].map(v=>`<button type="button" data-v="${v}" class="${suiviMode()===v?"on":""}">${v==="mot"?"le mot":"la phrase"}</button>`).join("")}</div></span><span class="mute small">Touchez un mot pour l'entendre seul.</span></div>`}
 function brancherPlayer(pl,getLect){let run=null;pl.querySelector('[data-act=lire]').onclick=()=>{run&&run.stop();const L=getLect();if(!L)return;run=L.lire(+pl.querySelector('[data-act=vit]').value)};pl.querySelector('[data-act=stop]').onclick=()=>{run&&run.stop();stopParler()};pl.querySelector('[data-act=vit]').onchange=e=>{S.reglages.vitesse=+e.target.value;save()};const sg=pl.querySelector('[data-act=suivi]');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;suiviRegler(b.dataset.v);sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
 
 /* ---------- lecture de fichiers : photo (OCR), PDF, Word, texte ---------- */
