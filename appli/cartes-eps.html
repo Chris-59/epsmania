@@ -374,12 +374,13 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 
 .cd.face{background:#fff}
 .cd.face>img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cd-in.face-in{inset:auto;position:absolute;background:rgba(255,255,255,.86);border-radius:.5em;justify-content:center;padding:.35em .5em}
+.cd-in.face-in{inset:auto;position:absolute;background:rgba(255,255,255,.86);border-radius:.5em;justify-content:safe center;padding:.3em .5em;gap:.22em}
 .cd-in.face-in.clair{background:transparent}
 .face-in .cd-hd{flex:none}
 .face-in .cd-tx{flex:none}
 .face-val{display:flex;justify-content:flex-end;flex:none}
 .cd.eco.face>img.fond{opacity:.35}
+#m-gab{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:560px){#m-gab{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 </head>
