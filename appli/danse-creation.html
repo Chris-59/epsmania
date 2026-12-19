@@ -2386,7 +2386,7 @@ function fillGrids(){
  document.addEventListener("click",()=>setTimeout(fillSoon,0));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillSoon);})();
 function init(){
  norm();renderClassSel();if(C())S.niv=C().niv;
- if(/[?&]eleve=1\b/.test(location.search)){const mn=location.search.match(/[?&]n=([pcl])\b/);if(mn){S.niv=mn[1];S.nivOk=true;if(C())C().niv=mn[1];}const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S[elKey()]=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
+ if(/[?&]eleve=1\b/.test(location.search)){const mn=location.search.match(/[?&]n=([pclr])\b/);if(mn){S.niv=mn[1];S.nivOk=true;if(C())C().niv=mn[1];}const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S[elKey()]=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
  applyEl();
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
