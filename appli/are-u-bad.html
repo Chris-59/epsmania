@@ -261,6 +261,7 @@ details.prev summary{cursor:pointer;min-height:40px;display:flex;align-items:cen
 .allref{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid var(--ln);border-radius:12px;padding:8px 10px;background:var(--sf2)}
 .allref .btn{min-height:40px;background:var(--sf);border:2px solid var(--ln)}
 .seg.w{display:flex;width:100%}.seg.w button{flex:1 1 45%}
+.seg.w.s3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.seg.w.s3 button{line-height:1.2}
 .pcard{max-width:420px;margin:50px auto 0}.pcard+.pgrid{margin-top:20px}
 .obs{border:2px solid var(--ln);border-radius:14px;padding:14px;margin:12px 0;background:var(--sf)}
 .obs h2{font-size:28px}.obs table{width:100%;border-collapse:collapse;margin:8px 0}.obs th,.obs td{border:1px solid var(--ln);padding:8px;text-align:left}.obs td.n,.obs th.n{text-align:center;width:22%}
@@ -484,7 +485,7 @@ R.seance=()=>{
  <span class="lbl">Format</span>
  <div class="seg">${[["simple","Simple (1 contre 1)"],["double","Double (2 contre 2)"]].map(([k,n])=>`<button data-act="set" data-k="fmt" data-val="${k}" aria-pressed="${st.fmt===k}">${n}</button>`).join("")}</div>
  <span class="lbl">Tirage des cartes</span>
- <div class="seg w">${[["terrain","1 carte par terrain"],["camp","1 carte par camp"],["all","1 carte pour tous les matchs"]].map(([k,n])=>`<button data-act="set" data-k="draw" data-val="${k}" aria-pressed="${st.draw===k}">${n}</button>`).join("")}</div>
+ <div class="seg w s3">${[["terrain","1 carte par terrain"],["camp","1 carte par camp"],["all","1 carte pour tous les matchs"]].map(([k,n])=>`<button data-act="set" data-k="draw" data-val="${k}" aria-pressed="${st.draw===k}">${n}</button>`).join("")}</div>
  ${st.draw==="all"?`<p class="sm mut" style="margin:6px 0 0">Une seule carte pour toute la classe : tous les terrains jouent le même bonus. Le niveau ★ reste réglable terrain par terrain.</p>`:""}
  <span class="lbl">Niveau des consignes</span>
  <div class="seg">${[["auto","Auto (selon les joueurs)"],["0","★"],["1","★★"],["2","★★★"]].map(([k,n])=>`<button data-act="set" data-k="lvl" data-val="${k}" aria-pressed="${String(st.lvl)===k}">${n}</button>`).join("")}</div>
@@ -492,7 +493,6 @@ R.seance=()=>{
  <div class="row"><div class="seg">${[["temps","En temps"],["points","En points"]].map(([k,n])=>`<button data-act="set" data-k="mt" data-val="${k}" aria-pressed="${st.mt===k}">${n}</button>`).join("")}</div>
  <div class="step"><button data-act="mv" data-d="-1" aria-label="Moins">−</button><output>${st.mv}</output><button data-act="mv" data-d="1" aria-label="Plus">+</button></div><span class="mut">${st.mt==="temps"?"minutes":"points"}</span></div>
  </div>
- <div class="box">${S.ses?`<p style="margin:0 0 10px">Séance en cours du ${frDate(S.ses.date)}, tour ${S.ses.round}.</p><div class="row"><button class="btn pri" data-act="goT" style="flex:1">Reprendre les terrains</button><button class="btn gh" data-act="start" style="flex:1">Nouvelle séance</button></div>`:`<button class="btn pri big" data-act="start">Composer et tirer les cartes</button>`}</div>
  </div><div>
  <div class="box"><h2>Composer les équipes</h2><div class="opts">${COMPO.map(o=>`<button class="opt" data-act="set" data-k="compo" data-val="${o.k}" aria-pressed="${st.compo===o.k}"><b>${o.n}</b><span>${o.d}</span></button>`).join("")}</div>
  <p class="sm mut" style="margin:10px 0 0">Après le tirage, touchez deux joueurs pour les échanger (composition manuelle).</p></div>
@@ -501,6 +501,7 @@ R.seance=()=>{
  ${tg("jok","Coups de pouce","Une carte Consignes particulières (Tête de pioche, On l'aime) par terrain, pour le joueur mené au score.")}
  <div class="tg"><div class="step"><button data-act="perdu" data-d="-1" aria-label="Moins">−</button><output>${st.perdu}</output><button data-act="perdu" data-d="1" aria-label="Plus">+</button></div><div><b>Cartes « Perdu »</b><div class="sm mut">Cartes sans bonus glissées dans le paquet, comme dans le diaporama d'origine.</div></div></div>
  </div>
+ <div class="box">${S.ses?`<p style="margin:0 0 10px">Séance en cours du ${frDate(S.ses.date)}, tour ${S.ses.round}.</p><div class="row"><button class="btn pri" data-act="goT" style="flex:1">Reprendre les terrains</button><button class="btn gh" data-act="start" style="flex:1">Nouvelle séance</button></div>`:`<button class="btn pri big" data-act="start">Composer et tirer les cartes</button>`}</div>
  </div></div>`;
 };
 function tg(k,n,d){return `<div class="tg"><button class="sw" data-act="tog" data-k="${k}" aria-pressed="${!!S.set[k]}" aria-label="${n}"></button><div><b>${n}</b><div class="sm mut">${d}</div></div></div>`}
