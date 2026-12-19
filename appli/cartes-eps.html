@@ -422,6 +422,8 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 
 .zpb{display:flex;gap:8px;align-items:center}.zpb input{width:6em;font-size:1.2em;text-align:center}
 
+.jeu-bt{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.jeu-bt .btn{width:100%;justify-content:center}.jeu-bt .btn:last-child:nth-child(odd){grid-column:1/-1}.jeu h3 .badge-base{vertical-align:middle;margin-left:6px;min-height:0;padding:2px 8px;font-size:.72rem;border-radius:8px}
+
 </style>
 </head>
 <body>
@@ -3291,7 +3293,7 @@ function rAccueil(){const d=D();const f=$("#fan");if(!d){f.innerHTML="";return}
 
 /* ===== MES JEUX ===== */
 function rJeux(){rSel();
-  $("#jeuxListe").innerHTML=S.decks.map(d=>{const c=d.cards[0];return`<div class="jeu${d.id===S.cur?" cur":""}" data-id="${d.id}"><div class="duo">${dosHTML(d,c,{px:92})}${c?carteHTML(d,c,{px:92}):""}</div><div><h3>${esc(d.nom)}</h3><p class="muted small">${esc(d.apsa?d.apsa+" · ":"")}${plur(d.cards.length,"carte")} · ${plur(d.cats.length,"famille")}</p></div><div class="row"><button class="btn sm main" data-a="ouvrir">Ouvrir</button><button class="btn sm" data-a="dup">Dupliquer</button><button class="btn sm" data-a="exp">Exporter</button>${modDe(d)?`<button class="btn sm" data-a="orig" title="Remettre ce jeu comme à l’origine">Revenir à l’origine</button>`:""}${estBase(d)?`<span class="badge-base" title="Les jeux de base ne se suppriment pas : dupliquez-les pour en faire votre version.">Jeu de base</span>`:`<button class="btn sm danger" data-a="sup">Supprimer</button>`}</div></div>`}).join("");
+  $("#jeuxListe").innerHTML=S.decks.map(d=>{const c=d.cards[0];return`<div class="jeu${d.id===S.cur?" cur":""}" data-id="${d.id}"><div class="duo">${dosHTML(d,c,{px:92})}${c?carteHTML(d,c,{px:92}):""}</div><div><h3>${esc(d.nom)}${estBase(d)?` <span class="badge-base" title="Les jeux de base ne se suppriment pas : dupliquez-les pour en faire votre version.">Jeu de base</span>`:""}</h3><p class="muted small">${esc(d.apsa?d.apsa+" · ":"")}${plur(d.cards.length,"carte")} · ${plur(d.cats.length,"famille")}</p></div><div class="row jeu-bt"><button class="btn sm main" data-a="ouvrir">Ouvrir</button><button class="btn sm" data-a="dup">Dupliquer</button><button class="btn sm" data-a="exp">Exporter</button>${modDe(d)?`<button class="btn sm" data-a="orig" title="Remettre ce jeu comme à l’origine">Revenir à l’origine</button>`:""}${estBase(d)?"":`<button class="btn sm danger" data-a="sup">Supprimer</button>`}</div></div>`}).join("");
   ajuster($("#jeuxListe"));
   const grps=[...new Set(MODELES.map(m=>m.grp))];
   $("#modsListe").innerHTML=grps.map(g=>`<h3 class="h3" style="margin:14px 0 8px">${esc(g)}</h3><div class="mods">${MODELES.filter(m=>m.grp===g).map(m=>`<button class="mod" type="button" data-m="${m.k}"><span class="ico">${m.emo}</span><span><b>${esc(m.n)}</b><span>${esc(m.d)}</span></span></button>`).join("")}</div>`).join("");}
