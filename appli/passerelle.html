@@ -285,6 +285,13 @@ body.lit .toast{bottom:146px}
 /* téléphone en largeur : en-tête compact, barres non fixes quand l'écran est bas */
 @media (max-width:1000px){.top .lbl{display:none}.brand small{display:none}.top .in{gap:8px}.tb{padding:0 10px}.brand{min-width:0;flex-shrink:1}.brand>span{overflow:hidden;text-overflow:ellipsis;min-width:0}}
 @media (max-height:520px){.top{position:static}.navbar{position:static}.wrap{padding-bottom:20px}.toast{bottom:16px}.stoplec{bottom:12px}body.lit .toast{bottom:72px}.ov{padding:8px}.modal{padding:16px}.top .in{padding-top:6px;padding-bottom:6px}}
+
+/* surlignage de lecture : couleur du surligneur choisi, mot ou phrase */
+.lect[data-lu="1"] .w.lu{background:#FFE58F;box-shadow:-2px 0 0 #FFE58F,2px 0 0 #FFE58F}.lect[data-lu="2"] .w.lu{background:#B8E2C2;box-shadow:-2px 0 0 #B8E2C2,2px 0 0 #B8E2C2}.lect[data-lu="3"] .w.lu{background:#BFD7F5;box-shadow:-2px 0 0 #BFD7F5,2px 0 0 #BFD7F5}
+.lect.suivi-phrase .w.lu{box-shadow:-4px 0 0 var(--lu-c,#FBE7A8),4px 0 0 var(--lu-c,#FBE7A8)}.lect[data-lu="1"]{--lu-c:#FFE58F}.lect[data-lu="2"]{--lu-c:#B8E2C2}.lect[data-lu="3"]{--lu-c:#BFD7F5}
+.player .seg button{padding:6px 12px}
+.tb.stoplec-h{background:#B9605A;color:#fff}.tb.stoplec-h[hidden]{display:none}.tb.stoplec-h .carre{width:12px;height:12px;border-radius:3px;background:#fff;display:inline-block}
+@media (max-height:520px){body.lit .top{position:sticky}}
 </style>
 </head>
 <body>
@@ -3273,7 +3280,7 @@ function couper(){NEU.gen++;VX.sysGen++;if(NEU.el){try{NEU.el.onended=null;NEU.e
 function stopParler(){VX.chain++;couper();clearTimeout(VX.t);if(typeof document!=="undefined"){const x=document.getElementById("stopLec");if(x)x.hidden=true;document.body.classList.remove("lit")}}
 /* bouton « Arrêter la lecture », visible tant qu'une lecture est en cours (touche Échap aussi) */
 function vxOn(v){VX.on=v;clearTimeout(VX.t);if(typeof document==="undefined")return;let bt=document.getElementById("stopLec");
- if(v){if(!bt){bt=document.createElement("button");bt.id="stopLec";bt.className="stoplec";bt.type="button";bt.innerHTML='<span class="carre"></span> Arrêter la lecture';bt.onclick=()=>{stopParler();toast("Lecture arrêtée.")};document.body.appendChild(bt)}bt.hidden=false;document.body.classList.add("lit")}
+ if(v){if(!bt){bt=document.createElement("button");bt.id="stopLec";bt.className="stoplec";bt.type="button";bt.innerHTML='<span class="carre"></span> Arrêter la lecture';bt.onclick=()=>{stopParler();toast("Lecture arrêtée.")};const hd=document.querySelector(".top .in");if(hd){bt.className="tb stoplec-h";const sp=hd.querySelector(".sp");sp&&sp.nextSibling?hd.insertBefore(bt,sp.nextSibling):hd.appendChild(bt)}else document.body.appendChild(bt)}else{const hd=document.querySelector(".top .in");if(hd&&!hd.contains(bt)){bt.remove();bt=null;return vxOn(true)}}bt.hidden=false;document.body.classList.add("lit")}
  else VX.t=setTimeout(()=>{if(VX.on)return;const x=document.getElementById("stopLec");if(x)x.hidden=true;document.body.classList.remove("lit")},700)}
 if(typeof document!=="undefined")document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(VX.on||document.body.classList.contains("lit")))stopParler()});
 /* joue un enregistrement (capsule, élève) : le même bouton l'arrête */
@@ -3303,21 +3310,24 @@ function rendu(texte,p,o={}){const kw=p.motscles?new Set((o.motscles||motsCles(s
    else if(t.k==="s")h+=" ";else h+=esc(t.t)});
   if(inChg)h+="</mark>";out.push(`<p>${p.numeros?`<span class="num">${nPar}</span>`:""}${h}</p>`)});
  return `<div class="${classesProfil(p)}" style="${styleProfil(p)}">${out.join("")}</div>`}
-/* lecteur : lit le texte, surligne le mot lu, clic sur un mot = lecture du mot */
+/* lecteur : lit le texte, surligne le mot lu ou la phrase lue (au choix, gardé sur l'appareil), clic sur un mot = lecture du mot */
+function suiviMode(){try{return localStorage.getItem("passerelle-suivi")||"mot"}catch(e){return "mot"}}
+function suiviRegler(v){try{localStorage.setItem("passerelle-suivi",v)}catch(e){}}
 function brancherLecteur(zone,texte,o={}){const lect=zone.querySelector(".lect");if(!lect)return;const plain=sansMarques(texte);
  const W=[...lect.querySelectorAll(".w")];const pos=W.map(w=>+w.dataset.k);
  /* position dans le texte sans marques */
  const shift=[];let sh=0;for(let i=0;i<texte.length;i++){shift[i]=i-sh;if(texte[i]==="⟦"||texte[i]==="⟧")sh++}
  const P2=pos.map(k=>shift[k]??k);
- const mark=c=>{let j=0;for(let i=0;i<P2.length;i++)if(P2[i]<=c)j=i;else break;W.forEach(w=>w.classList.remove("lu"));W[j]&&W[j].classList.add("lu");if(o.suivre!==false&&W[j]){const r=W[j].getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)W[j].scrollIntoView({block:"center",behavior:"smooth"})}};
+ const mark=c=>{let j=0;for(let i=0;i<P2.length;i++)if(P2[i]<=c)j=i;else break;W.forEach(w=>w.classList.remove("lu"));W[j]&&W[j].classList.add("lu");lect.classList.remove("suivi-phrase");if(o.suivre!==false&&W[j]){const r=W[j].getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)W[j].scrollIntoView({block:"center",behavior:"smooth"})}};
  W.forEach(w=>w.addEventListener("click",e=>{if(o.clicMot){o.clicMot(w,e);return}const t=w.textContent;parler(t,{vitesse:.8});w.classList.add("lu");setTimeout(()=>w.classList.remove("lu"),900)}));
  /* règle de lecture */
  if(lect.classList.contains("ruler")){const r=document.createElement("div");r.className="regle";lect.appendChild(r);const mv=y=>{const b=lect.getBoundingClientRect();r.style.top=Math.max(0,y-b.top-r.offsetHeight/2)+"px"};lect.addEventListener("pointermove",e=>mv(e.clientY));lect.addEventListener("touchmove",e=>{mv(e.touches[0].clientY)},{passive:true});mv(lect.getBoundingClientRect().top+40)}
  return {lire(vitesse){const phr=[];let start=0;const re=/[^.!?…\n]+[.!?…]*\s*/g;let m;while((m=re.exec(plain))){if(m[0].trim())phr.push({t:m[0],k:m.index})}
-   return lireSuite(phr.map(x=>x.t),{vitesse,debut:k=>mark(phr[k].k),mot:(k,c)=>mark(phr[k].k+c),fin:()=>{W.forEach(w=>w.classList.remove("lu"));o.fin&&o.fin()}})},
+   const markP=k=>{const a=phr[k].k,b=a+phr[k].t.length;let first=null;W.forEach((w,i)=>{const on=P2[i]>=a&&P2[i]<b;w.classList.toggle("lu",on);if(on&&!first)first=w});lect.classList.add("suivi-phrase");if(o.suivre!==false&&first){const r=first.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)first.scrollIntoView({block:"center",behavior:"smooth"})}};
+   return lireSuite(phr.map(x=>x.t),{vitesse,debut:k=>suiviMode()==="phrase"?markP(k):mark(phr[k].k),mot:(k,c)=>{if(suiviMode()!=="phrase")mark(phr[k].k+c)},fin:()=>{W.forEach(w=>w.classList.remove("lu"));o.fin&&o.fin()}})},
   efface(){W.forEach(w=>w.classList.remove("lu"))}}}
-function lecteurHTML(id){return `<div class="player" id="${id}"><button class="btn sm pri" data-act="lire">${ic("play")} Écouter</button><button class="btn sm" data-act="stop">${ic("stop")} Arrêter</button><label>Vitesse <input type="range" min=".5" max="1.3" step=".05" value="${S.reglages.vitesse||.9}" data-act="vit"></label><span class="mute small">Touchez un mot pour l'entendre seul.</span></div>`}
-function brancherPlayer(pl,getLect){let run=null;pl.querySelector('[data-act=lire]').onclick=()=>{run&&run.stop();const L=getLect();if(!L)return;run=L.lire(+pl.querySelector('[data-act=vit]').value)};pl.querySelector('[data-act=stop]').onclick=()=>{run&&run.stop();stopParler()};pl.querySelector('[data-act=vit]').onchange=e=>{S.reglages.vitesse=+e.target.value;save()}}
+function lecteurHTML(id){return `<div class="player" id="${id}"><button class="btn sm pri" data-act="lire">${ic("play")} Écouter</button><button class="btn sm" data-act="stop">${ic("stop")} Arrêter</button><label>Vitesse <input type="range" min=".5" max="1.3" step=".05" value="${S.reglages.vitesse||.9}" data-act="vit"></label><span class="small">Suivre</span><div class="seg" data-act="suivi">${["mot","phrase"].map(v=>`<button type="button" data-v="${v}" class="${suiviMode()===v?"on":""}">${v==="mot"?"le mot":"la phrase"}</button>`).join("")}</div><span class="mute small">Touchez un mot pour l'entendre seul.</span></div>`}
+function brancherPlayer(pl,getLect){let run=null;pl.querySelector('[data-act=lire]').onclick=()=>{run&&run.stop();const L=getLect();if(!L)return;run=L.lire(+pl.querySelector('[data-act=vit]').value)};pl.querySelector('[data-act=stop]').onclick=()=>{run&&run.stop();stopParler()};pl.querySelector('[data-act=vit]').onchange=e=>{S.reglages.vitesse=+e.target.value;save()};const sg=pl.querySelector('[data-act=suivi]');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;suiviRegler(b.dataset.v);sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
 
 /* ---------- lecture de fichiers : photo (OCR), PDF, Word, texte ---------- */
 const OCR={w:null,p:null};
@@ -3994,7 +4004,7 @@ ELV.texte=(m,t)=>{const p=elProfil();const c=t.c;let L=null;
  m.innerHTML=`<h1>${esc(c.titre||"Lire")}</h1>${c.questions?`<div class="card t" style="margin-bottom:12px"><b>Avant de lire, cherche :</b><ol>${c.questions.split("\n").filter(Boolean).map(q=>`<li>${esc(q)}</li>`).join("")}</ol><button class="btn sm" id="eQ">${ic("play")} Écouter les questions</button></div>`:""}
  ${lecteurHTML("ePl")}<div class="row" style="margin:10px 0"><span class="small">Surligneur :</span><div class="seg" id="eHl">${["Aucun","Jaune","Vert","Bleu"].map((x,i)=>`<button data-c="${i}" class="${i===0?"on":""}">${x}</button>`).join("")}</div><button class="btn sm" id="eRec">${ic("mic")} Je m'enregistre en lisant</button></div>
  <div id="eT"></div><div class="card" style="margin-top:14px"><h3>Mes mots surlignés</h3><div id="eCol" class="banque"></div></div><div class="card" style="margin-top:14px"><h3>Ma réponse</h3><p class="small mute">Tu peux répondre à l'oral : touche le micro et parle.</p>${blocOral("eOr")}<div class="row end"><button class="btn pri bigbtn" id="eFin">J'ai fini</button></div></div>`;
- let hl=0;const marks={};const draw=()=>{$("#eT").innerHTML=rendu(c.texte,p,{motscles:c.motscles?c.motscles.split(",").map(x=>x.trim()):null});$("#eT .lect").classList.add("sel-w");$$("#eT .w").forEach(w=>{if(marks[w.dataset.i])w.classList.add("hl"+marks[w.dataset.i])});
+ let hl=0;const marks={};const draw=()=>{$("#eT").innerHTML=rendu(c.texte,p,{motscles:c.motscles?c.motscles.split(",").map(x=>x.trim()):null});$("#eT .lect").classList.add("sel-w");if(hl)$("#eT .lect").dataset.lu=hl;$$("#eT .w").forEach(w=>{if(marks[w.dataset.i])w.classList.add("hl"+marks[w.dataset.i])});
   L=brancherLecteur($("#eT"),c.texte,{clicMot:hl?(w=>{const i=w.dataset.i;marks[i]=marks[i]===hl?0:hl;draw()}):null});$("#eCol").innerHTML=$$("#eT .w").filter(w=>marks[w.dataset.i]).map(w=>`<button class="hl${marks[w.dataset.i]}">${esc(w.textContent)}</button>`).join("")||`<span class="small mute">Choisis un surligneur puis touche les mots.</span>`};draw();
  brancherPlayer($("#ePl"),()=>L);$("#eHl").onclick=e=>{const b=e.target.closest("button");if(!b)return;hl=+b.dataset.c;$$("#eHl button").forEach(x=>x.classList.toggle("on",x===b));draw()};
  const q=$("#eQ");if(q)q.onclick=()=>lireSuite(c.questions.split("\n").filter(Boolean),{pause:700});
@@ -4036,8 +4046,8 @@ ELV.capsule=(m,t)=>{const c=t.c;m.innerHTML=`<h1>${esc(c.titre)}</h1><div class=
  let r=null;$("#kP").onclick=()=>{r&&r.stop();r=lireSuite(c.segs.map(s=>s.t),{vitesse:.85,pause:700,debut:k=>$$("[data-s]",m).forEach((p,j)=>p.style.background=j===k?"var(--jaune)":"")})};$("#kS").onclick=()=>r&&r.stop();const o=brancherOral("kO");$("#kF").onclick=()=>elResultat({type:"capsule",travail:t.id,titre:c.titre,score:"écouté",oral:o.texte()})};
 ELV.fiche=(m,t)=>{const c=t.c;const p=elProfil();let col=0;const sel={};const cols=["#FFE58F","#B8E2C2","#BFD7F5"];
  m.innerHTML=`<h1>${esc(c.titre||"Fiche")}</h1><div class="card t"><b>${esc(c.consigne)}</b> <button class="btn sm" id="fE">${ic("play")}</button></div><div class="row" style="margin:12px 0">${c.couleurs.map((x,k)=>x?`<button class="btn${k===0?" on":""}" data-col="${k}" style="background:${cols[k]};color:#222">${esc(x)}</button>`:"").join("")}<button class="btn" data-col="-1">Gomme</button></div><div id="fT"></div><div class="row end" style="margin-top:12px"><button class="btn pri bigbtn" id="fF">Envoyer mes réponses</button></div>`;
- const draw=()=>{$("#fT").innerHTML=rendu(c.texte,p);const L=$("#fT .lect");L.classList.add("sel-w");$$("#fT .w").forEach(w=>{const k=sel[w.dataset.i];if(k!==undefined)w.classList.add("hl"+(k+1))});brancherLecteur($("#fT"),c.texte,{clicMot:w=>{const i=w.dataset.i;if(col<0||sel[i]===col)delete sel[i];else sel[i]=col;draw()}})};draw();
- $("#fE").onclick=()=>parler(c.consigne);m.onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;col=+b.dataset.col;$$("[data-col]",m).forEach(x=>x.classList.toggle("on",x===b))};
+ const draw=()=>{$("#fT").innerHTML=rendu(c.texte,p);const L=$("#fT .lect");L.classList.add("sel-w");if(col>=0)L.dataset.lu=col+1;$$("#fT .w").forEach(w=>{const k=sel[w.dataset.i];if(k!==undefined)w.classList.add("hl"+(k+1))});brancherLecteur($("#fT"),c.texte,{clicMot:w=>{const i=w.dataset.i;if(col<0||sel[i]===col)delete sel[i];else sel[i]=col;draw()}})};draw();
+ $("#fE").onclick=()=>parler(c.consigne);m.onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;col=+b.dataset.col;$$("[data-col]",m).forEach(x=>x.classList.toggle("on",x===b));const Lf=$("#fT .lect",m);if(Lf){if(col>=0)Lf.dataset.lu=col+1;else delete Lf.dataset.lu}};
  $("#fF").onclick=()=>{const att=c.cibles||{};let ok=0,faux=0;Object.entries(sel).forEach(([i,k])=>{if(att[i]===k)ok++;else faux++});const tot=Object.keys(att).length;$$("#fT .w").forEach(w=>{const i=w.dataset.i;if(sel[i]!==undefined)w.classList.add(att[i]===sel[i]?"juste":"faux");else if(att[i]!==undefined)w.style.textDecoration="underline dotted"});
   const mots=$$("#fT .w").filter(w=>sel[w.dataset.i]!==undefined).map(w=>w.textContent);elResultat({type:"fiche",travail:t.id,titre:c.titre,score:tot?`${ok} / ${tot}${faux?` · ${faux} en trop`:""}`:`${mots.length} mots`,detail:"Surligné : "+mots.join(", ")})}};
 ELV.ecrire=(m,t)=>{const c=t.c;const key="ecr-"+t.id;m.innerHTML=`<h1>Écrire</h1><div id="wE"></div><div class="row end" style="margin-top:12px"><button class="btn pri bigbtn" id="wF">J'ai fini</button></div>`;
