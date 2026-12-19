@@ -470,7 +470,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       </div>
       <div class="row end"><button class="btn sm" type="button" id="c-dup">Dupliquer</button><button class="btn sm danger" type="button" id="c-del">Supprimer</button></div>
     </div>
-    <div class="sticky"><div class="pvduo" id="c-pv"></div></div>
+    <div class="sticky"><div class="pvduo" id="c-pv"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm main" type="button" id="c-imgb2">🖼️ Mettre une image sur cette carte</button><button class="btn sm" type="button" id="c-photo2">📷 Photo</button></div></div>
   </div>
   <div class="vide" id="c-vide" hidden>Ce jeu n’a pas encore de carte. Ajoutez-en une, ou passez par « Générer » pour en créer plusieurs d’un coup.</div>
   <div class="sep"></div>
@@ -3226,6 +3226,7 @@ $("#c-emob").onclick=()=>{const g=$("#c-emos");g.hidden=!g.hidden;if(!g.hidden)e
 $("#c-noimg").onclick=()=>{const c=cur();c.emo="-";c.img=null;nettoyerImages();maj();pvC()};
 $("#c-imgb").onclick=()=>$("#c-imgf").click();
 $("#c-photo").onclick=()=>$("#c-photof").click();
+$("#c-imgb2").onclick=()=>$("#c-imgf").click();$("#c-photo2").onclick=()=>$("#c-photof").click();
 async function imageCarte(f){if(!f||!/^image\//.test(f.type))return toast("Ce fichier n’est pas une image.");const c=cur();if(!c)return;try{const data=await lireImage(f);const id="i"+uid();idbPut(id,data);c.img=id;c.emo="";nettoyerImages();maj();pvC();toast("Image ajoutée à la carte.")}catch(x){toast("Image illisible.")}}
 $("#c-photof").onchange=e=>{const f=e.target.files[0];e.target.value="";imageCarte(f)};
 ["dragover","drop"].forEach(t=>$("#c-pv").addEventListener(t,e=>{e.preventDefault();if(t==="drop"){const f=e.dataTransfer.files&&e.dataTransfer.files[0];imageCarte(f)}}));
