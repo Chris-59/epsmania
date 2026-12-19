@@ -1036,7 +1036,7 @@ function vEval(e){
 }
 /* étapes de l'évaluation, dans l'ordre d'utilisation (comme Tournois et défis) */
 function evSteps(e,tab){const mt=e.t.h.mode==='matchs',obs=tab==='tablettes'&&mt?'tablettes':'fiches';
-  return [{k:['reglages'],x:'reglages',b:'Barème',d:'APSA, points, bonus'},{k:['eleves'],x:'eleves',b:'Élèves',d:'niveaux, équipes, notes'},{k:['grille'],x:'grille',b:'Grille',d:'à projeter aux élèves'},{k:['protocole'],x:'protocole',b:'Protocole',d:'organisation et rôles'},{k:['fiches','tablettes'],x:obs,b:'Observer',d:mt?'fiches ou tablettes':'fiches d’observation'},{k:['synthese'],x:'synthese',b:'Synthèse',d:'notes et bilan'}]}
+  return [{k:['reglages'],x:'reglages',b:'Barème',d:'APSA, points, bonus'},{k:['eleves'],x:'eleves',b:'Élèves',d:'équipes et notes'},{k:['grille'],x:'grille',b:'Grille',d:'à projeter aux élèves'},{k:['protocole'],x:'protocole',b:'Protocole',d:'organisation et rôles'},{k:['fiches','tablettes'],x:obs,b:'Observer',d:mt?'fiches ou tablettes':'fiches d’observation'},{k:['synthese'],x:'synthese',b:'Synthèse',d:'notes et bilan'}]}
 function tEleves(e,st){
   const t=e.t,hide=S.ui.hide,so=S.ui.sort||'nom';
   const rows=st.L.map((s,i)=>({s,n:st.ns[i],r:res(e,s.id)}));
