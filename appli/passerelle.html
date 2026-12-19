@@ -294,6 +294,11 @@ body.lit .toast{bottom:146px}
 @media (max-height:520px){body.lit .top{position:sticky}}
 .player .suivi{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .lect .w.depart{outline:2px solid #6C8FB5;outline-offset:2px;border-radius:4px}
+/* fonds pastel */
+.lect.fond-jaune{background:#FBF3D2;color:#2A2622}.lect.fond-bleu{background:#E9F1F8;color:#2A2622}.lect.fond-vert{background:#E8F3EC;color:#2A2622}.lect.fond-rose{background:#F8ECEB;color:#2A2622}.lect.fond-lavande{background:#EFECF7;color:#2A2622}.lect.fond-gris{background:#EFEFEC;color:#2A2622}
+:root[data-theme=dark] .lect.fond-jaune{background:#2C2A1E;color:#EFE8D8}:root[data-theme=dark] .lect.fond-bleu{background:#1F2630;color:#EFE8D8}:root[data-theme=dark] .lect.fond-vert{background:#1F2A24;color:#EFE8D8}:root[data-theme=dark] .lect.fond-rose{background:#2E2324;color:#EFE8D8}:root[data-theme=dark] .lect.fond-lavande{background:#26242F;color:#EFE8D8}:root[data-theme=dark] .lect.fond-gris{background:#27282A;color:#EFE8D8}
+.fonds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fonds .btn{justify-content:flex-start;gap:8px}.pastille{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block;flex:none}
+@media (max-width:600px){.fonds{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -3351,7 +3356,9 @@ function ecouterOral(o){if(!SR){o.erreur&&o.erreur("La dictée vocale n'est pas 
 
 /* ---------- rendu adapté d'un texte selon un profil ---------- */
 function styleProfil(p){return `--taille:${p.taille}px;--inter:${p.interligne};--lettres:${p.lettres}em;--mots:${p.mots}em;--police:'${p.police}'`}
-function classesProfil(p){return ["lect",p.fond==="creme"?"creme":"",p.alterne?"alterne":"",p.regle?"ruler":""].join(" ")}
+/* fonds de lecture : teintes pastel, sobres (choix de l'élève ou de l'enseignant) */
+const FONDS=[["blanc","Blanc","#FFFFFF"],["creme","Crème","#FBF6E8"],["jaune","Jaune pâle","#FBF3D2"],["bleu","Bleu pâle","#E9F1F8"],["vert","Vert d'eau","#E8F3EC"],["rose","Rose pâle","#F8ECEB"],["lavande","Lavande","#EFECF7"],["gris","Gris perle","#EFEFEC"]];
+function classesProfil(p){return ["lect",p.fond&&p.fond!=="blanc"&&FONDS.some(f=>f[0]===p.fond)?"fond-"+p.fond+(p.fond==="creme"?" creme":""):"",p.alterne?"alterne":"",p.regle?"ruler":""].join(" ")}
 /* produit le HTML d'un texte : chaque mot est un span .w (data-k = position du caractère) pour la lecture et le surlignage */
 function rendu(texte,p,o={}){const kw=p.motscles?new Set((o.motscles||motsCles(sansMarques(texte),8)).map(low)):null;let nPar=0;
  const pars=texte.replace(/\r/g,"").split(/\n{2,}|\n/);let off=0,wi=0;const out=[];
@@ -3543,7 +3550,7 @@ function reglagesProfil(p,pre="pf"){const polices=["Atkinson Hyperlegible","Andi
  <label class="fld"><span>Interligne : <b data-v="interligne">${p.interligne}</b></span><input type="range" min="1.2" max="2.6" step=".1" value="${p.interligne}" data-k="interligne"></label>
  <label class="fld"><span>Espace entre les lettres : <b data-v="lettres">${p.lettres}</b></span><input type="range" min="0" max=".15" step=".01" value="${p.lettres}" data-k="lettres"></label>
  <label class="fld"><span>Espace entre les mots : <b data-v="mots">${p.mots}</b></span><input type="range" min="0" max=".6" step=".05" value="${p.mots}" data-k="mots"></label>
- <label class="fld"><span>Fond</span><select data-k="fond"><option value="blanc"${p.fond!=="creme"?" selected":""}>Blanc</option><option value="creme"${p.fond==="creme"?" selected":""}>Crème</option></select></label>
+ <label class="fld"><span>Fond</span><select data-k="fond">${FONDS.map(([v,t])=>`<option value="${v}"${(p.fond||"blanc")===v?" selected":""}>${t}</option>`).join("")}</select></label>
  </div><div class="g2" data-prof>${[["syllabes","Syllabes en couleurs alternées"],["muettes","Lettres muettes grisées"],["alterne","Une ligne sur deux colorée"],["regle","Règle de lecture (bande qui suit le doigt)"],["motscles","Mots clés en gras"],["numeros","Paragraphes numérotés"],["pictos","Pictogrammes au-dessus des mots de la banque"],["choix","L'élève peut régler son affichage"]].map(([k,t])=>`<label class="chk"><input type="checkbox" data-k="${k}"${p[k]?" checked":""}><span>${t}</span></label>`).join("")}</div>`}
 function brancherProfil(zone,e,cb){$$("[data-prof] [data-k]",zone).forEach(i=>{const k=i.dataset.k;i.oninput=i.onchange=()=>{const v=i.type==="checkbox"?i.checked:i.type==="range"?+i.value:i.value;if(e){e.profil=e.profil||{};e.profil[k]=v;save()}const b=$(`[data-v="${k}"]`,zone);if(b)b.textContent=v;cb&&cb(k,v)}})}
 function lireProfil(zone){const p=Object.assign({},PROFIL0);$$("[data-prof] [data-k]",zone).forEach(i=>{p[i.dataset.k]=i.type==="checkbox"?i.checked:i.type==="range"?+i.value:i.value});return p}
@@ -4193,7 +4200,7 @@ function elAffichage(){const P=()=>elProfil();const set=(k,v)=>{EL.data.perso=Ob
   <div class="fld"><span>Taille du texte</span><div class="row"><button class="btn bigbtn" data-af="taille" data-d="-2" aria-label="Plus petit">A−</button><b style="min-width:3em;text-align:center">${p.taille}</b><button class="btn bigbtn" data-af="taille" data-d="2" aria-label="Plus grand">A+</button></div></div>
   <div class="fld"><span>Espace entre les lignes</span><div class="row"><button class="btn bigbtn" data-af="interligne" data-d="-0.2" aria-label="Lignes plus serrées">−</button><b style="min-width:3em;text-align:center">${(+p.interligne).toFixed(1)}</b><button class="btn bigbtn" data-af="interligne" data-d="0.2" aria-label="Lignes plus espacées">+</button></div></div>
   <div class="fld"><span>Lettres</span><div class="row">${["Atkinson Hyperlegible","Andika","Lexend"].map(f=>`<button class="btn${p.police===f?" pri":""}" data-pol="${f}" style="font-family:'${f}'">Abc</button>`).join("")}</div></div>
-  <div class="fld"><span>Fond</span><div class="row"><button class="btn${p.fond!=="creme"?" pri":""}" data-fond="blanc">Blanc</button><button class="btn${p.fond==="creme"?" pri":""}" data-fond="creme">Crème</button></div></div>
+  <div class="fld"><span>Fond</span><div class="fonds">${FONDS.map(([v,t,col])=>`<button class="btn${(p.fond||"blanc")===v?" pri":""}" data-fond="${v}"><span class="pastille" style="background:${col}"></span>${t}</button>`).join("")}</div></div>
   <label class="chk"><input type="checkbox" data-tg="syllabes"${p.syllabes?" checked":""}><span>Syllabes en couleur</span></label>
   <label class="chk"><input type="checkbox" data-tg="pictos"${p.pictos?" checked":""}${(EL.data.pictos||[]).length?"":" disabled"}><span>Images au-dessus des mots</span></label></div>`};dessine();
  m.onclick=e=>{const b=e.target.closest("[data-af]");if(b){const k=b.dataset.af,d=+b.dataset.d,p=P();const v=k==="taille"?Math.min(36,Math.max(14,p.taille+d)):Math.round(Math.min(2.8,Math.max(1.2,+p.interligne+d))*10)/10;set(k,v);return}
