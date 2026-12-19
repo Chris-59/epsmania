@@ -415,6 +415,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
         <div><label class="f" for="m-credit">Pied de carte</label><input type="text" id="m-credit" maxlength="70" placeholder="Ex. Collège Jean Moulin · M. Martin"></div>
         <div><span class="f">Mise en page des cartes</span><div class="tiles" id="m-gab"></div></div>
         <div><span class="f">Rubriques (4 au plus)</span><p class="muted small" style="margin-bottom:6px">Une rubrique ajoute une ligne à chaque carte, par exemple « QUOI ? », « QUI ? », « QUAND ? », ou « Réussite » et « Variante ».</p><div id="m-champs"></div><button class="btn sm" type="button" id="m-addch" style="margin-top:8px">+ Ajouter une rubrique</button></div>
+        <div><span class="f">Pour un match à cartes, on joue entre</span><div class="seg" id="m-qui"><button type="button" data-v="joueur">Joueurs</button><button type="button" data-v="equipe">Équipes</button></div></div>
         <div class="row"><label class="tog"><input type="checkbox" id="m-num"> Numéroter les cartes</label><label class="tog"><input type="checkbox" id="m-famdos"> Montrer la famille en haut de la carte</label></div>
       </div>
       <div class="card stack">
@@ -535,7 +536,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <div class="card stack">
         <div><span class="f">Façon de jouer</span><div class="seg full" id="t-mode"><button type="button" data-v="pioche">Pioche</button><button type="button" data-v="match">Match à cartes</button></div><p class="muted small" id="t-mdesc" style="margin-top:6px"></p></div>
         <div><span class="f">Familles dans la pioche</span><div class="row" id="t-fams"></div><button class="btn sm" type="button" id="t-choix" style="margin-top:8px">Choisir les cartes</button></div>
-        <div id="t-mset" class="stack"><div><span class="f">Cartes en main au départ</span><div class="seg full" id="t-main"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div></div><div><span class="f">Cartes en jeu en même temps, au plus</span><div class="seg full" id="t-max"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div><label class="tog"><input type="checkbox" id="t-equi"> Mains équilibrées : autant de cartes de chaque famille pour les deux joueurs</label><div class="f2"><div><label class="f" for="t-n1">Joueur ou équipe 1</label><input type="text" id="t-n1" maxlength="20"></div><div><label class="f" for="t-n2">Joueur ou équipe 2</label><input type="text" id="t-n2" maxlength="20"></div></div></div>
+        <div id="t-mset" class="stack"><div><span class="f">On joue entre</span><div class="seg full" id="t-qui"><button type="button" data-v="joueur">Joueurs</button><button type="button" data-v="equipe">Équipes</button></div></div><div><span class="f">Cartes en main au départ</span><div class="seg full" id="t-main"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div></div><div><span class="f">Cartes en jeu en même temps, au plus</span><div class="seg full" id="t-max"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div><label class="tog"><input type="checkbox" id="t-equi"> <span id="t-equi-l">Mains équilibrées</span></label><div class="f2"><div><label class="f" for="t-n1" id="t-n1l">Nom 1</label><input type="text" id="t-n1" maxlength="20"></div><div><label class="f" for="t-n2" id="t-n2l">Nom 2</label><input type="text" id="t-n2" maxlength="20"></div></div></div>
         <div id="t-pset" class="stack"><div><span class="f">Cartes par tirage</span><div class="seg full" id="t-nb"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
         <div><span class="f">Chrono après le tirage</span><div class="seg full" id="t-dur"><button type="button" data-v="0">Non</button><button type="button" data-v="30">30 s</button><button type="button" data-v="60">1 min</button><button type="button" data-v="120">2 min</button><button type="button" data-v="240">4 min</button></div></div>
         <label class="tog"><input type="checkbox" id="t-remise"> Remettre la carte dans le paquet</label></div>
@@ -2896,7 +2897,7 @@ const MODELES=[
   jeu:{gab:"illus",champs:[],cats:[["Carte","perle"]],dos:{titre:"Mon jeu",emoji:"🃏",coul:"perle",motif:"aucun"}},cartes:[]},
 
  {k:"hand",grp:"Mes jeux EPS Mania",n:"Handball",d:"30 cartes Quoi · Qui · Quand, 15 avantages et 15 contraintes, pour une forme de pratique avec zones.",emo:"🤾",
-  jeu:{nom:"Handball",apsa:"Handball",gab:"fiche",champs:["QUOI ?","QUI ?","QUAND ?"],cats:[["Avantage","sauge"],["Contrainte","rose"]],dos:{titre:"Handball",emoji:"🤾",coul:"ciel",motif:"rayures"},
+  jeu:{nom:"Handball",apsa:"Handball",qui:"equipe",gab:"fiche",champs:["QUOI ?","QUI ?","QUAND ?"],cats:[["Avantage","sauge"],["Contrainte","rose"]],dos:{titre:"Handball",emoji:"🤾",coul:"ciel",motif:"rayures"},
    regle:"Forme de pratique : 5 joueurs de champ et 1 gardien, match de 8 minutes avec changement toutes les 2 minutes. Les joueurs sont numérotés de 1 à 5 ; défense individuelle (le 1 défend sur le 1…). Marque : 3 points pour un but en 1 contre 0 avec rebond, 2 points sans rebond, 1 point avec un défenseur devant soi ; 2 buts maximum par joueur."},
   q:[
   ["A","Liberté !","Suppression des zones","Les deux équipes","Pendant 4 minutes"],
@@ -2931,7 +2932,7 @@ const MODELES=[
   ["C","Quand même !","Le porteur de balle n’a droit qu’à deux dribbles par action","Les deux équipes","Pendant tout le match"]]},
 
  {k:"volley",grp:"Mes jeux EPS Mania",n:"Volley-ball",d:"60 cartes Quoi · Qui · Quand en 4 familles : attaque, défense, avantage et contrainte.",emo:"🏐",
-  jeu:{nom:"Volley-ball",apsa:"Volley-ball",gab:"fiche",champs:["QUOI ?","QUI ?","QUAND ?"],cats:[["Attaque","sable"],["Défense","menthe"],["Avantage","sauge"],["Contrainte","rose"]],dos:{titre:"Volley-ball",emoji:"🏐",coul:"sable",motif:"pois"}},
+  jeu:{nom:"Volley-ball",apsa:"Volley-ball",qui:"equipe",gab:"fiche",champs:["QUOI ?","QUI ?","QUAND ?"],cats:[["Attaque","sable"],["Défense","menthe"],["Avantage","sauge"],["Contrainte","rose"]],dos:{titre:"Volley-ball",emoji:"🏐",coul:"sable",motif:"pois"}},
   q:[
   ["T","3 m et c’est tout !","Tout point marqué par notre équipe alors que le ballon a été envoyé des 3 m vaut 2 points","Les deux équipes","Jusqu’à ce que l’équipe ait marqué 3 points bonifiés"],
   ["T","Non touché !","Un ballon non touché rapporte 3 points à l’équipe qui marque","Les deux équipes","Pendant tout le match"],
@@ -2995,7 +2996,7 @@ const MODELES=[
   ["A","Pas de limite !","Les joueurs placés à l’arrière ont le droit d’attaquer dans les 3 m","Les deux équipes","Jusqu’à ce qu’une équipe ait 5 points"]]},
 
  {k:"judo",grp:"Mes jeux EPS Mania",n:"Judo-lutte",d:"30 cartes en 3 familles : fun, avantage et contrainte. Pour les combats au sol, à genoux, en début de cycle 4.",emo:"🥋",
-  jeu:{nom:"Judo-lutte",apsa:"Judo-lutte",gab:"texte",champs:[],cats:[["Avantage","sauge"],["Fun","ciel"],["Contrainte","rose"]],dos:{titre:"Judo-lutte",emoji:"🥋",coul:"perle",motif:"rayures"},
+  jeu:{nom:"Judo-lutte",apsa:"Judo-lutte",qui:"joueur",gab:"texte",champs:[],cats:[["Avantage","sauge"],["Fun","ciel"],["Contrainte","rose"]],dos:{titre:"Judo-lutte",emoji:"🥋",coul:"perle",motif:"rayures"},
    regle:"Un tas de 30 cartes. Au début de chaque randori, chaque lutteur tire une carte, la lit à voix haute puis la donne aux arbitres, qui vérifient qu’elle est comprise et appliquée. Combats à genoux de 2 minutes, poules de 4 ou 5 (2 lutteurs, 2 arbitres, 1 observateur). 10 points : immobilisation sur le dos 10 secondes ; 3 points : passage de l’adversaire sur le dos ; 1 point : sortie des limites de l’adversaire."},
   t:[
   ["A","Tu commences avec 3 points d’avance."],["F","Si tu marques des points de 3 façons différentes : victoire !"],["C","Si mon adversaire lève les 2 genoux : + 1 point."],
@@ -3065,7 +3066,7 @@ function nettoyerImages(){const u=imagesUtilisees();Object.keys(IMG).forEach(k=>
 
 /* ===== MODÈLES → JEU ===== */
 const LET={A:"Avantage",C:"Contrainte",T:"Attaque",D:"Défense",F:"Fun"};
-function depuisModele(m){const j=m.jeu;const d={id:uid(),nom:j.nom||m.n,apsa:j.apsa||"",credit:m.grp==="Mes jeux EPS Mania"?"Christophe Honthaas · EPS Mania":"",gab:j.gab,champs:j.champs.slice(),
+function depuisModele(m){const j=m.jeu;const d={id:uid(),nom:j.nom||m.n,apsa:j.apsa||"",qui:j.qui||null,credit:m.grp==="Mes jeux EPS Mania"?"Christophe Honthaas · EPS Mania":"",gab:j.gab,champs:j.champs.slice(),
   cats:j.cats.map(([nom,c])=>({id:uid(),nom,coul:c})),emo:m.emo,num:false,famHaut:true,regle:j.regle||"",
   dos:{mode:"commun",titre:j.dos.titre,sous:"",coul:j.dos.coul,motif:j.dos.motif,emoji:j.dos.emoji,img:null,fam:false},fmt:m.grp==="Mes jeux EPS Mania"?"grand":"std",cards:[],maj:Date.now()};
   const cid=n=>(d.cats.find(c=>c.nom===n)||d.cats[0]).id;
@@ -3075,6 +3076,10 @@ function depuisModele(m){const j=m.jeu;const d={id:uid(),nom:j.nom||m.n,apsa:j.a
   if(m.k==="hand"||m.k==="volley")d.cards.forEach(c=>c.emo="");
   return d}
 
+/* joueurs ou équipes */
+const COLLECTIFS=/hand|volley|basket|foot|rugby|ultimate|hockey|water|tchouk|kin.?ball|sport.?co|crosse|base.?ball|korfbal|futsal|netball|polo/i;
+function quiDe(d){return d.qui||(COLLECTIFS.test((d.apsa||"")+" "+(d.nom||""))?"equipe":"joueur")}
+function nomsDe(d){const eq=quiDe(d)==="equipe";const n=d.noms||[];return[0,1].map(j=>n[j]||(eq?"Équipe ":"Joueur ")+(j+1))}
 /* ===== RENDU D'UNE CARTE ===== */
 function md(t){const L=String(t||"").split(/\n/);let h="",ul=false;
   const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
@@ -3149,7 +3154,7 @@ function pvDuo(el,d,c,px){el.innerHTML=`<figure>${carteHTML(d,c,{px})}<figcaptio
 function pxPv(){return innerWidth<420?Math.floor((innerWidth-90)/2):innerWidth<900?200:250}
 function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   $("#m-nom").value=d.nom;$("#m-apsa").value=d.apsa||"";$("#m-credit").value=d.credit||"";$("#m-regle").value=d.regle||"";
-  $("#m-num").checked=!!d.num;$("#m-famdos").checked=d.famHaut!==false;
+  $("#m-num").checked=!!d.num;$$("#m-qui button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===quiDe(d)));$("#m-famdos").checked=d.famHaut!==false;
   $("#m-gab").innerHTML=GABS.map(g=>`<button type="button" class="tile" data-g="${g.k}" aria-pressed="${d.gab===g.k}">${g.n}<small>${g.d}</small></button>`).join("");
   $("#m-champs").innerHTML=d.champs.map((l,i)=>`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" data-ch="${i}" value="${esc(l)}" maxlength="20"><button class="btn sm danger" type="button" data-delch="${i}" aria-label="Retirer la rubrique">✕</button></div>`).join("")||'<p class="muted small">Aucune rubrique.</p>';
   $("#m-addch").disabled=d.champs.length>=4;
@@ -3158,6 +3163,7 @@ function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   emoGrid("#m-emo",d.emo,e=>{d.emo=e;maj();pvM()});pvM()}
 function pvM(){const d=D();pvDuo($("#m-pv"),d,exemple(d),pxPv())}
 ["nom","apsa","credit","regle"].forEach(k=>$("#m-"+k).addEventListener("input",e=>{const d=D();d[k]=e.target.value;if(k==="nom"){$("#mTitre").textContent=d.nom||"Jeu";rSel()}maj();if(k!=="regle")pvM()}));
+$("#m-qui").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().qui=b.dataset.v;maj();rModele()};
 $("#m-num").onchange=e=>{D().num=e.target.checked;maj();pvM()};
 $("#m-famdos").onchange=e=>{D().famHaut=e.target.checked;maj();pvM()};
 $("#m-gab").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;D().gab=b.dataset.g;maj();rModele()};
@@ -3319,11 +3325,14 @@ function rTirer(){const d=D(),t=S.t;rSel();$("#t-titre").textContent=d.nom;
   $$("#t-nb button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===t.nb));$$("#t-dur button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===t.dur));$("#t-remise").checked=!!t.remise;
   const r=$("#t-regle");r.hidden=!d.regle;r.innerHTML=d.regle?`<h3 class="h3">Règle du jeu</h3><p class="small" style="white-space:pre-line">${esc(d.regle)}</p>`:"";
   const mm=t.mode==="match";$$("#t-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===t.mode));
-  $("#t-mdesc").textContent=mm?"Chaque joueur reçoit une main de cartes. Entre deux points, il peut en poser une : elle reste en jeu jusqu’à ce que son effet soit terminé. À la fin d’un set, le perdant pioche 2 cartes et le gagnant 1, comme au Cartaping.":"Une ou plusieurs cartes tirées au hasard, par exemple au début de chaque match ou de chaque course.";
+  const eq=quiDe(d)==="equipe";$$("#t-qui button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===quiDe(d)));
+  $("#t-mdesc").textContent=mm?(eq?"Chaque équipe reçoit une main de cartes. Entre deux points ou deux actions, elle peut en poser une : la carte reste en jeu jusqu’à la fin de son effet. À la fin d’un set ou d’une période, l’équipe qui perd pioche 2 cartes et celle qui gagne 1, comme au Cartaping.":"Chaque joueur reçoit une main de cartes. Entre deux points, il peut en poser une : la carte reste en jeu jusqu’à la fin de son effet. À la fin d’un set, le perdant pioche 2 cartes et le gagnant 1, comme au Cartaping."):"Une ou plusieurs cartes tirées au hasard, par exemple au début de chaque match ou de chaque course.";
+  $("#t-equi-l").textContent=eq?"Mains équilibrées : autant de cartes de chaque famille pour les deux équipes":"Mains équilibrées : autant de cartes de chaque famille pour les deux joueurs";
+  $("#t-n1l").textContent=eq?"Nom de l’équipe 1":"Nom du joueur 1";$("#t-n2l").textContent=eq?"Nom de l’équipe 2":"Nom du joueur 2";
   $("#t-mset").hidden=!mm;$("#t-pset").hidden=mm;$("#t-pioche").hidden=mm;$("#t-match").hidden=!mm;
   $$("#t-main button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===t.main));$$("#t-max button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===t.max));
   $("#t-equi").checked=t.equi!==false;const nsel=pioche().length,ntot=d.cards.filter(c=>t.fams.includes(c.cat)).length;$("#t-choix").textContent=t.sel&&t.selJeu===d.id?`Cartes choisies : ${nsel} sur ${ntot}`:"Choisir les cartes";
-  $("#t-n1").value=t.noms[0];$("#t-n2").value=t.noms[1];
+  const nm=nomsDe(d);$("#t-n1").value=d.noms&&d.noms[0]||"";$("#t-n2").value=d.noms&&d.noms[1]||"";$("#t-n1").placeholder=nm[0];$("#t-n2").placeholder=nm[1];
   if(mm){rMatch();rHistoM();return}
   if(!tirage||tirage.jeu!==d.id)melanger(false);afficherTirees();rReste();rHisto()}
 /* match à cartes */
@@ -3334,22 +3343,22 @@ function nouveauMatch(){const d=D(),t=S.t;let mains=[[],[]],tas;
   else{tas=shuffle(pioche().map(c=>c.id));mains=[tas.splice(0,t.main),tas.splice(0,t.main)]}
   t.M={jeu:d.id,tas,mains,act:[],def:[],sets:[0,0],log:[]};sauver();rMatch();rHistoM()}
 function piocheM(j,n){const M=S.t.M;let k=0;for(let i=0;i<n;i++){if(!M.tas.length){if(!M.def.length)break;M.tas=shuffle(M.def);M.def=[];toast("Les cartes jouées sont remélangées dans la pioche.")}M.mains[j].push(M.tas.shift());k++}return k}
-function rMatch(){const d=D(),t=S.t,M=t.M;const el=$("#t-match");
-  if(!M||M.jeu!==d.id){el.innerHTML=`<p class="lead" style="text-align:center">Chaque joueur reçoit ${t.main} cartes. Entre deux points, il en pose une ; ${t.max} cartes au plus restent en jeu en même temps.</p><button class="btn main big" type="button" data-mt="go">🃏 Distribuer les cartes</button>`;return}
+function rMatch(){const d=D(),t=Object.assign({},S.t,{noms:nomsDe(D())}),M=S.t.M;const mot=quiDe(d)==="equipe"?["la manche","manche"]:["le set","set"];const el=$("#t-match");
+  if(!M||M.jeu!==d.id){el.innerHTML=`<p class="lead" style="text-align:center">${quiDe(d)==="equipe"?`Chaque équipe reçoit ${t.main} cartes. Entre deux points ou deux actions, elle en pose une`:`Chaque joueur reçoit ${t.main} cartes. Entre deux points, il en pose une`} ; ${t.max} cartes au plus restent en jeu en même temps.</p><button class="btn main big" type="button" data-mt="go">🃏 Distribuer les cartes</button>`;return}
   const cs=id=>d.cards.find(c=>c.id===id);const small=innerWidth<500?84:innerWidth<1000?96:108;const big=innerWidth<500?120:150;
-  const joueur=j=>`<div class="mjp"><div class="hd"><b>${esc(t.noms[j])}</b><span class="compte">${plur(M.mains[j].length,"carte")} · ${plur(M.sets[j],"set")}</span></div><div class="main">${M.mains[j].map(id=>{const c=cs(id);return c?`<button type="button" data-joue="${j}:${id}" aria-label="Poser la carte ${esc(c.titre||"")}">${carteHTML(d,c,{px:small})}</button>`:""}).join("")||'<span class="muted small">Plus de carte en main.</span>'}</div><div class="row" style="justify-content:center"><button class="btn sm" type="button" data-mt="pioche${j}">Piocher une carte</button><button class="btn sm" type="button" data-mt="set${j}">${esc(t.noms[j])} gagne le set</button></div></div>`;
+  const joueur=j=>`<div class="mjp"><div class="hd"><b>${esc(t.noms[j])}</b><span class="compte">${plur(M.mains[j].length,"carte")} · ${plur(M.sets[j],mot[1])}</span></div><div class="main">${M.mains[j].map(id=>{const c=cs(id);return c?`<button type="button" data-joue="${j}:${id}" aria-label="Poser la carte ${esc(c.titre||"")}">${carteHTML(d,c,{px:small})}</button>`:""}).join("")||'<span class="muted small">Plus de carte en main.</span>'}</div><div class="row" style="justify-content:center"><button class="btn sm" type="button" data-mt="pioche${j}">Piocher une carte</button><button class="btn sm" type="button" data-mt="set${j}">${esc(t.noms[j])} gagne ${mot[0]}</button></div></div>`;
   el.innerHTML=`<div class="row"><span class="compte">${plur(M.tas.length,"carte")} dans la pioche</span><button class="btn sm" type="button" data-mt="go">Nouveau match</button><button class="btn sm" type="button" id="t-plein2">${document.body.classList.contains("plein")?"Quitter le plein écran":"Plein écran"}</button></div>
   <div class="enjeu"><span class="f" style="margin:0">Cartes en jeu (${M.act.length} / ${t.max}) · touchez une carte quand son effet est terminé</span><div class="lst">${M.act.map(a=>{const c=cs(a.id);return c?`<button type="button" data-fin="${a.id}" aria-label="Terminer la carte">${carteHTML(d,c,{px:big})}<span class="qui">${esc(t.noms[a.j])}</span></button>`:""}).join("")||'<span class="muted">Aucune carte en jeu.</span>'}</div></div>
   <div class="mj">${joueur(0)}${joueur(1)}</div>`;ajuster(el)}
 function rHistoM(){const d=D(),M=S.t.M;$("#t-histo").innerHTML=M&&M.log.length?M.log.slice(-12).reverse().map(x=>`<div>${esc(x)}</div>`).join(""):'<p class="muted small">Rien pour l’instant.</p>'}
-$("#t-match").onclick=e=>{const t=S.t,M=t.M,d=D();const b=e.target.closest("[data-mt],[data-joue],[data-fin],#t-plein2");if(!b)return;
+$("#t-match").onclick=e=>{const d=D(),t=Object.assign(S.t,{}),M=t.M;const noms=nomsDe(d);const b=e.target.closest("[data-mt],[data-joue],[data-fin],#t-plein2");if(!b)return;
   if(b.id==="t-plein2")return $("#t-plein").click();
   const nom=id=>{const c=d.cards.find(x=>x.id===id);return c?(c.titre||(c.texte||"").slice(0,40)):""};
   if(b.dataset.mt==="go"){if(M&&M.jeu===d.id&&M.log.length)return confirmer("Recommencer un match ? Les mains et les cartes en jeu repartent de zéro.","Nouveau match",nouveauMatch);return nouveauMatch()}
-  if(b.dataset.joue){const [j,id]=b.dataset.joue.split(":");if(M.act.length>=t.max)return toast(`Déjà ${t.max} cartes en jeu : terminez-en une d’abord.`);M.mains[+j]=M.mains[+j].filter(x=>x!==id);M.act.push({id,j:+j});M.log.push(`${t.noms[+j]} pose « ${nom(id)} »`)}
+  if(b.dataset.joue){const [j,id]=b.dataset.joue.split(":");if(M.act.length>=t.max)return toast(`Déjà ${t.max} cartes en jeu : terminez-en une d’abord.`);M.mains[+j]=M.mains[+j].filter(x=>x!==id);M.act.push({id,j:+j});M.log.push(`${noms[+j]} pose « ${nom(id)} »`)}
   if(b.dataset.fin){const a=M.act.find(x=>x.id===b.dataset.fin);M.act=M.act.filter(x=>x!==a);M.def.push(a.id);M.log.push(`Fin de « ${nom(a.id)} »`)}
   const m=(b.dataset.mt||"").match(/^(pioche|set)(\d)$/);
-  if(m){const j=+m[2];if(m[1]==="pioche"){if(!piocheM(j,1))return toast("La pioche est vide.");M.log.push(`${t.noms[j]} pioche une carte`)}else{M.sets[j]++;const p=1-j;const a=piocheM(p,2),g=piocheM(j,1);M.log.push(`${t.noms[j]} gagne le set : ${t.noms[p]} pioche ${a}, ${t.noms[j]} pioche ${g}`);toast(`${t.noms[p]} pioche 2 cartes, ${t.noms[j]} en pioche 1.`)}}
+  if(m){const j=+m[2];if(m[1]==="pioche"){if(!piocheM(j,1))return toast("La pioche est vide.");M.log.push(`${noms[j]} pioche une carte`)}else{M.sets[j]++;const p=1-j;const a=piocheM(p,2),g=piocheM(j,1);M.log.push(`${noms[j]} gagne ${quiDe(d)==="equipe"?"la manche":"le set"} : ${noms[p]} pioche ${a}, ${noms[j]} pioche ${g}`);toast(`${noms[p]} pioche 2 cartes, ${noms[j]} en pioche 1.`)}}
   sauver();rMatch();rHistoM()};
 $("#t-equi").onchange=e=>{S.t.equi=e.target.checked;sauver()};
 $("#t-choix").onclick=()=>{const d=D(),t=S.t;const sel=t.sel&&t.selJeu===d.id?t.sel:d.cards.map(c=>c.id);
@@ -3359,7 +3368,8 @@ $("#t-choix").onclick=()=>{const d=D(),t=S.t;const sel=t.sel&&t.selJeu===d.id?t.
 $("#t-mode").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.t.mode=b.dataset.v;sauver();rTirer()};
 $("#t-main").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.t.main=+b.dataset.v;sauver();rTirer()};
 $("#t-max").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.t.max=+b.dataset.v;sauver();rTirer()};
-["n1","n2"].forEach((k,j)=>$("#t-"+k).addEventListener("input",e=>{S.t.noms[j]=e.target.value||("Joueur "+(j+1));sauver();if(S.t.M)rMatch()}));
+["n1","n2"].forEach((k,j)=>$("#t-"+k).addEventListener("input",e=>{const d=D();d.noms=d.noms||["",""];d.noms[j]=e.target.value.trim()?e.target.value:"";maj();if(S.t.M)rMatch()}));
+$("#t-qui").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().qui=b.dataset.v;maj();rTirer()};
 function pioche(){const d=D(),t=S.t;const sel=t.sel&&t.selJeu===d.id?t.sel:null;return d.cards.filter(c=>t.fams.includes(c.cat)&&(!sel||sel.includes(c.id)))}
 function melanger(msg){const d=D();tirage={jeu:d.id,tas:shuffle(pioche().map(c=>c.id)),tirees:tirage&&tirage.jeu===d.id?tirage.tirees:[],histo:tirage&&tirage.jeu===d.id?tirage.histo:[]};if(msg)toast("Le paquet est mélangé.");rReste()}
 function rReste(){const n=tirage?tirage.tas.length:0;$("#t-reste").textContent=S.t.remise?plur(pioche().length,"carte dans la pioche","cartes dans la pioche"):(n?`Reste ${plur(n,"carte")}`:"Paquet vide");$("#t-go").disabled=!pioche().length}
