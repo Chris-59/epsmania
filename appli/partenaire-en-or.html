@@ -2211,7 +2211,7 @@ function switchClass(id, versConfig) {
 function addClass(same) {
   snap();
   let s;
-  if (same) { s = JSON.parse(JSON.stringify(state)); s.scores = {}; s.partners = {}; s.raw = {}; s.recus = {}; s.salle = null; s.date = today(); }
+  if (same) { s = JSON.parse(JSON.stringify(state)); s.scores = {}; s.partners = {}; s.raw = {}; s.recus = {}; s.salle = null; s.date = today(); s.eleves.forEach(nom => { s.scores[nom] = new Array(s.nbDefis).fill(0); }); } // grille prête : la séance s'ouvre directement en saisie
   else { s = freshState(); }
   const id = "c" + rnd(6);
   lib.list.push({ id, nom: s.classe, maj: Date.now(), n: s.eleves.length });
