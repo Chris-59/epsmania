@@ -160,7 +160,7 @@ table.t input.inp{min-height:38px;width:100%}
 /* cartes */
 .cards{display:flex;flex-wrap:wrap;gap:10px}
 .cards>*{flex:1 1 var(--w,250px)}
-.lvr{display:flex;align-items:center;justify-content:space-between;gap:6px}.lvr+.lvr{margin-top:6px}.lvb{display:flex;gap:4px;flex:none}.lvb .btn{min-width:34px;padding-left:0;padding-right:0}
+.lvr{display:flex;align-items:center;justify-content:space-between;gap:6px}.lvr+.lvr{margin-top:6px}.lvr .chip{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;min-height:34px;padding:4px 10px;text-align:left}.lvb{display:flex;gap:4px;flex:none}.lvb .btn{min-width:34px;padding-left:0;padding-right:0}
 .cards.cg{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}@media(max-width:860px){.cards.cg{grid-template-columns:repeat(min(2,var(--cols,3)),minmax(0,1fr))}}@media(max-width:560px){.cards.cg{grid-template-columns:1fr}}
 .card{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--sf);display:flex;flex-direction:column;gap:6px}
 .card h3{font-size:20px;margin:0}
