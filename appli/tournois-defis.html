@@ -160,7 +160,7 @@ table.t input.inp{min-height:38px;width:100%}
 /* cartes */
 .cards{display:flex;flex-wrap:wrap;gap:10px}
 .cards>*{flex:1 1 var(--w,250px)}
-.lvr{display:flex;align-items:center;justify-content:space-between;gap:6px}.lvr+.lvr{margin-top:6px}.lvr .chip{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;min-height:34px;padding:4px 10px;text-align:left}.lvb{display:flex;gap:4px;flex:none}.lvb .btn{min-width:34px;padding-left:0;padding-right:0}
+.lvr{display:flex;align-items:center;justify-content:space-between;gap:6px}.lvr+.lvr{margin-top:6px}.lvr .chip{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-size:14px;line-height:1.15;min-height:44px;padding:4px 12px;border-radius:14px;text-align:left}.lvr .chip>span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvb{display:flex;gap:4px;flex:none}.lvb .btn{min-width:34px;padding-left:0;padding-right:0}
 .cards.cg{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}@media(max-width:860px){.cards.cg{grid-template-columns:repeat(min(2,var(--cols,3)),minmax(0,1fr))}}@media(max-width:560px){.cards.cg{grid-template-columns:1fr}}
 .card{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--sf);display:flex;flex-direction:column;gap:6px}
 .card h3{font-size:20px;margin:0}
@@ -1377,11 +1377,13 @@ function fitAff(){const g=$("#v-classement .affg");if(!g)return;const avail=inne
  for(let i=0;i<12&&fs>11&&(document.scrollingElement.scrollHeight>innerHeight+1||g.scrollWidth>g.clientWidth+1);i++){fs=Math.max(11,fs*.97);g.style.fontSize=fs+"px"}}
 addEventListener("resize",()=>{if(document.body.classList.contains("aff")&&(EC||S.view==="classement"))fitAff()});
 /* poules de niveau : préparer la séance suivante et historique des séances */
+/* nom sur deux lignes régulières (prénom, puis NOM) dans le réglage des poules */
+function lvNm(t,id,x=""){const w=who(t,id),m=w.match(/^(.*?)\s+([A-ZÀ-ÖØ-Ý][A-ZÀ-ÖØ-Ý'’ -]+)$/);return m?`<span>${tdot(t,id)}${esc(m[1])}</span><span>${esc(m[2])}${x}</span>`:`<span>${nm(t,id)}${x}</span>`}
 function lvArrow(lv,id){return lv&&lv.up.includes(id)?` <span class="up" title="Monte">▲</span>`:lv&&lv.dn.includes(id)?` <span class="down" title="Descend">▼</span>`:""}
 /* régler les poules : un élève absent ou présent, passer dans la poule du dessus ou du dessous */
 let LVR=false;
 function lvCards(t,lv){const G=t.P.lvlG||[],src=t.src||"classe",out=src==="classe"?cls().students.map(s=>s.id).filter(id=>!t.ids.includes(id)):[];
- const row=(id,gi)=>{const inn=t.ids.includes(id)&&!t.L.abs[id];return `<div class="lvr"><button class="chip${inn?"":" off"}" data-act="lvabs" data-k="${id}" aria-pressed="${inn}" title="${inn?"Présent : toucher pour marquer absent":"Absent : toucher pour remettre présent"}">${nm(t,id)}${lvArrow(lv,id)}</button><span class="lvb"><button class="btn sm gh" data-act="lvmv" data-k="${id}" data-d="-1" aria-label="Passer dans la poule du dessus"${gi?"":" disabled"}>▲</button><button class="btn sm gh" data-act="lvmv" data-k="${id}" data-d="1" aria-label="Passer dans la poule du dessous"${gi<G.length-1?"":" disabled"}>▼</button></span></div>`};
+ const row=(id,gi)=>{const inn=t.ids.includes(id)&&!t.L.abs[id];return `<div class="lvr"><button class="chip${inn?"":" off"}" data-act="lvabs" data-k="${id}" aria-pressed="${inn}" title="${inn?"Présent : toucher pour marquer absent":"Absent : toucher pour remettre présent"}">${lvNm(t,id,lvArrow(lv,id))}</button><span class="lvb"><button class="btn sm gh" data-act="lvmv" data-k="${id}" data-d="-1" aria-label="Passer dans la poule du dessus"${gi?"":" disabled"}>▲</button><button class="btn sm gh" data-act="lvmv" data-k="${id}" data-d="1" aria-label="Passer dans la poule du dessous"${gi<G.length-1?"":" disabled"}>▼</button></span></div>`};
  return `<div class="cards cg" style="--cols:${gCols(G.length,5)}">${G.map((g,gi)=>`<div class="card"><h3>Poule ${gi+1} <small class="mut">· ${pl(g.filter(id=>!t.L.abs[id]).length,"présent")}</small></h3>${g.map(id=>row(id,gi)).join("")}</div>`).join("")}</div>
  ${out.length?`<p class="sm mut" style="margin:12px 0 6px">Élèves qui n'ont pas encore joué : touchez pour les ajouter à la dernière poule.</p><div class="chips">${out.map(id=>`<button class="chip off" data-act="lvabs" data-k="${id}" aria-pressed="false">${nm(t,id)}</button>`).join("")}</div>`:""}`}
 function lvRegBox(t){return `<div class="box" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Régler les poules</h2><button class="btn pri" data-act="lvreg">Terminé</button></div>
