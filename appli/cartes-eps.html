@@ -380,7 +380,7 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 .face-in .cd-tx{flex:none}
 .face-val{display:flex;justify-content:flex-end;flex:none}
 .cd.eco.face>img.fond{opacity:.35}
-#m-gab{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:560px){#m-gab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#m-gab{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:900px){#m-gab{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){#m-gab{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .dosgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .dosch{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 12px 10px;border:2px solid var(--line);border-radius:16px;background:var(--surface);font-weight:700;font-size:1rem;color:var(--ink)}
@@ -393,6 +393,20 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 .dosbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;color:var(--ink)}
 .dosbtn .ph{width:26px;height:36px;aspect-ratio:auto;border-radius:5px;flex:none;font-size:1rem;box-shadow:none}
 @media (max-width:560px){.dosgrid{gap:8px}.dosch{padding:8px 8px 7px;font-size:.88rem;gap:7px}.dosalt{grid-template-columns:1fr}}
+
+/* Vitrine */
+.g-vitrine .cd-in{gap:.3em;padding:.4em .45em .35em;align-items:stretch}
+.v-haut{display:flex;align-items:center;justify-content:space-between;gap:.4em;flex:none;min-height:1.6em}
+.v-logo{height:2.1em;width:auto;display:block}
+.v-nom{font:800 .82em/1 "Barlow Condensed",sans-serif;color:var(--ci);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.v-badge{display:inline-flex;align-items:center;gap:.3em;margin-left:auto;background:var(--ci);color:#fff;font:700 .6em/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:.35em .7em .35em .9em;clip-path:polygon(.55em 0,100% 0,100% 100%,0 100%);border-radius:0 .35em .35em 0;white-space:nowrap;flex:none}
+.v-bi{font-size:1.35em;line-height:1}
+.g-vitrine .cd-il.v-il{flex:1 1 0;border-radius:1.1em;border:.12em solid var(--ci);background:var(--cb)}
+.v-titre{flex:none;margin:-.75em -.2em 0;position:relative;text-align:center}
+.v-titre>span{display:inline-block;max-width:100%;background:var(--ci);color:#fff;font:800 1.08em/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:.22em .7em;border-radius:.3em;transform:rotate(-1.5deg);box-shadow:0 .08em 0 rgba(0,0,0,.12);overflow-wrap:anywhere}
+.v-bas{flex:none;display:flex;flex-direction:column;gap:.25em}
+.v-picto{text-align:center;font-size:1.9em;line-height:1}
+.cd.eco .v-badge,.cd.eco .v-titre>span{background:#fff;color:var(--ci);border:.08em solid var(--ci)}
 
 </style>
 </head>
@@ -483,6 +497,7 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
         <div><label class="f" for="m-credit">Pied de carte</label><input type="text" id="m-credit" maxlength="70" placeholder="Ex. Collège Jean Moulin · M. Martin"></div>
         <div><span class="f">Mise en page des cartes</span><div class="tiles" id="m-gab"></div></div>
         <div id="m-zones" class="zbox" hidden></div>
+        <div id="m-vit" class="zbox" hidden></div>
         <div><span class="f">Coins des cartes</span><div class="seg" id="m-coins"><button type="button" data-v="rond">Arrondis</button><button type="button" data-v="angle">À angle droit</button></div></div>
         <div><span class="f">Rubriques (4 au plus)</span><p class="muted small" style="margin-bottom:6px">Une rubrique ajoute une ligne à chaque carte, par exemple « QUOI ? », « QUI ? », « QUAND ? », ou « Réussite » et « Variante ».</p><div id="m-champs"></div><button class="btn sm" type="button" id="m-addch" style="margin-top:8px">+ Ajouter une rubrique</button></div>
         <div><span class="f">Pour un match à cartes, on joue entre</span><div class="seg" id="m-qui"><button type="button" data-v="joueur">Joueurs</button><button type="button" data-v="equipe">Équipes</button></div></div>
@@ -3191,6 +3206,10 @@ function carteHTML(d,c,o={}){const fa=famDe(d,c.cat);const p=coul(fa.coul);const
   const ch=d.champs.length?`<div class="cd-ch">${d.champs.map((l,k)=>(c.v&&c.v[k])?`<div class="r"><span class="l">${esc(l)}</span><span class="v">${esc(c.v[k])}</span></div>`:"").join("")}</div>`:"";
   const hd=(d.famHaut!==false||c.pts)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${c.pts?`<span class="cd-pt">${esc(c.pts)}</span>`:""}</div>`:"";
   const ft=(d.credit||d.num||c.qr)?`<div class="cd-ft"><span>${esc(d.credit||"")}</span>${d.num?`<span>${i+1}/${d.cards.length}</span>`:""}${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}</div>`:"";
+  if(d.gab==="vitrine"&&!faceDe(d)){const V=vitDe(d);const haut=V.haut==="logo"?'<img class="v-logo" src="/appli/cartes/logo-eps-mania.png" alt="EPS Mania">':V.haut==="nom"?`<span class="v-nom">${esc(d.nom)}</span>`:"<span></span>";
+    const bt=V.badge==="fam"?fa.nom:V.badge==="apsa"?(d.apsa||""):"";const badge=bt?`<span class="v-badge"><span class="v-bi">${esc(d.emo||"")}</span><span>${esc(bt)}</span></span>`:"";
+    const bas=V.bas==="texte"?((c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:"")+ch.replace('<div class="cd-ch"></div>',"")):V.bas==="picto"?`<div class="v-picto">${esc(d.emo||"")}</div>`:"";
+    return`<div class="cd fr g-vitrine${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in">${(haut!=="<span></span>"||badge)?`<div class="v-haut">${haut}${badge}</div>`:""}${sansIl?"":`<div class="cd-il v-il">${il}</div>`}${c.titre?`<div class="v-titre"><span>${esc(c.titre)}</span></div>`:""}${bas?`<div class="v-bas">${bas}</div>`:""}${(d.credit||d.num||c.qr)?ft:""}</div></div>`}
   const FA=faceDe(d);if(FA){const [x,y,w,h]=FA.box;const Z=zonesDe(d);const coin=d.gab==="zones"?zoneVal(d,c,"coin",Z):c.pts;const am=d.gab==="zones"?zoneVal(d,c,"amb",Z):"";const va=d.gab==="zones"?zoneVal(d,c,"val",Z):"";
     const haut=(d.famHaut!==false||coin)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${coin?`<span class="cd-pt">${esc(coin)}</span>`:""}</div>`:"";
     return`<div class="cd fr face${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><img class="fond" src="${FA.url}" alt=""><div class="cd-in face-in${FA.clair?" clair":""}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${haut}${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}${c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:""}${ch.replace('<div class="cd-ch"></div>',"")}${am?`<div class="z-amb">${esc(am)}</div>`:""}${va?`<div class="face-val"><span class="z-val">${esc(va)}</span></div>`:""}</div></div>`}
@@ -3262,7 +3281,9 @@ $("#b-imp").onclick=()=>$("#f-imp").click();
 $("#f-imp").onchange=e=>{if(e.target.files[0])importer(e.target.files[0]);e.target.value=""};
 
 /* ===== RÉGLAGES DU JEU ===== */
-const GABS=[{k:"illus",n:"Illustrée",d:"grande image, texte dessous"},{k:"texte",n:"Texte seul",d:"grand texte centré"},{k:"fiche",n:"Fiche",d:"rubriques en lignes"},{k:"zones",n:"À zones",d:"titre, coût, type, règle, valeur"}];
+const GABS=[{k:"illus",n:"Illustrée",d:"grande image, texte dessous"},{k:"texte",n:"Texte seul",d:"grand texte centré"},{k:"fiche",n:"Fiche",d:"rubriques en lignes"},{k:"zones",n:"À zones",d:"titre, coût, type, règle, valeur"},{k:"vitrine",n:"Vitrine",d:"logo, badge, grande image, bandeau titre"}];
+const VIT={haut:[["logo","Logo EPS Mania"],["nom","Nom du jeu"],["aucun","Rien"]],badge:[["fam","Famille de la carte"],["apsa","Activité du jeu"],["aucun","Rien"]],bas:[["texte","Texte et rubriques de la carte"],["picto","Pictogramme du jeu"],["aucun","Rien"]]};
+const vitDe=d=>Object.assign({haut:"logo",badge:"fam",bas:"texte"},d.vit||{});
 const ZDEF=[{k:"coin",n:"Coin du titre",lab:"Coût",srcs:[["libre","Texte saisi sur chaque carte"],["pts","Valeur ou points"],["num","Numéro de la carte"]]},
  {k:"type",n:"Ligne de type",lab:"Type",srcs:[["famlibre","Famille, puis texte saisi"],["fam","Nom de la famille"],["libre","Texte saisi sur chaque carte"]]},
  {k:"amb",n:"Phrase d’ambiance",lab:"Ambiance",srcs:[["libre","Texte saisi sur chaque carte"]]},
@@ -3282,6 +3303,7 @@ function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   $("#m-gab").innerHTML=GABS.map(g=>`<button type="button" class="tile" data-g="${g.k}" aria-pressed="${d.gab===g.k}">${g.n}<small>${g.d}</small></button>`).join("");
   $("#m-champs").innerHTML=d.champs.map((l,i)=>`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" data-ch="${i}" value="${esc(l)}" maxlength="20"><button class="btn sm danger" type="button" data-delch="${i}" aria-label="Retirer la rubrique">✕</button></div>`).join("")||'<p class="muted small">Aucune rubrique.</p>';
   $("#m-addch").disabled=d.champs.length>=4;
+  const mv=$("#m-vit");mv.hidden=d.gab!=="vitrine";if(d.gab==="vitrine"){const V=vitDe(d);const lab={haut:"En haut à gauche",badge:"Badge en haut à droite",bas:"Sous le bandeau du titre"};mv.innerHTML=`<span class="f">Zones de la vitrine</span><div class="f3">`+Object.keys(VIT).map(k=>`<div><label class="f" for="mv-${k}">${lab[k]}</label><select id="mv-${k}" data-vit="${k}">${VIT[k].map(([v,n])=>`<option value="${v}"${V[k]===v?" selected":""}>${esc(n)}</option>`).join("")}</select></div>`).join("")+`</div><p class="muted small">La grande image est celle de chaque carte (image ou pictogramme). Le badge prend le pictogramme du jeu, choisi plus bas.</p>`}
   const mz=$("#m-zones");mz.hidden=d.gab!=="zones";if(d.gab==="zones"){const Z=zonesDe(d);mz.innerHTML=`<span class="f">Zones de la carte</span><p class="muted small" style="margin-bottom:6px">Cochez les zones à afficher, donnez-leur un nom et choisissez ce qu’elles contiennent. Une zone vide ne s’affiche pas sur la carte. Le titre, l’image et la règle (texte et rubriques) sont toujours là.</p>`+ZDEF.map(z=>{const c=Z[z.k];return`<div class="zrow${c.on?"":" off"}" data-z="${z.k}"><label class="tog"><input type="checkbox" data-zo="on"${c.on?" checked":""}> ${esc(z.n)}</label><div class="f2"><div><label class="f" for="mz-${z.k}">Nom de la zone</label><input type="text" id="mz-${z.k}" data-zo="lab" maxlength="20" value="${esc(c.lab)}"${c.on?"":" disabled"}></div><div><label class="f" for="mzs-${z.k}">Contenu</label><select id="mzs-${z.k}" data-zo="src"${c.on&&z.srcs.length>1?"":" disabled"}>${z.srcs.map(([k,n])=>`<option value="${k}"${c.src===k?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div><label class="tog small"><input type="checkbox" data-zo="vis"${c.vis?" checked":""}${c.on?"":" disabled"}> Écrire le nom de la zone sur la carte</label></div>`}).join("")}
   $("#m-fams").innerHTML=d.cats.map((c,i)=>`<div class="fam" data-i="${i}"><input type="text" value="${esc(c.nom)}" maxlength="24" data-fn="${i}" aria-label="Nom de la famille"><span class="muted small">${plur(d.cards.filter(x=>x.cat===c.id).length,"carte")}</span><button class="btn sm danger" type="button" data-delf="${i}"${d.cats.length<2?" disabled":""} aria-label="Retirer la famille">✕</button><div class="sws" data-sw="${i}"></div></div>`).join("");
   $$("#m-fams [data-sw]").forEach(el=>{const i=+el.dataset.sw;swGrid(el,d.cats[i].coul,k=>{d.cats[i].coul=k;maj();pvM()})});
@@ -3303,6 +3325,7 @@ $("#m-face").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const
 $("#m-facechg").onclick=()=>$("#m-facef").click();
 $("#m-facef").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=await lireImage(f,1400);const id="i"+uid();idbPut(id,data);D().face=id;nettoyerImages();maj();rModele();toast("Fond de carte ajouté.")}catch(x){toast("Image illisible.")}};
 $("#m-facebox").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().faceBox=b.dataset.v;maj();rModele()};
+$("#m-vit").addEventListener("change",e=>{const k=e.target.dataset.vit;if(!k)return;const d=D();d.vit=Object.assign(vitDe(d),{[k]:e.target.value});maj();pvM()});
 $("#m-gab").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;D().gab=b.dataset.g;maj();rModele()};
 $("#m-champs").addEventListener("input",e=>{const i=e.target.dataset.ch;if(i==null)return;D().champs[+i]=e.target.value;maj();pvM()});
 $("#m-champs").onclick=e=>{const b=e.target.closest("[data-delch]");if(!b)return;const d=D(),i=+b.dataset.delch;d.champs.splice(i,1);d.cards.forEach(c=>{if(c.v)c.v.splice(i,1)});maj();rModele()};
