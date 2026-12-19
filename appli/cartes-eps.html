@@ -219,7 +219,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.4}
 .table{background:var(--sunk);border-radius:18px;padding:20px;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 .tirees{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .flip{perspective:1200px}
-.flip .in{position:relative;transition:transform .6s;transform-style:preserve-3d}
+.flip .in{position:relative;transition:transform .6s;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
 .flip.on .in{transform:rotateY(180deg)}
 .flip .in>.cd{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip .in>.cd.fr{position:absolute;inset:0;transform:rotateY(180deg)}
