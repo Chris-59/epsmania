@@ -3284,7 +3284,7 @@ let pageCss=null;
 function apercu(){const d=D(),p=S.p;const F=fmtDe(p.fmt);const mar=+p.mar,gap=+p.gap;const fs=p.fams||d.cats.map(c=>c.id);
   let L=[];for(let k=0;k<(+p.cop||1);k++)d.cards.forEach(c=>{if(fs.includes(c.cat))for(let i=0;i<(c.n||1);i++)L.push(c)});
   const pli=p.mode==="pli";const g=grilleFmt(pli?F.w*2:F.w,F.h,mar,gap);const per=g.n;const o={mm:1,fmt:p.fmt,eco:p.eco};
-  const sheets=[];const st=`width:${g.PW}mm;height:${g.PH}mm`;const gs=`grid-template-columns:repeat(${g.c},${pli?F.w*2:F.w}mm);grid-auto-rows:${F.h}mm;gap:${gap}mm`;
+  const sheets=[];const st=`width:${g.PW}mm;height:${g.PH-0.4}mm`;const gs=`grid-template-columns:repeat(${g.c},${pli?F.w*2:F.w}mm);grid-auto-rows:${F.h}mm;gap:${gap}mm`;
   if(p.regle&&d.regle){sheets.push(`<div class="sheet" style="${st}"><div class="rules"><h2>${esc(d.nom)}</h2><p>${esc(d.regle)}</p><div class="lg">${d.cats.map(f=>`<span style="background:${coul(f.coul).b};color:${coul(f.coul).i}">${esc(f.nom)} · ${d.cards.filter(c=>c.cat===f.id).length}</span>`).join("")}</div></div></div>`)}
   let np=0;
   for(let s=0;s<L.length;s+=per){const part=L.slice(s,s+per);np++;
