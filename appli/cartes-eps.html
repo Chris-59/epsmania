@@ -366,6 +366,21 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 .cd.bk.plein::after{display:none}
 .cd.bk.plein>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
+.tiles.dosp{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+@media (max-width:560px){.tiles.dosp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vg-dos{display:block;width:54px;height:75px;border-radius:6px;object-fit:cover;margin:0 auto 4px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.vg-dos.perso{background:repeating-linear-gradient(45deg,#DCE4EE 0 6px,#C8D3E1 6px 12px)}
+.vg-dos.img{display:grid;place-items:center;font-size:1.6rem;background:var(--sunk);box-shadow:none;border:1px dashed var(--line)}
+
+.cd.face{background:#fff}
+.cd.face>img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cd-in.face-in{inset:auto;position:absolute;background:rgba(255,255,255,.86);border-radius:.5em;justify-content:center;padding:.35em .5em}
+.cd-in.face-in.clair{background:transparent}
+.face-in .cd-hd{flex:none}
+.face-in .cd-tx{flex:none}
+.face-val{display:flex;justify-content:flex-end;flex:none}
+.cd.eco.face>img.fond{opacity:.35}
+
 </style>
 </head>
 <body>
@@ -471,6 +486,13 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
         <div class="emos" id="m-emo"></div>
       </div>
       <div class="card stack">
+        <h3 class="h3" style="margin:0">Fond de la face</h3>
+        <p class="muted small">Une image qui sert de cadre au recto de toutes les cartes. Le titre et le texte s’écrivent dans sa zone claire. L’illustration de chaque carte n’est alors pas affichée.</p>
+        <div class="tiles dosp" id="m-face"><button type="button" class="tile" data-v=""><span class="vg-dos perso"></span>Aucun<small>mise en page choisie</small></button><button type="button" class="tile" data-v="solidaire"><img class="vg-dos" src="/appli/cartes/face-epsolidaire.jpg" alt="" loading="lazy">EPSolidaire<small>texte au milieu</small></button><button type="button" class="tile" data-v="image"><span class="vg-dos img">🖼️</span>Mon image<small>en fond de face</small></button></div>
+        <div id="m-facebox" hidden><span class="f">Où écrire le texte sur votre image</span><div class="seg full"><button type="button" data-v="haut">En haut</button><button type="button" data-v="milieu">Au milieu</button><button type="button" data-v="bas">En bas</button><button type="button" data-v="tout">Partout</button></div></div>
+        <div class="imgrow"><button class="btn sm" type="button" id="m-facechg" hidden>Changer l’image</button><input type="file" id="m-facef" accept="image/*" hidden></div>
+      </div>
+      <div class="card stack">
         <h3 class="h3" style="margin:0">Règle du jeu</h3>
         <textarea id="m-regle" rows="5" placeholder="Comment se joue la partie : qui tire, quand, combien de cartes, ce que font les arbitres…"></textarea>
         <p class="muted small">Elle s’affiche au moment du tirage et peut s’imprimer en première page.</p>
@@ -529,7 +551,7 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
   <div class="split">
     <div class="stack">
       <div class="card stack">
-        <div><span class="f">Type de dos</span><div class="seg full" id="d-plein"><button type="button" data-v="">Mon dos (couleur, motif)</button><button type="button" data-v="epsmania">Dos EPS Mania</button><button type="button" data-v="image">Mon image en plein dos</button></div></div>
+        <div><span class="f">Type de dos</span><div class="tiles dosp" id="d-plein"><button type="button" class="tile" data-v=""><span class="vg-dos perso"></span>Mon dos<small>couleur et motif</small></button><button type="button" class="tile" data-v="epsmania"><img class="vg-dos" src="/appli/cartes/dos-eps-mania.jpg" alt="" loading="lazy">EPS Mania<small>dos tout prêt</small></button><button type="button" class="tile" data-v="solidaire"><img class="vg-dos" src="/appli/cartes/dos-epsolidaire.jpg" alt="" loading="lazy">EPSolidaire<small>dos tout prêt</small></button><button type="button" class="tile" data-v="doree"><img class="vg-dos" src="/appli/cartes/dos-doree.jpg" alt="" loading="lazy">EPSolidaire doré<small>dos tout prêt</small></button><button type="button" class="tile" data-v="image"><span class="vg-dos img">🖼️</span>Mon image<small>en plein dos</small></button></div></div>
         <p class="muted small" id="d-plein-note" hidden>L’image couvre tout le dos de la carte, à l’écran comme à l’impression. Pour revenir à un dos en couleur, choisissez « Mon dos ».</p>
         <div class="imgrow"><button class="btn sm" type="button" id="d-plein-chg" hidden>Changer l’image</button><input type="file" id="d-pleinf" accept="image/*" hidden></div>
       </div>
@@ -3119,7 +3141,7 @@ function idbDel(id){if(IMG[id]){URL.revokeObjectURL(IMG[id].url);delete IMG[id]}
 function urlDe(data){try{const [h,b]=data.split(",");const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:m}))}catch(e){return data}}
 const imgUrl=id=>IMG[id]?IMG[id].url:"";
 function lireImage(file,max=900){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.84))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
-function imagesUtilisees(){const s=new Set();S.decks.forEach(d=>{if(d.dos.img)s.add(d.dos.img);if(d.dos.plein&&!DOS_PRETS[d.dos.plein])s.add(d.dos.plein);if(d.img)s.add(d.img);d.cards.forEach(c=>{if(c.img)s.add(c.img)})});return s}
+function imagesUtilisees(){const s=new Set();S.decks.forEach(d=>{if(d.dos.img)s.add(d.dos.img);if(d.dos.plein&&!DOS_PRETS[d.dos.plein])s.add(d.dos.plein);if(d.face&&!FACES[d.face])s.add(d.face);if(d.img)s.add(d.img);d.cards.forEach(c=>{if(c.img)s.add(c.img)})});return s}
 function nettoyerImages(){const u=imagesUtilisees();Object.keys(IMG).forEach(k=>{if(!u.has(k))idbDel(k)})}
 
 /* ===== MODÈLES → JEU ===== */
@@ -3155,12 +3177,18 @@ function carteHTML(d,c,o={}){const fa=famDe(d,c.cat);const p=coul(fa.coul);const
   const ch=d.champs.length?`<div class="cd-ch">${d.champs.map((l,k)=>(c.v&&c.v[k])?`<div class="r"><span class="l">${esc(l)}</span><span class="v">${esc(c.v[k])}</span></div>`:"").join("")}</div>`:"";
   const hd=(d.famHaut!==false||c.pts)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${c.pts?`<span class="cd-pt">${esc(c.pts)}</span>`:""}</div>`:"";
   const ft=(d.credit||d.num||c.qr)?`<div class="cd-ft"><span>${esc(d.credit||"")}</span>${d.num?`<span>${i+1}/${d.cards.length}</span>`:""}${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}</div>`:"";
+  const FA=faceDe(d);if(FA){const [x,y,w,h]=FA.box;const Z=zonesDe(d);const coin=d.gab==="zones"?zoneVal(d,c,"coin",Z):c.pts;const am=d.gab==="zones"?zoneVal(d,c,"amb",Z):"";const va=d.gab==="zones"?zoneVal(d,c,"val",Z):"";
+    const haut=(d.famHaut!==false||coin)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${coin?`<span class="cd-pt">${esc(coin)}</span>`:""}</div>`:"";
+    return`<div class="cd fr face${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><img class="fond" src="${FA.url}" alt=""><div class="cd-in face-in${FA.clair?" clair":""}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${haut}${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}${c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:""}${ch.replace('<div class="cd-ch"></div>',"")}${am?`<div class="z-amb">${esc(am)}</div>`:""}${va?`<div class="face-val"><span class="z-val">${esc(va)}</span></div>`:""}</div></div>`}
   if(d.gab==="zones"){const Z=zonesDe(d);const v=k=>zoneVal(d,c,k,Z);const lab=k=>Z[k].vis?`<small class="zl">${esc(Z[k].lab)}</small>`:"";const coin=v("coin"),ty=v("type"),am=v("amb"),va=v("val");
     const regle=(c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:"")+ch.replace('<div class="cd-ch"></div>',"")+(am?`<div class="z-amb">${lab("amb")}${esc(am)}</div>`:"");
     const bas=(d.credit||d.num||c.qr||va)?`<div class="z-bas"><span class="z-cr">${esc(d.credit||"")}${d.num&&!(Z.coin.on&&Z.coin.src==="num")&&!(Z.val.on&&Z.val.src==="num")?`${d.credit?" · ":""}${i+1}/${d.cards.length}`:""}</span>${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}${va?`<span class="z-val">${lab("val")}${esc(va)}</span>`:""}</div>`:"";
     return`<div class="cd fr g-zones${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in"><div class="z-nom"><span class="z-t">${esc(c.titre||"")}</span>${coin?`<span class="z-coin">${lab("coin")}${esc(coin)}</span>`:""}</div>${sansIl?"":`<div class="cd-il">${il}</div>`}${ty?`<div class="z-type"><span class="z-ic">${esc((fa.nom||"?").charAt(0).toUpperCase())}</span><span>${lab("type")}${esc(ty)}</span></div>`:""}${regle?`<div class="z-regle">${regle}</div>`:""}${bas}</div></div>`}
   return`<div class="cd fr g-${d.gab}${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in">${hd}${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}${sansIl?"":`<div class="cd-il">${il}</div>`}${c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:(d.gab==="texte"?'<div class="cd-tx"></div>':"")}${ch}${ft}</div></div>`}
-const DOS_PRETS={epsmania:{n:"Dos EPS Mania",url:"/appli/cartes/dos-eps-mania.jpg"}};
+const DOS_PRETS={epsmania:{n:"EPS Mania",url:"/appli/cartes/dos-eps-mania.jpg"},solidaire:{n:"EPSolidaire",url:"/appli/cartes/dos-epsolidaire.jpg"},doree:{n:"EPSolidaire doré",url:"/appli/cartes/dos-doree.jpg"}};
+const FACES={solidaire:{n:"EPSolidaire",url:"/appli/cartes/face-epsolidaire.jpg",box:[6.5,46,87,24],clair:true}};
+const BOXES={bas:[7,60,86,34],milieu:[7,33,86,34],haut:[7,6,86,34],tout:[7,6,86,88]};
+function faceDe(d){if(!d.face)return null;if(FACES[d.face])return FACES[d.face];const u=imgUrl(d.face);return u?{url:u,box:BOXES[d.faceBox||"bas"]}:null}
 function pleinUrl(s){if(!s.plein)return"";if(DOS_PRETS[s.plein])return DOS_PRETS[s.plein].url;return imgUrl(s.plein)}
 function dosHTML(d,c,o={}){const s=d.dos;const pu=pleinUrl(s);if(pu)return`<div class="cd bk plein${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)}"><img src="${pu}" alt=""></div>`;const fa=c?famDe(d,c.cat):d.cats[0];const p=coul(s.mode==="fam"&&fa?fa.coul:s.coul);
   const emb=s.img&&imgUrl(s.img)?`<img src="${imgUrl(s.img)}" alt="">`:`<span class="em">${esc(s.emoji||d.emo||"🃏")}</span>`;
@@ -3210,7 +3238,7 @@ $("#jeuxListe").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;co
 $("#modsListe").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MODELES.find(x=>x.k===b.dataset.m);const deja=S.decks.find(x=>x.mod===m.k&&x.cree&&x.maj===x.cree);if(deja){S.cur=deja.id;deja.vu=Date.now();edId=null;tirage=null;sauver();toast(`Vous aviez déjà « ${deja.nom} », encore intact : je l’ouvre plutôt que d’en créer un second.`);go(deja.cards.length>6?"cartes":"modele");return}const d=depuisModele(m);if(S.decks.some(x=>x.mod===m.k&&!x.libre))d.libre=true;S.decks.push(d);S.cur=d.id;edId=null;tirage=null;sauver();toast(`Jeu « ${d.nom} » créé avec ${plur(d.cards.length,"carte")}.`);go(d.cards.length>6?"cartes":"modele")};
 
 /* export / import */
-function exporter(ds){const out={app:"cartes-eps",v:1,decks:clone(ds),images:{}};ds.forEach(d=>{[d.dos.img,d.dos.plein,d.img,...d.cards.map(c=>c.img)].forEach(id=>{if(id&&IMG[id])out.images[id]=IMG[id].data})});
+function exporter(ds){const out={app:"cartes-eps",v:1,decks:clone(ds),images:{}};ds.forEach(d=>{[d.dos.img,d.dos.plein,d.face,d.img,...d.cards.map(c=>c.img)].forEach(id=>{if(id&&IMG[id])out.images[id]=IMG[id].data})});
   download(fichier(ds.length===1?ds[0].nom:"Mes jeux de cartes EPS")+".json",JSON.stringify(out),"application/json");toast("Fichier enregistré dans vos téléchargements.")}
 function importer(file){const fr=new FileReader();fr.onload=()=>{try{const o=JSON.parse(fr.result);if(!o||!Array.isArray(o.decks))throw 0;
   Object.entries(o.images||{}).forEach(([k,v])=>{if(typeof v==="string"&&v.startsWith("data:image/"))idbPut(k,v)});
@@ -3243,6 +3271,7 @@ function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   const mz=$("#m-zones");mz.hidden=d.gab!=="zones";if(d.gab==="zones"){const Z=zonesDe(d);mz.innerHTML=`<span class="f">Zones de la carte</span><p class="muted small" style="margin-bottom:6px">Cochez les zones à afficher, donnez-leur un nom et choisissez ce qu’elles contiennent. Une zone vide ne s’affiche pas sur la carte. Le titre, l’image et la règle (texte et rubriques) sont toujours là.</p>`+ZDEF.map(z=>{const c=Z[z.k];return`<div class="zrow${c.on?"":" off"}" data-z="${z.k}"><label class="tog"><input type="checkbox" data-zo="on"${c.on?" checked":""}> ${esc(z.n)}</label><div class="f2"><div><label class="f" for="mz-${z.k}">Nom de la zone</label><input type="text" id="mz-${z.k}" data-zo="lab" maxlength="20" value="${esc(c.lab)}"${c.on?"":" disabled"}></div><div><label class="f" for="mzs-${z.k}">Contenu</label><select id="mzs-${z.k}" data-zo="src"${c.on&&z.srcs.length>1?"":" disabled"}>${z.srcs.map(([k,n])=>`<option value="${k}"${c.src===k?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div><label class="tog small"><input type="checkbox" data-zo="vis"${c.vis?" checked":""}${c.on?"":" disabled"}> Écrire le nom de la zone sur la carte</label></div>`}).join("")}
   $("#m-fams").innerHTML=d.cats.map((c,i)=>`<div class="fam" data-i="${i}"><input type="text" value="${esc(c.nom)}" maxlength="24" data-fn="${i}" aria-label="Nom de la famille"><span class="muted small">${plur(d.cards.filter(x=>x.cat===c.id).length,"carte")}</span><button class="btn sm danger" type="button" data-delf="${i}"${d.cats.length<2?" disabled":""} aria-label="Retirer la famille">✕</button><div class="sws" data-sw="${i}"></div></div>`).join("");
   $$("#m-fams [data-sw]").forEach(el=>{const i=+el.dataset.sw;swGrid(el,d.cats[i].coul,k=>{d.cats[i].coul=k;maj();pvM()})});
+  {const fv=d.face?(FACES[d.face]?d.face:"image"):"";$$("#m-face [data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===fv));$("#m-facebox").hidden=fv!=="image";$$("#m-facebox [data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(d.faceBox||"bas")));$("#m-facechg").hidden=fv!=="image"}
   emoGrid("#m-emo",d.img?"":d.emo,e=>{d.emo=e;d.img=null;nettoyerImages();maj();rModele()});$("#m-noimg").hidden=!d.img;pvM()}
 function pvM(){const d=D();pvDuo($("#m-pv"),d,exemple(d),pxPv())}
 ["nom","apsa","credit","regle"].forEach(k=>$("#m-"+k).addEventListener("input",e=>{const d=D();d[k]=e.target.value;if(k==="nom"){$("#mTitre").textContent=d.nom||"Jeu";rSel()}maj();if(k!=="regle")pvM()}));
@@ -3256,6 +3285,10 @@ $("#m-num").onchange=e=>{D().num=e.target.checked;maj();pvM()};
 $("#m-famdos").onchange=e=>{D().famHaut=e.target.checked;maj();pvM()};
 function zoneSet(e,rendu){const r=e.target.closest("[data-z]"),f=e.target.dataset.zo;if(!r||!f)return;const d=D();d.zones=d.zones||{};const z=d.zones[r.dataset.z]=d.zones[r.dataset.z]||{};z[f]=e.target.type==="checkbox"?e.target.checked:e.target.value;maj();if(rendu)rModele();else pvM()}
 $("#m-zones").addEventListener("change",e=>zoneSet(e,e.target.type==="checkbox"||e.target.tagName==="SELECT"));$("#m-zones").addEventListener("input",e=>{if(e.target.dataset.zo==="lab")zoneSet(e,false)});
+$("#m-face").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const d=D();const v=b.dataset.v;if(v==="image"){if(d.face&&!FACES[d.face])return;$("#m-facef").click();return}d.face=v||null;nettoyerImages();maj();rModele()};
+$("#m-facechg").onclick=()=>$("#m-facef").click();
+$("#m-facef").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=await lireImage(f,1400);const id="i"+uid();idbPut(id,data);D().face=id;nettoyerImages();maj();rModele();toast("Fond de carte ajouté.")}catch(x){toast("Image illisible.")}};
+$("#m-facebox").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().faceBox=b.dataset.v;maj();rModele()};
 $("#m-gab").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;D().gab=b.dataset.g;maj();rModele()};
 $("#m-champs").addEventListener("input",e=>{const i=e.target.dataset.ch;if(i==null)return;D().champs[+i]=e.target.value;maj();pvM()});
 $("#m-champs").onclick=e=>{const b=e.target.closest("[data-delch]");if(!b)return;const d=D(),i=+b.dataset.delch;d.champs.splice(i,1);d.cards.forEach(c=>{if(c.v)c.v.splice(i,1)});maj();rModele()};
