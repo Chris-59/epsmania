@@ -302,6 +302,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
 .m-vagues{background-image:radial-gradient(circle at 50% 0,transparent .42em,color-mix(in srgb,var(--ci) 18%,transparent) .44em .58em,transparent .6em);background-size:1.2em .75em}
 .cd.eco.bk{background-color:#fff}
 .cut .cd{outline:.2mm solid #B8B8B8;outline-offset:-.1mm}
+.cd.angle,.cd.angle .cd-in{border-radius:0}
 
 /* IMPRESSION */
 @media print{
@@ -420,6 +421,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
         <div class="f2"><div><label class="f" for="m-nom">Nom du jeu</label><input type="text" id="m-nom" maxlength="60"></div><div><label class="f" for="m-apsa">Activité</label><input type="text" id="m-apsa" maxlength="40" placeholder="Ex. badminton"></div></div>
         <div><label class="f" for="m-credit">Pied de carte</label><input type="text" id="m-credit" maxlength="70" placeholder="Ex. Collège Jean Moulin · M. Martin"></div>
         <div><span class="f">Mise en page des cartes</span><div class="tiles" id="m-gab"></div></div>
+        <div><span class="f">Coins des cartes</span><div class="seg" id="m-coins"><button type="button" data-v="rond">Arrondis</button><button type="button" data-v="angle">À angle droit</button></div></div>
         <div><span class="f">Rubriques (4 au plus)</span><p class="muted small" style="margin-bottom:6px">Une rubrique ajoute une ligne à chaque carte, par exemple « QUOI ? », « QUI ? », « QUAND ? », ou « Réussite » et « Variante ».</p><div id="m-champs"></div><button class="btn sm" type="button" id="m-addch" style="margin-top:8px">+ Ajouter une rubrique</button></div>
         <div><span class="f">Pour un match à cartes, on joue entre</span><div class="seg" id="m-qui"><button type="button" data-v="joueur">Joueurs</button><button type="button" data-v="equipe">Équipes</button></div></div>
         <div class="row"><label class="tog"><input type="checkbox" id="m-num"> Numéroter les cartes</label><label class="tog"><input type="checkbox" id="m-famdos"> Montrer la famille en haut de la carte</label></div>
@@ -514,6 +516,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <div><div class="eyebrow">Imprimer</div><h2 class="h2" id="p-titre">Imprimer</h2></div>
       <div class="card stack">
         <div><span class="f">Format des cartes</span><div class="tiles" id="p-fmt" style="grid-template-columns:repeat(2,1fr)"></div></div>
+        <div><span class="f">Coins des cartes</span><div class="seg" id="p-coins"><button type="button" data-v="rond">Arrondis</button><button type="button" data-v="angle">À angle droit</button></div></div>
         <div><span class="f">Impression</span><div class="seg full" id="p-mode"><button type="button" data-v="recto">Recto seul</button><button type="button" data-v="rv">Recto verso</button><button type="button" data-v="pli">À plier</button></div></div>
         <div><span class="f">Cartes à imprimer</span><div class="row" id="p-fams"></div></div>
         <div class="f2">
@@ -3103,10 +3106,10 @@ function carteHTML(d,c,o={}){const fa=famDe(d,c.cat);const p=coul(fa.coul);const
   const ch=d.champs.length?`<div class="cd-ch">${d.champs.map((l,k)=>(c.v&&c.v[k])?`<div class="r"><span class="l">${esc(l)}</span><span class="v">${esc(c.v[k])}</span></div>`:"").join("")}</div>`:"";
   const hd=(d.famHaut!==false||c.pts)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${c.pts?`<span class="cd-pt">${esc(c.pts)}</span>`:""}</div>`:"";
   const ft=(d.credit||d.num||c.qr)?`<div class="cd-ft"><span>${esc(d.credit||"")}</span>${d.num?`<span>${i+1}/${d.cards.length}</span>`:""}${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}</div>`:"";
-  return`<div class="cd fr g-${d.gab}${o.eco?" eco":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in">${hd}${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}${sansIl?"":`<div class="cd-il">${il}</div>`}${c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:(d.gab==="texte"?'<div class="cd-tx"></div>':"")}${ch}${ft}</div></div>`}
+  return`<div class="cd fr g-${d.gab}${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in">${hd}${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}${sansIl?"":`<div class="cd-il">${il}</div>`}${c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:(d.gab==="texte"?'<div class="cd-tx"></div>':"")}${ch}${ft}</div></div>`}
 function dosHTML(d,c,o={}){const s=d.dos;const fa=c?famDe(d,c.cat):d.cats[0];const p=coul(s.mode==="fam"&&fa?fa.coul:s.coul);
   const emb=s.img&&imgUrl(s.img)?`<img src="${imgUrl(s.img)}" alt="">`:`<span class="em">${esc(s.emoji||d.emo||"🃏")}</span>`;
-  return`<div class="cd bk m-${s.motif||"aucun"}${o.eco?" eco":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}"><div class="bk-in"><div class="bk-emb${s.titre?"":" big"}">${emb}</div>${s.titre?`<div class="bk-ti">${esc(s.titre)}</div>`:""}${s.fam&&fa?`<div class="bk-fa">${esc(fa.nom)}</div>`:""}${s.sous?`<div class="bk-so">${esc(s.sous)}</div>`:""}</div></div>`}
+  return`<div class="cd bk m-${s.motif||"aucun"}${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}"><div class="bk-in"><div class="bk-emb${s.titre?"":" big"}">${emb}</div>${s.titre?`<div class="bk-ti">${esc(s.titre)}</div>`:""}${s.fam&&fa?`<div class="bk-fa">${esc(fa.nom)}</div>`:""}${s.sous?`<div class="bk-so">${esc(s.sous)}</div>`:""}</div></div>`}
 
 /* ajuste la taille du texte pour qu'il tienne dans la carte */
 function trop(e){return e&&e.scrollHeight>e.clientHeight+1}
@@ -3164,7 +3167,7 @@ function pvDuo(el,d,c,px){el.innerHTML=`<figure>${carteHTML(d,c,{px})}<figcaptio
 function pxPv(){return innerWidth<420?Math.floor((innerWidth-90)/2):innerWidth<900?200:250}
 function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   $("#m-nom").value=d.nom;$("#m-apsa").value=d.apsa||"";$("#m-credit").value=d.credit||"";$("#m-regle").value=d.regle||"";
-  $("#m-num").checked=!!d.num;$$("#m-qui button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===quiDe(d)));$("#m-famdos").checked=d.famHaut!==false;
+  $("#m-num").checked=!!d.num;$$("#m-qui button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===quiDe(d)));$$("#m-coins button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(d.coins||"rond")));$("#m-famdos").checked=d.famHaut!==false;
   $("#m-gab").innerHTML=GABS.map(g=>`<button type="button" class="tile" data-g="${g.k}" aria-pressed="${d.gab===g.k}">${g.n}<small>${g.d}</small></button>`).join("");
   $("#m-champs").innerHTML=d.champs.map((l,i)=>`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" data-ch="${i}" value="${esc(l)}" maxlength="20"><button class="btn sm danger" type="button" data-delch="${i}" aria-label="Retirer la rubrique">✕</button></div>`).join("")||'<p class="muted small">Aucune rubrique.</p>';
   $("#m-addch").disabled=d.champs.length>=4;
@@ -3173,6 +3176,8 @@ function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   emoGrid("#m-emo",d.img?"":d.emo,e=>{d.emo=e;d.img=null;nettoyerImages();maj();rModele()});$("#m-noimg").hidden=!d.img;pvM()}
 function pvM(){const d=D();pvDuo($("#m-pv"),d,exemple(d),pxPv())}
 ["nom","apsa","credit","regle"].forEach(k=>$("#m-"+k).addEventListener("input",e=>{const d=D();d[k]=e.target.value;if(k==="nom"){$("#mTitre").textContent=d.nom||"Jeu";rSel()}maj();if(k!=="regle")pvM()}));
+$("#m-coins").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().coins=b.dataset.v;maj();rModele()};
+$("#p-coins").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().coins=b.dataset.v;sauver();rImprimer()};
 $("#m-qui").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().qui=b.dataset.v;maj();rModele()};
 $("#m-imgb").onclick=()=>$("#m-imgf").click();
 $("#m-imgf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=await lireImage(f);const id="i"+uid();idbPut(id,data);D().img=id;nettoyerImages();maj();rModele();toast("Image commune ajoutée.")}catch(x){toast("Image illisible.")}};
@@ -3303,6 +3308,7 @@ $("#d-noimg").onclick=()=>{D().dos.img=null;nettoyerImages();maj();rDos()};
 /* ===== IMPRIMER ===== */
 function grilleFmt(w,h,mar,gap){const opt=[[210,297,"portrait"],[297,210,"landscape"]].map(([PW,PH,o])=>{const c=Math.floor((PW-2*mar+gap)/(w+gap)),r=Math.floor((PH-2*mar+gap)/(h+gap));return{PW,PH,o,c,r,n:Math.max(0,c)*Math.max(0,r)}});return opt[1].n>opt[0].n?opt[1]:opt[0]}
 function rImprimer(){const d=D(),p=S.p;rSel();$("#p-titre").textContent=d.nom;
+  $$("#p-coins button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(D().coins||"rond")));
   $("#p-fmt").innerHTML=FMTS.map(f=>{const g=grilleFmt(f.w,f.h,+p.mar,+p.gap);return`<button type="button" class="tile" data-fmt="${f.k}" aria-pressed="${p.fmt===f.k}">${f.n}<small>${f.w} × ${f.h} mm · ${g.n} par page</small></button>`}).join("");
   $$("#p-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===p.mode));
   const fs=p.fams||d.cats.map(c=>c.id);$("#p-fams").innerHTML=d.cats.map(f=>`<button class="chip" type="button" data-pf="${f.id}" aria-pressed="${fs.includes(f.id)}"><span class="pt" style="--sw:${coul(f.coul).b}"></span>${esc(f.nom)}</button>`).join("");
