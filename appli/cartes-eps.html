@@ -223,6 +223,8 @@ textarea{min-height:90px;resize:vertical;line-height:1.4}
 .flip.on .in{transform:rotateY(180deg)}
 .flip .in>.cd{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip .in>.cd.fr{position:absolute;inset:0;transform:rotateY(180deg)}
+.flip .in>.cd.fr{visibility:hidden}.flip.on .in>.cd.fr{visibility:visible;transition:visibility 0s .3s}
+.flip .in>.cd.bk{visibility:visible}.flip.on .in>.cd.bk{visibility:hidden;transition:visibility 0s .3s}
 .chrono{font:800 clamp(40px,8vw,72px)/1 var(--display);font-variant-numeric:tabular-nums}
 .chrono.fin{color:var(--ru)}
 .compte{font-weight:700;color:var(--muted)}
@@ -3122,7 +3124,9 @@ function dosHTML(d,c,o={}){const s=d.dos;const fa=c?famDe(d,c.cat):d.cats[0];con
 /* ajuste la taille du texte pour qu'il tienne dans la carte */
 function trop(e){return e&&e.scrollHeight>e.clientHeight+1}
 function ajuster(root){$$(".cd.fr",root).forEach(cd=>{let f=1;cd.style.setProperty("--f",1);const inn=cd.firstElementChild;const tx=$(".g-texte .cd-tx",cd.parentNode)&&cd.classList.contains("g-texte")?$(".cd-tx",cd):null;
-  let n=0;while((trop(inn)||trop(tx))&&f>.5&&n<12){f=Math.round((f-.05)*100)/100;cd.style.setProperty("--f",f);n++}})}
+  let n=0;while((trop(inn)||trop(tx))&&f>.5&&n<12){f=Math.round((f-.05)*100)/100;cd.style.setProperty("--f",f);n++}
+  if(tx&&f>=1&&!trop(inn)&&!trop(tx)){n=0;while(f<1.7&&n<14){const g=Math.round((f+.05)*100)/100;cd.style.setProperty("--f",g);if(trop(inn)||trop(tx)||!enTexte(tx)){cd.style.setProperty("--f",f);break}f=g;n++}}})}
+function enTexte(tx){if(!tx.clientHeight)return false;const k=[...tx.children];if(!k.length)return false;const h=k.reduce((s,e)=>s+e.offsetHeight,0);return h<=tx.clientHeight*.62}
 
 /* ===== NAVIGATION ===== */
 let vue="accueil";
