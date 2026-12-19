@@ -101,6 +101,7 @@ main{padding-block:18px 80px}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts.f6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.opts.f6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.opts.f6{grid-template-columns:1fr}}
 .opt{flex:1 1 230px;border:2px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--sf);text-align:left;display:flex;flex-direction:column;gap:4px}
 .opt b{display:block;font:700 21px/1.1 "Barlow Condensed",Barlow,sans-serif}.opt span{font-size:14px;color:var(--mu)}
 .opt[aria-pressed=true]{border-color:var(--ru);box-shadow:inset 0 0 0 1px var(--ru);background:color-mix(in srgb,var(--ru) 6%,var(--sf))}
@@ -940,7 +941,7 @@ const emptyBox=(msg)=>`<div class="box"><h2>Aucun tournoi en cours</h2><p>${msg|
 /* ================= onglet Tournoi (préparation en étapes) ================= */
 const STEPS=[["Forme","forme du tournoi"],["Participants","présents, professeur, ordre"],["Matchs","points, temps, bonus"],["Règles","barème et organisation"],["En classe","appareils, QR codes"]];
 R.tournoi=()=>{let t=cur();const el=$("#v-tournoi");
- if(!t){el.innerHTML=`<div class="box"><h2>Nouveau tournoi · ${esc(cls().name)}</h2><p>Choisissez une forme de tournoi pour commencer. Vous pourrez tout régler ensuite, étape par étape.</p><div class="opts">${FMTS().map(([k,f])=>`<button class="opt" data-act="newt" data-k="${k}">${FMT_ICO[k]}<b>${f.n}</b><span>${f.d}</span></button>`).join("")}</div></div>${archBox()}`;return}
+ if(!t){el.innerHTML=`<div class="box"><h2>Nouveau tournoi · ${esc(cls().name)}</h2><p>Choisissez une forme de tournoi pour commencer. Vous pourrez tout régler ensuite, étape par étape.</p><div class="opts f6">${FMTS().map(([k,f])=>`<button class="opt" data-act="newt" data-k="${k}">${FMT_ICO[k]}<b>${f.n}</b><span>${f.d}</span></button>`).join("")}</div></div>${archBox()}`;return}
  const s=t.step||0;
  el.innerHTML=`${t.launched?launchedBox(t):""}<nav class="stn" aria-label="Étapes">${STEPS.map(([b,sm],i)=>`<button data-act="step" data-k="${i}"${i===s?' aria-current="step"':""} class="${i<s||t.launched?"done":""}"><span class="sn">${i+1}</span><span class="stt"><b>${b}</b><small>${sm}</small></span></button>`).join("")}</nav>
  <div id="stpb">${[stForme,stPart,stMatch,stRegles,stClasse][s](t)}</div>
@@ -957,7 +958,7 @@ function stForme(t){const L=t.launched,co=isCo(t);
  return `<div class="box"><h2>Activité</h2><label class="lbl">Sports de raquette et d'opposition</label>${acts(false)}<label class="lbl">Sports collectifs</label>${acts(true)}
  ${t.act==="autre"||t.act==="autreco"?`<p><label class="lbl" for="actn">Nom de l'activité</label><input class="inp" id="actn" data-in="actn" value="${esc(t.actName)}" placeholder="${t.act==="autre"?"Speedminton, pickleball, savate…":"Ultimate, kin-ball, tchoukball…"}" style="width:min(520px,100%)"></p>`:""}
  <p class="sm mut">${co?"En sport collectif, les participants sont des équipes, et le match nul est possible dans l'échelle et en poule. L'activité propose des actions bonifiées que vous pourrez modifier.":"L'activité propose des actions bonifiées et des thèmes de match avec le professeur, que vous pourrez modifier."}</p></div>
- <div class="box"><h2>Forme du tournoi</h2>${L?`<p class="note">La forme ne peut plus changer une fois le tournoi lancé.</p>`:""}<div class="opts">${FMTS().map(([k,f])=>{const off=L||(k==="ronde"&&co);return `<button class="opt" data-act="fmt" data-k="${k}" aria-pressed="${fmtK(t)===k}"${off?" disabled":""}>${FMT_ICO[k]}<b>${f.n}</b><span>${k==="ronde"&&co?"Réservée aux sports de raquette : en sport collectif, les équipes s'affrontent directement.":f.d}</span></button>`}).join("")}</div></div>`}
+ <div class="box"><h2>Forme du tournoi</h2>${L?`<p class="note">La forme ne peut plus changer une fois le tournoi lancé.</p>`:""}<div class="opts f6">${FMTS().map(([k,f])=>{const off=L||(k==="ronde"&&co);return `<button class="opt" data-act="fmt" data-k="${k}" aria-pressed="${fmtK(t)===k}"${off?" disabled":""}>${FMT_ICO[k]}<b>${f.n}</b><span>${k==="ronde"&&co?"Réservée aux sports de raquette : en sport collectif, les équipes s'affrontent directement.":f.d}</span></button>`}).join("")}</div></div>`}
 function srcOpts(t){return isCo(t)?[["equipes","Équipes formées avec la classe"],["libre","Équipes sans nom (nombre)"]]:[["classe","Élèves de la classe"],["libre","Sans nom : nombre de participants"]]}
 function stPart(t){const c=cls(),L=t.launched,ech=t.fmt==="echelle",co=isCo(t),src=t.src||"classe";let body="";
  if(src==="classe"){const chips=c.students.map(s=>{const inn=t.ids.includes(s.id),ab=inn&&t.L.abs[s.id];return `<button class="chip${inn&&!ab?"":" off"}" data-act="ptog" data-k="${s.id}" aria-pressed="${inn&&!ab}">${esc(s.name)}</button>`}).join("");
