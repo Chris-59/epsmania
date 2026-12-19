@@ -61,7 +61,7 @@ h1>svg,h2>svg,h3>svg,.note>span svg{width:24px;height:24px;vertical-align:-5px;m
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.g3>:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:760px){.g2,.g3{grid-template-columns:1fr}}
 @media (max-width:520px){.g4{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -3251,7 +3251,7 @@ function parlerSys(texte,o={}){if(!window.speechSynthesis){toast("Ce navigateur 
 function parler(texte,o={}){VX.chain++;return dire(texte,o)}
 function dire(texte,o={}){couper();if(!texte)return null;if(voixChoisie()===NEU_ID&&NEU.st!=="error"&&typeof Audio!=="undefined"){parlerNeu(texte,o);return {}}return parlerSys(texte,o)}
 function couper(){NEU.gen++;if(NEU.el){try{NEU.el.onended=null;NEU.el.pause()}catch(e){}}if(VX.audio){try{VX.audio.onended=null;VX.audio.pause()}catch(e){}VX.audio=null}if(window.speechSynthesis){speechSynthesis.cancel()}vxOn(false)}
-function stopParler(){VX.chain++;couper()}
+function stopParler(){VX.chain++;couper();clearTimeout(VX.t);if(typeof document!=="undefined"){const x=document.getElementById("stopLec");if(x)x.hidden=true;document.body.classList.remove("lit")}}
 /* bouton « Arrêter la lecture », visible tant qu'une lecture est en cours (touche Échap aussi) */
 function vxOn(v){VX.on=v;clearTimeout(VX.t);if(typeof document==="undefined")return;let bt=document.getElementById("stopLec");
  if(v){if(!bt){bt=document.createElement("button");bt.id="stopLec";bt.className="stoplec";bt.type="button";bt.innerHTML='<span class="carre"></span> Arrêter la lecture';bt.onclick=()=>{stopParler();toast("Lecture arrêtée.")};document.body.appendChild(bt)}bt.hidden=false;document.body.classList.add("lit")}
@@ -3377,7 +3377,7 @@ const TUILES=[
 ];
 function resumeClasse(c){const ids=new Set(c.eleves.map(e=>e.id));const n=[[c.eleves.reduce((a,e)=>a+(e.plans||[]).length,0),"plans enregistrés"],[S.travaux.filter(t=>t.eleves.some(i=>ids.has(i))).length,"supports donnés"],[S.resultats.filter(r=>ids.has(r.eleve)).length,"réponses reçues"],[S.journal.filter(j=>j.cls===c.id).length,"observations"]];
  const nv=S.resultats.filter(r=>ids.has(r.eleve)&&!r.vu).length;
- return `${nv?`<button class="btn pri remisbtn" onclick="go('remis')">${ic("send")} ${nv} travail${nv>1?"s":""} remis à voir</button>`:""}<div class="resume">${n.map(([v,t],i)=>i===2?`<button onclick="go('remis')" aria-label="Voir les travaux remis"><b>${v}</b><span>travaux remis</span></button>`:`<div><b>${v}</b><span>${t}</span></div>`).join("")}</div>`}
+ return `${nv?`<button class="btn pri remisbtn" onclick="go('remis')">${ic("send")} ${nv} ${nv>1?"travaux":"travail"} remis à voir</button>`:""}<div class="resume">${n.map(([v,t],i)=>i===2?`<button onclick="go('remis')" aria-label="Voir les travaux remis"><b>${v}</b><span>travaux remis</span></button>`:`<div><b>${v}</b><span>${t}</span></div>`).join("")}</div>`}
 V.accueil=()=>{const c=cls();const nbE=c?c.eleves.length:0;
  $("#main").innerHTML=`<div class="hero"><div class="card"><h1>Passerelle</h1><p class="lead">Un même contenu, plusieurs façons d'y accéder. Préparez des supports adaptés, transmettez-les aux tablettes en direct et suivez les besoins de chaque élève, du CP au CM2.</p>
   ${c?`<div class="row"><span class="pill bleu">${esc(c.nom)}</span>${c.niveaux.map(n=>`<span class="pill">${n}</span>`).join("")}<span class="pill sauge">${nbE} élève${nbE>1?"s":""}</span></div><div class="row" style="margin-top:12px"><button class="btn pri" onclick="go('eleves')">${ic("eleves")} Élèves et besoins</button><button class="btn" onclick="ouvrirDirect()">${ic("live")} Séance en direct</button></div>${resumeClasse(c)}`
