@@ -1,0 +1,32 @@
+{
+  "id": "/appli/cartes-eps.html",
+  "name": "Cartes EPS",
+  "short_name": "Cartes EPS",
+  "description": "Créer, générer, tirer et imprimer des jeux de cartes pour l'EPS : modèles, génération en lot, recto verso sur A4, pioche et match à cartes.",
+  "lang": "fr",
+  "start_url": "/appli/cartes-eps.html",
+  "scope": "/appli/cartes-eps.html",
+  "display": "standalone",
+  "background_color": "#F3F1EC",
+  "theme_color": "#1F2328",
+  "icons": [
+    {
+      "src": "icones/ce-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/ce-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/ce-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
