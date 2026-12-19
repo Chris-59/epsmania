@@ -521,7 +521,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
         <div><span class="f">Cartes à imprimer</span><div class="row" id="p-fams"></div></div>
         <div class="f2">
           <div><label class="f" for="p-cop">Exemplaires du jeu</label><select id="p-cop"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
-          <div><label class="f" for="p-gap">Espace entre les cartes</label><select id="p-gap"><option value="0">Aucun (une seule coupe)</option><option value="3">3 mm</option><option value="5">5 mm</option></select></div>
+          <div><label class="f" for="p-gap">Espace entre les cartes</label><select id="p-gap"><option value="0">Aucun (une seule coupe)</option><option value="2">2 mm</option><option value="3">3 mm (conseillé)</option><option value="5">5 mm</option></select></div>
         </div>
         <div class="f2">
           <div><label class="f" for="p-mar">Marge de la page</label><select id="p-mar"><option value="5">5 mm</option><option value="7">7 mm</option><option value="10">10 mm</option></select></div>
@@ -3054,10 +3054,11 @@ const fichier=s=>String(s||"jeu").replace(/[\\/:*?"<>|_]+/g," ").replace(/\s+/g,
 /* ===== DONNÉES ===== */
 const KEY="cartes-eps-v1";
 let S=null;
-function defaut(){return{v:1,cur:null,decks:[],p:{fmt:"std",mode:"rv",gap:"0",mar:"7",dx:"0",cop:"1",cut:true,eco:false,regle:false,fams:null},t:{nb:1,dur:0,remise:false,mode:"pioche",main:5,max:3,noms:["Joueur 1","Joueur 2"],M:null},vu:{}}}
+function defaut(){return{v:1,cur:null,decks:[],p:{fmt:"std",mode:"rv",gap:"3",gapV:2,mar:"7",dx:"0",cop:"1",cut:true,eco:false,regle:false,fams:null},t:{nb:1,dur:0,remise:false,mode:"pioche",main:5,max:3,noms:["Joueur 1","Joueur 2"],M:null},vu:{}}}
 function charger(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
   if(!S||!S.decks){S=defaut();const d=depuisModele(MODELES.find(m=>m.k==="afc"));d.nom="Mon premier jeu";S.decks.push(d);S.cur=d.id}
   S.p=Object.assign(defaut().p,S.p||{});S.t=Object.assign(defaut().t,S.t||{});
+  if(S.p&&!S.p.gapV){S.p.gap="3";S.p.gapV=2}
   if(!S.decks.find(d=>d.id===S.cur))S.cur=S.decks[0]&&S.decks[0].id}
 let saveT;function sauver(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Mémoire du navigateur pleine : allégez les images ou exportez vos jeux.")}},250)}
 const D=()=>S.decks.find(d=>d.id===S.cur);
@@ -3306,7 +3307,8 @@ $("#d-imgf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!
 $("#d-noimg").onclick=()=>{D().dos.img=null;nettoyerImages();maj();rDos()};
 
 /* ===== IMPRIMER ===== */
-function grilleFmt(w,h,mar,gap){const opt=[[210,297,"portrait"],[297,210,"landscape"]].map(([PW,PH,o])=>{const c=Math.floor((PW-2*mar+gap)/(w+gap)),r=Math.floor((PH-2*mar+gap)/(h+gap));return{PW,PH,o,c,r,n:Math.max(0,c)*Math.max(0,r)}});return opt[1].n>opt[0].n?opt[1]:opt[0]}
+function grilleFmt(w,h,mar,gap){const g0=grilleFmt0(w,h,mar,0),g=grilleFmt0(w,h,mar,gap);if(g.n>=g0.n||mar<=5)return g;const g5=grilleFmt0(w,h,5,gap);return g5.n>g.n?g5:g}
+function grilleFmt0(w,h,mar,gap){const opt=[[210,297,"portrait"],[297,210,"landscape"]].map(([PW,PH,o])=>{const c=Math.floor((PW-2*mar+gap)/(w+gap)),r=Math.floor((PH-2*mar+gap)/(h+gap));return{PW,PH,o,c,r,n:Math.max(0,c)*Math.max(0,r)}});return opt[1].n>opt[0].n?opt[1]:opt[0]}
 function rImprimer(){const d=D(),p=S.p;rSel();$("#p-titre").textContent=d.nom;
   $$("#p-coins button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(D().coins||"rond")));
   $("#p-fmt").innerHTML=FMTS.map(f=>{const g=grilleFmt(f.w,f.h,+p.mar,+p.gap);return`<button type="button" class="tile" data-fmt="${f.k}" aria-pressed="${p.fmt===f.k}">${f.n}<small>${f.w} × ${f.h} mm · ${g.n} par page</small></button>`}).join("");
