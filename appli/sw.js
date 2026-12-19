@@ -6,7 +6,7 @@
    La saisie en direct (Firebase) n'est jamais interceptée : elle a besoin d'Internet. */
 const CACHE = "epsm-appli-v1";
 const DELAI = 3500;
-const EXTERNES = ["fonts.googleapis.com", "fonts.gstatic.com", "www.gstatic.com"];
+const EXTERNES = ["fonts.googleapis.com", "fonts.gstatic.com", "www.gstatic.com", "static.arasaac.org"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
