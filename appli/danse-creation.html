@@ -611,7 +611,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 19 décembre 2026, 8 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 8 h 40 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -1646,12 +1646,19 @@ $("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Sauvegarde et réglages</h3>
  <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="p" aria-pressed="${S.niv==="p"}">Primaire</button><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button><button type="button" data-niv="r" aria-pressed="${S.niv==="r"}">Lycée pro</button></div>
  <div class="sep"></div><span class="f">Mode élève</span><p class="small muted">Pour la tablette de la classe ou le téléphone des élèves : seulement les ateliers utiles, et un code pour en sortir si vous le souhaitez.</p>
  <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="eltabs">⚙️ Onglets des élèves</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div>
+ <div class="sep"></div><span class="f">Code enseignant</span><p class="small muted">Un code à vous, de 4 à 8 chiffres : il fait sortir du mode élève à la place du code du jour. Le lien pour les élèves le transmet aux tablettes, sous une forme codée.</p>
+ <div class="row" style="margin-top:8px"><input type="password" id="s-pc" class="codein" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="${S.profH?"••••  (enregistré)":"····"}" style="flex:1 1 160px"><button class="btn sm" type="button" id="s-pc-ok" style="flex:1 1 160px;justify-content:center">${S.profH?"Changer le code":"Enregistrer le code"}</button>${S.profH?'<button class="btn sm ghost" type="button" id="s-pc-del" style="flex:1 1 160px;justify-content:center">Retirer le code</button>':""}</div>
+ <div class="sep"></div><span class="f">Lien de secours</span><p class="small muted">Si tous les codes sont oubliés, ouvrez ce lien sur l’appareil bloqué : il quitte le mode élève sans rien effacer. Gardez-le pour vous.</p>
+ <div class="row" style="margin-top:8px"><code class="sos" style="flex:1 1 260px;word-break:break-all;font-size:.85rem">${esc(sosLink())}</code><button class="btn sm" type="button" id="s-sos" style="flex:0 0 auto">🔗 Copier</button></div>
  <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos classes, vos fiches, vos ajouts et vos projets, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
  <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="s-exp">⬇️ Télécharger une sauvegarde</button><label class="btn sm" for="s-imp" style="cursor:pointer">⬆️ Ouvrir une sauvegarde</label><input type="file" id="s-imp" accept=".json,application/json" hidden></div>
  <div class="sep"></div><span class="f">Effacer</span><div class="row"><button class="btn sm" type="button" id="s-rst">Tout effacer</button></div>
  <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn main" type="button" data-close>Fermer</button></div>`);
  $("#s-exp").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Danse de création sauvegarde "+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
  $("#s-imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object"||!(Array.isArray(o.projets)||Array.isArray(o.classes)))throw 0;S=Object.assign(DEF(),o);save();closeDlg();init();toast("Sauvegarde ouverte");}catch(x){toast("Ce fichier n’est pas une sauvegarde de Danse de création");}};r.readAsText(f);};
+ $("#s-pc-ok").onclick=()=>{const v=($("#s-pc").value||"").replace(/\D/g,"");if(v.length<4||v.length>8){toast("Le code enseignant doit avoir de 4 à 8 chiffres");return;}S.profH=pHash(v);save();closeDlg();toast("Code enseignant enregistré. Recopiez le lien pour les élèves.");};
+ if($("#s-pc-del"))$("#s-pc-del").onclick=()=>{S.profH="";save();closeDlg();toast("Code enseignant retiré");};
+ $("#s-sos").onclick=()=>{const u=sosLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Lien de secours copié"),()=>toast(u));};
  $("#s-rst").onclick=()=>ask("Tout effacer ?","Vos classes, vos fiches, vos ajouts, vos projets et l’historique seront supprimés de ce navigateur.","Tout effacer",()=>{S=DEF();save();init();toast("Tout est effacé");});
 };
 $("#b-theme").onclick=()=>{const r=document.documentElement;const t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("epsmania-theme",t);}catch(e){}$("#b-theme").textContent=t==="dark"?"☀️":"🌙";};
@@ -2116,7 +2123,10 @@ function csvSuivi(c){const L=[["Classe","Groupe","Danseurs","Séance","Date","É
 
 /* ========== MODE ÉLÈVE ========== */
 function applyEl(){document.body.classList.toggle("eleve",!!S.mEl);document.body.classList.toggle("prim",!!S.mEl&&S.niv==="p");$$("[data-go]").forEach(b=>b.classList.toggle("elno",!elOk(b.dataset.go)));if(S.mEl)UI.mode="fiche";const b=$("#b-el");if(b){const t=S.mEl?"Quitter le mode élève":"Passer en mode élève";b.setAttribute("aria-label",t);b.title=t;b.setAttribute("aria-pressed",!!S.mEl);}}
-function elLink(){return location.origin+location.pathname+"?eleve=1&n="+S.niv+"&o="+elTabs().join(".");}
+function elLink(){return location.origin+location.pathname+"?eleve=1&n="+S.niv+"&o="+elTabs().join(".")+(S.profH?"&k="+S.profH:"");}
+/* code enseignant : on ne garde qu’une empreinte du code ; lien de secours : sort du mode élève sans rien effacer */
+function pHash(c){let h=2166136261,g=5381;const t="dcrea|"+c;for(let i=0;i<t.length;i++){const x=t.charCodeAt(i);h=Math.imul(h^x,16777619)>>>0;g=(Math.imul(g,33)^x)>>>0;}return h.toString(16).padStart(8,"0")+g.toString(16).padStart(8,"0");}
+function sosLink(){return location.origin+location.pathname+"?sortie-eleve=1";}
 function elPick(){const t=elTabs();return `<span class="f" style="margin-top:12px">Onglets des élèves${S.niv==="p"?" du primaire":""} <small class="muted" id="elp-n">· ${t.length} sur ${ELV.length}</small></span><p class="small muted" style="margin:2px 0 0">Touche un onglet pour le donner aux élèves ou le leur retirer. L’accueil reste toujours ; la classe, la fiche du public et le suivi restent à l’enseignant.${S.niv==="p"?" Au primaire, le mode élève est encore plus simple : des pictogrammes, très peu de texte.":""}</p>
  <div class="tgrid stp" id="elp">${ELV.map(x=>`<button type="button" class="tg st" data-elp="${x[0]}" aria-pressed="${t.indexOf(x[0])>=0}"><span class="n">${x[1]}</span><span><b>${esc(x[2])}</b></span><span class="ck">✓</span></button>`).join("")}</div>
  <div class="row" style="margin-top:8px"><button class="btn sm ghost" type="button" id="elp-def">Revenir à l’essentiel</button><button class="btn sm ghost" type="button" id="elp-all">Tout donner</button></div>`;}
@@ -2134,9 +2144,9 @@ function elOn(){dlg(`<h3 id="dlg-t">Passer en mode élève</h3>
  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="el-ok">🎓 Passer en mode élève</button></div>`);
  $("#el-ok").onclick=()=>{const v=($("#el-code").value||"").replace(/\D/g,"");if(v&&v.length!==4){toast("Le code doit avoir 4 chiffres");return;}S.mEl=true;S.elCode=v;save();closeDlg();applyEl();go("accueil");toast(v?"Mode élève : code "+v+" pour en sortir":"Mode élève activé");};}
 function elOff(){const fin=()=>{S.mEl=false;S.elCode="";save();closeDlg();applyEl();go((location.hash||"#accueil").slice(1),true);toast("Mode élève terminé");};
- if(!S.elCode){ask("Quitter le mode élève ?","Tous les onglets de l’enseignant réapparaîtront.","Quitter",fin);return;}
- dlg(`<h3 id="dlg-t">Quitter le mode élève</h3><p>Tape le code choisi par ton professeur.</p><input type="password" id="el-c2" class="codein" inputmode="numeric" maxlength="4" autocomplete="off" style="margin-top:10px"><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="el-ok2">Quitter</button></div>`);
- const t=()=>{if(($("#el-c2").value||"")===S.elCode)fin();else{$("#el-c2").value="";toast("Ce n’est pas le bon code");}};
+ if(!S.elCode&&!S.profH){ask("Quitter le mode élève ?","Tous les onglets de l’enseignant réapparaîtront.","Quitter",fin);return;}
+ dlg(`<h3 id="dlg-t">Quitter le mode élève</h3><p>Tape le code choisi par ton professeur.</p><input type="password" id="el-c2" class="codein" inputmode="numeric" maxlength="8" autocomplete="off" style="margin-top:10px"><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="el-ok2">Quitter</button></div>`);
+ const t=()=>{const v=($("#el-c2").value||"").replace(/\D/g,"");if(v&&((S.elCode&&v===S.elCode)||(S.profH&&pHash(v)===S.profH)))fin();else{$("#el-c2").value="";toast("Ce n’est pas le bon code");}};
  $("#el-ok2").onclick=t;$("#el-c2").onkeydown=e=>{if(e.key==="Enter")t();};}
 $("#b-el").onclick=()=>S.mEl?elOff():elOn();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
@@ -2386,7 +2396,8 @@ function fillGrids(){
  document.addEventListener("click",()=>setTimeout(fillSoon,0));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fillSoon);})();
 function init(){
  norm();renderClassSel();if(C())S.niv=C().niv;
- if(/[?&]eleve=1\b/.test(location.search)){const mn=location.search.match(/[?&]n=([pclr])\b/);if(mn){S.niv=mn[1];S.nivOk=true;if(C())C().niv=mn[1];}const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S[elKey()]=t;}if(!S.mEl){S.mEl=true;S.elCode="";}save();}
+ if(/[?&]eleve=1\b/.test(location.search)){const mn=location.search.match(/[?&]n=([pclr])\b/);if(mn){S.niv=mn[1];S.nivOk=true;if(C())C().niv=mn[1];}const mo=location.search.match(/[?&]o=([a-z.]+)/);if(mo){const k=ELV.map(x=>x[0]),t=mo[1].split(".").filter(x=>k.indexOf(x)>=0);if(t.length)S[elKey()]=t;}const mk=location.search.match(/[?&]k=([0-9a-f]{16})\b/);if(mk)S.profH=mk[1];if(!S.mEl){S.mEl=true;S.elCode="";}save();}
+ if(/[?&]sortie-eleve=1\b/.test(location.search)){const was=S.mEl;S.mEl=false;S.elCode="";save();try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}setTimeout(()=>toast(was?"Mode élève terminé (lien de secours)":"Le mode élève n’était pas actif"),300);}
  applyEl();
  $("#b-theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";
  $$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===S.niv));
