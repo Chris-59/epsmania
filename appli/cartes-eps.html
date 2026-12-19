@@ -395,21 +395,31 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 @media (max-width:560px){.dosgrid{gap:8px}.dosch{padding:8px 8px 7px;font-size:.88rem;gap:7px}.dosalt{grid-template-columns:1fr}}
 
 /* Vitrine */
-.g-vitrine .cd-in{gap:.3em;padding:.4em .45em .35em;align-items:stretch}
-.v-haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.35em;flex:none;min-height:1.6em}.v-haut>:first-child{justify-self:start}.v-haut>:nth-child(2){justify-self:center}.v-haut>:last-child{justify-self:end}
-.v-logo{height:2.1em;width:auto;display:block}
-.v-nom{font:800 .82em/1 "Barlow Condensed",sans-serif;color:var(--ci);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
-.v-badge{display:inline-flex;align-items:center;gap:.3em;background:var(--ci);color:#fff;font:700 .6em/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:.35em .7em .35em .9em;clip-path:polygon(.55em 0,100% 0,100% 100%,0 100%);border-radius:0 .35em .35em 0;white-space:nowrap;flex:none}
-.v-bi{font-size:1.35em;line-height:1}
-.g-vitrine .cd-il.v-il{flex:1 1 0;border-radius:1.1em;border:.12em solid var(--ci);background:var(--cb)}
-.v-titre{flex:none;margin:-.75em -.2em 0;position:relative;text-align:center}
-.v-titre>span{display:inline-block;max-width:100%;background:var(--ci);color:#fff;font:800 1.08em/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:.22em .7em;border-radius:.3em;transform:rotate(-1.5deg);box-shadow:0 .08em 0 rgba(0,0,0,.12);overflow-wrap:anywhere}
-.v-bas{flex:none;display:flex;flex-direction:column;gap:.25em}
-.v-picto{text-align:center;font-size:1.9em;line-height:1}
-.cd.eco .v-badge,.cd.eco .v-titre>span{background:#fff;color:var(--ci);border:.08em solid var(--ci)}
-.v-num{display:inline-block;background:var(--ci);color:#fff;font:800 .72em/1 "Barlow Condensed",sans-serif;font-style:italic;letter-spacing:.04em;padding:.3em .8em .3em .55em;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 100%,0 100%);border-radius:.35em 0 0 .35em}
-.cd.eco .v-num{background:#fff;color:var(--ci);border:.08em solid var(--ci)}
+.cd.g-vitrine{background:linear-gradient(150deg,var(--ci) 0%,var(--cb) 38%,#fff 52%,var(--cb) 70%,var(--ci) 100%)}
+.g-vitrine .cd-in{inset:3.2%;gap:0;padding:.35em .35em .3em;align-items:stretch;background:linear-gradient(180deg,#fff 0%,#fff 60%,color-mix(in srgb,var(--cb) 45%,#fff) 100%);border:.07em solid color-mix(in srgb,var(--ci) 35%,#fff)}
+.v-haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:.25em;flex:none;min-height:2.2em;margin-bottom:.3em}.v-haut>:first-child{justify-self:start}.v-haut>:nth-child(2){justify-self:center;align-self:center}.v-haut>:last-child{justify-self:end}
+.v-logo{height:3.3em;width:auto;display:block}
+.v-nom{font:800 .95em/1 "Barlow Condensed",sans-serif;color:var(--ci);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;align-self:center}
+.v-num{display:inline-block;background:var(--ci);color:#fff;font:900 1.15em/1 "Barlow Condensed",sans-serif;font-style:italic;letter-spacing:.02em;padding:.22em .55em .22em .4em;border-radius:.3em .3em .55em .3em;box-shadow:0 .08em 0 rgba(0,0,0,.12)}
+.v-badge{display:flex;flex-direction:column;align-items:flex-end;gap:.18em;flex:none;max-width:100%}
+.v-bi{display:flex;align-items:center;justify-content:center;width:2.6em;height:1.75em;font-size:1em;line-height:1;background:var(--ci);border-radius:.3em .3em .3em .55em;box-shadow:0 .08em 0 rgba(0,0,0,.12)}
+.v-bi:empty{display:none}
+.v-bt{display:block;background:var(--ci);color:#fff;font:800 .58em/1 "Barlow Condensed",sans-serif;font-style:italic;letter-spacing:.05em;text-transform:uppercase;padding:.35em .6em .35em .8em;clip-path:polygon(.5em 0,100% 0,100% 100%,0 100%);white-space:nowrap;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.g-vitrine .cd-il.v-il{flex:1 1 0;margin:0 -.1em;border-radius:46% 46% .7em .7em/16% 16% .7em .7em;border:.12em solid color-mix(in srgb,var(--ci) 55%,#fff);background:var(--cb)}
+.g-vitrine .cd-il.v-il .em{font-size:min(55cqh,60cqw)}
+.v-titre{flex:none;margin:-.85em -.3em 0;position:relative;text-align:center;z-index:1}
+.v-titre>span{display:block;background:var(--ci);color:#fff;font:900 1.55em/1.02 "Barlow Condensed",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.01em;padding:.2em .5em .22em;clip-path:polygon(2% 12%,9% 2%,30% 7%,55% 0,80% 6%,97% 1%,100% 30%,98% 70%,100% 96%,75% 100%,50% 93%,24% 100%,4% 95%,0 62%,3% 40%);overflow-wrap:anywhere}
+.v-titre.l2>span{font-size:1.25em}.v-titre.l3>span{font-size:1.02em}
+.v-titre::after{content:"";display:block;height:.22em;margin:.2em .3em 0 45%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ci) 50%,#fff));border-radius:0 .2em .2em 0;clip-path:polygon(0 60%,100% 0,100% 100%,0 100%)}
+.v-bas{flex:none;display:flex;flex-direction:column;gap:.25em;padding-top:.2em}
+.v-bas.pic{flex:0 0 22%;justify-content:center}
+.v-picto{text-align:center;font-size:3.4em;line-height:1}
+.cd.eco.g-vitrine{background:#fff;border:.08em solid var(--ci)}
+.cd.eco .v-bt,.cd.eco .v-titre>span,.cd.eco .v-num,.cd.eco .v-bi{background:#fff;color:var(--ci);border:.08em solid var(--ci)}
+.cd.eco .v-titre>span{clip-path:none;border-radius:.3em}
 .z-num{flex:none;font:800 .72em/1 "Barlow Condensed",sans-serif;font-style:italic;color:#fff;background:var(--ci);border-radius:.3em;padding:.22em .45em}
+
+.zpb{display:flex;gap:8px;align-items:center}.zpb input{width:6em;font-size:1.2em;text-align:center}
 
 </style>
 </head>
@@ -3210,9 +3220,12 @@ function carteHTML(d,c,o={}){const fa=famDe(d,c.cat);const p=coul(fa.coul);const
   const hd=(d.famHaut!==false||c.pts)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${c.pts?`<span class="cd-pt">${esc(c.pts)}</span>`:""}</div>`:"";
   const ft=(d.credit||d.num||c.qr)?`<div class="cd-ft"><span>${esc(d.credit||"")}</span>${d.num?`<span>${i+1}/${d.cards.length}</span>`:""}${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}</div>`:"";
   if(d.gab==="vitrine"&&!faceDe(d)){const V=vitDe(d);const haut=V.haut==="logo"?'<img class="v-logo" src="/appli/cartes/logo-eps-mania.png" alt="EPS Mania">':V.haut==="nom"?`<span class="v-nom">${esc(d.nom)}</span>`:"<span></span>";
-    const bt=V.badge==="fam"?fa.nom:V.badge==="apsa"?(d.apsa||""):"";const badge=bt?`<span class="v-badge"><span class="v-bi">${esc(d.emo||"")}</span><span>${esc(bt)}</span></span>`:"";
-    const bas=V.bas==="texte"?((c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:"")+ch.replace('<div class="cd-ch"></div>',"")):V.bas==="picto"?`<div class="v-picto">${esc(d.emo||"")}</div>`:"";
-    return`<div class="cd fr g-vitrine${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in">${(haut!=="<span></span>"||badge||V.num==="num")?`<div class="v-haut">${V.num==="num"?`<span class="v-num">${num3(d,c)}</span>`:"<span></span>"}${haut}${badge||"<span></span>"}</div>`:""}${sansIl?"":`<div class="cd-il v-il">${il}</div>`}${c.titre?`<div class="v-titre"><span>${esc(c.titre)}</span></div>`:""}${bas?`<div class="v-bas">${bas}</div>`:""}${(d.credit||d.num||c.qr)?ft:""}</div></div>`}
+    const bt=V.badge==="fam"?fa.nom:V.badge==="apsa"?(d.apsa||""):"";const badge=bt?`<span class="v-badge"><span class="v-bi">${esc(d.emo||"")}</span><span class="v-bt">${esc(bt)}</span></span>`:"";
+    const pb=(c.z&&c.z.pb)||"";const txt=(c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:"")+ch.replace('<div class="cd-ch"></div>',"");const aTxt=!!(c.texte||(c.v||[]).some(x=>x));
+    const pc=pb?`<div class="v-picto">${esc(pb)}</div>`:"";
+    const bas=V.bas==="texte"?txt:V.bas==="pictoc"?pc:V.bas==="auto"?(aTxt?txt:pc):V.bas==="picto"?`<div class="v-picto">${esc(d.emo||"")}</div>`:"";
+    const lt=(c.titre||"").length;const tc=lt>22?" l3":lt>15?" l2":"";
+    return`<div class="cd fr g-vitrine${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in">${(haut!=="<span></span>"||badge||V.num==="num")?`<div class="v-haut">${V.num==="num"?`<span class="v-num">${num3(d,c)}</span>`:"<span></span>"}${haut}${badge||"<span></span>"}</div>`:""}${sansIl?"":`<div class="cd-il v-il">${il}</div>`}${c.titre?`<div class="v-titre${tc}"><span>${esc(c.titre)}</span></div>`:""}${bas?`<div class="v-bas${bas===pc||V.bas==="picto"?" pic":""}">${bas}</div>`:""}${(d.credit||d.num||c.qr)?ft:""}</div></div>`}
   const FA=faceDe(d);if(FA){const [x,y,w,h]=FA.box;const Z=zonesDe(d);const coin=d.gab==="zones"?zoneVal(d,c,"coin",Z):c.pts;const am=d.gab==="zones"?zoneVal(d,c,"amb",Z):"";const va=d.gab==="zones"?zoneVal(d,c,"val",Z):"";
     const haut=(d.famHaut!==false||coin)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${coin?`<span class="cd-pt">${esc(coin)}</span>`:""}</div>`:"";
     return`<div class="cd fr face${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><img class="fond" src="${FA.url}" alt=""><div class="cd-in face-in${FA.clair?" clair":""}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${haut}${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}${c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:""}${ch.replace('<div class="cd-ch"></div>',"")}${am?`<div class="z-amb">${esc(am)}</div>`:""}${va?`<div class="face-val"><span class="z-val">${esc(va)}</span></div>`:""}</div></div>`}
@@ -3285,8 +3298,8 @@ $("#f-imp").onchange=e=>{if(e.target.files[0])importer(e.target.files[0]);e.targ
 
 /* ===== RÉGLAGES DU JEU ===== */
 const GABS=[{k:"illus",n:"Illustrée",d:"grande image, texte dessous"},{k:"texte",n:"Texte seul",d:"grand texte centré"},{k:"fiche",n:"Fiche",d:"rubriques en lignes"},{k:"zones",n:"À zones",d:"titre, coût, type, règle, valeur"},{k:"vitrine",n:"Vitrine",d:"logo, badge, grande image, bandeau titre"}];
-const VIT={num:[["num","Numéro automatique (001, 002…)"],["aucun","Rien"]],haut:[["logo","Logo EPS Mania"],["nom","Nom du jeu"],["aucun","Rien"]],badge:[["fam","Famille de la carte"],["apsa","Activité du jeu"],["aucun","Rien"]],bas:[["texte","Texte et rubriques de la carte"],["picto","Pictogramme du jeu"],["aucun","Rien"]]};
-const vitDe=d=>Object.assign({num:"num",haut:"logo",badge:"fam",bas:"texte"},d.vit||{});
+const VIT={num:[["num","Numéro automatique (001, 002…)"],["aucun","Rien"]],haut:[["logo","Logo EPS Mania"],["nom","Nom du jeu"],["aucun","Rien"]],badge:[["fam","Famille de la carte"],["apsa","Activité du jeu"],["aucun","Rien"]],bas:[["auto","Texte, sinon pictogramme de la carte"],["texte","Texte et rubriques de la carte"],["pictoc","Pictogramme de la carte"],["picto","Pictogramme du jeu"],["aucun","Rien"]]};
+const vitDe=d=>Object.assign({num:"num",haut:"logo",badge:"fam",bas:"auto"},d.vit||{});
 const ZDEF=[{k:"num",n:"Numéro en haut à gauche",lab:"N°",on0:false,srcs:[["num","Numéro automatique (001, 002…)"],["libre","Texte saisi sur chaque carte"]]},{k:"coin",n:"Coin du titre",lab:"Coût",srcs:[["libre","Texte saisi sur chaque carte"],["pts","Valeur ou points"],["num","Numéro de la carte"]]},
  {k:"type",n:"Ligne de type",lab:"Type",srcs:[["famlibre","Famille, puis texte saisi"],["fam","Nom de la famille"],["libre","Texte saisi sur chaque carte"]]},
  {k:"amb",n:"Phrase d’ambiance",lab:"Ambiance",srcs:[["libre","Texte saisi sur chaque carte"]]},
@@ -3348,7 +3361,7 @@ function rCartes(){const d=D();rSel();if(!d.cards.find(c=>c.id===edId))edId=d.ca
   if(c){$("#c-fam").innerHTML=d.cats.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===c.cat}">${esc(f.nom)}</button>`).join("");
     $("#c-ti").value=c.titre||"";$("#c-tx").value=c.texte||"";$("#c-pts").value=c.pts||"";$("#c-n").value=c.n||1;$("#c-qr").value=c.qr||"";
     $("#c-chs").innerHTML=d.champs.map((l,k)=>`<div class="fld"><label class="f" for="c-v${k}" style="margin:0">${esc(l)}</label><input type="text" id="c-v${k}" data-v="${k}" maxlength="140" value="${esc(c.v&&c.v[k]||"")}"></div>`).join("");
-    const zs=$("#c-zs");zs.hidden=d.gab!=="zones";if(d.gab==="zones"){const Z=zonesDe(d);const L=ZDEF.filter(z=>Z[z.k].on&&saisie(Z[z.k].src));zs.innerHTML=L.length?`<span class="f">Zones de la carte</span>`+L.map(z=>`<div class="fld"><label class="f" for="c-z${z.k}" style="margin:0">${esc(Z[z.k].lab)}${Z[z.k].src==="famlibre"?` <span class="muted small">(après la famille)</span>`:""}</label><input type="text" id="c-z${z.k}" data-z="${z.k}" maxlength="${z.k==="amb"?140:z.k==="type"?40:14}" value="${esc((c.z||{})[z.k]||"")}"></div>`).join(""):"";zs.hidden=!L.length}
+    const zs=$("#c-zs");zs.hidden=d.gab!=="zones";if(d.gab==="vitrine"&&!faceDe(d)&&["auto","pictoc"].includes(vitDe(d).bas)){const pb=(c.z||{}).pb||"";zs.innerHTML=`<span class="f">Pictogramme du bas de la carte</span><div class="zpb"><input type="text" id="c-zpb" data-z="pb" maxlength="8" value="${esc(pb)}" aria-label="Pictogramme du bas" placeholder="Ex. 🏃"><button class="btn sm" type="button" id="c-zpbb">Choisir</button></div><p class="muted small" style="margin:4px 0 0">${vitDe(d).bas==="auto"?"Il s’affiche quand la carte n’a pas de texte.":"Il s’affiche sous le bandeau du titre."}</p><div class="emos" id="c-zpbs" hidden style="margin-top:8px"></div>`;zs.hidden=false}else if(d.gab==="zones"){const Z=zonesDe(d);const L=ZDEF.filter(z=>Z[z.k].on&&saisie(Z[z.k].src));zs.innerHTML=L.length?`<span class="f">Zones de la carte</span>`+L.map(z=>`<div class="fld"><label class="f" for="c-z${z.k}" style="margin:0">${esc(Z[z.k].lab)}${Z[z.k].src==="famlibre"?` <span class="muted small">(après la famille)</span>`:""}</label><input type="text" id="c-z${z.k}" data-z="${z.k}" maxlength="${z.k==="amb"?140:z.k==="type"?40:14}" value="${esc((c.z||{})[z.k]||"")}"></div>`).join(""):"";zs.hidden=!L.length}
     $("#c-emos").hidden=true;pvC()}
   $("#c-filt").innerHTML=`<button class="chip" type="button" data-cf="" aria-pressed="${!filtre}">Toutes</button>`+d.cats.map(f=>`<button class="chip" type="button" data-cf="${f.id}" aria-pressed="${filtre===f.id}"><span class="pt" style="--sw:${coul(f.coul).b}"></span>${esc(f.nom)}</button>`).join("");
   grille()}
@@ -3367,6 +3380,7 @@ $("#c-next").onclick=()=>{const d=D(),i=d.cards.indexOf(cur());if(i<d.cards.leng
 $("#c-fam").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;cur().cat=b.dataset.f;$$("#c-fam button").forEach(x=>x.setAttribute("aria-pressed",x===b));maj();pvC()};
 [["ti","titre"],["tx","texte"],["pts","pts"],["qr","qr"]].forEach(([i,k])=>$("#c-"+i).addEventListener("input",e=>{cur()[k]=e.target.value.trim()?e.target.value:"";maj();pvC()}));
 $("#c-n").addEventListener("input",e=>{cur().n=Math.max(1,Math.min(20,parseInt(e.target.value)||1));maj();pvC()});
+$("#c-zs").addEventListener("click",e=>{if(e.target.id!=="c-zpbb")return;const g=$("#c-zpbs");g.hidden=!g.hidden;if(!g.hidden)emoGrid("#c-zpbs",(cur().z||{}).pb,x=>{const c=cur();c.z=c.z||{};c.z.pb=x;$("#c-zpb").value=x;maj();pvC()})});
 $("#c-zs").addEventListener("input",e=>{const k=e.target.dataset.z;if(!k)return;const c=cur();c.z=c.z||{};c.z[k]=e.target.value;maj();pvC()});
 $("#c-chs").addEventListener("input",e=>{const k=e.target.dataset.v;if(k==null)return;const c=cur();c.v=c.v||[];c.v[+k]=e.target.value;maj();pvC()});
 $("#c-emob").onclick=()=>{const g=$("#c-emos");g.hidden=!g.hidden;if(!g.hidden)emoGrid("#c-emos",cur().emo,e=>{const c=cur();c.emo=e;if(c.img){const o=c.img;c.img=null;setTimeout(nettoyerImages,0)}maj();pvC()})};
