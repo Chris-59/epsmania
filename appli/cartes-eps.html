@@ -396,6 +396,7 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 
 /* Vitrine */
 .cd.g-vitrine{background:linear-gradient(150deg,var(--ci) 0%,var(--cb) 38%,#fff 52%,var(--cb) 70%,var(--ci) 100%)}
+.cd.g-image{background:#fff}.g-im{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .g-vitrine .cd-in{inset:3.2%;gap:0;padding:.35em .35em .3em;align-items:stretch;background:linear-gradient(180deg,#fff 0%,#fff 60%,color-mix(in srgb,var(--cb) 45%,#fff) 100%);border:.07em solid color-mix(in srgb,var(--ci) 35%,#fff)}
 .v-haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:.25em;flex:none;min-height:2.2em;margin-bottom:.3em}.v-haut>:first-child{justify-self:start}.v-haut>:nth-child(2){justify-self:center;align-self:center}.v-haut>:last-child{justify-self:end}
 .v-logo{height:3.7em;width:auto;display:block}
@@ -537,6 +538,11 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
         <h3 class="h3" style="margin:0">Règle du jeu</h3>
         <textarea id="m-regle" rows="5" placeholder="Comment se joue la partie : qui tire, quand, combien de cartes, ce que font les arbitres…"></textarea>
         <p class="muted small">Elle s’affiche au moment du tirage et peut s’imprimer en première page.</p>
+      </div>
+      <div class="card stack" id="m-orig" hidden>
+        <h3 class="h3" style="margin:0">Jeu d’origine</h3>
+        <p class="muted small">Ce jeu vient d’un modèle. Vous pouvez le remettre tel qu’il était au départ, avec ses cartes, ses réglages et son dos.</p>
+        <div class="imgrow"><button class="btn sm" type="button" id="m-origb">Revenir au jeu d’origine</button></div>
       </div>
     </div>
     <div class="sticky"><div class="pvduo" id="m-pv"></div></div>
@@ -3129,6 +3135,10 @@ const MODELES=[
   ["A","Combo : si j’enchaîne 2 fois le même coup, sa valeur double."],["F","Bonus de 3 points à utiliser avant les 30 dernières secondes."],["C","1 point si mon adversaire parle ou conteste."],
   ["A","Mes points marqués dans les 30 premières secondes valent double."],["F","Serrés : à utiliser une fois, avant la dernière minute."],["C","Mon adversaire se met sur le dos au lieu de se mettre à 4 pattes."]]},
 
+ {k:"activites",grp:"Mes jeux EPS Mania",n:"Activités EPS",d:"28 cartes toutes prêtes, numérotées de 001 à 028 : athlétisme, sports collectifs et lutte.",emo:"🏅",
+  jeu:{nom:"Activités EPS",apsa:"",gab:"image",champs:[],cats:[["Athlétisme","ciel"],["Sports collectifs","bleuet"],["Sports de combat","lavande"]],dos:{titre:"Activités EPS",emoji:"🏅",coul:"ciel",motif:"vagues",plein:"solidaire"},
+   regle:"Chaque carte présente une activité. Tirez une carte pour choisir l’activité du jour, ou distribuez-les pour un jeu de familles."},
+  cartes:[["Athlétisme","Demi-fond","",{img:"/appli/cartes/activites/001.jpg"}],["Athlétisme","Course de durée","",{img:"/appli/cartes/activites/002.jpg"}],["Athlétisme","Relais-vitesse","",{img:"/appli/cartes/activites/003.jpg"}],["Athlétisme","Course de haies","",{img:"/appli/cartes/activites/004.jpg"}],["Athlétisme","Saut en hauteur","",{img:"/appli/cartes/activites/005.jpg"}],["Athlétisme","Saut en longueur","",{img:"/appli/cartes/activites/006.jpg"}],["Athlétisme","Triple saut","",{img:"/appli/cartes/activites/007.jpg"}],["Athlétisme","Lancer de poids","",{img:"/appli/cartes/activites/008.jpg"}],["Athlétisme","Lancer de javelot","",{img:"/appli/cartes/activites/009.jpg"}],["Athlétisme","Lancer de disque","",{img:"/appli/cartes/activites/010.jpg"}],["Sports collectifs","Football","",{img:"/appli/cartes/activites/011.jpg"}],["Sports collectifs","Basketball","",{img:"/appli/cartes/activites/012.jpg"}],["Sports collectifs","Handball","",{img:"/appli/cartes/activites/013.jpg"}],["Sports collectifs","Volleyball","",{img:"/appli/cartes/activites/014.jpg"}],["Sports collectifs","Rugby","",{img:"/appli/cartes/activites/015.jpg"}],["Sports collectifs","Ultimate","",{img:"/appli/cartes/activites/016.jpg"}],["Sports collectifs","Hockey","",{img:"/appli/cartes/activites/017.jpg"}],["Sports collectifs","Baseball","",{img:"/appli/cartes/activites/018.jpg"}],["Sports collectifs","Softball","",{img:"/appli/cartes/activites/019.jpg"}],["Sports collectifs","Basketball 3x3","",{img:"/appli/cartes/activites/020.jpg"}],["Sports collectifs","Futsal","",{img:"/appli/cartes/activites/021.jpg"}],["Sports collectifs","Football américain","",{img:"/appli/cartes/activites/022.jpg"}],["Sports collectifs","Kin-ball","",{img:"/appli/cartes/activites/023.jpg"}],["Sports collectifs","Tchoukball","",{img:"/appli/cartes/activites/024.jpg"}],["Sports collectifs","Balle au capitaine","",{img:"/appli/cartes/activites/025.jpg"}],["Sports collectifs","Dodgeball","",{img:"/appli/cartes/activites/026.jpg"}],["Sports collectifs","Poull-ball","",{img:"/appli/cartes/activites/027.jpg"}],["Sports de combat","Lutte","",{img:"/appli/cartes/activites/028.jpg"}]]},
  {k:"demifond",grp:"Mes jeux EPS Mania",n:"Demi-fond",d:"30 cartes en 3 familles pour animer les courses : renseignements, raccourcis, coups de sifflet, rôles.",emo:"🏃",
   jeu:{nom:"Demi-fond",apsa:"Demi-fond",gab:"texte",champs:[],cats:[["Avantage","sauge"],["Fun","ciel"],["Contrainte","rose"]],dos:{titre:"Demi-fond",emoji:"🏃",coul:"peche",motif:"vagues"},
    regle:"Deux tas : un tas « avantages et contraintes » et un tas « fun ». Au début de chaque course, un élève tire une carte dans chaque tas. L’enseignant veille à ce que les consignes soient respectées."},
@@ -3181,7 +3191,7 @@ function idbAll(){return new Promise(res=>{if(!idb)return res([]);const out=[];c
 function idbPut(id,data){IMG[id]={data,url:urlDe(data)};if(!idb)return;try{idb.transaction("img","readwrite").objectStore("img").put(data,id)}catch(e){}}
 function idbDel(id){if(IMG[id]){URL.revokeObjectURL(IMG[id].url);delete IMG[id]}if(!idb)return;try{idb.transaction("img","readwrite").objectStore("img").delete(id)}catch(e){}}
 function urlDe(data){try{const [h,b]=data.split(",");const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:m}))}catch(e){return data}}
-const imgUrl=id=>IMG[id]?IMG[id].url:"";
+const imgUrl=id=>id&&id[0]==="/"?id:(IMG[id]?IMG[id].url:"");
 function lireImage(file,max=900){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.84))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 function imagesUtilisees(){const s=new Set();S.decks.forEach(d=>{if(d.dos.img)s.add(d.dos.img);if(d.dos.plein&&!DOS_PRETS[d.dos.plein])s.add(d.dos.plein);if(d.face&&!FACES[d.face])s.add(d.face);if(d.img)s.add(d.img);d.cards.forEach(c=>{if(c.img)s.add(c.img)})});return s}
 function nettoyerImages(){const u=imagesUtilisees();Object.keys(IMG).forEach(k=>{if(!u.has(k))idbDel(k)})}
@@ -3190,14 +3200,20 @@ function nettoyerImages(){const u=imagesUtilisees();Object.keys(IMG).forEach(k=>
 const LET={A:"Avantage",C:"Contrainte",T:"Attaque",D:"Défense",F:"Fun"};
 const BASE=new Set(MODELES.filter(m=>m.grp==="Mes jeux EPS Mania").map(m=>m.k));
 function estBase(d){return !!d.mod&&!d.libre&&BASE.has(d.mod)}
+const modDe=d=>d.mod&&MODELES.find(m=>m.k===d.mod);
+function origine(d){const m=modDe(d);if(!m)return toast("Ce jeu n’a pas de version d’origine.");
+  confirmer(`Remettre « ${d.nom} » comme à l’origine ? Vos changements sur ce jeu (cartes, réglages, dos, images) seront perdus. Pensez à l’exporter avant si vous voulez les garder.`,"Revenir à l’origine",()=>{
+    const n=depuisModele(m);const garde={id:d.id,nom:BASE.has(m.k)?nomLibre(m.jeu.nom||m.n,d):d.nom,libre:d.libre};
+    Object.keys(d).forEach(k=>delete d[k]);Object.assign(d,n,garde);if(!garde.libre)delete d.libre;d.cree=d.maj=Date.now();
+    edId=null;tirage=null;nettoyerImages();sauver();rJeux();if(vue==="modele")rModele();toast("Jeu remis comme à l’origine.")})}
 function nomLibre(n,sauf){const pris=new Set(S.decks.filter(x=>x!==sauf).map(x=>x.nom));if(!pris.has(n))return n;let k=2;while(pris.has(n+" "+k))k++;return n+" "+k}
 function depuisModele(m){const j=m.jeu;const d={id:uid(),nom:j.nom||m.n,apsa:j.apsa||"",qui:j.qui||null,credit:m.grp==="Mes jeux EPS Mania"?"Christophe Honthaas · EPS Mania":"",gab:j.gab,champs:j.champs.slice(),
   cats:j.cats.map(([nom,c])=>({id:uid(),nom,coul:c})),emo:m.emo,num:false,famHaut:true,regle:j.regle||"",
-  dos:{mode:"commun",titre:j.dos.titre,sous:"",coul:j.dos.coul,motif:j.dos.motif,emoji:j.dos.emoji,img:null,fam:false},fmt:m.grp==="Mes jeux EPS Mania"?"grand":"std",cards:[],maj:Date.now(),mod:m.k,zones:j.zones?clone(j.zones):undefined};d.cree=d.maj;d.nom=nomLibre(d.nom);
+  dos:{mode:"commun",titre:j.dos.titre,sous:"",coul:j.dos.coul,motif:j.dos.motif,emoji:j.dos.emoji,img:null,fam:false,plein:j.dos.plein||null},fmt:m.grp==="Mes jeux EPS Mania"?"grand":"std",cards:[],maj:Date.now(),mod:m.k,zones:j.zones?clone(j.zones):undefined};d.cree=d.maj;d.nom=nomLibre(d.nom);
   const cid=n=>(d.cats.find(c=>c.nom===n)||d.cats[0]).id;
   if(m.q)m.q.forEach(([l,ti,a,b,c])=>d.cards.push({id:uid(),cat:cid(LET[l]),titre:ti,texte:"",v:[a,b,c],emo:"",img:null,pts:"",qr:"",n:1}));
   if(m.t)m.t.forEach(([l,tx])=>{let ti="",t=tx;const mm=tx.match(/^([A-ZÀ-Ýa-zà-ÿ ’'-]{3,22}) : (.+)$/);if(mm&&/^[A-ZÀ-Ý]/.test(mm[1])&&mm[1].split(" ").length<=3){ti=mm[1];t=mm[2].charAt(0).toUpperCase()+mm[2].slice(1)}d.cards.push({id:uid(),cat:cid(LET[l]),titre:ti,texte:t,v:[],emo:"",img:null,pts:"",qr:"",n:1})});
-  if(m.cartes)m.cartes.forEach(c=>{const v=Array.isArray(c[3])?c[3]:[];const emo=Array.isArray(c[3])?c[4]:c[3];const z=c.find((x,i)=>i>2&&x&&typeof x==="object"&&!Array.isArray(x));d.cards.push({id:uid(),cat:cid(c[0]),titre:c[1],texte:c[2],v,emo:emo||"",img:null,pts:"",qr:"",n:1,z:z?Object.assign({},z):{}})});
+  if(m.cartes)m.cartes.forEach(c=>{const v=Array.isArray(c[3])?c[3]:[];const emo=Array.isArray(c[3])?c[4]:c[3];const z=c.find((x,i)=>i>2&&x&&typeof x==="object"&&!Array.isArray(x));const zz=z?Object.assign({},z):{};const im=zz.img||null;delete zz.img;d.cards.push({id:uid(),cat:cid(c[0]),titre:c[1],texte:c[2],v,emo:typeof emo==="string"?emo:"",img:im,pts:"",qr:"",n:1,z:zz})});
   if(m.k==="hand"||m.k==="volley")d.cards.forEach(c=>c.emo="");
   return d}
 
@@ -3219,6 +3235,7 @@ function carteHTML(d,c,o={}){const fa=famDe(d,c.cat);const p=coul(fa.coul);const
   const ch=d.champs.length?`<div class="cd-ch">${d.champs.map((l,k)=>(c.v&&c.v[k])?`<div class="r"><span class="l">${esc(l)}</span><span class="v">${esc(c.v[k])}</span></div>`:"").join("")}</div>`:"";
   const hd=(d.famHaut!==false||c.pts)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${c.pts?`<span class="cd-pt">${esc(c.pts)}</span>`:""}</div>`:"";
   const ft=(d.credit||d.num||c.qr)?`<div class="cd-ft"><span>${esc(d.credit||"")}</span>${d.num?`<span>${i+1}/${d.cards.length}</span>`:""}${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}</div>`:"";
+  if(d.gab==="image"){const u=c.img&&imgUrl(c.img);return`<div class="cd fr g-image${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}">${u?`<img class="g-im" src="${u}" alt="${esc(c.titre)}">`:`<div class="cd-in"><div class="cd-il">${il}</div>${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}<p class="muted small" style="text-align:center">Ajoutez l’image de la carte</p></div>`}</div>`}
   if(d.gab==="vitrine"&&!faceDe(d)){const V=vitDe(d);const haut=V.haut==="logo"?'<img class="v-logo" src="/appli/cartes/logo-eps-mania.png" alt="EPS Mania">':V.haut==="nom"?`<span class="v-nom">${esc(d.nom)}</span>`:"<span></span>";
     const bt=V.badge==="fam"?fa.nom:V.badge==="apsa"?(d.apsa||""):"";const badge=bt?`<span class="v-badge"><span class="v-bi">${esc(d.emo||"")}</span><span class="v-bt">${esc(bt)}</span></span>`:"";
     const pb=(c.z&&c.z.pb)||"";const txt=(c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:"")+ch.replace('<div class="cd-ch"></div>',"");const aTxt=!!(c.texte||(c.v||[]).some(x=>x));
@@ -3274,7 +3291,7 @@ function rAccueil(){const d=D();const f=$("#fan");if(!d){f.innerHTML="";return}
 
 /* ===== MES JEUX ===== */
 function rJeux(){rSel();
-  $("#jeuxListe").innerHTML=S.decks.map(d=>{const c=d.cards[0];return`<div class="jeu${d.id===S.cur?" cur":""}" data-id="${d.id}"><div class="duo">${dosHTML(d,c,{px:92})}${c?carteHTML(d,c,{px:92}):""}</div><div><h3>${esc(d.nom)}</h3><p class="muted small">${esc(d.apsa?d.apsa+" · ":"")}${plur(d.cards.length,"carte")} · ${plur(d.cats.length,"famille")}</p></div><div class="row"><button class="btn sm main" data-a="ouvrir">Ouvrir</button><button class="btn sm" data-a="dup">Dupliquer</button><button class="btn sm" data-a="exp">Exporter</button>${estBase(d)?`<span class="badge-base" title="Les jeux de base ne se suppriment pas : dupliquez-les pour en faire votre version.">Jeu de base</span>`:`<button class="btn sm danger" data-a="sup">Supprimer</button>`}</div></div>`}).join("");
+  $("#jeuxListe").innerHTML=S.decks.map(d=>{const c=d.cards[0];return`<div class="jeu${d.id===S.cur?" cur":""}" data-id="${d.id}"><div class="duo">${dosHTML(d,c,{px:92})}${c?carteHTML(d,c,{px:92}):""}</div><div><h3>${esc(d.nom)}</h3><p class="muted small">${esc(d.apsa?d.apsa+" · ":"")}${plur(d.cards.length,"carte")} · ${plur(d.cats.length,"famille")}</p></div><div class="row"><button class="btn sm main" data-a="ouvrir">Ouvrir</button><button class="btn sm" data-a="dup">Dupliquer</button><button class="btn sm" data-a="exp">Exporter</button>${modDe(d)?`<button class="btn sm" data-a="orig" title="Remettre ce jeu comme à l’origine">Revenir à l’origine</button>`:""}${estBase(d)?`<span class="badge-base" title="Les jeux de base ne se suppriment pas : dupliquez-les pour en faire votre version.">Jeu de base</span>`:`<button class="btn sm danger" data-a="sup">Supprimer</button>`}</div></div>`}).join("");
   ajuster($("#jeuxListe"));
   const grps=[...new Set(MODELES.map(m=>m.grp))];
   $("#modsListe").innerHTML=grps.map(g=>`<h3 class="h3" style="margin:14px 0 8px">${esc(g)}</h3><div class="mods">${MODELES.filter(m=>m.grp===g).map(m=>`<button class="mod" type="button" data-m="${m.k}"><span class="ico">${m.emo}</span><span><b>${esc(m.n)}</b><span>${esc(m.d)}</span></span></button>`).join("")}</div>`).join("");}
@@ -3282,6 +3299,7 @@ $("#jeuxListe").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;co
   if(a==="ouvrir"){S.cur=id;edId=null;tirage=null;sauver();go("cartes")}
   if(a==="dup"){const n=clone(d);n.id=uid();n.mod=null;n.cree=null;n.nom=d.nom+" (copie)";n.cards.forEach(c=>c.id=uid());const map={};n.cats.forEach(c=>{const o=c.id;c.id=uid();map[o]=c.id});n.cards.forEach(c=>c.cat=map[c.cat]||c.cat);S.decks.splice(S.decks.indexOf(d)+1,0,n);sauver();rJeux();toast("Jeu dupliqué.")}
   if(a==="exp")exporter([d]);
+  if(a==="orig")return origine(d);
   if(a==="sup"&&estBase(d))return toast("Les jeux de base ne se suppriment pas.");
   if(a==="sup")confirmer(`Supprimer « ${d.nom} » et ses ${d.cards.length} cartes ?`,"Supprimer",()=>{S.decks=S.decks.filter(x=>x!==d);if(!S.decks.length){const n=depuisModele(MODELES.find(m=>m.k==="vide"));S.decks.push(n)}if(S.cur===id)S.cur=S.decks[0].id;nettoyerImages();sauver();rJeux();toast("Jeu supprimé.")})};
 $("#modsListe").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MODELES.find(x=>x.k===b.dataset.m);const deja=S.decks.find(x=>x.mod===m.k&&x.cree&&x.maj===x.cree);if(deja){S.cur=deja.id;deja.vu=Date.now();edId=null;tirage=null;sauver();toast(`Vous aviez déjà « ${deja.nom} », encore intact : je l’ouvre plutôt que d’en créer un second.`);go(deja.cards.length>6?"cartes":"modele");return}const d=depuisModele(m);if(S.decks.some(x=>x.mod===m.k&&!x.libre))d.libre=true;S.decks.push(d);S.cur=d.id;edId=null;tirage=null;sauver();toast(`Jeu « ${d.nom} » créé avec ${plur(d.cards.length,"carte")}.`);go(d.cards.length>6?"cartes":"modele")};
@@ -3297,7 +3315,7 @@ $("#b-imp").onclick=()=>$("#f-imp").click();
 $("#f-imp").onchange=e=>{if(e.target.files[0])importer(e.target.files[0]);e.target.value=""};
 
 /* ===== RÉGLAGES DU JEU ===== */
-const GABS=[{k:"illus",n:"Illustrée",d:"grande image, texte dessous"},{k:"texte",n:"Texte seul",d:"grand texte centré"},{k:"fiche",n:"Fiche",d:"rubriques en lignes"},{k:"zones",n:"À zones",d:"titre, coût, type, règle, valeur"},{k:"vitrine",n:"Vitrine",d:"logo, badge, grande image, bandeau titre"}];
+const GABS=[{k:"illus",n:"Illustrée",d:"grande image, texte dessous"},{k:"texte",n:"Texte seul",d:"grand texte centré"},{k:"fiche",n:"Fiche",d:"rubriques en lignes"},{k:"zones",n:"À zones",d:"titre, coût, type, règle, valeur"},{k:"vitrine",n:"Vitrine",d:"logo, badge, grande image, bandeau titre"},{k:"image",n:"Image entière",d:"votre carte toute faite en image"}];
 const VIT={num:[["num","Numéro automatique (001, 002…)"],["aucun","Rien"]],haut:[["logo","Logo EPS Mania"],["nom","Nom du jeu"],["aucun","Rien"]],badge:[["fam","Famille de la carte"],["apsa","Activité du jeu"],["aucun","Rien"]],bas:[["auto","Texte, sinon pictogramme de la carte"],["texte","Texte et rubriques de la carte"],["pictoc","Pictogramme de la carte"],["picto","Pictogramme du jeu"],["aucun","Rien"]]};
 const vitDe=d=>Object.assign({num:"num",haut:"logo",badge:"fam",bas:"auto"},d.vit||{});
 const ZDEF=[{k:"num",n:"Numéro en haut à gauche",lab:"N°",on0:false,srcs:[["num","Numéro automatique (001, 002…)"],["libre","Texte saisi sur chaque carte"]]},{k:"coin",n:"Coin du titre",lab:"Coût",srcs:[["libre","Texte saisi sur chaque carte"],["pts","Valeur ou points"],["num","Numéro de la carte"]]},
@@ -3314,7 +3332,7 @@ function swGrid(el,cur,fn){el.innerHTML=PAL.map(p=>`<button type="button" class=
 function exemple(d){return d.cards.find(c=>c.id===edId)||d.cards[0]||{id:"x",cat:d.cats[0]&&d.cats[0].id,titre:"Titre de la carte",texte:"Le texte de la carte.",v:d.champs.map(l=>"…"),emo:"",img:null,pts:"",qr:"",n:1,z:{coin:"2",type:"Exemple",amb:"Une phrase d’ambiance.",val:"2 min"}}}
 function pvDuo(el,d,c,px){el.innerHTML=`<figure>${carteHTML(d,c,{px})}<figcaption>Recto</figcaption></figure><figure>${dosHTML(d,c,{px})}<figcaption>Verso</figcaption></figure>`;ajuster(el)}
 function pxPv(){return innerWidth<420?Math.floor((innerWidth-90)/2):innerWidth<900?200:250}
-function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
+function rModele(){const d=D();rSel();$("#m-orig").hidden=!modDe(d);$("#mTitre").textContent=d.nom;
   $("#m-nom").value=d.nom;$("#m-apsa").value=d.apsa||"";$("#m-credit").value=d.credit||"";$("#m-regle").value=d.regle||"";
   $("#m-num").checked=!!d.num;$$("#m-qui button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===quiDe(d)));$$("#m-coins button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(d.coins||"rond")));$("#m-famdos").checked=d.famHaut!==false;
   $("#m-gab").innerHTML=GABS.map(g=>`<button type="button" class="tile" data-g="${g.k}" aria-pressed="${d.gab===g.k}">${g.n}<small>${g.d}</small></button>`).join("");
@@ -3342,6 +3360,7 @@ $("#m-face").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const
 $("#m-facechg").onclick=()=>$("#m-facef").click();
 $("#m-facef").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=await lireImage(f,1400);const id="i"+uid();idbPut(id,data);D().face=id;nettoyerImages();maj();rModele();toast("Fond de carte ajouté.")}catch(x){toast("Image illisible.")}};
 $("#m-facebox").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().faceBox=b.dataset.v;maj();rModele()};
+$("#m-origb").onclick=()=>origine(D());
 $("#m-vit").addEventListener("change",e=>{const k=e.target.dataset.vit;if(!k)return;const d=D();d.vit=Object.assign(vitDe(d),{[k]:e.target.value});maj();pvM()});
 $("#m-gab").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;D().gab=b.dataset.g;maj();rModele()};
 $("#m-champs").addEventListener("input",e=>{const i=e.target.dataset.ch;if(i==null)return;D().champs[+i]=e.target.value;maj();pvM()});
