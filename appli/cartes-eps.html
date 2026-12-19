@@ -91,9 +91,9 @@ section.view{animation:fade .25s ease}
 .chip[aria-pressed="true"]{background:var(--gos);border-color:var(--go);color:var(--gok)}
 .chip .pt{width:12px;height:12px;border-radius:50%;background:var(--sw);border:1px solid rgba(0,0,0,.15)}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:3px;gap:3px}
-.seg button{border:0;background:transparent;border-radius:9px;padding:7px 14px;font-weight:600;color:var(--muted);min-height:38px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:7px 12px;font-weight:600;color:var(--muted);min-height:38px;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.seg.full{display:flex}.seg.full button{flex:1}
+.seg.full{display:flex;flex-wrap:nowrap}.seg.full button{flex:1;padding:7px 6px}
 label.f,span.f{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px}
 input[type=text],input[type=number],input[type=url],select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;min-height:44px}
 textarea{min-height:90px;resize:vertical;line-height:1.4}
@@ -214,9 +214,9 @@ textarea{min-height:90px;resize:vertical;line-height:1.4}
 .rules .lg span{border-radius:2mm;padding:1.5mm 4mm;font-weight:700}
 
 /* TIRER */
-.tir{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.tir{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:stretch}
 @media (max-width:900px){.tir{grid-template-columns:1fr}}
-.table{background:var(--sunk);border-radius:18px;padding:20px;min-height:430px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.table{background:var(--sunk);border-radius:18px;padding:20px;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 .tirees{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .flip{perspective:1200px}
 .flip .in{position:relative;transition:transform .6s;transform-style:preserve-3d}
@@ -323,6 +323,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
 .enjeu{width:100%;border:2px dashed var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .enjeu .lst{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;min-height:80px;align-items:center}
 .enjeu .qui{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+@media (max-width:900px){.split>.sticky{order:-1}}
 
 </style>
 </head>
@@ -533,7 +534,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <div class="card stack">
         <div><span class="f">Façon de jouer</span><div class="seg full" id="t-mode"><button type="button" data-v="pioche">Pioche</button><button type="button" data-v="match">Match à cartes</button></div><p class="muted small" id="t-mdesc" style="margin-top:6px"></p></div>
         <div><span class="f">Familles dans la pioche</span><div class="row" id="t-fams"></div><button class="btn sm" type="button" id="t-choix" style="margin-top:8px">Choisir les cartes</button></div>
-        <div id="t-mset" class="stack"><div><span class="f">Cartes en main au départ</span><div class="seg full" id="t-main"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div></div><div><span class="f">Cartes en jeu en même temps</span><div class="seg full" id="t-max"><button type="button" data-v="2">2 au plus</button><button type="button" data-v="3">3 au plus</button><button type="button" data-v="4">4 au plus</button></div></div><label class="tog"><input type="checkbox" id="t-equi"> Mains équilibrées : autant de cartes de chaque famille pour les deux joueurs</label><div class="f2"><div><label class="f" for="t-n1">Joueur ou équipe 1</label><input type="text" id="t-n1" maxlength="20"></div><div><label class="f" for="t-n2">Joueur ou équipe 2</label><input type="text" id="t-n2" maxlength="20"></div></div></div>
+        <div id="t-mset" class="stack"><div><span class="f">Cartes en main au départ</span><div class="seg full" id="t-main"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div></div><div><span class="f">Cartes en jeu en même temps, au plus</span><div class="seg full" id="t-max"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div><label class="tog"><input type="checkbox" id="t-equi"> Mains équilibrées : autant de cartes de chaque famille pour les deux joueurs</label><div class="f2"><div><label class="f" for="t-n1">Joueur ou équipe 1</label><input type="text" id="t-n1" maxlength="20"></div><div><label class="f" for="t-n2">Joueur ou équipe 2</label><input type="text" id="t-n2" maxlength="20"></div></div></div>
         <div id="t-pset" class="stack"><div><span class="f">Cartes par tirage</span><div class="seg full" id="t-nb"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
         <div><span class="f">Chrono après le tirage</span><div class="seg full" id="t-dur"><button type="button" data-v="0">Non</button><button type="button" data-v="30">30 s</button><button type="button" data-v="60">1 min</button><button type="button" data-v="120">2 min</button><button type="button" data-v="240">4 min</button></div></div>
         <label class="tog"><input type="checkbox" id="t-remise"> Remettre la carte dans le paquet</label></div>
@@ -3361,7 +3362,7 @@ $("#t-max").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.t.ma
 function pioche(){const d=D(),t=S.t;const sel=t.sel&&t.selJeu===d.id?t.sel:null;return d.cards.filter(c=>t.fams.includes(c.cat)&&(!sel||sel.includes(c.id)))}
 function melanger(msg){const d=D();tirage={jeu:d.id,tas:shuffle(pioche().map(c=>c.id)),tirees:tirage&&tirage.jeu===d.id?tirage.tirees:[],histo:tirage&&tirage.jeu===d.id?tirage.histo:[]};if(msg)toast("Le paquet est mélangé.");rReste()}
 function rReste(){const n=tirage?tirage.tas.length:0;$("#t-reste").textContent=S.t.remise?plur(pioche().length,"carte dans la pioche","cartes dans la pioche"):(n?`Reste ${plur(n,"carte")}`:"Paquet vide");$("#t-go").disabled=!pioche().length}
-function tailleTir(n){const box=$(".table");const W=Math.max(260,(box?box.clientWidth:600)-40);const H=innerHeight-(document.body.classList.contains("plein")?200:330);const F=fmtDe(D().fmt);let w=Math.min(340,(W-16*(n-1))/n);w=Math.min(w,Math.max(140,H)*F.w/F.h);return Math.max(110,Math.floor(w))}
+function tailleTir(n){const box=$(".table");const W=Math.max(260,(box?box.clientWidth:600)-40);const H=innerHeight-(document.body.classList.contains("plein")?190:280);const F=fmtDe(D().fmt);let w=Math.min(340,(W-16*(n-1))/n);w=Math.min(w,Math.max(140,H)*F.w/F.h);return Math.max(110,Math.floor(w))}
 function afficherTirees(anim){const d=D();const el=$("#t-cartes");const ids=tirage?tirage.tirees:[];const L=ids.map(id=>d.cards.find(c=>c.id===id)).filter(Boolean);
   if(!L.length){const px=tailleTir(1);el.innerHTML=`<div>${dosHTML(d,d.cards[0],{px})}</div>`;return}
   const px=tailleTir(L.length);el.innerHTML=L.map(c=>`<div class="flip${anim?"":" on"}" style="width:${px}px"><div class="in">${dosHTML(d,c,{px})}${carteHTML(d,c,{px})}</div></div>`).join("");ajuster(el);
@@ -3384,6 +3385,7 @@ $("#t-plein").onclick=()=>{const on=document.body.classList.toggle("plein");$("#
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("plein")){document.body.classList.remove("plein");$("#t-plein").textContent="Plein écran";if(S.t.mode==="match")rMatch();else afficherTirees()}});
 document.addEventListener("keydown",e=>{if(vue==="tirer"&&S.t.mode!=="match"&&(e.code==="Space"||e.key==="Enter")&&!e.target.closest("input,textarea,select,button")){e.preventDefault();if(!$("#t-go").disabled)piocher()}});
 
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==vue&&["accueil","jeux","modele","cartes","generer","dos","imprimer","tirer"].includes(h))go(h)});
 /* ===== OUTILS DE L'EN-TÊTE ===== */
 function theme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("epsmania-theme",t)}catch(e){}$("#b-theme").textContent=t==="dark"?"☀️":"🌙"}
 $("#b-theme").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
