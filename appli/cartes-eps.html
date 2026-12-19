@@ -333,6 +333,8 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
 @media (max-width:900px){.split>.sticky{order:-1}}
 #t-match{justify-content:flex-start}
 
+.badge-base{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:11px;font-size:.85rem;font-weight:700;color:var(--muted);background:var(--sunk);border:1px dashed var(--line)}
+
 </style>
 </head>
 <body>
@@ -3057,6 +3059,8 @@ let S=null;
 function defaut(){return{v:1,cur:null,decks:[],p:{fmt:"std",mode:"rv",gap:"3",gapV:3,mar:"7",dx:"0",cop:"1",cut:true,eco:false,regle:false,fams:null},t:{nb:1,dur:0,remise:false,mode:"pioche",main:5,max:3,noms:["Joueur 1","Joueur 2"],M:null},vu:{}}}
 function charger(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
   if(!S||!S.decks){S=defaut();const d=depuisModele(MODELES.find(m=>m.k==="afc"));d.nom="Mon premier jeu";d.cree=null;S.decks.push(d);S.cur=d.id}
+  S.decks.forEach(d=>{if(d.mod===undefined){const m=MODELES.find(m=>m.grp==="Mes jeux EPS Mania"&&m.n===d.nom&&d.credit==="Christophe Honthaas · EPS Mania");if(m)d.mod=m.k}});
+  {const vu=new Set();S.decks.forEach(d=>{if(d.mod&&BASE.has(d.mod)&&!d.libre){if(vu.has(d.mod))d.libre=true;vu.add(d.mod)}})}
   const ancienP=!(S.p&&S.p.gapV>=3);S.p=Object.assign(defaut().p,S.p||{});if(ancienP){if(S.p.gap==="0")S.p.gap="3";S.p.gapV=3}S.t=Object.assign(defaut().t,S.t||{});
   {const tous=new Set(S.decks.map(d=>d.nom)),vus=new Set();S.decks.forEach(d=>{if(vus.has(d.nom)){let k=2;while(tous.has(d.nom+" "+k))k++;d.nom=d.nom+" "+k;tous.add(d.nom)}vus.add(d.nom)})}
   if(!S.decks.find(d=>d.id===S.cur))S.cur=S.decks[0]&&S.decks[0].id}
@@ -3079,6 +3083,8 @@ function nettoyerImages(){const u=imagesUtilisees();Object.keys(IMG).forEach(k=>
 
 /* ===== MODÈLES → JEU ===== */
 const LET={A:"Avantage",C:"Contrainte",T:"Attaque",D:"Défense",F:"Fun"};
+const BASE=new Set(MODELES.filter(m=>m.grp==="Mes jeux EPS Mania").map(m=>m.k));
+function estBase(d){return !!d.mod&&!d.libre&&BASE.has(d.mod)}
 function nomLibre(n,sauf){const pris=new Set(S.decks.filter(x=>x!==sauf).map(x=>x.nom));if(!pris.has(n))return n;let k=2;while(pris.has(n+" "+k))k++;return n+" "+k}
 function depuisModele(m){const j=m.jeu;const d={id:uid(),nom:j.nom||m.n,apsa:j.apsa||"",qui:j.qui||null,credit:m.grp==="Mes jeux EPS Mania"?"Christophe Honthaas · EPS Mania":"",gab:j.gab,champs:j.champs.slice(),
   cats:j.cats.map(([nom,c])=>({id:uid(),nom,coul:c})),emo:m.emo,num:false,famHaut:true,regle:j.regle||"",
@@ -3142,16 +3148,17 @@ function rAccueil(){const d=D();const f=$("#fan");if(!d){f.innerHTML="";return}
 
 /* ===== MES JEUX ===== */
 function rJeux(){rSel();
-  $("#jeuxListe").innerHTML=S.decks.map(d=>{const c=d.cards[0];return`<div class="jeu${d.id===S.cur?" cur":""}" data-id="${d.id}"><div class="duo">${dosHTML(d,c,{px:92})}${c?carteHTML(d,c,{px:92}):""}</div><div><h3>${esc(d.nom)}</h3><p class="muted small">${esc(d.apsa?d.apsa+" · ":"")}${plur(d.cards.length,"carte")} · ${plur(d.cats.length,"famille")}</p></div><div class="row"><button class="btn sm main" data-a="ouvrir">Ouvrir</button><button class="btn sm" data-a="dup">Dupliquer</button><button class="btn sm" data-a="exp">Exporter</button><button class="btn sm danger" data-a="sup">Supprimer</button></div></div>`}).join("");
+  $("#jeuxListe").innerHTML=S.decks.map(d=>{const c=d.cards[0];return`<div class="jeu${d.id===S.cur?" cur":""}" data-id="${d.id}"><div class="duo">${dosHTML(d,c,{px:92})}${c?carteHTML(d,c,{px:92}):""}</div><div><h3>${esc(d.nom)}</h3><p class="muted small">${esc(d.apsa?d.apsa+" · ":"")}${plur(d.cards.length,"carte")} · ${plur(d.cats.length,"famille")}</p></div><div class="row"><button class="btn sm main" data-a="ouvrir">Ouvrir</button><button class="btn sm" data-a="dup">Dupliquer</button><button class="btn sm" data-a="exp">Exporter</button>${estBase(d)?`<span class="badge-base" title="Les jeux de base ne se suppriment pas : dupliquez-les pour en faire votre version.">Jeu de base</span>`:`<button class="btn sm danger" data-a="sup">Supprimer</button>`}</div></div>`}).join("");
   ajuster($("#jeuxListe"));
   const grps=[...new Set(MODELES.map(m=>m.grp))];
   $("#modsListe").innerHTML=grps.map(g=>`<h3 class="h3" style="margin:14px 0 8px">${esc(g)}</h3><div class="mods">${MODELES.filter(m=>m.grp===g).map(m=>`<button class="mod" type="button" data-m="${m.k}"><span class="ico">${m.emo}</span><span><b>${esc(m.n)}</b><span>${esc(m.d)}</span></span></button>`).join("")}</div>`).join("");}
 $("#jeuxListe").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.closest(".jeu").dataset.id;const d=S.decks.find(x=>x.id===id);const a=b.dataset.a;
   if(a==="ouvrir"){S.cur=id;edId=null;tirage=null;sauver();go("cartes")}
-  if(a==="dup"){const n=clone(d);n.id=uid();n.nom=d.nom+" (copie)";n.cards.forEach(c=>c.id=uid());const map={};n.cats.forEach(c=>{const o=c.id;c.id=uid();map[o]=c.id});n.cards.forEach(c=>c.cat=map[c.cat]||c.cat);S.decks.splice(S.decks.indexOf(d)+1,0,n);sauver();rJeux();toast("Jeu dupliqué.")}
+  if(a==="dup"){const n=clone(d);n.id=uid();n.mod=null;n.cree=null;n.nom=d.nom+" (copie)";n.cards.forEach(c=>c.id=uid());const map={};n.cats.forEach(c=>{const o=c.id;c.id=uid();map[o]=c.id});n.cards.forEach(c=>c.cat=map[c.cat]||c.cat);S.decks.splice(S.decks.indexOf(d)+1,0,n);sauver();rJeux();toast("Jeu dupliqué.")}
   if(a==="exp")exporter([d]);
+  if(a==="sup"&&estBase(d))return toast("Les jeux de base ne se suppriment pas.");
   if(a==="sup")confirmer(`Supprimer « ${d.nom} » et ses ${d.cards.length} cartes ?`,"Supprimer",()=>{S.decks=S.decks.filter(x=>x!==d);if(!S.decks.length){const n=depuisModele(MODELES.find(m=>m.k==="vide"));S.decks.push(n)}if(S.cur===id)S.cur=S.decks[0].id;nettoyerImages();sauver();rJeux();toast("Jeu supprimé.")})};
-$("#modsListe").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MODELES.find(x=>x.k===b.dataset.m);const deja=S.decks.find(x=>x.mod===m.k&&x.cree&&x.maj===x.cree);if(deja){S.cur=deja.id;deja.vu=Date.now();edId=null;tirage=null;sauver();toast(`Vous aviez déjà « ${deja.nom} », encore intact : je l’ouvre plutôt que d’en créer un second.`);go(deja.cards.length>6?"cartes":"modele");return}const d=depuisModele(m);S.decks.push(d);S.cur=d.id;edId=null;tirage=null;sauver();toast(`Jeu « ${d.nom} » créé avec ${plur(d.cards.length,"carte")}.`);go(d.cards.length>6?"cartes":"modele")};
+$("#modsListe").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MODELES.find(x=>x.k===b.dataset.m);const deja=S.decks.find(x=>x.mod===m.k&&x.cree&&x.maj===x.cree);if(deja){S.cur=deja.id;deja.vu=Date.now();edId=null;tirage=null;sauver();toast(`Vous aviez déjà « ${deja.nom} », encore intact : je l’ouvre plutôt que d’en créer un second.`);go(deja.cards.length>6?"cartes":"modele");return}const d=depuisModele(m);if(S.decks.some(x=>x.mod===m.k&&!x.libre))d.libre=true;S.decks.push(d);S.cur=d.id;edId=null;tirage=null;sauver();toast(`Jeu « ${d.nom} » créé avec ${plur(d.cards.length,"carte")}.`);go(d.cards.length>6?"cartes":"modele")};
 
 /* export / import */
 function exporter(ds){const out={app:"cartes-eps",v:1,decks:clone(ds),images:{}};ds.forEach(d=>{[d.dos.img,d.img,...d.cards.map(c=>c.img)].forEach(id=>{if(id&&IMG[id])out.images[id]=IMG[id].data})});
@@ -3444,7 +3451,7 @@ $("#b-theme").onclick=()=>theme(document.documentElement.getAttribute("data-them
 $("#b-fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 $("#b-set").onclick=()=>{const d=D();dlg(`<h2>Sauvegarde et partage</h2><p class="muted small">Vos jeux restent dans ce navigateur. Pour les garder ailleurs, les partager avec un collègue ou les ouvrir sur un autre appareil, enregistrez-les dans un fichier, puis importez ce fichier depuis « Mes jeux ».</p><div class="stack" style="margin-top:14px"><button class="btn" id="s1">Enregistrer « ${esc(d.nom)} » dans un fichier</button><button class="btn" id="s2">Enregistrer tous mes jeux (${S.decks.length})</button><button class="btn" id="s3">Importer un fichier</button><button class="btn danger" id="s4">Tout effacer de ce navigateur</button></div><div class="row end" style="margin-top:16px"><button class="btn" data-close>Fermer</button></div>`,(r,close)=>{
   $("#s1",r).onclick=()=>{close();exporter([d])};$("#s2",r).onclick=()=>{close();exporter(S.decks)};$("#s3",r).onclick=()=>{close();$("#f-imp").click()};
-  $("#s4",r).onclick=()=>{close();confirmer("Effacer tous les jeux de ce navigateur ? Pensez à les enregistrer avant.","Tout effacer",()=>{S=defaut();const n=depuisModele(MODELES.find(m=>m.k==="afc"));n.nom="Mon premier jeu";n.cree=null;S.decks.push(n);S.cur=n.id;nettoyerImages();sauver();go("accueil")})}})};
+  $("#s4",r).onclick=()=>{close();confirmer("Effacer tous vos jeux de ce navigateur ? Les jeux de base sont gardés. Pensez à enregistrer les vôtres avant.","Tout effacer",()=>{const garde=S.decks.filter(estBase);S=defaut();S.decks.push(...garde);const n=depuisModele(MODELES.find(m=>m.k==="afc"));n.nom="Mon premier jeu";n.cree=null;S.decks.push(n);S.cur=n.id;nettoyerImages();sauver();go("accueil")})}})};
 
 /* ===== DÉMARRAGE ===== */
 (async function(){charger();theme(document.documentElement.getAttribute("data-theme")||"light");await idbOpen();(await idbAll()).forEach(([k,v])=>{IMG[k]={data:v,url:urlDe(v)}});
