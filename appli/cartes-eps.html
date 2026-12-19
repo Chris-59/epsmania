@@ -429,8 +429,9 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
         <div id="m-fams"></div>
       </div>
       <div class="card stack">
-        <h3 class="h3" style="margin:0">Pictogramme par défaut</h3>
-        <p class="muted small">Il s’affiche sur les cartes qui n’ont ni pictogramme ni image.</p>
+        <h3 class="h3" style="margin:0">Illustration par défaut</h3>
+        <p class="muted small">Elle s’affiche sur les cartes qui n’ont pas leur propre image ou pictogramme. Une image commune, comme sur mes jeux, ou un pictogramme.</p>
+        <div class="imgrow"><button class="btn sm" type="button" id="m-imgb">🖼️ Image pour toutes les cartes</button><button class="btn sm ghost" type="button" id="m-noimg">Retirer l’image commune</button><input type="file" id="m-imgf" accept="image/*" hidden></div>
         <div class="emos" id="m-emo"></div>
       </div>
       <div class="card stack">
@@ -456,7 +457,8 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <div><label class="f" for="c-tx">Texte</label><textarea id="c-tx" rows="3" maxlength="600"></textarea><p class="muted small">**gras**, *italique*, et « - » en début de ligne pour une liste.</p></div>
       <div id="c-chs"></div>
       <div><span class="f">Illustration</span>
-        <div class="imgrow"><button class="btn sm" type="button" id="c-emob">Choisir un pictogramme</button><button class="btn sm" type="button" id="c-imgb">Mettre une image</button><button class="btn sm ghost" type="button" id="c-noimg">Sans illustration</button><input type="file" id="c-imgf" accept="image/*" hidden></div>
+        <div class="imgrow"><button class="btn sm" type="button" id="c-imgb">🖼️ Ajouter une image</button><button class="btn sm" type="button" id="c-photo">📷 Prendre une photo</button><button class="btn sm" type="button" id="c-emob">Choisir un pictogramme</button><button class="btn sm ghost" type="button" id="c-noimg">Sans illustration</button><input type="file" id="c-imgf" accept="image/*" hidden><input type="file" id="c-photof" accept="image/*" capture="environment" hidden></div>
+        <p class="muted small" style="margin-top:6px">Vous pouvez aussi glisser une image sur l’aperçu, ou la coller (Ctrl + V ou ⌘ + V). Pour une image par carte d’un coup, passez par « Générer », outil « Images ».</p>
         <div class="emos" id="c-emos" hidden style="margin-top:8px"></div>
       </div>
       <div class="f3">
@@ -477,7 +479,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
 <!-- GÉNÉRER -->
 <section class="view" id="v-generer" hidden>
   <div class="ed-top"><div><div class="eyebrow">Générer</div><h2 class="h2">Créer plusieurs cartes d’un coup</h2></div>
-  <div class="seg" id="g-outil"><button type="button" data-o="texte">Texte simple</button><button type="button" data-o="tableau">Tableau</button><button type="button" data-o="combi">Combinaisons</button><button type="button" data-o="serie">Série</button></div></div>
+  <div class="seg" id="g-outil"><button type="button" data-o="texte">Texte simple</button><button type="button" data-o="tableau">Tableau</button><button type="button" data-o="combi">Combinaisons</button><button type="button" data-o="serie">Série</button><button type="button" data-o="images">Images</button></div></div>
   <div class="split">
     <div class="card stack" id="g-form"></div>
     <div class="stack"><div class="pvduo" id="g-pv" style="min-height:200px"></div><div class="row end"><span class="compte" id="g-nb"></span><button class="btn" type="button" id="g-remp">Remplacer les cartes du jeu</button><button class="btn main" type="button" id="g-ajout">Ajouter au jeu</button></div></div>
@@ -540,6 +542,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
     <div class="reg stack">
       <div><div class="eyebrow">Tirer</div><h2 class="h2" id="t-titre">Tirer une carte</h2></div>
       <div class="card stack">
+        <div><label class="f" for="t-jeu">Jeu à tirer</label><select id="t-jeu"></select></div>
         <div><span class="f">Façon de jouer</span><div class="seg full" id="t-mode"><button type="button" data-v="pioche">Pioche</button><button type="button" data-v="match">Match à cartes</button></div><p class="muted small" id="t-mdesc" style="margin-top:6px"></p></div>
         <div><span class="f">Familles dans la pioche</span><div class="row" id="t-fams"></div><button class="btn sm" type="button" id="t-choix" style="margin-top:8px">Choisir les cartes</button></div>
         <div id="t-mset" class="stack"><div><span class="f">On joue entre</span><div class="seg full" id="t-qui"><button type="button" data-v="joueur">Joueurs</button><button type="button" data-v="equipe">Équipes</button></div></div><div><span class="f">Cartes en main au départ</span><div class="seg full" id="t-main"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div></div><div><span class="f">Cartes en jeu en même temps, au plus</span><div class="seg full" id="t-max"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div><label class="tog"><input type="checkbox" id="t-equi"> <span id="t-equi-l">Mains équilibrées</span></label><div class="f2"><div><label class="f" for="t-n1" id="t-n1l">Nom 1</label><input type="text" id="t-n1" maxlength="20"></div><div><label class="f" for="t-n2" id="t-n2l">Nom 2</label><input type="text" id="t-n2" maxlength="20"></div></div></div>
@@ -3067,7 +3070,7 @@ function idbDel(id){if(IMG[id]){URL.revokeObjectURL(IMG[id].url);delete IMG[id]}
 function urlDe(data){try{const [h,b]=data.split(",");const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:m}))}catch(e){return data}}
 const imgUrl=id=>IMG[id]?IMG[id].url:"";
 function lireImage(file,max=900){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.84))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
-function imagesUtilisees(){const s=new Set();S.decks.forEach(d=>{if(d.dos.img)s.add(d.dos.img);d.cards.forEach(c=>{if(c.img)s.add(c.img)})});return s}
+function imagesUtilisees(){const s=new Set();S.decks.forEach(d=>{if(d.dos.img)s.add(d.dos.img);if(d.img)s.add(d.img);d.cards.forEach(c=>{if(c.img)s.add(c.img)})});return s}
 function nettoyerImages(){const u=imagesUtilisees();Object.keys(IMG).forEach(k=>{if(!u.has(k))idbDel(k)})}
 
 /* ===== MODÈLES → JEU ===== */
@@ -3095,7 +3098,7 @@ function taille(d,o){const f=fmtDe(o&&o.fmt||d.fmt);if(o&&o.mm)return`--w:${f.w}
 const QRC={};
 function qrSvg(url){if(QRC[url])return QRC[url];try{const q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount();let p="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c} ${r}h1v1h-1z`;return QRC[url]=`<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/><path d="${p}" fill="#111"/></svg>`}catch(e){return""}}
 function carteHTML(d,c,o={}){const fa=famDe(d,c.cat);const p=coul(fa.coul);const i=d.cards.indexOf(c);
-  const il=c.img&&imgUrl(c.img)?`<img src="${imgUrl(c.img)}" alt="">`:(c.emo==="-"?"":`<span class="em">${esc(c.emo||d.emo||"")}</span>`);
+  const il=c.img&&imgUrl(c.img)?`<img src="${imgUrl(c.img)}" alt="">`:(c.emo==="-"?"":(!c.emo&&d.img&&imgUrl(d.img)?`<img src="${imgUrl(d.img)}" alt="">`:`<span class="em">${esc(c.emo||d.emo||"")}</span>`));
   const sansIl=c.emo==="-"&&!c.img;
   const ch=d.champs.length?`<div class="cd-ch">${d.champs.map((l,k)=>(c.v&&c.v[k])?`<div class="r"><span class="l">${esc(l)}</span><span class="v">${esc(c.v[k])}</span></div>`:"").join("")}</div>`:"";
   const hd=(d.famHaut!==false||c.pts)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${c.pts?`<span class="cd-pt">${esc(c.pts)}</span>`:""}</div>`:"";
@@ -3119,6 +3122,7 @@ function go(v){vue=v;$$("section.view").forEach(s=>s.hidden=s.id!=="v-"+v);$$(".
   window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
 function rSel(){const s=$("#jeuSel");s.innerHTML=S.decks.map(d=>`<option value="${d.id}"${d.id===S.cur?" selected":""}>${esc(d.nom)}</option>`).join("")}
+$("#t-jeu").onchange=e=>{S.cur=e.target.value;edId=null;tirage=null;sauver();rTirer();toast("Jeu choisi : "+D().nom+".")};
 $("#jeuSel").onchange=e=>{S.cur=e.target.value;edId=null;tirage=null;sauver();go(vue)};
 function maj(){const d=D();if(d)d.maj=Date.now();sauver()}
 
@@ -3142,7 +3146,7 @@ $("#jeuxListe").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;co
 $("#modsListe").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MODELES.find(x=>x.k===b.dataset.m);const d=depuisModele(m);S.decks.push(d);S.cur=d.id;edId=null;tirage=null;sauver();toast(`Jeu « ${d.nom} » créé avec ${plur(d.cards.length,"carte")}.`);go(d.cards.length>6?"cartes":"modele")};
 
 /* export / import */
-function exporter(ds){const out={app:"cartes-eps",v:1,decks:clone(ds),images:{}};ds.forEach(d=>{[d.dos.img,...d.cards.map(c=>c.img)].forEach(id=>{if(id&&IMG[id])out.images[id]=IMG[id].data})});
+function exporter(ds){const out={app:"cartes-eps",v:1,decks:clone(ds),images:{}};ds.forEach(d=>{[d.dos.img,d.img,...d.cards.map(c=>c.img)].forEach(id=>{if(id&&IMG[id])out.images[id]=IMG[id].data})});
   download(fichier(ds.length===1?ds[0].nom:"Mes jeux de cartes EPS")+".json",JSON.stringify(out),"application/json");toast("Fichier enregistré dans vos téléchargements.")}
 function importer(file){const fr=new FileReader();fr.onload=()=>{try{const o=JSON.parse(fr.result);if(!o||!Array.isArray(o.decks))throw 0;
   Object.entries(o.images||{}).forEach(([k,v])=>{if(typeof v==="string"&&v.startsWith("data:image/"))idbPut(k,v)});
@@ -3166,10 +3170,13 @@ function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   $("#m-addch").disabled=d.champs.length>=4;
   $("#m-fams").innerHTML=d.cats.map((c,i)=>`<div class="fam" data-i="${i}"><input type="text" value="${esc(c.nom)}" maxlength="24" data-fn="${i}" aria-label="Nom de la famille"><span class="muted small">${plur(d.cards.filter(x=>x.cat===c.id).length,"carte")}</span><button class="btn sm danger" type="button" data-delf="${i}"${d.cats.length<2?" disabled":""} aria-label="Retirer la famille">✕</button><div class="sws" data-sw="${i}"></div></div>`).join("");
   $$("#m-fams [data-sw]").forEach(el=>{const i=+el.dataset.sw;swGrid(el,d.cats[i].coul,k=>{d.cats[i].coul=k;maj();pvM()})});
-  emoGrid("#m-emo",d.emo,e=>{d.emo=e;maj();pvM()});pvM()}
+  emoGrid("#m-emo",d.img?"":d.emo,e=>{d.emo=e;d.img=null;nettoyerImages();maj();rModele()});$("#m-noimg").hidden=!d.img;pvM()}
 function pvM(){const d=D();pvDuo($("#m-pv"),d,exemple(d),pxPv())}
 ["nom","apsa","credit","regle"].forEach(k=>$("#m-"+k).addEventListener("input",e=>{const d=D();d[k]=e.target.value;if(k==="nom"){$("#mTitre").textContent=d.nom||"Jeu";rSel()}maj();if(k!=="regle")pvM()}));
 $("#m-qui").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().qui=b.dataset.v;maj();rModele()};
+$("#m-imgb").onclick=()=>$("#m-imgf").click();
+$("#m-imgf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=await lireImage(f);const id="i"+uid();idbPut(id,data);D().img=id;nettoyerImages();maj();rModele();toast("Image commune ajoutée.")}catch(x){toast("Image illisible.")}};
+$("#m-noimg").onclick=()=>{D().img=null;nettoyerImages();maj();rModele()};
 $("#m-num").onchange=e=>{D().num=e.target.checked;maj();pvM()};
 $("#m-famdos").onchange=e=>{D().famHaut=e.target.checked;maj();pvM()};
 $("#m-gab").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;D().gab=b.dataset.g;maj();rModele()};
@@ -3212,12 +3219,17 @@ $("#c-chs").addEventListener("input",e=>{const k=e.target.dataset.v;if(k==null)r
 $("#c-emob").onclick=()=>{const g=$("#c-emos");g.hidden=!g.hidden;if(!g.hidden)emoGrid("#c-emos",cur().emo,e=>{const c=cur();c.emo=e;if(c.img){const o=c.img;c.img=null;setTimeout(nettoyerImages,0)}maj();pvC()})};
 $("#c-noimg").onclick=()=>{const c=cur();c.emo="-";c.img=null;nettoyerImages();maj();pvC()};
 $("#c-imgb").onclick=()=>$("#c-imgf").click();
-$("#c-imgf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=await lireImage(f);const id="i"+uid();idbPut(id,data);const c=cur();c.img=id;c.emo="";nettoyerImages();maj();pvC()}catch(x){toast("Image illisible.")}};
+$("#c-photo").onclick=()=>$("#c-photof").click();
+async function imageCarte(f){if(!f||!/^image\//.test(f.type))return toast("Ce fichier n’est pas une image.");const c=cur();if(!c)return;try{const data=await lireImage(f);const id="i"+uid();idbPut(id,data);c.img=id;c.emo="";nettoyerImages();maj();pvC();toast("Image ajoutée à la carte.")}catch(x){toast("Image illisible.")}}
+$("#c-photof").onchange=e=>{const f=e.target.files[0];e.target.value="";imageCarte(f)};
+["dragover","drop"].forEach(t=>$("#c-pv").addEventListener(t,e=>{e.preventDefault();if(t==="drop"){const f=e.dataTransfer.files&&e.dataTransfer.files[0];imageCarte(f)}}));
+document.addEventListener("paste",e=>{if(vue!=="cartes"||!cur())return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();imageCarte(it.getAsFile())}});
+$("#c-imgf").onchange=e=>{const f=e.target.files[0];e.target.value="";imageCarte(f)};
 $("#c-dup").onclick=()=>{const d=D(),c=cur();const n=clone(c);n.id=uid();d.cards.splice(d.cards.indexOf(c)+1,0,n);edId=n.id;maj();rCartes();toast("Carte dupliquée.")};
 $("#c-del").onclick=()=>{const d=D(),c=cur();const i=d.cards.indexOf(c);const sauv=clone(d.cards);d.cards.splice(i,1);edId=d.cards[Math.min(i,d.cards.length-1)]?d.cards[Math.min(i,d.cards.length-1)].id:null;maj();rCartes();toast("Carte supprimée.","Annuler",()=>{d.cards=sauv;edId=c.id;maj();rCartes()})};
 
 /* ===== GÉNÉRER ===== */
-let outil="texte",genL=[];
+let outil="texte",genL=[],genImgs=[];
 const G={texte:"## Tête haute\nTu cours en regardant devant toi pendant tout le tour.\n\n## Relais\nTu passes le témoin à un camarade de ton choix.",tableau:"",cA:"Course avant\nCourse arrière\nPas chassés\nSautillés",cB:"en 10 secondes\nen tapant dans les mains\nles yeux fermés 3 secondes",cC:"",cTi:"{A}",cTx:"{B}",cMode:"tout",cN:"10",s1:"1",s2:"20",sTi:"Balise {n}",sTx:"",fam:""};
 const COLS=[["","Ignorer"],["titre","Titre"],["texte","Texte"],["fam","Famille"],["emo","Pictogramme"],["pts","Valeur"],["qr","Lien QR"],["n","Exemplaires"]];
 function analyseTab(t){t=t.replace(/\r/g,"");const l1=t.split("\n")[0]||"";const sep=l1.includes("\t")?"\t":(l1.includes(";")?";":",");const rows=[];let row=[],cell="",q=false;
@@ -3233,10 +3245,13 @@ function rGenerer(){rSel();$$("#g-outil button").forEach(b=>b.setAttribute("aria
   if(outil==="texte")h=`<p class="muted small">Une carte par paragraphe (laissez une ligne vide entre deux cartes). Une ligne qui commence par « ## » donne le titre.${d.champs.length?` Pour les rubriques, écrivez par exemple « ${esc(d.champs[0])} : … » sur une ligne.`:""} Une ligne « [Famille] » range la carte dans une famille.</p><textarea id="g-t" rows="14">${esc(G.texte)}</textarea>${famSel}`;
   if(outil==="tableau")h=`<p class="muted small">Copiez des lignes depuis un tableur (Excel, LibreOffice, Google Sheets) ou un fichier CSV, et collez-les ici. Une ligne = une carte.${ch}</p><textarea id="g-tab" rows="10" placeholder="Titre	Texte	Famille">${esc(G.tableau)}</textarea><div class="row"><button class="btn sm" type="button" id="g-csvf">Ouvrir un fichier CSV</button><input type="file" id="g-csv" accept=".csv,.txt,text/csv" hidden><button class="btn sm" type="button" id="g-mod">Télécharger un tableau à remplir</button><button class="btn sm" type="button" id="g-exp">Exporter les cartes du jeu</button></div><div id="g-map"></div>${famSel}`;
   if(outil==="combi")h=`<p class="muted small">Chaque ligne de A est croisée avec chaque ligne de B (et de C si vous la remplissez). Écrivez {A}, {B} ou {C} dans le titre et le texte.</p><div class="f3"><div><label class="f" for="g-a">Liste A</label><textarea id="g-a" rows="7">${esc(G.cA)}</textarea></div><div><label class="f" for="g-b">Liste B</label><textarea id="g-b" rows="7">${esc(G.cB)}</textarea></div><div><label class="f" for="g-c">Liste C (facultative)</label><textarea id="g-c" rows="7">${esc(G.cC)}</textarea></div></div><div class="f2"><div><label class="f" for="g-cti">Titre</label><input type="text" id="g-cti" value="${esc(G.cTi)}"></div><div><label class="f" for="g-ctx">Texte</label><input type="text" id="g-ctx" value="${esc(G.cTx)}"></div></div><div class="f2"><div><span class="f">Cartes</span><div class="seg full" id="g-cm"><button type="button" data-v="tout" aria-pressed="${G.cMode==="tout"}">Toutes les combinaisons</button><button type="button" data-v="hasard" aria-pressed="${G.cMode==="hasard"}">Au hasard</button></div></div><div><label class="f" for="g-cn">Nombre au hasard</label><input type="number" id="g-cn" min="1" max="200" value="${esc(G.cN)}"${G.cMode==="tout"?" disabled":""}></div></div>${famSel}`;
+  if(outil==="images")h=`<p class="muted small">Choisissez plusieurs images d’un coup (photos d’exercices, schémas, pictogrammes) : chaque image devient une carte. Le nom du fichier peut servir de titre.</p><div class="row"><button class="btn main" type="button" id="g-imgs">🖼️ Choisir des images</button><input type="file" id="g-imgf" accept="image/*" multiple hidden><span class="compte" id="g-imgn">${genImgs.length?plur(genImgs.length,"image choisie","images choisies"):"Aucune image choisie"}</span></div><label class="tog"><input type="checkbox" id="g-ititre"${G.iTitre!==false?" checked":""}> Le nom du fichier devient le titre</label><div><label class="f" for="g-itx">Texte de chaque carte (facultatif)</label><input type="text" id="g-itx" value="${esc(G.iTx||"")}"></div>${famSel}`;
   if(outil==="serie")h=`<p class="muted small">Pour des balises de course d’orientation, des numéros de plots, de postes ou de défis. Écrivez {n} là où le numéro doit apparaître.</p><div class="f2"><div><label class="f" for="g-s1">De</label><input type="number" id="g-s1" value="${esc(G.s1)}"></div><div><label class="f" for="g-s2">À</label><input type="number" id="g-s2" value="${esc(G.s2)}"></div></div><div class="f2"><div><label class="f" for="g-sti">Titre</label><input type="text" id="g-sti" value="${esc(G.sTi)}"></div><div><label class="f" for="g-stx">Texte</label><input type="text" id="g-stx" value="${esc(G.sTx)}"></div></div>${famSel}`;
   $("#g-form").innerHTML=h;lierGen();calcGen()}
 function lierGen(){const f=$("#g-form");f.oninput=e=>{const id=e.target.id;const m={"g-t":"texte","g-tab":"tableau","g-a":"cA","g-b":"cB","g-c":"cC","g-cti":"cTi","g-ctx":"cTx","g-cn":"cN","g-s1":"s1","g-s2":"s2","g-sti":"sTi","g-stx":"sTx"};if(m[id]){G[m[id]]=e.target.value;if(id==="g-tab")mapCols=null}calcGen()};
   f.onchange=e=>{if(e.target.id==="g-fam"){G.fam=e.target.value;calcGen()}if(e.target.dataset.col!=null){mapCols[+e.target.dataset.col]=e.target.value;calcGen()}};
+  const gi=$("#g-imgs");if(gi){gi.onclick=()=>$("#g-imgf").click();$("#g-imgf").onchange=async e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)).slice(0,120);e.target.value="";if(!fs.length)return;$("#g-imgn").textContent="Préparation des images…";genImgs=[];for(const f of fs){try{genImgs.push({nom:f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim(),data:await lireImage(f)})}catch(x){}}rGenerer()};
+    $("#g-ititre").onchange=e=>{G.iTitre=e.target.checked;calcGen()};$("#g-itx").oninput=e=>{G.iTx=e.target.value;calcGen()}}
   const cm=$("#g-cm");if(cm)cm.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;G.cMode=b.dataset.v;rGenerer()};
   const cf=$("#g-csvf");if(cf){cf.onclick=()=>$("#g-csv").click();$("#g-csv").onchange=e=>{const fi=e.target.files[0];if(!fi)return;const fr=new FileReader();fr.onload=()=>{G.tableau=String(fr.result).replace(/^\uFEFF/,"");mapCols=null;rGenerer()};fr.readAsText(fi)};
     $("#g-mod").onclick=()=>{const d=D();csv(fichier(d.nom)+" tableau à remplir.csv",[["Famille","Titre","Texte",...d.champs,"Pictogramme","Valeur","Lien","Exemplaires"],[d.cats[0].nom,"Exemple","Le texte de la carte",...d.champs.map(()=>""),"","","","1"]])};
@@ -3257,10 +3272,11 @@ function calcGen(){const d=D();const fam=($("#g-fam")||{}).value||d.cats[0].id;G
     const rep=(t,[a,b,c])=>t.replace(/\{A\}/gi,a).replace(/\{B\}/gi,b).replace(/\{C\}/gi,c).replace(/\s+/g," ").trim();let sel=tout;if(G.cMode==="hasard")sel=shuffle(tout.slice()).slice(0,Math.max(1,Math.min(200,parseInt(G.cN)||1)));
     if(A.length||B.length)L=sel.slice(0,500).map(x=>nc({titre:rep(G.cTi,x),texte:rep(G.cTx,x)}))}
   if(outil==="serie"){let a=parseInt(G.s1),b=parseInt(G.s2);if(!isNaN(a)&&!isNaN(b)){if(b<a)[a,b]=[b,a];b=Math.min(b,a+299);for(let n=a;n<=b;n++)L.push(nc({titre:G.sTi.replace(/\{n\}/gi,n),texte:G.sTx.replace(/\{n\}/gi,n)}))}}
+  if(outil==="images"){genImgs.forEach(g=>{if(!g.id){g.id="i"+uid();IMG[g.id]={data:g.data,url:urlDe(g.data)}}L.push(nc({titre:G.iTitre!==false?g.nom:"",texte:G.iTx||"",img:g.id}))})}
   genL=L;$("#g-nb").textContent=L.length?plur(L.length,"carte prête","cartes prêtes"):"Aucune carte pour l’instant";$("#g-ajout").disabled=$("#g-remp").disabled=!L.length;
   const dd=Object.assign({},d,{cats:[...d.cats,...genFams],cards:L});const pv=$("#g-pv");const px=innerWidth<500?120:140;
   pv.innerHTML=L.slice(0,6).map(c=>carteHTML(dd,c,{px})).join("")+(L.length>6?`<div class="compte" style="align-self:center">+ ${L.length-6}</div>`:"");if(!L.length)pv.innerHTML='<p class="muted" style="align-self:center">L’aperçu des cartes s’affiche ici.</p>';ajuster(pv)}
-function appliquerGen(rempl){const d=D();const avant=clone(d);if(rempl){d.cards=[];}d.cats.push(...genFams);d.cards.push(...genL);edId=genL[0]&&genL[0].id;const n=genL.length;maj();rSel();
+function appliquerGen(rempl){const d=D();genL.forEach(c=>{if(c.img&&IMG[c.img])idbPut(c.img,IMG[c.img].data)});if(outil==="images")genImgs=[];const avant=clone(d);if(rempl){d.cards=[];}d.cats.push(...genFams);d.cards.push(...genL);edId=genL[0]&&genL[0].id;const n=genL.length;maj();rSel();
   toast(`${plur(n,"carte ajoutée","cartes ajoutées")} à « ${d.nom} ».`,"Annuler",()=>{const i=S.decks.indexOf(d);S.decks[i]=avant;maj();go(vue)});go("cartes")}
 $("#g-outil").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;outil=b.dataset.o;mapCols=null;rGenerer()};
 $("#g-ajout").onclick=()=>appliquerGen(false);
@@ -3326,6 +3342,7 @@ addEventListener("beforeprint",()=>{if(vue!=="imprimer")go("imprimer");$$("#pv .
 /* ===== TIRER ===== */
 let tirage=null,chronoT=null;
 function rTirer(){const d=D(),t=S.t;rSel();$("#t-titre").textContent=d.nom;
+  $("#t-jeu").innerHTML=S.decks.map(x=>`<option value="${x.id}"${x.id===S.cur?" selected":""}>${esc(x.nom)} (${plur(x.cards.length,"carte")})</option>`).join("");
   const fs=t.fams&&t.jeu===d.id?t.fams:d.cats.map(c=>c.id);t.fams=fs;t.jeu=d.id;
   $("#t-fams").innerHTML=d.cats.map(f=>`<button class="chip" type="button" data-tf="${f.id}" aria-pressed="${fs.includes(f.id)}"><span class="pt" style="--sw:${coul(f.coul).b}"></span>${esc(f.nom)}</button>`).join("");
   $$("#t-nb button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===t.nb));$$("#t-dur button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===t.dur));$("#t-remise").checked=!!t.remise;
