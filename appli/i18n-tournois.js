@@ -1141,6 +1141,7 @@ EPSM_I18N.add({
 "Absent : toucher pour remettre présent": "Absent: tap to mark present",
 "ne correspondent plus aux nouvelles poules et seront effacés. Continuer ?": "no longer fit the new groups and will be deleted. Continue?",
 "ne correspond plus aux nouvelles poules et sera effacé. Continuer ?": "no longer fits the new groups and will be deleted. Continue?",
+"Créez d'abord un tournoi.":"Create a tournament first.",
 "Tournois et défis en images": "Tournois et défis in pictures",
 "Neuf affiches pour découvrir l'application et la présenter à vos collègues.": "Nine posters to discover the app and show it to your colleagues (in French).",
 "Voir les affiches": "See the posters"
