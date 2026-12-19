@@ -3056,8 +3056,9 @@ const KEY="cartes-eps-v1";
 let S=null;
 function defaut(){return{v:1,cur:null,decks:[],p:{fmt:"std",mode:"rv",gap:"3",gapV:2,mar:"7",dx:"0",cop:"1",cut:true,eco:false,regle:false,fams:null},t:{nb:1,dur:0,remise:false,mode:"pioche",main:5,max:3,noms:["Joueur 1","Joueur 2"],M:null},vu:{}}}
 function charger(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
-  if(!S||!S.decks){S=defaut();const d=depuisModele(MODELES.find(m=>m.k==="afc"));d.nom="Mon premier jeu";S.decks.push(d);S.cur=d.id}
+  if(!S||!S.decks){S=defaut();const d=depuisModele(MODELES.find(m=>m.k==="afc"));d.nom="Mon premier jeu";d.cree=null;S.decks.push(d);S.cur=d.id}
   S.p=Object.assign(defaut().p,S.p||{});S.t=Object.assign(defaut().t,S.t||{});
+  {const tous=new Set(S.decks.map(d=>d.nom)),vus=new Set();S.decks.forEach(d=>{if(vus.has(d.nom)){let k=2;while(tous.has(d.nom+" "+k))k++;d.nom=d.nom+" "+k;tous.add(d.nom)}vus.add(d.nom)})}
   if(S.p&&!S.p.gapV){S.p.gap="3";S.p.gapV=2}
   if(!S.decks.find(d=>d.id===S.cur))S.cur=S.decks[0]&&S.decks[0].id}
 let saveT;function sauver(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Mémoire du navigateur pleine : allégez les images ou exportez vos jeux.")}},250)}
@@ -3079,9 +3080,10 @@ function nettoyerImages(){const u=imagesUtilisees();Object.keys(IMG).forEach(k=>
 
 /* ===== MODÈLES → JEU ===== */
 const LET={A:"Avantage",C:"Contrainte",T:"Attaque",D:"Défense",F:"Fun"};
+function nomLibre(n,sauf){const pris=new Set(S.decks.filter(x=>x!==sauf).map(x=>x.nom));if(!pris.has(n))return n;let k=2;while(pris.has(n+" "+k))k++;return n+" "+k}
 function depuisModele(m){const j=m.jeu;const d={id:uid(),nom:j.nom||m.n,apsa:j.apsa||"",qui:j.qui||null,credit:m.grp==="Mes jeux EPS Mania"?"Christophe Honthaas · EPS Mania":"",gab:j.gab,champs:j.champs.slice(),
   cats:j.cats.map(([nom,c])=>({id:uid(),nom,coul:c})),emo:m.emo,num:false,famHaut:true,regle:j.regle||"",
-  dos:{mode:"commun",titre:j.dos.titre,sous:"",coul:j.dos.coul,motif:j.dos.motif,emoji:j.dos.emoji,img:null,fam:false},fmt:m.grp==="Mes jeux EPS Mania"?"grand":"std",cards:[],maj:Date.now()};
+  dos:{mode:"commun",titre:j.dos.titre,sous:"",coul:j.dos.coul,motif:j.dos.motif,emoji:j.dos.emoji,img:null,fam:false},fmt:m.grp==="Mes jeux EPS Mania"?"grand":"std",cards:[],maj:Date.now(),mod:m.k};d.cree=d.maj;d.nom=nomLibre(d.nom);
   const cid=n=>(d.cats.find(c=>c.nom===n)||d.cats[0]).id;
   if(m.q)m.q.forEach(([l,ti,a,b,c])=>d.cards.push({id:uid(),cat:cid(LET[l]),titre:ti,texte:"",v:[a,b,c],emo:"",img:null,pts:"",qr:"",n:1}));
   if(m.t)m.t.forEach(([l,tx])=>{let ti="",t=tx;const mm=tx.match(/^([A-ZÀ-Ýa-zà-ÿ ’'-]{3,22}) : (.+)$/);if(mm&&/^[A-ZÀ-Ý]/.test(mm[1])&&mm[1].split(" ").length<=3){ti=mm[1];t=mm[2].charAt(0).toUpperCase()+mm[2].slice(1)}d.cards.push({id:uid(),cat:cid(LET[l]),titre:ti,texte:t,v:[],emo:"",img:null,pts:"",qr:"",n:1})});
@@ -3125,9 +3127,12 @@ function go(v){vue=v;$$("section.view").forEach(s=>s.hidden=s.id!=="v-"+v);$$(".
   if(v!=="tirer"&&document.body.classList.contains("plein"))document.body.classList.remove("plein");
   window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
-function rSel(){const s=$("#jeuSel");s.innerHTML=S.decks.map(d=>`<option value="${d.id}"${d.id===S.cur?" selected":""}>${esc(d.nom)}</option>`).join("")}
-$("#t-jeu").onchange=e=>{S.cur=e.target.value;edId=null;tirage=null;sauver();rTirer();toast("Jeu choisi : "+D().nom+".")};
-$("#jeuSel").onchange=e=>{S.cur=e.target.value;edId=null;tirage=null;sauver();go(vue)};
+function rSel(){const s=$("#jeuSel");const op=d=>`<option value="${d.id}"${d.id===S.cur?" selected":""}>${esc(d.nom)}</option>`;
+  if(S.decks.length<=6){s.innerHTML=S.decks.map(op).join("");return}
+  const rec=S.decks.slice().sort((x,y)=>(y.vu||y.maj||0)-(x.vu||x.maj||0)).slice(0,5);const autres=S.decks.filter(d=>!rec.includes(d)).sort((x,y)=>x.nom.localeCompare(y.nom,"fr"));
+  s.innerHTML=`<optgroup label="Jeux récents">${rec.map(op).join("")}</optgroup><optgroup label="Tous les autres, de A à Z">${autres.map(op).join("")}</optgroup>`}
+$("#t-jeu").onchange=e=>{S.cur=e.target.value;D().vu=Date.now();edId=null;tirage=null;sauver();rTirer();toast("Jeu choisi : "+D().nom+".")};
+$("#jeuSel").onchange=e=>{S.cur=e.target.value;D().vu=Date.now();edId=null;tirage=null;sauver();go(vue)};
 function maj(){const d=D();if(d)d.maj=Date.now();sauver()}
 
 /* ===== ACCUEIL ===== */
@@ -3147,7 +3152,7 @@ $("#jeuxListe").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;co
   if(a==="dup"){const n=clone(d);n.id=uid();n.nom=d.nom+" (copie)";n.cards.forEach(c=>c.id=uid());const map={};n.cats.forEach(c=>{const o=c.id;c.id=uid();map[o]=c.id});n.cards.forEach(c=>c.cat=map[c.cat]||c.cat);S.decks.splice(S.decks.indexOf(d)+1,0,n);sauver();rJeux();toast("Jeu dupliqué.")}
   if(a==="exp")exporter([d]);
   if(a==="sup")confirmer(`Supprimer « ${d.nom} » et ses ${d.cards.length} cartes ?`,"Supprimer",()=>{S.decks=S.decks.filter(x=>x!==d);if(!S.decks.length){const n=depuisModele(MODELES.find(m=>m.k==="vide"));S.decks.push(n)}if(S.cur===id)S.cur=S.decks[0].id;nettoyerImages();sauver();rJeux();toast("Jeu supprimé.")})};
-$("#modsListe").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MODELES.find(x=>x.k===b.dataset.m);const d=depuisModele(m);S.decks.push(d);S.cur=d.id;edId=null;tirage=null;sauver();toast(`Jeu « ${d.nom} » créé avec ${plur(d.cards.length,"carte")}.`);go(d.cards.length>6?"cartes":"modele")};
+$("#modsListe").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=MODELES.find(x=>x.k===b.dataset.m);const deja=S.decks.find(x=>x.mod===m.k&&x.cree&&x.maj===x.cree);if(deja){S.cur=deja.id;deja.vu=Date.now();edId=null;tirage=null;sauver();toast(`Vous aviez déjà « ${deja.nom} », encore intact : je l’ouvre plutôt que d’en créer un second.`);go(deja.cards.length>6?"cartes":"modele");return}const d=depuisModele(m);S.decks.push(d);S.cur=d.id;edId=null;tirage=null;sauver();toast(`Jeu « ${d.nom} » créé avec ${plur(d.cards.length,"carte")}.`);go(d.cards.length>6?"cartes":"modele")};
 
 /* export / import */
 function exporter(ds){const out={app:"cartes-eps",v:1,decks:clone(ds),images:{}};ds.forEach(d=>{[d.dos.img,d.img,...d.cards.map(c=>c.img)].forEach(id=>{if(id&&IMG[id])out.images[id]=IMG[id].data})});
@@ -3440,7 +3445,7 @@ $("#b-theme").onclick=()=>theme(document.documentElement.getAttribute("data-them
 $("#b-fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 $("#b-set").onclick=()=>{const d=D();dlg(`<h2>Sauvegarde et partage</h2><p class="muted small">Vos jeux restent dans ce navigateur. Pour les garder ailleurs, les partager avec un collègue ou les ouvrir sur un autre appareil, enregistrez-les dans un fichier, puis importez ce fichier depuis « Mes jeux ».</p><div class="stack" style="margin-top:14px"><button class="btn" id="s1">Enregistrer « ${esc(d.nom)} » dans un fichier</button><button class="btn" id="s2">Enregistrer tous mes jeux (${S.decks.length})</button><button class="btn" id="s3">Importer un fichier</button><button class="btn danger" id="s4">Tout effacer de ce navigateur</button></div><div class="row end" style="margin-top:16px"><button class="btn" data-close>Fermer</button></div>`,(r,close)=>{
   $("#s1",r).onclick=()=>{close();exporter([d])};$("#s2",r).onclick=()=>{close();exporter(S.decks)};$("#s3",r).onclick=()=>{close();$("#f-imp").click()};
-  $("#s4",r).onclick=()=>{close();confirmer("Effacer tous les jeux de ce navigateur ? Pensez à les enregistrer avant.","Tout effacer",()=>{S=defaut();const n=depuisModele(MODELES.find(m=>m.k==="afc"));n.nom="Mon premier jeu";S.decks.push(n);S.cur=n.id;nettoyerImages();sauver();go("accueil")})}})};
+  $("#s4",r).onclick=()=>{close();confirmer("Effacer tous les jeux de ce navigateur ? Pensez à les enregistrer avant.","Tout effacer",()=>{S=defaut();const n=depuisModele(MODELES.find(m=>m.k==="afc"));n.nom="Mon premier jeu";n.cree=null;S.decks.push(n);S.cur=n.id;nettoyerImages();sauver();go("accueil")})}})};
 
 /* ===== DÉMARRAGE ===== */
 (async function(){charger();theme(document.documentElement.getAttribute("data-theme")||"light");await idbOpen();(await idbAll()).forEach(([k,v])=>{IMG[k]={data:v,url:urlDe(v)}});
