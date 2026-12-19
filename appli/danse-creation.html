@@ -384,7 +384,6 @@ label.opt small{color:var(--muted)}
 .fsheet .crt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fsheet .crt>div{border:1.3px solid #B9B3A8;border-radius:8px;padding:8px 10px;break-inside:avoid}
 .fsheet .crt b{display:block;font:700 14px/1.2 "Barlow Condensed",Arial,sans-serif;margin-bottom:2px}
-.expz .fsheet{background:#fff;padding:0 0 6mm}
 @media print{
   #printzone .fsheet{page-break-after:always;break-after:page;max-width:none;padding:0}
   #printzone .fsheet:last-child{page-break-after:auto;break-after:auto}
@@ -612,7 +611,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 19 décembre 2026, 8 h 10 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 8 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -1898,24 +1897,111 @@ function docCartes(){const h=(t,sub)=>`<div class="fh"><div><b>${esc(t)}</b><spa
   +`<div class="fsheet">${h("Cartes Variation","Les cinq paramètres")}<p class="fm">Tire un paramètre, puis une composante : rejoue ta phrase en la transformant.</p><div class="crt">${PARAMS.map(p=>`<div><b>${esc(p.nom)}</b>${p.comp.map(esc).join("<br>")}</div>`).join("")}</div></div>`;}
 function docOf(k){if(k==="fiche")return {h:ficheHtml(),n:"fiche du public",land:S.fiche.fmt==="tab"};if(k==="tirage")return {h:docTirage(),n:"tirage"};if(k==="projet"){const p=curPj();return {h:docProjet(),n:"projet "+(p&&p.nom||"")};}return {h:docCartes(),n:"cartes"};}
 function expName(d,ext){return cleanName("Danse de création "+C().nom+" "+d.n)+"."+ext;}
-function wordOf(d){const z=document.createElement("div");z.innerHTML=d.h;
- z.querySelectorAll(".cb").forEach(x=>x.replaceWith("☐ "));z.querySelectorAll("i").forEach(x=>x.replaceWith("____________________"));
- z.querySelectorAll(".lines").forEach(x=>{x.innerHTML="<p>______________________________________________________________</p><p>______________________________________________________________</p>";x.removeAttribute("class");});
- z.querySelectorAll(".fsheet").forEach((x,i)=>{if(i)x.insertAdjacentHTML("beforebegin",'<br clear="all" style="page-break-before:always">');});z.querySelectorAll(".fl2>span").forEach((sp,i)=>{if(i)sp.insertAdjacentText("beforebegin","   ·   ");});z.querySelectorAll(".crt b,.fh b").forEach(b=>b.insertAdjacentHTML("afterend","<br>"));
- z.querySelectorAll(".crt").forEach(x=>{const t=document.createElement("table");t.className="fx";const cells=[...x.children];for(let i=0;i<cells.length;i+=2){const tr=t.insertRow();[cells[i],cells[i+1]].forEach(cc=>{const td=tr.insertCell();if(cc)td.innerHTML=cc.innerHTML;});}x.replaceWith(t);});
- z.querySelectorAll("table").forEach(t=>{t.setAttribute("border","1");t.setAttribute("cellspacing","0");t.setAttribute("cellpadding","5");t.setAttribute("width","100%");t.style.borderCollapse="collapse";});
- z.querySelectorAll("td,th").forEach(c=>{c.style.border="1px solid #B9B3A8";c.style.padding="4pt 6pt";c.style.verticalAlign="top";});
- z.querySelectorAll(".fh b").forEach(b=>{b.style.fontSize="18pt";});z.querySelectorAll(".fh").forEach(h=>{h.removeAttribute("class");h.insertAdjacentHTML("afterend",'<hr size="2" noshade>');});
- const css=`body{font-family:Arial,sans-serif;font-size:11pt;color:#1C1E21}b{font-weight:bold}.fh{border-bottom:2pt solid #1C1E21;margin-bottom:6pt;padding-bottom:4pt}.fh b{font-size:18pt;display:block}.fh span,.fm{color:#5B6067;font-size:9.5pt}h4{font-size:12pt;text-transform:uppercase;margin:10pt 0 4pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #B9B3A8;padding:4pt 6pt;vertical-align:top;text-align:left}th{background:#F3F1EC}.sub td{background:#E9E6DF;font-weight:bold}.fg span{margin-right:10pt}p{margin:3pt 0}`;
- return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(d.n)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page Section1{size:${d.land?"29.7cm 21cm;mso-page-orientation:landscape":"21cm 29.7cm"};margin:1.5cm}div.Section1{page:Section1}${css}</style></head><body><div class="Section1">${z.innerHTML}</div></body></html>`;}
-let H2P=null;function loadH2P(){if(window.html2pdf)return Promise.resolve();if(H2P)return H2P;H2P=new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="lib/html2pdf.bundle.min.js";sc.onload=()=>ok();sc.onerror=()=>{H2P=null;ko(new Error("lib"));};document.head.appendChild(sc);});return H2P;}
+/* PDF en vrai texte (jsPDF), dessiné à partir des fiches HTML : pas de capture d'écran. */
+const pdfTxt=s=>String(s||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu,"").replace(/[\u202F\u00A0]/g," ").replace(/\s+/g," ").trim();
+function pdfOf(d){const J=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;const doc=new J({unit:"mm",format:"a4",orientation:d.land?"landscape":"portrait"});
+ const PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=12,W=PW-2*M;let y=M;
+ const INK=[28,30,33],MUT=[91,96,103],LINE=[185,179,168],SOFT=[243,241,236],SUB=[233,230,223];
+ const font=(sz,st,col)=>{doc.setFont("helvetica",st||"normal");doc.setFontSize(sz);doc.setTextColor(...(col||INK));};
+ const lh=sz=>sz*0.42;
+ const need=h=>{if(y+h>PH-M){doc.addPage();y=M;}};
+ const box=(x,yy,s,on)=>{doc.setDrawColor(...INK);doc.setLineWidth(.3);doc.rect(x,yy,s,s);if(on){doc.line(x+.6,yy+.6,x+s-.6,yy+s-.6);doc.line(x+s-.6,yy+.6,x+.6,yy+s-.6);}};
+ const para=(t,sz,st,col,x0,w0)=>{t=pdfTxt(t);if(!t)return;font(sz,st,col);const L=doc.splitTextToSize(t,w0||W);L.forEach(l=>{need(lh(sz)+.6);doc.text(l,x0||M,y+lh(sz)*.8);y+=lh(sz)+.6;});};
+ const blankTxt=el=>{const c=el.cloneNode(true);c.querySelectorAll("i").forEach(i=>i.replaceWith(" ____________________ "));c.querySelectorAll(".cb").forEach(b=>b.remove());c.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));return c.textContent.split("\n").map(pdfTxt).filter(Boolean).join("\n");};
+ const items=(el)=>{/* étiquette en gras + cases à cocher qui passent à la ligne */
+  font(9.5,"normal");const lab=el.querySelector(":scope>b");let x=M;const top=()=>y;need(lh(9.5)+1.5);
+  if(lab){font(9.5,"bold");doc.text(pdfTxt(lab.textContent),M,y+lh(9.5)*.8);x=M+Math.max(22,doc.getTextWidth(pdfTxt(lab.textContent))+3);}
+  const x0=x;[...el.querySelectorAll(":scope>span")].forEach(sp=>{const raw=sp.textContent.trim();let t=pdfTxt(raw),on=null;
+   if(sp.querySelector(".cb"))on=false;if(/^[☐☑]/.test(raw))on=raw[0]==="☑";
+   font(9.5,"normal");const w=(on===null?0:4.2)+doc.getTextWidth(t)+4;
+   if((x+w>M+W||sp.style.display==="block")&&x>x0){y+=lh(9.5)+1.2;need(lh(9.5)+1.2);x=lab?x0:M;}
+   if(on!==null){box(x,y+.6,3,on);x+=4.2;}doc.text(t,x,y+lh(9.5)*.8);x+=doc.getTextWidth(t)+4;});
+  y+=lh(9.5)+2;};
+ const table=(tb)=>{const rows=[...tb.rows];if(!rows.length)return;const n=Math.max(...rows.map(r=>[...r.cells].reduce((a,c)=>a+(c.colSpan||1),0)));
+  const fx=tb.classList.contains("fx");let c0=fx?W*.3:(n<=3?W*.62:n<=5?W*.5:W*.34);if(n===1)c0=W;const cw=n>1?(W-c0)/(n-1):0;
+  const colX=i=>M+(i===0?0:c0+(i-1)*cw),colW=(i,span)=>{let w=0;for(let k=i;k<i+span;k++)w+=k===0?c0:cw;return w;};
+  rows.forEach(r=>{const cells=[...r.cells],isH=cells.every(c=>c.tagName==="TH")&&!fx,sub=r.classList.contains("sub"),tall=r.classList.contains("tall");
+   let ci=0;const lay=cells.map(c=>{const sp=c.colSpan||1,w=colW(ci,sp),x=colX(ci);ci+=sp;const head=c.tagName==="TH";const sz=head||sub?8.8:9.2;font(sz,head||sub||c.querySelector("b")?"bold":"normal");
+    const t=blankTxt(c);const L=t?doc.splitTextToSize(t,w-3):[];return {c,x,w,L,sz,cb:!!c.querySelector(".cb"),head};});
+   let h=Math.max(6,...lay.map(o=>o.L.length*(lh(o.sz)+.5)+2.6));if(tall)h=Math.max(h,13);need(h);
+   lay.forEach((o,k)=>{if(sub||isH||(o.head&&fx)){doc.setFillColor(...(sub?SUB:SOFT));doc.rect(o.x,y,o.w,h,"F");}
+    doc.setDrawColor(...LINE);doc.setLineWidth(.25);doc.rect(o.x,y,o.w,h);
+    font(o.sz,o.head||sub?"bold":"normal");const center=!fx&&k>0&&!sub;
+    o.L.forEach((l,j)=>doc.text(l,center?o.x+o.w/2:o.x+1.5,y+1.6+lh(o.sz)*.8+j*(lh(o.sz)+.5),center?{align:"center"}:undefined));
+    if(o.cb&&!o.L.length)box(o.x+o.w/2-1.6,y+h/2-1.6,3.2,false);});
+   y+=h;});y+=2;};
+ const cards=(el)=>{const cs=[...el.children],cw=(W-4)/2;for(let i=0;i<cs.length;i+=2){const pair=[cs[i],cs[i+1]].filter(Boolean).map(c=>{const b=c.querySelector("b"),tt=pdfTxt(b?b.textContent:""),cl=c.cloneNode(true);const bb=cl.querySelector("b");if(bb)bb.remove();cl.querySelectorAll("br").forEach(br=>br.replaceWith(" · "));
+    font(9,"normal");const L=doc.splitTextToSize(pdfTxt(cl.textContent),cw-5);return {tt,L};});
+   const h=Math.max(...pair.map(p=>6+p.L.length*(lh(9)+.5)+2));need(h+2);
+   pair.forEach((p,k)=>{const x=M+k*(cw+4);doc.setDrawColor(...LINE);doc.setLineWidth(.3);doc.roundedRect(x,y,cw,h,1.5,1.5);font(10.5,"bold");doc.text(p.tt,x+2.5,y+4.6);font(9,"normal");p.L.forEach((l,j)=>doc.text(l,x+2.5,y+8.6+j*(lh(9)+.5)));});
+   y+=h+3;}};
+ const z=document.createElement("div");z.innerHTML=d.h;
+ [...z.querySelectorAll(".fsheet")].forEach((sh,si)=>{if(si){doc.addPage();y=M;}
+  [...sh.children].forEach(el=>{const c=el.classList;
+   if(c.contains("fh")){const b=el.querySelector("b"),sp=el.querySelector("div>span"),fl=el.querySelector(".fl");
+    font(17,"bold");doc.text(pdfTxt(b&&b.textContent),M,y+6);if(fl){font(9.5,"normal");doc.text(blankTxt(fl),M+W,y+6,{align:"right"});}
+    if(sp){font(8.5,"normal",MUT);doc.text(pdfTxt(sp.textContent),M,y+10.5);}y+=13;doc.setDrawColor(...INK);doc.setLineWidth(.6);doc.line(M,y,M+W,y);y+=3;}
+   else if(c.contains("fl2"))para([...el.children].map(blankTxt).join("     "),9.5,"normal");
+   else if(c.contains("fm"))para(el.textContent,8.8,"normal",MUT);
+   else if(el.tagName==="H4"){y+=2;need(8);const sm=el.querySelector("small");const t=pdfTxt(el.childNodes[0]&&el.childNodes[0].textContent||el.textContent).toUpperCase();font(10.5,"bold");doc.text(t,M,y+4);if(sm){const w=doc.getTextWidth(t);font(8.5,"normal",MUT);doc.text(pdfTxt(sm.textContent),M+w+2,y+4);}y+=6.5;}
+   else if(c.contains("fg"))items(el);
+   else if(el.tagName==="TABLE")table(el);
+   else if(c.contains("lines")){[0,1].forEach(()=>{need(8);y+=7;doc.setDrawColor(...LINE);doc.setLineWidth(.3);doc.line(M,y,M+W,y);});y+=2;}
+   else if(c.contains("ph"))para(el.textContent,9.8,"bold");
+   else if(c.contains("crt"))cards(el);
+   else para(el.textContent,9.5,"normal");});});
+ return doc;}
+/* Word : un vrai fichier .docx (Office Open XML), dessiné à partir des fiches HTML. */
+const crc32=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};})();
+function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ files.forEach(([name,txt])=>{const nb=enc.encode(name),db=enc.encode(txt),crc=crc32(db);
+  const lh=new Uint8Array([0x50,0x4B,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+  parts.push(lh,nb,db);cen.push(new Uint8Array([0x50,0x4B,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=lh.length+nb.length+db.length;});
+ const cs=cen.reduce((a,b)=>a+b.length,0);const end=new Uint8Array([0x50,0x4B,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
+ return new Blob([...parts,...cen,end],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});}
+function docxOf(d){const X=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const tx=s=>String(s||"").replace(/[\u{1F000}-\u{1FAFF}\u{FE0F}\u{200D}]/gu,"").replace(/[ \t\r]+/g," ").replace(/ *\n */g,"\n").trim();
+ const run=(t,o={})=>{t=tx(t);if(!t)return "";const pr=(o.b?"<w:b/>":"")+(o.col?`<w:color w:val="${o.col}"/>`:"")+(o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:"")+(o.caps?"<w:caps/>":"");
+  return t.split("\n").map((l,i)=>(i?"<w:r><w:br/></w:r>":"")+`<w:r>${pr?`<w:rPr>${pr}</w:rPr>`:""}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join("");};
+ const par=(runs,o={})=>`<w:p><w:pPr>${o.pb?"<w:pageBreakBefore/>":""}${o.bb?`<w:pBdr><w:bottom w:val="single" w:sz="${o.bb}" w:space="1" w:color="${o.bc||"1C1E21"}"/></w:pBdr>`:""}<w:spacing w:before="${o.sb||0}" w:after="${o.sa==null?60:o.sa}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:""}${o.tabs?`<w:tabs><w:tab w:val="left" w:pos="${o.tabs}"/></w:tabs>`:""}</w:pPr>${runs}</w:p>`;
+ const txt=el=>{const c=el.cloneNode(true);c.querySelectorAll("i").forEach(i=>i.replaceWith(" ____________________ "));c.querySelectorAll(".cb").forEach(b=>b.replaceWith("☐ "));c.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));return c.textContent;};
+ const land=!!d.land,PWt=land?16838:11906,PHt=land?11906:16838,MAR=850,CW=PWt-2*MAR;
+ const tcell=(inner,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span>1?`<w:gridSpan w:val="${o.span}"/>`:""}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:""}<w:vAlign w:val="${o.va||"top"}"/></w:tcPr>${inner||"<w:p/>"}</w:tc>`;
+ const tbl=(grid,rows)=>`<w:tbl><w:tblPr><w:tblW w:w="${CW}" w:type="dxa"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="B9B3A8"/>`).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid.map(g=>`<w:gridCol w:w="${g}"/>`).join("")}</w:tblGrid>${rows}</w:tbl>${par("",{sa:80})}`;
+ let body="";const z=document.createElement("div");z.innerHTML=d.h;
+ [...z.querySelectorAll(".fsheet")].forEach((sh,si)=>{let first=true;const P=(r,o={})=>{body+=par(r,Object.assign(first&&si?{pb:1}:{},o));first=false;};
+  [...sh.children].forEach(el=>{const c=el.classList;
+   if(c.contains("fh")){const b=el.querySelector("b"),sp=el.querySelector("div>span"),fl=el.querySelector(".fl");
+    P(run(b&&b.textContent,{b:1,sz:34}),{sa:0});P(run(sp&&sp.textContent,{col:"5B6067",sz:18})+(fl?"<w:r><w:tab/></w:r>"+run(txt(fl),{sz:20}):""),{bb:12,sa:160,tabs:Math.round(CW*.55)});}
+   else if(c.contains("fl2"))P([...el.children].map(x=>run(txt(x),{sz:20})).join('<w:r><w:t xml:space="preserve">     </w:t></w:r>'));
+   else if(c.contains("fm"))P(run(el.textContent,{col:"5B6067",sz:18}));
+   else if(el.tagName==="H4"){const sm=el.querySelector("small");P(run(el.childNodes[0]?el.childNodes[0].textContent:el.textContent,{b:1,caps:1,sz:22})+(sm?'<w:r><w:t xml:space="preserve"> </w:t></w:r>'+run(sm.textContent,{col:"5B6067",sz:16}):""),{sb:160,sa:60});}
+   else if(c.contains("fg")){const lab=el.querySelector(":scope>b"),sps=[...el.querySelectorAll(":scope>span")];
+    if(sps.some(s=>s.style.display==="block"))sps.forEach(s=>P(run(s.textContent.replace(/^\s*([☐☑])/,"$1 "),{sz:20}),{sa:20}));
+    else P((lab?run(lab.textContent,{b:1,sz:20})+"<w:r><w:tab/></w:r>":"")+sps.map(s=>run(txt(s),{sz:20})).join('<w:r><w:t xml:space="preserve">    </w:t></w:r>'),{tabs:1300});}
+   else if(el.tagName==="TABLE"){const rows=[...el.rows],n=Math.max(...rows.map(r=>[...r.cells].reduce((a,x)=>a+(x.colSpan||1),0))),fx=el.classList.contains("fx");
+    const c0=Math.round(fx?CW*.3:(n<=3?CW*.62:n<=5?CW*.5:CW*.34)),cw=n>1?Math.floor((CW-c0)/(n-1)):0,grid=[n>1?c0:CW,...Array(Math.max(0,n-1)).fill(cw)];
+    body+=tbl(grid,rows.map(r=>{const sub=r.classList.contains("sub"),tall=r.classList.contains("tall");let ci=0;
+     return `<w:tr>${tall?'<w:trPr><w:trHeight w:val="760"/></w:trPr>':""}${[...r.cells].map(x=>{const sp=x.colSpan||1;let w=0;for(let k=ci;k<ci+sp;k++)w+=grid[k];const k0=ci;ci+=sp;const head=x.tagName==="TH";
+      return tcell(par(run(txt(x),{b:head||sub||!!x.querySelector("b"),sz:19}),{sa:0,jc:!fx&&k0>0&&!sub?"center":null}),w,{span:sp,fill:sub?"E9E6DF":head?"F3F1EC":null,va:fx?"top":"center"});}).join("")}</w:tr>`;}).join(""));}
+   else if(c.contains("lines")){P("",{bb:4,bc:"8A8F96",sb:280,sa:0});P("",{bb:4,bc:"8A8F96",sb:280,sa:120});}
+   else if(c.contains("ph"))P(run(el.textContent,{b:1,sz:20}),{sb:80});
+   else if(c.contains("crt")){const cs=[...el.children],h=Math.floor(CW/2);let rows="";for(let i=0;i<cs.length;i+=2){rows+="<w:tr>"+[cs[i],cs[i+1]].map(cc=>{if(!cc)return tcell("",h);const b=cc.querySelector("b"),cl=cc.cloneNode(true),bb=cl.querySelector("b");if(bb)bb.remove();cl.querySelectorAll("br").forEach(br=>br.replaceWith("\n"));return tcell(par(run(b?b.textContent:"",{b:1,sz:21}),{sa:20})+par(run(cl.textContent,{sz:19}),{sa:40}),h);}).join("")+"</w:tr>";}body+=tbl([h,h],rows);}
+   else P(run(el.textContent,{sz:20}));});});
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="${PWt}" w:h="${PHt}"${land?' w:orient="landscape"':""}/><w:pgMar w:top="${MAR}" w:right="${MAR}" w:bottom="${MAR}" w:left="${MAR}" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:color w:val="1C1E21"/><w:sz w:val="20"/><w:lang w:val="fr-FR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
+ return zipStore([["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
+  ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+  ["word/_rels/document.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ["word/document.xml",doc],["word/styles.xml",styles]]);}
+function dlBlob(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+let JSP=null;function loadJsPDF(){if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve();if(JSP)return JSP;JSP=new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="lib/jspdf.umd.min.js";sc.onload=()=>ok();sc.onerror=()=>{JSP=null;ko(new Error("lib"));};document.head.appendChild(sc);});return JSP;}
 async function expDoc(k,fmt){const d=docOf(k);if(!d.h){toast(k==="tirage"?"Fais d’abord un tirage":"Crée d’abord un projet");return;}
- if(fmt==="doc"){download(expName(d,"doc"),"\uFEFF"+wordOf(d),"application/msword");toast("Fichier Word téléchargé : il s’ouvre et se modifie dans Word, LibreOffice ou Pages");return;}
- toast("Préparation du PDF…");try{await loadH2P();}catch(e){toast("Le PDF a besoin d’Internet la première fois. Essaie « Imprimer », puis « Enregistrer en PDF ».");return;}
- const z=document.createElement("div");z.className="expz";z.style.width=d.land?"273mm":"186mm";z.style.background="#fff";z.innerHTML=d.h;
- try{await window.html2pdf().set({margin:[12,12,12,12],filename:expName(d,"pdf"),image:{type:"jpeg",quality:.96},html2canvas:{scale:2,backgroundColor:"#ffffff",useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:d.land?"landscape":"portrait"},pagebreak:{mode:["css","avoid-all"],before:".fsheet + .fsheet",avoid:[".crt>div","tr",".fg"]}}).from(z).save();toast("PDF téléchargé");}
- catch(e){toast("Le PDF n’a pas pu être créé. Essaie « Imprimer », puis « Enregistrer en PDF ».");}
-}
+ if(fmt==="doc"){try{dlBlob(expName(d,"docx"),docxOf(d));}catch(e){toast("Le fichier Word n’a pas pu être créé.");return;}toast("Fichier Word téléchargé : il s’ouvre et se modifie dans Word, LibreOffice ou Pages");return;}
+ try{await loadJsPDF();}catch(e){toast("Le PDF a besoin d’Internet la première fois. Essaie « Imprimer », puis « Enregistrer en PDF ».");return;}
+ try{pdfOf(d).save(expName(d,"pdf"));toast("PDF téléchargé");}catch(e){toast("Le PDF n’a pas pu être créé. Essaie « Imprimer », puis « Enregistrer en PDF ».");}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-exp]");if(!b)return;expDoc(b.dataset.exp,b.dataset.fmt);});
 function printFiche(){const z=$("#printzone");z.innerHTML=ficheHtml();document.body.classList.add("pz");let st=null;if(S.fiche.fmt==="tab"){document.body.classList.add("pzl");st=document.createElement("style");st.textContent="@page{size:A4 landscape;margin:10mm}";document.head.appendChild(st);}
  const done=()=>{document.body.classList.remove("pz","pzl");z.innerHTML="";if(st)st.remove();window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();setTimeout(()=>{if(!matchMedia("print").matches&&document.body.classList.contains("pz")&&!("onafterprint" in window))done();},1500);}
