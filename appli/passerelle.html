@@ -54,7 +54,7 @@ label{display:block}
 .btn.dgr{background:none;border-color:var(--rose2);color:var(--rose2)}
 .btn svg{width:20px;height:20px;flex:none}
 h1>svg,h2>svg,h3>svg,.note>span svg{width:24px;height:24px;vertical-align:-5px;margin-right:6px;color:var(--acc)}
-.card.stack>.btn{width:100%}
+.card.stack{display:flex;flex-direction:column}.card.stack>.btn{width:100%}
 .link{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;font-weight:700}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row.end{justify-content:flex-end}.row.sb{justify-content:space-between}
@@ -248,6 +248,9 @@ body.eleve .top{background:#3E5B48}
  .lect .w:hover{background:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bt2>.btn{width:100%}
+.suite{margin:0;padding-left:20px;display:grid;gap:8px}.suite li{line-height:1.45}
 </style>
 </head>
 <body>
@@ -3468,15 +3471,15 @@ function telechargerWord(nom,pages){const css=`body{font-family:Arial,sans-serif
  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>${css}</style></head><body>${pages.join('<br style="page-break-before:always">')}</body></html>`;
  telecharger(nom.replace(/[_/\\:*?"<>|]/g," ")+".doc",new Blob(["\ufeff"+html],{type:"application/msword"}))}
 /* une page par élève (son profil) ou une version commune */
-function dlgDocument(titre,fabrique,o={}){const c=cls();const m=modal(`<h2>Créer les documents adaptés</h2><p class="mute">Une page par élève choisi, avec son profil d'affichage et ses aménagements. Sans élève choisi : une version commune avec le réglage ci-dessous.</p>${selEleves("dcEl",true)}
+function dlgDocument(titre,fabrique,o={}){const c=cls();const m=modal(`<h2>Créer les documents adaptés</h2><p class="mute">Une page par élève choisi, avec son profil d'affichage et ses aménagements. Sans élève choisi : une version commune avec le réglage ci-dessous.</p>${selEleves("dcEl",true,o.tous&&c?c.eleves.map(e=>e.id):[])}
  <details style="margin-top:10px"><summary>Réglage de la version commune</summary>${reglagesProfil(Object.assign({},PROFIL0,o.profil||{}))}</details>
- <div class="row end" style="margin-top:14px"><button class="btn ghost" data-close>Annuler</button><button class="btn" id="dcW">${ic("file")} Word (.doc)</button><button class="btn pri" id="dcP">${ic("print")} Imprimer ou PDF</button></div>`,true);let els=[];brancherSel("dcEl",true,v=>els=v);
+ <div class="row end" style="margin-top:14px"><button class="btn ghost" data-close>Annuler</button><button class="btn" id="dcW">${ic("file")} Word (.doc)</button><button class="btn pri" id="dcP">${ic("print")} Imprimer ou PDF</button></div>`,true);let els=o.tous&&c?c.eleves.map(e=>e.id):[];brancherSel("dcEl",true,v=>els=v);
  const pages=()=>els.length?els.map(id=>{const e=eleve(id);return pageDoc(titre,fabrique(profil(e),e),esc(e.ps))}):[pageDoc(titre,fabrique(lireProfil(m),null))];
  $("#dcP",m).onclick=()=>{const p=pages();closeModal();imprimerPages(p)};$("#dcW",m).onclick=()=>{telechargerWord(titre,pages());closeModal()}}
 
 /* ---------- adapter un texte ---------- */
 let TX=null;
-V.texte=a=>{if(a)TX=S.textes.find(t=>t.id===a)||TX;if(!TX||a==="nouveau")TX={id:uid(),titre:"",orig:"",final:"",adapt:{mode:"simple",niveau:niveauxCls()[0],couper:true,mots:true,ratio:1,parentheses:false,relier:true},questions:"",motscles:"",profil:{},etape:0};
+V.texte=a=>{if(a){const t0=S.textes.find(t=>t.id===a);if(t0&&t0!==TX){TX=t0;TX.etape=TX.final?3:0}}if(!TX||a==="nouveau")TX={id:uid(),titre:"",orig:"",final:"",adapt:{mode:"simple",niveau:niveauxCls()[0],couper:true,mots:true,ratio:1,parentheses:false,relier:true},questions:"",motscles:"",profil:{},etape:0};if(typeof TX.etape!=="number")TX.etape=+TX.etape||0;
  lexLoad().then(()=>{if(VUE==="texte")texteEtape()}).catch(()=>{});texteEtape()};
 function texteEtape(){const T=TX;const st=etapes("txS",["Le texte","Adapter","Mettre en forme","Donner aux élèves"],T.etape,s=>{T.etape=s;texteEtape()});
  $("#main").innerHTML=titre("Adapter un texte","")+st.html+`<div id="txZ"></div>`;st.brancher();const z=$("#txZ");
@@ -3484,8 +3487,9 @@ function texteEtape(){const T=TX;const st=etapes("txS",["Le texte","Adapter","Me
  if(T.etape===0){z.innerHTML=`<div class="g2"><div class="card stack"><label class="fld"><span>Titre</span><input id="txT" value="${esc(T.titre)}" placeholder="Ex. Le loup et l'agneau, Les volcans"></label>
    <label class="fld"><span>Texte de départ</span><textarea id="txO" style="min-height:320px" placeholder="Collez le texte ici, ou importez une photo, un PDF ou un document Word.">${esc(T.orig)}</textarea></label>
    <div class="row"><button class="btn" id="txI">${ic("cam")} Photo ou fichier</button><span class="row" id="txSt">${statsHTML(T.orig)}</span></div></div>
-   <div class="card"><h3>Textes enregistrés</h3>${S.textes.length?`<ul>${S.textes.slice().reverse().map(t=>`<li><a href="#/texte/${t.id}">${esc(t.titre||"Sans titre")}</a> <span class="small mute">· ${fdate(t.date)}</span> <button class="link small" data-del="${t.id}">supprimer</button></li>`).join("")}</ul>`:`<p class="mute">Aucun texte enregistré.</p>`}
-   <div class="note bleu" style="margin-top:12px">${ic("info")}<span>Une photo est lue sur l'appareil (reconnaissance de caractères). Vérifiez le texte reconnu : les lettres proches (l et I, rn et m) peuvent être confondues.</span></div></div></div>`;
+   <div class="card stack"><h3>Textes enregistrés</h3>${S.textes.length?`<ul>${S.textes.slice().reverse().map(t=>`<li><a href="#/texte/${t.id}">${esc(t.titre||"Sans titre")}</a> <span class="small mute">· ${fdate(t.date)}</span> <button class="link small" data-del="${t.id}">supprimer</button></li>`).join("")}</ul>`:`<p class="mute">Aucun texte enregistré.</p>`}
+   <h3 style="margin-top:18px">Ensuite</h3><ol class="suite"><li><b>Adapter</b> : simplifier en gardant l'essentiel, ou enrichir, selon le niveau.</li><li><b>Mettre en forme</b> : police, taille, interligne, syllabes, lettres muettes, d'après le profil de l'élève.</li><li><b>Donner aux élèves</b> : sur tablette, en document imprimé, en capsule audio, en cartes ou en dictée.</li></ol>
+   <div class="note bleu" style="margin-top:auto">${ic("info")}<span>Une photo est lue sur l'appareil (reconnaissance de caractères). Vérifiez le texte reconnu : les lettres proches (l et I, rn et m) peuvent être confondues.</span></div></div></div>`;
   $("#txT").oninput=e=>{T.titre=e.target.value};$("#txO").oninput=e=>{T.orig=e.target.value;T.final="";$("#txSt").innerHTML=statsHTML(T.orig)};
   $("#txI").onclick=()=>importerTexte((t,n)=>{T.orig=(T.orig?T.orig+"\n\n":"")+t;T.final="";if(!T.titre)T.titre=(n||"").replace(/\.[^.]+$/,"");texteEtape()});
   $$("[data-del]").forEach(b=>b.onclick=()=>confirmer("Supprimer ce texte ?",()=>{S.textes=S.textes.filter(t=>t.id!==b.dataset.del);save();texteEtape()},"Supprimer"))}
@@ -3514,9 +3518,9 @@ function texteEtape(){const T=TX;const st=etapes("txS",["Le texte","Adapter","Me
   brancherSel("txPe",false,ids=>{if(!ids[0])return;T.profil=profil(eleve(ids[0]));texteEtape()})}
  else{enregistrerTexte(T);
   z.innerHTML=`<div class="g3"><div class="card stack"><h3>${ic("send")} Sur les tablettes</h3><p>Chaque élève reçoit le texte avec son profil, la lecture à voix haute et les questions.</p><button class="btn pri" id="txSend">Donner aux élèves</button><button class="btn" id="txLien">Lien ou QR code</button></div>
-   <div class="card stack"><h3>${ic("print")} Documents adaptés</h3><p>Une page par élève avec son profil, ou une version commune. Impression, PDF ou Word.</p><button class="btn pri" id="txDoc">Créer les documents</button></div>
-   <div class="card stack"><h3>${ic("caps")} Aller plus loin</h3><button class="btn" id="txCap">Capsule audio du texte</button><button class="btn" id="txRev">Cartes et QCM sur ce texte</button><button class="btn" id="txFi">Fiche à surligner</button><button class="btn" id="txDi">En faire une dictée</button></div></div>`;
-  $("#txSend").onclick=()=>envoyer("texte",T.id,T.titre||"Texte");$("#txDoc").onclick=()=>dlgDocument(T.titre||"Texte",(p)=>{const q=(T.questions||"").trim();return (q?`<div style="margin-bottom:5mm"><b>Avant de lire, cherche :</b><ol>${q.split("\n").filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:"")+rendu(sansMarques(T.final),p)},{profil:T.profil});
+   <div class="card stack"><h3>${ic("print")} Documents adaptés</h3><p>Une page par élève avec son profil, ou une version commune. Impression, PDF ou Word.</p><button class="btn pri" id="txDoc">Une page par élève</button><button class="btn" id="txDocC">Version commune</button></div>
+   <div class="card stack"><h3>${ic("caps")} Aller plus loin</h3><p>Réutiliser ce texte pour faire écouter, réviser, surligner ou écrire.</p><div class="bt2"><button class="btn" id="txCap">Capsule audio</button><button class="btn" id="txRev">Cartes et QCM</button><button class="btn" id="txFi">Fiche à surligner</button><button class="btn" id="txDi">Dictée</button></div></div></div>`;
+  $("#txSend").onclick=()=>envoyer("texte",T.id,T.titre||"Texte");const txFab=(p)=>{const q=(T.questions||"").trim();return (q?`<div style="margin-bottom:5mm"><b>Avant de lire, cherche :</b><ol>${q.split("\n").filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:"")+rendu(sansMarques(T.final),p)};$("#txDoc").onclick=()=>dlgDocument(T.titre||"Texte",txFab,{profil:T.profil,tous:true});$("#txDocC").onclick=()=>dlgDocument(T.titre||"Texte",txFab,{profil:T.profil});
   $("#txLien").onclick=async()=>partagerLien({k:"texte",titre:T.titre,texte:sansMarques(T.final),profil:T.profil,questions:T.questions});
   $("#txCap").onclick=()=>{CAP=capsuleDepuisTexte(T);go("caps","edit")};$("#txRev").onclick=()=>{RV={id:uid(),titre:T.titre,src:sansMarques(T.final),cartes:[],qcm:[],nbc:3};go("rev","edit")};
   $("#txFi").onclick=()=>{FI={id:uid(),titre:T.titre,consigne:"Surligne les bonnes réponses.",texte:sansMarques(T.final),cibles:{},couleurs:["Bonne réponse"]};go("doc","fiche")};$("#txDi").onclick=()=>{DI=null;go("dict","nouveau");setTimeout(()=>{if(DI){DI.texte=sansMarques(T.final);DI.titre=T.titre;dicteeEtape()}},50)}}}
@@ -3847,18 +3851,20 @@ async function ouvrirLien(code){try{const o=await unpack(code);const t={id:"lien
   $("#elQ").onclick=()=>{location.hash="";location.reload()}}catch(e){toast("Ce lien est incomplet.")}}
 
 /* ---------- séance en direct (base Firebase d'EPS Mania, comme les autres applis) ----------
- psl/<clé>/g/<n> = { d: texte JSON, ts } : n = 1000 + numéro d'élève pour ce que l'enseignant envoie,
- n = numéro d'élève pour les réponses. Seuls passent le pseudonyme, le profil d'affichage et les contenus. */
+ psl/<clé>/g/<n> (ou gpm/… si psl n'a pas de règle) = { d: texte JSON, ts }, n = numéro d'élève :
+ sous la clé, ce que l'enseignant envoie ; sous la clé à l'envers, les réponses de l'élève. Seuls passent le pseudonyme, le profil d'affichage et les contenus. */
 const DIR_FB="https://epsmania-21a98-default-rtdb.europe-west1.firebasedatabase.app",DIR_SDK="https://www.gstatic.com/firebasejs/10.12.2/";
 const DIR={st:"off",actif:false,db:null,dbp:null,online:false,ns:"psl",subs:[],recu:0};
 function dirKey(){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>A[x%62]).join("")}
 function dirDb(){if(DIR.dbp)return DIR.dbp;DIR.dbp=(async()=>{if(!window.firebase||!window.firebase.database){await scriptCharge(DIR_SDK+"firebase-app-compat.js");await scriptCharge(DIR_SDK+"firebase-database-compat.js")}
  let app;try{app=firebase.app("psl")}catch(e){app=firebase.initializeApp({databaseURL:DIR_FB},"psl")}const db=firebase.database(app);db.ref(".info/connected").on("value",x=>{DIR.online=x.val()===true;dirStatut()});DIR.db=db;return db})();DIR.dbp.catch(()=>{DIR.dbp=null});return DIR.dbp}
+const dirRet=lk=>lk.split("").reverse().join("");
 const dirRef=(lk,n)=>DIR.db.ref(DIR.ns+"/"+lk+"/g/"+n);
 async function dirEcrire(lk,n,obj){const db=await dirDb();const d=JSON.stringify(obj);const v={d,ts:firebase.database.ServerValue.TIMESTAMP};
- try{await dirRef(lk,n).set(v);return true}catch(e){if(DIR.ns==="psl"){DIR.ns="gpm";S.direct.ns="gpm";save();try{await dirRef(lk,n).set(v);return true}catch(e2){}}DIR.st="deny";dirStatut();return false}}
+ try{await dirRef(lk,n).set(v);return true}catch(e){if(DIR.ns==="psl"){DIR.ns="gpm";if(S.direct)S.direct.ns="gpm";save();try{await dirRef(lk,n).set(v);dirEcouter();return true}catch(e2){}}
+ let petit=false;try{await dirRef(lk,n).set({d:"{}",ts:firebase.database.ServerValue.TIMESTAMP});petit=true}catch(e3){}DIR.st=petit?"gros":"deny";dirStatut();return false}}
 function dirStatut(){entete&&!EL.mode&&$("#hLive")&&(()=>{const d=$("#hLive .dot");if(d)d.className="dot "+(DIR.st==="ok"&&DIR.online?"on":DIR.st==="deny"||DIR.st==="err"?"bad":DIR.actif?"wait":"")})();const z=$("#dirSt");if(z)z.innerHTML=dirStatutTexte();if(EL.mode&&EL.data&&EL.data.lk)elEntete()}
-function dirStatutTexte(){return DIR.st==="deny"?`<span class="dot bad"></span> La base en ligne d'EPS Mania a refusé l'envoi. Utilisez les liens ou les QR codes à la place.`:DIR.st==="err"?`<span class="dot bad"></span> Pas de connexion à Internet.`:DIR.actif&&DIR.online&&DIR.st==="ok"?`<span class="dot on"></span> En direct : les tablettes reçoivent vos envois. ${DIR.recu} réponse(s) reçue(s).`:DIR.actif?`<span class="dot wait"></span> Connexion en cours…`:`<span class="dot"></span> Séance arrêtée.`}
+function dirStatutTexte(){return DIR.st==="gros"?`<span class="dot bad"></span> La base en ligne d'EPS Mania accepte la séance, mais ce travail est trop long pour elle. Utilisez les liens ou les QR codes pour ce travail.`:DIR.st==="deny"?`<span class="dot bad"></span> La base en ligne d'EPS Mania a refusé l'envoi. Utilisez les liens ou les QR codes à la place.`:DIR.st==="err"?`<span class="dot bad"></span> Pas de connexion à Internet.`:DIR.actif&&DIR.online&&DIR.st==="ok"?`<span class="dot on"></span> En direct : les tablettes reçoivent vos envois. ${DIR.recu} réponse(s) reçue(s).`:DIR.actif?`<span class="dot wait"></span> Connexion en cours…`:`<span class="dot"></span> Séance arrêtée.`}
 /* enseignant : ouvrir la séance, publier, écouter les réponses */
 function ouvrirDirect(){const c=cls();if(!c||!c.eleves.length){toast("Ajoutez d'abord des élèves.");return}
  if(!S.direct.lk||S.direct.cls!==c.id){S.direct={lk:dirKey(),cls:c.id,actif:false,ns:"psl"};save()}DIR.ns=S.direct.ns||"psl";
@@ -3873,19 +3879,19 @@ function ouvrirDirect(){const c=cls();if(!c||!c.eleves.length){toast("Ajoutez d'
  const off=$("#dOff",m);if(off)off.onclick=()=>{dirArreter();closeModal();ouvrirDirect()};
  $("#dNew",m).onclick=()=>confirmer("Créer une nouvelle clé ? Les QR codes déjà imprimés ne marcheront plus.",()=>{dirArreter();S.direct={lk:dirKey(),cls:c.id,actif:false,ns:"psl"};DIR.ns="psl";save();ouvrirDirect()});
  $("#dPr",m).onclick=()=>imprimerPages([`<section class="doc-page"><h2>Séance en direct · ${esc(c.nom)}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm">${qrs().map(x=>`<div style="border:1px dashed #999;border-radius:3mm;padding:3mm;text-align:center"><img src="${x.img}" style="width:40mm;height:40mm"><div style="font:700 15px Arial">${esc(x.e.ps)}</div></div>`).join("")}</div></section>`])}
-async function dirPublier(){const c=S.classes.find(x=>x.id===S.direct.cls);if(!c||!S.direct.lk)return;let ok=true;for(let i=0;i<c.eleves.length;i++){const r=await dirEcrire(S.direct.lk,1000+i,paquetEleve(c.eleves[i]));if(!r){ok=false;break}}if(ok){DIR.st="ok";dirStatut()}}
+async function dirPublier(){const c=S.classes.find(x=>x.id===S.direct.cls);if(!c||!S.direct.lk)return;let ok=true;for(let i=0;i<c.eleves.length;i++){const r=await dirEcrire(S.direct.lk,i,paquetEleve(c.eleves[i]));if(!r){ok=false;break}}if(ok){DIR.st="ok";dirStatut()}}
 function dirEcouter(){const c=S.classes.find(x=>x.id===S.direct.cls);if(!c)return;dirDb().then(db=>{DIR.subs.forEach(q=>q.off());DIR.subs=[];
- c.eleves.forEach((e,i)=>{const q=dirRef(S.direct.lk,i);DIR.subs.push(q);const h=x=>{const v=x.val();if(!v||typeof v.d!=="string")return;let d;try{d=JSON.parse(v.d)}catch(er){return}(d.r||[]).forEach(r=>{if(!S.resultats.some(y=>y.id===r.id)){r.eleve=e.id;r.via="en direct";S.resultats.push(r);DIR.recu++;toast(`${e.ps} : ${r.titre||""} · ${r.score||""}`)}});save();dirStatut();if(VUE==="suivi")route()};q.on("value",h,()=>{DIR.st="deny";dirStatut()})})}).catch(()=>{DIR.st="err";dirStatut()})}
+ c.eleves.forEach((e,i)=>{const q=dirRef(dirRet(S.direct.lk),i);DIR.subs.push(q);const h=x=>{const v=x.val();if(!v||typeof v.d!=="string")return;let d;try{d=JSON.parse(v.d)}catch(er){return}(d.r||[]).forEach(r=>{if(!S.resultats.some(y=>y.id===r.id)){r.eleve=e.id;r.via="en direct";S.resultats.push(r);DIR.recu++;toast(`${e.ps} : ${r.titre||""} · ${r.score||""}`)}});save();dirStatut();if(VUE==="suivi")route()};q.on("value",h,()=>{DIR.st="deny";dirStatut()})})}).catch(()=>{DIR.st="err";dirStatut()})}
 function dirArreter(){DIR.subs.forEach(q=>{try{q.off()}catch(e){}});DIR.subs=[];DIR.actif=false;S.direct.actif=false;DIR.st="off";save();dirStatut()}
 /* tablette élève */
 const DIRE={lk:"",i:-1,q:null};
 async function dirRejoindre(code){const [lk,i,ns]=code.split(".");DIR.ns=ns==="g"?"gpm":"psl";DIRE.lk=lk;DIRE.i=+i;EL.mode=true;EL.local=false;document.body.classList.add("eleve");
  EL.data=(()=>{try{const d=JSON.parse(localStorage.getItem(ELKEY)||"null");if(d&&d.lk===lk&&d.idx===+i)return d}catch(e){}return {ps:"…",id:"",niv:"CE1",profil:Object.assign({},PROFIL0),banque:[],travaux:[]}})();EL.data.lk=lk;EL.data.idx=+i;
  location.hash="#/e";elRoute();DIR.st="conn";dirStatut();
- try{const db=await dirDb();const q=dirRef(lk,1000+(+i));DIRE.q=q;q.on("value",x=>{const v=x.val();if(!v||typeof v.d!=="string")return;let d;try{d=JSON.parse(v.d)}catch(e){return}const keep={faits:EL.data.faits,resultats:EL.data.resultats,brouillons:EL.data.brouillons};
+ try{const db=await dirDb();const q=dirRef(lk,+i);DIRE.q=q;q.on("value",x=>{const v=x.val();if(!v||typeof v.d!=="string")return;let d;try{d=JSON.parse(v.d)}catch(e){return}const keep={faits:EL.data.faits,resultats:EL.data.resultats,brouillons:EL.data.brouillons};
    const nouveaux=d.travaux.filter(t=>!EL.data.travaux.some(o=>o.id===t.id)).length;EL.data=Object.assign(d,keep,{lk,idx:+i});elSave();DIR.st="ok";dirStatut();
    if(location.hash==="#/e"||location.hash==="#/e/")elRoute();if(nouveaux)toast(nouveaux>1?`${nouveaux} nouveaux travaux.`:"Un nouveau travail est arrivé.")},()=>{DIR.st="deny";dirStatut()})}catch(e){DIR.st="err";dirStatut()}}
-function dirEnvoyerResultat(r){if(!DIRE.lk)return;const R=(EL.data.resultats||[]).slice(-30);dirEcrire(DIRE.lk,DIRE.i,{r:R})}
+function dirEnvoyerResultat(r){if(!DIRE.lk)return;const R=(EL.data.resultats||[]).slice(-30);dirEcrire(dirRet(DIRE.lk),DIRE.i,{r:R})}
 function dirStopEleve(){if(DIRE.q){try{DIRE.q.off()}catch(e){}DIRE.q=null}DIRE.lk=""}
 
 /* ---------- démarrage ---------- */
