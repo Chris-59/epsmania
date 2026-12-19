@@ -231,7 +231,13 @@ textarea{min-height:90px;resize:vertical;line-height:1.4}
 .histo i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--sw)}
 body.plein header.top,body.plein .majtop,body.plein .tir>.reg{display:none}
 body.plein .tir{grid-template-columns:1fr}
-body.plein .table{min-height:calc(100vh - 40px)}
+body.plein main{max-width:none;padding:10px}
+body.plein .table{min-height:calc(100vh - 20px);padding:14px;gap:12px}
+body.plein #t-pioche{justify-content:space-between}
+body.plein .chrono{font-size:min(14vh,120px)}
+body.plein .main{flex-wrap:nowrap}
+body.plein .enjeu .lst{min-height:0}
+#t-cartes .cd{cursor:zoom-in}body.plein #t-cartes .cd{cursor:zoom-out}
 
 /* DIALOGUE, TOAST */
 dialog{border:0;border-radius:18px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -546,7 +552,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
     </div>
     <div class="table" id="t-match" hidden></div>
     <div class="table" id="t-pioche">
-      <div class="row"><span class="compte" id="t-reste"></span><button class="btn sm" type="button" id="t-mel">Remélanger</button><button class="btn sm" type="button" id="t-plein">Plein écran</button></div>
+      <div class="row"><span class="compte" id="t-reste"></span><button class="btn sm" type="button" id="t-mel">Remélanger</button><button class="btn sm main" type="button" id="t-plein">⛶ Grand écran</button></div>
       <div class="tirees" id="t-cartes"></div>
       <div class="chrono" id="t-chrono" hidden></div>
       <button class="btn main big" type="button" id="t-go">🎲 Piocher</button>
@@ -3345,9 +3351,12 @@ function nouveauMatch(){const d=D(),t=S.t;let mains=[[],[]],tas;
 function piocheM(j,n){const M=S.t.M;let k=0;for(let i=0;i<n;i++){if(!M.tas.length){if(!M.def.length)break;M.tas=shuffle(M.def);M.def=[];toast("Les cartes jouées sont remélangées dans la pioche.")}M.mains[j].push(M.tas.shift());k++}return k}
 function rMatch(){const d=D(),t=Object.assign({},S.t,{noms:nomsDe(D())}),M=S.t.M;const mot=quiDe(d)==="equipe"?["la manche","manche"]:["le set","set"];const el=$("#t-match");
   if(!M||M.jeu!==d.id){el.innerHTML=`<p class="lead" style="text-align:center">${quiDe(d)==="equipe"?`Chaque équipe reçoit ${t.main} cartes. Entre deux points ou deux actions, elle en pose une`:`Chaque joueur reçoit ${t.main} cartes. Entre deux points, il en pose une`} ; ${t.max} cartes au plus restent en jeu en même temps.</p><button class="btn main big" type="button" data-mt="go">🃏 Distribuer les cartes</button>`;return}
-  const cs=id=>d.cards.find(c=>c.id===id);const small=innerWidth<500?84:innerWidth<1000?96:108;const big=innerWidth<500?120:150;
+  const cs=id=>d.cards.find(c=>c.id===id);const F=fmtDe(d.fmt);const pl=document.body.classList.contains("plein");let small=innerWidth<500?84:innerWidth<1000?96:108,big=innerWidth<500?120:150;
+  if(pl){const W=innerWidth-40,nm=Math.max(3,M.mains[0].length,M.mains[1].length);const two=innerWidth>700;
+    small=Math.floor(Math.max(70,Math.min(220,((two?W/2:W)-60)/nm-8,(innerHeight*(two?.3:.2))*F.w/F.h)));
+    big=Math.floor(Math.max(110,Math.min(560,(W-60)/Math.max(t.max,1)-20,(innerHeight*(two?.44:.34))*F.w/F.h)))}
   const joueur=j=>`<div class="mjp"><div class="hd"><b>${esc(t.noms[j])}</b><span class="compte">${plur(M.mains[j].length,"carte")} · ${plur(M.sets[j],mot[1])}</span></div><div class="main">${M.mains[j].map(id=>{const c=cs(id);return c?`<button type="button" data-joue="${j}:${id}" aria-label="Poser la carte ${esc(c.titre||"")}">${carteHTML(d,c,{px:small})}</button>`:""}).join("")||'<span class="muted small">Plus de carte en main.</span>'}</div><div class="row" style="justify-content:center"><button class="btn sm" type="button" data-mt="pioche${j}">Piocher une carte</button><button class="btn sm" type="button" data-mt="set${j}">${esc(t.noms[j])} gagne ${mot[0]}</button></div></div>`;
-  el.innerHTML=`<div class="row"><span class="compte">${plur(M.tas.length,"carte")} dans la pioche</span><button class="btn sm" type="button" data-mt="go">Nouveau match</button><button class="btn sm" type="button" id="t-plein2">${document.body.classList.contains("plein")?"Quitter le plein écran":"Plein écran"}</button></div>
+  el.innerHTML=`<div class="row"><span class="compte">${plur(M.tas.length,"carte")} dans la pioche</span><button class="btn sm" type="button" data-mt="go">Nouveau match</button><button class="btn sm${pl?"":" main"}" type="button" id="t-plein2">${pl?"Quitter le grand écran":"⛶ Grand écran"}</button></div>
   <div class="enjeu"><span class="f" style="margin:0">Cartes en jeu (${M.act.length} / ${t.max}) · touchez une carte quand son effet est terminé</span><div class="lst">${M.act.map(a=>{const c=cs(a.id);return c?`<button type="button" data-fin="${a.id}" aria-label="Terminer la carte">${carteHTML(d,c,{px:big})}<span class="qui">${esc(t.noms[a.j])}</span></button>`:""}).join("")||'<span class="muted">Aucune carte en jeu.</span>'}</div></div>
   <div class="mj">${joueur(0)}${joueur(1)}</div>`;ajuster(el)}
 function rHistoM(){const d=D(),M=S.t.M;$("#t-histo").innerHTML=M&&M.log.length?M.log.slice(-12).reverse().map(x=>`<div>${esc(x)}</div>`).join(""):'<p class="muted small">Rien pour l’instant.</p>'}
@@ -3373,7 +3382,7 @@ $("#t-qui").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().qu
 function pioche(){const d=D(),t=S.t;const sel=t.sel&&t.selJeu===d.id?t.sel:null;return d.cards.filter(c=>t.fams.includes(c.cat)&&(!sel||sel.includes(c.id)))}
 function melanger(msg){const d=D();tirage={jeu:d.id,tas:shuffle(pioche().map(c=>c.id)),tirees:tirage&&tirage.jeu===d.id?tirage.tirees:[],histo:tirage&&tirage.jeu===d.id?tirage.histo:[]};if(msg)toast("Le paquet est mélangé.");rReste()}
 function rReste(){const n=tirage?tirage.tas.length:0;$("#t-reste").textContent=S.t.remise?plur(pioche().length,"carte dans la pioche","cartes dans la pioche"):(n?`Reste ${plur(n,"carte")}`:"Paquet vide");$("#t-go").disabled=!pioche().length}
-function tailleTir(n){const box=$(".table");const W=Math.max(260,(box?box.clientWidth:600)-40);const H=innerHeight-(document.body.classList.contains("plein")?190:280);const F=fmtDe(D().fmt);let w=Math.min(340,(W-16*(n-1))/n);w=Math.min(w,Math.max(140,H)*F.w/F.h);return Math.max(110,Math.floor(w))}
+function tailleTir(n){const pl=document.body.classList.contains("plein");const box=$("#t-pioche");const W=Math.max(260,(pl?innerWidth:(box?box.clientWidth:600))-40);const H=innerHeight-(pl?(S.t.dur?250:150):280);const F=fmtDe(D().fmt);let w=Math.min(pl?1400:380,(W-20*(n-1))/n);w=Math.min(w,Math.max(140,H)*F.w/F.h);return Math.max(110,Math.floor(w))}
 function afficherTirees(anim){const d=D();const el=$("#t-cartes");const ids=tirage?tirage.tirees:[];const L=ids.map(id=>d.cards.find(c=>c.id===id)).filter(Boolean);
   if(!L.length){const px=tailleTir(1);el.innerHTML=`<div>${dosHTML(d,d.cards[0],{px})}</div>`;return}
   const px=tailleTir(L.length);el.innerHTML=L.map(c=>`<div class="flip${anim?"":" on"}" style="width:${px}px"><div class="in">${dosHTML(d,c,{px})}${carteHTML(d,c,{px})}</div></div>`).join("");ajuster(el);
@@ -3387,13 +3396,14 @@ function bip(){try{const a=new (window.AudioContext||window.webkitAudioContext)(
 function lancerChrono(){clearInterval(chronoT);const c=$("#t-chrono");const dur=S.t.dur;if(!dur){c.hidden=true;return}let r=dur;c.hidden=false;c.classList.remove("fin");
   const aff=()=>{c.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0")};aff();chronoT=setInterval(()=>{r--;aff();if(r<=0){clearInterval(chronoT);c.classList.add("fin");c.textContent="Temps écoulé";bip()}},1000)}
 $("#t-go").onclick=piocher;
+$("#t-cartes").onclick=e=>{if(e.target.closest(".cd"))$("#t-plein").click()};
 $("#t-mel").onclick=()=>{tirage.tirees=[];melanger(true);afficherTirees();clearInterval(chronoT);$("#t-chrono").hidden=true};
 $("#t-fams").onclick=e=>{const b=e.target.closest("[data-tf]");if(!b)return;const id=b.dataset.tf;let fs=S.t.fams;fs=fs.includes(id)?fs.filter(x=>x!==id):[...fs,id];S.t.fams=fs;sauver();melanger(false);rTirer()};
 $("#t-nb").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.t.nb=+b.dataset.v;sauver();rTirer()};
 $("#t-dur").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.t.dur=+b.dataset.v;sauver();rTirer()};
 $("#t-remise").onchange=e=>{S.t.remise=e.target.checked;sauver();rReste()};
-$("#t-plein").onclick=()=>{const on=document.body.classList.toggle("plein");$("#t-plein").textContent=on?"Quitter le plein écran":"Plein écran";try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}if(S.t.mode==="match")rMatch();else afficherTirees()};
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("plein")){document.body.classList.remove("plein");$("#t-plein").textContent="Plein écran";if(S.t.mode==="match")rMatch();else afficherTirees()}});
+$("#t-plein").onclick=()=>{const on=document.body.classList.toggle("plein");$("#t-plein").textContent=on?"Quitter le grand écran":"⛶ Grand écran";try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}if(S.t.mode==="match")rMatch();else afficherTirees()};
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("plein")){document.body.classList.remove("plein");$("#t-plein").textContent="⛶ Grand écran";if(S.t.mode==="match")rMatch();else afficherTirees()}});
 document.addEventListener("keydown",e=>{if(vue==="tirer"&&S.t.mode!=="match"&&(e.code==="Space"||e.key==="Enter")&&!e.target.closest("input,textarea,select,button")){e.preventDefault();if(!$("#t-go").disabled)piocher()}});
 
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==vue&&["accueil","jeux","modele","cartes","generer","dos","imprimer","tirer"].includes(h))go(h)});
