@@ -3588,7 +3588,7 @@ function remisCarte(r,i){const e=eleve(r.eleve)||{ps:"?"};const rs=r.ressenti?`<
   ${apercu?`<p class="small" style="margin:0">${apercu}</p>`:""}<button class="btn${r.vu?"":" pri"}" data-rv="${i}" style="margin-top:auto">Ouvrir</button></div>`}
 async function remisOuvrir(r){const e=eleve(r.eleve)||{ps:"?"};r.vu=true;save();
  const m=modal(`<h2>${esc(e.ps)} · ${esc(r.titre||"")}</h2><p class="small mute">${esc(TYPES_T[r.type]||r.type||"")} · ${fdate(r.date)}${r.h?" "+esc(r.h):""}${r.via?" · "+esc(r.via):""}</p>
-  <div class="g2"><div class="stack"><div class="note bleu">${ic("info")}<span><b>Résultat :</b> ${esc(r.score||"rendu")}${r.ressenti?` · ${esc(RESS_T[r.ressenti]||"")}`:""}${r.aide&&r.aide.length?`<br><b>L'a aidé :</b> ${esc(r.aide.join(", "))}`:""}</span></div>
+  <div class="${r.texte||r.detail?"g2":"stack"}"><div class="stack"><div class="note bleu">${ic("info")}<span><b>Résultat :</b> ${esc(r.score||"rendu")}${r.ressenti?` · ${esc(RESS_T[r.ressenti]||"")}`:""}${r.aide&&r.aide.length?`<br><b>L'a aidé :</b> ${esc(r.aide.join(", "))}`:""}</span></div>
    ${r.oral?`<div class="card"><h3>Réponse à l'oral</h3><p style="font-size:18px">${esc(r.oral)}</p><button class="btn sm" id="rvO">${ic("play")} Écouter</button></div>`:""}
    ${r.audio?`<div class="card"><h3>Enregistrement</h3><audio id="rvA" controls style="width:100%"></audio></div>`:""}</div>
    <div class="stack">${r.texte?`<div class="card"><h3>Texte écrit</h3><p style="white-space:pre-wrap;font-size:18px;line-height:1.6">${esc(r.texte)}</p></div>`:""}
