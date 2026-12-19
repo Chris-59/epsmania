@@ -449,7 +449,6 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
     <button class="tab" role="tab" data-go="modele">Réglages du jeu</button>
     <button class="tab" role="tab" data-go="cartes">Cartes</button>
     <button class="tab" role="tab" data-go="generer">Générer</button>
-    <button class="tab" role="tab" data-go="dos">Dos</button>
     <button class="tab" role="tab" data-go="imprimer">Imprimer</button>
     <button class="tab" role="tab" data-go="tirer">Tirer</button>
   </nav>
@@ -479,7 +478,7 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
   <div class="trois">
     <div class="card"><span class="num">1</span><b>Choisir un modèle</b><p class="muted small">Le modèle fixe la mise en page, les familles de cartes et leurs couleurs. Tout reste modifiable dans « Réglages du jeu ».</p></div>
     <div class="card"><span class="num">2</span><b>Écrire les cartes</b><p class="muted small">Une à une dans « Cartes », avec un pictogramme ou votre image, ou d’un coup dans « Générer » depuis un tableur.</p></div>
-    <div class="card"><span class="num">3</span><b>Imprimer et jouer</b><p class="muted small">Réglez le dos, imprimez en recto verso, découpez, ou gardez le jeu sur la tablette pour le tirage.</p></div>
+    <div class="card"><span class="num">3</span><b>Imprimer et jouer</b><p class="muted small">Réglez le dos dans Cartes, côté Verso, imprimez en recto verso, découpez, ou gardez le jeu sur la tablette pour le tirage.</p></div>
   </div>
   <div class="sep"></div>
   <details class="card" id="idees"><summary class="h3" style="cursor:pointer">Idées pour la classe</summary>
@@ -3495,7 +3494,8 @@ function faceC(v){cFace=v;$$("#c-face button").forEach(b=>b.setAttribute("aria-p
   if(v==="verso"){$("#c-dosbox").appendChild($("#d-form"));rDos()}else pvC()}
 $("#c-face").onclick=e=>{const b=e.target.closest("[data-v]");if(b)faceC(b.dataset.v)};
 {const r0=rCartes;rCartes=function(){r0();if(cFace==="verso")faceC("verso")}}
-{const g0=go;go=function(v){if(v==="dos"&&$("#d-form").parentNode.id==="c-dosbox")$("#v-dos .split").prepend($("#d-form"));g0(v)}}
+$("#c-dosbox").appendChild($("#d-form"));
+{const g0=go;go=function(v){if(v==="dos"){g0("cartes");faceC("verso");return}g0(v)}}
 $("#d-ti").oninput=e=>{D().dos.titre=e.target.value;maj();pvD()};
 $("#d-so").oninput=e=>{D().dos.sous=e.target.value;maj();pvD()};
 $("#d-fam").onchange=e=>{D().dos.fam=e.target.checked;maj();pvD()};
