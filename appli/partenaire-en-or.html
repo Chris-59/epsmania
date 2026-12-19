@@ -251,6 +251,19 @@ tr.flash td{outline:3px solid var(--or);outline-offset:-3px}
 .empty-state{padding:2rem 1.25rem;text-align:center;color:var(--gris)}
 .empty-state .btn{margin-top:.9rem}
 .seance-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.35rem}
+.sbar{background:var(--blanc);border:1px solid var(--gris-clair);border-radius:var(--radius);box-shadow:var(--card-shadow);padding:.8rem 1rem;margin:0 0 1.1rem}
+.sbar-h{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.6rem;font:700 .95rem/1.2 var(--display,inherit)}
+.sbar-h small{font:600 .78rem/1.2 inherit;color:var(--gris)}
+.sbar-l{display:flex;flex-wrap:wrap;gap:.5rem}
+.sb-it{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:74px;padding:.5rem .6rem;border-radius:12px;border:1.5px solid var(--gris-clair);background:var(--sunk);color:var(--noir);cursor:pointer;font:inherit;text-align:center}
+.sb-it:hover{border-color:var(--bleu)}
+.sb-it b{font-size:1rem}
+.sb-it span{font-size:.8rem;color:var(--gris);font-weight:600}
+.sb-it.on{background:color-mix(in srgb,var(--bleu) 16%,var(--blanc));border-color:var(--bleu);cursor:default}
+.sb-it.on b{color:var(--bleu)}
+.sb-it.add{border-style:dashed;background:color-mix(in srgb,var(--or) 12%,var(--blanc))}
+.sb-it.add b{color:var(--noir)}
+body.tablette .sbar,.ecran-only .sbar{display:none!important}
 .meta-pill{background:var(--blanc);border-radius:20px;padding:.3rem .75rem;font-size:.8rem;color:var(--gris);font-weight:700;border:1px solid var(--gris-clair)}
 .meta-pill strong{color:var(--noir)}
 
@@ -614,7 +627,7 @@ window.EPSAlias = (function () {
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 19 décembre 2026, 17 h 25 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 17 h 45 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 
 <!-- ============ ACCUEIL ============ -->
@@ -778,6 +791,7 @@ window.EPSAlias = (function () {
       <button class="btn btn-primary btn-sm" data-go="synthese">📊 Voir la synthèse</button>
     </div>
   </div>
+  <div class="sbar" id="sbar-saisie" hidden></div>
   <div class="legende" id="legende"></div>
   <details class="ec-aide"><summary>Projeter le classement tout en saisissant</summary><ol><li>Branchez le vidéoprojecteur en mode étendu : touche Windows + P, puis « Étendre » ; sur Mac, Réglages Système › Moniteurs, sans recopie.</li><li>« Projeter sur un 2e écran » ouvre le classement dans une nouvelle fenêtre : faites-la glisser sur l'écran du vidéoprojecteur, puis touchez « Plein écran ».</li><li>Continuez à saisir les défis sur votre écran : le classement projeté se met à jour seul après chaque saisie, sur une seule page.</li></ol><p>Avec un seul écran (vidéoprojecteur en recopie), « Écran de classe » montre le classement en grand ; « Fermer » ramène à la saisie.</p></details>
   <div class="saisie-tools"><input type="search" id="srch" placeholder="🔍 Chercher un prénom : avec qui doit-il encore jouer ?" autocomplete="off" aria-label="Chercher un élève"><div class="tri-bar">Trier : <button class="btn btn-outline btn-sm" data-tri="prenom" type="button">Prénom</button><button class="btn btn-outline btn-sm" data-tri="nom" type="button">Nom</button><button class="btn btn-outline btn-sm tri-g" data-tri="groupe" type="button" hidden>Groupe</button></div><div class="tri-bar" id="bulle-bar">Pastilles : <button class="btn btn-outline btn-sm" data-bulle="une" type="button">Une par défi</button><button class="btn btn-outline btn-sm" data-bulle="trois" type="button">Une par niveau</button></div></div>
@@ -855,6 +869,7 @@ window.EPSAlias = (function () {
       <button class="btn btn-orange btn-sm" data-go="export">⬇ Exporter</button>
     </div>
   </div>
+  <div class="sbar" id="sbar-synthese" hidden></div>
   <div id="synth-content">
     <div class="stats-grid" id="kpi-grid"></div>
     <div class="synth-grid">
@@ -1015,7 +1030,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-function save() { if (TABLET || ECRAN_ONLY) return; try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} snap(); ecranRefresh(); }
+function save() { if (TABLET || ECRAN_ONLY) return; try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} snap(); ecranRefresh(); try { renderSeanceBars(); } catch (e) {} }
 const clampDefis = v => Math.max(1, Math.min(40, parseInt(v, 10) || 14));
 function normNiveaux(arr, fb) {
   return [0, 1, 2].map(i => {
@@ -2150,11 +2165,38 @@ function snap() { // enregistre l'état courant dans la fiche de la classe ouver
   if (c && (c.nom !== state.classe || c.n !== state.eleves.length || c.d !== state.date)) { c.nom = state.classe; c.n = state.eleves.length; c.d = state.date; c.maj = Date.now(); libSave(); }
 }
 function readClass(id) { try { return JSON.parse(localStorage.getItem(CLSK(id)) || "null"); } catch (e) { return null; } }
+const clsKey = n => String(n || "").trim().toLowerCase();
+const nbFaits = d => Object.values((d && d.scores) || {}).reduce((t, a) => t + (Array.isArray(a) ? a.filter(v => v > 0).length : 0), 0);
+function seancesDe(nom) { // séances de la même classe, de la plus ancienne à la plus récente
+  const k = clsKey(nom);
+  return lib.list.filter(c => clsKey(c.nom) === k).sort((a, b) => String(a.d || "").localeCompare(String(b.d || "")) || (a.maj || 0) - (b.maj || 0));
+}
+const jourCourt = d => d ? new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) : "sans date";
 function renderClassBar() {
   const sel = $("#cls-sel"); if (!sel) return;
-  sel.innerHTML = lib.list.map(c => `<option value="${esc(c.id)}"${c.id === lib.cur ? " selected" : ""}>${esc((c.nom || "Classe sans nom") + (c.d ? " · " + c.d.slice(8, 10) + "/" + c.d.slice(5, 7) : "") + (c.n ? " · " + plural(c.n, "élève") : ""))}</option>`).join("") + `<option value="__new">➕ Nouvelle classe…</option><option value="__same">⧉ Nouvelle séance, mêmes élèves…</option>`;
+  const groupes = [];
+  lib.list.forEach(c => { const k = clsKey(c.nom); let g = groupes.find(x => x.k === k); if (!g) groupes.push(g = { k, nom: c.nom || "Classe sans nom" }); });
+  sel.innerHTML = groupes.map(g => {
+    const ss = seancesDe(g.nom === "Classe sans nom" ? "" : g.nom);
+    return `<optgroup label="${esc(g.nom)}">` + ss.map((c, i) => `<option value="${esc(c.id)}"${c.id === lib.cur ? " selected" : ""}>${esc(g.nom + " · séance " + (i + 1) + (c.d ? " · " + c.d.slice(8, 10) + "/" + c.d.slice(5, 7) : "") + (c.n ? " · " + plural(c.n, "élève") : ""))}</option>`).join("") + "</optgroup>";
+  }).join("") + `<option value="__same">⧉ Nouvelle séance, mêmes élèves…</option><option value="__new">➕ Nouvelle classe…</option>`;
   $("#cls-del").disabled = lib.list.length < 2;
+  renderSeanceBars();
 }
+function renderSeanceBars() {
+  const ss = seancesDe(state.classe), nom = state.classe || "Classe sans nom";
+  const show = !TABLET && !ECRAN_ONLY && state.eleves.length > 0;
+  const html = `<div class="sbar-h"><span>📅 Séances · ${esc(nom)}</span><small>Touchez une séance pour l'ouvrir</small></div><div class="sbar-l">` +
+    ss.map((c, i) => { const on = c.id === lib.cur, n = on ? nbFaits(state) : nbFaits(readClass(c.id));
+      return `<button type="button" class="sb-it${on ? " on" : ""}" data-seance="${esc(c.id)}"${on ? ' aria-current="true"' : ""}><b>Séance ${i + 1}${on ? " · ouverte" : ""}</b><span>${esc(jourCourt(on ? state.date : c.d))}</span><span>${plural(n, "défi")} ${n > 1 ? "réalisés" : "réalisé"}</span></button>`; }).join("") +
+    `<button type="button" class="sb-it add" data-seance="__same"><b>＋ Nouvelle séance</b><span>Mêmes élèves, mêmes défis</span><span>résultats vides</span></button></div>`;
+  ["saisie", "synthese"].forEach(k => { const el = $("#sbar-" + k); if (!el) return; el.hidden = !show; if (show) el.innerHTML = html; });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-seance]"); if (!b) return;
+  const id = b.dataset.seance;
+  if (id === "__same") addClass(true); else if (id !== lib.cur) switchClass(id, false);
+});
 function switchClass(id, versConfig) {
   if (id === lib.cur) return;
   const d = readClass(id); if (!d) { toast("Cette classe est introuvable sur cet appareil.", true); renderClassBar(); return; }
@@ -2164,7 +2206,7 @@ function switchClass(id, versConfig) {
   closeImport(); fillConfig(); renderEleveList(); renderClassBar();
   const v = document.querySelector(".view.active"), vid = v ? v.id.replace("view-", "") : "accueil";
   showView(versConfig ? "config" : vid);
-  toast("Classe ouverte : " + (state.classe || "sans nom"));
+  toast("Ouvert : " + (state.classe || "classe sans nom") + (state.date ? " · " + jourCourt(state.date) : ""));
 }
 function addClass(same) {
   snap();
