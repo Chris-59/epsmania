@@ -500,6 +500,7 @@ body.tablette .hsel{display:none!important}
 /* écran des élèves */
 body.tablette .navt,body.tablette .classbar,body.tablette .majtop,body.tablette .a2hs,body.tablette #a2hs{display:none!important}
 body.tablette .brand{pointer-events:none}
+body.tablette .top .tool.ecb{display:none!important}
 .tb-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
 .tb-head b{font:700 1.5rem var(--display);margin-right:.6rem}
 .tb-head span{color:var(--gris);font-size:.95rem}
@@ -604,6 +605,8 @@ window.EPSAlias = (function () {
       <button class="nav-tab" role="tab" data-view="export" aria-selected="false"><span class="ic" aria-hidden="true">⬇</span><span class="lbl">Export</span></button>
     </nav>
     <div class="tools">
+      <button class="tool ecb" id="btn-ecwin" data-ecwin type="button" title="Projeter sur un 2e écran" aria-label="Projeter sur un 2e écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18h5M8.5 14v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 8h5M19.5 5.5 22 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="tool ecb" id="btn-ecran" data-ecran="rank" type="button" title="Écran d'affichage" aria-label="Écran d'affichage"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15v3M8 21l4-3 4 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V9M10.5 11V7M14 11V8.5M17.5 11V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <button class="tool" id="btn-theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button>
       <button class="tool fsb" id="btn-full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button>
     </div>
@@ -611,7 +614,7 @@ window.EPSAlias = (function () {
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 15 décembre 2026, 23 h 24 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 17 h 25 · Vos classes sont enregistrées automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 
 <!-- ============ ACCUEIL ============ -->
