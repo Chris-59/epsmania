@@ -3329,19 +3329,22 @@ async function preparerImage(file){const img=await createImageBitmap(file);const
  const d=g.getImageData(0,0,c.width,c.height),a=d.data;let mn=255,mx=0;for(let i=0;i<a.length;i+=16){const v=.3*a[i]+.59*a[i+1]+.11*a[i+2];if(v<mn)mn=v;if(v>mx)mx=v}const r=Math.max(40,mx-mn);for(let i=0;i<a.length;i+=4){let v=.3*a[i]+.59*a[i+1]+.11*a[i+2];v=Math.max(0,Math.min(255,(v-mn)*255/r));a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);return c}
 /* Lecture précise : PaddleOCR (PP-OCRv6, licence Apache 2.0), modèles chargés une fois depuis Internet puis gardés par le navigateur.
  En cas d'échec, Passerelle reprend la lecture standard (Tesseract, hors ligne). */
-const PAD_JS="https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",ORT_WASM="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/";
+const PAD_JS="https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",ORT_WASM="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0/dist/";
 function ocrMoteur(){return (S.reglages&&S.reglages.ocr)||"precis"}
-async function padOcr(prog){if(OCR.pad)return OCR.pad;if(!OCR.padP)OCR.padP=(async()=>{prog&&prog({msg:"Préparation de la lecture précise (téléchargement unique, environ 30 secondes)…"});
-  const mod=await new Function("u","return import(u)")(PAD_JS);prog&&prog({msg:"Préparation de la lecture précise…"});
-  const o=await mod.PaddleOCR.create({lang:"fr",ocrVersion:"PP-OCRv6",ortOptions:{backend:"wasm",wasmPaths:ORT_WASM,numThreads:1}});
-  if(o.initialize)await o.initialize();OCR.pad=o;return o})();OCR.padP.catch(()=>{OCR.padP=null});return OCR.padP}
+async function padOcr(prog){if(OCR.pad)return OCR.pad;if(!OCR.padP){const msg=t=>{OCR.padMsg=t;OCR.padCb&&OCR.padCb({msg:t})};OCR.padP=(async()=>{msg("Lecture précise : chargement du programme (une seule fois)…");
+  const mod=await new Function("u","return import(u)")(PAD_JS);msg("Lecture précise : chargement des modèles de lecture (une seule fois)…");let n=0;
+  const f=(u,o)=>fetch(u,o).then(r=>{n++;msg(`Lecture précise : modèle ${n} sur 2 téléchargé…`);return r});
+  const o=await mod.PaddleOCR.create({lang:"fr",ocrVersion:"PP-OCRv6",fetch:f,ortOptions:{backend:"wasm",wasmPaths:ORT_WASM,numThreads:1}});OCR.pad=o;return o})();
+  OCR.padP.catch(e=>{OCR.padP=null;OCR.padErr=String(e&&e.message||e)})}
+ OCR.padCb=prog;if(OCR.padMsg&&prog)prog({msg:OCR.padMsg});
+ return Promise.race([OCR.padP,new Promise((_,ko)=>setTimeout(()=>ko(new Error("délai")),150000))])}
 async function imageCouleur(file,max=2400){const img=await createImageBitmap(file);const sc=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c}
 /* remet les lignes trouvées dans l'ordre de lecture, avec les paragraphes */
 function lignesEnTexte(items){const L=(items||[]).filter(x=>x&&x.text&&x.text.trim()&&(x.score===undefined||x.score>.4)).map(x=>{const p=x.poly||[];const xs=p.map(q=>q[0]??q.x),ys=p.map(q=>q[1]??q.y);const y0=Math.min(...ys),y1=Math.max(...ys);return {t:x.text.trim(),x:Math.min(...xs),y0,y1,yc:(y0+y1)/2,h:Math.max(1,y1-y0)}});
  if(!L.length)return "";L.sort((a,b)=>a.yc-b.yc);const rows=[];L.forEach(b=>{const r=rows[rows.length-1];if(r&&Math.abs(b.yc-r.yc)<Math.min(b.h,r.h)*.55){r.m.push(b);r.y0=Math.min(r.y0,b.y0);r.y1=Math.max(r.y1,b.y1);r.yc=(r.y0+r.y1)/2;r.h=r.y1-r.y0}else rows.push({m:[b],y0:b.y0,y1:b.y1,yc:b.yc,h:b.h})});
  const hs=rows.map(r=>r.h).sort((a,b)=>a-b),hm=hs[Math.floor(hs.length/2)]||10;let out="";rows.forEach((r,i)=>{const ligne=r.m.sort((a,b)=>a.x-b.x).map(b=>b.t).join(" ");if(i){const gap=r.y0-rows[i-1].y1;out+=gap>hm*.9?"\n\n":"\n"}out+=ligne});return out}
 async function lirePhotoTess(file,prog){const w=await ocrWorker(prog);const c=await preparerImage(file);const {data}=await w.recognize(c);return nettoyerOCR(data.text)}
-async function lirePhoto(file,prog){if(ocrMoteur()==="precis"){try{const o=await padOcr(prog);prog&&prog({msg:"Lecture précise de la photo…"});const c=await imageCouleur(file);const [r]=await o.predict(c);const t=nettoyerOCR(lignesEnTexte(r&&r.items));if(t.replace(/\s/g,"").length>3)return t}catch(e){console.warn("lecture précise indisponible",e);toast("Lecture précise indisponible : lecture standard.")}}
+async function lirePhoto(file,prog){if(ocrMoteur()==="precis"){try{const o=await padOcr(prog);prog&&prog({msg:"Lecture précise de la photo…"});const c=await imageCouleur(file);const [r]=await o.predict(c);const t=nettoyerOCR(lignesEnTexte(r&&r.items));if(t.replace(/\s/g,"").length>3)return t}catch(e){console.warn("lecture précise indisponible",e);toast("Lecture précise indisponible ("+(e&&e.message||"erreur")+") : lecture standard.")}}
  return lirePhotoTess(file,prog)}
 const nettoyerOCR=t=>t.replace(/\r/g,"").replace(/-\n(?=[a-zà-ÿ])/g,"").replace(/([^\n.!?:»])\n(?=[a-zà-ÿ])/g,"$1 ").replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
 let PDFJS=null;async function pdfLib(){if(PDFJS)return PDFJS;PDFJS=await import(new URL("lib/pdf/pdf.min.mjs",location.href).href);PDFJS.GlobalWorkerOptions.workerSrc=new URL("lib/pdf/pdf.worker.min.mjs",location.href).href;return PDFJS}
@@ -3362,8 +3365,8 @@ function importerTexte(fin){const m=modal(`<h2>Importer un texte</h2><p class="m
  <div class="g3"><button class="btn bigbtn" id="imPh">${ic("cam")} Photo</button><button class="btn bigbtn" id="imFi">${ic("file")} Fichier</button><button class="btn bigbtn" id="imIm">${ic("doc")} Image</button></div>
  <p class="small mute" style="margin-top:10px">Fichiers acceptés : PDF avec du texte, Word (.docx), texte (.txt), image (JPG, PNG). Pour un PDF scanné, prenez une photo de chaque page.</p><div id="imEt" class="note bleu" hidden>${ic("info")}<span></span></div><div class="row end" style="margin-top:12px"><button class="btn ghost" data-close>Fermer</button></div>`);
  const et=t=>{const e=$("#imEt",m);e.hidden=!t;e.querySelector("span").textContent=t||""};
- const go=async f=>{if(!f)return;et("Lecture en cours… La première lecture d'une photo charge l'outil de reconnaissance (environ 5 Mo), ensuite il fonctionne hors ligne.");
-  try{const t=await lireFichier(f,x=>{if(x.status==="recognizing text")et(`Lecture de la photo : ${Math.round(x.progress*100)} %`)});closeModal();fin(t,f.name)}catch(e){et(e.message==="scan"?"Ce PDF est une image scannée : prenez une photo de chaque page pour la lire.":"Lecture impossible : "+(e.message||e))}};
+ const go=async f=>{if(!f)return;et("Lecture en cours… La première lecture d'une photo prépare l'outil de reconnaissance, ensuite il est gardé sur l'appareil.");
+  try{const t=await lireFichier(f,x=>{if(x.status==="recognizing text")et(`Lecture de la photo : ${Math.round(x.progress*100)} %`);else if(x.msg)et(x.msg)});closeModal();fin(t,f.name)}catch(e){et(e.message==="scan"?"Ce PDF est une image scannée : prenez une photo de chaque page pour la lire.":"Lecture impossible : "+(e.message||e))}};
  $("#imPh",m).onclick=async()=>go(await prendrePhoto());$("#imFi",m).onclick=async()=>go((await choisirFichier(".pdf,.docx,.txt,.md"))[0]);$("#imIm",m).onclick=async()=>go((await choisirFichier("image/*"))[0])}
 
 /* ---------- pictogrammes ARASAAC (banque en ligne, gratuite, usage non commercial) ----------
