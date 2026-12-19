@@ -134,11 +134,11 @@ body.aff #affv{display:block;box-sizing:border-box;min-height:100vh;padding:14px
 .affbar .row{display:flex;gap:10px;align-items:center;flex:none}
 .affmaj{color:var(--mute);font-size:15px;margin-top:3px}
 .affz{zoom:1}
-.affg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
-.affg.one{grid-template-columns:minmax(0,1fr)}
+.affg{display:flex;flex-direction:column;gap:16px}
+.affside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.affside.one{grid-template-columns:minmax(0,1fr)}
 .affg .gt{width:100%;min-width:0}.affg .gt td{cursor:default}
 .affg .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.affg .card+.card{margin-top:16px}
 .affg .card h3{margin:0 0 8px;font:700 22px var(--display)}
 .affe{text-align:center;padding:3em 1em;color:var(--mute);font-size:20px}
 .qrg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -1567,10 +1567,10 @@ function affDraw(){const el=$('#affv');if(!el||!document.body.classList.contains
  const h=t.h,grid=`<table class="gt"><thead><tr><th class="corner">${esc(t.v.nom)} ↓<br>${esc(h.nom)} →</th>${h.cols.map(x=>`<th>${esc(x.l)}<small>${esc(x.d)}${x.d&&h.mode!=='choix'?' '+esc(h.nom.toLowerCase()):''}</small></th>`).join('')}</tr></thead><tbody>${t.v.niv.map((rw,r)=>`<tr><th class="rh">${esc(rw.l)}</th>${h.cols.map((_,k)=>{const v=t.g[r][k],key=r+'|'+k;return `<td class="${sc(v,t.gmax)}"><b>${fmt(v)}</b>${place&&pos[key]?`<span class="who">${pos[key].map(esc).join(', ')}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
  const side=pmCard(t);
  el.innerHTML=`<div class="affbar"><div><h2>${esc(t.nom)} · note sur ${fmt(t.gmax)}</h2><div class="affmaj">${c?esc(c.nom)+' · ':''}${esc(e.titre||'')}${place?' · élèves placés sur la grille':''} · mis à jour à <b>${hm}</b></div></div>${btns}</div>
- <div class="affz"><div class="affg">${grid}<div>${gainCard(t)}${side}</div></div></div>`;
+ <div class="affz"><div class="affg">${grid}<div class="affside${side?'':' one'}">${gainCard(t)}${side}</div></div></div>`;
  affFit()}
 /* taille : la plus grande qui tient dans l'écran */
-function affFit(){const el=$('#affv'),z=el&&el.querySelector('.affz');if(!z)return;z.style.zoom=1;const bar=el.querySelector('.affbar'),H=innerHeight-(bar?bar.offsetHeight:0)-44,W=el.clientWidth-8;const h=z.scrollHeight,w=z.scrollWidth;let k=Math.min(1.7,H/h,W/w);if(!(k>0))k=1;z.style.zoom=Math.max(.45,k).toFixed(3)}
+function affFit(){const el=document.getElementById('affv'),z=el&&el.querySelector('.affz');if(!z)return;z.style.zoom=1;const bar=el.querySelector('.affbar'),H=innerHeight-(bar?bar.offsetHeight:0)-44;let k=Math.min(1.8,H/Math.max(1,z.scrollHeight));if(!(k>0))k=1;k=Math.max(.45,k);z.style.zoom=k.toFixed(3);let n=0;while(el.scrollWidth>el.clientWidth+2&&k>.45&&n++<30){k-=.05;z.style.zoom=k.toFixed(3)}}
 function affOff(){document.body.classList.remove('aff');AFS=false;if(fsOn()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}render()}
 function enterEcran(){EC=true;document.body.classList.add('aff','ecran');document.title='Affichage · Étoiles EPS';affDraw();
  addEventListener('storage',x=>{if(x.key!==K||!x.newValue)return;try{const n=JSON.parse(x.newValue);if(n&&Array.isArray(n.classes)&&Array.isArray(n.evals)){S=n;S.ui=S.ui||{view:'home'};affDraw()}}catch(y){}});

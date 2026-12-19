@@ -1139,7 +1139,7 @@ function affDraw(){const el=$('#affv');if(!el||!document.body.classList.contains
  if(!c){el.innerHTML=`<div class="affbar"><div><h2>EPIC</h2></div>${btns}</div><p class="affe">Ouvrez un combo sur l’appareil de l’enseignant : son indicateur s’affichera ici.</p>`;return}
  const k=cls(c.classeId);
  el.innerHTML=`<div class="affbar"><div><h2>${esc(c.nom||'Indicateur')}</h2><div class="affmaj">${c.apsa?esc(c.apsa)+' · ':''}${k?esc(k.nom)+' · ':''}mis à jour à <b>${hm}</b></div></div>${btns}</div><div class="affz">${projHTML(c)}</div>`;affFit()}
-function affFit(){const el=$('#affv'),z=el&&el.querySelector('.affz');if(!z)return;z.style.zoom=1;const bar=el.querySelector('.affbar'),H=innerHeight-(bar?bar.offsetHeight:0)-44,W=el.clientWidth-8;let k=Math.min(1.6,H/z.scrollHeight,W/z.scrollWidth);if(!(k>0))k=1;z.style.zoom=Math.max(.45,k).toFixed(3)}
+function affFit(){const el=document.getElementById('affv'),z=el&&el.querySelector('.affz');if(!z)return;z.style.zoom=1;const bar=el.querySelector('.affbar'),H=innerHeight-(bar?bar.offsetHeight:0)-44;let k=Math.min(1.8,H/Math.max(1,z.scrollHeight));if(!(k>0))k=1;k=Math.max(.45,k);z.style.zoom=k.toFixed(3);let n=0;while(el.scrollWidth>el.clientWidth+2&&k>.45&&n++<30){k-=.05;z.style.zoom=k.toFixed(3)}}
 function affOff(){document.body.classList.remove('aff');AFS=false;if(fsOn()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}render()}
 function enterEcran(){EC=true;document.body.classList.add('aff','ecran');document.title='Affichage · EPIC';affDraw();
  addEventListener('storage',x=>{if(x.key!==K||!x.newValue)return;try{const n=JSON.parse(x.newValue);if(n&&Array.isArray(n.combos)){S=n;S.ui=S.ui||{view:'home'};affDraw()}}catch(y){}});
