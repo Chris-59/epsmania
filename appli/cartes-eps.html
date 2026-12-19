@@ -3054,10 +3054,10 @@ const fichier=s=>String(s||"jeu").replace(/[\\/:*?"<>|_]+/g," ").replace(/\s+/g,
 /* ===== DONNÉES ===== */
 const KEY="cartes-eps-v1";
 let S=null;
-function defaut(){return{v:1,cur:null,decks:[],p:{fmt:"std",mode:"rv",gap:"3",gapV:2,mar:"7",dx:"0",cop:"1",cut:true,eco:false,regle:false,fams:null},t:{nb:1,dur:0,remise:false,mode:"pioche",main:5,max:3,noms:["Joueur 1","Joueur 2"],M:null},vu:{}}}
+function defaut(){return{v:1,cur:null,decks:[],p:{fmt:"std",mode:"rv",gap:"3",gapV:3,mar:"7",dx:"0",cop:"1",cut:true,eco:false,regle:false,fams:null},t:{nb:1,dur:0,remise:false,mode:"pioche",main:5,max:3,noms:["Joueur 1","Joueur 2"],M:null},vu:{}}}
 function charger(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
   if(!S||!S.decks){S=defaut();const d=depuisModele(MODELES.find(m=>m.k==="afc"));d.nom="Mon premier jeu";d.cree=null;S.decks.push(d);S.cur=d.id}
-  const ancienP=!(S.p&&S.p.gapV);S.p=Object.assign(defaut().p,S.p||{});if(ancienP){S.p.gap="3";S.p.gapV=2}S.t=Object.assign(defaut().t,S.t||{});
+  const ancienP=!(S.p&&S.p.gapV>=3);S.p=Object.assign(defaut().p,S.p||{});if(ancienP){if(S.p.gap==="0")S.p.gap="3";S.p.gapV=3}S.t=Object.assign(defaut().t,S.t||{});
   {const tous=new Set(S.decks.map(d=>d.nom)),vus=new Set();S.decks.forEach(d=>{if(vus.has(d.nom)){let k=2;while(tous.has(d.nom+" "+k))k++;d.nom=d.nom+" "+k;tous.add(d.nom)}vus.add(d.nom)})}
   if(!S.decks.find(d=>d.id===S.cur))S.cur=S.decks[0]&&S.decks[0].id}
 let saveT;function sauver(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Mémoire du navigateur pleine : allégez les images ou exportez vos jeux.")}},250)}
