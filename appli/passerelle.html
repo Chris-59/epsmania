@@ -53,6 +53,8 @@ label{display:block}
 .btn.on{background:var(--bleu);border-color:var(--acc)}
 .btn.dgr{background:none;border-color:var(--rose2);color:var(--rose2)}
 .btn svg{width:20px;height:20px;flex:none}
+h1>svg,h2>svg,h3>svg,.note>span svg{width:24px;height:24px;vertical-align:-5px;margin-right:6px;color:var(--acc)}
+.card.stack>.btn{width:100%}
 .link{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;font-weight:700}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row.end{justify-content:flex-end}.row.sb{justify-content:space-between}
@@ -3047,7 +3049,7 @@ function simplifier(text,o){const marks=[];const max=PHRASE_MAX[o.niveau]||12;le
  if(o.parentheses)t=t.replace(/\s*\([^)]{2,120}\)/g,()=>{marks.push({retrait:true});return ""}).replace(/\s+[—–]\s+[^—–.!?]{2,120}\s+[—–]\s+/g,()=>{marks.push({retrait:true});return " "});
  if(o.ratio&&o.ratio<1){const {keep,all}=essentiel(t,o.ratio);const parts={};all.forEach((x,k)=>{if(keep[k])(parts[x.pi]=parts[x.pi]||[]).push(x.s)});t=Object.keys(parts).sort((a,b)=>a-b).map(k=>parts[k].join(" ")).join("\n\n");marks.push({resume:all.length-keep.filter(Boolean).length})}
  if(o.couper)t=paragraphs(t).map(p=>sentences(p).flatMap(s=>couperPhrase(s,max,marks)).join(" ")).join("\n\n");
- if(o.mots)t=remplaceMots(t,simpleMap(),marks);
+ if(o.mots){t=t.replace(/,\s*(néanmoins|cependant|toutefois|pourtant|en revanche|par ailleurs),\s*/gi,()=>{marks.push({retrait:true});return " "});t=remplaceMots(t,simpleMap(),marks)}
  return {text:t,marks}}
 function complexifier(text,o){const marks=[];let t=text;
  const pairs=Object.entries(RICHE).map(([a,b])=>[a,b[0]]).sort((x,y)=>y[0].length-x[0].length);
@@ -3264,7 +3266,7 @@ function entete(){const s=$("#hCls");s.innerHTML=S.classes.length?S.classes.map(
 function titre(t,sous,extra=""){return `<div class="crumb"><button class="btn ghost sm" onclick="go('accueil')">${ic("back")} Accueil</button><h1>${t}</h1>${extra}</div>${sous?`<p class="lead">${sous}</p>`:""}`}
 function selEleves(id,multi,vals=[]){const c=cls();if(!c||!c.eleves.length)return `<p class="mute small">Ajoutez des élèves dans « Élèves et besoins » pour adapter à chacun.</p>`;
  return `<div class="row" id="${id}">${multi?`<button class="btn sm ghost" data-tous>Toute la classe</button>`:""}${c.eleves.map(e=>`<button class="btn sm${vals.includes(e.id)?" on":""}" data-e="${e.id}" aria-pressed="${vals.includes(e.id)}">${esc(e.ps)}</button>`).join("")}</div>`}
-function brancherSel(id,multi,cb){const z=$("#"+id);if(!z)return;z.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tous){const all=$$("[data-e]",z);const on=!all.every(x=>x.classList.contains("on"));all.forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})}else{if(!multi)$$("[data-e]",z).forEach(x=>{if(x!==b){x.classList.remove("on");x.setAttribute("aria-pressed",false)}});b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"))}cb($$("[data-e].on",z).map(x=>x.dataset.e))}}
+function brancherSel(id,multi,cb){const z=$("#"+id);if(!z)return;z.onclick=e=>{const b=e.target.closest("button");if(!b)return;if("tous" in b.dataset){const all=$$("[data-e]",z);const on=!all.every(x=>x.classList.contains("on"));all.forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})}else{if(!multi)$$("[data-e]",z).forEach(x=>{if(x!==b){x.classList.remove("on");x.setAttribute("aria-pressed",false)}});b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"))}cb($$("[data-e].on",z).map(x=>x.dataset.e))}}
 
 /* ---------- accueil ---------- */
 const TUILES=[
