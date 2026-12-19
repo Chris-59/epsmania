@@ -424,6 +424,9 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 
 .jeu-bt{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.jeu-bt .btn{width:100%;justify-content:center}.jeu-bt .btn:last-child:nth-child(odd){grid-column:1/-1}.jeu h3 .badge-base{vertical-align:middle;margin-left:6px;min-height:0;padding:2px 8px;font-size:.72rem;border-radius:8px}
 
+.face-seg{margin-bottom:2px}.face-seg button{font-weight:700}
+#c-dosbox>.stack{gap:inherit}
+
 </style>
 </head>
 <body>
@@ -558,6 +561,8 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
     <div class="row"><button class="btn" type="button" id="c-prev" aria-label="Carte précédente">◀</button><span class="compte" id="c-pos"></span><button class="btn" type="button" id="c-next" aria-label="Carte suivante">▶</button><button class="btn main" type="button" id="c-new">+ Nouvelle carte</button></div>
   </div>
   <div class="split" id="c-split">
+    <div class="stack" id="c-gauche">
+    <div class="seg full face-seg" id="c-face"><button type="button" data-v="recto" aria-pressed="true">Recto · le devant</button><button type="button" data-v="verso" aria-pressed="false">Verso · le dos</button></div>
     <div class="card stack" id="c-form">
       <div><span class="f">Famille</span><div class="seg" id="c-fam"></div></div>
       <div><label class="f" for="c-ti">Titre</label><input type="text" id="c-ti" maxlength="70"></div>
@@ -575,6 +580,8 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
         <div><label class="f" for="c-qr">Lien (QR code)</label><input type="url" id="c-qr" placeholder="https://…"></div>
       </div>
       <div class="row end"><button class="btn sm" type="button" id="c-dup">Dupliquer</button><button class="btn sm danger" type="button" id="c-del">Supprimer</button></div>
+    </div>
+    <div id="c-dosbox" hidden></div>
     </div>
     <div class="sticky"><div class="pvduo" id="c-pv"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm main" type="button" id="c-imgb2">🖼️ Mettre une image sur cette carte</button><button class="btn sm" type="button" id="c-photo2">📷 Photo</button></div></div>
   </div>
@@ -598,7 +605,7 @@ small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;tex
 <section class="view" id="v-dos" hidden>
   <div class="ed-top"><div><div class="eyebrow">Dos des cartes</div><h2 class="h2">Le dos du jeu</h2></div></div>
   <div class="split">
-    <div class="stack">
+    <div class="stack" id="d-form">
       <div class="card stack">
         <div><span class="f">Dos tout prêt</span><div class="dosgrid" id="d-plein"><button type="button" class="dosch" data-v="epsmania"><img src="/appli/cartes/dos-eps-mania.jpg" alt=""><span>EPS Mania</span></button><button type="button" class="dosch" data-v="solidaire"><img src="/appli/cartes/dos-epsolidaire.jpg" alt=""><span>EPSolidaire</span></button><button type="button" class="dosch" data-v="doree"><img src="/appli/cartes/dos-doree.jpg" alt=""><span>Doré</span></button></div>
         <div class="dosalt" id="d-plein2"><button type="button" class="dosbtn" data-v=""><span class="ph perso"></span>Mon dos en couleur</button><button type="button" class="dosbtn" data-v="image"><span class="ph img">🖼️</span>Mon image en plein dos</button></div></div>
@@ -3137,10 +3144,10 @@ const MODELES=[
   ["A","Combo : si j’enchaîne 2 fois le même coup, sa valeur double."],["F","Bonus de 3 points à utiliser avant les 30 dernières secondes."],["C","1 point si mon adversaire parle ou conteste."],
   ["A","Mes points marqués dans les 30 premières secondes valent double."],["F","Serrés : à utiliser une fois, avant la dernière minute."],["C","Mon adversaire se met sur le dos au lieu de se mettre à 4 pattes."]]},
 
- {k:"activites",grp:"Mes jeux EPS Mania",n:"Activités EPS",d:"28 cartes toutes prêtes, numérotées de 001 à 028 : athlétisme, sports collectifs et lutte.",emo:"🏅",
-  jeu:{nom:"Activités EPS",apsa:"",gab:"image",champs:[],cats:[["Athlétisme","ciel"],["Sports collectifs","bleuet"],["Sports de combat","lavande"]],dos:{titre:"Activités EPS",emoji:"🏅",coul:"ciel",motif:"vagues",plein:"solidaire"},
+ {k:"activites",grp:"Mes jeux EPS Mania",n:"Activités EPS",d:"34 cartes toutes prêtes, numérotées de 001 à 034 : athlétisme, sports collectifs, sports de combat et de raquettes.",emo:"🏅",
+  jeu:{nom:"Activités EPS",apsa:"",gab:"image",champs:[],cats:[["Athlétisme","ciel"],["Sports collectifs","bleuet"],["Sports de combat","lavande"],["Sports de raquettes","mauve"]],dos:{titre:"Activités EPS",emoji:"🏅",coul:"ciel",motif:"vagues",plein:"solidaire"},
    regle:"Chaque carte présente une activité. Tirez une carte pour choisir l’activité du jour, ou distribuez-les pour un jeu de familles."},
-  cartes:[["Athlétisme","Demi-fond","",{img:"/appli/cartes/activites/001.jpg"}],["Athlétisme","Course de durée","",{img:"/appli/cartes/activites/002.jpg"}],["Athlétisme","Relais-vitesse","",{img:"/appli/cartes/activites/003.jpg"}],["Athlétisme","Course de haies","",{img:"/appli/cartes/activites/004.jpg"}],["Athlétisme","Saut en hauteur","",{img:"/appli/cartes/activites/005.jpg"}],["Athlétisme","Saut en longueur","",{img:"/appli/cartes/activites/006.jpg"}],["Athlétisme","Triple saut","",{img:"/appli/cartes/activites/007.jpg"}],["Athlétisme","Lancer de poids","",{img:"/appli/cartes/activites/008.jpg"}],["Athlétisme","Lancer de javelot","",{img:"/appli/cartes/activites/009.jpg"}],["Athlétisme","Lancer de disque","",{img:"/appli/cartes/activites/010.jpg"}],["Sports collectifs","Football","",{img:"/appli/cartes/activites/011.jpg"}],["Sports collectifs","Basketball","",{img:"/appli/cartes/activites/012.jpg"}],["Sports collectifs","Handball","",{img:"/appli/cartes/activites/013.jpg"}],["Sports collectifs","Volleyball","",{img:"/appli/cartes/activites/014.jpg"}],["Sports collectifs","Rugby","",{img:"/appli/cartes/activites/015.jpg"}],["Sports collectifs","Ultimate","",{img:"/appli/cartes/activites/016.jpg"}],["Sports collectifs","Hockey","",{img:"/appli/cartes/activites/017.jpg"}],["Sports collectifs","Baseball","",{img:"/appli/cartes/activites/018.jpg"}],["Sports collectifs","Softball","",{img:"/appli/cartes/activites/019.jpg"}],["Sports collectifs","Basketball 3x3","",{img:"/appli/cartes/activites/020.jpg"}],["Sports collectifs","Futsal","",{img:"/appli/cartes/activites/021.jpg"}],["Sports collectifs","Football américain","",{img:"/appli/cartes/activites/022.jpg"}],["Sports collectifs","Kin-ball","",{img:"/appli/cartes/activites/023.jpg"}],["Sports collectifs","Tchoukball","",{img:"/appli/cartes/activites/024.jpg"}],["Sports collectifs","Balle au capitaine","",{img:"/appli/cartes/activites/025.jpg"}],["Sports collectifs","Dodgeball","",{img:"/appli/cartes/activites/026.jpg"}],["Sports collectifs","Poull-ball","",{img:"/appli/cartes/activites/027.jpg"}],["Sports de combat","Lutte","",{img:"/appli/cartes/activites/028.jpg"}]]},
+  cartes:[["Athlétisme","Demi-fond","",{img:"/appli/cartes/activites/001.jpg"}],["Athlétisme","Course de durée","",{img:"/appli/cartes/activites/002.jpg"}],["Athlétisme","Relais-vitesse","",{img:"/appli/cartes/activites/003.jpg"}],["Athlétisme","Course de haies","",{img:"/appli/cartes/activites/004.jpg"}],["Athlétisme","Saut en hauteur","",{img:"/appli/cartes/activites/005.jpg"}],["Athlétisme","Saut en longueur","",{img:"/appli/cartes/activites/006.jpg"}],["Athlétisme","Triple saut","",{img:"/appli/cartes/activites/007.jpg"}],["Athlétisme","Lancer de poids","",{img:"/appli/cartes/activites/008.jpg"}],["Athlétisme","Lancer de javelot","",{img:"/appli/cartes/activites/009.jpg"}],["Athlétisme","Lancer de disque","",{img:"/appli/cartes/activites/010.jpg"}],["Sports collectifs","Football","",{img:"/appli/cartes/activites/011.jpg"}],["Sports collectifs","Basketball","",{img:"/appli/cartes/activites/012.jpg"}],["Sports collectifs","Handball","",{img:"/appli/cartes/activites/013.jpg"}],["Sports collectifs","Volleyball","",{img:"/appli/cartes/activites/014.jpg"}],["Sports collectifs","Rugby","",{img:"/appli/cartes/activites/015.jpg"}],["Sports collectifs","Ultimate","",{img:"/appli/cartes/activites/016.jpg"}],["Sports collectifs","Hockey","",{img:"/appli/cartes/activites/017.jpg"}],["Sports collectifs","Baseball","",{img:"/appli/cartes/activites/018.jpg"}],["Sports collectifs","Softball","",{img:"/appli/cartes/activites/019.jpg"}],["Sports collectifs","Basketball 3x3","",{img:"/appli/cartes/activites/020.jpg"}],["Sports collectifs","Futsal","",{img:"/appli/cartes/activites/021.jpg"}],["Sports collectifs","Football américain","",{img:"/appli/cartes/activites/022.jpg"}],["Sports collectifs","Kin-ball","",{img:"/appli/cartes/activites/023.jpg"}],["Sports collectifs","Tchoukball","",{img:"/appli/cartes/activites/024.jpg"}],["Sports collectifs","Balle au capitaine","",{img:"/appli/cartes/activites/025.jpg"}],["Sports collectifs","Dodgeball","",{img:"/appli/cartes/activites/026.jpg"}],["Sports collectifs","Poull-ball","",{img:"/appli/cartes/activites/027.jpg"}],["Sports de combat","Lutte","",{img:"/appli/cartes/activites/028.jpg"}],["Sports de combat","Boxe française","",{img:"/appli/cartes/activites/029.jpg"}],["Sports de raquettes","Tennis de table","",{img:"/appli/cartes/activites/030.jpg"}],["Sports de raquettes","Tennis","",{img:"/appli/cartes/activites/031.jpg"}],["Sports de raquettes","Badminton","",{img:"/appli/cartes/activites/032.jpg"}],["Sports de raquettes","Padel","",{img:"/appli/cartes/activites/033.jpg"}],["Sports de raquettes","Speedminton","",{img:"/appli/cartes/activites/034.jpg"}]]},
  {k:"demifond",grp:"Mes jeux EPS Mania",n:"Demi-fond",d:"30 cartes en 3 familles pour animer les courses : renseignements, raccourcis, coups de sifflet, rôles.",emo:"🏃",
   jeu:{nom:"Demi-fond",apsa:"Demi-fond",gab:"texte",champs:[],cats:[["Avantage","sauge"],["Fun","ciel"],["Contrainte","rose"]],dos:{titre:"Demi-fond",emoji:"🏃",coul:"peche",motif:"vagues"},
    regle:"Deux tas : un tas « avantages et contraintes » et un tas « fun ». Au début de chaque course, un élève tire une carte dans chaque tas. L’enseignant veille à ce que les consignes soient respectées."},
@@ -3479,13 +3486,19 @@ function rDos(){const d=D(),s=d.dos;rSel();const pl=s.plein?(DOS_PRETS[s.plein]?
   $("#d-ti").value=s.titre||"";$("#d-so").value=s.sous||"";$("#d-fam").checked=!!s.fam;$("#d-noimg").hidden=!s.img;
   emoGrid("#d-emos",s.img?"":s.emoji,e=>{s.emoji=e;s.img=null;nettoyerImages();maj();pvD();$("#d-noimg").hidden=true});pvD()}
 function rMotifs(){const s=D().dos;const p=coul(s.coul);$("#d-motif").innerHTML=MOTIFS.map(([k,n])=>`<button type="button" class="tile" data-mo="${k}" aria-pressed="${s.motif===k}"><span class="motif cd m-${k}" style="--w:60px;--cb:${p.b};--ci:${p.i};height:40px;width:100%;border-radius:8px"></span>${n}</button>`).join("")}
-function pvD(){const d=D();const el=$("#d-pv");const px=pxPv();
+function pvD(){const d=D();const el=vue==="cartes"?$("#c-pv"):$("#d-pv");const px=pxPv();
   if(d.dos.mode==="fam"||d.dos.fam){el.innerHTML=d.cats.slice(0,4).map(f=>{const c=d.cards.find(x=>x.cat===f.id)||Object.assign({},exemple(d),{cat:f.id});return`<figure>${dosHTML(d,c,{px:d.cats.length>2?Math.round(px*.75):px})}<figcaption>${esc(f.nom)}</figcaption></figure>`}).join("")}else pvDuo(el,d,exemple(d),px);ajuster(el)}
 $("#d-plein").onclick=$("#d-plein2").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const s=D().dos;const v=b.dataset.v;if(v==="image"){if(s.plein&&!DOS_PRETS[s.plein])return;$("#d-pleinf").click();return}s.plein=v||null;nettoyerImages();maj();rDos()};
 $("#d-plein-chg").onclick=()=>$("#d-pleinf").click();
 $("#d-pleinf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=await lireImage(f,1400);const id="i"+uid();idbPut(id,data);D().dos.plein=id;nettoyerImages();maj();rDos();toast("Image mise en plein dos.")}catch(x){toast("Image illisible.")}};
 $("#d-mode").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D().dos.mode=b.dataset.v;maj();rDos()};
 $("#d-motif").onclick=e=>{const b=e.target.closest("[data-mo]");if(!b)return;D().dos.motif=b.dataset.mo;maj();rMotifs();pvD()};
+let cFace="recto";
+function faceC(v){cFace=v;$$("#c-face button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("#c-form").hidden=v==="verso";$("#c-dosbox").hidden=v!=="verso";const bt=$("#c-imgb2");if(bt)bt.parentNode.hidden=v==="verso";
+  if(v==="verso"){$("#c-dosbox").appendChild($("#d-form"));rDos()}else pvC()}
+$("#c-face").onclick=e=>{const b=e.target.closest("[data-v]");if(b)faceC(b.dataset.v)};
+{const r0=rCartes;rCartes=function(){r0();if(cFace==="verso")faceC("verso")}}
+{const g0=go;go=function(v){if(v==="dos"&&$("#d-form").parentNode.id==="c-dosbox")$("#v-dos .split").prepend($("#d-form"));g0(v)}}
 $("#d-ti").oninput=e=>{D().dos.titre=e.target.value;maj();pvD()};
 $("#d-so").oninput=e=>{D().dos.sous=e.target.value;maj();pvD()};
 $("#d-fam").onchange=e=>{D().dos.fam=e.target.checked;maj();pvD()};
