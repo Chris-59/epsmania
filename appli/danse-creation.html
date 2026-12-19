@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Danse de création · primaire, collège et lycée | EPS Mania</title>
+<title>Danse de création · primaire, collège, lycée et lycée pro | EPS Mania</title>
 <meta name="robots" content="noindex">
 <script>try{var t=localStorage.getItem('epsmania-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
@@ -605,7 +605,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 18 décembre 2026, 20 h 30 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 7 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -620,6 +620,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
         <button type="button" data-niv="p">Primaire</button>
         <button type="button" data-niv="c">Collège</button>
         <button type="button" data-niv="l">Lycée</button>
+        <button type="button" data-niv="r">Lycée pro</button>
       </div>
       <button class="btn main" type="button" data-go="tirage">🎲 Lancer un tirage</button>
     </div>
@@ -1246,6 +1247,7 @@ const GRILLE={
  "Émotions":["joie","tristesse","peur","colère","surprise","amour","fraternité"]
 };
 const CHECK={
+ r:["Une intention lisible pour le public (un titre, une phrase)","Des formes corporelles variées et maîtrisées","Des moments forts et des moments faibles, organisés dans le temps et l’espace","Une prestation fluide, mémorisée du début à la fin","Une préparation avant de se produire (échauffement, concentration)","Des rôles assumés : danseur, chorégraphe, spectateur","Des critères partagés pour apprécier les autres groupes"],
  c:["Un thème lisible pour le public","Un début et une fin immobiles","Chaque danseur passe au moins une fois au sol","Au moins un porté, avec une parade","Au moins deux procédés chorégraphiques","Deux formations et une traversée","Des contrastes de temps et d’énergie","Chacun a un rôle dans le groupe"],
  p:["Un début et une fin immobiles","Une phrase de deux ou trois mouvements, apprise par cœur","Tout le corps danse : bras, jambes, tête, buste","Danser très grand et très petit","Un moment tous ensemble, à l’unisson","Une émotion que le public reconnaît"],
  l:["Un titre et une intention écrite","Durée entre 1 min 30 et 2 min 30","Une motricité expressive (corps, espace, temps, énergie, relation)","Des procédés de composition variés et au service du propos","Une structure claire : début, développement, fin","Des espaces et des formations choisis","Une préparation individuelle et collective (échauffement, concentration)","Des rôles choisis et assumés au service du groupe"]
@@ -1257,6 +1259,8 @@ const CMDP={
  c:[["c4","Cycle 4 (5e à 3e)",CHECK.c,[1,2,3]],
   ["c6","6e, première création",["Un début et une fin immobiles","Une phrase dansée tous ensemble, à l’unisson","Au moins deux formations (ligne, cercle, groupe serré)","Un passage au sol","Un moment en contact avec un partenaire","Un changement de vitesse (lent, rapide, arrêt)"],[0,1,3]],
   ["proc","Les procédés de composition",["Un début et une fin immobiles","Un canon","Une accumulation","Un unisson","Une question-réponse","Un moment de solo pendant que le groupe est immobile"],[1,2,3,4]]],
+ r:[["bp","Bac pro, AFLP",CHECK.r,[0,1,2]],
+  ["cap","CAP, AFLP",["Une intention que le public peut lire","Des formes corporelles maîtrisées","Des temps forts et des temps faibles prévus et mémorisés","Une prestation complète, en restant concentré jusqu’au bout","Une préparation pour être prêt à l’heure du passage","Des critères connus pour apprécier les autres"],[0,1,2]]],
  l:[["afl","Lycée, AFL",CHECK.l,[2,4,5]],
   ["oeuv","Lycée, à partir d’une œuvre",["Une œuvre choisie comme point de départ, citée dans l’intention","Au moins trois procédés de composition","Un solo, un duo et un moment de groupe","Un rapport choisi avec la musique (sur, contre, en silence)","Un début et une fin construits","Durée entre 1 min 30 et 2 min 30"],[1,2,3,4]]]
 };
@@ -1304,10 +1308,11 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const NIVL={p:"primaire",c:"collège",l:"lycée"};
+const NIVL={p:"primaire",c:"collège",l:"lycée",r:"lycée professionnel"};
 const nivL=n=>NIVL[n]||"collège";
-const okN=n=>!n||n.indexOf(S.niv)>=0;
-const ntag=n=>n&&n.length===1?({p:"Primaire",c:"Collège",l:"Lycée"}[n]||""):"";
+/* le lycée professionnel (r) puise dans les contenus du lycée */
+const okN=n=>!n||n.indexOf(S.niv==="r"?"l":S.niv)>=0;
+const ntag=n=>n&&n.length===1?({p:"Primaire",c:"Collège",l:"Lycée",r:"Lycée pro"}[n]||""):"";
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200);}
 
 /* listes complètes avec identifiants */
@@ -1336,7 +1341,7 @@ function go(v,noHash){if(v==="regarder")v="fiche";if(VIEWS.indexOf(v)<0)v="accue
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){go(b.dataset.go);}});
 
 /* ========== NIVEAU ========== */
-function nivFirst(){dlg(`<h3 id="dlg-t">Avec qui dansez-vous ?</h3><p class="small muted">Choisissez le niveau : thèmes, situations, commande, fiche du public et programmes s’adaptent. Vous pourrez le changer à tout moment sur l’accueil.</p><div class="nivch"><button type="button" data-niv0="p"><span class="e" aria-hidden="true">🧒</span><span><b>Primaire</b><small>Du CP au CM2 : peu de texte, deux ou trois critères pour le public</small></span></button><button type="button" data-niv0="c"><span class="e" aria-hidden="true">🧑‍🎓</span><span><b>Collège</b><small>Cycle 4 et 6e : attendus de fin de cycle</small></span></button><button type="button" data-niv0="l"><span class="e" aria-hidden="true">🎓</span><span><b>Lycée</b><small>Attendus de fin de lycée (AFL)</small></span></button></div>`);}
+function nivFirst(){dlg(`<h3 id="dlg-t">Avec qui dansez-vous ?</h3><p class="small muted">Choisissez le niveau : thèmes, situations, commande, fiche du public et programmes s’adaptent. Vous pourrez le changer à tout moment sur l’accueil.</p><div class="nivch"><button type="button" data-niv0="p"><span class="e" aria-hidden="true">🧒</span><span><b>Primaire</b><small>Du CP au CM2 : peu de texte, deux ou trois critères pour le public</small></span></button><button type="button" data-niv0="c"><span class="e" aria-hidden="true">🧑‍🎓</span><span><b>Collège</b><small>Cycle 4 et 6e : attendus de fin de cycle</small></span></button><button type="button" data-niv0="l"><span class="e" aria-hidden="true">🎓</span><span><b>Lycée</b><small>Attendus de fin de lycée (AFL)</small></span></button><button type="button" data-niv0="r"><span class="e" aria-hidden="true">🛠️</span><span><b>Lycée professionnel</b><small>CAP et bac pro : attendus de fin de lycée professionnel (AFLP)</small></span></button></div>`);}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-niv0]");if(!b)return;S.nivOk=true;setNiv(b.dataset.niv0);closeDlg();toast("Niveau : "+nivL(b.dataset.niv0));});
 function setNiv(n){S.niv=n;const c=C();if(c)c.niv=n;save();applyEl();$$("[data-niv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.niv===n));renderLists();renderParam();renderPj();renderRep();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-niv]");if(b){S.nivOk=true;setNiv(b.dataset.niv);}});
@@ -1542,7 +1547,12 @@ $("#pj-print").onclick=()=>window.print();
 document.addEventListener("click",e=>{if(e.target.closest("#pj-cmd"))cmdDlg(renderPj);else if(e.target.closest("#fi-cmd"))cmdDlg(rFiche);else if(e.target.closest("#rg-cmd"))cmdDlg(rSaisie);});
 
 /* ========== REPÈRES ========== */
+const AFLP={cap:["S’engager devant des spectateurs ou des juges pour produire ou reproduire des formes corporelles maîtrisées au service d’une intention.","Utiliser des techniques efficaces pour enrichir sa motricité, la rendre plus originale, plus efficace au service de la prestation prévue.","Prévoir et mémoriser le déroulement des temps forts et des temps faibles de sa prestation pour la réaliser dans son intégralité en restant concentré.","Utiliser des critères explicites pour apprécier et/ou évaluer la prestation indépendamment de la personne.","Se préparer pour présenter une prestation complète, maîtrisée et sécurisée à une échéance donnée.","S’enrichir d’éléments de culture liés à la pratique abordée pour éveiller une curiosité culturelle."],
+ bp:["Accomplir une prestation animée d’une intention dans la perspective d’être jugé et/ou apprécié.","Mobiliser des techniques de plus en plus complexes pour rendre plus fluide la prestation et pour l’enrichir de formes corporelles variées et maîtrisées.","Composer et organiser dans le temps et l’espace le déroulement des moments forts et faibles de sa prestation pour se produire devant des spectateurs/juges.","Assumer les rôles inhérents à la pratique artistique et acrobatique notamment en exprimant et en écoutant des arguments sur la base de critères partagés, pour situer une prestation.","Se préparer et s’engager pour présenter une prestation optimale et sécurisée à une échéance donnée.","S’enrichir de la connaissance de productions de qualité issues du patrimoine culturel artistique et gymnique pour progresser dans sa propre pratique et aiguiser son regard de spectateur."]};
 function afxHtml(){
+ if(S.niv==="r")return `<div class="eyebrow" style="color:var(--violet)">Lycée professionnel · CAP et bac pro · Champ d’apprentissage 3</div><h3 style="margin:4px 0 6px">Réaliser une prestation corporelle destinée à être vue et appréciée</h3><p class="small muted">Programme d’EPS de la voie professionnelle, <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe621aannexe1104971pdf-85140.pdf" target="_blank" rel="noopener noreferrer">BO spécial n° 5 du 11 avril 2019</a>. Attendus de fin de lycée professionnel (AFLP) :</p>
+  <div class="grid pp4" style="margin-top:10px">${[["cap","CAP"],["bp","Baccalauréat professionnel"]].map(([k,t])=>`<div><span class="f">${t}</span><ol>${AFLP[k].map((a,i)=>`<li><b>AFLP ${i+1}</b> · ${esc(a)}</li>`).join("")}</ol></div>`).join("")}</div>
+  <p class="small" style="margin-top:10px"><b>Évaluation en bac pro (CCF)</b> · 12 points pour les AFLP 1 et 2, en situation de fin de séquence ; 8 points au fil de la séquence pour deux AFLP que l’équipe retient parmi les AFLP 3 à 6, avec une répartition choisie par l’élève (4-4, 6-2 ou 2-6). <a href="https://www.education.gouv.fr/bo/21/Hebdo4/MENE2037057C.htm" target="_blank" rel="noopener noreferrer">Circulaire du 29 décembre 2020, BO n° 4 du 28 janvier 2021</a>. Au CAP, le CCF porte sur deux activités de deux champs différents : <a href="https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018678C.htm" target="_blank" rel="noopener noreferrer">circulaire du 17 juillet 2020, BO n° 31 du 30 juillet 2020</a>.</p>`;
  if(S.niv==="c")return `<div class="eyebrow" style="color:var(--violet)">Cycle 4 (5e, 4e, 3e) · Champ d’apprentissage 3</div><h3 style="margin:4px 0 6px">S’exprimer devant les autres par une prestation artistique et/ou acrobatique</h3><p class="small muted">Attendus de fin de cycle (AFC), programme du cycle 4 :</p><ol>
   <li><b>AFC 1</b> · Mobiliser les capacités expressives du corps pour imaginer, composer et interpréter une séquence artistique ou acrobatique.</li>
   <li><b>AFC 2</b> · Participer activement, au sein d’un groupe, à l’élaboration et à la formalisation d’un projet artistique.</li>
@@ -1601,7 +1611,8 @@ function progPHtml(dim){return `<div class="card pp"${dim?' style="opacity:.92"'
 function renderRep(){
  const sv=S.niv;const afxOf=n=>{S.niv=n;const h=afxHtml();S.niv=sv;return h;};
  const where=`<div class="card where"><p class="small">Où les retrouver dans l’application : AFC 1 et AFL 1 dans le tirage, les cartes et les paramètres ; AFC 2 et AFL 3 dans « Construire » (rôles, commande) ; AFC 3 dans « Fiche du public », « Saisie » et « Suivi » ; AFL 2 dans les cartes de l’étape « Présenter ».</p></div>`;
- const top=sv==="p"?progPHtml()+`<div class="duo"><div class="card" style="opacity:.92">${afxOf("c")}</div><div class="card" style="opacity:.92">${afxOf("l")}</div></div>`+prog6Html()
+ const whereR=`<div class="card where"><p class="small">Où les retrouver dans l’application : AFLP 1 et 2 dans le tirage, les cartes, les paramètres et « Transformer » ; AFLP 3 dans les procédés et « Construire » ; AFLP 4 dans « Fiche du public », « Saisie » et « Suivi » ; AFLP 5 dans les cartes de l’étape « Présenter » ; AFLP 6 avec les œuvres du tirage et les vidéos.</p></div>`;
+ const top=sv==="r"?`<div class="afx where">${afxOf("r")}</div>${whereR}<div class="duo"><div class="card" style="opacity:.92">${afxOf("l")}</div><div class="card" style="opacity:.92">${afxOf("c")}</div></div>`+progPHtml(true):sv==="p"?progPHtml()+`<div class="duo"><div class="card" style="opacity:.92">${afxOf("c")}</div><div class="card" style="opacity:.92">${afxOf("l")}</div></div>`+prog6Html()
   :`<div class="duo"><div class="afx">${afxOf(sv)}</div><div class="card" style="opacity:.92">${afxOf(sv==="c"?"l":"c")}</div></div>${where}`+(sv==="c"?prog6Html():"")+progPHtml(true);
  $("#rep").innerHTML=`
  ${top}
@@ -1621,7 +1632,7 @@ $("#dlg-bg").addEventListener("click",e=>{if(e.target.id==="dlg-bg"||e.target.cl
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg-bg").hidden)closeDlg();});
 function ask(t,m,ok,fn){dlg(`<h3 id="dlg-t">${esc(t)}</h3><p>${esc(m)}</p><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button" data-close>Annuler</button><button class="btn main" type="button" id="dlg-ok">${esc(ok)}</button></div>`);$("#dlg-ok").onclick=()=>{closeDlg();fn();};}
 $("#b-set").onclick=()=>{dlg(`<h3 id="dlg-t">Sauvegarde et réglages</h3>
- <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="p" aria-pressed="${S.niv==="p"}">Primaire</button><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button></div>
+ <span class="f">Niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" data-niv="p" aria-pressed="${S.niv==="p"}">Primaire</button><button type="button" data-niv="c" aria-pressed="${S.niv==="c"}">Collège</button><button type="button" data-niv="l" aria-pressed="${S.niv==="l"}">Lycée</button><button type="button" data-niv="r" aria-pressed="${S.niv==="r"}">Lycée pro</button></div>
  <div class="sep"></div><span class="f">Mode élève</span><p class="small muted">Pour la tablette de la classe ou le téléphone des élèves : seulement les ateliers utiles, et un code pour en sortir si vous le souhaitez.</p>
  <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-act="elon">🎓 Passer en mode élève</button><button class="btn sm" type="button" data-act="eltabs">⚙️ Onglets des élèves</button><button class="btn sm" type="button" data-act="ellink">🔗 Copier le lien pour les élèves</button></div>
  <div class="sep"></div><span class="f">Sauvegarde</span><p class="small muted">Vos classes, vos fiches, vos ajouts et vos projets, dans un fichier à garder ou à ouvrir sur un autre appareil.</p>
@@ -1641,6 +1652,7 @@ document.addEventListener("fullscreenchange",()=>document.body.classList.toggle(
 const APC={
  c:["On comprend le thème de la danse","Les danseurs sont concentrés (regard, immobilités)","L’espace est bien utilisé (niveaux, trajets, formations)","Il y a des contrastes (vitesse, énergie)","Le début et la fin sont nets"],
  p:["👀 On comprend ce que la danse raconte","🎯 Les danseurs restent concentrés","🎬 On voit un début, un milieu et une fin"],
+ r:["L’intention est lisible pour le public","Les danseurs sont présents et concentrés jusqu’au bout","Les formes corporelles sont variées et maîtrisées","Les moments forts et les moments faibles sont construits","La prestation est fluide et mémorisée"],
  l:["Le propos est lisible pour le public","L’interprétation est engagée et concentrée","L’espace et les formations sont choisis","Les procédés de composition servent le propos","La danse surprend, elle est originale"]
 };
 const ECH=["Pas encore","Un peu","Oui","Tout à fait"];
@@ -1660,7 +1672,7 @@ const blankRg=()=>({g:"",og:"",obs:"",sel:{},plots:{},ap:{},coeur:"",ph:["","","
 function blankClass(nom){return{id:uid("c"),nom:nom||"Ma classe",niv:S.niv||"c",el:[],gr:[1,2,3,4].map(i=>({id:uid("g"),nom:"Groupe "+i})),se:[],fi:[],sv:{}};}
 function norm(){
  if(!Array.isArray(S.classes))S.classes=[];
- S.classes.forEach(c=>{["el","gr","se","fi"].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[];});if(!c.sv||typeof c.sv!=="object")c.sv={};if(["p","c","l"].indexOf(c.niv)<0)c.niv="c";});
+ S.classes.forEach(c=>{["el","gr","se","fi"].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[];});if(!c.sv||typeof c.sv!=="object")c.sv={};if(["p","c","l","r"].indexOf(c.niv)<0)c.niv="c";});
  if(!S.classes.length){const c=blankClass("Ma classe");S.classes.push(c);}
  if(!C()||S.cid!==C().id)S.cid=S.classes[0].id;
  S.rg=Object.assign(blankRg(),S.rg&&typeof S.rg==="object"?S.rg:{});["sel","plots","ap"].forEach(k=>{if(!S.rg[k]||typeof S.rg[k]!=="object")S.rg[k]={};});if(!Array.isArray(S.rg.ph))S.rg.ph=["","",""];
@@ -1742,7 +1754,7 @@ function stClasse(){const c=C();
  return `<div class="grid g2">
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:8px">La classe</h3>
    <div class="row" style="align-items:flex-end"><div style="flex:1 1 200px"><label class="f" for="cl-nom">Nom de la classe</label><input type="text" id="cl-nom" data-cf="nom" value="${esc(c.nom)}" maxlength="40"></div><button class="btn sm" type="button" data-act="newcls">➕ Nouvelle classe</button><button class="btn sm ghost danger" type="button" data-act="delcls">Supprimer la classe</button></div>
-   <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-act="cniv" data-v="p" aria-pressed="${c.niv==="p"}">Primaire</button><button type="button" data-act="cniv" data-v="c" aria-pressed="${c.niv==="c"}">Collège</button><button type="button" data-act="cniv" data-v="l" aria-pressed="${c.niv==="l"}">Lycée</button></div>
+   <span class="f" style="margin-top:12px">Niveau</span><div class="seg" role="group" aria-label="Niveau de la classe"><button type="button" data-act="cniv" data-v="p" aria-pressed="${c.niv==="p"}">Primaire</button><button type="button" data-act="cniv" data-v="c" aria-pressed="${c.niv==="c"}">Collège</button><button type="button" data-act="cniv" data-v="l" aria-pressed="${c.niv==="l"}">Lycée</button><button type="button" data-act="cniv" data-v="r" aria-pressed="${c.niv==="r"}">Lycée pro</button></div>
    <p class="note" style="margin-top:10px">Chaque classe garde ses élèves, ses groupes, ses séances et ses fiches. Passez de l’une à l’autre avec le menu « Classe » en haut.</p></div>
   <div class="card"><h3 style="font-size:1.2rem;margin-bottom:6px">Importer la liste des élèves</h3>
    <p class="small">Fichier CSV de Pronote, de l’ENT ou d’un tableur, ou liste collée (un élève par ligne). Une colonne « Groupe » est reprise si elle existe.</p>
