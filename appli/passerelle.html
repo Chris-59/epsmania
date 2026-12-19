@@ -300,6 +300,33 @@ body.lit .toast{bottom:146px}
 .fonds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fonds .btn{justify-content:flex-start;gap:8px}.pastille{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block;flex:none}
 @media (max-width:600px){.fonds{grid-template-columns:repeat(2,1fr)}}
 .corr-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--card)}.corr-it.orth{border-left:5px solid #D9A6A0}.corr-it.gram{border-left:5px solid #9DB8D9}.corr-it.typo{border-left:5px solid #C9D3B0}.corr-it mark{background:#F6E3A6;border-radius:4px;padding:0 2px}.corr-msg{margin:4px 0 8px;font-weight:600}.corr-it .row{gap:6px;flex-wrap:wrap}
+
+/* aide à l'écriture : une seule colonne, onglets, cartes de révision */
+.ecrire2{display:flex;flex-direction:column;gap:12px}
+.ecrire2 .zone{min-height:200px;height:30vh;resize:vertical}
+.ew-bar{gap:10px;flex-wrap:wrap}
+.ew-sug .pred{grid-template-columns:repeat(6,1fr);margin-top:6px}
+@media (max-width:1000px){.ew-sug .pred{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.ew-sug .pred{grid-template-columns:repeat(2,1fr)}}
+.ew-tabs{display:grid;grid-template-columns:repeat(5,1fr)}
+.ew-tabs button{display:flex;align-items:center;justify-content:center;gap:6px}
+@media (max-width:760px){.ew-tabs{grid-template-columns:repeat(2,1fr)}.ew-tabs button:last-child{grid-column:1/-1}}
+.ew-pan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ew-pan h3{margin:0 0 8px}
+.rv-grille{gap:12px}
+.rv{border-radius:14px;padding:12px 14px}
+.rv-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}.rv-h b{flex:1;font-size:17px}
+.rv-n{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 14px var(--head);box-shadow:0 1px 3px rgba(0,0,0,.12);flex:none}
+.rv ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.rv .chk span{font-size:15px}
+.rv-rouge{background:#F7DEDC}.rv-orange{background:#FBE7D3}.rv-vert{background:#E1F0DA}.rv-bleu{background:#DCEAF6}
+.rv-jaune{background:#FBF0C9}.rv-violet{background:#EEE1F3}.rv-gris{background:#ECECEA}
+:root[data-theme=dark] .rv{background:var(--card);border:1px solid var(--line)}
+.rv-c{cursor:pointer}.rv-c.vide{opacity:.55}
+.mots-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mots-g button{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:16px;text-align:left;display:flex;align-items:center;gap:6px}
+.plan-q{columns:2;column-gap:24px;margin:12px 0 0}
+@media (max-width:760px){.plan-q{columns:1}}
+.corr-g{gap:10px}.corr-g .corr-it{margin:0}
 </style>
 </head>
 <body>
@@ -2941,6 +2968,46 @@ const REPERES=[
  {t:"Différencier n'est pas individualiser",x:"« L'adaptation à l'élève vaut pour tous, à BEP ou non. »",s:"Garel, 2018"}
 ];
 
+/* Démarche de révision et d'autocorrection, d'après les fiches de Christophe Honthaas (école Notre-Dame, Québec,
+ adaptées du document « démarche de révision et d'autocorrection » du CSSPO), avec le vocabulaire de l'école en France.
+ Niveaux : CP-CE1 (fiche simplifiée), CE2 (3e année), CM1 (4e année), CM2 (5e et 6e années). */
+const REVISION={
+ base:[
+  {n:1,t:"J'adapte mon texte",c:"rouge",q:["J'ai fait ce que demande la consigne.","Mon texte parle bien du sujet."]},
+  {n:2,t:"J'organise mes idées",c:"orange",q:["Mes idées sont dans l'ordre.","J'ai utilisé des mots pour relier mes idées (puis, ensuite, après)."]},
+  {n:3,t:"J'utilise des mots variés",c:"vert",q:["J'ai évité de répéter le même mot.","Je remplace parfois un nom par il, elle ou un autre nom (le chat, ce félin)."]},
+  {n:4,t:"Je vérifie une phrase à la fois",c:"bleu",q:["Tous les mots sont là et dans l'ordre.","Ma phrase a un verbe.","Il y a une majuscule et un point."]}],
+ CE2:[
+  {n:1,t:"J'adapte mon texte",c:"rouge",q:["J'ai respecté la consigne d'écriture.","Mes idées respectent le sujet et le but de mon texte."]},
+  {n:2,t:"J'organise mes idées",c:"orange",q:["Mes idées sont dans l'ordre et regroupées en paragraphes.","J'ai utilisé des mots de liaison pour relier mes idées.","Au besoin, je modifie mon texte."]},
+  {n:3,t:"J'utilise un vocabulaire varié",c:"vert",q:["J'utilise des synonymes et des pronoms pour éviter les répétitions (le chat, ce félin)."]},
+  {n:4,t:"Je vérifie une phrase à la fois",c:"bleu",q:["Tous les mots sont présents et dans l'ordre.","On sait de qui ou de quoi on parle, et ce qu'on en dit.","Il y a au moins un verbe conjugué dans ma phrase.","Je vérifie la négation : ne… pas, n'… jamais.","Il y a une majuscule et un point.","Je mets une virgule entre les éléments d'une énumération."]}],
+ CM1:[
+  {n:1,t:"J'adapte mon texte",c:"rouge",q:["J'ai respecté la consigne d'écriture.","Mes idées respectent le sujet et le but de mon texte."]},
+  {n:2,t:"J'organise mes idées",c:"orange",q:["Mes idées sont dans l'ordre et regroupées en paragraphes.","J'ai utilisé des mots de liaison pour relier mes idées.","Au besoin, je modifie mon texte."]},
+  {n:3,t:"J'utilise un vocabulaire varié",c:"vert",q:["J'utilise des synonymes et des pronoms pour éviter les répétitions (le chat, ce félin)."]},
+  {n:4,t:"Je vérifie une phrase à la fois",c:"bleu",q:["Le sujet et le verbe sont présents et dans l'ordre.","Je vérifie la négation : ne… pas, n'… jamais.","Il y a une majuscule et un point (. ! ?).","Je mets une virgule entre les éléments d'une énumération."]}],
+ CM2:[
+  {n:1,t:"J'adapte mon texte",c:"rouge",q:["J'ai respecté la consigne d'écriture.","Mes idées respectent le sujet, le but et le destinataire de mon texte."]},
+  {n:2,t:"J'organise mes idées",c:"orange",q:["Mes idées sont dans l'ordre et regroupées en paragraphes.","J'ai utilisé des mots de liaison pour relier mes idées.","Au besoin, je modifie mon texte."]},
+  {n:3,t:"J'utilise un vocabulaire varié",c:"vert",q:["Je précise les mots avec des adjectifs et des adverbes.","J'utilise des synonymes et des pronoms pour éviter les répétitions (le chat, ce félin)."]},
+  {n:4,t:"Je vérifie une phrase à la fois",c:"bleu",q:["Le sujet et le verbe sont présents et dans l'ordre.","Les deux mots de la négation sont là : ne… pas, ne… jamais, ne… plus, ne… rien.","Il y a une majuscule et un point (. ! ?).","Je mets une virgule entre les éléments d'une énumération : « des romans, des bandes dessinées et des poèmes »."]}]};
+const AUTOCORR={
+ base:[
+  {k:"gn",t:"Accords dans le groupe nominal",c:"jaune",q:["Je trouve le nom.","Je regarde s'il y en a un ou plusieurs.","Après les, des, mes : souvent un s."]},
+  {k:"verbe",t:"Accord du verbe",c:"violet",q:["Je trouve le verbe.","Je trouve qui fait l'action (le sujet).","J'écris la bonne fin du verbe : ils jouent."]},
+  {k:"ortho",t:"Orthographe des mots",c:"gris",q:["J'écris bien les mots appris.","Je mets un ? sur les mots dont je ne suis pas sûr.","Je cherche dans mes outils de la classe."]}],
+ CE2:[
+  {k:"gn",t:"Accords dans le groupe nominal",c:"jaune",q:["Je repère le nom.","J'écris son genre et son nombre au-dessus (f. p.).","Je relie le nom au déterminant et à l'adjectif.","Je fais les accords avec le nom."]},
+  {k:"verbe",t:"Accord du verbe",c:"violet",q:["Je souligne le verbe conjugué.","Je relie le verbe à son pronom (il, elle, ils…) et je l'accorde.","J'entoure la terminaison du verbe."]},
+  {k:"ortho",t:"Orthographe des mots",c:"gris",q:["Je corrige les mots appris.","Je mets un ? au-dessus des mots incertains.","Je pense aux règles que je connais.","Je consulte mes outils (dictionnaire, cahier de règles, affichages)."]}],
+ CM:[
+  {k:"gn",t:"Accords dans le groupe nominal",c:"jaune",q:["Je repère le nom noyau.","J'écris son genre et son nombre au-dessus (f. p.).","Je relie le nom au déterminant et aux adjectifs.","Je fais les accords avec le nom : « les pommes rouges »."]},
+  {k:"verbe",t:"Accord du verbe",c:"violet",q:["Je souligne le verbe conjugué et je trouve le sujet (« c'est… qui »).","Je remplace le sujet par un pronom (il, elle, ils, elles).","Je relie le sujet au verbe et je l'accorde.","J'entoure la terminaison : « Ils aiment »."]},
+  {k:"ortho",t:"Orthographe des mots",c:"gris",q:["Je corrige les mots appris.","Je mets un ? au-dessus des mots incertains.","Je pense aux règles que je connais.","Je consulte mes outils (dictionnaire, cahier de règles, affichages)."]}]};
+const revNiv=n=>/CP|CE1/.test(n||"")?"base":n==="CE2"?"CE2":n==="CM1"?"CM1":"CM2";
+const acNiv=n=>/CP|CE1/.test(n||"")?"base":n==="CE2"?"CE2":"CM";
+
 /* ===================== Passerelle : traitement de la langue (règles, sans serveur) ===================== */
 const VOY="aeiouyàâäéèêëîïôöûùüœæ";
 const isV=c=>VOY.includes(c);
@@ -3492,13 +3559,43 @@ function lignesEnTexte(items){const L=(items||[]).filter(x=>x&&x.text&&x.text.tr
 async function lirePhotoTess(file,prog){const w=await ocrWorker(prog);const c=await preparerImage(file);const {data}=await w.recognize(c);return nettoyerOCR(data.text)}
 async function lirePhoto(file,prog){if(ocrMoteur()==="precis"){try{const o=await padOcr(prog);prog&&prog({msg:"Lecture précise de la photo…"});const c=await imageCouleur(file);const [r]=await o.predict(c);const t=nettoyerOCR(lignesEnTexte(r&&r.items));if(t.replace(/\s/g,"").length>3)return t}catch(e){console.warn("lecture précise indisponible",e);toast("Lecture précise indisponible ("+(e&&e.message||"erreur")+") : lecture standard.")}}
  return lirePhotoTess(file,prog)}
-const nettoyerOCR=t=>t.replace(/\r/g,"").replace(/-\n(?=[a-zà-ÿ])/g,"").replace(/([^\n.!?:»])\n(?=[a-zà-ÿ])/g,"$1 ").replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
+/* remise en forme d'un texte lu (photo ou PDF) : les retours à la ligne de la page deviennent des espaces,
+ les vrais paragraphes, les listes et les dialogues sont gardés, les mots coupés en fin de ligne sont recollés */
+const PUCE=/^\s*([-–—•*·▪●○◦]|\d+[.)]|[a-z][.)])\s/;
+function nettoyerOCR(t){t=String(t||"").replace(/\r/g,"").replace(/[ \t\u00a0]+/g," ").replace(/ *\n */g,"\n").replace(/\n{3,}/g,"\n\n");
+ return t.split(/\n\n/).map(par=>{const L=par.split("\n").filter(x=>x.trim());if(L.length<2)return L.join("");const longue=Math.max(...L.map(x=>x.length));let out=L[0];
+  for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];
+   if(/[a-zà-ÿ]-$/.test(a)&&/^[a-zà-ÿ]/.test(b)){out=out.replace(/-$/,"")+b;continue}
+   const fin=/[.!?:»…]$/.test(a.trim())&&a.length<longue*.7;
+   if(PUCE.test(b)||/^[«"]/.test(b)&&/[.!?:»]$/.test(a.trim())||fin)out+="\n"+b;else out+=" "+b}
+  return out}).join("\n\n").replace(/ +([,.])/g,"$1").trim()}
 let PDFJS=null;async function pdfLib(){if(PDFJS)return PDFJS;PDFJS=await import(new URL("lib/pdf/pdf.min.mjs",location.href).href);PDFJS.GlobalWorkerOptions.workerSrc=new URL("lib/pdf/pdf.worker.min.mjs",location.href).href;return PDFJS}
-async function lirePDF(file,o={}){const lib=await pdfLib();const pdf=await lib.getDocument({data:await file.arrayBuffer()}).promise;const pages=[];
- for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();let t="",lastY=null;tc.items.forEach(it=>{const y=it.transform[5];if(lastY!==null&&Math.abs(y-lastY)>4)t+="\n";t+=it.str;lastY=y});
-  let img=null;if(o.images){const vp=pg.getViewport({scale:1.6});const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;img=c.toDataURL("image/jpeg",.82)}
-  pages.push({texte:nettoyerOCR(t),img})}
- return pages}
+/* PDF : lignes reconstruites dans l'ordre de lecture, colonnes séparées, en-têtes et pieds de page répétés retirés,
+ paragraphes retrouvés grâce aux espaces entre les lignes et aux retraits */
+async function lirePDF(file,o={}){const lib=await pdfLib();const pdf=await lib.getDocument({data:await file.arrayBuffer()}).promise;const brut=[];
+ for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n);const vp=pg.getViewport({scale:1});const tc=await pg.getTextContent();
+  const it=tc.items.filter(x=>x.str&&x.str.trim()).map(x=>({s:x.str,x:x.transform[4],y:x.transform[5],w:x.width||x.str.length*(Math.abs(x.transform[0])||10)*.5,h:Math.abs(x.transform[3])||Math.abs(x.transform[0])||10}));
+  let img=null;if(o.images){const v2=pg.getViewport({scale:1.6});const cv=document.createElement("canvas");cv.width=v2.width;cv.height=v2.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:v2}).promise;img=cv.toDataURL("image/jpeg",.82)}
+  brut.push({it,W:vp.width,H:vp.height,img})}
+ /* lignes d'une suite d'éléments */
+ const lignes=items=>{const L=[];items.slice().sort((a,b)=>b.y-a.y||a.x-b.x).forEach(e=>{const l=L.find(l=>Math.abs(l.y-e.y)<Math.max(2,Math.min(l.h,e.h)*.45));if(l){l.m.push(e);l.h=Math.max(l.h,e.h)}else L.push({y:e.y,h:e.h,m:[e]})});
+  return L.sort((a,b)=>b.y-a.y).map(l=>{l.m.sort((a,b)=>a.x-b.x);let s="",fin=null;l.m.forEach(e=>{if(fin!==null){const gap=e.x-fin;if(gap>e.h*.18&&!/\s$/.test(s)&&!/^\s/.test(e.s))s+=" "}s+=e.s;fin=e.x+e.w});return {t:s.replace(/\s+/g," ").trim(),y:l.y,h:l.h,x:l.m[0].x,x2:fin}}).filter(l=>l.t)};
+ /* colonnes : un couloir vide au milieu de la page */
+ const colonnes=p=>{const mid=p.W/2;const trav=p.it.filter(e=>e.x<mid-4&&e.x+e.w>mid+4).length;const g=p.it.filter(e=>e.x+e.w<=mid+4),d=p.it.filter(e=>e.x>=mid-4);
+  if(p.it.length>20&&trav<p.it.length*.08&&g.length>p.it.length*.25&&d.length>p.it.length*.25){const haut=p.it.filter(e=>e.x<mid-4&&e.x+e.w>mid+4);return [lignes(haut),lignes(g.filter(e=>!haut.includes(e))),lignes(d.filter(e=>!haut.includes(e)))]}return [lignes(p.it)]};
+ const pagesL=brut.map(p=>({...p,blocs:colonnes(p)}));
+ /* en-têtes et pieds de page : lignes répétées en haut ou en bas des pages, numéros de page */
+ const cle=t=>t.toLowerCase().replace(/\d+/g,"#").replace(/\s+/g," ").trim();const cpt={};
+ pagesL.forEach(p=>{const all=p.blocs.flat();const bord=all.filter(l=>l.y>p.H*.9||l.y<p.H*.08);new Set(bord.map(l=>cle(l.t))).forEach(k=>cpt[k]=(cpt[k]||0)+1)});
+ const repete=k=>pagesL.length>=2&&cpt[k]>=Math.max(2,pagesL.length*.5);
+ return pagesL.map(p=>{const parts=p.blocs.map(L=>{L=L.filter(l=>!((l.y>p.H*.9||l.y<p.H*.08)&&(repete(cle(l.t))||/^(page\s*)?\d+(\s*\/\s*\d+)?$/i.test(l.t))));if(!L.length)return "";
+   const ec=[];for(let k=1;k<L.length;k++)ec.push(L[k-1].y-L[k].y);const med=ec.length?ec.slice().sort((a,b)=>a-b)[Math.floor(ec.length/2)]:0;const xs=L.map(l=>l.x).sort((a,b)=>a-b);const gauche=xs[Math.floor(xs.length*.2)]||0;const larg=Math.max(...L.map(l=>l.x2-l.x));
+   let s=L[0].t;for(let k=1;k<L.length;k++){const a=L[k-1],b=L[k];const gap=a.y-b.y;
+    const para=gap>med*1.45||Math.abs(b.h-a.h)>a.h*.25||(b.x-gauche>a.h*1.2&&/[.!?:»…]$/.test(a.t))||(/[.!?:»…]$/.test(a.t)&&(a.x2-a.x)<larg*.7);
+    if(/[a-zà-ÿ]-$/.test(a.t)&&/^[a-zà-ÿ]/.test(b.t)&&!para){s=s.replace(/-$/,"")+b.t;continue}
+    s+=(para?"\n\n":PUCE.test(b.t)?"\n":" ")+b.t}
+   return s}).filter(Boolean);
+  return {texte:nettoyerOCR(parts.join("\n\n")),img:p.img}})}
 async function lireWord(file){await scriptCharge("lib/mammoth.browser.min.js");const r=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});return r.value}
 async function lireFichier(file,prog){const n=file.name.toLowerCase();if(/\.pdf$/.test(n)){const p=await lirePDF(file);const t=p.map(x=>x.texte).join("\n\n");if(t.replace(/\s/g,"").length<30)throw new Error("scan");return t}
  if(/\.docx$/.test(n)){const html=await lireWord(file);const d=document.createElement("div");d.innerHTML=html;return [...d.querySelectorAll("p,li,h1,h2,h3")].map(x=>x.textContent.trim()).filter(Boolean).join("\n\n")}
@@ -3984,13 +4081,23 @@ V.caps=a=>{if(a&&a!=="edit"&&a!=="nouveau")CAP=JSON.parse(JSON.stringify(S.capsu
 
 /* ---------- aide à l'écriture (composant partagé avec le mode élève) ---------- */
 function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[];let dire=o.dire||{mot:true,phrase:false};
- zone.innerHTML=`<div class="ecrire"><div class="stack">${o.consigne?`<div class="card t"><b>${esc(o.consigne)}</b></div>`:""}<div class="row"><button class="btn sm" id="ewLire">${ic("play")} Lire mon texte</button><button class="btn sm" id="ewMic">${ic("mic")} Dicter</button><label class="chk"><input type="checkbox" id="ewDm"${dire.mot?" checked":""}><span>Dire chaque mot</span></label><label class="chk"><input type="checkbox" id="ewDp"${dire.phrase?" checked":""}><span>Dire chaque phrase</span></label></div>
-  <textarea id="ewX" class="zone" style="font-family:'${(o.profil||PROFIL0).police}';font-size:${Math.max(18,(o.profil||PROFIL0).taille)}px;line-height:${Math.max(1.6,(o.profil||PROFIL0).interligne)}" spellcheck="false" autocapitalize="sentences" placeholder="Écris ici…">${esc(o.texte||"")}</textarea>
-  <div class="card"><b>Suggestions</b> <span class="small mute">(touche un mot, ou appuie sur Tab pour le premier)</span><div class="pred" id="ewP" style="margin-top:8px"></div></div><div class="card corr"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Correcteur <span class="pill" id="ewKn">0</span></h3><button class="btn sm" id="ewLT" hidden>Vérifier aussi en ligne</button></div><div id="ewK" style="margin-top:8px"></div></div></div>
-  <div class="stack"><div class="card"><h3>Mots de la classe</h3><div class="banque" id="ewB">${ban.map(w=>{const pc=pictoPour(w);return `<button${pc?' class="avecpic"':""}>${pc?picImg(pc,"pmini"):""}${esc(w)}</button>`}).join("")||`<span class="small mute">Aucun mot.</span>`}</div></div>
-  <div class="card"><h3>Pour commencer</h3><div class="banque" id="ewA">${(AMORCES[niv]||AMORCES.CE1).map(w=>`<button>${esc(w)}</button>`).join("")}</div><h3 style="margin-top:10px">Pour relier</h3><div class="banque" id="ewC">${(/CM/.test(niv)?CONNECTEURS.logique:CONNECTEURS.temps).slice(0,10).map(w=>`<button>${esc(w)}</button>`).join("")}</div></div>
-  <div class="card"><h3>Mon plan</h3><select id="ewPl"><option value="">Choisir un type de texte</option>${Object.entries(PLANS).map(([k,p])=>`<option value="${k}"${o.plan===k?" selected":""}>${esc(p.t)}</option>`).join("")}</select><ol id="ewPq" class="small"></ol></div>
-  <div class="card"><h3>Je relis</h3><ul class="rel small">${(RELECTURE[niv]||RELECTURE.CE1).map(r=>`<li><label class="chk"><input type="checkbox"><span>${esc(r)}</span></label></li>`).join("")}</ul><div id="ewR"></div></div></div></div>`;
+ const pr=o.profil||PROFIL0;const onglet=()=>{try{return localStorage.getItem("passerelle-onglet-ecrire")||"corr"}catch(e){return "corr"}};
+ const carte=(x,tag)=>`<div class="rv rv-${x.c}"><div class="rv-h"><span class="rv-n">${tag}</span><b>${esc(x.t)}</b>${x.k?`<span class="pill rv-c" data-cat="${x.k}">0</span>`:""}</div><ul>${x.q.map(q=>`<li><label class="chk"><input type="checkbox"><span>${esc(q)}</span></label></li>`).join("")}</ul></div>`;
+ zone.innerHTML=`<div class="ecrire2">${o.consigne?`<div class="card t"><b>${esc(o.consigne)}</b></div>`:""}
+  <div class="row ew-bar"><button class="btn sm" id="ewLire">${ic("play")} Lire mon texte</button><button class="btn sm" id="ewMic">${ic("mic")} Dicter</button><label class="chk"><input type="checkbox" id="ewDm"${dire.mot?" checked":""}><span>Dire chaque mot</span></label><label class="chk"><input type="checkbox" id="ewDp"${dire.phrase?" checked":""}><span>Dire chaque phrase</span></label></div>
+  <textarea id="ewX" class="zone" style="font-family:'${pr.police}';font-size:${Math.max(18,pr.taille)}px;line-height:${Math.max(1.6,pr.interligne)}" spellcheck="false" autocapitalize="sentences" placeholder="Écris ici…">${esc(o.texte||"")}</textarea>
+  <div class="ew-sug"><span class="small mute">Suggestions : touche un mot, ou Tab pour le premier</span><div class="pred" id="ewP"></div></div>
+  <div class="seg ew-tabs" id="ewT">${[["corr","Correcteur"],["relis","Je relis"],["corrige","Je me corrige"],["plan","Mon plan"],["mots","Mots pour écrire"]].map(([k,t])=>`<button data-t="${k}" class="${onglet()===k?"on":""}">${t}${k==="corr"?` <span class="pill" id="ewKn">0</span>`:""}</button>`).join("")}</div>
+  <div class="ew-pan" data-p="corr"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><span class="small mute">Le correcteur relit ton texte au fur et à mesure, sur cet appareil.</span><button class="btn sm" id="ewLT" hidden>Vérifier aussi en ligne</button></div><div id="ewK"></div></div>
+  <div class="ew-pan" data-p="relis"><div class="g2 rv-grille">${REVISION[revNiv(niv)].map(x=>carte(x,x.n)).join("")}</div><div id="ewR"></div></div>
+  <div class="ew-pan" data-p="corrige"><div class="g3 rv-grille">${AUTOCORR[acNiv(niv)].map((x,i)=>carte(x,i+1)).join("")}</div></div>
+  <div class="ew-pan" data-p="plan"><select id="ewPl"><option value="">Choisir un type de texte</option>${Object.entries(PLANS).map(([k,p])=>`<option value="${k}"${o.plan===k?" selected":""}>${esc(p.t)}</option>`).join("")}</select><ol id="ewPq" class="plan-q"></ol></div>
+  <div class="ew-pan" data-p="mots"><div class="g3"><div><h3>Mots de la classe</h3><div class="mots-g" id="ewB">${ban.map(w=>{const pc=pictoPour(w);return `<button${pc?' class="avecpic"':""}>${pc?picImg(pc,"pmini"):""}${esc(w)}</button>`}).join("")||`<span class="small mute">Aucun mot pour l'instant.</span>`}</div></div>
+   <div><h3>Pour commencer</h3><div class="mots-g" id="ewA">${(AMORCES[niv]||AMORCES.CE1).map(w=>`<button>${esc(w)}</button>`).join("")}</div></div>
+   <div><h3>Pour relier</h3><div class="mots-g" id="ewC">${(/CM/.test(niv)?CONNECTEURS.logique:CONNECTEURS.temps).slice(0,10).map(w=>`<button>${esc(w)}</button>`).join("")}</div></div></div></div></div>`;
+ const montrer=k=>{$$("#ewT button",zone).forEach(b=>b.classList.toggle("on",b.dataset.t===k));$$(".ew-pan",zone).forEach(p=>p.hidden=p.dataset.p!==k);try{localStorage.setItem("passerelle-onglet-ecrire",k)}catch(e){}};
+ $("#ewT",zone).onclick=e=>{const b=e.target.closest("button");if(b)montrer(b.dataset.t)};montrer(onglet());
+ zone.addEventListener("click",e=>{const c=e.target.closest(".rv-c");if(c)montrer("corr")});
  const X=$("#ewX",zone),P=$("#ewP",zone);let cand=[];
  const motCourant=()=>{const v=X.value.slice(0,X.selectionStart);const m=v.match(/([A-Za-zÀ-ÿœ'’-]+)$/);return m?m[1]:""};
  const insere=(w,remplace)=>{const pos=X.selectionStart;const v=X.value;let a=v.slice(0,pos),b=v.slice(pos);if(remplace){const m=a.match(/([A-Za-zÀ-ÿœ'’-]+)$/);if(m){const cur=m[1];a=a.slice(0,-cur.length);if(/^[A-ZÀ-Ö]/.test(cur))w=cap(w)}}else if(a&&!/\s$/.test(a))a+=" ";
@@ -4006,7 +4113,8 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
  const extrait=(t,r)=>{const a=Math.max(0,r.i-28),b=Math.min(t.length,r.i+r.l+28);return (a?"…":"")+esc(t.slice(a,r.i))+(r.l?`<mark>${esc(t.slice(r.i,r.i+r.l))}</mark>`:"<mark>&nbsp;</mark>")+esc(t.slice(r.i+r.l,b))+(b<t.length?"…":"")};
  const corriges=()=>{const t=X.value;const loc=LX.ok?corriger(t,{connus:connus()}):[];const lt=ltRes.filter(r=>t.slice(r.i,r.i+r.l)===r.mot&&!loc.some(x=>x.i<r.i+r.l&&r.i<x.i+Math.max(1,x.l)));
   const L=[...loc,...lt].filter(r=>!ignores.has(r.mot+"@"+r.i)).sort((a,b)=>a.i-b.i);$("#ewKn",zone).textContent=L.length;
-  $("#ewK",zone).innerHTML=L.length?L.slice(0,12).map((r,k)=>`<div class="corr-it ${r.type}"><div class="small">${extrait(t,r)}</div><div class="corr-msg">${esc(r.msg)}</div><div class="row">${r.sugg.map(s=>`<button class="btn sm pri" data-k="${k}" data-s="${esc(s)}">${s===""?"Effacer le mot":esc(s)}</button>`).join("")}<button class="btn sm" data-dire="${k}" aria-label="Écouter l'explication">${ic("play")}</button><button class="btn sm ghost" data-ign="${k}">Ignorer</button></div></div>`).join("")+(lt.length?`<p class="small mute">Certaines remarques viennent de <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>.</p>`:""):`<p class="small mute">${t.trim()?"Rien à signaler pour l'instant.":"Écris ton texte : le correcteur relit au fur et à mesure."}</p>`;
+  const cat=r=>r.type==="orth"?"ortho":/pluriel|singulier/.test(r.msg)?"gn":r.type==="gram"?"verbe":"phrase";const nb={gn:0,verbe:0,ortho:0};L.forEach(r=>{const c=cat(r);if(c in nb)nb[c]++});$$(".rv-c",zone).forEach(p=>{const n=nb[p.dataset.cat]||0;p.textContent=n;p.classList.toggle("vide",!n);p.title=n?n+" remarque(s) du correcteur : touche pour les voir":"Rien à signaler"});
+  $("#ewK",zone).innerHTML=L.length?`<div class="g2 corr-g">`+L.slice(0,12).map((r,k)=>`<div class="corr-it ${r.type}"><div class="small">${extrait(t,r)}</div><div class="corr-msg">${esc(r.msg)}</div><div class="row">${r.sugg.map(s=>`<button class="btn sm pri" data-k="${k}" data-s="${esc(s)}">${s===""?"Effacer le mot":esc(s)}</button>`).join("")}<button class="btn sm" data-dire="${k}" aria-label="Écouter l'explication">${ic("play")}</button><button class="btn sm ghost" data-ign="${k}">Ignorer</button></div></div>`).join("")+`</div>`+(lt.length?`<p class="small mute">Certaines remarques viennent de <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>.</p>`:""):`<p class="small mute">${t.trim()?"Rien à signaler pour l'instant.":"Écris ton texte : le correcteur relit au fur et à mesure."}</p>`;
   $("#ewK",zone).onclick=e=>{const b=e.target.closest("button");if(!b)return;const r=L[+(b.dataset.k??b.dataset.dire??b.dataset.ign)];if(!r)return;
    if(b.dataset.ign!==undefined){ignores.add(r.mot+"@"+r.i);corriges();return}
    if(b.dataset.dire!==undefined){parler(r.msg+(r.sugg[0]?" Proposition : "+r.sugg[0]:""));return}
@@ -4017,8 +4125,8 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
   catch(e){toast("La vérification en ligne n'a pas répondu.")}ltBtn.disabled=false;ltBtn.textContent="Vérifier aussi en ligne"}}
  const verifier=()=>{clearTimeout(kT);kT=setTimeout(corriges,450);const t=X.value;const al=[];const W=words(t).map(low);const cnt={};W.forEach(w=>{if(w.length>3&&!STOP.has(w))cnt[w]=(cnt[w]||0)+1});Object.entries(cnt).filter(x=>x[1]>=3).forEach(([w,n])=>al.push(`Le mot « ${w} » revient ${n} fois : cherche un autre mot.`));
   paragraphs(t).flatMap(sentences).forEach(s=>{if(nbMots(s)>(PHRASE_MAX[niv]+8))al.push(`Phrase très longue : « ${s.slice(0,25)}… ». Coupe-la en deux ?`)});
-  const homos=[...new Set(W.filter(w=>HOMO_SET.has(w)).map(w=>HOMO_SET.get(w)))].slice(0,2);homos.forEach(h=>al.push(`${h.t} : ${h.r}`));
-  $("#ewR",zone).innerHTML=al.map(a=>`<div class="alerte">${esc(a)}</div>`).join("")};
+  
+  $("#ewR",zone).innerHTML=al.length?`<div class="g2" style="margin-top:12px">${al.map(a=>`<div class="alerte">${esc(a)}</div>`).join("")}</div>`:""};
  X.addEventListener("input",e=>{maj();const d=e.data||"";if(dire.mot&&/[\s,]/.test(d)){const w=words(X.value.slice(0,X.selectionStart)).pop();w&&parler(w,{vitesse:.95})}if(dire.phrase&&/[.!?]/.test(d)){const s=paragraphs(X.value.slice(0,X.selectionStart)).flatMap(sentences).pop();s&&parler(s)}});
  X.addEventListener("click",maj);X.addEventListener("keyup",e=>{if(/Arrow/.test(e.key))maj()});
  X.addEventListener("keydown",e=>{if(e.key==="Tab"&&cand[0]){e.preventDefault();insere(cand[0],!!motCourant())}});
