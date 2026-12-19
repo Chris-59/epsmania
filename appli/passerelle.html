@@ -85,7 +85,7 @@ th{font-size:14px;color:var(--mute)}
 .top{background:var(--dark);color:#F1EEE8;position:sticky;top:0;z-index:30}
 .top .in{max-width:1320px;margin:0 auto;padding:9px max(2.5vw,12px);display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-family:var(--head);font-weight:800;font-size:21px;cursor:pointer;background:none;border:0;padding:0}
-.brand small{font:600 13px var(--body);opacity:.75;display:block;letter-spacing:0}
+.brand span{text-align:left}.brand small{font:600 13px var(--body);opacity:.75;display:block;letter-spacing:0}
 .top .sp{flex:1}
 .top select{width:auto;background:#3A454F;color:#F1EEE8;border-color:#4B5763;padding:7px 10px;font-size:15px}
 .tb{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:10px;background:#3A454F;color:#F1EEE8;border:0;cursor:pointer;font-weight:700;font-size:15px}
@@ -93,7 +93,7 @@ th{font-size:14px;color:var(--mute)}
 .tb.live{background:#3E5B48}
 .dot{width:10px;height:10px;border-radius:50%;background:#8F98A1;display:inline-block}
 .dot.on{background:#8FD19E}.dot.bad{background:#E39C85}.dot.wait{background:#E5C96A}
-@media (max-width:760px){.top .lbl{display:none}.brand small{display:none}}
+@media (max-width:760px){.top .lbl{display:none}.brand span{text-align:left}.brand small{display:none}}
 .wrap{max-width:1320px;margin:0 auto;padding:22px max(2.5vw,12px) 90px}
 .crumb{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .crumb h1{margin:0;flex:1}
@@ -3278,6 +3278,7 @@ V.accueil=()=>{const c=cls();const nbE=c?c.eleves.length:0;
   :`<form id="fCls" class="stack"><label class="fld"><span>Nom de la classe</span><input name="nom" required placeholder="Ex. CE1-CE2 de l'école des Tilleuls"></label><div class="fld"><span>Niveaux (plusieurs possibles)</span><div class="row">${NIVEAUX.map(n=>`<label class="chk"><input type="checkbox" name="niv" value="${n}"${n==="CE1"?" checked":""}><span>${n}</span></label>`).join("")}</div></div><button class="btn pri">Créer la classe</button></form>`}</div>
   <div class="card t stack"><div class="note sauge">${ic("lock")}<span><b>Les données restent dans ce navigateur.</b> Utilisez un pseudonyme ou des initiales, jamais le nom complet de l'élève. Les plans (PPRE, PAP, PPS, PAI) ne quittent pas l'appareil.</span></div>
   <div class="note bleu">${ic("info")}<span><b>Hors ligne :</b> adaptation des textes, mise en forme, aide à l'écriture, dictées, révisions et suivi. <b>Internet nécessaire :</b> la séance en direct, et la toute première lecture de photo ou de PDF (l'outil est ensuite gardé sur l'appareil). La lecture à voix haute dépend des voix installées.</span></div>
+  <div class="card" style="padding:14px 16px"><b>En trois gestes</b><ol class="small" style="margin:6px 0 0;padding-left:20px"><li>Créez la classe et les élèves, avec leurs plans et leurs besoins.</li><li>Préparez un support : Passerelle propose les adaptations de chaque élève.</li><li>Donnez-le aux tablettes en direct, ou imprimez les documents adaptés.</li></ol></div>
   <p class="small mute" style="margin:0">Les adaptations automatiques reposent sur des règles : relisez toujours le résultat avant de le donner aux élèves.</p></div></div>
  ${TUILES.map(g=>`<section class="grp"><h2>${g.g}</h2><div class="g4">${g.l.map(([v,i,t,d])=>`<button class="tile" onclick="go('${v}')"><span class="ic ${g.c}">${ic(i)}</span><b>${t}</b><span>${d}</span></button>`).join("")}</div></section>`).join("")}`;
  const f=$("#fCls");if(f)f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);nouvelleClasse(fd.get("nom"),fd.getAll("niv"));route()}};
@@ -3288,6 +3289,7 @@ function dlgClasse(c){const m=modal(`<h2>${c?"Modifier la classe":"Nouvelle clas
  const d=$("#fcDel",m);if(d)d.onclick=()=>confirmer(`Supprimer la classe « ${c.nom} » et ses élèves de cet appareil ?`,()=>{S.classes=S.classes.filter(x=>x!==c);S.cls=S.classes[0]?S.classes[0].id:null;save();go("accueil");route()},"Supprimer")}
 
 /* ---------- élèves ---------- */
+const CATS=[["forme","Mise en forme"],["support","Supports et lecture"],["consigne","Consignes"],["quantite","Quantité"],["evaluation","Évaluation"],["outil organisation","Outils et organisation"]];
 const PLAN_T={PPRE:"pill jaune",PAP:"pill bleu",PPS:"pill lav",PAI:"pill rose",Autre:"pill"};
 V.eleves=a=>{if(a)return ficheEleve(a);const c=cls();if(!c){$("#main").innerHTML=titre("Élèves et besoins")+`<div class="empty">Créez d'abord une classe depuis l'accueil.</div>`;return}
  $("#main").innerHTML=titre("Élèves et besoins","Un pseudonyme ou des initiales par élève. Chaque fiche rassemble les plans, les besoins écrits « besoin de… pour… », le profil d'affichage et les aménagements retenus.",`<button class="btn ghost sm" id="eCls">Modifier la classe</button>`)+
@@ -3304,12 +3306,12 @@ function ficheEleve(id){const e=eleve(id);if(!e){go("eleves");return}const c=cls
    ${e.plans.length?e.plans.map(pl=>planHTML(pl)).join(""):`<p class="mute">Aucun plan. Un élève sans plan peut avoir des besoins particuliers dans une tâche : notez-les ci-dessous.</p>`}</div>
   <div class="card"><div class="row sb"><h2>Besoins</h2><button class="btn sm pri" id="feBes">${ic("plus")} Écrire un besoin</button></div>
    ${e.besoins.length?e.besoins.sort((a,b)=>(a.rang||9)-(b.rang||9)).map(b=>besoinHTML(b)).join(""):`<p class="mute">Partir des faits observés, répétés, dans une tâche ; écrire « besoin de… pour… » ; dater et prévoir quand le relire.</p>`}</div>
+ <div class="card"><h2>Travaux et résultats</h2>${travauxEleveHTML(e)}</div>
  </div><div class="stack">
   <div class="card"><h2>Profil d'affichage</h2><p class="mute small">Il s'applique aux textes, dictées et fiches de cet élève, à l'écran et à l'impression.</p>${reglagesProfil(p)}<div id="feApe" style="margin-top:12px"></div></div>
-  <div class="card"><h2>Aménagements retenus</h2>${sug.length?`<div class="note bleu" style="margin-bottom:10px">${ic("info")}<span>Suggestions tirées des plans et des besoins : <b>${sug.length}</b>. Elles sont cochées en bleu clair ; à vous de les retenir.</span></div>`:""}
-   <div id="feAm">${AMEN.map(a=>{const on=e.amen.includes(a.id);const s=sug.includes(a.id);return `<label class="chk" style="${s&&!on?"background:var(--bleu);border-radius:8px;padding:7px":""}"><input type="checkbox" value="${a.id}"${on?" checked":""}><span>${esc(a.t)} ${a.src?`<span class="pill bleu">${a.src}</span>`:""}</span></label>`}).join("")}</div></div>
-  <div class="card"><h2>Travaux et résultats</h2>${travauxEleveHTML(e)}</div>
- </div></div>`;
+  </div></div>
+ <div class="card" style="margin-top:18px"><h2>Aménagements retenus</h2>${sug.length?`<div class="note bleu" style="margin-bottom:10px">${ic("info")}<span>Suggestions tirées des plans et des besoins : <b>${sug.length}</b>, sur fond bleu clair. À vous de les retenir.</span></div>`:""}
+  <div id="feAm" class="g3">${CATS.map(([cat,ti])=>`<div><h3>${ti}</h3>${AMEN.filter(a=>cat.split(" ").includes(a.cat)).map(a=>{const on=e.amen.includes(a.id);const s=sug.includes(a.id);return `<label class="chk" style="${s&&!on?"background:var(--bleu);border-radius:8px;padding:7px":""}"><input type="checkbox" value="${a.id}"${on?" checked":""}><span>${esc(a.t)} ${a.src?`<span class="pill bleu">${a.src}</span>`:""}</span></label>`}).join("")}</div>`).join("")}</div></div>`;
  $("#fePs").onchange=x=>{e.ps=x.target.value.trim()||e.ps;save()};$("#feNiv").onchange=x=>{e.niv=x.target.value;save()};
  $("#feDel").onclick=()=>confirmer(`Retirer ${e.ps} et ses données de cet appareil ?`,()=>{c.eleves=c.eleves.filter(x=>x!==e);save();go("eleves")},"Retirer");
  $("#fePlan").onclick=()=>dlgPlan(e);$("#feBes").onclick=()=>dlgBesoin(e);
