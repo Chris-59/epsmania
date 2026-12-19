@@ -337,6 +337,31 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
 
 .badge-base{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:11px;font-size:.85rem;font-weight:700;color:var(--muted);background:var(--sunk);border:1px dashed var(--line)}
 
+/* Carte à zones */
+.g-zones .cd-in{gap:.3em;padding:.42em .45em .34em}
+.z-nom{display:flex;align-items:center;gap:.4em;background:var(--cb);border:.07em solid color-mix(in srgb,var(--ci) 30%,transparent);border-radius:.45em;padding:.3em .5em;flex:none;min-height:1.9em}
+.z-t{flex:1;font:700 1.05em/1.05 "Barlow Condensed",sans-serif;color:var(--ci);overflow-wrap:anywhere}
+.z-coin{flex:none;display:inline-flex;align-items:center;gap:.25em;background:#fff;color:var(--ci);border:.08em solid var(--ci);border-radius:999px;font:700 .82em/1 "Barlow Condensed",sans-serif;padding:.22em .55em;white-space:nowrap}
+.g-zones .cd-il{flex:1 1 0;border:.07em solid color-mix(in srgb,var(--ci) 25%,transparent);border-radius:.35em}
+.z-type{display:flex;align-items:center;gap:.4em;background:var(--cb);border-radius:.45em;padding:.2em .5em .2em .25em;font:700 .66em/1.15 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--ci);flex:none}
+.z-type>span:last-child{overflow-wrap:anywhere}
+.z-ic{width:1.55em;height:1.55em;border-radius:50%;background:var(--ci);color:#fff;display:grid;place-items:center;font-size:.9em;flex:none}
+.z-regle{flex:none;display:flex;flex-direction:column;gap:.28em;border:.07em solid color-mix(in srgb,var(--ci) 28%,transparent);border-radius:.45em;padding:.35em .45em;background:#FBFAF6}
+.g-zones .cd-tx{text-align:left}
+.z-amb{font-style:italic;font-size:.7em;line-height:1.22;color:#5A5E64;overflow-wrap:anywhere}
+.z-regle>.z-amb:not(:first-child){border-top:.06em solid color-mix(in srgb,var(--ci) 25%,transparent);padding-top:.28em}
+.z-bas{display:flex;align-items:center;justify-content:space-between;gap:.4em;flex:none;min-height:1em}
+.z-cr{font-size:.45em;color:#73777D;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.z-val{flex:none;display:inline-flex;align-items:center;gap:.25em;background:var(--cb);color:var(--ci);border:.08em solid var(--ci);border-radius:.35em;font:700 .8em/1 "Barlow Condensed",sans-serif;padding:.22em .5em;white-space:nowrap;margin-left:auto}
+.g-zones .cd-qr svg{height:1.6em;width:auto}
+small.zl{font:700 .62em/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.z-amb small.zl{display:block;font-style:normal;margin-bottom:.1em}
+.z-type small.zl{margin-right:.3em}
+.cd.eco .z-nom,.cd.eco .z-type,.cd.eco .z-val{background:none}.cd.eco .z-regle{background:none}
+.zbox{display:flex;flex-direction:column;gap:8px}
+.zrow{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.zrow.off{opacity:.6}
+
 </style>
 </head>
 <body>
@@ -425,6 +450,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
         <div class="f2"><div><label class="f" for="m-nom">Nom du jeu</label><input type="text" id="m-nom" maxlength="60"></div><div><label class="f" for="m-apsa">Activité</label><input type="text" id="m-apsa" maxlength="40" placeholder="Ex. badminton"></div></div>
         <div><label class="f" for="m-credit">Pied de carte</label><input type="text" id="m-credit" maxlength="70" placeholder="Ex. Collège Jean Moulin · M. Martin"></div>
         <div><span class="f">Mise en page des cartes</span><div class="tiles" id="m-gab"></div></div>
+        <div id="m-zones" class="zbox" hidden></div>
         <div><span class="f">Coins des cartes</span><div class="seg" id="m-coins"><button type="button" data-v="rond">Arrondis</button><button type="button" data-v="angle">À angle droit</button></div></div>
         <div><span class="f">Rubriques (4 au plus)</span><p class="muted small" style="margin-bottom:6px">Une rubrique ajoute une ligne à chaque carte, par exemple « QUOI ? », « QUI ? », « QUAND ? », ou « Réussite » et « Variante ».</p><div id="m-champs"></div><button class="btn sm" type="button" id="m-addch" style="margin-top:8px">+ Ajouter une rubrique</button></div>
         <div><span class="f">Pour un match à cartes, on joue entre</span><div class="seg" id="m-qui"><button type="button" data-v="joueur">Joueurs</button><button type="button" data-v="equipe">Équipes</button></div></div>
@@ -462,6 +488,7 @@ dialog::backdrop{background:rgba(20,22,26,.55)}
       <div><label class="f" for="c-ti">Titre</label><input type="text" id="c-ti" maxlength="70"></div>
       <div><label class="f" for="c-tx">Texte</label><textarea id="c-tx" rows="3" maxlength="600"></textarea><p class="muted small">**gras**, *italique*, et « - » en début de ligne pour une liste.</p></div>
       <div id="c-chs"></div>
+      <div id="c-zs" class="zbox" hidden></div>
       <div><span class="f">Illustration</span>
         <div class="imgrow"><button class="btn sm" type="button" id="c-imgb">🖼️ Ajouter une image</button><button class="btn sm" type="button" id="c-photo">📷 Prendre une photo</button><button class="btn sm" type="button" id="c-emob">Choisir un pictogramme</button><button class="btn sm ghost" type="button" id="c-noimg">Sans illustration</button><input type="file" id="c-imgf" accept="image/*" hidden><input type="file" id="c-photof" accept="image/*" capture="environment" hidden></div>
         <p class="muted small" style="margin-top:6px">Vous pouvez aussi glisser une image sur l’aperçu, ou la coller (Ctrl + V ou ⌘ + V). Pour une image par carte d’un coup, passez par « Générer », outil « Images ».</p>
@@ -2906,6 +2933,9 @@ const MODELES=[
  {k:"defi",grp:"Modèles vierges",n:"Ateliers et défis",d:"Une carte par atelier : la consigne, le critère de réussite et une variante pour adapter. Idéal en circuit ou en travail autonome.",emo:"🎯",
   jeu:{gab:"illus",champs:["Réussite","Variante"],cats:[["Niveau 1","sable"],["Niveau 2","peche"],["Niveau 3","mauve"]],dos:{titre:"Défis",emoji:"🎯",coul:"lavande",motif:"losanges"}},
   cartes:[["Niveau 1","Jongle","Fais rebondir la balle sur ta raquette sans la faire tomber.",["10 rebonds de suite","Alterne coup droit et revers"],"🏓"],["Niveau 2","Cible","Envoie le volant dans le cerceau placé de l’autre côté du filet.",["3 réussites sur 5","Recule d’un pas à chaque réussite"],"🎯"]]},
+ {k:"zones",grp:"Modèles vierges",n:"Cartes à zones",d:"Une carte découpée en zones, comme les jeux de cartes à collectionner : titre et coût, image, type, règle, phrase d’ambiance et valeur en bas. Chaque zone se règle.",emo:"🗂️",
+  jeu:{gab:"zones",champs:[],cats:[["Action","ciel"],["Atout","sauge"],["Défi","peche"]],zones:{coin:{lab:"Énergie"},type:{lab:"Type"},amb:{lab:"Ambiance"},val:{lab:"Durée"}},dos:{titre:"Mon jeu",emoji:"🗂️",coul:"lavande",motif:"losanges"}},
+  cartes:[["Action","Passe éclair","Ton équipe marque 2 points si le but arrive après 3 passes sans dribble.","⚡",{coin:"2",type:"Attaque",amb:"Le ballon va plus vite que le joueur.",val:"2 min"}],["Atout","Mur solide","Un défenseur de plus pendant la prochaine attaque adverse.","🧱",{coin:"3",type:"Défense",amb:"Ici, personne ne passe.",val:"1 action"}],["Défi","Main faible","Tous les tirs se font avec la main faible.","✋",{coin:"1",type:"Contrainte",amb:"Le talent se cache parfois de l’autre côté.",val:"3 min"}]]},
  {k:"roles",grp:"Modèles vierges",n:"Les rôles en EPS",d:"Arbitre, observateur, coach, chronométreur… Une carte par rôle, à distribuer pour que chacun sache quoi faire.",emo:"🗣️",
   jeu:{gab:"illus",champs:["Je dois","Je dis"],cats:[["Rôle","bleuet"]],dos:{titre:"Rôles",emoji:"🤝",coul:"bleuet",motif:"quadrillage"}},
   cartes:[["Rôle","Arbitre","Je fais respecter les règles et j’annonce le score.",["Siffler les fautes, compter les points","« Point pour… », « Faute ! »"],"📣"],["Rôle","Observateur","Je regarde un joueur et je note ce qu’il réussit.",["Remplir la fiche sans juger","« Tu as réussi… »"],"👀"],["Rôle","Coach","J’aide mon partenaire à progresser entre deux matchs.",["Donner un seul conseil à la fois","« La prochaine fois, essaie de… »"],"💬"],["Rôle","Chronométreur","Je gère le temps de jeu et de récupération.",["Lancer et arrêter le chrono","« Plus que 30 secondes ! »"],"⏱️"],["Rôle","Marqueur","Je tiens la feuille de match.",["Noter chaque point et le vainqueur","« 5 à 3 »"],"📝"],["Rôle","Responsable du matériel","J’installe et je range le matériel de mon groupe.",["Vérifier qu’il ne manque rien","« Tout est prêt ! »"],"🧺"]]},
@@ -3090,11 +3120,11 @@ function estBase(d){return !!d.mod&&!d.libre&&BASE.has(d.mod)}
 function nomLibre(n,sauf){const pris=new Set(S.decks.filter(x=>x!==sauf).map(x=>x.nom));if(!pris.has(n))return n;let k=2;while(pris.has(n+" "+k))k++;return n+" "+k}
 function depuisModele(m){const j=m.jeu;const d={id:uid(),nom:j.nom||m.n,apsa:j.apsa||"",qui:j.qui||null,credit:m.grp==="Mes jeux EPS Mania"?"Christophe Honthaas · EPS Mania":"",gab:j.gab,champs:j.champs.slice(),
   cats:j.cats.map(([nom,c])=>({id:uid(),nom,coul:c})),emo:m.emo,num:false,famHaut:true,regle:j.regle||"",
-  dos:{mode:"commun",titre:j.dos.titre,sous:"",coul:j.dos.coul,motif:j.dos.motif,emoji:j.dos.emoji,img:null,fam:false},fmt:m.grp==="Mes jeux EPS Mania"?"grand":"std",cards:[],maj:Date.now(),mod:m.k};d.cree=d.maj;d.nom=nomLibre(d.nom);
+  dos:{mode:"commun",titre:j.dos.titre,sous:"",coul:j.dos.coul,motif:j.dos.motif,emoji:j.dos.emoji,img:null,fam:false},fmt:m.grp==="Mes jeux EPS Mania"?"grand":"std",cards:[],maj:Date.now(),mod:m.k,zones:j.zones?clone(j.zones):undefined};d.cree=d.maj;d.nom=nomLibre(d.nom);
   const cid=n=>(d.cats.find(c=>c.nom===n)||d.cats[0]).id;
   if(m.q)m.q.forEach(([l,ti,a,b,c])=>d.cards.push({id:uid(),cat:cid(LET[l]),titre:ti,texte:"",v:[a,b,c],emo:"",img:null,pts:"",qr:"",n:1}));
   if(m.t)m.t.forEach(([l,tx])=>{let ti="",t=tx;const mm=tx.match(/^([A-ZÀ-Ýa-zà-ÿ ’'-]{3,22}) : (.+)$/);if(mm&&/^[A-ZÀ-Ý]/.test(mm[1])&&mm[1].split(" ").length<=3){ti=mm[1];t=mm[2].charAt(0).toUpperCase()+mm[2].slice(1)}d.cards.push({id:uid(),cat:cid(LET[l]),titre:ti,texte:t,v:[],emo:"",img:null,pts:"",qr:"",n:1})});
-  if(m.cartes)m.cartes.forEach(c=>{const v=Array.isArray(c[3])?c[3]:[];const emo=Array.isArray(c[3])?c[4]:c[3];d.cards.push({id:uid(),cat:cid(c[0]),titre:c[1],texte:c[2],v,emo:emo||"",img:null,pts:"",qr:"",n:1})});
+  if(m.cartes)m.cartes.forEach(c=>{const v=Array.isArray(c[3])?c[3]:[];const emo=Array.isArray(c[3])?c[4]:c[3];const z=c.find((x,i)=>i>2&&x&&typeof x==="object"&&!Array.isArray(x));d.cards.push({id:uid(),cat:cid(c[0]),titre:c[1],texte:c[2],v,emo:emo||"",img:null,pts:"",qr:"",n:1,z:z?Object.assign({},z):{}})});
   if(m.k==="hand"||m.k==="volley")d.cards.forEach(c=>c.emo="");
   return d}
 
@@ -3116,6 +3146,10 @@ function carteHTML(d,c,o={}){const fa=famDe(d,c.cat);const p=coul(fa.coul);const
   const ch=d.champs.length?`<div class="cd-ch">${d.champs.map((l,k)=>(c.v&&c.v[k])?`<div class="r"><span class="l">${esc(l)}</span><span class="v">${esc(c.v[k])}</span></div>`:"").join("")}</div>`:"";
   const hd=(d.famHaut!==false||c.pts)?`<div class="cd-hd"><span>${d.famHaut!==false?esc(fa.nom):""}</span>${c.pts?`<span class="cd-pt">${esc(c.pts)}</span>`:""}</div>`:"";
   const ft=(d.credit||d.num||c.qr)?`<div class="cd-ft"><span>${esc(d.credit||"")}</span>${d.num?`<span>${i+1}/${d.cards.length}</span>`:""}${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}</div>`:"";
+  if(d.gab==="zones"){const Z=zonesDe(d);const v=k=>zoneVal(d,c,k,Z);const lab=k=>Z[k].vis?`<small class="zl">${esc(Z[k].lab)}</small>`:"";const coin=v("coin"),ty=v("type"),am=v("amb"),va=v("val");
+    const regle=(c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:"")+ch.replace('<div class="cd-ch"></div>',"")+(am?`<div class="z-amb">${lab("amb")}${esc(am)}</div>`:"");
+    const bas=(d.credit||d.num||c.qr||va)?`<div class="z-bas"><span class="z-cr">${esc(d.credit||"")}${d.num&&!(Z.coin.on&&Z.coin.src==="num")&&!(Z.val.on&&Z.val.src==="num")?`${d.credit?" · ":""}${i+1}/${d.cards.length}`:""}</span>${c.qr?`<span class="cd-qr">${qrSvg(c.qr)}</span>`:""}${va?`<span class="z-val">${lab("val")}${esc(va)}</span>`:""}</div>`:"";
+    return`<div class="cd fr g-zones${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in"><div class="z-nom"><span class="z-t">${esc(c.titre||"")}</span>${coin?`<span class="z-coin">${lab("coin")}${esc(coin)}</span>`:""}</div>${sansIl?"":`<div class="cd-il">${il}</div>`}${ty?`<div class="z-type"><span class="z-ic">${esc((fa.nom||"?").charAt(0).toUpperCase())}</span><span>${lab("type")}${esc(ty)}</span></div>`:""}${regle?`<div class="z-regle">${regle}</div>`:""}${bas}</div></div>`}
   return`<div class="cd fr g-${d.gab}${o.eco?" eco":""}${d.coins==="angle"?" angle":""}" style="${taille(d,o)};--cb:${p.b};--ci:${p.i}" data-id="${c.id}"><div class="cd-in">${hd}${c.titre?`<div class="cd-ti">${esc(c.titre)}</div>`:""}${sansIl?"":`<div class="cd-il">${il}</div>`}${c.texte?`<div class="cd-tx">${md(c.texte)}</div>`:(d.gab==="texte"?'<div class="cd-tx"></div>':"")}${ch}${ft}</div></div>`}
 function dosHTML(d,c,o={}){const s=d.dos;const fa=c?famDe(d,c.cat):d.cats[0];const p=coul(s.mode==="fam"&&fa?fa.coul:s.coul);
   const emb=s.img&&imgUrl(s.img)?`<img src="${imgUrl(s.img)}" alt="">`:`<span class="em">${esc(s.emoji||d.emo||"🃏")}</span>`;
@@ -3175,10 +3209,18 @@ $("#b-imp").onclick=()=>$("#f-imp").click();
 $("#f-imp").onchange=e=>{if(e.target.files[0])importer(e.target.files[0]);e.target.value=""};
 
 /* ===== RÉGLAGES DU JEU ===== */
-const GABS=[{k:"illus",n:"Illustrée",d:"grande image, texte dessous"},{k:"texte",n:"Texte seul",d:"grand texte centré"},{k:"fiche",n:"Fiche",d:"rubriques en lignes"}];
+const GABS=[{k:"illus",n:"Illustrée",d:"grande image, texte dessous"},{k:"texte",n:"Texte seul",d:"grand texte centré"},{k:"fiche",n:"Fiche",d:"rubriques en lignes"},{k:"zones",n:"À zones",d:"titre, coût, type, règle, valeur"}];
+const ZDEF=[{k:"coin",n:"Coin du titre",lab:"Coût",srcs:[["libre","Texte saisi sur chaque carte"],["pts","Valeur ou points"],["num","Numéro de la carte"]]},
+ {k:"type",n:"Ligne de type",lab:"Type",srcs:[["famlibre","Famille, puis texte saisi"],["fam","Nom de la famille"],["libre","Texte saisi sur chaque carte"]]},
+ {k:"amb",n:"Phrase d’ambiance",lab:"Ambiance",srcs:[["libre","Texte saisi sur chaque carte"]]},
+ {k:"val",n:"Encadré en bas à droite",lab:"Valeur",srcs:[["libre","Texte saisi sur chaque carte"],["pts","Valeur ou points"],["num","Numéro de la carte"]]}];
+function zonesDe(d){const z=d.zones||{};const r={};ZDEF.forEach(Z=>{r[Z.k]=Object.assign({on:true,lab:Z.lab,src:Z.srcs[0][0],vis:false},z[Z.k]||{})});return r}
+const saisie=src=>src==="libre"||src==="famlibre";
+function zoneVal(d,c,k,Z){const z=Z[k];if(!z.on)return"";const t=((c.z||{})[k]||"").trim();const fa=famDe(d,c.cat);
+  if(z.src==="pts")return c.pts||"";if(z.src==="num")return String(d.cards.indexOf(c)+1);if(z.src==="fam")return fa?fa.nom:"";if(z.src==="famlibre")return(fa?fa.nom:"")+(t?" · "+t:"");return t}
 function emoGrid(sel,cur,fn){const el=$(sel);el.innerHTML=EMOJIS.map(e=>`<button type="button" aria-pressed="${e===cur}" aria-label="${e}">${e}</button>`).join("");el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;$$("button",el).forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.textContent)}}
 function swGrid(el,cur,fn){el.innerHTML=PAL.map(p=>`<button type="button" class="sw" style="--b:${p.b};--i:${p.i}" data-k="${p.k}" aria-pressed="${p.k===cur}" aria-label="${p.n}" title="${p.n}"></button>`).join("");el.onclick=ev=>{const b=ev.target.closest(".sw");if(!b)return;$$(".sw",el).forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset.k)}}
-function exemple(d){return d.cards.find(c=>c.id===edId)||d.cards[0]||{id:"x",cat:d.cats[0]&&d.cats[0].id,titre:"Titre de la carte",texte:"Le texte de la carte.",v:d.champs.map(l=>"…"),emo:"",img:null,pts:"",qr:"",n:1}}
+function exemple(d){return d.cards.find(c=>c.id===edId)||d.cards[0]||{id:"x",cat:d.cats[0]&&d.cats[0].id,titre:"Titre de la carte",texte:"Le texte de la carte.",v:d.champs.map(l=>"…"),emo:"",img:null,pts:"",qr:"",n:1,z:{coin:"2",type:"Exemple",amb:"Une phrase d’ambiance.",val:"2 min"}}}
 function pvDuo(el,d,c,px){el.innerHTML=`<figure>${carteHTML(d,c,{px})}<figcaption>Recto</figcaption></figure><figure>${dosHTML(d,c,{px})}<figcaption>Verso</figcaption></figure>`;ajuster(el)}
 function pxPv(){return innerWidth<420?Math.floor((innerWidth-90)/2):innerWidth<900?200:250}
 function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
@@ -3187,6 +3229,7 @@ function rModele(){const d=D();rSel();$("#mTitre").textContent=d.nom;
   $("#m-gab").innerHTML=GABS.map(g=>`<button type="button" class="tile" data-g="${g.k}" aria-pressed="${d.gab===g.k}">${g.n}<small>${g.d}</small></button>`).join("");
   $("#m-champs").innerHTML=d.champs.map((l,i)=>`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" data-ch="${i}" value="${esc(l)}" maxlength="20"><button class="btn sm danger" type="button" data-delch="${i}" aria-label="Retirer la rubrique">✕</button></div>`).join("")||'<p class="muted small">Aucune rubrique.</p>';
   $("#m-addch").disabled=d.champs.length>=4;
+  const mz=$("#m-zones");mz.hidden=d.gab!=="zones";if(d.gab==="zones"){const Z=zonesDe(d);mz.innerHTML=`<span class="f">Zones de la carte</span><p class="muted small" style="margin-bottom:6px">Cochez les zones à afficher, donnez-leur un nom et choisissez ce qu’elles contiennent. Une zone vide ne s’affiche pas sur la carte. Le titre, l’image et la règle (texte et rubriques) sont toujours là.</p>`+ZDEF.map(z=>{const c=Z[z.k];return`<div class="zrow${c.on?"":" off"}" data-z="${z.k}"><label class="tog"><input type="checkbox" data-zo="on"${c.on?" checked":""}> ${esc(z.n)}</label><div class="f2"><div><label class="f" for="mz-${z.k}">Nom de la zone</label><input type="text" id="mz-${z.k}" data-zo="lab" maxlength="20" value="${esc(c.lab)}"${c.on?"":" disabled"}></div><div><label class="f" for="mzs-${z.k}">Contenu</label><select id="mzs-${z.k}" data-zo="src"${c.on&&z.srcs.length>1?"":" disabled"}>${z.srcs.map(([k,n])=>`<option value="${k}"${c.src===k?" selected":""}>${esc(n)}</option>`).join("")}</select></div></div><label class="tog small"><input type="checkbox" data-zo="vis"${c.vis?" checked":""}${c.on?"":" disabled"}> Écrire le nom de la zone sur la carte</label></div>`}).join("")}
   $("#m-fams").innerHTML=d.cats.map((c,i)=>`<div class="fam" data-i="${i}"><input type="text" value="${esc(c.nom)}" maxlength="24" data-fn="${i}" aria-label="Nom de la famille"><span class="muted small">${plur(d.cards.filter(x=>x.cat===c.id).length,"carte")}</span><button class="btn sm danger" type="button" data-delf="${i}"${d.cats.length<2?" disabled":""} aria-label="Retirer la famille">✕</button><div class="sws" data-sw="${i}"></div></div>`).join("");
   $$("#m-fams [data-sw]").forEach(el=>{const i=+el.dataset.sw;swGrid(el,d.cats[i].coul,k=>{d.cats[i].coul=k;maj();pvM()})});
   emoGrid("#m-emo",d.img?"":d.emo,e=>{d.emo=e;d.img=null;nettoyerImages();maj();rModele()});$("#m-noimg").hidden=!d.img;pvM()}
@@ -3200,6 +3243,8 @@ $("#m-imgf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!
 $("#m-noimg").onclick=()=>{D().img=null;nettoyerImages();maj();rModele()};
 $("#m-num").onchange=e=>{D().num=e.target.checked;maj();pvM()};
 $("#m-famdos").onchange=e=>{D().famHaut=e.target.checked;maj();pvM()};
+function zoneSet(e,rendu){const r=e.target.closest("[data-z]"),f=e.target.dataset.zo;if(!r||!f)return;const d=D();d.zones=d.zones||{};const z=d.zones[r.dataset.z]=d.zones[r.dataset.z]||{};z[f]=e.target.type==="checkbox"?e.target.checked:e.target.value;maj();if(rendu)rModele();else pvM()}
+$("#m-zones").addEventListener("change",e=>zoneSet(e,e.target.type==="checkbox"||e.target.tagName==="SELECT"));$("#m-zones").addEventListener("input",e=>{if(e.target.dataset.zo==="lab")zoneSet(e,false)});
 $("#m-gab").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;D().gab=b.dataset.g;maj();rModele()};
 $("#m-champs").addEventListener("input",e=>{const i=e.target.dataset.ch;if(i==null)return;D().champs[+i]=e.target.value;maj();pvM()});
 $("#m-champs").onclick=e=>{const b=e.target.closest("[data-delch]");if(!b)return;const d=D(),i=+b.dataset.delch;d.champs.splice(i,1);d.cards.forEach(c=>{if(c.v)c.v.splice(i,1)});maj();rModele()};
@@ -3218,15 +3263,16 @@ function rCartes(){const d=D();rSel();if(!d.cards.find(c=>c.id===edId))edId=d.ca
   if(c){$("#c-fam").innerHTML=d.cats.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===c.cat}">${esc(f.nom)}</button>`).join("");
     $("#c-ti").value=c.titre||"";$("#c-tx").value=c.texte||"";$("#c-pts").value=c.pts||"";$("#c-n").value=c.n||1;$("#c-qr").value=c.qr||"";
     $("#c-chs").innerHTML=d.champs.map((l,k)=>`<div class="fld"><label class="f" for="c-v${k}" style="margin:0">${esc(l)}</label><input type="text" id="c-v${k}" data-v="${k}" maxlength="140" value="${esc(c.v&&c.v[k]||"")}"></div>`).join("");
+    const zs=$("#c-zs");zs.hidden=d.gab!=="zones";if(d.gab==="zones"){const Z=zonesDe(d);const L=ZDEF.filter(z=>Z[z.k].on&&saisie(Z[z.k].src));zs.innerHTML=L.length?`<span class="f">Zones de la carte</span>`+L.map(z=>`<div class="fld"><label class="f" for="c-z${z.k}" style="margin:0">${esc(Z[z.k].lab)}${Z[z.k].src==="famlibre"?` <span class="muted small">(après la famille)</span>`:""}</label><input type="text" id="c-z${z.k}" data-z="${z.k}" maxlength="${z.k==="amb"?140:z.k==="type"?40:14}" value="${esc((c.z||{})[z.k]||"")}"></div>`).join(""):"";zs.hidden=!L.length}
     $("#c-emos").hidden=true;pvC()}
   $("#c-filt").innerHTML=`<button class="chip" type="button" data-cf="" aria-pressed="${!filtre}">Toutes</button>`+d.cats.map(f=>`<button class="chip" type="button" data-cf="${f.id}" aria-pressed="${filtre===f.id}"><span class="pt" style="--sw:${coul(f.coul).b}"></span>${esc(f.nom)}</button>`).join("");
   grille()}
-function grille(){const d=D();const q=cherche.toLowerCase();const L=d.cards.filter(c=>(!filtre||c.cat===filtre)&&(!q||[c.titre,c.texte,...(c.v||[])].join(" ").toLowerCase().includes(q)));
+function grille(){const d=D();const q=cherche.toLowerCase();const L=d.cards.filter(c=>(!filtre||c.cat===filtre)&&(!q||[c.titre,c.texte,...(c.v||[]),...Object.values(c.z||{})].join(" ").toLowerCase().includes(q)));
   $("#c-grille").innerHTML=L.map(c=>`<button type="button" class="vg" data-c="${c.id}" aria-current="${c.id===edId}" aria-label="Modifier la carte ${esc(c.titre||d.cards.indexOf(c)+1)}">${carteHTML(d,c,{px:112})}${c.n>1?`<span class="nb">× ${c.n}</span>`:""}</button>`).join("")+`<button type="button" class="vg add" id="c-add2" aria-label="Nouvelle carte">＋</button>`;
   ajuster($("#c-grille"))}
 function pvC(){const d=D(),c=d.cards.find(x=>x.id===edId);if(!c)return;pvDuo($("#c-pv"),d,c,pxPv());const v=$(`.vg[data-c="${c.id}"]`);if(v){v.innerHTML=carteHTML(d,c,{px:112})+(c.n>1?`<span class="nb">× ${c.n}</span>`:"");ajuster(v)}}
 const cur=()=>D().cards.find(x=>x.id===edId);
-function nouvelle(){const d=D();const c0=cur();const c={id:uid(),cat:filtre||(c0?c0.cat:d.cats[0].id),titre:"",texte:"",v:d.champs.map(()=>""),emo:"",img:null,pts:"",qr:"",n:1};d.cards.push(c);edId=c.id;maj();rCartes();$("#c-ti").focus()}
+function nouvelle(){const d=D();const c0=cur();const c={id:uid(),cat:filtre||(c0?c0.cat:d.cats[0].id),titre:"",texte:"",v:d.champs.map(()=>""),emo:"",img:null,pts:"",qr:"",n:1,z:{}};d.cards.push(c);edId=c.id;maj();rCartes();$("#c-ti").focus()}
 $("#c-new").onclick=nouvelle;
 $("#c-grille").onclick=e=>{if(e.target.closest("#c-add2"))return nouvelle();const b=e.target.closest("[data-c]");if(!b)return;edId=b.dataset.c;rCartes();if(innerWidth<900)$("#c-form").scrollIntoView({behavior:"smooth"})};
 $("#c-filt").onclick=e=>{const b=e.target.closest("[data-cf]");if(!b)return;filtre=b.dataset.cf;rCartes()};
@@ -3236,6 +3282,7 @@ $("#c-next").onclick=()=>{const d=D(),i=d.cards.indexOf(cur());if(i<d.cards.leng
 $("#c-fam").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;cur().cat=b.dataset.f;$$("#c-fam button").forEach(x=>x.setAttribute("aria-pressed",x===b));maj();pvC()};
 [["ti","titre"],["tx","texte"],["pts","pts"],["qr","qr"]].forEach(([i,k])=>$("#c-"+i).addEventListener("input",e=>{cur()[k]=e.target.value.trim()?e.target.value:"";maj();pvC()}));
 $("#c-n").addEventListener("input",e=>{cur().n=Math.max(1,Math.min(20,parseInt(e.target.value)||1));maj();pvC()});
+$("#c-zs").addEventListener("input",e=>{const k=e.target.dataset.z;if(!k)return;const c=cur();c.z=c.z||{};c.z[k]=e.target.value;maj();pvC()});
 $("#c-chs").addEventListener("input",e=>{const k=e.target.dataset.v;if(k==null)return;const c=cur();c.v=c.v||[];c.v[+k]=e.target.value;maj();pvC()});
 $("#c-emob").onclick=()=>{const g=$("#c-emos");g.hidden=!g.hidden;if(!g.hidden)emoGrid("#c-emos",cur().emo,e=>{const c=cur();c.emo=e;if(c.img){const o=c.img;c.img=null;setTimeout(nettoyerImages,0)}maj();pvC()})};
 $("#c-noimg").onclick=()=>{const c=cur();c.emo="-";c.img=null;nettoyerImages();maj();pvC()};
@@ -3258,7 +3305,8 @@ function analyseTab(t){t=t.replace(/\r/g,"");const l1=t.split("\n")[0]||"";const
   for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch}else if(ch==='"'&&cell==="")q=true;else if(ch===sep){row.push(cell);cell=""}else if(ch==="\n"){row.push(cell);rows.push(row);row=[];cell=""}else cell+=ch}
   if(cell!==""||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
-function devine(h,d){const n=norm(h);if(!n)return null;if(["titre","title","nom"].includes(n))return"titre";if(["texte","text","consigne","description","carte"].includes(n))return"texte";if(["famille","categorie","type","couleur"].includes(n))return"fam";if(["pictogramme","emoji","picto","illustration","icone"].includes(n))return"emo";if(["valeur","points","point","pts"].includes(n))return"pts";if(["lien","qr","qrcode","url","video"].includes(n))return"qr";if(["exemplaires","nombre","copies","quantite"].includes(n))return"n";const k=d.champs.findIndex(c=>norm(c)===n);return k>=0?"v"+k:null}
+function devine(h,d){const n=norm(h);if(!n)return null;{const z=zonesSaisies(d).find(([zk,lab])=>norm(lab)===n);if(z)return"z:"+z[0]}if(["titre","title","nom"].includes(n))return"titre";if(["texte","text","consigne","description","carte"].includes(n))return"texte";if(["famille","categorie","type","couleur"].includes(n))return"fam";if(["pictogramme","emoji","picto","illustration","icone"].includes(n))return"emo";if(["valeur","points","point","pts"].includes(n))return"pts";if(["lien","qr","qrcode","url","video"].includes(n))return"qr";if(["exemplaires","nombre","copies","quantite"].includes(n))return"n";const k=d.champs.findIndex(c=>norm(c)===n);if(k>=0)return"v"+k;const z=zonesSaisies(d).find(([zk,lab])=>norm(lab)===n);return z?"z:"+z[0]:null}
+function zonesSaisies(d){if(d.gab!=="zones")return[];const Z=zonesDe(d);return ZDEF.filter(z=>Z[z.k].on&&saisie(Z[z.k].src)).map(z=>[z.k,Z[z.k].lab])}
 let mapCols=null;
 function rGenerer(){rSel();$$("#g-outil button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===outil));const d=D();
   const famSel=`<div><label class="f" for="g-fam">Famille des nouvelles cartes</label><select id="g-fam">${d.cats.map(f=>`<option value="${f.id}"${G.fam===f.id?" selected":""}>${esc(f.nom)}</option>`).join("")}</select></div>`;
@@ -3276,20 +3324,20 @@ function lierGen(){const f=$("#g-form");f.oninput=e=>{const id=e.target.id;const
     $("#g-ititre").onchange=e=>{G.iTitre=e.target.checked;calcGen()};$("#g-itx").oninput=e=>{G.iTx=e.target.value;calcGen()}}
   const cm=$("#g-cm");if(cm)cm.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;G.cMode=b.dataset.v;rGenerer()};
   const cf=$("#g-csvf");if(cf){cf.onclick=()=>$("#g-csv").click();$("#g-csv").onchange=e=>{const fi=e.target.files[0];if(!fi)return;const fr=new FileReader();fr.onload=()=>{G.tableau=String(fr.result).replace(/^\uFEFF/,"");mapCols=null;rGenerer()};fr.readAsText(fi)};
-    $("#g-mod").onclick=()=>{const d=D();csv(fichier(d.nom)+" tableau à remplir.csv",[["Famille","Titre","Texte",...d.champs,"Pictogramme","Valeur","Lien","Exemplaires"],[d.cats[0].nom,"Exemple","Le texte de la carte",...d.champs.map(()=>""),"","","","1"]])};
-    $("#g-exp").onclick=()=>{const d=D();csv(fichier(d.nom)+" cartes.csv",[["Famille","Titre","Texte",...d.champs,"Pictogramme","Valeur","Lien","Exemplaires"],...d.cards.map(c=>[famDe(d,c.cat).nom,c.titre,c.texte,...d.champs.map((x,k)=>c.v&&c.v[k]||""),c.img?"":c.emo,c.pts,c.qr,c.n||1])])}}}
+    $("#g-mod").onclick=()=>{const d=D();const ZL=zonesSaisies(d);csv(fichier(d.nom)+" tableau à remplir.csv",[["Famille","Titre","Texte",...d.champs,...ZL.map(z=>z[1]),"Pictogramme","Valeur","Lien","Exemplaires"],[d.cats[0].nom,"Exemple","Le texte de la carte",...d.champs.map(()=>""),...ZL.map(()=>""),"","","","1"]])};
+    $("#g-exp").onclick=()=>{const d=D();const ZL=zonesSaisies(d);csv(fichier(d.nom)+" cartes.csv",[["Famille","Titre","Texte",...d.champs,...ZL.map(z=>z[1]),"Pictogramme","Valeur","Lien","Exemplaires"],...d.cards.map(c=>[famDe(d,c.cat).nom,c.titre,c.texte,...d.champs.map((x,k)=>c.v&&c.v[k]||""),...ZL.map(z=>(c.z||{})[z[0]]||""),c.img?"":c.emo,c.pts,c.qr,c.n||1])])}}}
 function csv(nom,rows){download(nom,"\uFEFF"+rows.map(r=>r.map(x=>{x=String(x==null?"":x);return/[;"\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(";")).join("\r\n"),"text/csv")}
 function famPour(d,nom,nouv){if(!nom)return null;const n=norm(nom);let f=d.cats.find(c=>norm(c.nom)===n)||nouv.find(c=>norm(c.nom)===n);if(!f){const pris=[...d.cats,...nouv].map(c=>c.coul);f={id:uid(),nom:nom.trim().slice(0,24),coul:(PAL.find(p=>!pris.includes(p.k))||PAL[0]).k};nouv.push(f)}return f.id}
 let genFams=[];
-function calcGen(){const d=D();const fam=($("#g-fam")||{}).value||d.cats[0].id;G.fam=fam;genFams=[];const nc=o=>Object.assign({id:uid(),cat:fam,titre:"",texte:"",v:d.champs.map(()=>""),emo:"",img:null,pts:"",qr:"",n:1},o);let L=[];
+function calcGen(){const d=D();const fam=($("#g-fam")||{}).value||d.cats[0].id;G.fam=fam;genFams=[];const nc=o=>Object.assign({id:uid(),cat:fam,titre:"",texte:"",v:d.champs.map(()=>""),emo:"",img:null,pts:"",qr:"",n:1,z:{}},o);let L=[];const ZL=zonesSaisies(d);
   if(outil==="texte"){G.texte.replace(/\r/g,"").split(/\n\s*\n/).forEach(b=>{const c=nc({});const tx=[];b.split("\n").forEach(l=>{const t=l.trim();if(!t)return;let m;
-      if((m=t.match(/^#+\s*(.+)$/)))c.titre=m[1];else if((m=t.match(/^\[(.+)\]$/)))c.cat=famPour(d,m[1],genFams);else{const k=d.champs.findIndex(ch=>norm(t.split(":")[0])===norm(ch)&&t.includes(":"));if(k>=0)c.v[k]=t.slice(t.indexOf(":")+1).trim();else tx.push(l)}});
-    c.texte=tx.join("\n").trim();if(c.titre||c.texte||c.v.some(Boolean))L.push(c)})}
+      if((m=t.match(/^#+\s*(.+)$/)))c.titre=m[1];else if((m=t.match(/^\[(.+)\]$/)))c.cat=famPour(d,m[1],genFams);else{const k=d.champs.findIndex(ch=>norm(t.split(":")[0])===norm(ch)&&t.includes(":"));const zk=t.includes(":")?ZL.find(([zk,lab])=>norm(t.split(":")[0])===norm(lab)):null;if(k>=0)c.v[k]=t.slice(t.indexOf(":")+1).trim();else if(zk)c.z[zk[0]]=t.slice(t.indexOf(":")+1).trim();else tx.push(l)}});
+    c.texte=tx.join("\n").trim();if(c.titre||c.texte||c.v.some(Boolean)||Object.values(c.z).some(Boolean))L.push(c)})}
   if(outil==="tableau"){const rows=analyseTab(G.tableau);const mp=$("#g-map");if(!rows.length){if(mp)mp.innerHTML="";}else{const nc0=Math.max(...rows.map(r=>r.length));
     let head=rows[0].some(h=>devine(h,d));if(!mapCols||mapCols.length!==nc0){mapCols=[];for(let i=0;i<nc0;i++)mapCols[i]=head?(devine(rows[0][i],d)||""):(nc0===1?"texte":nc0===2?["titre","texte"][i]:(["fam","titre","texte"][i]||(d.champs[i-3]!=null?"v"+(i-3):"")))}
-    const opts=[...COLS,...d.champs.map((c,k)=>["v"+k,c])];
+    const opts=[...COLS,...d.champs.map((c,k)=>["v"+k,c]),...ZL.map(([k,lab])=>["z:"+k,"Zone : "+lab])];
     if(mp)mp.innerHTML=`<span class="f">Que contient chaque colonne ?</span><div class="maptab">${mapCols.map((m,i)=>`<div><small>${esc(head?rows[0][i]:"Colonne "+(i+1)+" : "+(rows[0][i]||""))}</small><select data-col="${i}">${opts.map(([k,n])=>`<option value="${k}"${k===m?" selected":""}>${esc(n)}</option>`).join("")}</select></div>`).join("")}</div>`;
-    (head?rows.slice(1):rows).forEach(r=>{const c=nc({});mapCols.forEach((m,i)=>{const x=(r[i]||"").trim();if(!m||!x)return;if(m==="fam")c.cat=famPour(d,x,genFams)||fam;else if(m==="n")c.n=Math.max(1,Math.min(20,parseInt(x)||1));else if(m[0]==="v")c.v[+m.slice(1)]=x;else c[m]=x});if(c.titre||c.texte||c.v.some(Boolean))L.push(c)})}}
+    (head?rows.slice(1):rows).forEach(r=>{const c=nc({});mapCols.forEach((m,i)=>{const x=(r[i]||"").trim();if(!m||!x)return;if(m==="fam")c.cat=famPour(d,x,genFams)||fam;else if(m==="n")c.n=Math.max(1,Math.min(20,parseInt(x)||1));else if(m[0]==="v")c.v[+m.slice(1)]=x;else if(m.slice(0,2)==="z:")c.z[m.slice(2)]=x;else c[m]=x});if(c.titre||c.texte||c.v.some(Boolean)||Object.values(c.z).some(Boolean))L.push(c)})}}
   if(outil==="combi"){const li=s=>s.split("\n").map(x=>x.trim()).filter(Boolean);const A=li(G.cA),B=li(G.cB),C=li(G.cC);const tout=[];(A.length?A:[""]).forEach(a=>(B.length?B:[""]).forEach(b=>(C.length?C:[""]).forEach(c=>tout.push([a,b,c]))));
     const rep=(t,[a,b,c])=>t.replace(/\{A\}/gi,a).replace(/\{B\}/gi,b).replace(/\{C\}/gi,c).replace(/\s+/g," ").trim();let sel=tout;if(G.cMode==="hasard")sel=shuffle(tout.slice()).slice(0,Math.max(1,Math.min(200,parseInt(G.cN)||1)));
     if(A.length||B.length)L=sel.slice(0,500).map(x=>nc({titre:rep(G.cTi,x),texte:rep(G.cTx,x)}))}
