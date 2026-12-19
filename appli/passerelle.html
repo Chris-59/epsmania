@@ -135,8 +135,8 @@ th{font-size:14px;color:var(--mute)}
 .lect.alterne p{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--inter)*var(--taille)),rgba(120,150,190,.16) calc(var(--inter)*var(--taille)),rgba(120,150,190,.16) calc(var(--inter)*var(--taille)*2))}
 .lect p{margin:0 0 .8em}
 .lect .w{border-radius:4px;cursor:pointer}
-.lect .w:hover{background:var(--bleu)}
-.lect .w.lu{background:#FBE7A8;color:#2A2622}
+.lect .w:hover{background:var(--bleu);box-shadow:-2px 0 0 var(--bleu),2px 0 0 var(--bleu)}
+.lect .w.lu{background:#FBE7A8;color:#2A2622;box-shadow:-2px 0 0 #FBE7A8,2px 0 0 #FBE7A8}
 .lect .ph.lu{background:rgba(251,231,168,.45)}
 .lect .s1{color:#B4472F}.lect .s2{color:#2E5F93}
 :root[data-theme=dark] .lect .s1{color:#F0A08A}:root[data-theme=dark] .lect .s2{color:#97C1EA}
@@ -147,9 +147,9 @@ th{font-size:14px;color:var(--mute)}
 .lect .num{display:inline-block;min-width:1.6em;color:var(--mute);font-weight:700}
 .regle{position:absolute;left:0;right:0;height:calc(var(--taille)*var(--inter)*1.05);background:rgba(201,162,39,.14);border-top:2px solid rgba(201,162,39,.6);border-bottom:2px solid rgba(201,162,39,.6);pointer-events:none;box-shadow:0 0 0 2000px rgba(30,30,30,.12)}
 .lect.ruler{overflow:hidden}
-.sel-w .w{padding:1px 2px}
+.sel-w .w{padding:1px 0}
 .sel-w .w.cible{background:var(--sauge);outline:2px solid var(--sauge2)}
-.sel-w .w.hl1{background:#FFE58F;color:#222}.sel-w .w.hl2{background:#B8E2C2;color:#222}.sel-w .w.hl3{background:#BFD7F5;color:#222}
+.sel-w .w.hl1{background:#FFE58F;color:#222;box-shadow:-2px 0 0 #FFE58F,2px 0 0 #FFE58F}.sel-w .w.hl2{background:#B8E2C2;color:#222;box-shadow:-2px 0 0 #B8E2C2,2px 0 0 #B8E2C2}.sel-w .w.hl3{background:#BFD7F5;color:#222;box-shadow:-2px 0 0 #BFD7F5,2px 0 0 #BFD7F5}
 .sel-w .w.juste{outline:2px solid var(--ok)}.sel-w .w.faux{outline:2px dashed var(--ko)}
 
 /* lecteur audio */
@@ -227,7 +227,7 @@ th{font-size:14px;color:var(--mute)}
 
 /* mode élève */
 body.eleve .top{background:#3E5B48}
-.etiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.etiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .etile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;cursor:pointer;font:inherit;color:inherit;text-align:left;min-height:150px}
 .etile b{font-size:22px}
 .etile.fait{border-color:var(--sauge2)}
@@ -3782,7 +3782,7 @@ function elQuitter(){const fin=()=>{EL.mode=false;EL.local=false;EL.data=null;do
 function elResultat(r){r=Object.assign({id:uid(),date:today(),h:new Date().toTimeString().slice(0,5),eleve:EL.data.id},r);EL.data.faits=EL.data.faits||{};EL.data.faits[r.travail]=r.score||"fait";
  if(EL.local){S.resultats.push(r);localStorage.setItem(KEY,JSON.stringify(S))}else{EL.data.resultats=(EL.data.resultats||[]).concat([r]);elSave();dirEnvoyerResultat(r)}
  toast(EL.local?"Travail enregistré.":DIR.st==="ok"?"Envoyé à ton enseignant.":"Enregistré sur la tablette.")}
-function elEntete(){const t=$(".top .in");t.innerHTML=`<span class="brand">${ic("eye")} ${esc(EL.data.ps)}<small>Mon travail</small></span><span class="sp"></span>${EL.data.lk?`<span class="tb live" title="Séance en direct"><span class="dot ${DIR.st==="ok"?"on":DIR.st==="conn"?"wait":"bad"}"></span><span class="lbl">En direct</span></span>`:""}<button class="tb" id="elHome">Mon travail</button><button class="tb" id="elQ">${ic("lock")}<span class="lbl">Quitter</span></button>`;
+function elEntete(){const t=$(".top .in");t.innerHTML=`<span class="brand">${ic("eye")}<span>${esc(EL.data.ps)}<small>Mon travail</small></span></span><span class="sp"></span>${EL.data.lk?`<span class="tb live" title="Séance en direct"><span class="dot ${DIR.st==="ok"?"on":DIR.st==="conn"?"wait":"bad"}"></span><span class="lbl">En direct</span></span>`:""}<button class="tb" id="elHome">Mon travail</button><button class="tb" id="elQ">${ic("lock")}<span class="lbl">Quitter</span></button>`;
  $("#elHome").onclick=()=>{location.hash="#/e"};$("#elQ").onclick=elQuitter}
 const ELV={};
 function elRoute(){if(!EL.data)return;stopParler();$("#navbar").hidden=true;elEntete();const h=location.hash.replace(/^#\/?/,"").split("/");const id=h[1];const t=id&&EL.data.travaux.find(x=>x.id===id);const m=$("#main");m.innerHTML="";
