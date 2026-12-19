@@ -305,9 +305,7 @@ body.lit .toast{bottom:146px}
 .ecrire2{display:flex;flex-direction:column;gap:12px}
 .ecrire2 .zone{min-height:200px;height:30vh;resize:vertical}
 .ew-bar{gap:10px;flex-wrap:wrap}
-.ew-sug .pred{grid-template-columns:repeat(6,1fr);margin-top:6px}
-@media (max-width:1000px){.ew-sug .pred{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.ew-sug .pred{grid-template-columns:repeat(2,1fr)}}
+.ew-sug .pred{display:flex;flex-wrap:wrap;margin-top:6px}.ew-sug .pred button{flex:1 1 150px;min-width:0}
 .ew-tabs{display:grid;grid-template-columns:repeat(5,1fr)}
 .ew-tabs button{display:flex;align-items:center;justify-content:center;gap:6px}
 @media (max-width:760px){.ew-tabs{grid-template-columns:repeat(2,1fr)}.ew-tabs button:last-child{grid-column:1/-1}}
@@ -326,7 +324,7 @@ body.lit .toast{bottom:146px}
 .mots-g button{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:16px;text-align:left;display:flex;align-items:center;gap:6px}
 .plan-q{columns:2;column-gap:24px;margin:12px 0 0}
 @media (max-width:760px){.plan-q{columns:1}}
-.corr-g{gap:10px}.corr-g .corr-it{margin:0}
+.corr-g{gap:10px}.corr-g .corr-it{margin:0}.corr-g>:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -3345,6 +3343,9 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
   /* accords dans le groupe nominal : les / des / ces… + nom ou adjectif au pluriel */
   if(pVu&&!vuPl.has(W[k-1].i))continue;const det2=k>1?low(W[k-2].t):"";const plDet=DET_PL.has(p)||(DET_PL.has(det2)&&estNomAdj(p));
   if(plDet&&estNomAdj(w)&&!/[sxz]$/.test(w)&&!estVerbe(w)){const f=lexHas(w+"s")?w+"s":lexHas(w+"x")?w+"x":lexHas(w.replace(/al$/,"aux"))?w.replace(/al$/,"aux"):null;if(f){add(t,"gram","Après « "+(DET_PL.has(p)?p:det2)+" », le mot est au pluriel : il prend souvent un s.",[garde(f,t)]);vuPl.add(t.i);continue}}
+  /* sujet au pluriel (les chats + verbe) */
+  {let j=k-1,nb=0;while(j>=0&&nb<4&&(vuPl.has(W[j].i)||/[sxz]$/.test(low(W[j].t))&&estNomAdj(low(W[j].t)))&&!DET_PL.has(low(W[j].t))){j--;nb++}const gnPl=!debut.has(t.i)&&nb>0&&j>=0&&DET_PL.has(low(W[j].t))&&!W.slice(j+1,k).some(x=>debut.has(x.i));
+   if(gnPl&&/e$/.test(w)&&estVerbe(w)){const i2=infinitif(w);const f=i2&&conjugue(i2,"il")===w?conjugue(i2,"ils"):null;if(f&&lexHas(f)){add(t,"gram","Le sujet est au pluriel : le verbe se termine par -nt.",[garde(f,t)]);continue}}}
   if((DET_F.has(p)||DET_M.has(p))&&estNomAdj(w)&&/[sx]$/.test(w)){const i=lexI(w);const sg=w.replace(/[sx]$/,"");if(LX.lem[i]!==w&&lexHas(sg)&&LX.lem[lexI(sg)]===LX.lem[i]){add(t,"gram","Après « "+p+" », le mot est au singulier : pas de s.",[garde(sg,t)]);continue}}
  }
  /* majuscule en début de phrase et point final */
