@@ -378,6 +378,13 @@ label.opt small{color:var(--muted)}
 .fsheet .lines{height:46px;background:repeating-linear-gradient(transparent 0 22px,#8A8F96 22px 23px)}
 .fsheet .lines i{display:none}
 .fsheet .ph{margin:6px 0 0;font-weight:600}
+.fsheet table.fx{border-collapse:collapse;width:100%;margin:4px 0}
+.fsheet table.fx td,.fsheet table.fx th{border:1px solid #B9B3A8;padding:5px 7px;vertical-align:top;text-align:left}
+.fsheet table.fx th{background:#F3F1EC;font-size:11.5px;width:30%}
+.fsheet .crt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fsheet .crt>div{border:1.3px solid #B9B3A8;border-radius:8px;padding:8px 10px;break-inside:avoid}
+.fsheet .crt b{display:block;font:700 14px/1.2 "Barlow Condensed",Arial,sans-serif;margin-bottom:2px}
+.expz .fsheet{background:#fff;padding:0 0 6mm}
 @media print{
   #printzone .fsheet{page-break-after:always;break-after:page;max-width:none;padding:0}
   #printzone .fsheet:last-child{page-break-after:auto;break-after:auto}
@@ -605,7 +612,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
 </header>
 
 <main>
-<p class="majtop">Mise à jour : 19 décembre 2026, 7 h 45 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 8 h 10 · Vos classes, vos fiches et vos projets sont enregistrés automatiquement dans ce navigateur. · <a href="/ressources.html#numerique" target="_top">← Ressources EPS Mania</a></p>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -687,6 +694,8 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
     <button class="btn sm" type="button" id="b-redraw">Retirer ce qui n’est pas verrouillé</button>
     <button class="btn sm" type="button" id="b-tobuild">🛠️ Créer les projets des groupes</button>
     <button class="btn sm ghost" type="button" id="b-printdraw">🖨️ Imprimer</button>
+    <button class="btn sm ghost" type="button" data-exp="tirage" data-fmt="pdf">📄 PDF</button>
+    <button class="btn sm ghost" type="button" data-exp="tirage" data-fmt="doc">📝 Word</button>
   </div>
 
   <div class="stack" style="margin-top:22px">
@@ -753,6 +762,7 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
     </div>
     <div class="tir-cats"><span class="f" id="step-h" style="margin:0 0 2px">Étape de la démarche</span><p class="small muted" id="step-n" style="margin:0"></p>
     <div class="stp" id="step-f" role="group" aria-labelledby="step-h"></div></div>
+    <div class="row noprint" style="margin-top:12px"><button class="btn sm" type="button" data-exp="cartes" data-fmt="pdf" style="flex:1 1 200px;justify-content:center">📄 Toutes les cartes en PDF</button><button class="btn sm" type="button" data-exp="cartes" data-fmt="doc" style="flex:1 1 200px;justify-content:center">📝 Toutes les cartes en Word</button></div>
   </div>
 
   <div class="deck-wrap" style="margin-top:16px">
@@ -832,6 +842,8 @@ body.prim .tab[data-go="reperes"]::before{content:"📚"}
       <button class="btn sm" type="button" id="pj-new">＋ Nouveau projet</button>
       <button class="btn sm ghost" type="button" id="pj-del">Supprimer</button>
       <button class="btn sm ghost" type="button" id="pj-print">🖨️ Imprimer la fiche</button>
+      <button class="btn sm ghost" type="button" data-exp="projet" data-fmt="pdf">📄 PDF</button>
+      <button class="btn sm ghost" type="button" data-exp="projet" data-fmt="doc">📝 Word</button>
     </div>
   </div>
   <div id="pj"></div>
@@ -1866,10 +1878,45 @@ function rFiche(){const c=C(),v=$("#v-fiche"),se=curSe(c);
    <span class="f">Présentation</span><div class="seg" role="group" aria-label="Présentation de la fiche">${[["grp","Une fiche par groupe"],["tab","Un tableau pour la séance"],["blank","Une fiche vierge"]].map(([k,t])=>`<button type="button" data-ff="${k}" aria-pressed="${S.fiche.fmt===k}">${t}</button>`).join("")}</div>
    <p class="note" style="margin-top:8px">${S.fiche.fmt==="grp"?`${plur(Math.max(1,c.gr.length),"page")}, une par groupe de « ${esc(c.nom)} », avec les danseurs. Imprimez-en une par groupe spectateur.`:S.fiche.fmt==="tab"?`Une seule page par groupe spectateur : une colonne par groupe de « ${esc(c.nom)} ». Pratique quand un groupe regarde tous les passages.`:"Une page à compléter à la main, sans nom de groupe."}</p>
    <p class="note">Séance : ${se?esc(seLab(se)):"aucune (la ligne restera à compléter)"}.</p>
-   <div class="row" style="margin-top:10px"><button class="btn main" type="button" id="fi-print" style="flex:1 1 220px;justify-content:center">🖨️ Imprimer la fiche</button><button class="btn" type="button" data-go="saisie" style="flex:1 1 220px;justify-content:center">✍️ Saisir en direct</button></div></div>
+   <div class="row" style="margin-top:10px"><button class="btn main" type="button" id="fi-print" style="flex:1 1 220px;justify-content:center">🖨️ Imprimer la fiche</button><button class="btn" type="button" data-go="saisie" style="flex:1 1 220px;justify-content:center">✍️ Saisir en direct</button></div>
+   <div class="row" style="margin-top:8px"><button class="btn" type="button" data-exp="fiche" data-fmt="pdf" style="flex:1 1 220px;justify-content:center">📄 Télécharger en PDF</button><button class="btn" type="button" data-exp="fiche" data-fmt="doc" style="flex:1 1 220px;justify-content:center">📝 Télécharger en Word (modifiable)</button></div></div>
  </div>
  <div class="card" style="margin-top:14px"><h3 style="font-size:1.2rem;margin-bottom:10px">Aperçu</h3><div class="prev">${ficheHtml()}</div></div>`;
  $("#fi-print").onclick=printFiche;}
+/* ========== TÉLÉCHARGER LES FICHES (PDF et Word modifiable) ========== */
+function docTirage(){const c=C();if(!S.res.length)return "";
+ return `<div class="fsheet"><div class="fh"><div><b>Tirage au sort</b><span>Danse de création · ${esc(c.nom)} · ${nivL(S.niv)}</span></div><div class="fl">${new Date().toLocaleDateString("fr-FR")}</div></div>
+ ${S.res.map((r,g)=>`<h4>${esc(S.res.length>1?gName(g):"Le tirage")}</h4><table class="fx"><tr><th>Thème</th><td><b>${esc(r.th.t)}</b>${r.th.p?"<br>"+esc(r.th.p):""}</td></tr><tr><th>Inducteur · ${esc(CATS[r.ind.c]||"")}</th><td><b>${esc(r.ind.t)}</b>${r.ind.q?"<br>"+esc(r.ind.q):""}</td></tr>${rCs(r).map((x,i)=>`<tr><th>Contrainte ${i+1}</th><td>${esc(x.t||x)}</td></tr>`).join("")}</table>`).join("")}</div>`;}
+function docProjet(){const p=curPj();if(!p)return "";const c=C();const L=[["Danseurs",p.danseurs],["Titre",p.titre],["Thème",p.theme],["Inducteur",p.ind],["Contraintes",p.ctr],["Notre intention",p.intention],["Musique",p.musique],["Durée",p.duree],["Début",p.debut],["Développement",p.dev],["Fin",p.fin],["Procédés",p.procedes]];
+ const ck=cmdItems().map(x=>x.t);
+ return `<div class="fsheet"><div class="fh"><div><b>${esc(p.nom||"Projet du groupe")}</b><span>Danse de création · ${esc(c.nom)} · ${nivL(S.niv)}</span></div><div class="fl">Fiche projet</div></div>
+ <table class="fx">${L.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v||"")}</td></tr>`).join("")}</table>
+ <h4>Les rôles</h4><table class="fx">${ROLES.map(r=>`<tr><th>${esc(r[1])}</th><td>${esc(p.roles[r[0]]||"")}</td></tr>`).join("")}</table>
+ <h4>La commande · ${esc(cmdName())}</h4><p class="fg" style="display:block">${ck.map(t=>`<span style="display:block">${p.check[S.niv+"|"+t]?"☑":"☐"} ${esc(t)}</span>`).join("")}</p></div>`;}
+function docCartes(){const h=(t,sub)=>`<div class="fh"><div><b>${esc(t)}</b><span>Danse de création · cartes de création</span></div><div class="fl">${esc(sub)}</div></div>`;
+ return ETAPES.map((e,n)=>`<div class="fsheet">${h("Étape "+(n+1)+" · "+e.nom,e.v)}<p class="fm">${esc(e.q)}</p><div class="crt">${CARTES[e.k].map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join("")}</div></div>`).join("")
+  +`<div class="fsheet">${h("Cartes Variation","Les cinq paramètres")}<p class="fm">Tire un paramètre, puis une composante : rejoue ta phrase en la transformant.</p><div class="crt">${PARAMS.map(p=>`<div><b>${esc(p.nom)}</b>${p.comp.map(esc).join("<br>")}</div>`).join("")}</div></div>`;}
+function docOf(k){if(k==="fiche")return {h:ficheHtml(),n:"fiche du public",land:S.fiche.fmt==="tab"};if(k==="tirage")return {h:docTirage(),n:"tirage"};if(k==="projet"){const p=curPj();return {h:docProjet(),n:"projet "+(p&&p.nom||"")};}return {h:docCartes(),n:"cartes"};}
+function expName(d,ext){return cleanName("Danse de création "+C().nom+" "+d.n)+"."+ext;}
+function wordOf(d){const z=document.createElement("div");z.innerHTML=d.h;
+ z.querySelectorAll(".cb").forEach(x=>x.replaceWith("☐ "));z.querySelectorAll("i").forEach(x=>x.replaceWith("____________________"));
+ z.querySelectorAll(".lines").forEach(x=>{x.innerHTML="<p>______________________________________________________________</p><p>______________________________________________________________</p>";x.removeAttribute("class");});
+ z.querySelectorAll(".fsheet").forEach((x,i)=>{if(i)x.insertAdjacentHTML("beforebegin",'<br clear="all" style="page-break-before:always">');});z.querySelectorAll(".fl2>span").forEach((sp,i)=>{if(i)sp.insertAdjacentText("beforebegin","   ·   ");});z.querySelectorAll(".crt b,.fh b").forEach(b=>b.insertAdjacentHTML("afterend","<br>"));
+ z.querySelectorAll(".crt").forEach(x=>{const t=document.createElement("table");t.className="fx";const cells=[...x.children];for(let i=0;i<cells.length;i+=2){const tr=t.insertRow();[cells[i],cells[i+1]].forEach(cc=>{const td=tr.insertCell();if(cc)td.innerHTML=cc.innerHTML;});}x.replaceWith(t);});
+ z.querySelectorAll("table").forEach(t=>{t.setAttribute("border","1");t.setAttribute("cellspacing","0");t.setAttribute("cellpadding","5");t.setAttribute("width","100%");t.style.borderCollapse="collapse";});
+ z.querySelectorAll("td,th").forEach(c=>{c.style.border="1px solid #B9B3A8";c.style.padding="4pt 6pt";c.style.verticalAlign="top";});
+ z.querySelectorAll(".fh b").forEach(b=>{b.style.fontSize="18pt";});z.querySelectorAll(".fh").forEach(h=>{h.removeAttribute("class");h.insertAdjacentHTML("afterend",'<hr size="2" noshade>');});
+ const css=`body{font-family:Arial,sans-serif;font-size:11pt;color:#1C1E21}b{font-weight:bold}.fh{border-bottom:2pt solid #1C1E21;margin-bottom:6pt;padding-bottom:4pt}.fh b{font-size:18pt;display:block}.fh span,.fm{color:#5B6067;font-size:9.5pt}h4{font-size:12pt;text-transform:uppercase;margin:10pt 0 4pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #B9B3A8;padding:4pt 6pt;vertical-align:top;text-align:left}th{background:#F3F1EC}.sub td{background:#E9E6DF;font-weight:bold}.fg span{margin-right:10pt}p{margin:3pt 0}`;
+ return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(d.n)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page Section1{size:${d.land?"29.7cm 21cm;mso-page-orientation:landscape":"21cm 29.7cm"};margin:1.5cm}div.Section1{page:Section1}${css}</style></head><body><div class="Section1">${z.innerHTML}</div></body></html>`;}
+let H2P=null;function loadH2P(){if(window.html2pdf)return Promise.resolve();if(H2P)return H2P;H2P=new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="lib/html2pdf.bundle.min.js";sc.onload=()=>ok();sc.onerror=()=>{H2P=null;ko(new Error("lib"));};document.head.appendChild(sc);});return H2P;}
+async function expDoc(k,fmt){const d=docOf(k);if(!d.h){toast(k==="tirage"?"Fais d’abord un tirage":"Crée d’abord un projet");return;}
+ if(fmt==="doc"){download(expName(d,"doc"),"\uFEFF"+wordOf(d),"application/msword");toast("Fichier Word téléchargé : il s’ouvre et se modifie dans Word, LibreOffice ou Pages");return;}
+ toast("Préparation du PDF…");try{await loadH2P();}catch(e){toast("Le PDF a besoin d’Internet la première fois. Essaie « Imprimer », puis « Enregistrer en PDF ».");return;}
+ const z=document.createElement("div");z.className="expz";z.style.width=d.land?"273mm":"186mm";z.style.background="#fff";z.innerHTML=d.h;
+ try{await window.html2pdf().set({margin:[12,12,12,12],filename:expName(d,"pdf"),image:{type:"jpeg",quality:.96},html2canvas:{scale:2,backgroundColor:"#ffffff",useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:d.land?"landscape":"portrait"},pagebreak:{mode:["css","avoid-all"],before:".fsheet + .fsheet",avoid:[".crt>div","tr",".fg"]}}).from(z).save();toast("PDF téléchargé");}
+ catch(e){toast("Le PDF n’a pas pu être créé. Essaie « Imprimer », puis « Enregistrer en PDF ».");}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-exp]");if(!b)return;expDoc(b.dataset.exp,b.dataset.fmt);});
 function printFiche(){const z=$("#printzone");z.innerHTML=ficheHtml();document.body.classList.add("pz");let st=null;if(S.fiche.fmt==="tab"){document.body.classList.add("pzl");st=document.createElement("style");st.textContent="@page{size:A4 landscape;margin:10mm}";document.head.appendChild(st);}
  const done=()=>{document.body.classList.remove("pz","pzl");z.innerHTML="";if(st)st.remove();window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();setTimeout(()=>{if(!matchMedia("print").matches&&document.body.classList.contains("pz")&&!("onafterprint" in window))done();},1500);}
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.fs){S.fiche.sec[t.dataset.fs]=t.checked;save();rFiche();}});
