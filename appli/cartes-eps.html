@@ -3197,7 +3197,7 @@ function dosHTML(d,c,o={}){const s=d.dos;const pu=pleinUrl(s);if(pu)return`<div 
 
 /* ajuste la taille du texte pour qu'il tienne dans la carte */
 function trop(e){return e&&e.scrollHeight>e.clientHeight+1}
-function ajuster(root){$$(".cd.fr",root).forEach(cd=>{let f=1;cd.style.setProperty("--f",1);const inn=cd.firstElementChild;const tx=$(".g-texte .cd-tx",cd.parentNode)&&cd.classList.contains("g-texte")?$(".cd-tx",cd):null;
+function ajuster(root){$$(".cd.fr",root).forEach(cd=>{let f=1;cd.style.setProperty("--f",1);const inn=cd.querySelector(".cd-in")||cd.firstElementChild;const tx=$(".g-texte .cd-tx",cd.parentNode)&&cd.classList.contains("g-texte")?$(".cd-tx",cd):null;
   let n=0;while((trop(inn)||trop(tx))&&f>.5&&n<12){f=Math.round((f-.05)*100)/100;cd.style.setProperty("--f",f);n++}
   if(tx&&f>=1&&!trop(inn)&&!trop(tx)){n=0;while(f<1.7&&n<14){const g=Math.round((f+.05)*100)/100;cd.style.setProperty("--f",g);if(trop(inn)||trop(tx)||!enTexte(tx)){cd.style.setProperty("--f",f);break}f=g;n++}}})}
 function enTexte(tx){if(!tx.clientHeight)return false;const k=[...tx.children];if(!k.length)return false;const h=k.reduce((s,e)=>s+e.offsetHeight,0);return h<=tx.clientHeight*.62}
