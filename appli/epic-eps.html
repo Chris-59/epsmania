@@ -325,6 +325,23 @@ table{border-collapse:collapse;width:100%}
 </style>
 
 <div id="affv" aria-live="polite"></div>
+<style id="stn-css">
+.stn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.stn button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid LI6E;border-radius:14px;padding:10px 12px;min-height:58px;cursor:pointer;color:var(--ink);font:inherit}
+.stn button:hover{border-color:var(--rouille2)}
+.stn button[aria-current=step]{border:2px solid var(--rouille2);padding:9px 11px;background:color-mix(in srgb,var(--rouille2) 8%,var(--card))}
+.stn .sn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--display);background:var(--gris);color:var(--ink)}
+.stn [aria-current=step] .sn{background:var(--rouille2);color:#fff}
+.stn .done .sn{background:var(--or);color:#2b1f00}
+.stt{min-width:0}.stt b{display:block;font:700 19px/1.1 var(--display)}
+.stt small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stf{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);border-top:1px solid LI6E;padding:12px 0;margin-top:16px}
+.stsum{flex:1 1 220px;font-size:14px;color:var(--mute)}
+.stf .btn.stp{background:var(--card);border:2px solid LI6E}
+.stf .btn.nxt{background:var(--ink);color:var(--bg);min-height:52px;padding:0 22px;font-size:18px}
+@media(max-width:900px){.stn{gap:4px}.stn button{flex-direction:column;justify-content:center;text-align:center;padding:7px 2px;gap:4px;min-height:0}.stn button[aria-current=step]{padding:6px 1px}.stt small{display:none}.stt b{font-size:15px}}
+@media(max-width:520px){.stn{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 <style id="aff-css">
 #affv{display:none}
 body.aff>*:not(#affv):not(#md):not(#toast){display:none!important}
@@ -609,12 +626,17 @@ function vClass(){const k=cls(S.ui.id);if(!k){S.ui.view='classes';return vClasse
 
 /* ---------- combo ---------- */
 const TABS=[['concevoir','Concevoir'],['sequence','Séquence'],['observer','Observer'],['aiguiller','Aiguiller'],['synthese','Synthèse'],['bilan','Bilan']];
+const TABD={concevoir:'contexte, vecteurs, indicateur',sequence:'passages et calendrier',observer:'au bord du terrain',aiguiller:'groupes et situations',synthese:'scores de la classe',bilan:'bilan du combo'};
 function vCombo(){const c=cur();if(!c){S.ui.view='home';return vHome()}const k=cls(c.classeId),t=S.ui.tab||'concevoir';
  return `<section class="band" style="padding-bottom:0"><div class="wrapmax"><p class="crumb"><button class="link" data-a="home">Mes combos</button> › ${esc(c.nom||'Combo sans nom')}</p>
  <div class="head"><div><h1>${esc(c.nom||'Combo sans nom')}</h1><p class="lead">${FORMATS[c.format].ico} ${esc(FORMATS[c.format].l)}${chif(c)?' (lecture par chiffres)':''}${generation(c)?' · indicateur '+generation(c):''} · ${c.echelle==='collectif'?'indicateur collectif':'indicateur individuel'}${c.apsa?' · '+esc(c.apsa):''} · ${k?esc(k.nom):'<b>aucune classe choisie</b>'}${c.version>1?' · version '+c.version:''}</p></div>
  <div class="acts noprint"><button class="btn" data-a="proj">Projeter l’indicateur</button><button class="btn" data-a="dupCombo">Dupliquer</button><button class="btn dgr" data-a="delCombo">Supprimer</button></div></div>
- <div class="tabs noprint" role="tablist">${TABS.map(([v,l])=>`<button class="tab ${v===t?'on':''}" role="tab" aria-selected="${v===t}" data-a="tab" data-x="${v}">${l}</button>`).join('')}</div></div></section>
- <section class="band"><div class="wrapmax"><h2 class="ptitle">${esc(c.nom)} · ${esc((TABS.find(x=>x[0]===t)||[])[1]||'')}</h2>${({concevoir:tConcevoir,sequence:tSequence,observer:tObserver,aiguiller:tAiguiller,synthese:tSynthese,bilan:tBilan}[t]||tConcevoir)(c)}</div></section>`}
+ </div></section>
+ <section class="band" style="padding-top:0;padding-bottom:0"><div class="wrapmax"><nav class="stn noprint" aria-label="Étapes">${TABS.map(([v,l],i)=>{const si=TABS.findIndex(x=>x[0]===t);return `<button data-a="tab" data-x="${v}"${v===t?' aria-current="step"':''} class="${i<si?'done':''}"><span class="sn">${i+1}</span><span class="stt"><b>${l}</b><small>${TABD[v]}</small></span></button>`}).join('')}</nav></div></section>
+ <section class="band"><div class="wrapmax"><h2 class="ptitle">${esc(c.nom)} · ${esc((TABS.find(x=>x[0]===t)||[])[1]||'')}</h2>${({concevoir:tConcevoir,sequence:tSequence,observer:tObserver,aiguiller:tAiguiller,synthese:tSynthese,bilan:tBilan}[t]||tConcevoir)(c)}${stFoot(c,t)}</div></section>`}
+/* pied des étapes : résumé, Précédent, Suivant (comme Tournois et défis) */
+function stFoot(c,t){const i=Math.max(0,TABS.findIndex(x=>x[0]===t)),k=cls(c.classeId),np=c.passages.length;
+ return `<div class="stf noprint"><span class="stsum">${esc(c.nom||'Combo sans nom')}${c.apsa?' · '+esc(c.apsa):''}${k?' · '+esc(k.nom):''} · ${np} passage${np>1?'s':''}</span>${i>0?`<button class="btn stp" data-a="tab" data-x="${TABS[i-1][0]}">← Précédent</button>`:''}${i<TABS.length-1?`<button class="btn nxt" data-a="tab" data-x="${TABS[i+1][0]}">Suivant : ${TABS[i+1][1]} →</button>`:`<button class="btn nxt" data-a="home">Terminer →</button>`}</div>`}
 
 /* ----- Concevoir ----- */
 function tConcevoir(c){const locked=c.passages.some(p=>Object.values(p.obs).some(hasObs));
