@@ -80,7 +80,7 @@ textarea{min-height:120px;resize:vertical}
 .tool[aria-pressed=true]{background:var(--or);color:var(--orink);border-color:var(--or)}
 @media(max-width:1260px) and (min-width:1021px){.navt button{padding:0 8px;font-size:15px}.hsel label{display:none}.hsel select{max-width:190px}.tools{gap:6px}.tool{min-width:40px}.brand .auth{font-size:13px}}
 @media(max-width:1020px){.navt{order:4;flex:1 0 100%;margin:0}.brand{margin-right:auto}}
-@media(max-width:700px){.brand{flex:1 0 100%}.brand b{font-size:24px}.brand svg{width:36px;height:36px}.hsel{flex:1 1 0}.hsel label{display:none}.hsel select{flex:1;max-width:none;width:100%}.tool.fsb{display:none}}
+@media(max-width:700px){.brand{flex:1 0 100%}.brand b{font-size:24px}.brand svg{width:36px;height:36px}.hsel{flex:1 1 0}.hsel label{display:none}.hsel select{flex:1;max-width:none;width:100%}.tool.fsb,.tool.ecb{display:none}}
 .majtop{max-width:1280px;margin:0 auto;padding:8px max(3.5vw,14px) 0;font-size:13px;color:var(--mute)}
 .majtop a{color:inherit}
 .immersif .majtop{display:none}
@@ -91,10 +91,10 @@ textarea{min-height:120px;resize:vertical}
     <span><b>Étoiles <span>EPS</span></b><span class="auth">Une proposition de Christophe Honthaas</span><small>Points manière et bonus · outil enseignant</small></span>
   </button>
   <div class="hsel"><label for="clsSel">Classe</label><select id="clsSel" aria-label="Classe"></select></div>
-  <div class="tools"><button class="tool" data-a="tabenter" type="button" aria-label="Mode tablette : cet appareil devient la tablette d’un observateur" title="Mode tablette (observateur)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
+  <div class="tools"><button class="tool ecb" data-a="hecran" type="button" aria-label="Projeter sur un 2e écran" title="Projeter sur un 2e écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18h5M8.5 14v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 8h5M19.5 5.5 22 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tool ecb" data-a="haff" type="button" aria-label="Écran d’affichage" title="Écran d’affichage"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15v3M8 21l4-3 4 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V9M10.5 11V7M14 11V8.5M17.5 11V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="tool" data-a="tabenter" type="button" aria-label="Mode tablette : cet appareil devient la tablette d’un observateur" title="Mode tablette (observateur)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
 </div></header>
-<p class="majtop">Mise à jour : 9 décembre 2026, 22 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 21 h 00 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between}
@@ -119,11 +119,36 @@ textarea{min-height:120px;resize:vertical}
 .row-btn:hover{border-color:var(--rouille)}
 .row-btn span{color:var(--mute);font-size:14px}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--mute)}
-.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.howto{display:grid;grid-template-columns:1fr;gap:10px}
 .howto div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .howto b{font:700 21px var(--display);color:var(--rouille2);display:block}
 </style>
 <main id="app"></main>
+<div id="affv" aria-live="polite"></div>
+<style id="aff-css">
+#affv{display:none}
+body.aff>*:not(#affv):not(#md):not(#toast){display:none!important}
+body.aff #affv{display:block;box-sizing:border-box;min-height:100vh;padding:14px 2.5vw 18px;background:var(--bg)}
+.affbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.affbar h2{margin:0;font:800 34px/1.05 var(--display)}
+.affbar .row{display:flex;gap:10px;align-items:center;flex:none}
+.affmaj{color:var(--mute);font-size:15px;margin-top:3px}
+.affz{zoom:1}
+.affg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.affg.one{grid-template-columns:minmax(0,1fr)}
+.affg .gt{width:100%;min-width:0}.affg .gt td{cursor:default}
+.affg .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.affg .card+.card{margin-top:16px}
+.affg .card h3{margin:0 0 8px;font:700 22px var(--display)}
+.affe{text-align:center;padding:3em 1em;color:var(--mute);font-size:20px}
+.qrg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.qrc{background:#fff;color:#1c1e21;border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px;text-align:center}
+.qrc b{display:block;font:800 24px/1.1 var(--display);margin-bottom:4px}
+.qrc .qr{width:100%;max-width:320px;height:auto}
+.qrc small{display:block;color:#5b6067;font-size:13px;line-height:1.3}
+#md .box.wide{max-width:1100px}
+</style>
+
 
 <style>
 .tabs{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding-top:0;padding-bottom:0;box-shadow:inset 0 -2px 0 var(--line)}.tabs::-webkit-scrollbar{display:none}
@@ -882,7 +907,8 @@ const COT=['3A','3B','3C','4A','4B','4C','5A','5B','5C','6A','6B','6C','7A'];
 let S={classes:[],evals:[],perso:[],ui:{view:'home'}};
 try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.classes)S=x}catch(e){}
 S.ui=S.ui||{view:'home'};S.perso=S.perso||[];S.ui.sid=null;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let EC=false; /* vrai dans la fenêtre projetée (2e écran) */
+const save=()=>{if(EC)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const cls=id=>S.classes.find(c=>c.id===id);
 const ev=id=>S.evals.find(e=>e.id===id);
@@ -1013,17 +1039,19 @@ function tGrille(e,st){
   <div class="cards">
   ${afcCard(e)}
   ${placeCard(t)}
-  <div class="card"><h3>${h.gt?esc(h.gt):'Gagner des '+esc(h.nom.toLowerCase())}</h3>
+  ${gainCard(t)}
+  ${pmCard(t)}
+  <div class="card wide"><h3>Rôles sociaux : ${fmt(rolesMax(t))} points</h3><div class="scroll"><table class="rt"><thead><tr><th>Rôle</th>${LV.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${t.roles.map(ro=>`<tr><th>${esc(ro.nom)}</th>${ro.niv.map((n,j)=>`<td><b>${n.a===n.b?fmt(n.a):fmt(n.a)+' à '+fmt(n.b)} pt</b>${n.l!==LV[j]?esc(n.l):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+  </div>`;
+}
+function gainCard(t){const h=t.h;return `<div class="card"><h3>${h.gt?esc(h.gt):'Gagner des '+esc(h.nom.toLowerCase())}</h3>
   ${h.mode==='matchs'?`<table class="rt"><thead><tr><th>Résultat</th><th>Condition</th><th>${esc(h.nom)}</th></tr></thead><tbody>${['V','D'].map(k=>h.tiers[k].map((x,i)=>`<tr>${i===0?`<th rowspan="${h.tiers[k].length}">${k==='V'?'Victoire':'Défaite'}</th>`:''}<td>${tierTxt(x)}</td><td><b>${fmt(x.v)}</b></td></tr>`).join('')).join('')}</tbody></table><p class="hint">${h.nb} matchs · ${esc(h.nom.toLowerCase())} additionnés</p>`
   :h.mode==='essais'?`<table class="rt"><tbody>${h.opts.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.v)}</b></td></tr>`).join('')}</tbody></table><p class="hint">${h.nb} essais · total additionné</p>`
   :h.mode==='items'?`<table class="rt"><tbody>${h.items.map(o=>`<tr><td>${esc(o.l)}</td><td><b>${fmt(o.min)} à ${fmt(o.max)}</b></td></tr>`).join('')}</tbody></table>`
   :`<p>${h.mode==='choix'?'Le niveau de parcours choisi et réussi donne la colonne.':'Total relevé par l’enseignant ou par les observateurs.'}</p>`}
-  ${t.aide.length&&h.mode!=='matchs'?`<ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>
-  ${h.mode==='matchs'?`<div class="card"><h3>Points manière et bonus</h3>${t.pm.length?`<ul>${t.pm.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<p>Points manière définis par l’enseignant ou les élèves.</p>'}
+  ${t.aide.length&&h.mode!=='matchs'?`<ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>`}
+function pmCard(t){const h=t.h,bon=h.mode==='matchs'?h.bonus:null,same=bon&&bon.every(x=>x===bon[0]);return h.mode==='matchs'?`<div class="card"><h3>Points manière et bonus</h3>${t.pm.length?`<ul>${t.pm.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:'<p>Points manière définis par l’enseignant ou les élèves.</p>'}
   <p class="tot">${same?`Bonus dès ${fmt(bon[0])} points manière dans le match, pour tous les niveaux.`:'Bonus selon le niveau :'}</p>${same?'':`<table class="rt"><tbody>${t.v.niv.map((n,i)=>`<tr><td>${esc(n.l)}</td><td><b>${fmt(bon[i])} points manière</b></td></tr>`).join('')}</tbody></table>`}${t.aide.length?`<h3 style="margin-top:14px">Organisation</h3><ul>${t.aide.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>`:''}
-  <div class="card wide"><h3>Rôles sociaux : ${fmt(rolesMax(t))} points</h3><div class="scroll"><table class="rt"><thead><tr><th>Rôle</th>${LV.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${t.roles.map(ro=>`<tr><th>${esc(ro.nom)}</th>${ro.niv.map((n,j)=>`<td><b>${n.a===n.b?fmt(n.a):fmt(n.a)+' à '+fmt(n.b)} pt</b>${n.l!==LV[j]?esc(n.l):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
-  </div>`;
-}
 function placeCard(t){const N=t.v.niv,G=[];N.forEach(n=>{const g=G[G.length-1];if(n.d&&g&&g.d===n.d)g.l.push(n.l);else G.push({d:n.d,l:[n.l]})});const hasD=N.some(n=>n.d);if(!t.place&&!hasD)return '';
   return `<div class="card ${hasD?'wide':''}"><h3>Se situer : ${esc(t.v.nom.toLowerCase())}</h3>${t.place?`<p>${esc(t.place)}</p>`:''}${hasD?`<table class="rt"><tbody>${G.filter(g=>g.d).map(g=>`<tr><th>${g.l.map(esc).join(' et ')}</th><td>${esc(g.d)}</td></tr>`).join('')}</tbody></table>`:''}</div>`}
 function tSynth(e,st){
@@ -1131,7 +1159,7 @@ function drawer(){
 }
 
 /* ---------- rendu ---------- */
-function render(){
+function render(){if(EC){affDraw();return}
   S.evals.forEach(syncPP);nav();const v=S.ui.view;let html;
   if(v==='class'&&cls(S.ui.id))html=vClass(cls(S.ui.id));
   else if(v==='eval'&&ev(S.ui.id))html=vEval(ev(S.ui.id));
@@ -1140,11 +1168,11 @@ function render(){
   else{S.ui.view='home';html=vHome()}
   $('#app').innerHTML=html;drawer();
 }
-const refresh=()=>{save();render()};
+const refresh=()=>{save();render();if(document.body.classList.contains('aff'))affDraw()};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2800)}
 let resolver=null;
-function modal(html,nf){$('#mdb').innerHTML=html;$('#md').classList.add('on');const f=$('#mdb input,#mdb select,#mdb textarea');if(f&&!nf)f.focus()}
-function closeModal(){$('#md').classList.remove('on');imp=null;stopCam()}
+function modal(html,nf){$('#mdb').classList.remove('wide');$('#mdb').innerHTML=html;$('#md').classList.add('on');const f=$('#mdb input,#mdb select,#mdb textarea');if(f&&!nf)f.focus()}
+function closeModal(){$('#md').classList.remove('on');$('#mdb').classList.remove('wide');imp=null;stopCam()}
 function ask(msg,ok){return new Promise(r=>{resolver=r;modal(`<h2>Confirmer</h2><p>${esc(msg)}</p><div class="acts"><button class="btn" data-a="mNo">Annuler</button><button class="btn dgr" data-a="mOk">${esc(ok||'Confirmer')}</button></div>`)})}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié dans le presse-papiers.')}catch(e){toast('Copie refusée par le navigateur.')}}
 function dl(name,txt,type,bom){try{const b=new Blob([(bom?'﻿':'')+txt],{type});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('Fichier téléchargé : '+name)}catch(e){toast('Téléchargement impossible ici : utilisez Copier.')}}
@@ -1409,13 +1437,18 @@ Object.assign(A,{
 });
 
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+/* base64 pour adresse : les QR se lisent avec l’appareil photo de la tablette */
+const b64u=s=>b64e(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),b64ud=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)};
+const appURL=()=>location.origin+location.pathname;
 function qrSVG(text){try{const q=qrcode(0,'L');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true}).replace('<svg ','<svg class="qr" ')}catch(x){return ''}}
 const TEAMT=t=>t.id==='basket'||t.id==='volley';
 function groupsOf(e){const c=cls(e.classeId),L=c?c.eleves.slice().sort(cmpName):[],M={};
   L.forEach(s=>{const r=e.res&&e.res[s.id]||{},k=(r.eq||'').trim();if(!k)return;(M[k]=M[k]||[]).push({id:s.id,n:s.prenom+' '+s.nom,p:s.prenom,v:r.v!=null&&r.v!==''?+r.v:null})});return M}
-function cfgCode(e,g){const t=e.t,h=t.h,M=groupsOf(e)[g]||[],c=cls(e.classeId);
+function cfgCode(e,g){return 'EE1T'+b64e(JSON.stringify(cfgObj(e,g)))}
+function tabURL(e,g){return appURL()+'#tab='+b64u(JSON.stringify(cfgObj(e,g)))}
+function cfgObj(e,g){const t=e.t,h=t.h,M=groupsOf(e)[g]||[],c=cls(e.classeId);
   const E=TEAMT(t)?[{n:g,ids:M.map(x=>x.id),v:M.map(x=>x.v),m:M.map(x=>x.p)}]:M.map(x=>({n:x.n,ids:[x.id],v:[x.v]}));const nb=POULE(t)&&M.length>=2?M.length-1:h.nb;
-  return 'EE1T'+b64e(JSON.stringify({e:e.id,c:c?c.nom:'',a:t.nom,g,u:h.nom,nb,mx:t.id==='bad'?11:0,sp:(t.id==='bad'||t.id==='volley'||t.id==='savate')?1:0,nl:t.id==='savate'?'Touche normale':'Point normal',b:h.bonus,ti:h.tiers,pm:t.pm,tm:TEAMT(t)?1:0,E}))}
+  return ({e:e.id,c:c?c.nom:'',a:t.nom,g,u:h.nom,nb,mx:t.id==='bad'?11:0,sp:(t.id==='bad'||t.id==='volley'||t.id==='savate')?1:0,nl:t.id==='savate'?'Touche normale':'Point normal',b:h.bonus,ti:h.tiers,pm:t.pm,tm:TEAMT(t)?1:0,E})}
 const TKEY='etoilesEPS.tablette';let TB=null,tabArm=false;try{TB=JSON.parse(localStorage.getItem(TKEY))}catch(x){}
 const saveTB=()=>{try{localStorage.setItem(TKEY,JSON.stringify(TB))}catch(x){}};
 function tabStart(cfg){if(!cfg||!cfg.E||!cfg.E.length)throw 0;if(!cfg.tm){if(cfg.E.length<2){toast('Il faut au moins 2 joueurs dans le groupe.');throw 0}return duelStart(cfg)}TB={cfg,ent:0,m:0,d:cfg.E.map(()=>Array.from({length:cfg.nb},()=>({res:'',p:[]})))};saveTB();enterTab();toast('Tablette prête : '+cfg.g+'.')}
@@ -1444,6 +1477,7 @@ function tRender(){const v=$('#tabv');if(!v||!TB)return;if(TB.duel)return tRende
    ${allDone?'<p class="ban">Tous les matchs sont saisis : touchez « Résultats » et montrez le QR à l’enseignant.</p>':TB.m<c.nb-1?`<button class="btn pri" data-a="tabm" data-x="${TB.m+1}">Match suivant ›</button>`:TB.ent<c.E.length-1?`<button class="btn pri" data-a="tabent" data-x="${TB.ent+1}">Joueur suivant ›</button>`:''}
    <p class="hint">Les saisies restent sur cet appareil, même s’il se met en veille. « Quitter » les efface : montrez d’abord le QR des résultats.</p>
   </div>`}
+function resURL(code){return appURL()+'#res='+b64u(b64d(code.slice(4)))}
 function resCode(){if(TB.duel)return resCodeDuel();const c=TB.cfg,k=c.pm&&c.pm.length?c.pm.length:1;return 'EE1R'+b64e(JSON.stringify({e:c.e,g:c.g,r:c.E.map((en,i)=>[en.ids,TB.d[i].map(m=>[m.res,m.p.length,m.s||[0,0],Array.from({length:k},(_,j)=>m.p.filter(x=>x===j).length)])])}))}
 function importRes(d){const e=S.evals.find(x=>x.id===d.e);if(!e)return 'Évaluation introuvable sur cet appareil : scannez depuis l’appareil qui a créé le QR du terrain.';
   let nm=0;const st=new Set();
@@ -1459,33 +1493,35 @@ let CAM=null,lastCode='';
 function stopCam(){if(CAM){try{CAM.stream.getTracks().forEach(x=>x.stop())}catch(x){}cancelAnimationFrame(CAM.raf);CAM=null}}
 function openScan(p){
   modal(`<h2>${p==='cfg'?'Mode tablette : scanner le QR du terrain':'Récupérer les résultats d’une tablette'}</h2>
-  <p class="mute">${p==='cfg'?'Sur l’appareil de l’enseignant : évaluation, onglet « Tablettes », bouton « QR du terrain ». Visez ce QR avec la caméra de cette tablette.':'Sur la tablette : « Résultats » affiche un QR. Visez-le avec la caméra. Vous pouvez scanner les tablettes les unes après les autres.'}</p>
+  <p class="mute">${p==='cfg'?'Le plus simple : ouvrez l’appareil photo de la tablette et visez le QR du terrain, sans passer par ce bouton. Sinon, visez-le ici avec la caméra.':'Sur la tablette : « Résultats » affiche un QR. Visez-le avec la caméra. Vous pouvez scanner les tablettes les unes après les autres.'}</p>
   <div class="camw"><video id="camv" playsinline muted></video><p id="camm">Ouverture de la caméra…</p></div>
-  <label>Ou collez le code texte<textarea id="codein" placeholder="EE1…" style="min-height:70px"></textarea></label>
+  <label>Ou collez le code texte<textarea id="codein" placeholder="Adresse ou code EE1…" style="min-height:70px"></textarea></label>
   <div class="acts"><button class="btn" data-a="mNo">Fermer</button><button class="btn pri" data-a="codeok" data-x="${p}">Valider le code</button></div>`,true);startCam(p)}
 function startCam(p){const msg=x=>{const m=$('#camm');if(m)m.textContent=x};
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof jsQR!=='function'){msg('Caméra indisponible ici : collez le code texte.');return}
   navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(stream=>{const v=$('#camv');if(!v||!$('#md').classList.contains('on')){stream.getTracks().forEach(x=>x.stop());return}
     CAM={stream,raf:0};v.srcObject=stream;v.play().catch(()=>{});msg('Visez le QR code.');const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
     const loop=()=>{if(!CAM)return;if(v.readyState>=2&&!(CAM.pause&&Date.now()-CAM.pause<1500)){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);const d=cx.getImageData(0,0,cv.width,cv.height),q=jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'});
-      if(q&&q.data&&q.data.startsWith('EE1')){const ok=handleCode(q.data,p);if(ok){if(p==='cfg'){closeModal();return}msg(ok+' Scannez la tablette suivante.');CAM.pause=Date.now()}}}
+      if(q&&q.data&&(q.data.startsWith('EE1')||/#(tab|res)=/.test(q.data))){const ok=handleCode(q.data,p);if(ok){if(p==='cfg'){closeModal();return}msg(ok+' Scannez la tablette suivante.');CAM.pause=Date.now()}}}
       CAM.raf=requestAnimationFrame(loop)};loop()}).catch(()=>msg('Caméra refusée ou indisponible ici : collez le code texte.'))}
-function handleCode(code,p){code=(code||'').trim().replace(/\s+/g,'');if(p==='res'&&code===lastCode)return null;
+function handleCode(code,p){code=(code||'').trim().replace(/\s+/g,'');const mu=code.match(/#(tab|res)=([A-Za-z0-9_-]+)/);if(mu){try{code=(mu[1]==='tab'?'EE1T':'EE1R')+b64e(b64ud(mu[2]))}catch(x){toast('Code illisible.');return null}}if(p==='res'&&code===lastCode)return null;
   try{if(code.startsWith('EE1T')){if(p!=='cfg'){toast('C’est un QR de terrain : à scanner depuis la tablette (bouton Mode tablette).');return null}tabStart(JSON.parse(b64d(code.slice(4))));return 'ok'}
     if(code.startsWith('EE1R')){if(p!=='res'){toast('C’est un QR de résultats : à scanner depuis l’appareil de l’enseignant (onglet Tablettes).');return null}const r=importRes(JSON.parse(b64d(code.slice(4))));lastCode=code;toast(r);return r}}catch(x){}
   toast('Code illisible.');return null}
 function tTablettes(e){const t=e.t,h=t.h,G=groupsOf(e),gn=Object.keys(G);
   return `<p class="lead">Une tablette ou un téléphone par terrain : l’observateur tient le score du match et touche le type de chaque point manière au moment où il est marqué. Le total et la zone de bonus s’affichent seuls, puis il indique victoire ou défaite. En fin de séance, la tablette affiche un QR des résultats que vous scannez ici : les matchs sont reportés dans l’onglet Élèves.</p>
   <div class="tgrid">
-  <div class="card"><h3>1. Donner son terrain à chaque tablette</h3>${gn.length?`<p class="hint">Sur la tablette : ouvrez Étoiles EPS, bouton <b>Mode tablette</b> en haut (icône tablette), puis visez le QR. ${TEAMT(t)?'Une tablette observe une équipe.':'Une tablette par poule : elle enchaîne les matchs de la poule (chacun contre chacun'+(POULE(t)?'':', '+h.nb+' '+esc(h.nom==='Gants'?'assauts':'matchs')+' par élève')+') et observe à chaque fois les deux joueurs en même temps.'}</p>
-   <div class="tlist">${gn.map(g=>`<div class="tli"><div><b>${esc(g)}</b><span class="mute">${G[g].map(x=>esc(x.n)).join(', ')}</span></div><button class="btn pri" data-a="qrcfg" data-x="${esc(g)}">QR du terrain</button></div>`).join('')}</div>`
+  <div class="card"><h3>1. Donner son terrain à chaque tablette</h3>${gn.length?`<p class="hint">Sur la tablette, ouvrez l’appareil photo et visez le QR du terrain : la page s’ouvre directement en mode tablette, rien à installer. ${TEAMT(t)?'Une tablette observe une équipe.':'Une tablette par poule : elle enchaîne les matchs de la poule (chacun contre chacun'+(POULE(t)?'':', '+h.nb+' '+esc(h.nom==='Gants'?'assauts':'matchs')+' par élève')+') et observe à chaque fois les deux joueurs en même temps.'}</p>
+   <div class="acts" style="justify-content:flex-start;margin:0 0 10px"><button class="btn pri" data-a="qrall">QR de tous les terrains</button></div><div class="tlist">${gn.map(g=>`<div class="tli"><div><b>${esc(g)}</b><span class="mute">${G[g].map(x=>esc(x.n)).join(', ')}</span></div><button class="btn" data-a="qrcfg" data-x="${esc(g)}">QR du terrain</button></div>`).join('')}</div>`
    :`<p>Aucune équipe ni aucun groupe pour l’instant. Dans l’onglet Élèves, remplissez le champ « Équipe ou groupe » de chaque élève${TEAMT(t)?'':' (par exemple sa poule)'} : un QR sera proposé pour chacun.</p><button class="btn" data-a="tab" data-x="eleves">Aller à l’onglet Élèves</button>`}</div>
-  <div class="card"><h3>2. Récupérer les résultats</h3><p class="hint">Sur la tablette : « Résultats » affiche un QR. Scannez les tablettes les unes après les autres, depuis cet appareil. Un nouveau scan remplace les matchs déjà reportés pour ces élèves.</p><div class="acts" style="justify-content:flex-start"><button class="btn pri" data-a="scanres">Scanner les résultats</button></div>
+  <div class="card"><h3>2. Récupérer les résultats</h3><p class="hint">Sur la tablette : « Résultats » affiche un QR. Scannez les tablettes les unes après les autres avec « Scanner les résultats », ou visez le QR avec l’appareil photo de cet appareil. Un nouveau scan remplace les matchs déjà reportés pour ces élèves.</p><div class="acts" style="justify-content:flex-start"><button class="btn pri" data-a="scanres">Scanner les résultats</button></div>
    <p class="hint">Pas de caméra ? Chaque QR propose aussi un code texte à copier-coller. Le niveau de chaque élève (et donc son seuil de bonus) est pris dans l’onglet Élèves : saisissez-le avant de créer les QR.</p></div>
   <div class="card"><h3>Ce que voit l’observateur</h3><ul>${TEAMT(t)?'':'<li>Un match à la fois : les deux joueurs côte à côte, chacun avec son score et ses boutons de points manière.</li>'}<li>Un gros bouton par type de point manière : ${t.pm.length?t.pm.map(esc).join(' ; '):'point manière'}.</li><li>Le total, tous types confondus, avec la zone verte du bonus (${esc(seuilTxt(t))}).</li>${t.id==='basket'?'<li>Le score du match, avec des boutons +1, +2, +3 pour chaque camp : victoire ou défaite est proposée d’après le score et reste modifiable.</li>':'<li>Le score se compte avec les mêmes boutons : un point « normal » (cadre gris, faute adverse…) ou un point manière (cadre orangé). Chaque appui ajoute 1 au score ; victoire ou défaite est proposée d’après le score.</li>'}<li>Victoire ou défaite, et les ${esc(h.nom.toLowerCase())} gagnés.</li><li>Un bouton pour annuler le dernier point. Les saisies restent sur la tablette jusqu’à « Quitter ».</li></ul></div></div>`}
 Object.assign(A,{
  tabenter:()=>{if(TB){enterTab();return}openScan('cfg')},
- qrcfg:g=>{const e=cur();if(!e)return;showQR('QR du terrain · '+g,cfgCode(e,g),'Sur la tablette de ce terrain : bouton « Mode tablette » en haut d’Étoiles EPS, puis visez ce QR. La tablette reçoit les noms, les types de points manière, les seuils de bonus et le barème.')},
+ qrcfg:g=>{const e=cur();if(!e)return;showQR('QR du terrain · '+g,tabURL(e,g),'Sur la tablette de ce terrain, ouvrez l’appareil photo et visez ce QR : la page s’ouvre en mode tablette. La tablette reçoit les noms, les types de points manière, les seuils de bonus et le barème. Le même QR relu garde les points déjà saisis.')},
+ qrall:()=>{const e=cur();if(!e)return;const G=groupsOf(e),gn=Object.keys(G);if(!gn.length){toast('Aucune équipe ni aucun groupe : remplissez d’abord l’onglet Élèves.');return}
+  modal(`<h2>QR codes des terrains</h2><p class="mute">Chaque tablette lit le QR de son terrain avec l’appareil photo : la page s’ouvre en mode tablette, rien à installer. En fin de séance, la tablette affiche le QR des résultats.</p><div class="qrg">${gn.map(g=>`<div class="qrc"><b>${esc(g)}</b>${qrSVG(tabURL(e,g))}<small>${G[g].map(x=>esc(x.n)).join(', ')}</small></div>`).join('')}</div><div class="acts"><button class="btn pri" data-a="mNo">Fermer</button></div>`,true);$('#mdb').classList.add('wide')},
  scanres:()=>{lastCode='';openScan('res')},
  codeok:p=>{const v=$('#codein');if(!v)return;const ok=handleCode(v.value,p);if(ok&&p==='cfg')closeModal()},
  copycode:(x,b)=>{const c=b.dataset.c,fb=()=>{const ta=$('#mdb textarea');if(ta){ta.select();try{document.execCommand('copy');toast('Code copié.')}catch(y){}}};if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>toast('Code copié.'),fb);else fb()},
@@ -1496,7 +1532,7 @@ Object.assign(A,{
  tabundo:()=>{const m=TB.d[TB.ent][TB.m];if(TB.cfg.sp){const a=(m.st||[]).pop();if(!a)return;if(a==='n')m.n--;else if(a==='p')m.p.pop();else if(a==='o')m.s[1]=Math.max(0,m.s[1]-1);m.s[0]=(m.n||0)+m.p.length;if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':''}else m.p.pop();saveTB();tRender()},
  tabr:x=>{const m=TB.d[TB.ent][TB.m];m.res=m.res===x?'':x;m.rm=true;saveTB();tRender()},
  tabsc:x=>{const [k,d]=x.split('|').map(Number),m=TB.d[TB.ent][TB.m];if(!m.s)m.s=[0,0];if(TB.cfg.sp&&d>0)(m.st=m.st||[]).push('o');m.s[k]=Math.max(0,m.s[k]+d);if(!m.rm)m.res=m.s[0]>m.s[1]?'V':m.s[0]<m.s[1]?'D':'';saveTB();tRender();try{navigator.vibrate&&navigator.vibrate(10)}catch(y){}},
- tabres:()=>{const c=TB.cfg,n=TB.duel?TB.ms.filter(m=>m.w).length:TB.d.reduce((a,ms)=>a+ms.filter(m=>m.res).length,0);showQR('Résultats · '+c.g,resCode(),`${n} match${n>1?'s':''} terminé${n>1?'s':''}. Sur l’appareil de l’enseignant : onglet « Tablettes » de l’évaluation, « Scanner les résultats », puis visez ce QR. Vous pouvez le remontrer plus tard : il contient toujours tous les résultats.`)},
+ tabres:()=>{const c=TB.cfg,n=TB.duel?TB.ms.filter(m=>m.w).length:TB.d.reduce((a,ms)=>a+ms.filter(m=>m.res).length,0);showQR('Résultats · '+c.g,resURL(resCode()),`${n} match${n>1?'s':''} terminé${n>1?'s':''}. Sur l’appareil de l’enseignant : onglet « Tablettes » de l’évaluation, « Scanner les résultats », puis visez ce QR. Vous pouvez le remontrer plus tard : il contient toujours tous les résultats.`)},
  tabquit:(x,b)=>{if(!tabArm){tabArm=true;b.textContent='Confirmer : effacer et quitter';setTimeout(()=>{tabArm=false;if(b.isConnected)b.textContent='Quitter'},4000);return}tabArm=false;TB=null;try{localStorage.removeItem(TKEY)}catch(y){}document.body.classList.remove('tabmode');const v=$('#tabv');if(v)v.innerHTML='';render()}
 });
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.x,b,ev)});
@@ -1519,9 +1555,48 @@ function seed(){
   S.classes.push(c);S.evals.push(e);S.ui={view:'home'};
 }
 if(!S.classes.length&&!S.evals.length&&!S.seeded){S.seeded=true;seed();save()}
+
+/* ---------- écran d'affichage (plein écran) et fenêtre sur un 2e écran ---------- */
+let AFS=false;
+function affEval(){return EC?(S.ui&&S.ui.view==='eval'?ev(S.ui.id):null):cur()}
+function affDraw(){const el=$('#affv');if(!el||!document.body.classList.contains('aff'))return;const e=affEval(),d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ const btns=`<div class="row"><button class="btn" data-a="full">${fsOn()?'Quitter le plein écran':'Plein écran'}</button><button class="btn pri" data-a="affq">${EC?'Fermer':'Quitter l’affichage'}</button></div>`;
+ if(!e){el.innerHTML=`<div class="affbar"><div><h2>Étoiles EPS</h2></div>${btns}</div><p class="affe">Ouvrez une évaluation sur l’appareil de l’enseignant : sa grille s’affichera ici.</p>`;return}
+ const t=e.t,c=cls(e.classeId),st=stats(e),place=S.ui.place,pos={};
+ if(place)st.L.forEach((s,i)=>{const n=st.ns[i];if(n.ri!=null&&n.col!=null)(pos[n.ri+'|'+n.col]=pos[n.ri+'|'+n.col]||[]).push(s.prenom)});
+ const h=t.h,grid=`<table class="gt"><thead><tr><th class="corner">${esc(t.v.nom)} ↓<br>${esc(h.nom)} →</th>${h.cols.map(x=>`<th>${esc(x.l)}<small>${esc(x.d)}${x.d&&h.mode!=='choix'?' '+esc(h.nom.toLowerCase()):''}</small></th>`).join('')}</tr></thead><tbody>${t.v.niv.map((rw,r)=>`<tr><th class="rh">${esc(rw.l)}</th>${h.cols.map((_,k)=>{const v=t.g[r][k],key=r+'|'+k;return `<td class="${sc(v,t.gmax)}"><b>${fmt(v)}</b>${place&&pos[key]?`<span class="who">${pos[key].map(esc).join(', ')}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+ const side=pmCard(t);
+ el.innerHTML=`<div class="affbar"><div><h2>${esc(t.nom)} · note sur ${fmt(t.gmax)}</h2><div class="affmaj">${c?esc(c.nom)+' · ':''}${esc(e.titre||'')}${place?' · élèves placés sur la grille':''} · mis à jour à <b>${hm}</b></div></div>${btns}</div>
+ <div class="affz"><div class="affg">${grid}<div>${gainCard(t)}${side}</div></div></div>`;
+ affFit()}
+/* taille : la plus grande qui tient dans l'écran */
+function affFit(){const el=$('#affv'),z=el&&el.querySelector('.affz');if(!z)return;z.style.zoom=1;const bar=el.querySelector('.affbar'),H=innerHeight-(bar?bar.offsetHeight:0)-44,W=el.clientWidth-8;const h=z.scrollHeight,w=z.scrollWidth;let k=Math.min(1.7,H/h,W/w);if(!(k>0))k=1;z.style.zoom=Math.max(.45,k).toFixed(3)}
+function affOff(){document.body.classList.remove('aff');AFS=false;if(fsOn()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}render()}
+function enterEcran(){EC=true;document.body.classList.add('aff','ecran');document.title='Affichage · Étoiles EPS';affDraw();
+ addEventListener('storage',x=>{if(x.key!==K||!x.newValue)return;try{const n=JSON.parse(x.newValue);if(n&&Array.isArray(n.classes)&&Array.isArray(n.evals)){S=n;S.ui=S.ui||{view:'home'};affDraw()}}catch(y){}});
+ setInterval(affDraw,30000)}
+addEventListener('resize',()=>{clearTimeout(affFit.t);affFit.t=setTimeout(affFit,150)});
+document.addEventListener('fullscreenchange',()=>{if(!EC&&AFS&&!fsOn()&&document.body.classList.contains('aff'))affOff();else setTimeout(affDraw,120)});
+/* tablette ouverte par l'appareil photo (adresse …#tab=…) : même terrain et mêmes élèves = les points déjà saisis sont gardés */
+function hashTab(hs){const m=hs.match(/^#tab=([A-Za-z0-9_-]+)/);if(!m)return false;let cfg;try{cfg=JSON.parse(b64ud(m[1]))}catch(x){toast('QR code illisible : visez-le de nouveau.');return false}
+ try{history.replaceState(null,'',location.pathname)}catch(x){}
+ const same=TB&&TB.cfg&&TB.cfg.e===cfg.e&&TB.cfg.g===cfg.g&&JSON.stringify(TB.cfg.E)===JSON.stringify(cfg.E)&&TB.cfg.nb===cfg.nb;
+ try{if(same){TB.cfg=cfg;saveTB();enterTab()}else tabStart(cfg)}catch(x){toast('Ce QR ne correspond à aucun terrain utilisable.');return false}return true}
+Object.assign(A,{
+ hecran:()=>{let w=null;try{w=window.open(location.pathname+'#ecran','etoilesecran','popup=yes,width=1280,height=760')}catch(x){}
+  if(!w){toast('Le navigateur a bloqué la nouvelle fenêtre : autorisez les fenêtres pop-up pour ce site, puis recommencez.');return}try{w.focus()}catch(x){}toast(cur()?'Faites glisser la nouvelle fenêtre sur l’écran du vidéoprojecteur, puis touchez « Plein écran ».':'Fenêtre ouverte : elle affichera la grille de l’évaluation que vous ouvrez ici.')},
+ haff:()=>{if(!cur()){toast('Ouvrez d’abord une évaluation : sa grille s’affichera en grand.');return}closeModal();document.body.classList.add('aff');AFS=false;
+  try{const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;if(r&&!fsOn()){const q=r.call(d);AFS=true;if(q&&q.catch)q.catch(()=>{AFS=false})}}catch(x){AFS=false}
+  window.scrollTo(0,0);affDraw()},
+ affq:()=>{if(EC){try{window.close()}catch(x){}return}affOff()}
+});
+window.addEventListener('hashchange',()=>{if(EC)return;if(/^#tab=/.test(location.hash)){hashTab(location.hash);return}if(/^#res=/.test(location.hash)){const hs=location.hash;try{history.replaceState(null,'',location.pathname)}catch(x){}handleCode(hs,'res');return}});
 applyTheme(document.documentElement.getAttribute('data-theme')||'light',false);
-render();
-if(TB&&TB.cfg)enterTab();
+const H0=location.hash;
+if(H0==='#ecran')enterEcran();
+else{render();
+ if(/^#tab=/.test(H0)&&hashTab(H0)){}else if(TB&&TB.cfg)enterTab();
+ if(/^#res=/.test(H0)){try{history.replaceState(null,'',location.pathname)}catch(x){}setTimeout(()=>handleCode(H0,'res'),300)}}
 }
 </script>
 <script id="a2hs-js">

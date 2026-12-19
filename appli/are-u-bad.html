@@ -55,7 +55,9 @@ header{background:#1f2328;color:#f3f1ec;border-bottom:4px solid var(--ru);positi
 .logo small{display:block;font-size:13px;color:#c9c5bd}
 .hsel{display:flex;gap:8px;align-items:center}
 .hsel select{background:#2c3137;border:1px solid #4a5058;border-radius:10px;padding:9px 10px;min-height:44px;max-width:220px;color:#f3f1ec}
-.ib{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #4a5058;background:#2c3137;color:#f3f1ec;display:grid;place-items:center}
+.ib{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #4a5058;background:#2c3137;color:#f3f1ec;display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:#3a4047}
+@media(max-width:700px){.ib.ecb,.ib.fsb{display:none}}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav.tabs button{flex:none;background:none;border:0;color:#c9c5bd;padding:12px 14px;font-weight:600;border-bottom:4px solid transparent;margin-bottom:-4px;font-size:16px}
 nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
@@ -67,13 +69,13 @@ nav.tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--go)}
    <div><h1>Are U Bad</h1><small>Badminton · jeu de cartes · outil enseignant</small></div>
   </div>
   <div class="hsel"><label for="clsSel" class="sm" style="color:#c9c5bd">Classe</label><select id="clsSel"></select>
-   <button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button></div>
+   <button class="ib ecb" data-act="hecran" type="button" title="Projeter sur un 2e écran" aria-label="Projeter sur un 2e écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18h5M8.5 14v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 8h5M19.5 5.5 22 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib ecb" data-act="haff" type="button" title="Écran d’affichage" aria-label="Écran d’affichage"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15v3M8 21l4-3 4 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V9M10.5 11V7M14 11V8.5M17.5 11V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="ib" id="themeBtn" title="Mode clair ou sombre" aria-label="Mode clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button><button class="ib fsb" data-act="fs" type="button" title="Plein écran" aria-label="Plein écran"><svg class="fsi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  </div>
  <nav class="wrap tabs" id="tabs">
   <button data-v="seance">Séance</button><button data-v="terrains">Terrains</button><button data-v="suivi">Suivi et évolutions</button><button data-v="cartes">Cartes et situations</button><button data-v="eleves">Élèves</button>
  </nav>
 </header>
-<p class="wrap majtop">Mise à jour : 11 décembre 2026, 20 h 40 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
+<p class="wrap majtop">Mise à jour : 19 décembre 2026, 21 h 00 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/applications.html" target="_top">← Applications EPS Mania</a></p>
 
 <style>
 .majtop{font-size:13px;color:var(--mu);margin:8px auto 0}.majtop a{color:inherit}
@@ -148,9 +150,11 @@ details.how ol{margin:6px 0 0;padding-left:22px}
 /* terrains */
 .tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .tbar h2{font-size:30px}
-.courts{display:flex;flex-wrap:wrap;gap:14px}
-.courts.camp .court{flex-basis:460px}
-.court{flex:1 1 330px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.courts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.courts>.court{flex:0 0 calc((100% - (var(--c,3) - 1)*14px)/var(--c,3))}
+@media(max-width:1000px){.courts>.court{flex-basis:calc((100% - 14px)/2)}.courts.c1>.court{flex-basis:100%}}
+@media(max-width:700px){.courts>.court{flex-basis:100%}}
+.court{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ch h3{font-size:24px}
 .lv{display:inline-flex;gap:2px}
@@ -239,7 +243,9 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--l
 .sit h3{font-size:22px;margin:14px 0 6px}
 .sit table td:first-child{width:58%}
 .proj{background:#121416;color:#fff;max-width:none;min-height:94vh}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:50px}
+.pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:50px}
+.pgrid>.pc{flex:0 0 calc((100% - (var(--c,3) - 1)*14px)/var(--c,3));min-width:0}
+#affv .pgrid{margin-top:0}
 .pc h3{font-size:28px;margin-bottom:6px}
 .pc .nm{font-size:18px;margin-bottom:8px;color:#d8d5cf}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f2328;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none}
@@ -259,6 +265,18 @@ details.prev summary{cursor:pointer;min-height:40px;display:flex;align-items:cen
 .obs{border:2px solid var(--ln);border-radius:14px;padding:14px;margin:12px 0;background:var(--sf)}
 .obs h2{font-size:28px}.obs table{width:100%;border-collapse:collapse;margin:8px 0}.obs th,.obs td{border:1px solid var(--ln);padding:8px;text-align:left}.obs td.n,.obs th.n{text-align:center;width:22%}
 .obs .obc{background:var(--sf2);border-radius:10px;padding:8px 12px;margin:8px 0}
+</style>
+<div id="affv" aria-live="polite"></div>
+<style id="aff-css">
+#affv{display:none}
+body.aff>*:not(#affv):not(#ov):not(#toast){display:none!important}
+body.aff #affv{display:block;box-sizing:border-box;min-height:100vh;padding:14px 2.5vw 18px;background:#121416;color:#fff}
+.affbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.affbar h2{margin:0;font-size:36px;line-height:1.05}
+.affbar .row{display:flex;gap:10px;align-items:center;flex:none}
+.affbar .btn{background:#2c3137;color:#f3f1ec}.affbar .btn.pri{background:var(--ru);color:#fff}
+.affmaj{color:#c9c5bd;font-size:15px;margin-top:3px}
+.affe{text-align:center;padding:3em 1em;color:#c9c5bd;font-size:20px}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="ovb" id="ovb"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -323,7 +341,9 @@ function fresh(){const c={id:uid(),name:"Classe exemple",sample:true,students:SA
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.classes||!S.classes.length)S=fresh();
 S.set=Object.assign(fresh().set,S.set||{});S.custom=S.custom||[];syncCards();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let EC=false; /* vrai dans la fenêtre projetée (2e écran) : elle lit les données sans jamais les écrire */
+const save=()=>{if(EC)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function gCols(n){const mx=S.set.draw==="camp"?2:4;const c=n<=3?n:n===4?2:n<=6?3:n<=8?4:n===9?3:4;return Math.max(1,Math.min(mx,c))}
 const cls=()=>S.classes.find(c=>c.id===S.cls)||S.classes[0];
 const stu=id=>{for(const c of S.classes){const s=c.students.find(x=>x.id===id);if(s)return s}return {name:"?",lv:1,id}};
 let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)}
@@ -497,7 +517,7 @@ R.terrains=()=>{
  const thn=TK.every(k=>S.set.th.includes(k))?"Toutes les cartes":S.set.th.map(k=>TH[k].n).join(", ");
  el.innerHTML=`<div class="tbar"><div><h2>Tour ${ses.round}</h2><div class="mut sm">${esc(thn)} · ${ses.courts.length} terrain${ses.courts.length>1?"s":""} · match ${S.set.mt==="temps"?S.set.mv+" min":"en "+S.set.mv+" pts"}</div></div>
  <div class="row"><button class="btn gh" data-act="redrawAll">Retirer toutes les cartes</button><button class="btn gh" data-act="recompose">Recomposer</button><button class="btn" data-act="obs">Fiches d'observation</button><button class="btn" data-act="proj">Projeter pour la classe</button></div></div>
- ${prevBox}${allBox}<div class="courts ${S.set.draw==="camp"?"camp":""}">${ses.courts.map((c,i)=>courtHTML(c,i)).join("")}</div>
+ ${prevBox}${allBox}<div class="courts ${S.set.draw==="camp"?"camp":""} c${gCols(ses.courts.length)}" style="--c:${gCols(ses.courts.length)}">${ses.courts.map((c,i)=>courtHTML(c,i)).join("")}</div>
  <div class="endbar"><label for="rot" class="sm" style="font-weight:700">Après validation</label><select id="rot"><option value="new">Nouvelle composition (${esc(COMPO.find(o=>o.k===S.set.compo).n.toLowerCase())})</option><option value="same">Mêmes oppositions, nouvelles cartes</option><option value="stop">Terminer la séance</option></select><button class="btn pri" data-act="validate">Valider les résultats</button></div>`;
  ses.courts.forEach(c=>delete c.fl);
 };
@@ -617,7 +637,7 @@ function saveCardForm(){const g=id=>document.getElementById(id).value.trim(),L=i
  closeOv();ced=null;save();if(S.view==="cartes"){cf="all";R.cartes()}else if(S.view==="seance")R.seance();toast("Carte enregistrée."+add)}
 /* ---------- projection ---------- */
 function proj(){const ses=S.ses;if(!ses)return;const ovb=document.getElementById("ovb");ovb.className="ovb proj";
- ovb.innerHTML=`<button class="x" data-act="close" aria-label="Fermer">×</button><h2 style="font-size:36px">Are U Bad · tour ${ses.round}</h2>${S.set.draw==="all"&&ses.courts[0]?`<div class="pcard">${cardHTML(cardOf(ses.courts[0].ca),{})}</div>`:""}<div class="pgrid">${ses.courts.map((c,i)=>`<div class="pc"><h3>Terrain ${i+1}</h3><div class="nm">${c.a.map(id=>esc(stu(id).name)).join(" et ")} <span style="color:#8b9096">contre</span> ${c.b.map(id=>esc(stu(id).name)).join(" et ")}</div>${S.set.draw==="camp"?`<div class="cards2">${cardHTML(cardOf(c.ca),{lv:c.lvl})}${cardHTML(cardOf(c.cb),{lv:c.lvl})}</div>`:(S.set.draw==="all"?`<div class="sm" style="color:#c9c5bd">Niveau ${LV[c.lvl||0].s}</div>`:cardHTML(cardOf(c.ca),{lv:c.lvl}))}</div>`).join("")}</div>`;
+ ovb.innerHTML=`<button class="x" data-act="close" aria-label="Fermer">×</button><h2 style="font-size:36px">Are U Bad · tour ${ses.round}</h2>${S.set.draw==="all"&&ses.courts[0]?`<div class="pcard">${cardHTML(cardOf(ses.courts[0].ca),{})}</div>`:""}<div class="pgrid" style="--c:${gCols(ses.courts.length)}">${ses.courts.map((c,i)=>`<div class="pc"><h3>Terrain ${i+1}</h3><div class="nm">${c.a.map(id=>esc(stu(id).name)).join(" et ")} <span style="color:#8b9096">contre</span> ${c.b.map(id=>esc(stu(id).name)).join(" et ")}</div>${S.set.draw==="camp"?`<div class="cards2">${cardHTML(cardOf(c.ca),{lv:c.lvl})}${cardHTML(cardOf(c.cb),{lv:c.lvl})}</div>`:(S.set.draw==="all"?`<div class="sm" style="color:#c9c5bd">Niveau ${LV[c.lvl||0].s}</div>`:cardHTML(cardOf(c.ca),{lv:c.lvl}))}</div>`).join("")}</div>`;
  showOv();try{document.getElementById("ov").requestFullscreen?.().catch(()=>{})}catch(e){}}
 
 /* ---------- vue Suivi ---------- */
@@ -788,7 +808,7 @@ document.addEventListener("click",e=>{
  if(e.target.id==="ov"){A.close();return}
  if(!t)return;const f=A[t.dataset.act];if(!f)return;
  if(t.dataset.act!=="sdel"&&t.dataset.act!=="cdel"&&t.dataset.act!=="cdelc"&&t.dataset.act!=="wipe"&&armed){armed=null}
- f(t);save();
+ f(t);save();if(document.body.classList.contains("aff")&&t.dataset.act!=="affq")affDraw();
 });
 document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.f==="sa"||t.dataset.f==="sb"){const r=S.ses.courts[+t.dataset.i].res;r[t.dataset.f]=t.value===""?"":Math.max(0,+t.value);save()}
@@ -803,9 +823,40 @@ document.addEventListener("submit",e=>{if(e.target.id==="addf"){e.preventDefault
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("ov").classList.contains("on"))A.close()});
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b){e.stopPropagation();sel=null;go(b.dataset.v)}});
 document.getElementById("themeBtn").addEventListener("click",e=>{e.stopPropagation();const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");S.dark=cur!=="dark";save();document.documentElement.dataset.theme=S.dark?"dark":"light";try{localStorage.setItem("epsmania-theme",S.dark?"dark":"light")}catch(x){}});
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
-hdr();
-const h0=location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"seance"));
+
+/* ---------- écran d'affichage (plein écran) et fenêtre sur un 2e écran ---------- */
+let AFS=false;
+const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function fsSync(){const on=fsOn();document.querySelectorAll(".fsb").forEach(b=>{b.title=on?"Quitter le plein écran":"Plein écran";b.setAttribute("aria-label",b.title);const p=b.querySelector(".fsi path");if(p)p.setAttribute("d",on?"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5":"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5")})}
+document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
+function affDraw(){const el=document.getElementById("affv");if(!el||!document.body.classList.contains("aff"))return;const ses=S.ses,d=new Date(),hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+ const btns=`<div class="row"><button class="btn" data-act="fs">${fsOn()?"Quitter le plein écran":"Plein écran"}</button><button class="btn pri" data-act="affq">${EC?"Fermer":"Quitter l’affichage"}</button></div>`;
+ if(!ses||!ses.courts||!ses.courts.length){el.innerHTML=`<div class="affbar"><div><h2>Are U Bad</h2></div>${btns}</div><p class="affe">Aucun terrain pour l’instant. Composez les terrains et tirez les cartes sur l’appareil de l’enseignant : ils s’afficheront ici.</p>`;return}
+ const thn=TK.every(k=>S.set.th.includes(k))?"Toutes les cartes":S.set.th.map(k=>TH[k].n).join(", ");
+ el.innerHTML=`<div class="affbar"><div><h2>${esc(cls().name)} · tour ${ses.round}</h2><div class="affmaj">${esc(thn)} · match ${S.set.mt==="temps"?S.set.mv+" min":"en "+S.set.mv+" points"} · mis à jour à <b>${hm}</b></div></div>${btns}</div>
+ <div class="affz">${S.set.draw==="all"&&ses.courts[0]?`<div class="pcard">${cardHTML(cardOf(ses.courts[0].ca),{})}</div>`:""}<div class="pgrid" style="--c:${gCols(ses.courts.length)}">${ses.courts.map((c,i)=>`<div class="pc"><h3>Terrain ${i+1}</h3><div class="nm">${c.a.map(id=>esc(stu(id).name)).join(" et ")} <span style="color:#8b9096">contre</span> ${c.b.map(id=>esc(stu(id).name)).join(" et ")}</div>${S.set.draw==="camp"?`<div class="cards2">${cardHTML(cardOf(c.ca),{lv:c.lvl})}${cardHTML(cardOf(c.cb),{lv:c.lvl})}</div>`:(S.set.draw==="all"?`<div class="sm" style="color:#c9c5bd">Niveau ${LV[c.lvl||0].s}</div>`:cardHTML(cardOf(c.ca),{lv:c.lvl}))}</div>`).join("")}</div></div>`;
+ affFit()}
+function affFit(){const el=document.getElementById("affv"),z=el&&el.querySelector(".affz");if(!z)return;z.style.zoom=1;const bar=el.querySelector(".affbar"),H=innerHeight-(bar?bar.offsetHeight:0)-44,W=el.clientWidth-8;let k=Math.min(1.5,H/z.scrollHeight,W/z.scrollWidth);if(!(k>0))k=1;z.style.zoom=Math.max(.45,k).toFixed(3)}
+function affOff(){document.body.classList.remove("aff");AFS=false;if(fsOn()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}go(S.view)}
+function enterEcran(){EC=true;document.body.classList.add("aff","ecran");document.title="Affichage · Are U Bad";affDraw();
+ addEventListener("storage",x=>{if(x.key!==KEY||!x.newValue)return;try{const n=JSON.parse(x.newValue);if(n&&Array.isArray(n.classes)){S=n;S.set=Object.assign(fresh().set,S.set||{});S.custom=S.custom||[];syncCards();affDraw()}}catch(y){}});
+ setInterval(affDraw,30000)}
+addEventListener("resize",()=>{clearTimeout(affFit.t);affFit.t=setTimeout(affFit,150)});
+document.addEventListener("fullscreenchange",()=>{if(!EC&&AFS&&!fsOn()&&document.body.classList.contains("aff"))affOff();else setTimeout(affDraw,120)});
+Object.assign(A,{
+ fs(){const d=document.documentElement;if(fsOn()){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)x.call(document);return}const r=d.requestFullscreen||d.webkitRequestFullscreen;if(!r){toast("Ce navigateur ne permet pas le plein écran. Sur iPad ou iPhone : Partager, puis « Sur l’écran d’accueil ».");return}try{const q=r.call(d);if(q&&q.catch)q.catch(()=>toast("Plein écran refusé ici : ouvrez l’application dans son propre onglet (epsmania.com)."))}catch(x){toast("Plein écran refusé ici : ouvrez l’application dans son propre onglet (epsmania.com).")}},
+ hecran(){let w=null;try{w=window.open(location.pathname+"#ecran","aubecran","popup=yes,width=1280,height=760")}catch(x){}
+  if(!w){toast("Le navigateur a bloqué la nouvelle fenêtre : autorisez les fenêtres pop-up pour ce site, puis recommencez.");return}try{w.focus()}catch(x){}toast(S.ses?"Faites glisser la nouvelle fenêtre sur l’écran du vidéoprojecteur, puis touchez « Plein écran ».":"Fenêtre ouverte : elle affichera les terrains dès que vous les composez.")},
+ haff(){if(!S.ses||!S.ses.courts||!S.ses.courts.length){toast("Composez d’abord les terrains : ils s’afficheront en grand avec leurs cartes.");return}closeOv();document.body.classList.add("aff");AFS=false;
+  try{const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;if(r&&!fsOn()){const q=r.call(d);AFS=true;if(q&&q.catch)q.catch(()=>{AFS=false})}}catch(x){AFS=false}
+  window.scrollTo(0,0);affDraw()},
+ affq(){if(EC){try{window.close()}catch(x){}return}affOff()}
+});
+A.proj=A.haff;
+window.addEventListener("hashchange",()=>{if(EC)return;const h=location.hash.slice(1);if(V.includes(h)&&h!==S.view)go(h)});
+if(location.hash==="#ecran")enterEcran();
+else{hdr();
+const h0=location.hash.slice(1);go(V.includes(h0)?h0:(S.view||"seance"))}
 }
 </script>
 <script id="a2hs-js">

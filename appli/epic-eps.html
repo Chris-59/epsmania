@@ -27,6 +27,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0 0 
 h1{font-size:clamp(28px,3.6vw,40px)}h2{font-size:22px}h3{font-size:18px}
 .band{padding:clamp(16px,2.6vw,30px) max(3.5vw,14px)}
 .wrapmax{max-width:1280px;margin:0 auto}
+.band>.wrapmax{max-width:calc(1280px - 2*max(3.5vw,14px))}
 .scroll{overflow-x:auto}
 .mute{color:var(--mute)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -74,7 +75,7 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
 .top .tool[aria-pressed=true]{background:#D9A21B;color:#2B1F00;border-color:#D9A21B}
 @media(max-width:1260px) and (min-width:1021px){.top .navt button{padding:0 8px;font-size:15px}.top .hsel label{display:none}.top .hsel select{max-width:190px}.top .tools{gap:6px}.top .tool{min-width:40px}.top .brand .auth{font-size:13px}}
 @media(max-width:1020px){.top .navt{order:4;flex:1 0 100%;margin:0}.top .brand{margin-right:auto}}
-@media(max-width:700px){.top .brand{flex:1 0 100%}.top .brand b,.top .brand h1{font-size:24px}.top .brand>svg,.top .brand .emo{width:36px;height:36px}.top .hsel{flex:1 1 0}.top .hsel label{display:none}.top .hsel select{flex:1;max-width:none;width:100%}.top .tool.fsb{display:none}.top .hw:not(:has(.hsel)) .brand{flex:1 1 0}}
+@media(max-width:700px){.top .brand{flex:1 0 100%}.top .brand b,.top .brand h1{font-size:24px}.top .brand>svg,.top .brand .emo{width:36px;height:36px}.top .hsel{flex:1 1 0}.top .hsel label{display:none}.top .hsel select{flex:1;max-width:none;width:100%}.top .tool.fsb,.top .tool.ecb{display:none}.top .hw:not(:has(.hsel)) .brand{flex:1 1 0}}
 </style>
 <link rel="manifest" href="epic-eps.webmanifest">
 <meta name="theme-color" content="#1F2328">
@@ -119,9 +120,9 @@ input[type=checkbox]{width:20px;height:20px;padding:0}
     <span><b>EPIC</b><span class="auth">Une proposition de Christophe Honthaas</span><small>Évaluer par indicateurs de compétence · EPS Mania</small></span>
   </button>
   <nav class="navt" id="nav" aria-label="Rubriques"></nav>
-  <div class="tools"><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
+  <div class="tools"><button class="tool ecb" data-a="hecran" type="button" aria-label="Projeter sur un 2e écran" title="Projeter sur un 2e écran"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18h5M8.5 14v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 8h5M19.5 5.5 22 8l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="tool ecb" data-a="haff" type="button" aria-label="Écran d’affichage" title="Écran d’affichage"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15v3M8 21l4-3 4 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11V9M10.5 11V7M14 11V8.5M17.5 11V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="tool" id="btnTheme" data-a="theme" type="button" aria-label="Passer en mode sombre" title="Mode sombre">🌙</button><button class="tool fsb" id="btnFull" data-a="full" type="button" aria-pressed="false" aria-label="Plein écran" title="Plein écran">⛶</button></div>
 </div></header>
-<p class="majtop">Mise à jour : 9 décembre 2026, 22 h 30 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
+<p class="majtop">Mise à jour : 19 décembre 2026, 21 h 00 · Les données restent dans ce navigateur et sont enregistrées automatiquement. · <a href="/ressources.html#evaluation" target="_top">← Ressources EPS Mania</a></p>
 
 <style>
 .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
@@ -322,6 +323,29 @@ table{border-collapse:collapse;width:100%}
 .cbox{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:3px;margin:1px 2px;vertical-align:-2px}
 .dig{display:inline-block;min-width:5em;border-bottom:1px solid #333;padding:0 4px;font-size:10px;color:#555;text-align:right}.dig.wide{min-width:10em}
 </style>
+
+<div id="affv" aria-live="polite"></div>
+<style id="aff-css">
+#affv{display:none}
+body.aff>*:not(#affv):not(#md):not(#toast){display:none!important}
+body.aff #affv{display:block;box-sizing:border-box;min-height:100vh;padding:14px 2.5vw 18px;background:var(--bg)}
+.affbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.affbar h2{margin:0;font:800 34px/1.05 var(--display)}
+.affbar .row{display:flex;gap:10px;align-items:center;flex:none}
+.affmaj{color:var(--mute);font-size:15px;margin-top:3px}
+.affz h1{display:none}.affz .acts{display:none}
+.affe{text-align:center;padding:3em 1em;color:var(--mute);font-size:20px}
+.pbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.pbar-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;font:700 17px/1.2 var(--display)}
+.pbar-h small{font:600 13px/1.2 var(--body);color:var(--mute)}
+.pbar-l{display:flex;flex-wrap:wrap;gap:8px}
+.pb-it{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;text-align:center}
+.pb-it:hover{border-color:var(--bleu)}
+.pb-it b{font-size:16px}.pb-it span{font-size:13px;color:var(--mute);font-weight:600}
+.pb-it.on{background:color-mix(in srgb,var(--bleu2) 18%,var(--card));border-color:var(--bleu2);cursor:default}
+.pb-it.on b{color:var(--bleu2)}
+.pb-it.add{border-style:dashed;background:color-mix(in srgb,var(--or) 14%,var(--card))}
+</style>
 <div id="md" role="dialog" aria-modal="true"><div class="box" id="mdb"></div></div>
 <div id="toast" role="status"></div>
 <div id="sheets" aria-hidden="true"></div>
@@ -363,7 +387,8 @@ let S={classes:[],combos:[],reg:{fils:'logo'},ui:{view:'home'}};
 try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.combos&&x.classes)S=Object.assign(S,x)}catch(e){}
 S.reg=S.reg||{fils:'logo'};S.ui=S.ui||{view:'home'};
 S.combos.forEach(c=>{c.ordre=c.ordre||['moteur','methodo','social'];c.ind.mode=c.ind.mode||'cat';c.dispositif.roles=c.dispositif.roles||'';c.situations.forEach(s=>{s.aide=s.aide||'auto'});c.vecteurs.forEach(v=>{if(v.place==null)v.place=1})});
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let EC=false; /* vrai dans la fenêtre projetée (2e écran) */
+const save=()=>{if(EC)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const cls=id=>S.classes.find(c=>c.id===id);
 const cur=()=>S.combos.find(c=>c.id===S.ui.id);
 const vec=(c,id)=>c.vecteurs.find(v=>v.id===id);
@@ -699,11 +724,15 @@ function tSequence(c){const L=Math.max(+c.contexte.lecons||10,...c.passages.map(
 /* ----- Observer ----- */
 function curPass(c){const ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon);let p=ps.find(x=>x.id===S.ui.pid);if(!p){p=ps.filter(x=>Object.values(x.obs).some(hasObs)).pop()||ps[0];if(p)S.ui.pid=p.id}return p}
 function passSeg(c,p){const ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon);return seg(ps.map((x,i)=>[x.id,'P'+(i+1)+' · L'+x.lecon]),p&&p.id,'pickPass')}
+/* bandeau des passages : une case par passage, le passage ouvert en bleu pastel, « Nouveau passage » en jaune pâle */
+function passBar(c,p){const ps=c.passages.slice().sort((a,b)=>a.lecon-b.lecon),us=units(c);
+ return `<div class="pbar noprint"><div class="pbar-h"><span>Passages par la situation complexe</span><small>Touchez un passage pour l’ouvrir</small></div><div class="pbar-l">${ps.map((x,i)=>{const on=p&&x.id===p.id,n=us.filter(u=>hasObs(x.obs[u.id])).length,full=x.actifs.length>=c.vecteurs.length;
+  return `<button type="button" class="pb-it${on?' on':''}" data-a="pickPass" data-x="${x.id}"${on?' aria-current="true"':''}><b>Passage ${i+1}${on?' · ouvert':''}</b><span>Leçon ${esc(String(x.lecon))}${x.date?' · '+esc(frDate(x.date)):''}</span><span>${n} / ${us.length} observé${n>1?'s':''} · ${full?'tous les vecteurs':x.actifs.length+' vecteur'+(x.actifs.length>1?'s':'')}</span></button>`}).join('')}<button type="button" class="pb-it add" data-a="addPassGo"><b>＋ Nouveau passage</b><span>Un vecteur de plus</span><span>à la leçon suivante</span></button></div></div>`}
 function tObserver(c){const us=units(c),p=curPass(c);
  if(!us.length)return `<div class="empty">${c.echelle==='collectif'?'Aucune équipe : composez-les dans Concevoir, étape 6.':'Aucun élève : choisissez une classe dans Concevoir, étape 1.'}</div>`;
  if(!p)return '<div class="empty">Aucun passage : ajoutez-en un dans l’onglet Séquence.</div>';
  const act=actSet(c,p),inact=c.vecteurs.filter(v=>!act.has(v.id));
- return `<div class="bar">${passSeg(c,p)}<button class="btn" data-a="proj">Projeter l’indicateur</button><button class="btn" data-a="sheets">Imprimer les fiches papier</button></div>
+ return `${passBar(c,p)}<div class="bar"><button class="btn" data-a="proj">Projeter l’indicateur</button><button class="btn" data-a="sheets">Imprimer les fiches papier</button></div>
  <p><b>Comptés :</b> ${c.vecteurs.filter(v=>act.has(v.id)).map(v=>filChip(v)+' '+esc(vname(v))).join(' · ')||'aucun'}${inact.length?`<br><span class="mute"><b>Vécus mais non comptés :</b> ${inact.map(v=>esc(vname(v))).join(' · ')}</span>`:''}</p>
  <div class="list scroll"><table class="stack"><thead><tr><th>${c.echelle==='collectif'?'Équipe':'Élève'}</th><th class="num">Score</th><th>Palier</th><th>Ligne de force</th><th>Ligne de faille</th></tr></thead><tbody>
  ${us.map(u=>{const o=p.obs[u.id],sc=score(c,p,o),b=besoin(c,p,o),bv=b&&vec(c,b),fo=force(c,p,o),fv=fo&&vec(c,fo);return `<tr data-a="obs" data-x="${u.id}"><td data-l="${c.echelle==='collectif'?'Équipe':'Élève'}"><b>${esc(u.label)}</b>${u.sub?`<br><small class="mute">${esc(u.sub)}</small>`:''}</td><td class="num" data-l="Score">${scoreTxt(c,sc)}</td><td data-l="Palier">${palChip(c,palier(c,p,o))}</td><td data-l="Force">${fv?filChip(fv)+' '+esc(vname(fv)):''}</td><td data-l="Faille">${hasObs(o)?(bv?filChip(bv)+' '+esc(vname(bv)):'<span class="mute">Consolider</span>'):''}</td></tr>`}).join('')}
@@ -751,7 +780,7 @@ function groupsOf(c,p,mode){const us=units(c),G=new Map(),none=[];
   const i=+k.slice(1);return{t:c.paliers.noms[i],sub:'Palier '+(i+1),col:palColor(i),L,sits:c.situations.filter(s=>s.ct==='pal'&&+s.cv===i)}});
  return{out,none}}
 function tAiguiller(c){const p=curPass(c);if(!p)return '<div class="empty">Aucun passage : ajoutez-en un dans l’onglet Séquence.</div>';const mode=S.ui.mode||'besoin',{out,none}=groupsOf(c,p,mode);
- return `<div class="bar">${passSeg(c,p)}${seg([['besoin','Groupes par besoin (lignes de faille)'],['niveau','Groupes par niveau']],mode,'mode')}<button class="btn" data-a="copyGroups">Copier les groupes</button><button class="btn" data-a="print">Imprimer</button></div>
+ return `${passBar(c,p)}<div class="bar">${seg([['besoin','Groupes par besoin (lignes de faille)'],['niveau','Groupes par niveau']],mode,'mode')}<button class="btn" data-a="copyGroups">Copier les groupes</button><button class="btn" data-a="print">Imprimer</button></div>
  <p class="hint">${mode==='besoin'?'Chaque élève rejoint la ligne de faille révélée par son score : la catégorie, le repère, le chiffre ou le niveau qui lui manque, dans l’ordre de votre hiérarchie des fils.':'Chaque élève rejoint le groupe de son palier.'} Les situations viennent de Concevoir, étape 5. Pendant que les groupes travaillent, vous circulez de l’un à l’autre pour réexpliquer, conseiller et guider.</p>
  ${out.length?`<div class="groups">${out.map(g=>`<div class="grp" style="--c:${g.col}"><h3><span>${esc(g.t)}</span><span class="chip">${g.L.length}</span></h3><p class="hint" style="margin:0">${esc(g.sub)}</p><div class="names">${g.L.map(u=>`<span>${esc(u.label)}</span>`).join('')}</div>${g.sits.length?g.sits.map(s=>`<div class="sit"><b>${esc(s.nom||'Situation sans nom')}</b>${esc(s.desc)}<br><span class="chip">${esc(AIDES[s.aide||'auto'])}</span></div>`).join(''):`<div class="sit mute">Aucune situation prévue pour ce groupe. <button class="link" data-a="tab" data-x="concevoir">En ajouter une</button></div>`}</div>`).join('')}</div>`:'<div class="empty">Aucune observation pour ce passage.</div>'}
  ${none.length?`<p class="hint" style="margin-top:14px"><b>Non observés :</b> ${none.map(u=>esc(u.label)).join(', ')}</p>`:''}`}
@@ -829,8 +858,8 @@ function projHTML(c){let b='';
  return `<h1>${esc(c.nom||'Indicateur')}</h1>${b}<div class="palbar" style="font-size:18px">${[0,1,2,3].map(k=>`<div class="s${k}"><b>${esc(c.paliers.noms[k])}</b>${c.format==='radar'?'':k<3?`${fmt(c.paliers.seuils[k])} à ${fmt(c.paliers.seuils[k+1])}`:`${fmt(c.paliers.seuils[k])} et plus`}</div>`).join('')}</div>${c.format!=='radar'?'<p class="hint">Seuils de la situation complète, quand tous les vecteurs sont comptés.</p>':''}<div class="acts"><button class="btn" data-a="mClose">Fermer</button></div>`}
 
 /* ---------- rendu ---------- */
-function render(){nav();document.body.classList.toggle('fils-epic',S.reg.fils==='epic');
- const v=S.ui.view;$('#app').innerHTML=({home:vHome,classes:vClasses,class:vClass,combo:vCombo,save:vSave,about:vAbout}[v]||vHome)();drawer();save()}
+function render(){if(EC){affDraw();return}nav();document.body.classList.toggle('fils-epic',S.reg.fils==='epic');
+ const v=S.ui.view;$('#app').innerHTML=({home:vHome,classes:vClasses,class:vClass,combo:vCombo,save:vSave,about:vAbout}[v]||vHome)();drawer();save();if(document.body.classList.contains('aff'))affDraw()}
 const refresh=render;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2800)}
 let resolver=null;
@@ -917,6 +946,7 @@ const A={
  pAct:x=>{const c=cur(),[pid,vid]=x.split('|'),p=pas(c,pid);p.actifs=p.actifs.includes(vid)?p.actifs.filter(y=>y!==vid):c.vecteurs.map(v=>v.id).filter(id=>id===vid||p.actifs.includes(id));refresh()},
  goObs:pid=>{S.ui.pid=pid;S.ui.tab='observer';refresh();scrollTo(0,0)},
  pickPass:pid=>{S.ui.pid=pid;refresh()},
+ addPassGo:()=>{const c=cur();if(!c)return;if(!c.vecteurs.length){toast('Ajoutez d’abord des vecteurs dans Concevoir.');return}const before=new Set(c.passages.map(p=>p.id));A.addPass();const np=c.passages.find(p=>!before.has(p.id));if(np){S.ui.pid=np.id;refresh();toast('Passage ajouté à la leçon '+np.lecon+' : réglez-le dans l’onglet Séquence si besoin.')}},
  mode:x=>{S.ui.mode=x;refresh()},
  obs:u=>{const c=cur(),p=curPass(c);if(!p)return;S.ui.obs={pid:p.id,u};S.ui.cmb=[];drawer();$('#dr').scrollTop=0},
  obsNav:d=>{const c=cur(),us=units(c),i=us.findIndex(u=>u.id===S.ui.obs.u),j=i+(+d);if(j<0||j>=us.length)return;S.ui.obs.u=us[j].id;S.ui.cmb=[];refresh();$('#dr').scrollTop=0},
@@ -1100,9 +1130,34 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#md').classLi
 $('#csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const t=decodeBuf(await f.arrayBuffer());if(!imp)impOpen(null);impStart(t,f.name)}catch(x){toast('Fichier illisible.')}});
 $('#jsonFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();if(jsonMode==='replace'&&!await ask('Remplacer toutes les données de ce navigateur par ce fichier ?','Remplacer'))return;importData(t,jsonMode==='replace')});
 
+
+/* ---------- écran d'affichage (plein écran) et fenêtre sur un 2e écran : l'indicateur du combo ouvert ---------- */
+let AFS=false;
+function affCombo(){return S.ui&&S.ui.view==='combo'?cur():null}
+function affDraw(){const el=$('#affv');if(!el||!document.body.classList.contains('aff'))return;const c=affCombo(),d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ const btns=`<div class="row"><button class="btn" data-a="full">${fsOn()?'Quitter le plein écran':'Plein écran'}</button><button class="btn pri" data-a="affq">${EC?'Fermer':'Quitter l’affichage'}</button></div>`;
+ if(!c){el.innerHTML=`<div class="affbar"><div><h2>EPIC</h2></div>${btns}</div><p class="affe">Ouvrez un combo sur l’appareil de l’enseignant : son indicateur s’affichera ici.</p>`;return}
+ const k=cls(c.classeId);
+ el.innerHTML=`<div class="affbar"><div><h2>${esc(c.nom||'Indicateur')}</h2><div class="affmaj">${c.apsa?esc(c.apsa)+' · ':''}${k?esc(k.nom)+' · ':''}mis à jour à <b>${hm}</b></div></div>${btns}</div><div class="affz">${projHTML(c)}</div>`;affFit()}
+function affFit(){const el=$('#affv'),z=el&&el.querySelector('.affz');if(!z)return;z.style.zoom=1;const bar=el.querySelector('.affbar'),H=innerHeight-(bar?bar.offsetHeight:0)-44,W=el.clientWidth-8;let k=Math.min(1.6,H/z.scrollHeight,W/z.scrollWidth);if(!(k>0))k=1;z.style.zoom=Math.max(.45,k).toFixed(3)}
+function affOff(){document.body.classList.remove('aff');AFS=false;if(fsOn()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}render()}
+function enterEcran(){EC=true;document.body.classList.add('aff','ecran');document.title='Affichage · EPIC';affDraw();
+ addEventListener('storage',x=>{if(x.key!==K||!x.newValue)return;try{const n=JSON.parse(x.newValue);if(n&&Array.isArray(n.combos)){S=n;S.ui=S.ui||{view:'home'};affDraw()}}catch(y){}});
+ setInterval(affDraw,30000)}
+addEventListener('resize',()=>{clearTimeout(affFit.t);affFit.t=setTimeout(affFit,150)});
+document.addEventListener('fullscreenchange',()=>{if(!EC&&AFS&&!fsOn()&&document.body.classList.contains('aff'))affOff();else setTimeout(affDraw,120)});
+Object.assign(A,{
+ hecran:()=>{let w=null;try{w=window.open(location.pathname+'#ecran','epicecran','popup=yes,width=1280,height=760')}catch(x){}
+  if(!w){toast('Le navigateur a bloqué la nouvelle fenêtre : autorisez les fenêtres pop-up pour ce site, puis recommencez.');return}try{w.focus()}catch(x){}toast(affCombo()?'Faites glisser la nouvelle fenêtre sur l’écran du vidéoprojecteur, puis touchez « Plein écran ».':'Fenêtre ouverte : elle affichera l’indicateur du combo que vous ouvrez ici.')},
+ haff:()=>{if(!affCombo()){toast('Ouvrez d’abord un combo : son indicateur s’affichera en grand.');return}closeModal();document.body.classList.add('aff');AFS=false;
+  try{const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;if(r&&!fsOn()){const q=r.call(d);AFS=true;if(q&&q.catch)q.catch(()=>{AFS=false})}}catch(x){AFS=false}
+  window.scrollTo(0,0);affDraw()},
+ affq:()=>{if(EC){try{window.close()}catch(x){}return}affOff()}
+});
 applyTheme(document.documentElement.getAttribute('data-theme')||'light',false);fsUpdate();
-if(S.ui.view==='combo'&&!cur())S.ui.view='home';S.ui.obs=null;
-render();
+if(location.hash==='#ecran')enterEcran();
+else{if(S.ui.view==='combo'&&!cur())S.ui.view='home';S.ui.obs=null;
+render()}
 }
 </script>
 <script id="a2hs-js">
