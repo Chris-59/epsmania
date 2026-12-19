@@ -271,6 +271,7 @@ button.pic-c:hover{border-color:var(--acc)}.pic-c.on{border-color:var(--sauge2);
 .pause{text-align:center}.souffle{width:120px;height:120px;margin:18px auto;border-radius:50%;background:var(--sauge);animation:souffle 8s ease-in-out infinite}
 @keyframes souffle{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
 body.eleve .btn,body.eleve .tb,body.eleve .banque button{min-height:44px}
+.pgrille>p{grid-column:1/-1;margin:0}
 </style>
 </head>
 <body>
@@ -3287,7 +3288,7 @@ const araImg=(id,t=300)=>`https://static.arasaac.org/pictograms/${+id}/${+id}_${
 const ARA_CREDIT="Pictogrammes : Sergio Palao. Origine : ARASAAC (arasaac.org). Licence : CC BY-NC-SA. Propriété : Gouvernement d'Aragon (Espagne).";
 async function araChercher(q){q=(q||"").trim().toLowerCase();if(!q)return [];let r;try{r=await fetch(ARA_API+encodeURIComponent(q))}catch(e){throw new Error("reseau")}
  if(r.status===404)return [];if(!r.ok)throw new Error("serveur");const j=await r.json();
- return (Array.isArray(j)?j:[]).filter(x=>x&&x._id&&!x.violence&&!x.sex).slice(0,30).map(x=>({id:x._id,mot:((x.keywords||[])[0]||{}).keyword||q,simple:!!x.aac}))}
+ return (Array.isArray(j)?j:[]).filter(x=>x&&x._id&&!x.violence&&!x.sex&&!(x.tags||[]).includes("religion")).slice(0,30).map(x=>({id:x._id,mot:((x.keywords||[])[0]||{}).keyword||q,simple:!!x.aac}))}
 function pictosBanque(){return (typeof EL!=="undefined"&&EL.mode&&EL.data&&EL.data.pictos)||S.pictos||[]}
 function pictoPour(mot){const l=low(mot||"").replace(ELIDE,"");if(l.length<2)return null;const B=pictosBanque();if(!B.length)return null;
  const exact=B.find(p=>low(p.mot)===l);if(exact)return exact;let lm=l;try{lm=lexLem(l)}catch(e){}const sg=l.replace(/(s|x)$/,"");
