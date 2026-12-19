@@ -3377,6 +3377,7 @@ function piocheM(j,n){const M=S.t.M;let k=0;for(let i=0;i<n;i++){if(!M.tas.lengt
 function rMatch(){const d=D(),t=Object.assign({},S.t,{noms:nomsDe(D())}),M=S.t.M;const mot=quiDe(d)==="equipe"?["la manche","manche"]:["le set","set"];const el=$("#t-match");
   if(!M||M.jeu!==d.id){el.innerHTML=`<p class="lead" style="text-align:center">${quiDe(d)==="equipe"?`Chaque équipe reçoit ${t.main} cartes. Entre deux points ou deux actions, elle en pose une`:`Chaque joueur reçoit ${t.main} cartes. Entre deux points, il en pose une`} ; ${t.max} cartes au plus restent en jeu en même temps.</p><button class="btn main big" type="button" data-mt="go">🃏 Distribuer les cartes</button>`;return}
   const cs=id=>d.cards.find(c=>c.id===id);const F=fmtDe(d.fmt);const pl=document.body.classList.contains("plein");let small=innerWidth<500?84:innerWidth<1000?96:108,big=innerWidth<500?120:150;
+  if(!pl&&M){const bx=$("#t-match");const W=bx&&bx.clientWidth||800;const two=innerWidth>700;const nm=Math.max(1,M.mains[0].length,M.mains[1].length);small=Math.floor(Math.max(small,Math.min(150,((two?W/2:W)-50)/Math.min(nm,3)-12)))}
   if(pl){const W=innerWidth-40,nm=Math.max(3,M.mains[0].length,M.mains[1].length);const two=innerWidth>700;
     small=Math.floor(Math.max(70,Math.min(220,((two?W/2:W)-60)/nm-8,(innerHeight*(two?.3:.2))*F.w/F.h)));
     big=Math.floor(Math.max(110,Math.min(560,(W-60)/Math.max(t.max,1)-20,(innerHeight*(two?.44:.34))*F.w/F.h)))}
