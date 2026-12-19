@@ -293,6 +293,7 @@ body.lit .toast{bottom:146px}
 .tb.stoplec-h{background:#B9605A;color:#fff}.tb.stoplec-h[hidden]{display:none}.tb.stoplec-h .carre{width:12px;height:12px;border-radius:3px;background:#fff;display:inline-block}
 @media (max-height:520px){body.lit .top{position:sticky}}
 .player .suivi{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.lect .w.depart{outline:2px solid #6C8FB5;outline-offset:2px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -2989,9 +2990,9 @@ const G2P=[
  ["a","a"],["i","i"],["o","o"],["b","b"],["d","d"],["f","f"],["l","l"],["m","m"],["n","n"],["p","p"],["r","r"],["t","t"],["v","v"],["z","z"],["g","g"]
 ];
 const G2P_RE=G2P.map(([a,v,pre,post])=>({a,v,pre:pre&&pre!==1?new RegExp("(?:"+pre+")$"):null,post:post?new RegExp("^"+post):null}));
-function g2p(word){let w=low(word).replace(/[^a-zàâäçéèêëîïôöûùüÿœæ]/g,"");if(!w)return "";
+function g2p(word,pref){let w=low(word).replace(/[^a-zàâäçéèêëîïôöûùüÿœæ]/g,"");if(!w)return "";
  let tail="";
- if(w.length>2){
+ if(w.length>2&&!pref){
   if(/eaux?$/.test(w)){}
   else if(/aux?$/.test(w)){}
   else if(/(ers?|ez|ets?)$/.test(w)&&w.length>3){w=w.replace(/(ers?|ez|ets?)$/,"");tail="e"}
@@ -3010,12 +3011,63 @@ function phonSuggest(typed,n=6){if(!LX.ok||!typed)return [];const c=g2p(typed);i
  (LX.codeIdx[c]||[]).forEach(i=>res.set(i,0));
  if(res.size<n){const max=c.length<=3?1:2;for(let i=0;i<LX.W.length;i++){if(res.has(i))continue;for(const k of LX.code[i]){if(Math.abs(k.length-c.length)>max||k[0]!==c[0]&&c.length<4)continue;const d=lev(k,c,max);if(d<=max){res.set(i,d);break}}}}
  const lt=low(typed);return [...res.entries()].sort((a,b)=>a[1]-b[1]||(lev(LX.W[a[0]],lt,9)-lev(LX.W[b[0]],lt,9))*0.3+(a[0]-b[0])/4000).slice(0,n).map(([i])=>LX.W[i])}
-/* prédiction : mots qui commencent par les lettres tapées, mots du contexte d'abord */
-function predict(prefix,ctx,n=6){const p=low(prefix);const out=[];const seen=new Set();
- (ctx||[]).forEach(w=>{const lw=low(w);if(lw.startsWith(p)&&lw!==p&&!seen.has(lw)&&out.length<n){out.push(w);seen.add(lw)}});
- if(LX.ok&&p)for(let i=0;i<LX.W.length&&out.length<n;i++){const w=LX.W[i];if(w.startsWith(p)&&w!==p&&!seen.has(w)){out.push(w);seen.add(w)}}
+/* ---------- prédiction de mots ----------
+ Classement : mots de la classe d'abord, puis le lexique, en tenant compte
+ - des accents oubliés (« ecole » donne école, « tres » donne très),
+ - du son quand l'orthographe s'éloigne (« ki » donne qui, « kom » donne comme),
+ - de l'accord avec le mot d'avant (les → pluriel, la/une → féminin, je → je mange, nous → -ons…),
+ - des mots que l'élève emploie souvent sur cet appareil (mémoire personnelle). */
+const deacc=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae");
+const DET_PL=new Set("les des mes tes ses nos vos leurs ces aux plusieurs quelques deux trois quatre cinq six sept huit neuf dix mille".split(" "));
+const DET_F=new Set("la une cette ma ta sa".split(" ")),DET_M=new Set("le un ce cet mon ton son du au".split(" "));
+function accord(prev,i){if(!prev)return 0;const w=LX.W[i],ps=LX.pos[i]||"",g=LX.gen[i]||"";const p=prev.replace(/['’]$/,"");
+ if(DET_PL.has(p)&&/[na]/.test(ps))return /[sx]$/.test(w)?1:-1;
+ const fem=w!==(LX.lem[i]||w)&&/e$/.test(w),epi=w===(LX.lem[i]||w)&&/e$/.test(w);
+ if((DET_F.has(p)||DET_M.has(p))&&/[na]/.test(ps)&&w!==(LX.lem[i]||w)&&/[sx]$/.test(w))return -1;
+ if(DET_F.has(p)&&ps.includes("a"))return fem?1:epi?0:-1;
+ if(DET_M.has(p)&&ps.includes("a"))return fem?-1:1;
+ if(DET_F.has(p)&&ps.includes("n")&&g)return g==="f"?1:-1;
+ if(DET_M.has(p)&&ps.includes("n")&&g)return g==="m"?1:-1;
+ if(!ps.includes("v"))return 0;
+ if(p==="je"||p==="j")return /(ons|ez|ent|ont)$/.test(w)?-1:/(e|s|x|ai)$/.test(w)?1:0;
+ if(p==="tu")return /(ons|ez|ent)$/.test(w)?-1:/[sx]$/.test(w)?1:0;
+ if(p==="il"||p==="elle"||p==="on")return /(ons|ez|ent|ont)$/.test(w)||/[^u]s$/.test(w)?-1:/(e|t|a|d)$/.test(w)?1:0;
+ if(p==="nous")return /(ons|mes)$/.test(w)?1:-1;
+ if(p==="vous")return /(ez|tes)$/.test(w)?1:-1;
+ if(p==="ils"||p==="elles")return /(ent|ont)$/.test(w)?1:-1;
+ return 0}
+/* mémoire personnelle : mots et suites de mots déjà écrits sur cet appareil */
+const PERSO={k:null,d:null};
+function persoCle(){return "passerelle-mots-"+((typeof EL!=="undefined"&&EL.mode&&EL.data&&(EL.data.ps||EL.data.i))||"classe")}
+function persoData(){const k=persoCle();if(PERSO.k!==k){PERSO.k=k;try{PERSO.d=JSON.parse(localStorage.getItem(k)||"null")}catch(e){PERSO.d=null}PERSO.d=PERSO.d||{u:{},b:{}}}return PERSO.d}
+function persoApprendre(prev,mot){mot=low(mot||"");if(!mot||mot.length<2||!/[a-zà-ÿ]/.test(mot))return;const d=persoData();d.u[mot]=Math.min(50,(d.u[mot]||0)+1);
+ if(prev){prev=low(prev);const b=d.b[prev]=d.b[prev]||{};b[mot]=Math.min(50,(b[mot]||0)+1)}
+ const ks=Object.keys(d.u);if(ks.length>1500){ks.sort((x,y)=>d.u[x]-d.u[y]).slice(0,300).forEach(x=>delete d.u[x])}
+ const kb=Object.keys(d.b);if(kb.length>800){kb.slice(0,200).forEach(x=>delete d.b[x])}
+ try{localStorage.setItem(PERSO.k,JSON.stringify(d))}catch(e){}}
+function persoOublier(){try{localStorage.removeItem(persoCle())}catch(e){}PERSO.k=null}
+function predict(prefix,ctx,n=6,opt={}){let p=low(prefix);let el="";const m=p.match(/^((?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu)['’])(.*)$/);if(m){el=m[1].replace("’","'");p=m[2]}
+ const prev=el?el.replace("'",""):low(opt.prev||"");const out=[];const seen=new Set();const add=w=>{const lw=low(w);if(!seen.has(lw)&&lw!==p){seen.add(lw);out.push(el+w)}};
+ if(!p)return [];const dp=deacc(p);
+ (ctx||[]).forEach(w=>{const lw=low(w);if(out.length<n&&lw!==p&&(lw.startsWith(p)||deacc(lw).startsWith(dp)))add(w)});
+ if(!LX.ok)return out.slice(0,n);
+ if(!LX.na)LX.na=LX.W.map(deacc);
+ const per=persoData().u;const gps=p.length>=2?[...new Set([g2p(p,true),g2p(p+"e",true).replace(/2$/,"")])].filter(x=>x.length>=2):[];const sc=[];
+ for(let i=0;i<LX.W.length;i++){const w=LX.W[i];let base;
+  if(w.startsWith(p))base=0;else if(LX.na[i].startsWith(dp))base=.5;else if(gps.length&&LX.code[i].some(k=>gps.some(gp=>k.startsWith(gp)&&k.length<=gp.length+4)))base=1.1;else continue;
+  if(w===p)continue;if(el&&!/^[aeiouyhàâéèêîôûœ]/.test(w))continue;
+  let s=base+Math.log10(i+20)*0.9+(w.includes("-")?.4:0);const pc=per[w];if(pc)s-=Math.min(1.6,.55*Math.log2(1+pc));const ac=accord(prev,i);s-=ac*(LX.pos[i].includes("v")?1.1:.8);sc.push([s,w])}
+ sc.sort((x,y)=>x[0]-y[0]);for(const [,w] of sc){if(out.length>=n)break;add(w)}
  return out}
-function nextWords(prev,bigr,n=6){const p=low(prev||"");const c=(bigr&&bigr[p])||{};return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])}
+/* mot suivant (avant de taper) : suites de la classe, de l'élève, puis suites courantes de l'écrit à l'école */
+const SUITES={"il":"était y a est va fait avait faut","elle":"était a est va avait fait","je":"suis ai vais veux pense peux","j'":"ai aime avais étais","c'":"est était","y":"a avait","on":"a va peut est voit","nous":"avons sommes allons pouvons","vous":"avez êtes allez","ils":"sont ont vont étaient avaient","elles":"sont ont vont étaient","était":"une un très","une":"fois petite grande","un":"jour petit grand","le":"petit chat chien loup matin","la":"petite maison forêt nuit","les":"enfants amis autres animaux","de":"la mon ma ses","à":"la côté","dans":"la le les un une","et":"il elle le la puis les","mais":"il elle je le","puis":"il elle ils je","quand":"il elle je on","alors":"il elle je ils","après":"le la avoir","pour":"le la aller faire les","avec":"son sa ses le la mon","au":"bord fond milieu début","très":"bien content contente grand beau","a":"peur dit fait vu pris","ai":"vu fait pris mangé aimé joué","est":"un une très allé parti arrivé","vais":"aller faire jouer","veux":"aller jouer faire","peut":"être aller faire","faut":"aller faire que","parce":"que","pendant":"les la le que","beaucoup":"de","chez":"moi lui elle ma mon","fois":"il un une","jour":"il le la","soudain":"il elle un","ensuite":"il elle je ils","enfin":"il elle je ils"};
+const DEBUTS=["Il","Elle","Je","Un jour","Puis","Ensuite","Alors","Soudain","Enfin"];
+function nextWords(prev,bigr,n=6){const p=low(prev||"");const sc={};const put=(w,v)=>{sc[w]=(sc[w]||0)+v};
+ if(!p){DEBUTS.slice(0,n).forEach((w,i)=>put(w,10-i));}
+ Object.entries((bigr&&bigr[p])||{}).forEach(([w,c])=>put(w,3+c));
+ Object.entries((persoData().b[p])||{}).forEach(([w,c])=>put(w,2+c));
+ (SUITES[p]||"").split(" ").filter(Boolean).forEach((w,i)=>put(w,2-i*.2));
+ return Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])}
 function bigrams(texts){const B={};texts.forEach(t=>{const w=words(t).map(low);for(let i=0;i<w.length-1;i++){(B[w[i]]=B[w[i]]||{})[w[i+1]]=((B[w[i]]||{})[w[i+1]]||0)+1}});return B}
 
 /* ---------- syllabes (découpage écrit, méthode de l'école) ---------- */
@@ -3311,6 +3363,8 @@ function rendu(texte,p,o={}){const kw=p.motscles?new Set((o.motscles||motsCles(s
    else if(t.k==="s")h+=" ";else h+=esc(t.t)});
   if(inChg)h+="</mark>";out.push(`<p>${p.numeros?`<span class="num">${nPar}</span>`:""}${h}</p>`)});
  return `<div class="${classesProfil(p)}" style="${styleProfil(p)}">${out.join("")}</div>`}
+/* titre lisible à partir d'un nom de fichier : sans extension, sans [1], sans tirets bas */
+function titreNet(t){t=String(t||"");if(!/[_\[]|\.(pdf|docx?|txt|jpe?g|png|webp|heic)$/i.test(t)&&!/^[\w-]+-[\w-]+-/.test(t))return t;t=t.replace(/\.[a-z0-9]{2,4}$/i,"").replace(/\s*[\[(]\d+[\])]\s*/g," ").replace(/[_]+/g," ").replace(/\s*-\s*/g," ").replace(/\s+/g," ").trim();return t.charAt(0).toUpperCase()+t.slice(1)}
 /* lecteur : lit le texte, surligne le mot lu ou la phrase lue (au choix, gardé sur l'appareil), clic sur un mot = lecture du mot */
 function suiviMode(){try{return localStorage.getItem("passerelle-suivi")||"mot"}catch(e){return "mot"}}
 function suiviRegler(v){try{localStorage.setItem("passerelle-suivi",v)}catch(e){}}
@@ -3320,15 +3374,22 @@ function brancherLecteur(zone,texte,o={}){const lect=zone.querySelector(".lect")
  const shift=[];let sh=0;for(let i=0;i<texte.length;i++){shift[i]=i-sh;if(texte[i]==="⟦"||texte[i]==="⟧")sh++}
  const P2=pos.map(k=>shift[k]??k);
  const mark=c=>{let j=0;for(let i=0;i<P2.length;i++)if(P2[i]<=c)j=i;else break;W.forEach(w=>w.classList.remove("lu"));W[j]&&W[j].classList.add("lu");lect.classList.remove("suivi-phrase");if(o.suivre!==false&&W[j]){const r=W[j].getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)W[j].scrollIntoView({block:"center",behavior:"smooth"})}};
- W.forEach(w=>w.addEventListener("click",e=>{if(o.clicMot){o.clicMot(w,e);return}const t=w.textContent;parler(t,{vitesse:.8});w.classList.add("lu");setTimeout(()=>w.classList.remove("lu"),900)}));
+ let depart=-1,selA=-1,selB=-1;const marquerDepart=i=>{W.forEach(x=>x.classList.remove("depart"));depart=i;if(i>=0&&W[i])W[i].classList.add("depart")};
+ W.forEach((w,wi)=>w.addEventListener("click",e=>{selA=selB=-1;marquerDepart(wi);if(o.clicMot){o.clicMot(w,e);return}const t=w.textContent;parler(t,{vitesse:.8});w.classList.add("lu");setTimeout(()=>w.classList.remove("lu"),900)}));
+ const surSel=()=>{const s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!s.rangeCount)return;if(!lect.contains(s.anchorNode)&&!lect.contains(s.focusNode))return;const ix=W.map((w,i)=>s.containsNode(w,true)?i:-1).filter(i=>i>=0);if(ix.length>1){selA=ix[0];selB=ix[ix.length-1];marquerDepart(-1)}};
+ document.addEventListener("selectionchange",surSel);lect.addEventListener("mouseup",surSel);lect.addEventListener("touchend",()=>setTimeout(surSel,50));
  /* règle de lecture */
  if(lect.classList.contains("ruler")){const r=document.createElement("div");r.className="regle";lect.appendChild(r);const mv=y=>{const b=lect.getBoundingClientRect();r.style.top=Math.max(0,y-b.top-r.offsetHeight/2)+"px"};lect.addEventListener("pointermove",e=>mv(e.clientY));lect.addEventListener("touchmove",e=>{mv(e.touches[0].clientY)},{passive:true});mv(lect.getBoundingClientRect().top+40)}
- return {lire(vitesse){const phr=[];let start=0;const re=/[^.!?…\n]+[.!?…]*\s*/g;let m;while((m=re.exec(plain))){if(m[0].trim())phr.push({t:m[0],k:m.index})}
+ return {lire(vitesse,opt={}){let a=0,b=plain.length,passage=false;
+   if(opt.debut){marquerDepart(-1);selA=selB=-1}
+   else if(selA>=0&&selB>=selA){a=P2[selA]||0;b=Math.min(plain.length,(P2[selB]||0)+W[selB].textContent.length);passage=true}
+   else if(depart>=0){a=P2[depart]||0}
+   const phr=[];const re=/[^.!?…\n]+[.!?…]*\s*/g;let m;const part=plain.slice(a,b);while((m=re.exec(part))){if(m[0].trim())phr.push({t:m[0],k:m.index+a})}
    const markP=k=>{const a=phr[k].k,b=a+phr[k].t.length;let first=null;W.forEach((w,i)=>{const on=P2[i]>=a&&P2[i]<b;w.classList.toggle("lu",on);if(on&&!first)first=w});lect.classList.add("suivi-phrase");if(o.suivre!==false&&first){const r=first.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90)first.scrollIntoView({block:"center",behavior:"smooth"})}};
-   return lireSuite(phr.map(x=>x.t),{vitesse,debut:k=>suiviMode()==="phrase"?markP(k):mark(phr[k].k),mot:(k,c)=>{if(suiviMode()!=="phrase")mark(phr[k].k+c)},fin:()=>{W.forEach(w=>w.classList.remove("lu"));o.fin&&o.fin()}})},
+   return lireSuite(phr.map(x=>x.t),{vitesse,debut:k=>suiviMode()==="phrase"?markP(k):mark(phr[k].k),mot:(k,c)=>{if(suiviMode()!=="phrase")mark(phr[k].k+c)},fin:()=>{W.forEach(w=>w.classList.remove("lu"));if(!passage)marquerDepart(-1);o.fin&&o.fin()}})},
   efface(){W.forEach(w=>w.classList.remove("lu"))}}}
-function lecteurHTML(id){return `<div class="player" id="${id}"><button class="btn sm pri" data-act="lire">${ic("play")} Écouter</button><button class="btn sm" data-act="stop">${ic("stop")} Arrêter</button><label>Vitesse <input type="range" min=".5" max="1.3" step=".05" value="${S.reglages.vitesse||.9}" data-act="vit"></label><span class="suivi"><span class="small">Suivre</span><div class="seg" data-act="suivi">${["mot","phrase"].map(v=>`<button type="button" data-v="${v}" class="${suiviMode()===v?"on":""}">${v==="mot"?"le mot":"la phrase"}</button>`).join("")}</div></span><span class="mute small">Touchez un mot pour l'entendre seul.</span></div>`}
-function brancherPlayer(pl,getLect){let run=null;pl.querySelector('[data-act=lire]').onclick=()=>{run&&run.stop();const L=getLect();if(!L)return;run=L.lire(+pl.querySelector('[data-act=vit]').value)};pl.querySelector('[data-act=stop]').onclick=()=>{run&&run.stop();stopParler()};pl.querySelector('[data-act=vit]').onchange=e=>{S.reglages.vitesse=+e.target.value;save()};const sg=pl.querySelector('[data-act=suivi]');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;suiviRegler(b.dataset.v);sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
+function lecteurHTML(id){return `<div class="player" id="${id}"><button class="btn sm pri" data-act="lire">${ic("play")} Écouter</button><button class="btn sm" data-act="stop">${ic("stop")} Arrêter</button><label>Vitesse <input type="range" min=".5" max="1.3" step=".05" value="${S.reglages.vitesse||.9}" data-act="vit"></label><span class="suivi"><span class="small">Suivre</span><div class="seg" data-act="suivi">${["mot","phrase"].map(v=>`<button type="button" data-v="${v}" class="${suiviMode()===v?"on":""}">${v==="mot"?"le mot":"la phrase"}</button>`).join("")}</div></span><button class="btn sm" data-act="debut">${ic("back")} Du début</button><span class="mute small">Touchez un mot pour l'entendre, puis Écouter pour lire à partir de là. Pour lire un passage, sélectionnez-le.</span></div>`}
+function brancherPlayer(pl,getLect){let run=null;const go=opt=>{run&&run.stop();const L=getLect();if(!L)return;run=L.lire(+pl.querySelector('[data-act=vit]').value,opt)};pl.querySelector('[data-act=lire]').onclick=()=>go({});const db=pl.querySelector('[data-act=debut]');if(db)db.onclick=()=>go({debut:true});pl.querySelector('[data-act=stop]').onclick=()=>{run&&run.stop();stopParler()};pl.querySelector('[data-act=vit]').onchange=e=>{S.reglages.vitesse=+e.target.value;save()};const sg=pl.querySelector('[data-act=suivi]');if(sg)sg.onclick=e=>{const b=e.target.closest('button');if(!b)return;suiviRegler(b.dataset.v);sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
 
 /* ---------- lecture de fichiers : photo (OCR), PDF, Word, texte ---------- */
 const OCR={w:null,p:null};
@@ -3691,7 +3752,7 @@ function texteEtape(){const T=TX;const st=etapes("txS",["Le texte","Adapter","Me
    <h3 style="margin-top:18px">Ensuite</h3><ol class="suite"><li><b>Adapter</b> : simplifier en gardant l'essentiel, ou enrichir, selon le niveau.</li><li><b>Mettre en forme</b> : police, taille, interligne, syllabes, lettres muettes, d'après le profil de l'élève.</li><li><b>Donner aux élèves</b> : sur tablette, en document imprimé, en capsule audio, en cartes ou en dictée.</li></ol>
    <div class="note bleu" style="margin-top:auto">${ic("info")}<span>Une photo est lue sur l'appareil (reconnaissance de caractères). Vérifiez le texte reconnu : les lettres proches (l et I, rn et m) peuvent être confondues.</span></div></div></div>`;
   $("#txT").oninput=e=>{T.titre=e.target.value};$("#txO").oninput=e=>{T.orig=e.target.value;T.final="";$("#txSt").innerHTML=statsHTML(T.orig)};
-  $("#txI").onclick=()=>importerTexte((t,n)=>{T.orig=(T.orig?T.orig+"\n\n":"")+t;T.final="";if(!T.titre)T.titre=(n||"").replace(/\.[^.]+$/,"");texteEtape()});
+  $("#txI").onclick=()=>importerTexte((t,n)=>{T.orig=(T.orig?T.orig+"\n\n":"")+t;T.final="";if(!T.titre)T.titre=titreNet(n||"");texteEtape()});
   $$("[data-del]").forEach(b=>b.onclick=()=>confirmer("Supprimer ce texte ?",()=>{S.textes=S.textes.filter(t=>t.id!==b.dataset.del);save();texteEtape()},"Supprimer"))}
  else if(T.etape===1){const A=T.adapt;if(!T.final)T.final=calcAdapt(T);
   z.innerHTML=`<div class="g2"><div class="stack"><div class="card"><div class="seg" id="txM">${[["garder","Garder tel quel"],["simple","Simplifier"],["riche","Enrichir"]].map(([k,t])=>`<button data-m="${k}" class="${A.mode===k?"on":""}">${t}</button>`).join("")}</div>
@@ -3861,8 +3922,10 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
  const insere=(w,remplace)=>{const pos=X.selectionStart;const v=X.value;let a=v.slice(0,pos),b=v.slice(pos);if(remplace){const m=a.match(/([A-Za-zÀ-ÿœ'’-]+)$/);if(m){const cur=m[1];a=a.slice(0,-cur.length);if(/^[A-ZÀ-Ö]/.test(cur))w=cap(w)}}else if(a&&!/\s$/.test(a))a+=" ";
   if(!a.trim()||/[.!?]\s*$/.test(a))w=cap(w);const sep=/^[,.]/.test(b)?"":" ";X.value=a+w+sep+b.replace(/^\s/,"");const np=(a+w+sep).length;X.setSelectionRange(np,np);X.focus();if(dire.mot)parler(w,{vitesse:.9});maj()};
  const ctx=()=>[...ban,...words(X.value)].filter(w=>w.length>2);
- const maj=()=>{const cur=motCourant();if(cur){cand=predict(cur,ctx(),6);const ph=LX.ok&&cur.length>=3&&!lexHas(cur.replace(ELIDE,""))?phonSuggest(cur,4).filter(w=>!cand.includes(w)):[];cand=[...cand.slice(0,6-Math.min(ph.length,3)),...ph.slice(0,3)].slice(0,6);P.innerHTML=cand.map((w,i)=>`<button data-w="${esc(w)}" class="${ph.includes(w)?"ph":""}" title="${ph.includes(w)?"Mot trouvé à partir du son":""}"><i>${i+1}</i>${esc(w)}</button>`).join("")||`<span class="small mute">Aucune suggestion.</span>`}
-  else{const prev=(words(X.value.slice(0,X.selectionStart)).pop()||"");cand=nextWords(prev,o.bigrammes||{},6);P.innerHTML=cand.map((w,i)=>`<button data-w="${esc(w)}" data-n="1"><i>${i+1}</i>${esc(w)}</button>`).join("")||`<span class="small mute">Commence un mot : les suggestions apparaissent.</span>`}
+ const avant=()=>{const v=X.value.slice(0,X.selectionStart);const ws=words(v);return motCourant()?ws[ws.length-2]||"":ws[ws.length-1]||""};let dernier="";
+ const apprendre=()=>{const v=X.value.slice(0,X.selectionStart);if(!/[\s.,!?;:]$/.test(v))return;const ws=words(v);const w=ws[ws.length-1]||"";const k=ws.length+"|"+w;if(!w||k===dernier)return;dernier=k;persoApprendre(ws[ws.length-2]||"",w)};
+ const maj=()=>{apprendre();const cur=motCourant();if(cur){cand=predict(cur,ctx(),6,{prev:avant()});const ph=LX.ok&&cur.length>=3&&!lexHas(cur.replace(ELIDE,""))?phonSuggest(cur,4).filter(w=>!cand.includes(w)):[];cand=[...cand.slice(0,6-Math.min(ph.length,3)),...ph.slice(0,3)].slice(0,6);P.innerHTML=cand.map((w,i)=>`<button data-w="${esc(w)}" class="${ph.includes(w)?"ph":""}" title="${ph.includes(w)?"Mot trouvé à partir du son":""}"><i>${i+1}</i>${esc(w)}</button>`).join("")||`<span class="small mute">Aucune suggestion.</span>`}
+  else{const vv=X.value.slice(0,X.selectionStart);const prev=/[.!?]\s*$/.test(vv)||!vv.trim()?"":(words(vv).pop()||"");cand=nextWords(prev,o.bigrammes||{},6);P.innerHTML=cand.map((w,i)=>`<button data-w="${esc(w)}" data-n="1"><i>${i+1}</i>${esc(w)}</button>`).join("")||`<span class="small mute">Commence un mot : les suggestions apparaissent.</span>`}
   verifier();o.change&&o.change(X.value)};
  const verifier=()=>{const t=X.value;const al=[];const W=words(t).map(low);const cnt={};W.forEach(w=>{if(w.length>3&&!STOP.has(w))cnt[w]=(cnt[w]||0)+1});Object.entries(cnt).filter(x=>x[1]>=3).forEach(([w,n])=>al.push(`Le mot « ${w} » revient ${n} fois : cherche un autre mot.`));
   paragraphs(t).flatMap(sentences).forEach(s=>{if(/^[a-zà-ÿ]/.test(s))al.push(`Majuscule au début de : « ${s.slice(0,25)}… »`);if(nbMots(s)>(PHRASE_MAX[niv]+8))al.push(`Phrase très longue : « ${s.slice(0,25)}… ». Coupe-la en deux ?`)});
@@ -3999,10 +4062,10 @@ const ELV={};
 function elRoute(){if(!EL.data)return;stopParler();$("#navbar").hidden=true;elEntete();const h=location.hash.replace(/^#\/?/,"").split("/");const id=h[1];const t=id&&EL.data.travaux.find(x=>x.id===id);const m=$("#main");m.innerHTML="";
  if(t&&ELV[t.type]){ELV[t.type](m,t);elBut(m,t.type)}else elAccueil(m);scrollTo(0,0)}
 function elAccueil(m){const T=EL.data.travaux;const F=EL.data.faits||{};const L={texte:["Lire","texte"],dictee:["Dictée","dict"],paquet:["Réviser","rev"],consigne:["Consigne","cons"],capsule:["Écouter","caps"],fiche:["Surligner","doc"],ecrire:["Écrire","ecrire"]};
- m.innerHTML=`<h1>Bonjour ${esc(EL.data.ps)} !</h1>${T.length?`<div class="etiles">${T.map(t=>`<button class="etile${F[t.id]?" fait":""}" onclick="location.hash='#/e/${t.id}'"><span class="ic c-${["bleu","sauge","lav","peche"][(t.titre||"").length%4]}" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center">${ic(L[t.type][1])}</span><b>${esc(L[t.type][0])}</b><span>${esc(t.titre||"")}</span>${F[t.id]?`<span class="pill sauge">Fait${F[t.id]!=="fait"?" · "+esc(F[t.id]):""}</span>`:""}</button>`).join("")}<button class="etile" onclick="location.hash='#/e/libre'"><span class="ic c-jaune" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center">${ic("ecrire")}</span><b>Écrire librement</b><span>Avec l'aide à l'écriture</span></button></div>`:`<div class="empty">Pas encore de travail. ${EL.data.lk?"Il arrivera ici dès que ton enseignant l'enverra.":""}</div>`}`;
+ m.innerHTML=`<h1>Bonjour ${esc(EL.data.ps)} !</h1>${T.length?`<div class="etiles">${T.map(t=>`<button class="etile${F[t.id]?" fait":""}" onclick="location.hash='#/e/${t.id}'"><span class="ic c-${["bleu","sauge","lav","peche"][(t.titre||"").length%4]}" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center">${ic(L[t.type][1])}</span><b>${esc(L[t.type][0])}</b><span>${esc(titreNet(t.titre||""))}</span>${F[t.id]?`<span class="pill sauge">Fait${F[t.id]!=="fait"?" · "+esc(F[t.id]):""}</span>`:""}</button>`).join("")}<button class="etile" onclick="location.hash='#/e/libre'"><span class="ic c-jaune" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center">${ic("ecrire")}</span><b>Écrire librement</b><span>Avec l'aide à l'écriture</span></button></div>`:`<div class="empty">Pas encore de travail. ${EL.data.lk?"Il arrivera ici dès que ton enseignant l'enverra.":""}</div>`}`;
  if(location.hash==="#/e/libre"){}}
 ELV.texte=(m,t)=>{const p=elProfil();const c=t.c;let L=null;
- m.innerHTML=`<h1>${esc(c.titre||"Lire")}</h1>${c.questions?`<div class="card t" style="margin-bottom:12px"><b>Avant de lire, cherche :</b><ol>${c.questions.split("\n").filter(Boolean).map(q=>`<li>${esc(q)}</li>`).join("")}</ol><button class="btn sm" id="eQ">${ic("play")} Écouter les questions</button></div>`:""}
+ m.innerHTML=`<h1>${esc(titreNet(c.titre)||"Lire")}</h1>${c.questions?`<div class="card t" style="margin-bottom:12px"><b>Avant de lire, cherche :</b><ol>${c.questions.split("\n").filter(Boolean).map(q=>`<li>${esc(q)}</li>`).join("")}</ol><button class="btn sm" id="eQ">${ic("play")} Écouter les questions</button></div>`:""}
  ${lecteurHTML("ePl")}<div class="row" style="margin:10px 0"><span class="small">Surligneur :</span><div class="seg" id="eHl">${["Aucun","Jaune","Vert","Bleu"].map((x,i)=>`<button data-c="${i}" class="${i===0?"on":""}">${x}</button>`).join("")}</div><button class="btn sm" id="eRec">${ic("mic")} Je m'enregistre en lisant</button></div>
  <div id="eT"></div><div class="card" style="margin-top:14px"><h3>Mes mots surlignés</h3><div id="eCol" class="banque"></div></div><div class="card" style="margin-top:14px"><h3>Ma réponse</h3><p class="small mute">Tu peux répondre à l'oral : touche le micro et parle.</p>${blocOral("eOr")}<div class="row end"><button class="btn pri bigbtn" id="eFin">J'ai fini</button></div></div>`;
  let hl=0;const marks={};const draw=()=>{$("#eT").innerHTML=rendu(c.texte,p,{motscles:c.motscles?c.motscles.split(",").map(x=>x.trim()):null});$("#eT .lect").classList.add("sel-w");if(hl)$("#eT .lect").dataset.lu=hl;$$("#eT .w").forEach(w=>{if(marks[w.dataset.i])w.classList.add("hl"+marks[w.dataset.i])});
@@ -4019,7 +4082,7 @@ function brancherOral(id,cb){const z=$("#"+id);const b=z.querySelector(".micro")
  return {texte:()=>x.value.trim()}}
 ELV.dictee=(m,t)=>{const c=t.c;const p=elProfil();const D={texte:c.texte,notions:c.notions,densite:c.densite,ratio:c.ratio};const v=c.variante;const ref=v==="reduite"?simplifier(c.texte,{ratio:c.ratio}).text:c.texte;
  const parts=paragraphs(ref).flatMap(sentences).flatMap(morceaux);let k=0;
- m.innerHTML=`<h1>${esc(c.titre||"Dictée")}</h1><p class="mute">${esc(VARIANTES[v])}</p><div class="card stack"><div class="row"><button class="btn pri bigbtn" id="dP">${ic("play")} Écouter</button><button class="btn bigbtn" id="dR">Répéter</button><button class="btn bigbtn" id="dN">Suite ▶</button><span id="dK" class="pill"></span><label class="row small">Vitesse <input type="range" id="dV" min=".5" max="1.1" step=".05" value=".75"></label></div>
+ m.innerHTML=`<h1>${esc(titreNet(c.titre)||"Dictée")}</h1><p class="mute">${esc(VARIANTES[v])}</p><div class="card stack"><div class="row"><button class="btn pri bigbtn" id="dP">${ic("play")} Écouter</button><button class="btn bigbtn" id="dR">Répéter</button><button class="btn bigbtn" id="dN">Suite ▶</button><span id="dK" class="pill"></span><label class="row small">Vitesse <input type="range" id="dV" min=".5" max="1.1" step=".05" value=".75"></label></div>
  <div id="dZ">${dicteeHTML(D,v,p,true)}</div><div class="row end"><button class="btn pri bigbtn" id="dF">J'ai fini</button></div></div><div id="dRes"></div>`;
  const kk=()=>$("#dK").textContent=`${Math.min(k+1,parts.length)} / ${parts.length}`;kk();const say=()=>parler(parts[k]||"C'est fini.",{vitesse:+$("#dV").value});
  $("#dP").onclick=say;$("#dR").onclick=say;$("#dN").onclick=()=>{if(k<parts.length-1)k++;kk();say()};
@@ -4027,7 +4090,7 @@ ELV.dictee=(m,t)=>{const c=t.c;const p=elProfil();const D={texte:c.texte,notions
  $("#dF").onclick=()=>{let juste=0,tot=0,det="";const ta=$(".dict-in",m);if(ta){const r=comparer(ref,ta.value);juste=r.justes;tot=r.total;$("#dRes").innerHTML=`<div class="card" style="margin-top:12px"><h3>Ma correction</h3><p class="dict">${r.mots.map(x=>x.ok?esc(x.r):`<span style="background:var(--peche);border-radius:6px;padding:0 4px">${esc(x.e||"…")}</span> <b style="color:var(--sauge2)">${esc(x.r)}</b>`).join(" ")}</p></div>`;det=ta.value}
   else{$$("[data-r]",m).forEach(z=>{tot++;const rv=z.dataset.r;const val=z.tagName==="INPUT"?z.value.trim():(z.querySelector(".on")||{}).textContent||"";const ok=val===rv;if(ok)juste++;z.style.outline=ok?"2px solid var(--ok)":"2px dashed var(--ko)";if(!ok&&z.tagName==="INPUT")z.title="Il fallait écrire : "+rv})}
   elResultat({type:"dictee",travail:t.id,titre:c.titre,score:`${juste} / ${tot}`,detail:(VARIANTES[v]||"")+(det?" · "+det.slice(0,1200):"")})}};
-ELV.paquet=(m,t)=>{m.innerHTML=`<h1>${esc(t.c.titre)}</h1><div id="rvZ"></div>`;elReviser($("#rvZ"),t.c,elProfil(),r=>elResultat(Object.assign({type:"paquet",travail:t.id,titre:t.c.titre},r)))};
+ELV.paquet=(m,t)=>{m.innerHTML=`<h1>${esc(titreNet(t.c.titre))}</h1><div id="rvZ"></div>`;elReviser($("#rvZ"),t.c,elProfil(),r=>elResultat(Object.assign({type:"paquet",travail:t.id,titre:t.c.titre},r)))};
 function elReviser(z,P,p,fin){let mode=P.cartes.length?"cartes":"qcm";
  const go=()=>{z.innerHTML=`<div class="seg" style="margin-bottom:14px">${P.cartes.length?`<button class="${mode==="cartes"?"on":""}" data-m="cartes">Cartes</button>`:""}${P.qcm.length?`<button class="${mode==="qcm"?"on":""}" data-m="qcm">Questions</button>`:""}</div><div id="rz"></div>`;z.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(b){mode=b.dataset.m;go()}};mode==="cartes"?cartes():qcm()};
  const cartes=()=>{const boites=P.cartes.map(()=>1);let i=0;const rz=$("#rz",z);const draw=()=>{const ordre=P.cartes.map((c,k)=>k).filter(k=>boites[k]<3);if(!ordre.length){rz.innerHTML=`<div class="empty">Bravo, toutes les cartes sont sues !</div>`;fin({score:"cartes sues"});return}if(!ordre.includes(i))i=ordre[0];const c=P.cartes[i];
@@ -4043,10 +4106,10 @@ function elReviser(z,P,p,fin){let mode=P.cartes.length?"cartes":"qcm";
 ELV.consigne=(m,t)=>{const E=t.c.etapes;m.innerHTML=`<h1>Ma consigne</h1><div class="row" style="margin-bottom:12px"><button class="btn pri bigbtn" id="cA">${ic("play")} Tout écouter</button></div><div class="stack">${E.map((s,i)=>`<div class="etape"><div class="pic">${picEtape(s)}</div><div><div class="n">Étape ${i+1}</div><div class="t">${esc(s.t)}</div>${s.x?`<div class="x">${esc(s.x)}</div>`:""}</div><div class="row"><button class="btn" data-i="${i}" aria-label="Écouter">${ic("play")}</button><label class="chk"><input type="checkbox"><span>Fait</span></label></div></div>`).join("")}</div><div class="row end" style="margin-top:14px"><button class="btn pri bigbtn" id="cF">J'ai fini</button></div>`;
  $("#cA").onclick=()=>lireSuite(E.map((s,i)=>`Étape ${i+1}. ${s.t}`),{vitesse:.85,pause:900});m.onclick=e=>{const b=e.target.closest("[data-i]");if(b){const s=E[+b.dataset.i];parler(`Étape ${+b.dataset.i+1}. ${s.t} ${s.x||""}`,{vitesse:.85})}};
  const f=$("#cF");if(f)f.onclick=()=>elResultat({type:"consigne",travail:t.id,titre:t.titre,score:`${$$("input:checked",m).length} / ${E.length} étapes`})};
-ELV.capsule=(m,t)=>{const c=t.c;m.innerHTML=`<h1>${esc(c.titre)}</h1><div class="card stack" style="font-size:20px">${c.segs.map((s,i)=>`<p data-s="${i}" style="border-radius:8px;padding:4px 8px">${esc(s.t)}</p>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn pri bigbtn" id="kP">${ic("play")} Écouter</button><button class="btn bigbtn" id="kS">${ic("stop")}</button></div><div class="card" style="margin-top:14px"><h3>À toi</h3>${blocOral("kO")}<div class="row end"><button class="btn pri" id="kF">J'ai fini</button></div></div>`;
+ELV.capsule=(m,t)=>{const c=t.c;m.innerHTML=`<h1>${esc(titreNet(c.titre))}</h1><div class="card stack" style="font-size:20px">${c.segs.map((s,i)=>`<p data-s="${i}" style="border-radius:8px;padding:4px 8px">${esc(s.t)}</p>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn pri bigbtn" id="kP">${ic("play")} Écouter</button><button class="btn bigbtn" id="kS">${ic("stop")}</button></div><div class="card" style="margin-top:14px"><h3>À toi</h3>${blocOral("kO")}<div class="row end"><button class="btn pri" id="kF">J'ai fini</button></div></div>`;
  let r=null;$("#kP").onclick=()=>{r&&r.stop();r=lireSuite(c.segs.map(s=>s.t),{vitesse:.85,pause:700,debut:k=>$$("[data-s]",m).forEach((p,j)=>p.style.background=j===k?"var(--jaune)":"")})};$("#kS").onclick=()=>r&&r.stop();const o=brancherOral("kO");$("#kF").onclick=()=>elResultat({type:"capsule",travail:t.id,titre:c.titre,score:"écouté",oral:o.texte()})};
 ELV.fiche=(m,t)=>{const c=t.c;const p=elProfil();let col=0;const sel={};const cols=["#FFE58F","#B8E2C2","#BFD7F5"];
- m.innerHTML=`<h1>${esc(c.titre||"Fiche")}</h1><div class="card t"><b>${esc(c.consigne)}</b> <button class="btn sm" id="fE">${ic("play")}</button></div><div class="row" style="margin:12px 0">${c.couleurs.map((x,k)=>x?`<button class="btn${k===0?" on":""}" data-col="${k}" style="background:${cols[k]};color:#222">${esc(x)}</button>`:"").join("")}<button class="btn" data-col="-1">Gomme</button></div><div id="fT"></div><div class="row end" style="margin-top:12px"><button class="btn pri bigbtn" id="fF">Envoyer mes réponses</button></div>`;
+ m.innerHTML=`<h1>${esc(titreNet(c.titre)||"Fiche")}</h1><div class="card t"><b>${esc(c.consigne)}</b> <button class="btn sm" id="fE">${ic("play")}</button></div><div class="row" style="margin:12px 0">${c.couleurs.map((x,k)=>x?`<button class="btn${k===0?" on":""}" data-col="${k}" style="background:${cols[k]};color:#222">${esc(x)}</button>`:"").join("")}<button class="btn" data-col="-1">Gomme</button></div><div id="fT"></div><div class="row end" style="margin-top:12px"><button class="btn pri bigbtn" id="fF">Envoyer mes réponses</button></div>`;
  const draw=()=>{$("#fT").innerHTML=rendu(c.texte,p);const L=$("#fT .lect");L.classList.add("sel-w");if(col>=0)L.dataset.lu=col+1;$$("#fT .w").forEach(w=>{const k=sel[w.dataset.i];if(k!==undefined)w.classList.add("hl"+(k+1))});brancherLecteur($("#fT"),c.texte,{clicMot:w=>{const i=w.dataset.i;if(col<0||sel[i]===col)delete sel[i];else sel[i]=col;draw()}})};draw();
  $("#fE").onclick=()=>parler(c.consigne);m.onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;col=+b.dataset.col;$$("[data-col]",m).forEach(x=>x.classList.toggle("on",x===b));const Lf=$("#fT .lect",m);if(Lf){if(col>=0)Lf.dataset.lu=col+1;else delete Lf.dataset.lu}};
  $("#fF").onclick=()=>{const att=c.cibles||{};let ok=0,faux=0;Object.entries(sel).forEach(([i,k])=>{if(att[i]===k)ok++;else faux++});const tot=Object.keys(att).length;$$("#fT .w").forEach(w=>{const i=w.dataset.i;if(sel[i]!==undefined)w.classList.add(att[i]===sel[i]?"juste":"faux");else if(att[i]!==undefined)w.style.textDecoration="underline dotted"});
@@ -4112,8 +4175,8 @@ function init(){load();const th=localStorage.getItem("epsmania-theme");if(th)doc
  $("#hLive").onclick=ouvrirDirect;$("#hEleve").onclick=()=>{const c=cls();if(!c||!c.eleves.length)return toast("Ajoutez d'abord des élèves.");const m=modal(`<h2>Ouvrir le mode élève sur cet appareil</h2><p>Pour une autre tablette, utilisez la séance en direct ou un lien.</p>${selEleves("meEl",false)}<div class="row end" style="margin-top:12px"><button class="btn ghost" data-close>Annuler</button></div>`);brancherSel("meEl",false,v=>{if(v[0]){closeModal();elOuvrirLocal(eleve(v[0]))}})};
  $("#hTheme").onclick=()=>{const d=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",d);localStorage.setItem("epsmania-theme",d)};
  $("#hSave").onclick=()=>{const m=modal(`<h2>Sauvegarde et réglages</h2><div class="g2"><div class="stack"><h3>Sauvegarde</h3><p class="small">Un fichier avec vos classes, élèves, plans et contenus. À garder en lieu sûr : il contient des informations sur les élèves.</p><button class="btn" id="svE">${ic("save")} Enregistrer une sauvegarde</button><button class="btn" id="svI">Ouvrir une sauvegarde</button></div>
-  <div class="stack"><h3>Voix de lecture</h3><select id="selVoix"></select><p class="small mute" style="margin:0">Automatique choisit la voix la plus naturelle de chaque appareil. Votre choix est transmis aux tablettes : si une tablette n'a pas cette voix, elle prend sa meilleure voix.</p><div class="note" id="svQ"></div><h3>Lecture des photos</h3><select id="selOcr"><option value="precis">Précise (recommandée) : PaddleOCR, téléchargée une fois</option><option value="standard">Standard : Tesseract, fonctionne hors ligne</option></select><p class="small mute" style="margin:0">La lecture précise reconnaît mieux les photos prises en classe (page penchée, ombre, petits caractères). Si elle n'est pas disponible, la lecture standard prend le relais.</p><button class="btn sm" id="svT">${ic("play")} Essayer</button><h3>Code enseignant</h3><input id="svC" inputmode="numeric" maxlength="8" value="${esc(S.reglages.code||"")}" placeholder="4 à 8 chiffres"><h3>Tout effacer</h3><button class="btn dgr" id="svX">Effacer les données de cet appareil</button></div></div><div class="row end" style="margin-top:12px"><button class="btn pri" data-close>Fermer</button></div>`,true);
-  remplirVoix($("#selVoix",m));$("#selOcr",m).value=ocrMoteur();$("#selOcr",m).onchange=e=>{S.reglages.ocr=e.target.value;save()};const svQ=()=>{const q=voixQualite(),z=$("#svQ",m);if(z)z.innerHTML=`${ic(q.n>=3?"eye":"info")}<span><b>${esc(q.t)}</b>${q.n>=3?"":"<br>"+esc(voixConseil())}</span>`};svQ();$("#selVoix",m).onchange=e=>{S.reglages.voix=e.target.value;save();svQ()};$("#svT",m).onclick=()=>parler("Bonjour, je lis les textes à voix haute. Le petit renard traverse la forêt enneigée.");$("#svC",m).onchange=e=>{if(/^\d{4,8}$/.test(e.target.value)){S.reglages.code=e.target.value;save();toast("Code enregistré.")}};
+  <div class="stack"><h3>Voix de lecture</h3><select id="selVoix"></select><p class="small mute" style="margin:0">Automatique choisit la voix la plus naturelle de chaque appareil. Votre choix est transmis aux tablettes : si une tablette n'a pas cette voix, elle prend sa meilleure voix.</p><div class="note" id="svQ"></div><h3>Lecture des photos</h3><select id="selOcr"><option value="precis">Précise (recommandée) : PaddleOCR, téléchargée une fois</option><option value="standard">Standard : Tesseract, fonctionne hors ligne</option></select><p class="small mute" style="margin:0">La lecture précise reconnaît mieux les photos prises en classe (page penchée, ombre, petits caractères). Si elle n'est pas disponible, la lecture standard prend le relais.</p><h3>Prédiction de mots</h3><p class="small mute" style="margin:0">La prédiction apprend les mots que l'élève écrit souvent, sur cet appareil seulement.</p><button class="btn sm" id="svOub">Oublier les mots appris sur cet appareil</button><button class="btn sm" id="svT">${ic("play")} Essayer</button><h3>Code enseignant</h3><input id="svC" inputmode="numeric" maxlength="8" value="${esc(S.reglages.code||"")}" placeholder="4 à 8 chiffres"><h3>Tout effacer</h3><button class="btn dgr" id="svX">Effacer les données de cet appareil</button></div></div><div class="row end" style="margin-top:12px"><button class="btn pri" data-close>Fermer</button></div>`,true);
+  remplirVoix($("#selVoix",m));$("#selOcr",m).value=ocrMoteur();$("#svOub",m).onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith("passerelle-mots-")).forEach(k=>localStorage.removeItem(k));PERSO.k=null;toast("Mots appris oubliés sur cet appareil.")};$("#selOcr",m).onchange=e=>{S.reglages.ocr=e.target.value;save()};const svQ=()=>{const q=voixQualite(),z=$("#svQ",m);if(z)z.innerHTML=`${ic(q.n>=3?"eye":"info")}<span><b>${esc(q.t)}</b>${q.n>=3?"":"<br>"+esc(voixConseil())}</span>`};svQ();$("#selVoix",m).onchange=e=>{S.reglages.voix=e.target.value;save();svQ()};$("#svT",m).onclick=()=>parler("Bonjour, je lis les textes à voix haute. Le petit renard traverse la forêt enneigée.");$("#svC",m).onchange=e=>{if(/^\d{4,8}$/.test(e.target.value)){S.reglages.code=e.target.value;save();toast("Code enregistré.")}};
   $("#svE",m).onclick=()=>telecharger("Passerelle sauvegarde "+today()+".json",JSON.stringify(S),"application/json");
   $("#svI",m).onclick=async()=>{const f=(await choisirFichier(".json"))[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.v)throw 0;confirmer("Remplacer les données de cet appareil par cette sauvegarde ?",()=>{S=Object.assign(etat0(),d);save();closeModal();route()},"Remplacer")}catch(e){toast("Ce fichier n'est pas une sauvegarde de Passerelle.")}};
   $("#svX",m).onclick=()=>confirmer("Effacer toutes les données de Passerelle sur cet appareil ?",()=>{localStorage.removeItem(KEY);S=etat0();closeModal();route()},"Tout effacer")};
