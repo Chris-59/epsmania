@@ -392,6 +392,17 @@ body.lit .toast{bottom:146px}
 .plan-ed-d{grid-column:1/-1}
 .plan-ed .btn.on{background:var(--jaune);color:var(--jaune2)}
 @media (max-width:600px){.plan-ed{grid-template-columns:96px 44px 1fr auto auto auto}}
+/* planning : semaine, liste, navigation élève */
+.plan-sem{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.plan-j{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;min-height:104px}
+.plan-j:hover{border-color:var(--acc)}.plan-j.on{border:2px solid var(--acc)}.plan-j.auj{background:var(--bleu)}
+.plan-jn{font:800 16px var(--head)}.plan-jr{font-size:13px;color:var(--mute);display:inline-flex;gap:4px;align-items:center}.plan-jr svg{width:14px;height:14px}
+.plan-ji{display:flex;gap:4px;align-items:center}.plan-ji i{width:26px;height:26px;border-radius:7px;background:var(--bleu);color:var(--bleu2);display:grid;place-items:center}
+.plan-ji svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.plan-ji .pimg{width:22px;height:22px}.plan-ji b{font-size:12px;color:var(--mute)}
+.plan-j.auj .plan-ji i{background:#fff}
+.plan-ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.plan-ls li{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:10px}.plan-ls li.on{background:var(--bleu)}.plan-ls .sp{flex:1}
+.plan-nav{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:12px}.plan-nav>div{text-align:center}.plan-nav b{display:block;font:800 22px var(--head)}.plan-nav span{color:var(--mute)}
+@media (max-width:760px){.plan-sem{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.plan-j{padding:8px;min-height:90px}.plan-ji i:nth-child(n+3){display:none}}
 </style>
 </head>
 <body>
@@ -4500,23 +4511,71 @@ function planDetails(z,dire){const bascule=li=>{const d=li.querySelector(".plan-
  if(z.__pd){z.removeEventListener("click",z.__pd[0]);z.removeEventListener("keydown",z.__pd[1])}
  const c=e=>{if(e.target.closest("button,input,label"))return;const li=e.target.closest("li.a-d");if(li)bascule(li)};const k=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("li.a-d")){e.preventDefault();bascule(e.target)}};
  z.addEventListener("click",c);z.addEventListener("keydown",k);z.__pd=[c,k]}
-V.plan=a=>{S.plannings=S.plannings||[];if(a&&a!=="nouveau"){const p=S.plannings.find(x=>x.id===a);if(p)PL=JSON.parse(JSON.stringify(p))}if(!PL||a==="nouveau")PL={id:uid(),date:today(),items:[]};const P=PL;
- const sv=()=>{P.titre=planTitre(P.date);const o=S.plannings.findIndex(x=>x.id===P.id);const d=JSON.parse(JSON.stringify(P));d.items.forEach(x=>{delete x.ouvert;if(!x.d)delete x.d});if(o>=0)S.plannings[o]=d;else if(P.items.length)S.plannings.push(d);save()};
- $("#main").innerHTML=titre("Planning de la journée","L'emploi du temps de la journée en images : l'élève sait ce qui vient, quand, et voit le moment en cours. Aménagement : « Donner des repères visuels et temporels ».")+
- `<div class="g2"><div class="card stack"><div class="row"><label class="fld" style="flex:1"><span>Jour</span><input type="date" id="plD" value="${P.date}"></label></div>
+/* dates et répétitions : un jour précis, chaque semaine, ou semaine A / B */
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const dDe=s=>new Date(s+"T12:00:00");
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const plus=(s,n)=>{const d=dDe(s);d.setDate(d.getDate()+n);return ymd(d)};
+const lundiDe=s=>{const d=dDe(s);const w=(d.getDay()+6)%7;return plus(s,-w)};
+function lettreSem(s,semA){if(!semA)return "";const n=Math.round((dDe(lundiDe(s))-dDe(lundiDe(semA)))/864e5/7);return ((n%2)+2)%2===0?"A":"B"}
+function jourLong(s){try{return dDe(s).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}catch(e){return s}}
+const capJ=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function planNom(p){const r=p.rep||"jour";if(r==="hebdo")return "Chaque "+JOURS[p.jour];if(r==="ab")return capJ(JOURS[p.jour])+", semaine "+(p.sem||"A");return capJ(jourLong(p.date))+(p.off?" · pas de classe":"")}
+function planPour(plans,s,semA){const wd=dDe(s).getDay();const lt=lettreSem(s,semA);const der=a=>a.length?a[a.length-1]:null;
+ return der(plans.filter(p=>(p.rep||"jour")==="jour"&&p.date===s))||(lt?der(plans.filter(p=>p.rep==="ab"&&+p.jour===wd&&(p.sem||"A")===lt)):null)||der(plans.filter(p=>p.rep==="hebdo"&&+p.jour===wd))}
+const plansCls=()=>{const c=cls();return (S.plannings||[]).filter(p=>!p.cls||!c||p.cls===c.id)};
+let PLT=null;const planPublier=()=>{if(!DIR.actif)return;clearTimeout(PLT);PLT=setTimeout(()=>dirPublier(),1500)};
+V.plan=a=>{S.plannings=S.plannings||[];const semCour=()=>{const t=today();const w=dDe(t).getDay();return lundiDe(w===0||w===6?plus(t,2):t)};let semaine=V.plan.sem||semCour();
+ if(a&&a.startsWith("n-")){PL={id:uid(),cls:(cls()||{}).id,rep:"jour",date:a.slice(2),jour:dDe(a.slice(2)).getDay(),sem:lettreSem(a.slice(2),S.reglages.semA)||"A",items:[]};semaine=lundiDe(PL.date)}
+ else if(a&&a!=="nouveau"){const p=S.plannings.find(x=>x.id===a);if(p)PL=JSON.parse(JSON.stringify(p))}
+ if(!PL||a==="nouveau"){const d=today();PL={id:uid(),cls:(cls()||{}).id,rep:"jour",date:d,jour:dDe(d).getDay(),sem:"A",items:[]}}const P=PL;P.rep=P.rep||"jour";if(P.jour===undefined)P.jour=dDe(P.date||today()).getDay();
+ const sv=()=>{P.titre=planNom(P);const o=S.plannings.findIndex(x=>x.id===P.id);const d=JSON.parse(JSON.stringify(P));d.items.forEach(x=>{delete x.ouvert;if(!x.d)delete x.d});if(o>=0)S.plannings[o]=d;else if(P.items.length||P.off)S.plannings.push(d);save();planPublier();semaineDraw();listeDraw()};
+ $("#main").innerHTML=titre("Planning de la journée","L'emploi du temps en images : l'élève voit le planning du jour, sait ce qui vient et quand. Un planning peut valoir pour un jour précis, pour chaque semaine, ou pour la semaine A ou B. Aménagement : « Donner des repères visuels et temporels ».")+
+ `<div class="card stack" id="plW"></div>
+ <div class="g2" style="margin-top:18px"><div class="card stack"><div class="fld"><span>Ce planning vaut pour</span><div class="seg" id="plRp">${[["jour","Un jour précis"],["hebdo","Chaque semaine"],["ab","Semaine A ou B"]].map(([k,t])=>`<button data-r="${k}" class="${P.rep===k?"on":""}">${t}</button>`).join("")}</div></div>
+  <div class="row" id="plQd"></div>
   <div id="plL" class="stack"></div>
-  <div><span class="small mute">Ajouter un moment :</span><div class="plan-ch" id="plC">${Object.keys(MOMENTS_NOMS).filter(k=>k!=="autre").map(k=>`<button class="btn sm" data-m="${k}">${pictoM(k)}${esc(MOMENTS_NOMS[k])}</button>`).join("")}<button class="btn sm" data-m="autre">${ic("plus")} Autre</button></div></div>
-  <div class="row"><button class="btn sm" id="plJ">Journée type</button><button class="btn sm" id="plR">Reprendre un autre jour</button></div></div>
-  <div class="stack"><div class="card"><h3>Ce que voient les élèves</h3><div id="plV"></div></div>
-  <div class="row"><button class="btn pri" id="plS">${ic("send")} Donner aux élèves</button><button class="btn" id="plQ">${ic("qr")} Lien ou QR code</button><button class="btn" id="plP">${ic("print")} Imprimer</button></div>
-  ${S.plannings.length?`<div class="card"><h3>Plannings enregistrés</h3><ul>${S.plannings.slice().sort((x,y)=>y.date.localeCompare(x.date)).slice(0,10).map(p=>`<li><a href="#/plan/${p.id}">${esc(p.titre||planTitre(p.date))}</a></li>`).join("")}</ul></div>`:""}</div></div>`;
+  <div id="plAdd"><span class="small mute">Ajouter un moment :</span><div class="plan-ch" id="plC">${Object.keys(MOMENTS_NOMS).filter(k=>k!=="autre").map(k=>`<button class="btn sm" data-m="${k}">${pictoM(k)}${esc(MOMENTS_NOMS[k])}</button>`).join("")}<button class="btn sm" data-m="autre">${ic("plus")} Autre</button></div></div>
+  <div class="row"><button class="btn sm" id="plJ">Journée type</button><button class="btn sm" id="plR">Reprendre un autre planning</button></div></div>
+  <div class="stack"><div class="card"><h3 id="plVt">Ce que voient les élèves</h3><div id="plV"></div></div>
+  <div class="row"><button class="btn pri" id="plS">${ic("send")} Donner aux élèves</button><button class="btn" id="plCp">${ic("plus")} Copier</button><button class="btn" id="plP">${ic("print")} Imprimer</button><button class="btn dgr" id="plX">${ic("trash")} Supprimer</button></div>
+  <p class="small mute">Les élèves qui ont reçu « Ma journée » voient chaque jour le bon planning : vos changements arrivent d'eux-mêmes.</p>
+  <div class="card" id="plLs"></div></div></div>`;
+ function semaineDraw(){const z=$("#plW");if(!z)return;const PS=plansCls();const lt=lettreSem(semaine,S.reglages.semA);const jours=[0,1,2,3,4].map(k=>plus(semaine,k));const ab=PS.some(p=>p.rep==="ab");
+  z.innerHTML=`<div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" id="plWp" aria-label="Semaine précédente">‹</button><h3 style="margin:0">Semaine du ${esc(jourLong(semaine).replace(/^\S+\s/,""))}</h3><button class="btn sm" id="plWn" aria-label="Semaine suivante">›</button>${semaine!==semCour()?`<button class="btn sm" id="plWt">Cette semaine</button>`:""}</div>
+   <div class="row"><span class="small mute">Cette semaine est une semaine</span><div class="seg" id="plAB"><button data-l="A" class="${lt==="A"?"on":""}">A</button><button data-l="B" class="${lt==="B"?"on":""}">B</button></div></div></div>
+   <div class="plan-sem">${jours.map(j=>{const p=planPour(PS,j,S.reglages.semA);const auj=j===today();return `<button class="plan-j${auj?" auj":""}${p&&p.id===P.id?" on":""}" data-j="${j}"><span class="plan-jn">${esc(capJ(JOURS[dDe(j).getDay()]))} ${dDe(j).getDate()}</span>${p?(p.off?`<span class="small mute">Pas de classe</span>`:`<span class="plan-jr">${p.rep==="hebdo"?"Chaque semaine":p.rep==="ab"?"Semaine "+p.sem:"Ce jour"}</span><span class="plan-ji">${p.items.slice(0,4).map(x=>`<i>${pictoM(x.p,x.a)}</i>`).join("")}${p.items.length>4?`<b>+${p.items.length-4}</b>`:""}</span>`):`<span class="small mute">Rien de prévu</span><span class="plan-jr">${ic("plus")} Créer</span>`}</button>`}).join("")}</div>${!S.reglages.semA&&ab?`<p class="small mute">Indiquez si cette semaine est une semaine A ou B : Passerelle en déduit les semaines suivantes.</p>`:""}`;
+  $("#plWp").onclick=()=>{semaine=V.plan.sem=plus(semaine,-7);semaineDraw()};$("#plWn").onclick=()=>{semaine=V.plan.sem=plus(semaine,7);semaineDraw()};const wt=$("#plWt");if(wt)wt.onclick=()=>{semaine=V.plan.sem=semCour();semaineDraw()};
+  $("#plAB").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.reglages.semA=b.dataset.l==="A"?semaine:plus(semaine,-7);save();planPublier();semaineDraw();quand();prev()};
+  z.querySelector(".plan-sem").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const j=b.dataset.j;const p=planPour(plansCls(),j,S.reglages.semA);location.hash=p?"#/plan/"+p.id:"#/plan/n-"+j}}
+ function listeDraw(){const z=$("#plLs");if(!z)return;const PS=plansCls();if(!PS.length){z.hidden=true;return}z.hidden=false;
+  const grp=[["hebdo","Chaque semaine"],["ab","Semaine A et semaine B"],["jour","Jours précis"]];
+  z.innerHTML=`<h3>Plannings enregistrés</h3>${grp.map(([k,t])=>{const G=PS.filter(p=>(p.rep||"jour")===k).sort((x,y)=>k==="jour"?String(y.date).localeCompare(x.date):(+x.jour-+y.jour)||String(x.sem).localeCompare(y.sem));return G.length?`<p class="small mute" style="margin:10px 0 4px">${t}</p><ul class="plan-ls">${G.slice(0,k==="jour"?8:20).map(p=>`<li class="${p.id===P.id?"on":""}"><a href="#/plan/${p.id}">${esc(planNom(p))}</a><span class="sp"></span><button class="btn sm" data-cp="${p.id}" aria-label="Copier ${esc(planNom(p))}">${ic("plus")}</button><button class="btn sm dgr" data-x="${p.id}" aria-label="Supprimer ${esc(planNom(p))}">${ic("trash")}</button></li>`).join("")}</ul>`:""}).join("")}`;
+  z.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.cp)copier(b.dataset.cp);if(b.dataset.x)supprimer(b.dataset.x)}}
+ function copier(id){const src=id===P.id?P:S.plannings.find(p=>p.id===id);if(!src)return;if(id===P.id)sv();const n=JSON.parse(JSON.stringify(src));n.id=uid();delete n.titre;n.items.forEach(x=>delete x.ouvert);
+  if((n.rep||"jour")==="jour"){n.date=plus(n.date||today(),1);n.jour=dDe(n.date).getDay()}else if(n.rep==="ab")n.sem=n.sem==="A"?"B":"A";else n.jour=n.jour%7+1>6?1:n.jour%7+1;
+  n.titre=planNom(n);S.plannings.push(n);save();PL=null;location.hash="#/plan/"+n.id;toast("Copie créée : "+planNom(n)+". Changez le jour si besoin.")}
+ function supprimer(id){const p=id===P.id?P:S.plannings.find(x=>x.id===id);if(!p)return;confirmer("Supprimer le planning « "+planNom(p)+" » ?",()=>{S.plannings=S.plannings.filter(x=>x.id!==id);save();planPublier();if(id===P.id){PL=null;location.hash="#/plan/nouveau";V.plan("nouveau")}else listeDraw(),semaineDraw()},"Supprimer")}
+ function quand(){const z=$("#plQd");const r=P.rep;$$("#plRp button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
+  const selJ=`<label class="fld"><span>Jour</span><select id="plJo">${[1,2,3,4,5,6].map(k=>`<option value="${k}"${+P.jour===k?" selected":""}>${capJ(JOURS[k])}</option>`).join("")}</select></label>`;
+  z.innerHTML=r==="jour"?`<label class="fld" style="flex:1"><span>Date</span><input type="date" id="plD" value="${P.date||today()}"></label><label class="chk" style="align-self:end"><input type="checkbox" id="plOff"${P.off?" checked":""}><span>Pas de classe ce jour-là</span></label>`
+   :r==="hebdo"?selJ+`<p class="small mute" style="align-self:end;flex:1">Ce planning revient chaque semaine, sauf un jour qui a son propre planning.</p>`
+   :selJ+`<div class="fld"><span>Semaine</span><div class="seg" id="plSm"><button data-s="A" class="${P.sem!=="B"?"on":""}">A</button><button data-s="B" class="${P.sem==="B"?"on":""}">B</button></div></div>${S.reglages.semA?"":`<p class="small mute" style="flex:1">Indiquez en haut si cette semaine est une semaine A ou B.</p>`}`;
+  const d=$("#plD");if(d)d.onchange=e=>{P.date=e.target.value||today();P.jour=dDe(P.date).getDay();semaine=V.plan.sem=lundiDe(P.date);sv();prev()};
+  const o=$("#plOff");if(o)o.onchange=e=>{P.off=e.target.checked;if(!P.off)delete P.off;sv();draw()};
+  const j=$("#plJo");if(j)j.onchange=e=>{P.jour=+e.target.value;sv();prev()};
+  const s=$("#plSm");if(s)s.onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;P.sem=b.dataset.s;sv();quand()};
+  const off=P.rep==="jour"&&P.off;["plL","plAdd"].forEach(id=>{const x=$("#"+id);if(x)x.hidden=off});$("#plJ").parentNode.hidden=off}
+ $("#plRp").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;P.rep=b.dataset.r;if(P.rep!=="jour")delete P.off;if(P.rep!=="jour"&&(!P.jour||P.jour>6))P.jour=1;if(P.rep==="ab"&&!P.sem)P.sem=lettreSem(P.date||today(),S.reglages.semA)||"A";sv();quand();draw()};
+ const dateVue=()=>P.rep==="jour"?P.date:(()=>{for(let k=0;k<14;k++){const j=plus(semaine,k);if(dDe(j).getDay()===+P.jour&&(P.rep!=="ab"||!S.reglages.semA||lettreSem(j,S.reglages.semA)===P.sem))return j}return plus(semaine,(+P.jour+6)%7)})();
+ const prev=()=>{const j=dateVue();$("#plVt").textContent="Ce que voient les élèves · "+capJ(jourLong(j));$("#plV").innerHTML=P.rep==="jour"&&P.off?`<p class="mute">« Pas de classe aujourd'hui. »</p>`:P.items.length?planListe(P.items,{cur:planCourant(P.items,j)}):`<p class="mute small">Le planning apparaîtra ici.</p>`};
  const suiv=()=>{const l=P.items[P.items.length-1];const m=l?hmin(l.h):null;if(m===null)return "";const n=m+30;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
- const draw=()=>{$("#plL").innerHTML=P.items.length?P.items.map((x,i)=>`<div class="plan-ed"><input type="time" value="${esc(x.h||"")}" data-h="${i}" aria-label="Heure"><button class="btn sm plan-pb" data-pp="${i}" aria-label="Changer l'image">${pictoM(x.p,x.a)}</button><input value="${esc(x.t||"")}" data-t="${i}" aria-label="Moment"><button class="btn sm${x.d?" on":""}" data-dt="${i}" aria-label="Information en plus" title="Information en plus">${ic("info")}</button><button class="btn sm" data-up="${i}" aria-label="Monter"${i?"":" disabled"}>▲</button><button class="btn sm dgr" data-del="${i}" aria-label="Retirer">${ic("trash")}</button>${x.d||x.ouvert?`<input class="plan-ed-d" data-d="${i}" value="${esc(x.d||"")}" placeholder="Information en plus : salle, matériel, intervenant, ce qu'on va faire…" aria-label="Information en plus">`:""}</div>`).join(""):`<p class="mute">Touchez un moment ci-dessous, ou « Journée type » pour partir d'une journée déjà remplie.</p>`;$("#plV").innerHTML=P.items.length?planListe(P.items,{cur:planCourant(P.items,P.date)}):`<p class="mute small">Le planning apparaîtra ici.</p>`};draw();planDetails($("#plV"));
- $("#plD").onchange=e=>{P.date=e.target.value||today();sv();draw()};
+ const draw=()=>{$("#plL").innerHTML=P.items.length?P.items.map((x,i)=>`<div class="plan-ed"><input type="time" value="${esc(x.h||"")}" data-h="${i}" aria-label="Heure"><button class="btn sm plan-pb" data-pp="${i}" aria-label="Changer l'image">${pictoM(x.p,x.a)}</button><input value="${esc(x.t||"")}" data-t="${i}" aria-label="Moment"><button class="btn sm${x.d?" on":""}" data-dt="${i}" aria-label="Information en plus" title="Information en plus">${ic("info")}</button><button class="btn sm" data-up="${i}" aria-label="Monter"${i?"":" disabled"}>▲</button><button class="btn sm dgr" data-del="${i}" aria-label="Retirer">${ic("trash")}</button>${x.d||x.ouvert?`<input class="plan-ed-d" data-d="${i}" value="${esc(x.d||"")}" placeholder="Information en plus : salle, matériel, intervenant, ce qu'on va faire…" aria-label="Information en plus">`:""}</div>`).join(""):`<p class="mute">Touchez un moment ci-dessous, ou « Journée type » pour partir d'une journée déjà remplie.</p>`;prev()};
+ semaineDraw();listeDraw();quand();draw();planDetails($("#plV"));
  $("#plC").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const k=b.dataset.m;P.items.push({h:suiv(),p:k,t:k==="autre"?"":MOMENTS_NOMS[k]});P.items.sort((x,y)=>(hmin(x.h)??9999)-(hmin(y.h)??9999));sv();draw()};
  $("#plJ").onclick=()=>{const go=()=>{P.items=JOURNEE_TYPE.map(([h,p,t])=>({h,p,t}));sv();draw()};P.items.length?confirmer("Remplacer le planning par une journée type ?",go,"Remplacer"):go()};
- $("#plR").onclick=()=>{const L=S.plannings.filter(p=>p.id!==P.id);if(!L.length)return toast("Aucun autre planning enregistré.");const m=modal(`<h2>Reprendre un autre jour</h2><ul>${L.map(p=>`<li><button class="link" data-r="${p.id}">${esc(p.titre||planTitre(p.date))}</button></li>`).join("")}</ul><div class="row end"><button class="btn ghost" data-close>Annuler</button></div>`);m.onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;P.items=JSON.parse(JSON.stringify(L.find(p=>p.id===b.dataset.r).items));closeModal();sv();draw()}};
- $("#plL").oninput=e=>{const h=e.target.dataset.h,t=e.target.dataset.t;const dd=e.target.dataset.d;if(h!==undefined)P.items[+h].h=e.target.value;if(t!==undefined)P.items[+t].t=e.target.value;if(dd!==undefined){P.items[+dd].d=e.target.value;const bt=$(`[data-dt="${dd}"]`);if(bt)bt.classList.toggle("on",!!e.target.value.trim())}sv();$("#plV").innerHTML=planListe(P.items,{cur:planCourant(P.items,P.date)})};
+ $("#plR").onclick=()=>{const L=plansCls().filter(p=>p.id!==P.id&&p.items&&p.items.length);if(!L.length)return toast("Aucun autre planning enregistré.");const m=modal(`<h2>Reprendre un autre planning</h2><p class="mute">Ses moments remplacent ceux de ce planning.</p><ul>${L.map(p=>`<li><button class="link" data-r="${p.id}">${esc(planNom(p))}</button></li>`).join("")}</ul><div class="row end"><button class="btn ghost" data-close>Annuler</button></div>`);m.onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;P.items=JSON.parse(JSON.stringify(L.find(p=>p.id===b.dataset.r).items));closeModal();sv();draw()}};
+ $("#plL").oninput=e=>{const h=e.target.dataset.h,t=e.target.dataset.t,dd=e.target.dataset.d;if(h!==undefined)P.items[+h].h=e.target.value;if(t!==undefined)P.items[+t].t=e.target.value;if(dd!==undefined){P.items[+dd].d=e.target.value;const bt=$(`[data-dt="${dd}"]`);if(bt)bt.classList.toggle("on",!!e.target.value.trim())}sv();prev()};
  $("#plL").onchange=e=>{if(e.target.dataset.h!==undefined){P.items.sort((x,y)=>(hmin(x.h)??9999)-(hmin(y.h)??9999));sv();draw()}};
  $("#plL").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.dt!==undefined){const x=P.items[+d.dt];x.ouvert=!(x.ouvert||x.d);if(!x.ouvert&&!x.d)delete x.ouvert;draw();const f=$(`[data-d="${d.dt}"]`);if(f)f.focus()}
@@ -4524,9 +4583,10 @@ V.plan=a=>{S.plannings=S.plannings||[];if(a&&a!=="nouveau"){const p=S.plannings.
   else if(d.up!==undefined){const i=+d.up;if(i>0){[P.items[i-1],P.items[i]]=[P.items[i],P.items[i-1]];sv();draw()}}
   else if(d.pp!==undefined){const i=+d.pp;const x=P.items[i];const m=modal(`<h2>Image du moment</h2><div class="plan-ch">${Object.keys(MOMENTS).map(k=>`<button class="btn sm" data-k="${k}">${pictoM(k)}${esc(MOMENTS_NOMS[k]||k)}</button>`).join("")}</div><div class="row end" style="margin-top:12px"><button class="btn" id="ppA">${ic("search")} Chercher un pictogramme</button><button class="btn ghost" data-close>Annuler</button></div>`);
    m.onclick=ev=>{const k=ev.target.closest("[data-k]");if(k){x.p=k.dataset.k;delete x.a;closeModal();sv();draw()}};$("#ppA",m).onclick=()=>{closeModal();choisirPicto(x.t,r=>{x.a=r.id;sv();draw()})}}};
- $("#plS").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();envoyer("planning",P.id,P.titre)};
- $("#plQ").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();partagerLien({k:"planning",titre:P.titre,date:P.date,items:P.items})};
- $("#plP").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();imprimerPages([pageDoc(P.titre,planListe(P.items,{}).replace(/<div class="plan-d" hidden>/g,'<div class="plan-d">'))])}};
+ $("#plS").onclick=()=>{if(!plansCls().length&&!P.items.length)return toast("Ajoutez d'abord des moments.");sv();envoyer("planning","agenda","Ma journée")};
+ $("#plCp").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");copier(P.id)};
+ $("#plX").onclick=()=>{if(!S.plannings.some(x=>x.id===P.id)){PL=null;V.plan("nouveau");return}supprimer(P.id)};
+ $("#plP").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();const j=dateVue();imprimerPages([pageDoc(capJ(jourLong(j)),planListe(P.items,{}).replace(/<div class="plan-d" hidden>/g,'<div class="plan-d">'),esc(planNom(P)))])}};
 
 /* ===================== Passerelle : mode élève et séance en direct ===================== */
 /* EL : l'état du mode élève. local = même appareil que l'enseignant ; sinon tablette (lien ou direct) */
@@ -4540,7 +4600,7 @@ function contenuTravail(t,e){const v=t.var||{};
  if(t.type==="paquet"){const p=S.paquets.find(y=>y.id===t.ref);return p&&{titre:p.titre,cartes:p.cartes,qcm:p.qcm}}
  if(t.type==="consigne"){const c=S.consignes.find(y=>y.id===t.ref);return c&&{titre:t.titre,etapes:c.etapes}}
  if(t.type==="capsule"){const c=S.capsules.find(y=>y.id===t.ref);return c&&{titre:c.titre,segs:c.segs,vocal:c.type==="vocal",aud:c.audio?{k:c.id,v:c.audioV||1,s:audSlot(c.id),m:c.mime||"audio/webm"}:null}}
- if(t.type==="planning"){const p=(S.plannings||[]).find(y=>y.id===t.ref);return p&&{titre:p.titre,date:p.date,items:p.items}}
+ if(t.type==="planning"){if(t.ref==="agenda"){const c=S.classes.find(x=>x.eleves.some(y=>y.id===e.id));const PS=(S.plannings||[]).filter(p=>!p.cls||!c||p.cls===c.id).map(p=>({rep:p.rep||"jour",date:p.date,jour:p.jour,sem:p.sem,off:p.off,items:p.items}));return {titre:"Ma journée",agenda:true,semA:S.reglages.semA||"",plans:PS}}const p=(S.plannings||[]).find(y=>y.id===t.ref);return p&&{titre:p.titre,date:p.date,items:p.items}}
  if(t.type==="fiche"){const f=S.fiches.find(y=>y.id===t.ref);return f&&{titre:f.titre,consigne:f.consigne,texte:f.texte,couleurs:f.couleurs,cibles:f.cibles}}
  if(t.type==="ecrire"){const s=(S.ecrits.sujets||[]).find(y=>y.id===t.ref);return s&&{titre:s.consigne,consigne:s.consigne,plan:s.plan}}
  return null}
@@ -4721,13 +4781,18 @@ function elPauseOuvrir(){stopParler();let n=60,tm=null;const m=modal(`<div class
 const BUTS={vocal:"Touche le grand bouton pour écouter le message. Tu peux l'écouter plusieurs fois.",planning:"Regarde ce qui vient aujourd'hui. Le moment en cours est en couleur. Touche un moment avec un i pour en savoir plus. Coche ce qui est fait.",texte:"Lis ou écoute le texte. Tu peux surligner des mots. Puis réponds à l'oral ou à l'écrit.",dictee:"Écoute chaque phrase et écris ce qui manque. Tu peux réécouter autant de fois que tu veux.",paquet:"Révise avec les cartes ou les questions. Tu peux écouter chaque question.",consigne:"Écoute chaque étape, fais-la, puis coche « Fait ».",capsule:"Écoute l'explication. Tu peux la réécouter.",fiche:"Choisis un surligneur et touche les bonnes réponses.",ecrire:"Écris ton texte. Les mots proposés et le micro peuvent t'aider."};
 function elBut(m,type){const t=BUTS[type];const h=m.querySelector("h1");if(!t||!h)return;h.insertAdjacentHTML("afterend",`<div class="but">${ic("info")}<span><b>Ce que tu vas faire :</b> ${t}</span><button class="btn sm" id="butE" aria-label="Écouter ce que tu vas faire">${ic("play")}</button></div>`);$("#butE").onclick=()=>parler(t)}
 
-ELV.planning=(m,t)=>{const c=t.c;const faits=((EL.data.plans||{})[t.id])||{};const cur=planCourant(c.items,c.date);const suiv=cur+1<c.items.length?c.items[cur+1]:null;
+ELV.planning=(m,t,vu)=>{const c0=t.c;const aj=today();let j=vu||aj;let c=c0;let cle=t.id;
+ if(c0.agenda){const p=planPour(c0.plans||[],j,c0.semA);c={titre:"Ma journée",date:j,items:p&&!p.off?p.items:[],off:p&&p.off};cle=t.id+":"+j}
+ const faits=((EL.data.plans||{})[cle])||{};const cur=planCourant(c.items,j);const suiv=cur+1<c.items.length?c.items[cur+1]:(cur<0&&j===aj?c.items.find(x=>(hmin(x.h)??-1)>new Date().getHours()*60+new Date().getMinutes()):null);
  const dire=x=>(x.h?"À "+hdire(x.h)+" : ":"")+x.t+(x.d?". "+x.d:"");
- m.innerHTML=`<h1>${esc(c.titre||"Ma journée")}</h1>${cur>=0?`<div class="card plan-mt"><div><span class="small mute">Maintenant</span><b>${esc(c.items[cur].t)}</b></div>${suiv?`<div><span class="small mute">Ensuite, à ${esc(hvoir(suiv.h))}</span><b>${esc(suiv.t)}</b></div>`:""}<button class="btn" id="plMn">${ic("play")} Écouter</button></div>`:""}${planListe(c.items,{cur,cocher:true,ecouter:true,faits})}<div class="row" style="margin-top:12px"><button class="btn pri bigbtn" id="plTo">${ic("play")} Écouter toute la journée</button><button class="btn bigbtn" id="plSt">${ic("stop")}</button></div>`;
- let r=null;$("#plTo").onclick=()=>{r&&r.stop();r=lireSuite(c.items.map(dire),{vitesse:.85,pause:600,debut:k=>$$("[data-pl]",m).forEach((p,j)=>p.classList.toggle("lu",j===k))})};$("#plSt").onclick=()=>{r&&r.stop();stopParler()};
- const mn=$("#plMn");if(mn)mn.onclick=()=>parler("Maintenant : "+c.items[cur].t+"."+(suiv?" Ensuite, "+dire(suiv)+".":""));
+ const nav=c0.agenda?`<div class="plan-nav"><button class="btn bigbtn" id="plPv" aria-label="Jour d'avant">‹</button><div><b>${esc(j===aj?"Aujourd'hui":j===plus(aj,1)?"Demain":j===plus(aj,-1)?"Hier":"")}</b><span>${esc(capJ(jourLong(j)))}</span></div><button class="btn bigbtn" id="plNx" aria-label="Jour d'après">›</button></div>`:"";
+ const vide=c.off?"Pas de classe ce jour-là.":"Pas de planning pour ce jour.";
+ m.innerHTML=`<h1>${esc(c0.agenda?"Ma journée":(c.titre||"Ma journée"))}</h1>${nav}${cur>=0||suiv?`<div class="card plan-mt">${cur>=0?`<div><span class="small mute">Maintenant</span><b>${esc(c.items[cur].t)}</b></div>`:`<div><span class="small mute">Pas encore commencé</span><b>…</b></div>`}${suiv?`<div><span class="small mute">Ensuite, à ${esc(hvoir(suiv.h))}</span><b>${esc(suiv.t)}</b></div>`:"<div></div>"}<button class="btn" id="plMn">${ic("play")} Écouter</button></div>`:""}${c.items.length?planListe(c.items,{cur,cocher:j===aj,ecouter:true,faits}):`<div class="card empty">${esc(vide)}</div>`}${c.items.length?`<div class="row" style="margin-top:12px"><button class="btn pri bigbtn" id="plTo">${ic("play")} Écouter toute la journée</button><button class="btn bigbtn" id="plSt">${ic("stop")}</button></div>`:""}`;
+ if(c0.agenda){$("#plPv").onclick=()=>{stopParler();ELV.planning(m,t,plus(j,-1));elBut(m,"planning")};$("#plNx").onclick=()=>{stopParler();ELV.planning(m,t,plus(j,1));elBut(m,"planning")}}
+ let r=null;const to=$("#plTo");if(to)to.onclick=()=>{r&&r.stop();r=lireSuite(c.items.map(dire),{vitesse:.85,pause:600,debut:k=>$$("[data-pl]",m).forEach((p,x)=>p.classList.toggle("lu",x===k))})};const st=$("#plSt");if(st)st.onclick=()=>{r&&r.stop();stopParler()};
+ const mn=$("#plMn");if(mn)mn.onclick=()=>parler((cur>=0?"Maintenant : "+c.items[cur].t+".":"")+(suiv?" Ensuite, "+dire(suiv)+".":""));
  m.onclick=e=>{const b=e.target.closest("[data-ec]");if(b)parler(dire(c.items[+b.dataset.ec]))};planDetails(m,i=>{const x=c.items[i];if(x&&x.d)parler(x.d)});
- m.onchange=e=>{const i=e.target.dataset.fait;if(i===undefined)return;EL.data.plans=EL.data.plans||{};const f=EL.data.plans[t.id]=EL.data.plans[t.id]||{};f[i]=e.target.checked;elSave();e.target.closest("li").classList.toggle("coche",e.target.checked)}};
+ m.onchange=e=>{const i=e.target.dataset.fait;if(i===undefined)return;EL.data.plans=EL.data.plans||{};const f=EL.data.plans[cle]=EL.data.plans[cle]||{};f[i]=e.target.checked;elSave();e.target.closest("li").classList.toggle("coche",e.target.checked)}};
 
 init();
 </script>
