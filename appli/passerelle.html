@@ -345,7 +345,7 @@ body.lit .toast{bottom:146px}
 .cj-c li button{padding:4px 10px}
 
 /* en-tête du mode élève : le prénom reste lisible */
-.top .brand.el{flex:0 1 auto;min-width:min(9em,40vw)}.top .brand.el>span{min-width:0}
+.top .brand.bel{flex:0 1 auto;min-width:min(9em,40vw)}.top .brand.bel>span{min-width:0}
 /* consignes : étapes lisibles quand la colonne est étroite */
 #csE{container-type:inline-size}
 @container (max-width:620px){#csE .etape{grid-template-columns:56px 1fr}#csE .etape .pic{width:56px;height:56px}#csE .etape>.row{grid-column:1/-1;justify-content:flex-end}#csE .etape .t{font-size:19px}}
@@ -4437,7 +4437,7 @@ function elResultat(r){const q="Comment ça s'est passé ?";let ress="",aide=new
 function elEnvoyerResultat(r){r=Object.assign({id:uid(),date:today(),h:new Date().toTimeString().slice(0,5),eleve:EL.data.id},r);EL.data.faits=EL.data.faits||{};EL.data.faits[r.travail]=r.score||"fait";
  if(EL.local){S.resultats.push(r);localStorage.setItem(KEY,JSON.stringify(S))}else{EL.data.resultats=(EL.data.resultats||[]).concat([r]);elSave();dirEnvoyerResultat(r)}
  toast(EL.local?"Travail enregistré.":DIR.st==="ok"?"Envoyé à ton enseignant.":"Enregistré sur la tablette.")}
-function elEntete(){const t=$(".top .in");t.innerHTML=`<span class="brand el">${ic("eye")}<span>${esc(EL.data.ps)}<small>Mon travail</small></span></span><span class="sp"></span>${EL.data.lk?`<span class="tb live" title="Séance en direct"><span class="dot ${DIR.st==="ok"?"on":DIR.st==="conn"?"wait":"bad"}"></span><span class="lbl">En direct</span></span>`:""}${elProfil().choix!==false?`<button class="tb" id="elAff" aria-label="Régler mon affichage"><b style="font-size:17px">Aa</b><span class="lbl">Affichage</span></button>`:""}<button class="tb" id="elPause" aria-label="Pause" title="Pause">${ic("pause")}<span class="lbl">Pause</span></button><button class="tb" id="elHome">Mon travail</button><button class="tb" id="elQ" aria-label="Quitter" title="Quitter">${ic("lock")}<span class="lbl">Quitter</span></button>`;
+function elEntete(){const t=$(".top .in");t.innerHTML=`<span class="brand bel">${ic("eye")}<span>${esc(EL.data.ps)}<small>Mon travail</small></span></span><span class="sp"></span>${EL.data.lk?`<span class="tb live" title="Séance en direct"><span class="dot ${DIR.st==="ok"?"on":DIR.st==="conn"?"wait":"bad"}"></span><span class="lbl">En direct</span></span>`:""}${elProfil().choix!==false?`<button class="tb" id="elAff" aria-label="Régler mon affichage"><b style="font-size:17px">Aa</b><span class="lbl">Affichage</span></button>`:""}<button class="tb" id="elPause" aria-label="Pause" title="Pause">${ic("pause")}<span class="lbl">Pause</span></button><button class="tb" id="elHome">Mon travail</button><button class="tb" id="elQ" aria-label="Quitter" title="Quitter">${ic("lock")}<span class="lbl">Quitter</span></button>`;
  $("#elHome").onclick=()=>{location.hash="#/e"};const af=$("#elAff");if(af)af.onclick=elAffichage;$("#elPause").onclick=elPauseOuvrir;$("#elQ").onclick=elQuitter}
 const ELV={};
 function elRoute(){if(!EL.data)return;stopParler();$("#navbar").hidden=true;elEntete();const h=location.hash.replace(/^#\/?/,"").split("/");const id=h[1];const t=id&&EL.data.travaux.find(x=>x.id===id);const m=$("#main");m.innerHTML="";
