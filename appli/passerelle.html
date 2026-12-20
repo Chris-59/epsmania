@@ -403,6 +403,10 @@ body.lit .toast{bottom:146px}
 .plan-ls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.plan-ls li{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:10px}.plan-ls li.on{background:var(--bleu)}.plan-ls .sp{flex:1}
 .plan-nav{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:12px}.plan-nav>div{text-align:center}.plan-nav b{display:block;font:800 22px var(--head)}.plan-nav span{color:var(--mute)}
 @media (max-width:760px){.plan-sem{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.plan-j{padding:8px;min-height:90px}.plan-ji i:nth-child(n+3){display:none}}
+/* import du cahier journal */
+.cj-l{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:46vh;overflow:auto}
+.cj-r{display:grid;grid-template-columns:24px 64px 44px 1fr;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer}
+.cj-r .plan-p{width:40px;height:40px}.cj-r .plan-p svg{width:26px;height:26px}.cj-r b{display:block}.cj-r small{display:block;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
@@ -4536,7 +4540,7 @@ V.plan=a=>{S.plannings=S.plannings||[];const semCour=()=>{const t=today();const 
   <div class="row" id="plQd"></div>
   <div id="plL" class="stack"></div>
   <div id="plAdd"><span class="small mute">Ajouter un moment :</span><div class="plan-ch" id="plC">${Object.keys(MOMENTS_NOMS).filter(k=>k!=="autre").map(k=>`<button class="btn sm" data-m="${k}">${pictoM(k)}${esc(MOMENTS_NOMS[k])}</button>`).join("")}<button class="btn sm" data-m="autre">${ic("plus")} Autre</button></div></div>
-  <div class="row"><button class="btn sm" id="plJ">Journée type</button><button class="btn sm" id="plR">Reprendre un autre planning</button></div></div>
+  <div class="row"><button class="btn sm" id="plJ">Journée type</button><button class="btn sm" id="plR">Reprendre un autre planning</button><button class="btn sm" id="plIm">${ic("file")} Importer un cahier journal</button></div></div>
   <div class="stack"><div class="card"><h3 id="plVt">Ce que voient les élèves</h3><div id="plV"></div></div>
   <div class="row"><button class="btn pri" id="plS">${ic("send")} Donner aux élèves</button><button class="btn" id="plCp">${ic("plus")} Copier</button><button class="btn" id="plP">${ic("print")} Imprimer</button><button class="btn dgr" id="plX">${ic("trash")} Supprimer</button></div>
   <p class="small mute">Les élèves qui ont reçu « Ma journée » voient chaque jour le bon planning : vos changements arrivent d'eux-mêmes.</p>
@@ -4574,6 +4578,7 @@ V.plan=a=>{S.plannings=S.plannings||[];const semCour=()=>{const t=today();const 
  semaineDraw();listeDraw();quand();draw();planDetails($("#plV"));
  $("#plC").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const k=b.dataset.m;P.items.push({h:suiv(),p:k,t:k==="autre"?"":MOMENTS_NOMS[k]});P.items.sort((x,y)=>(hmin(x.h)??9999)-(hmin(y.h)??9999));sv();draw()};
  $("#plJ").onclick=()=>{const go=()=>{P.items=JOURNEE_TYPE.map(([h,p,t])=>({h,p,t}));sv();draw()};P.items.length?confirmer("Remplacer le planning par une journée type ?",go,"Remplacer"):go()};
+ $("#plIm").onclick=()=>importerCahier(P,(items,date)=>{P.items=items;if(date&&P.rep==="jour"){P.date=date;P.jour=dDe(date).getDay();semaine=V.plan.sem=lundiDe(date)}sv();quand();draw()});
  $("#plR").onclick=()=>{const L=plansCls().filter(p=>p.id!==P.id&&p.items&&p.items.length);if(!L.length)return toast("Aucun autre planning enregistré.");const m=modal(`<h2>Reprendre un autre planning</h2><p class="mute">Ses moments remplacent ceux de ce planning.</p><ul>${L.map(p=>`<li><button class="link" data-r="${p.id}">${esc(planNom(p))}</button></li>`).join("")}</ul><div class="row end"><button class="btn ghost" data-close>Annuler</button></div>`);m.onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;P.items=JSON.parse(JSON.stringify(L.find(p=>p.id===b.dataset.r).items));closeModal();sv();draw()}};
  $("#plL").oninput=e=>{const h=e.target.dataset.h,t=e.target.dataset.t,dd=e.target.dataset.d;if(h!==undefined)P.items[+h].h=e.target.value;if(t!==undefined)P.items[+t].t=e.target.value;if(dd!==undefined){P.items[+dd].d=e.target.value;const bt=$(`[data-dt="${dd}"]`);if(bt)bt.classList.toggle("on",!!e.target.value.trim())}sv();prev()};
  $("#plL").onchange=e=>{if(e.target.dataset.h!==undefined){P.items.sort((x,y)=>(hmin(x.h)??9999)-(hmin(y.h)??9999));sv();draw()}};
@@ -4587,6 +4592,42 @@ V.plan=a=>{S.plannings=S.plannings||[];const semCour=()=>{const t=today();const 
  $("#plCp").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");copier(P.id)};
  $("#plX").onclick=()=>{if(!S.plannings.some(x=>x.id===P.id)){PL=null;V.plan("nouveau");return}supprimer(P.id)};
  $("#plP").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();const j=dateVue();imprimerPages([pageDoc(capJ(jourLong(j)),planListe(P.items,{}).replace(/<div class="plan-d" hidden>/g,'<div class="plan-d">'),esc(planNom(P)))])}};
+
+/* ---------- importer un cahier journal pour remplir le planning ---------- */
+const CJ_CLES=[["accueil",/accueil|rituel|appel|entr[ée]e en classe|date du jour|m[ée]t[ée]o/i],["recre",/r[ée]cr[ée]/i],["cantine",/cantine|repas|d[ée]jeuner|pause m[ée]ridienne|restauration/i],["sport",/\beps\b|sport|motricit|piscine|natation|gym|athl[ée]|danse|jeux? collectifs?|course|v[ée]lo/i],["maths",/math|num[ée]ration|calcul|g[ée]om[ée]trie|probl[èe]me|mesure|grandeurs|nombre/i],["lecture",/lecture|litt[ée]rature|compr[ée]hension|phonolog|d[ée]chiffr|biblioth[èe]que|album/i],["ecriture",/[ée]criture|production d.[ée]crit|r[ée]daction|copie|graphisme|orthographe|grammaire|conjugaison|vocabulaire|dict[ée]e|[ée]tude de la langue|fran[çc]ais/i],["arts",/arts? plastiques?|arts? visuels?|dessin|peinture|bricolage|arts?\b/i],["musique",/musique|chant|chorale|[ée]ducation musicale|comptine/i],["langue",/anglais|langue vivante|\blv[ae]?\b|espagnol|allemand|italien|occitan|catalan/i],["sciences",/sciences?|questionner le monde|d[ée]couverte du monde|technolog|histoire|g[ée]ographie|exp[ée]rience/i],["calme",/calme|sieste|relaxation|repos|d[ée]tente|yoga|retour au calme/i],["sortie",/sortie (?!des classes)|bus|mus[ée]e|visite/i],["rangement",/rangement|ranger/i],["maison",/sortie des classes|fin de (la )?journ[ée]e|d[ée]part|retour (?:à|a) la maison|garderie|[ée]tude du soir/i]];
+const CJ_MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function cjDate(t){let m=/(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/.exec(t);if(m){const y=+m[3]<100?2000+ +m[3]:+m[3];return y+"-"+String(+m[2]).padStart(2,"0")+"-"+String(+m[1]).padStart(2,"0")}
+ m=new RegExp("(?:lundi|mardi|mercredi|jeudi|vendredi|samedi)?\\s*(\\d{1,2})(?:er)?\\s+("+CJ_MOIS.join("|").replace(/é/g,"[ée]").replace(/û/g,"[uû]")+")\\s*(\\d{4})?","i").exec(t);
+ if(m){const mo=CJ_MOIS.findIndex(x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"")===m[2].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""))+1;if(mo<1)return "";const now=new Date();let y=m[3]?+m[3]:now.getFullYear();if(!m[3]&&mo<now.getMonth()-3)y++;return y+"-"+String(mo).padStart(2,"0")+"-"+String(+m[1]).padStart(2,"0")}return ""}
+function cjCle(t){for(const [k,re] of CJ_CLES)if(re.test(t))return k;return "autre"}
+function cahierEnMoments(texte){const H=/(?:^|[^\d])(\d{1,2})\s*(?:h|H|:)\s*(\d{2})?(?:\s*(?:-|–|—|à|a)\s*\d{1,2}\s*(?:h|H|:)\s*(?:\d{2})?)?/;const out=[];let der=null;
+ String(texte||"").replace(/\r/g,"").split(/\n+/).map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean).forEach(l=>{const m=H.exec(l);const hh=m?+m[1]:-1;
+  if(m&&hh>=7&&hh<=18){const h=String(hh).padStart(2,"0")+":"+String(+(m[2]||0)).padStart(2,"0");let rest=(l.slice(0,m.index)+" "+l.slice(m.index+m[0].length)).replace(/^[\s|:;,.–—-]+/,"").trim();
+   const cells=rest.split(/\s*\|\s*|\t| {3,}| – | — | : /).map(x=>x.trim()).filter(Boolean);const lab=cells[0]||"";const k=cjCle(lab+" "+(cells[1]||""));
+   const t=lab&&lab.length<=32?lab.charAt(0).toUpperCase()+lab.slice(1):(MOMENTS_NOMS[k]||"Moment");der={h,p:k,t:k==="autre"&&!lab?"Moment":t,d:cells.slice(1).join(" · ").slice(0,180)};out.push(der)}
+  else if(der&&der.d.length<180&&!/^(lundi|mardi|mercredi|jeudi|vendredi|samedi|cahier|journ[ée]e|date|horaire|domaine|objectif|d[ée]roulement|mat[ée]riel)\b/i.test(l))der.d=(der.d?der.d+" · ":"")+l.slice(0,180-der.d.length)});
+ const vu=new Set();return out.filter(x=>{if(vu.has(x.h))return false;vu.add(x.h);return true}).sort((a,b)=>hmin(a.h)-hmin(b.h))}
+async function lireCahier(f,prog){const n=f.name.toLowerCase();if(/\.docx$/.test(n)){const html=await lireWord(f);const d=document.createElement("div");d.innerHTML=html;const L=[];
+  [...d.children].forEach(x=>{if(x.tagName==="TABLE")x.querySelectorAll("tr").forEach(tr=>L.push([...tr.children].map(td=>td.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join(" | ")));else L.push(x.textContent.trim())});return L.filter(Boolean).join("\n")}
+ if(/\.(csv|tsv)$/.test(n))return (await f.text()).replace(/[;,\t]/g," | ");return lireFichier(f,prog)}
+function importerCahier(P,fin){const m=modal(`<h2>Importer un cahier journal</h2><p class="mute">Passerelle repère les horaires et les matières de votre cahier journal, puis vous montre les moments trouvés avant de remplir le planning. Rien ne quitte l'appareil.</p>
+ <div class="row"><button class="btn pri" id="cjF">${ic("file")} Choisir un fichier</button><span class="small mute">Word, PDF, photo, ou tableau CSV</span></div>
+ <label class="fld" style="margin-top:10px"><span>Ou collez le texte du cahier journal</span><textarea id="cjT" style="min-height:110px" placeholder="8h30 Accueil, rituels&#10;8h45 Lecture : compréhension de l'album&#10;9h30 Mathématiques : numération jusqu'à 100"></textarea></label>
+ <div class="row"><button class="btn" id="cjA">Analyser le texte</button><span class="small mute" id="cjS"></span></div><div id="cjR"></div>`,true);
+ let found=[],date="";
+ const montrer=()=>{const z=$("#cjR",m);if(!found.length){z.innerHTML=`<p class="mute" style="margin-top:12px">Aucun horaire trouvé. Le cahier journal doit indiquer les heures, par exemple « 8h30 » ou « 9:15 ».</p>`;return}
+  z.innerHTML=`<h3 style="margin-top:14px">${found.length} moment${found.length>1?"s":""} trouvé${found.length>1?"s":""}</h3>${date&&P.rep==="jour"?`<label class="chk"><input type="checkbox" id="cjDt" checked><span>Mettre le planning au ${esc(jourLong(date))}</span></label>`:""}
+  <div class="cj-l">${found.map((x,i)=>`<label class="cj-r"><input type="checkbox" data-i="${i}" checked><span class="plan-h">${esc(hvoir(x.h))}</span><span class="plan-p">${pictoM(x.p)}</span><span><b>${esc(x.t)}</b>${x.d?`<small>${esc(x.d)}</small>`:""}</span></label>`).join("")}</div>
+  <label class="chk"><input type="checkbox" id="cjD" checked><span>Garder le détail (objectif, activité) comme information en plus</span></label>
+  <div class="row end" style="margin-top:12px"><button class="btn ghost" data-close>Annuler</button>${P.items.length?`<button class="btn" id="cjAj">Ajouter au planning</button>`:""}<button class="btn pri" id="cjOk">${P.items.length?"Remplacer le planning":"Remplir le planning"}</button></div>`;
+  const go=remplace=>{const keep=$$("[data-i]",m).filter(c=>c.checked).map(c=>found[+c.dataset.i]);if(!keep.length)return toast("Cochez au moins un moment.");const det=$("#cjD",m).checked;const it=keep.map(x=>{const o={h:x.h,p:x.p,t:x.t};if(det&&x.d)o.d=x.d;return o});
+   const dt=$("#cjDt",m);fin(remplace?it:[...P.items,...it],dt&&dt.checked?date:"");closeModal();toast(it.length+" moment"+(it.length>1?"s":"")+" ajouté"+(it.length>1?"s":"")+" au planning. Relisez-les.")};
+  $("#cjOk",m).onclick=()=>go(true);const aj=$("#cjAj",m);if(aj)aj.onclick=()=>go(false)};
+ const analyser=t=>{found=cahierEnMoments(t);date=cjDate(t);montrer()};
+ $("#cjA",m).onclick=()=>analyser($("#cjT",m).value);
+ $("#cjF",m).onclick=async()=>{const f=(await choisirFichier(".docx,.pdf,.txt,.csv,.tsv,image/*"))[0];if(!f)return;const s=$("#cjS",m);s.textContent="Lecture du document…";
+  try{const t=await lireCahier(f,x=>{if(x.status==="recognizing text")s.textContent=`Lecture de la photo : ${Math.round(x.progress*100)} %`;else if(x.msg)s.textContent=x.msg});s.textContent="";$("#cjT",m).value=t.slice(0,20000);analyser(t)}
+  catch(e){s.textContent=e.message==="scan"?"Ce PDF est une image scannée : importez une photo de la page.":"Lecture impossible : "+(e.message||e)}}}
 
 /* ===================== Passerelle : mode élève et séance en direct ===================== */
 /* EL : l'état du mode élève. local = même appareil que l'enseignant ; sinon tablette (lien ou direct) */
