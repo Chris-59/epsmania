@@ -411,6 +411,34 @@ body.lit .toast{bottom:146px}
 .plan-pl{display:flex;align-items:center;gap:8px;color:var(--mute);font-weight:700;margin:0 0 10px}.plan-pl svg{width:20px;height:20px}
 .plan-att{background:var(--bleu);border-radius:12px;padding:10px 12px;margin-top:12px}.plan-att>span{display:flex;align-items:center;gap:6px}.plan-att svg{width:18px;height:18px}.plan-att small{display:block;margin-top:4px}
 .plan-lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.plan-lk .pill{display:inline-flex;align-items:center;gap:5px;text-decoration:none}.plan-lk svg,.etile .pill svg{width:14px;height:14px}
+/* bandeau du bas */
+.pied{box-sizing:border-box;width:100%;max-width:1320px;padding:0 max(2.5vw,12px);margin:-58px auto 22px;font-size:15px;line-height:1.5}
+.navbar:not([hidden])~.pied{padding-bottom:78px}
+.pied-o{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.pied-o button{font:inherit;font-weight:700;line-height:1.3;min-height:48px;margin:0;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.pied-o button:hover{background:var(--hov)}
+.pied-o button[aria-expanded=true]{background:var(--bleu);border-color:var(--bleu2);color:var(--ink)}
+.pied-p{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:16px 20px 8px;background:var(--card)}
+.pied-p[hidden]{display:none}
+.pied h4{font:700 15px/1.3 var(--head);margin:12px 0 2px;color:var(--ink)}
+.pied h4:first-child{margin-top:0}
+.pied p,.pied ul{margin:0 0 8px}
+.pied ul{padding-left:20px}
+.pied li{margin:2px 0}
+.pied a{color:var(--acc)}
+@media (max-width:700px){.pied-o{grid-template-columns:repeat(2,1fr)}}
+body.eleve .pied{display:none!important}
+@media print{.pied,.a2hs{display:none!important}}
+/* proposition d'installation */
+.a2hs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 var(--body);text-align:left}
+.a2hs .a2h{display:flex;align-items:center;gap:10px}.a2hs .a2h img{border-radius:10px;flex:none}.a2hs .a2h b{font:700 19px/1.2 var(--head);flex:1}
+.a2hs .a2x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:18px;flex:none;cursor:pointer}
+.a2hs p{margin:6px 0}.a2hs .a2n{color:var(--mute);font-size:14px;margin:6px 0 0}
+.a2hs ol{margin:6px 0 0;padding-left:22px}.a2hs li{margin:3px 0}
+.a2hs .a2r{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:10px}
+.a2hs .a2b{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:700 15px var(--body);text-decoration:none;cursor:pointer}
+.a2hs .a2b.p{background:var(--acc);border-color:transparent;color:#fff}
+[data-theme=dark] .a2hs .a2b.p{color:#13202B}
 </style>
 </head>
 <body>
@@ -427,6 +455,47 @@ body.lit .toast{bottom:146px}
 <div class="ov" id="ov"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="doc-print" id="print"></div>
+<footer class="pied" id="pied">
+<div class="pied-o">
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-0">Objectifs pédagogiques</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-1">Aide</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-2">Contact</button>
+<button type="button" data-pied aria-expanded="false" aria-controls="pied-3">Mentions légales et gestion des données</button>
+</div>
+<div class="pied-p" id="pied-0" hidden>
+<p>Donner à chaque élève à besoins éducatifs particuliers un accès au même contenu que la classe : texte simplifié ou enrichi, lecture à voix haute, affichage réglé selon son profil, images pour soutenir le sens.</p>
+<p>Développer l'autonomie en lecture et en écriture, du CP au CM2 : aide à l'écriture, correcteur et conjugueur, dictées adaptées, révisions, consignes découpées en étapes.</p>
+<p>Faire vivre au quotidien les aménagements prévus (PPRE, PAP, PPS) et aider l'élève à anticiper sa journée : planning partagé, messages vocaux de l'enseignant, suivi de ses réussites et de ses besoins.</p>
+</div>
+<div class="pied-p" id="pied-1" hidden>
+<ul><li>Créez votre classe, ou essayez avec la classe d'exemple. Pour chaque élève, un pseudonyme ou des initiales, puis son profil d'affichage et ses aménagements.</li><li>Préparez un support (texte, photo, PDF, consigne, dictée, révision) : Passerelle propose les adaptations de chaque élève. Relisez toujours le résultat avant de le donner.</li><li>Donnez-le aux élèves : séance en direct avec un QR code par élève, lien ou QR code pour une tablette, ou impression.</li><li>Les élèves travaillent en mode élève ; leurs réponses arrivent dans « Suivi ».</li><li>Dans « Planning de la journée », préparez la journée de la classe ; les élèves la voient dans « Ma journée ».</li></ul>
+<p>Pensez à télécharger une sauvegarde régulièrement (bouton Sauvegarde, en haut) : sans elle, des données effacées du navigateur sont perdues.</p>
+</div>
+<div class="pied-p" id="pied-2" hidden>
+<p>Une question, un problème, une idée ou une demande sur vos données : écrivez à EPS Mania.</p>
+<p><a href="mailto:collectifepsmania@gmail.com">collectifepsmania@gmail.com</a></p>
+</div>
+<div class="pied-p" id="pied-3" hidden>
+<h4>Éditeur et hébergement</h4>
+<p>EPS Mania, directeur de la publication : Christophe Honthaas. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
+<h4>Ce qui est enregistré, et où</h4>
+<p>Vos classes, les pseudonymes des élèves, leurs profils, leurs plans (PPRE, PAP, PPS), leurs besoins, vos supports, plannings, enregistrements et les réponses des élèves sont enregistrés dans le navigateur de votre appareil. Il n'y a ni compte, ni publicité, ni mesure d'audience dans l'application. Le code de l'enseignant ferme l'espace enseignant sur l'appareil ; il ne chiffre pas les données.</p>
+<p>Les plans et les besoins sont des informations sensibles : utilisez des pseudonymes ou des initiales, jamais les noms complets, et décrivez les besoins sans diagnostic médical.</p>
+<h4>Séance en direct</h4>
+<p>Pendant la séance en direct, le pseudonyme, le profil d'affichage, les contenus des travaux, les messages vocaux, le planning et les réponses des élèves passent par la base Google Firebase d'EPS Mania (serveur en Belgique). Les plans et les besoins n'y passent jamais.</p>
+<p>Ces données en ligne ne sont pas effacées automatiquement. Dans « Séance en direct », le bouton « Nouvelle clé de séance » les efface.</p>
+<h4>Liens et QR codes</h4>
+<p>Un lien ou un QR code pour une tablette contient le contenu du travail. Il n'est pas chiffré : ne le diffusez pas en dehors de la classe.</p>
+<h4>Services tiers</h4>
+<ul><li>GitHub (hébergement) et Google (polices de caractères, séance en direct) reçoivent l'adresse IP de l'appareil.</li><li>ARASAAC (images) reçoit les mots recherchés.</li><li>jsDelivr fournit le moteur de lecture des photos ; la photo est lue sur l'appareil.</li><li>LanguageTool reçoit le texte vérifié, seulement si l'option est activée dans les réglages.</li><li>Les voix « en ligne » proposées par le navigateur envoient le texte lu à Microsoft ou à Google. Les voix naturelles de Passerelle sont hébergées sur epsmania.com et calculées sur l'appareil : le texte ne quitte pas l'appareil.</li></ul>
+<h4>Durée et effacement</h4>
+<p>Les données restent sur l'appareil tant que vous ne les supprimez pas. Pour tout effacer : bouton Sauvegarde, puis « Effacer les données de cet appareil », ou suppression des données du site epsmania.com dans les réglages du navigateur.</p>
+<h4>Vos droits et ceux des élèves</h4>
+<p>L'éditeur ne reçoit pas les noms de vos élèves. Pour l'accès, la correction ou l'effacement de leurs données, les familles s'adressent à l'enseignant ou à l'établissement, qui décide de l'usage de l'outil. Contact de l'éditeur : collectifepsmania@gmail.com.</p>
+<h4>Crédits</h4>
+<p>Pictogrammes : Sergio Palao, ARASAAC (arasaac.org), licence CC BY-NC-SA, propriété du Gouvernement d'Aragon. Correcteur : Grammalecte (licence GPL). Voix naturelles : Siwis (CC BY 4.0) et Pierre, base UPMC (CC BY-SA 4.0), moteur Piper. Détail des licences des voix : <a href="voix/LISEZ-MOI.txt">voix/LISEZ-MOI.txt</a>.</p>
+</div>
+</footer>
 <script>
 //---------------------------------------------------------------------
 //
@@ -4859,6 +4928,43 @@ ELV.planning=(m,t,vu)=>{const c0=t.c;const aj=today();let j=vu||aj;let c=c0;let 
  const mn=$("#plMn");if(mn)mn.onclick=()=>parler((cur>=0?"Maintenant : "+c.items[cur].t+(fin2?", jusqu'à "+hdire(fin2):"")+".":et.avant&&c.debut?"La journée commence à "+hdire(c.debut)+".":"")+(suiv?" Ensuite, "+dire(suiv)+".":""));
  m.onclick=e=>{const b=e.target.closest("[data-ec]");if(b)parler(dire(c.items[+b.dataset.ec]))};planDetails(m,i=>{const x=c.items[i];if(x&&x.d)parler(x.d)});
  m.onchange=e=>{const i=e.target.dataset.fait;if(i===undefined)return;EL.data.plans=EL.data.plans||{};const f=EL.data.plans[cle]=EL.data.plans[cle]||{};f[i]=e.target.checked;elSave();e.target.closest("li").classList.toggle("coche",e.target.checked)}};
+
+/* ---------- bandeau du bas (comme les autres applis EPS Mania) ---------- */
+(function(){const p=document.getElementById("pied");if(!p)return;
+ p.addEventListener("click",e=>{const b=e.target.closest("button[data-pied]");if(!b)return;const ouvrir=b.getAttribute("aria-expanded")!=="true";
+  p.querySelectorAll("button[data-pied]").forEach(x=>{const on=x===b&&ouvrir;x.setAttribute("aria-expanded",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});
+  if(ouvrir){const z=document.getElementById(b.getAttribute("aria-controls"));setTimeout(()=>{try{z.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(er){}},30)}})})();
+/* ---------- proposition d'installer l'application, à la première visite (espace enseignant) ---------- */
+(function(){const C={key:"psl-install-v1",icon:"icones/psl-192.png"};let bip=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e});
+ const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+ let framed=true;try{framed=window.top!==window.self}catch(e){}
+ const KEYI=C.key+(framed?"-cadre":"");
+ try{if(localStorage.getItem(KEYI)||standalone())return}catch(e){return}
+ const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/Android/.test(ua),mobile=iOS||android;
+ const edge=/Edg\//.test(ua),firefox=/Firefox\/|FxiOS/.test(ua),chrome=/Chrome\//.test(ua)&&!edge,safari=/Safari\//.test(ua)&&!/Chrome|CriOS|FxiOS|EdgiOS|Edg\//.test(ua);
+ if(firefox&&!mobile)return;
+ let essais=0;
+ const montrer=()=>{
+  if(document.getElementById("a2hs")||standalone())return;
+  /* jamais par-dessus le mode élève ni par-dessus une fenêtre ouverte : on réessaie plus tard */
+  const occupe=document.body.classList.contains("eleve")||/^#\/e\//.test(location.hash)||!!document.querySelector("#ov.on");
+  if(occupe){if(++essais<40)setTimeout(montrer,15000);return}
+  let titre,steps=[],note="",canBtn=!!bip,link="";
+  if(framed){titre="Installer l’application";steps=["Ouvrez d’abord l’application seule, sans les menus du site (bouton ci-dessous).","Une fenêtre vous expliquera alors comment l’ajouter "+(mobile?"à votre écran d’accueil.":"à votre ordinateur.")];link=location.href.split("#")[0];canBtn=false}
+  else if(iOS){titre="Ajouter l’application à l’écran d’accueil";steps=["Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas ou en haut de l’écran.","Faites défiler et choisissez <b>« Sur l’écran d’accueil »</b>.","Touchez <b>« Ajouter »</b> : l’icône apparaît avec vos autres applications."];note="Sur iPhone et iPad, l’application installée garde ses propres données : pour retrouver une classe déjà saisie ici, enregistrez une sauvegarde (bouton <b>Sauvegarde</b>), puis ouvrez-la dans l’application.";canBtn=false}
+  else if(android){titre="Installer l’application sur votre téléphone ou votre tablette";steps=canBtn?["Touchez <b>« Installer »</b> ci-dessous, puis confirmez."]:["Ouvrez le menu du navigateur <b>⋮</b> (en haut à droite).",firefox?"Choisissez <b>« Installer »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.":"Choisissez <b>« Ajouter à l’écran d’accueil »</b> ou <b>« Installer l’application »</b>.","Confirmez : l’icône apparaît sur l’écran d’accueil."]}
+  else{titre="Installer l’application sur votre ordinateur";
+   steps=canBtn?["Cliquez sur <b>« Installer »</b> ci-dessous, puis confirmez."]:safari?["Dans la barre des menus, ouvrez <b>Fichier</b>.","Choisissez <b>« Ajouter au Dock »</b>, puis <b>« Ajouter »</b>."]:edge?["Ouvrez le menu <b>…</b> (en haut à droite).","Choisissez <b>« Applications »</b>, puis <b>« Installer ce site en tant qu’application »</b>."]:chrome?["Cliquez sur l’icône d’installation à droite de la barre d’adresse (un écran avec une flèche).","À défaut : menu <b>⋮</b> › <b>« Caster, enregistrer et partager »</b> › <b>« Installer la page en tant qu’application »</b>."]:[];
+   if(!steps.length)return;note="L’application s’ouvre ensuite dans sa propre fenêtre, sans la barre du navigateur, comme un logiciel."}
+  try{localStorage.setItem(KEYI,"1")}catch(e){}
+  const d=document.createElement("div");d.id="a2hs";d.className="a2hs";d.setAttribute("role","dialog");d.setAttribute("aria-label",titre);
+  const btns=framed?`<button class="a2b" data-a2="x">Plus tard</button><a class="a2b p" href="${link}" target="_top" data-a2="x">Ouvrir l’application seule</a>`:(canBtn?`<button class="a2b" data-a2="x">Plus tard</button><button class="a2b p" data-a2="go">Installer</button>`:`<button class="a2b p" data-a2="x">Compris</button>`);
+  d.innerHTML=`<div class="a2h"><img src="${C.icon}" alt="" width="44" height="44"><b>${titre}</b><button class="a2x" data-a2="x" aria-label="Fermer">×</button></div><p>${mobile?"Vous l’ouvrirez d’un geste, en plein écran, comme les autres applications.":"Vous l’ouvrirez comme un logiciel, depuis le Dock, la barre des tâches ou le menu Démarrer."}</p><ol>${steps.map(x=>`<li>${x}</li>`).join("")}</ol>${note?`<p class="a2n">${note}</p>`:""}<div class="a2r">${btns}</div>`;
+  document.body.appendChild(d);
+  d.addEventListener("click",async e=>{const t=e.target.closest("[data-a2]");if(!t)return;if(t.dataset.a2==="go"&&bip){try{bip.prompt();await bip.userChoice}catch(x){}bip=null}d.remove()})};
+ setTimeout(montrer,3000);
+})();
 
 init();
 </script>
