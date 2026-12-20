@@ -357,12 +357,40 @@ body.lit .toast{bottom:146px}
 #csE{container-type:inline-size}
 @container (max-width:620px){#csE .etape{grid-template-columns:56px 1fr}#csE .etape .pic{width:56px;height:56px}#csE .etape>.row{grid-column:1/-1;justify-content:flex-end}#csE .etape .t{font-size:19px}}
 .etape .t{overflow-wrap:normal;word-break:normal;hyphens:manual}
+/* message vocal */
+.voc{display:flex;align-items:center;gap:16px;background:var(--lav);border-radius:16px;padding:14px 16px;margin:10px 0 14px}
+.voc-r{width:72px;height:72px;flex:0 0 72px;border-radius:50%;border:0;background:#fff;color:var(--lav2);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.voc-r svg{width:34px;height:34px}.voc-r.on{background:#B9605A;color:#fff;animation:vocp 1.4s ease-in-out infinite}
+@keyframes vocp{50%{box-shadow:0 0 0 10px rgba(185,96,90,.18)}}
+.voc-i{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.voc-i audio{width:100%;max-width:420px;margin-top:4px}
+.voc-el{display:flex;align-items:center;gap:18px;background:var(--lav);border:0}
+.voc-p{width:84px;height:84px;flex:0 0 84px;border-radius:50%;border:0;background:#fff;color:var(--lav2);display:grid;place-items:center;cursor:pointer}
+.voc-p svg{width:40px;height:40px}.voc-el b{display:block;font-size:20px}
+@media (prefers-reduced-motion:reduce){.voc-r.on{animation:none}}
+/* planning de la journée */
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plan li{display:grid;grid-template-columns:70px 52px 1fr auto auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.plan-h{font:800 17px var(--head);color:var(--mute)}
+.plan-p{width:52px;height:52px;border-radius:12px;background:var(--bleu);color:var(--bleu2);display:grid;place-items:center}
+.plan-p svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plan-p .pimg{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:8px}
+.plan-t{font-size:20px;font-weight:700}
+.plan li.now{border:2px solid var(--acc);background:var(--bleu)}.plan li.now .plan-p{background:#fff}
+.plan li.fini,.plan li.coche{opacity:.55}.plan li.lu{box-shadow:0 0 0 3px var(--focus)}
+.plan-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.plan-ch .btn{gap:6px}
+.plan-ch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plan-ed{display:grid;grid-template-columns:110px 48px 1fr auto auto;gap:8px;align-items:center}
+.plan-pb{width:48px;height:44px;padding:0;justify-content:center}.plan-pb svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.plan-pb .pimg{width:36px;height:36px}
+.plan-mt{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:center;margin-bottom:12px;background:var(--sauge);border:0}
+.plan-mt b{display:block;font-size:22px}
+@media (max-width:600px){.plan li{grid-template-columns:56px 44px 1fr;row-gap:6px}.plan li>.chk,.plan li>button{grid-column:auto}.plan-mt{grid-template-columns:1fr}.plan-ed{grid-template-columns:96px 44px 1fr auto auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in"><button class="brand" id="hBrand" aria-label="Accueil de Passerelle"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#DCE9DF"/><path d="M5 21c4-7 18-7 22 0" fill="none" stroke="#4F7558" stroke-width="2.6" stroke-linecap="round"/><path d="M9 21v4M16 18v7M23 21v4" stroke="#3F6688" stroke-width="2.6" stroke-linecap="round"/><path d="M4 25h24" stroke="#2B343C" stroke-width="2.6" stroke-linecap="round"/></svg><span>Passerelle<small>Adapter pour apprendre · EPS Mania</small></span></button><span class="sp"></span>
 <select id="hCls" aria-label="Classe"></select>
 <button class="tb" id="hLive" title="Séance en direct"><span class="dot"></span><span class="lbl">En direct</span></button>
+<button class="tb" id="hVoc" title="Message vocal aux élèves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="lbl">Message vocal</span></button>
 <button class="tb" id="hEleve" title="Mode élève"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Mode élève</span></button>
 <button class="tb" id="hSave" title="Sauvegarde et réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span class="lbl">Sauvegarde</span></button>
 <button class="tb" id="hTheme" aria-label="Mode clair ou sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -3038,6 +3066,25 @@ const AUTOCORR={
 const revNiv=n=>/CP|CE1/.test(n||"")?"base":n==="CE2"?"CE2":n==="CM1"?"CM1":"CM2";
 const acNiv=n=>/CP|CE1/.test(n||"")?"base":n==="CE2"?"CE2":"CM";
 
+/* Pictogrammes des moments de la journée (même dessin que les pictogrammes des consignes) */
+const MOMENTS={
+ accueil:'<path d="M6 27V9l10-5 10 5v18"/><path d="M13 27v-8h6v8"/>',
+ lecture:PICTO.lire,ecriture:PICTO.ecrire,maths:PICTO.calculer,
+ recre:'<circle cx="16" cy="16" r="10"/><path d="M6.5 13c6 2 13 2 19 0M16 6c-3 6-3 14 0 20"/>',
+ cantine:'<path d="M10 4v8a3 3 0 0 0 6 0V4M13 4v24M22 4c-3 3-3 9 0 11v13"/>',
+ sport:'<circle cx="19" cy="6" r="2.5"/><path d="M8 15l5-4 5 2 3 5M13 11l-3 8-5 3M16 17l4 4v6"/>',
+ arts:'<path d="M16 5a11 11 0 1 0 0 22c2 0 2-2 1-3s0-3 2-3h3a5 5 0 0 0 5-5c0-6-5-11-11-11z"/><circle cx="10" cy="14" r="1.5"/><circle cx="14" cy="10" r="1.5"/><circle cx="20" cy="10" r="1.5"/>',
+ musique:'<path d="M12 23V7l13-3v16"/><circle cx="9" cy="23" r="3"/><circle cx="22" cy="20" r="3"/>',
+ langue:PICTO.parler,
+ sciences:'<path d="M12 4h8M13 4v8L6 25a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3l-7-13V4"/><path d="M9 20h14"/>',
+ calme:'<path d="M24 19A10 10 0 1 1 13 6a8 8 0 0 0 11 13z"/>',
+ sortie:'<rect x="5" y="7" width="22" height="15" rx="3"/><path d="M5 15h22M9 22v3M23 22v3"/><circle cx="10" cy="19" r="1"/><circle cx="22" cy="19" r="1"/>',
+ rangement:'<path d="M5 11h22v15H5zM8 11l3-6h10l3 6M12 16h8"/>',
+ maison:'<path d="M5 15L16 6l11 9M8 13v13h16V13"/><path d="M14 26v-6h4v6"/>',
+ autre:PICTO.autre};
+const MOMENTS_NOMS={accueil:"Accueil",lecture:"Lecture",ecriture:"Écriture",maths:"Mathématiques",recre:"Récréation",cantine:"Cantine",sport:"Sport",arts:"Arts plastiques",musique:"Musique",langue:"Anglais",sciences:"Sciences",calme:"Temps calme",sortie:"Sortie",rangement:"Ranger",maison:"Retour à la maison",autre:"Autre"};
+const JOURNEE_TYPE=[["08:30","accueil","Accueil"],["08:45","lecture","Lecture"],["09:30","maths","Mathématiques"],["10:15","recre","Récréation"],["10:30","ecriture","Écriture"],["11:30","cantine","Cantine"],["13:30","calme","Temps calme"],["13:45","sciences","Sciences"],["14:45","recre","Récréation"],["15:00","sport","Sport"],["16:15","rangement","Ranger"],["16:30","maison","Retour à la maison"]];
+
 /* ===================== Passerelle : traitement de la langue (règles, sans serveur) ===================== */
 const VOY="aeiouyàâäéèêëîïôöûùüœæ";
 const isV=c=>VOY.includes(c);
@@ -3533,13 +3580,13 @@ const ICON={search:`<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>`,img:`
  file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',send:'<path d="M3 11l18-8-8 18-2-8z"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',
  qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>'
-};
+,plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M7 17h3M13 14h4"/>'};
 const ic=(k,c="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="${c}">${ICON[k]||""}</svg>`;
 const picto=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${PICTO[k]||PICTO.autre}</svg>`;
 
 /* ---------- état ---------- */
 const PROFIL0={police:"Atkinson Hyperlegible",taille:18,interligne:1.6,lettres:0,mots:0,syllabes:false,muettes:false,pictos:false,choix:true,alterne:false,regle:false,fond:"blanc",motscles:false,numeros:false,audio:true,vitesse:.9};
-function etat0(){return {v:1,classes:[],cls:null,textes:[],fiches:[],dictees:[],paquets:[],consignes:[],capsules:[],banques:[],journal:[],resultats:[],travaux:[],ecrits:{},pictos:[],reglages:{voix:"",vitesse:.9,code:""},direct:{lk:"",cls:"",actif:false}}}
+function etat0(){return {v:1,classes:[],cls:null,textes:[],fiches:[],dictees:[],paquets:[],consignes:[],capsules:[],plannings:[],banques:[],journal:[],resultats:[],travaux:[],ecrits:{},pictos:[],reglages:{voix:"",vitesse:.9,code:""},direct:{lk:"",cls:"",actif:false}}}
 let S=etat0();
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.v)S=Object.assign(etat0(),d)}catch(e){}}
 let saveT=0;function save(){if(EL.mode&&!EL.local)return elSave();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Le navigateur manque de place : enregistrez une sauvegarde puis supprimez d'anciens documents.")}},150)}
@@ -3638,7 +3685,7 @@ function jouerAudio(src){stopParler();const au=new Audio(src);VX.audio=au;au.one
 /* lit une suite de morceaux, l'un après l'autre, avec une pause */
 function lireSuite(parts,o={}){stopParler();const ch=VX.chain;let i=0,stop=false,fini=false;const fin=()=>{if(!fini){fini=true;if(VX.chain===ch)vxOn(false);o.fin&&o.fin()}};const next=()=>{if(stop||VX.chain!==ch||i>=parts.length){fin();return}const k=i++;o.debut&&o.debut(k);dire(parts[k],{vitesse:o.vitesse,mot:o.mot?(c,l)=>o.mot(k,c,l):null,fin:()=>{if(stop||VX.chain!==ch){fin();return}vxOn(true);setTimeout(next,o.pause||350)}})};next();return {stop(){stop=true;stopParler();fin()}}}
 const REC={mr:null,chunks:[]};
-async function enregistrer(){if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error("Pas de micro dans ce navigateur.");const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st);REC.mr=mr;REC.chunks=[];mr.ondataavailable=e=>e.data.size&&REC.chunks.push(e.data);mr.start();return mr}
+async function enregistrer(){if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error("Pas de micro dans ce navigateur.");const st=await navigator.mediaDevices.getUserMedia({audio:true});let mr;try{mr=new MediaRecorder(st,{audioBitsPerSecond:32000})}catch(e){mr=new MediaRecorder(st)}REC.mr=mr;REC.chunks=[];mr.ondataavailable=e=>e.data.size&&REC.chunks.push(e.data);mr.start();return mr}
 function finEnregistrement(){return new Promise(ok=>{const mr=REC.mr;if(!mr)return ok(null);mr.onstop=()=>{mr.stream.getTracks().forEach(t=>t.stop());ok(new Blob(REC.chunks,{type:mr.mimeType||"audio/webm"}));REC.mr=null};mr.stop()})}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function ecouterOral(o){if(!SR){o.erreur&&o.erreur("La dictée vocale n'est pas disponible dans ce navigateur (essayez Chrome, Edge ou Safari).");return null}const r=new SR();r.lang="fr-FR";r.interimResults=true;r.continuous=!!o.continu;let final="";
@@ -3793,7 +3840,12 @@ function choisirPicto(mot,cb){const B=S.pictos||[];
   try{const L=await araChercher(q);z.innerHTML=L.length?grillePictos(L):`<p class="small mute">Aucun pictogramme pour « ${esc(q)} ». Essayez un mot plus simple ou au singulier.</p>`}
   catch(e){z.innerHTML=`<p class="small mute">La recherche demande Internet. Les pictogrammes déjà dans la banque restent utilisables.</p>`}};
  $("#cpF",m).onsubmit=e=>{e.preventDefault();go()};m.onclick=e=>{const b=e.target.closest("[data-pid]");if(!b)return;closeModal();cb({id:+b.dataset.pid,mot:b.dataset.pm})};if(mot)go()}
+const pictoM=(k,a)=>a?picImg(a,"pimg"):`<svg viewBox="0 0 32 32" aria-hidden="true">${MOMENTS[k]||PICTO[k]||PICTO.autre}</svg>`;
 const picEtape=e=>e&&e.a?picImg(e.a,"pimg"):picto(e&&e.p);
+
+/* audio <-> texte, pour envoyer un message vocal par la séance en direct */
+function blobB64(b){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>ko(r.error);r.readAsDataURL(b)})}
+function b64Blob(b,m){const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:m||"audio/webm"})}
 
 /* ===================== Passerelle : enseignant (classe, élèves, plans, besoins, suivi) ===================== */
 const V={};let VUE="accueil",ARG="";
@@ -3808,10 +3860,10 @@ function brancherSel(id,multi,cb){const z=$("#"+id);if(!z)return;z.onclick=e=>{c
 
 /* ---------- accueil ---------- */
 const TUILES=[
- {g:"Préparer un support",c:"c-bleu",l:[["texte","texte","Adapter un texte","Simplifier en gardant l'essentiel ou enrichir, mettre en forme, lire à voix haute, importer une photo."],["doc","doc","Document ou fiche","Remettre en page un document illustré, créer une fiche à surligner sur tablette."],["cons","cons","Consignes à écouter","Découper une consigne en étapes illustrées, l'écouter, la partager par QR code."],["caps","caps","Capsules audio","Expliquer un mot, une règle, un résumé : à écouter, ou avec votre voix."]]},
- {g:"Avec les élèves",c:"c-sauge",l:[["ecrire","ecrire","Aide à l'écriture","Prédiction de mots, correction par le son, mots de la classe, plans et relecture, du CP au CM2."],["dict","dict","Dictées adaptées","À trous, à choix, réduite, préparée, dictée sur tablette, à partir de votre dictée."],["rev","rev","Réviser","Cartes mémoire et QCM tirés d'une leçon, à l'écran ou à l'oral."],["pos","pos","Valeur de position","Ce que vaut une lettre selon sa place, et les chiffres dans le tableau de numération."]]},
+ {g:"Préparer un support",c:"c-bleu",l:[["texte","texte","Adapter un texte","Simplifier en gardant l'essentiel ou enrichir, mettre en forme, lire à voix haute, importer une photo."],["doc","doc","Document ou fiche","Remettre en page un document illustré, créer une fiche à surligner sur tablette."],["cons","cons","Consignes à écouter","Découper une consigne en étapes illustrées, l'écouter, la partager par QR code."],["caps","mic","Audio et messages vocaux","Un message vocal aux élèves en un geste, ou une capsule qui explique un mot ou une règle."]]},
+ {g:"Avec les élèves",c:"c-sauge",l:[["ecrire","ecrire","Aide à l'écriture","Prédiction de mots, correction par le son, mots de la classe, plans et relecture, du CP au CM2."],["dict","dict","Dictées adaptées","À trous, à choix, réduite, préparée, dictée sur tablette, à partir de votre dictée."],["rev","rev","Réviser","Cartes mémoire et QCM tirés d'une leçon, à l'écran ou à l'oral."],["plan","plan","Planning de la journée","L'emploi du temps de la journée en images, rempli par vous et donné aux élèves."]]},
  {g:"Suivre chaque élève",c:"c-lav",l:[["eleves","eleves","Élèves et besoins","Profils, PPRE, PAP, PPS et PAI gardés sur l'appareil, besoins « besoin de… pour… »."],["amen","amen","Conseiller d'aménagements","Partir de ce que vous observez pour choisir les aménagements utiles."],["suivi","suivi","Suivi","Journal d'observations, tableau des besoins de la classe, échéances, résultats."],["remis","send","Travaux remis","Ce que les élèves ont rendu : réponses, textes écrits, dictées, mots surlignés."]]},
- {g:"Ressources de la classe",c:"c-peche",l:[["pictos","img","Pictogrammes","Chercher des images dans la banque ARASAAC et les associer aux mots de la classe."],["lois","lois","Textes officiels","Programmes 2024 et 2025, plans, école inclusive, avec leurs dates."],["modeeleve","eye","Mode élève","Voir et essayer ce que l'élève reçoit, sur cet appareil."],["sauvegarde","save","Sauvegarde","Garder un fichier de vos données, ou les reprendre sur un autre appareil."]]}
+ {g:"Ressources de la classe",c:"c-peche",l:[["pictos","img","Pictogrammes","Chercher des images dans la banque ARASAAC et les associer aux mots de la classe."],["lois","lois","Textes officiels","Programmes 2024 et 2025, plans, école inclusive, avec leurs dates."],["modeeleve","eye","Mode élève","Voir et essayer ce que l'élève reçoit, sur cet appareil."],["pos","pos","Valeur de position","Ce que vaut une lettre selon sa place, et les chiffres dans le tableau de numération."]]}
 ];
 function resumeClasse(c){const ids=new Set(c.eleves.map(e=>e.id));const n=[[c.eleves.reduce((a,e)=>a+(e.plans||[]).length,0),"plans enregistrés"],[S.travaux.filter(t=>t.eleves.some(i=>ids.has(i))).length,"supports donnés"],[S.resultats.filter(r=>ids.has(r.eleve)).length,"réponses reçues"],[S.journal.filter(j=>j.cls===c.id).length,"observations"]];
  const nv=S.resultats.filter(r=>ids.has(r.eleve)&&!r.vu).length;
@@ -4054,7 +4106,8 @@ const statsHTML=t=>{const n=niveauTexte(sansMarques(t||""));return n?`<span clas
 function envoyer(type,ref,titre,o={}){const c=cls();if(!c||!c.eleves.length){toast("Ajoutez d'abord des élèves dans « Élèves et besoins ».");return}
  const m=modal(`<h2>Donner aux élèves</h2><p>« ${esc(titre)} » sera dans « Mon travail » de chaque élève choisi, avec son profil d'affichage${DIR.actif?", et envoyé tout de suite aux tablettes connectées":""}.</p>${selEleves("enEl",true,o.pre||[])}${o.extra||""}
  <div class="row end" style="margin-top:14px"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="enOk">${ic("send")} Donner</button></div>`);let els=o.pre||[];brancherSel("enEl",true,v=>els=v);
- $("#enOk",m).onclick=()=>{if(!els.length){toast("Choisissez au moins un élève.");return}const old=S.travaux.find(t=>t.type===type&&t.ref===ref);const t=old||{id:uid(),type,ref,titre,date:today(),eleves:[]};t.titre=titre;t.date=today();t.eleves=[...new Set([...t.eleves,...els])];if(o.var)t.var=Object.assign(t.var||{},o.var(m,els));if(!old)S.travaux.push(t);save();closeModal();DIR.actif&&dirPublier();toast(`Donné à ${els.length} élève${els.length>1?"s":""}.${DIR.actif?" Envoyé en direct.":""}`)}}
+ $("#enOk",m).onclick=()=>{if(!els.length){toast("Choisissez au moins un élève.");return}donner(type,ref,titre,els,o.var?o.var(m,els):null);closeModal()}}
+function donner(type,ref,titre,els,vr){const old=S.travaux.find(t=>t.type===type&&t.ref===ref);const t=old||{id:uid(),type,ref,titre,date:today(),eleves:[]};t.titre=titre;t.date=today();t.eleves=[...new Set([...t.eleves,...els])];if(vr)t.var=Object.assign(t.var||{},vr);if(!old)S.travaux.push(t);save();DIR.actif&&dirPublier();toast(`Donné à ${els.length} élève${els.length>1?"s":""}.${DIR.actif?" Envoyé en direct.":""}`);return t}
 function pageDoc(titre,contenu,sous=""){return `<section class="doc-page"><h2 style="font-family:Archivo,sans-serif;margin:0 0 4mm">${esc(titre)}</h2>${sous?`<p style="margin:0 0 4mm;color:#555">${sous}</p>`:""}${contenu}</section>`}
 function imprimerPages(pages){$("#print").innerHTML=pages.join("");setTimeout(()=>print(),60)}
 function telechargerWord(nom,pages){const css=`body{font-family:Arial,sans-serif}.lect p{margin:0 0 .8em}.s1{color:#B4472F}.s2{color:#2E5F93}.mu{color:#9a9a9a}.kw{font-weight:bold;background:#DCE9DF}mark.chg{background:#E7E2F2}.num{color:#777;font-weight:bold}`;
@@ -4212,7 +4265,7 @@ function sauverConsigne(){const o=S.consignes.findIndex(c=>c.id===CS.id);const d
 let CAP=null;
 function capsuleDepuisTexte(T){const t=sansMarques(T.final||T.orig);const ess=simplifier(t,{ratio:.4}).text;const kw=motsCles(t,5);return {id:uid(),titre:"L'essentiel : "+(T.titre||"le texte"),type:"resume",segs:[{t:"Voici l'essentiel du texte "+(T.titre?"« "+T.titre+" »":"")+"."},...paragraphs(ess).flatMap(sentences).map(s=>({t:s})),{t:"Les mots importants sont : "+kw.join(", ")+"."},{t:"Maintenant, relis le texte en cherchant ces mots."}]}}
 V.caps=a=>{if(a&&a!=="edit"&&a!=="nouveau")CAP=JSON.parse(JSON.stringify(S.capsules.find(c=>c.id===a)||null));if(a==="nouveau"||!CAP)CAP={id:uid(),titre:"",type:"mot",segs:[]};const C=CAP;
- $("#main").innerHTML=titre("Capsules audio","Une capsule courte explique un mot, une règle ou l'essentiel d'un texte. Elle est lue par la voix de l'appareil, ou enregistrée avec votre voix.")+
+ $("#main").innerHTML=titre("Capsules audio","Une capsule courte explique un mot, une règle ou l'essentiel d'un texte. Elle est lue par la voix de l'appareil, ou enregistrée avec votre voix.",`<button class="btn pri" id="caVoc" style="margin-left:auto">${ic("mic")} Message vocal rapide</button>`)+
  `<div class="g2"><div class="stack"><div class="card stack"><div class="seg" id="caT">${[["mot","Expliquer un mot"],["regle","Une règle"],["resume","Résumer un texte"],["libre","Libre"]].map(([k,t])=>`<button data-t="${k}" class="${C.type===k?"on":""}">${t}</button>`).join("")}</div><div id="caF"></div></div>
   ${S.capsules.length?`<div class="card"><h3>Capsules enregistrées</h3><ul>${S.capsules.slice().reverse().map(c=>`<li><a href="#/caps/${c.id}">${esc(c.titre)}</a>${c.audio?` <span class="pill rose">votre voix</span>`:""}</li>`).join("")}</ul></div>`:""}</div>
   <div class="stack"><div class="card stack"><label class="fld"><span>Titre</span><input id="caTi" value="${esc(C.titre)}"></label><div id="caS" class="stack"></div><button class="btn sm" id="caAdd">${ic("plus")} Ajouter une phrase</button></div>
@@ -4233,9 +4286,9 @@ V.caps=a=>{if(a&&a!=="edit"&&a!=="nouveau")CAP=JSON.parse(JSON.stringify(S.capsu
  $("#caTi").oninput=e=>{C.titre=e.target.value;sv()};$("#caS").oninput=e=>{const i=e.target.dataset.sg;if(i!==undefined){C.segs[+i].t=e.target.value;sv()}};$("#caS").onclick=e=>{const b=e.target.closest("[data-sr]");if(b){C.segs.splice(+b.dataset.sr,1);drawS();sv()}};$("#caAdd").onclick=()=>{C.segs.push({t:""});drawS()};
  let run=null;$("#caPl").onclick=async()=>{if(C.audio){const b=await IDB.get(C.audio);if(b){jouerAudio(URL.createObjectURL(b));return}}run&&run.stop();run=lireSuite(C.segs.map(s=>s.t).filter(Boolean),{vitesse:.85,pause:700})};$("#caSt").onclick=()=>{run&&run.stop();stopParler()};
  const auB=async()=>{$("#caAu").innerHTML=C.audio?`<span class="pill rose">votre voix enregistrée</span> <button class="link small" id="caDl">télécharger</button> <button class="link small" id="caDel">effacer</button>`:"";const d=$("#caDl");if(d)d.onclick=async()=>telecharger((C.titre||"capsule")+".webm",await IDB.get(C.audio));const x=$("#caDel");if(x)x.onclick=async()=>{await IDB.del(C.audio);C.audio=null;sv();auB()}};auB();
- $("#caRec").onclick=async()=>{const b=$("#caRec");if(REC.mr){const blob=await finEnregistrement();b.innerHTML=ic("mic")+" Enregistrer ma voix";if(blob){C.audio="cap-"+C.id;await IDB.put(C.audio,blob);sv();auB();toast("Votre voix est enregistrée sur cet appareil.")}return}
+ $("#caRec").onclick=async()=>{const b=$("#caRec");if(REC.mr){const blob=await finEnregistrement();b.innerHTML=ic("mic")+" Enregistrer ma voix";if(blob){C.audio="cap-"+C.id;C.audioV=Date.now();C.mime=blob.type||"audio/webm";await IDB.put(C.audio,blob);sv();auB();toast("Votre voix est enregistrée sur cet appareil.")}return}
   try{await enregistrer();b.innerHTML=ic("stop")+" Arrêter l'enregistrement";toast("Enregistrement en cours : lisez la capsule.")}catch(e){toast(e.message||"Micro indisponible.")}};
- $("#caSe").onclick=()=>{if(!C.segs.length)return toast("Écrivez d'abord la capsule.");sv();envoyer("capsule",C.id,C.titre)};$("#caQ").onclick=()=>partagerLien({k:"capsule",titre:C.titre,segs:C.segs})};
+ $("#caSe").onclick=()=>{if(!C.segs.length&&!C.audio)return toast("Écrivez d'abord la capsule.");sv();envoyer("capsule",C.id,C.titre)};$("#caQ").onclick=()=>partagerLien({k:"capsule",titre:C.titre,segs:C.segs});const vq=$("#caVoc");if(vq)vq.onclick=()=>messageVocal()};
 
 /* ---------- aide à l'écriture (composant partagé avec le mode élève) ---------- */
 function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[];let dire=o.dire||{mot:true,phrase:false};
@@ -4408,6 +4461,60 @@ const GL={w:null,n:0,cb:{},off:false};
 function glActif(){return !(typeof EL!=="undefined"&&EL.mode&&EL.data&&EL.data.gl===false)&&!(S.reglages&&S.reglages.gl===false)&&!GL.off}
 function glVerifier(texte){return new Promise(ok=>{if(GL.off||typeof Worker==="undefined")return ok(null);try{if(!GL.w){GL.w=new Worker("passerelle-gc.js?v=2");GL.w.onmessage=e=>{const d=e.data||{};const c=GL.cb[d.id];delete GL.cb[d.id];if(d.err){GL.off=true;c&&c(null)}else c&&c(d.res)};GL.w.onerror=()=>{GL.off=true;Object.values(GL.cb).forEach(f=>f(null));GL.cb={}}}const id=++GL.n;GL.cb[id]=ok;GL.w.postMessage({id,texte})}catch(e){GL.off=true;ok(null)}})}
 
+/* ---------- message vocal : enregistrer, écouter, donner, en un seul écran ---------- */
+const VOC_MAX=120,VOC_OCTETS=700000;
+function messageVocal(pre){const c=cls();const C={id:uid(),titre:"",type:"vocal",segs:[],audio:null};let blob=null,t0=0,tick=null,els=pre||[];
+ const m=modal(`<h2>Message vocal</h2><p class="mute">Enregistrez votre message, écoutez-le, puis donnez-le aux élèves choisis. Il arrive dans « Mon travail », et tout de suite sur les tablettes pendant la séance en direct. Deux minutes au plus.</p>
+ <div class="voc"><button class="voc-r" id="mvR" aria-label="Enregistrer">${ic("mic")}</button><div class="voc-i"><b id="mvT">Touchez le micro pour parler.</b><span class="small mute" id="mvS">Ou <button class="link" id="mvF">choisissez un fichier audio</button>.</span><div id="mvA"></div></div><input type="file" id="mvFi" accept="audio/*" hidden></div>
+ <label class="fld"><span>Titre</span><input id="mvTi" placeholder="Message du ${fdate(today())}"></label>
+ <label class="fld"><span>Texte affiché sous l'audio (facultatif)</span><input id="mvTx" placeholder="Ex. Pense à apporter ton cahier de poésie."></label>
+ ${c&&c.eleves.length?`<div class="fld"><span>Pour qui</span>${selEleves("mvEl",true,els)}</div>`:`<p class="mute small">Ajoutez des élèves dans « Élèves et besoins » pour leur donner ce message.</p>`}
+ <div class="row end" style="margin-top:14px"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="mvOk" disabled>${ic("send")} Donner</button></div>`);
+ m.classList.add("modal-voc");brancherSel("mvEl",true,v=>{els=v;maj()});
+ const maj=()=>{$("#mvOk",m).disabled=!(blob&&els.length)};
+ const montrer=()=>{const u=URL.createObjectURL(blob);$("#mvA",m).innerHTML=`<audio controls src="${u}"></audio><button class="link small" id="mvZ">Recommencer</button>`;$("#mvZ",m).onclick=()=>{blob=null;$("#mvA",m).innerHTML="";$("#mvT",m).textContent="Touchez le micro pour parler.";maj()};maj()};
+ const fin=async()=>{clearInterval(tick);const b=await finEnregistrement();const r=$("#mvR",m);if(r){r.classList.remove("on");r.setAttribute("aria-label","Enregistrer")}if(!b||!b.size){$("#mvT",m).textContent="Rien n'a été enregistré. Réessayez.";return}blob=b;$("#mvT",m).textContent="Message enregistré ("+Math.round((Date.now()-t0)/1000)+" s). Écoutez-le avant de le donner.";montrer()};
+ $("#mvR",m).onclick=async()=>{if(REC.mr)return fin();try{await enregistrer();t0=Date.now();const r=$("#mvR",m);r.classList.add("on");r.setAttribute("aria-label","Arrêter");$("#mvA",m).innerHTML="";blob=null;maj();tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);const t=$("#mvT",m);if(!t){clearInterval(tick);return}t.textContent="Enregistrement… "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" · touchez pour arrêter";if(s>=VOC_MAX)fin()},500)}catch(e){toast(e.message||"Micro indisponible.")}};
+ $("#mvF",m).onclick=()=>$("#mvFi",m).click();
+ $("#mvFi",m).onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>VOC_OCTETS){toast("Ce fichier est trop lourd pour la séance en direct (700 Ko au plus, soit environ 2 minutes). Raccourcissez-le, ou enregistrez-vous ici.");return}blob=f;$("#mvT",m).textContent="Fichier choisi : "+f.name;if(!$("#mvTi",m).value)$("#mvTi",m).value=titreNet(f.name);montrer()};
+ $("#mvOk",m).onclick=async()=>{if(!blob||!els.length)return;if(REC.mr)await fin();C.titre=$("#mvTi",m).value.trim()||"Message du "+fdate(today());const tx=$("#mvTx",m).value.trim();C.segs=tx?[{t:tx}]:[];C.audio="cap-"+C.id;C.audioV=Date.now();C.mime=blob.type||"audio/webm";C.date=today();await IDB.put(C.audio,blob);S.capsules.push(JSON.parse(JSON.stringify(C)));donner("capsule",C.id,C.titre,els);closeModal()};
+ const cl=m.querySelector("[data-close]");if(cl)cl.addEventListener("click",()=>{clearInterval(tick);if(REC.mr)finEnregistrement()})}
+
+/* ---------- planning de la journée ---------- */
+let PL=null;
+const hmin=h=>{const m=/^(\d{1,2})[:h](\d{2})/.exec(h||"");return m?+m[1]*60+ +m[2]:null};
+const hdire=h=>{const m=hmin(h);if(m===null)return "";const H=Math.floor(m/60),M=m%60;return H+" heure"+(H>1?"s":"")+(M?" "+M:"")};
+const hvoir=h=>{const m=hmin(h);if(m===null)return "";return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")};
+function planTitre(d){try{return "Ma journée du "+new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}catch(e){return "Ma journée"}}
+function planCourant(items,date){const now=new Date();const auj=today();if(date!==auj)return -1;const m=now.getHours()*60+now.getMinutes();let k=-1;items.forEach((x,i)=>{const t=hmin(x.h);if(t!==null&&t<=m)k=i});return k}
+function planListe(items,o={}){const cur=o.cur===undefined?-1:o.cur;return `<ol class="plan">${items.map((x,i)=>`<li class="${i===cur?"now":i<cur?"fini":""}" data-pl="${i}"><span class="plan-h">${esc(hvoir(x.h))}</span><span class="plan-p">${pictoM(x.p,x.a)}</span><span class="plan-t">${esc(x.t||"")}</span>${o.cocher?`<label class="chk"><input type="checkbox" data-fait="${i}"${o.faits&&o.faits[i]?" checked":""}><span>Fait</span></label>`:""}${o.ecouter?`<button class="btn sm" data-ec="${i}" aria-label="Écouter">${ic("play")}</button>`:""}</li>`).join("")}</ol>`}
+V.plan=a=>{S.plannings=S.plannings||[];if(a&&a!=="nouveau"){const p=S.plannings.find(x=>x.id===a);if(p)PL=JSON.parse(JSON.stringify(p))}if(!PL||a==="nouveau")PL={id:uid(),date:today(),items:[]};const P=PL;
+ const sv=()=>{P.titre=planTitre(P.date);const o=S.plannings.findIndex(x=>x.id===P.id);const d=JSON.parse(JSON.stringify(P));if(o>=0)S.plannings[o]=d;else if(P.items.length)S.plannings.push(d);save()};
+ $("#main").innerHTML=titre("Planning de la journée","L'emploi du temps de la journée en images : l'élève sait ce qui vient, quand, et voit le moment en cours. Aménagement : « Donner des repères visuels et temporels ».")+
+ `<div class="g2"><div class="card stack"><div class="row"><label class="fld" style="flex:1"><span>Jour</span><input type="date" id="plD" value="${P.date}"></label></div>
+  <div id="plL" class="stack"></div>
+  <div><span class="small mute">Ajouter un moment :</span><div class="plan-ch" id="plC">${Object.keys(MOMENTS_NOMS).filter(k=>k!=="autre").map(k=>`<button class="btn sm" data-m="${k}">${pictoM(k)}${esc(MOMENTS_NOMS[k])}</button>`).join("")}<button class="btn sm" data-m="autre">${ic("plus")} Autre</button></div></div>
+  <div class="row"><button class="btn sm" id="plJ">Journée type</button><button class="btn sm" id="plR">Reprendre un autre jour</button></div></div>
+  <div class="stack"><div class="card"><h3>Ce que voient les élèves</h3><div id="plV"></div></div>
+  <div class="row"><button class="btn pri" id="plS">${ic("send")} Donner aux élèves</button><button class="btn" id="plQ">${ic("qr")} Lien ou QR code</button><button class="btn" id="plP">${ic("print")} Imprimer</button></div>
+  ${S.plannings.length?`<div class="card"><h3>Plannings enregistrés</h3><ul>${S.plannings.slice().sort((x,y)=>y.date.localeCompare(x.date)).slice(0,10).map(p=>`<li><a href="#/plan/${p.id}">${esc(p.titre||planTitre(p.date))}</a></li>`).join("")}</ul></div>`:""}</div></div>`;
+ const suiv=()=>{const l=P.items[P.items.length-1];const m=l?hmin(l.h):null;if(m===null)return "";const n=m+30;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
+ const draw=()=>{$("#plL").innerHTML=P.items.length?P.items.map((x,i)=>`<div class="plan-ed"><input type="time" value="${esc(x.h||"")}" data-h="${i}" aria-label="Heure"><button class="btn sm plan-pb" data-pp="${i}" aria-label="Changer l'image">${pictoM(x.p,x.a)}</button><input value="${esc(x.t||"")}" data-t="${i}" aria-label="Moment"><button class="btn sm" data-up="${i}" aria-label="Monter"${i?"":" disabled"}>▲</button><button class="btn sm dgr" data-del="${i}" aria-label="Retirer">${ic("trash")}</button></div>`).join(""):`<p class="mute">Touchez un moment ci-dessous, ou « Journée type » pour partir d'une journée déjà remplie.</p>`;$("#plV").innerHTML=P.items.length?planListe(P.items,{cur:planCourant(P.items,P.date)}):`<p class="mute small">Le planning apparaîtra ici.</p>`};draw();
+ $("#plD").onchange=e=>{P.date=e.target.value||today();sv();draw()};
+ $("#plC").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const k=b.dataset.m;P.items.push({h:suiv(),p:k,t:k==="autre"?"":MOMENTS_NOMS[k]});P.items.sort((x,y)=>(hmin(x.h)??9999)-(hmin(y.h)??9999));sv();draw()};
+ $("#plJ").onclick=()=>{const go=()=>{P.items=JOURNEE_TYPE.map(([h,p,t])=>({h,p,t}));sv();draw()};P.items.length?confirmer("Remplacer le planning par une journée type ?",go,"Remplacer"):go()};
+ $("#plR").onclick=()=>{const L=S.plannings.filter(p=>p.id!==P.id);if(!L.length)return toast("Aucun autre planning enregistré.");const m=modal(`<h2>Reprendre un autre jour</h2><ul>${L.map(p=>`<li><button class="link" data-r="${p.id}">${esc(p.titre||planTitre(p.date))}</button></li>`).join("")}</ul><div class="row end"><button class="btn ghost" data-close>Annuler</button></div>`);m.onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;P.items=JSON.parse(JSON.stringify(L.find(p=>p.id===b.dataset.r).items));closeModal();sv();draw()}};
+ $("#plL").oninput=e=>{const h=e.target.dataset.h,t=e.target.dataset.t;if(h!==undefined)P.items[+h].h=e.target.value;if(t!==undefined)P.items[+t].t=e.target.value;sv();$("#plV").innerHTML=planListe(P.items,{cur:planCourant(P.items,P.date)})};
+ $("#plL").onchange=e=>{if(e.target.dataset.h!==undefined){P.items.sort((x,y)=>(hmin(x.h)??9999)-(hmin(y.h)??9999));sv();draw()}};
+ $("#plL").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.del!==undefined){P.items.splice(+d.del,1);sv();draw()}
+  else if(d.up!==undefined){const i=+d.up;if(i>0){[P.items[i-1],P.items[i]]=[P.items[i],P.items[i-1]];sv();draw()}}
+  else if(d.pp!==undefined){const i=+d.pp;const x=P.items[i];const m=modal(`<h2>Image du moment</h2><div class="plan-ch">${Object.keys(MOMENTS).map(k=>`<button class="btn sm" data-k="${k}">${pictoM(k)}${esc(MOMENTS_NOMS[k]||k)}</button>`).join("")}</div><div class="row end" style="margin-top:12px"><button class="btn" id="ppA">${ic("search")} Chercher un pictogramme</button><button class="btn ghost" data-close>Annuler</button></div>`);
+   m.onclick=ev=>{const k=ev.target.closest("[data-k]");if(k){x.p=k.dataset.k;delete x.a;closeModal();sv();draw()}};$("#ppA",m).onclick=()=>{closeModal();choisirPicto(x.t,r=>{x.a=r.id;sv();draw()})}}};
+ $("#plS").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();envoyer("planning",P.id,P.titre)};
+ $("#plQ").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();partagerLien({k:"planning",titre:P.titre,date:P.date,items:P.items})};
+ $("#plP").onclick=()=>{if(!P.items.length)return toast("Ajoutez d'abord des moments.");sv();imprimerPages([pageDoc(P.titre,planListe(P.items,{}))])}};
+
 /* ===================== Passerelle : mode élève et séance en direct ===================== */
 /* EL : l'état du mode élève. local = même appareil que l'enseignant ; sinon tablette (lien ou direct) */
 const EL={mode:false,local:false,e:null,data:null,vue:"",arg:""};
@@ -4419,7 +4526,8 @@ function contenuTravail(t,e){const v=t.var||{};
  if(t.type==="dictee"){const d=S.dictees.find(y=>y.id===t.ref);return d&&{titre:d.titre,texte:d.texte,notions:d.notions,densite:d.densite,ratio:d.ratio,variante:(d.par||{})[e.id]||varianteConseillee(e)}}
  if(t.type==="paquet"){const p=S.paquets.find(y=>y.id===t.ref);return p&&{titre:p.titre,cartes:p.cartes,qcm:p.qcm}}
  if(t.type==="consigne"){const c=S.consignes.find(y=>y.id===t.ref);return c&&{titre:t.titre,etapes:c.etapes}}
- if(t.type==="capsule"){const c=S.capsules.find(y=>y.id===t.ref);return c&&{titre:c.titre,segs:c.segs}}
+ if(t.type==="capsule"){const c=S.capsules.find(y=>y.id===t.ref);return c&&{titre:c.titre,segs:c.segs,vocal:c.type==="vocal",aud:c.audio?{k:c.id,v:c.audioV||1,s:audSlot(c.id),m:c.mime||"audio/webm"}:null}}
+ if(t.type==="planning"){const p=(S.plannings||[]).find(y=>y.id===t.ref);return p&&{titre:p.titre,date:p.date,items:p.items}}
  if(t.type==="fiche"){const f=S.fiches.find(y=>y.id===t.ref);return f&&{titre:f.titre,consigne:f.consigne,texte:f.texte,couleurs:f.couleurs,cibles:f.cibles}}
  if(t.type==="ecrire"){const s=(S.ecrits.sujets||[]).find(y=>y.id===t.ref);return s&&{titre:s.consigne,consigne:s.consigne,plan:s.plan}}
  return null}
@@ -4448,8 +4556,8 @@ function elEntete(){const t=$(".top .in");t.innerHTML=`<span class="brand bel"><
  $("#elHome").onclick=()=>{location.hash="#/e"};const af=$("#elAff");if(af)af.onclick=elAffichage;$("#elPause").onclick=elPauseOuvrir;$("#elQ").onclick=elQuitter}
 const ELV={};
 function elRoute(){if(!EL.data)return;stopParler();$("#navbar").hidden=true;elEntete();const h=location.hash.replace(/^#\/?/,"").split("/");const id=h[1];const t=id&&EL.data.travaux.find(x=>x.id===id);const m=$("#main");m.innerHTML="";
- if(t&&ELV[t.type]){ELV[t.type](m,t);elBut(m,t.type)}else elAccueil(m);scrollTo(0,0)}
-function elAccueil(m){const T=EL.data.travaux;const F=EL.data.faits||{};const L={texte:["Lire","texte"],dictee:["Dictée","dict"],paquet:["Réviser","rev"],consigne:["Consigne","cons"],capsule:["Écouter","caps"],fiche:["Surligner","doc"],ecrire:["Écrire","ecrire"]};
+ if(t&&ELV[t.type]){ELV[t.type](m,t);elBut(m,t.type==="capsule"&&t.c&&t.c.vocal?"vocal":t.type)}else elAccueil(m);scrollTo(0,0)}
+function elAccueil(m){const T=EL.data.travaux;const F=EL.data.faits||{};const L={texte:["Lire","texte"],dictee:["Dictée","dict"],paquet:["Réviser","rev"],consigne:["Consigne","cons"],capsule:["Écouter","caps"],planning:["Ma journée","plan"],fiche:["Surligner","doc"],ecrire:["Écrire","ecrire"]};
  m.innerHTML=`<h1>Bonjour ${esc(EL.data.ps)} !</h1>${T.length?`<div class="etiles">${T.map(t=>`<button class="etile${F[t.id]?" fait":""}" onclick="location.hash='#/e/${t.id}'"><span class="ic c-${["bleu","sauge","lav","peche"][(t.titre||"").length%4]}" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center">${ic(L[t.type][1])}</span><b>${esc(L[t.type][0])}</b><span>${esc(titreNet(t.titre||""))}${t.type==="capsule"&&(t.titre||"").length<25&&t.c&&t.c.segs&&t.c.segs[0]?" · "+esc(t.c.segs[0].t.slice(0,60))+(t.c.segs[0].t.length>60?"…":""):""}</span>${F[t.id]?`<span class="pill sauge">Fait${F[t.id]!=="fait"?" · "+esc(F[t.id]):""}</span>`:""}</button>`).join("")}<button class="etile" onclick="location.hash='#/e/libre'"><span class="ic c-jaune" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center">${ic("ecrire")}</span><b>Écrire librement</b><span>Avec l'aide à l'écriture</span></button></div>`:`<div class="empty">Pas encore de travail. ${EL.data.lk?"Il arrivera ici dès que ton enseignant l'enverra.":""}</div>`}`;
  if(location.hash==="#/e/libre"){}}
 ELV.texte=(m,t)=>{const p=elProfil();const c=t.c;let L=null;
@@ -4495,8 +4603,10 @@ ELV.consigne=(m,t)=>{const E=t.c.etapes;const fx=(EL.data.faits||{})[t.id];const
  m.onchange=e=>{const c=e.target.closest("[data-f]");if(!c)return;EL.data.etapesFaites=EL.data.etapesFaites||{};EL.data.etapesFaites[t.id]=$$("[data-f]",m).map(x=>x.checked);EL.local?0:elSave()};
  $("#cA").onclick=()=>lireSuite(E.map((s,i)=>`Étape ${i+1}. ${s.t}`),{vitesse:.85,pause:900});m.onclick=e=>{const b=e.target.closest("[data-i]");if(b){const s=E[+b.dataset.i];parler(`Étape ${+b.dataset.i+1}. ${s.t} ${s.x||""}`,{vitesse:.85})}};
  const f=$("#cF");if(f)f.onclick=()=>elResultat({type:"consigne",travail:t.id,titre:t.titre,score:`${$$("input:checked",m).length} / ${E.length} étapes`})};
-ELV.capsule=(m,t)=>{const c=t.c;m.innerHTML=`<h1>${esc(titreNet(c.titre))}</h1><div class="card stack" style="font-size:20px">${c.segs.map((s,i)=>`<p data-s="${i}" style="border-radius:8px;padding:4px 8px">${esc(s.t)}</p>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn pri bigbtn" id="kP">${ic("play")} Écouter</button><button class="btn bigbtn" id="kS">${ic("stop")}</button></div><div class="card" style="margin-top:14px"><h3>À toi</h3>${blocOral("kO")}<div class="row end"><button class="btn pri" id="kF">J'ai fini</button></div></div>`;
- let r=null;$("#kP").onclick=()=>{r&&r.stop();r=lireSuite(c.segs.map(s=>s.t),{vitesse:.85,pause:700,debut:k=>$$("[data-s]",m).forEach((p,j)=>p.style.background=j===k?"var(--jaune)":"")})};$("#kS").onclick=()=>r&&r.stop();const o=brancherOral("kO");$("#kF").onclick=()=>elResultat({type:"capsule",travail:t.id,titre:c.titre,score:"écouté",oral:o.texte()})};
+async function audioEleve(a){if(!a)return null;if(EL.local)return await IDB.get("cap-"+a.k);const cle="rx-"+a.k+"-"+a.v;const deja=await IDB.get(cle).catch(()=>null);if(deja)return deja;if(!EL.data.lk||a.s===null||a.s===undefined)return null;await dirDb();const x=await dirRef(EL.data.lk,a.s).once("value");const v=x.val();if(!v||typeof v.d!=="string")return null;const d=JSON.parse(v.d);const b=b64Blob(d.b,d.m||a.m);IDB.put(cle,b).catch(()=>{});return b}
+ELV.capsule=(m,t)=>{const c=t.c;const voc=!!c.aud;m.innerHTML=`<h1>${esc(titreNet(c.titre))}</h1>${voc?`<div class="card voc-el"><button class="voc-p" id="kV" aria-label="Écouter le message">${ic("play")}</button><div><b>${c.vocal?"Message de ton enseignant":"La voix de ton enseignant"}</b><span class="small mute" id="kVi">Touche le bouton pour écouter.</span></div></div>`:""}${c.segs.length?`<div class="card stack" style="font-size:20px;margin-top:12px">${c.segs.map((s,i)=>`<p data-s="${i}" style="border-radius:8px;padding:4px 8px">${esc(s.t)}</p>`).join("")}</div>`:""}${!voc||c.segs.length&&!c.vocal?`<div class="row" style="margin-top:12px"><button class="btn${voc?"":" pri"} bigbtn" id="kP">${ic("play")} ${voc?"Lire le texte":"Écouter"}</button><button class="btn bigbtn" id="kS">${ic("stop")}</button></div>`:""}<div class="card" style="margin-top:14px"><h3>À toi</h3>${blocOral("kO")}<div class="row end"><button class="btn pri" id="kF">J'ai fini</button></div></div>`;
+ let r=null;const kp=$("#kP");if(kp)kp.onclick=()=>{r&&r.stop();r=lireSuite(c.segs.map(s=>s.t),{vitesse:.85,pause:700,debut:k=>$$("[data-s]",m).forEach((p,j)=>p.style.background=j===k?"var(--jaune)":"")})};const ks=$("#kS");if(ks)ks.onclick=()=>{r&&r.stop();stopParler()};
+ const kv=$("#kV");if(kv)kv.onclick=async()=>{const i=$("#kVi");i.textContent="Chargement du message…";try{const b=await audioEleve(c.aud);if(!b){i.textContent=EL.data.lk?"Le message n'est pas encore arrivé. Réessaie dans un instant.":"Ce message s'écoute pendant la séance en direct, ou sur l'appareil de ton enseignant.";return}i.textContent="Écoute bien. Tu peux l'écouter encore.";jouerAudio(URL.createObjectURL(b))}catch(e){i.textContent="Le message n'a pas pu être chargé. Réessaie."}};const o=brancherOral("kO");$("#kF").onclick=()=>elResultat({type:"capsule",travail:t.id,titre:c.titre,score:"écouté",oral:o.texte()})};
 ELV.fiche=(m,t)=>{const c=t.c;const p=elProfil();let col=0;const sel={};const cols=["#FFE58F","#B8E2C2","#BFD7F5"];
  m.innerHTML=`<h1>${esc(titreNet(c.titre)||"Fiche")}</h1><div class="card t"><b>${esc(c.consigne)}</b> <button class="btn sm" id="fE">${ic("play")}</button></div><div class="row" style="margin:12px 0">${c.couleurs.map((x,k)=>x?`<button class="btn${k===0?" on":""}" data-col="${k}" style="background:${cols[k]};color:#222">${esc(x)}</button>`:"").join("")}<button class="btn" data-col="-1">Gomme</button></div><div id="fT"></div><div class="row end" style="margin-top:12px"><button class="btn pri bigbtn" id="fF">Envoyer mes réponses</button></div>`;
  const draw=()=>{$("#fT").innerHTML=rendu(c.texte,p);const L=$("#fT .lect");L.classList.add("sel-w");if(col>=0)L.dataset.lu=col+1;$$("#fT .w").forEach(w=>{const k=sel[w.dataset.i];if(k!==undefined)w.classList.add("hl"+(k+1))});brancherLecteur($("#fT"),c.texte,{clicMot:w=>{const i=w.dataset.i;if(col<0||sel[i]===col)delete sel[i];else sel[i]=col;draw()}})};draw();
@@ -4509,7 +4619,7 @@ ELV.ecrire=(m,t)=>{const c=t.c;const key="ecr-"+t.id;m.innerHTML=`<h1>Écrire</h
 window.addEventListener("hashchange",()=>{if(EL.mode&&location.hash==="#/e/libre"){const m=$("#main");m.innerHTML=`<h1>Écrire librement</h1><div id="wE"></div>`;editeurEcriture($("#wE"),{niveau:EL.data.niv,banque:EL.data.banque,profil:elProfil()})}});
 
 /* ---------- ouverture d'un lien (#e=…) sur une tablette, sans séance en direct ---------- */
-async function ouvrirLien(code){try{const o=await unpack(code);const t={id:"lien",type:o.k==="texte"?"texte":o.k,titre:o.titre||"",c:o};if(o.k==="fiche")t.c.cibles=o.cibles||{};if(o.k==="consigne")t.titre="Consigne";
+async function ouvrirLien(code){try{const o=await unpack(code);const t={id:"lien",type:o.k==="texte"?"texte":o.k,titre:o.titre||"",c:o};if(o.k==="fiche")t.c.cibles=o.cibles||{};if(o.k==="consigne")t.titre=o.titre||(o.etapes&&o.etapes[0]?court(o.etapes[0].t,40):"Ma consigne");
   EL.mode=true;EL.local=false;EL.data={ps:"Élève",id:"",niv:"CE1",profil:Object.assign({},PROFIL0,o.profil||{}),banque:[],travaux:[t],lien:true};document.body.classList.add("eleve");location.hash="#/e/lien";elRoute();
   $("#elQ").onclick=()=>{location.hash="";location.reload()}}catch(e){toast("Ce lien est incomplet.")}}
 
@@ -4526,7 +4636,7 @@ const dirRef=(lk,n)=>DIR.db.ref(DIR.ns+"/"+lk+"/g/"+n);
 async function dirEcrire(lk,n,obj){const db=await dirDb();const d=JSON.stringify(obj);const v={d,ts:firebase.database.ServerValue.TIMESTAMP};
  try{await dirRef(lk,n).set(v);return true}catch(e){if(DIR.ns==="psl"){DIR.ns="gpm";if(S.direct)S.direct.ns="gpm";save();try{await dirRef(lk,n).set(v);dirEcouter();return true}catch(e2){}}
  let petit=false;try{await dirRef(lk,n).set({d:"{}",ts:firebase.database.ServerValue.TIMESTAMP});petit=true}catch(e3){}DIR.st=petit?"gros":"deny";dirStatut();return false}}
-async function dirEffacer(lk,ns,n){if(!lk)return;try{const db=await dirDb();const ks=[lk,dirRet(lk)];const ps=[];for(const k of ks)for(let i=0;i<Math.max(n,1);i++)ps.push(db.ref(ns+"/"+k+"/g/"+i).remove().catch(()=>{}));await Promise.all(ps)}catch(e){}}
+async function dirEffacer(lk,ns,n,extra){if(!lk)return;try{const db=await dirDb();const ks=[lk,dirRet(lk)];const ps=[];for(const k of ks)for(let i=0;i<Math.max(n,1);i++)ps.push(db.ref(ns+"/"+k+"/g/"+i).remove().catch(()=>{}));(extra||[]).forEach(i=>ps.push(db.ref(ns+"/"+lk+"/g/"+i).remove().catch(()=>{})));await Promise.all(ps)}catch(e){}}
 function dirStatut(){entete&&!EL.mode&&$("#hLive")&&(()=>{const d=$("#hLive .dot");if(d)d.className="dot "+(DIR.st==="ok"&&DIR.online?"on":DIR.st==="deny"||DIR.st==="err"?"bad":DIR.actif?"wait":"")})();const z=$("#dirSt");if(z)z.innerHTML=dirStatutTexte();if(EL.mode&&EL.data&&EL.data.lk)elEntete()}
 function dirStatutTexte(){return DIR.st==="gros"?`<span class="dot bad"></span> La base en ligne d'EPS Mania accepte la séance, mais ce travail est trop long pour elle. Utilisez les liens ou les QR codes pour ce travail.`:DIR.st==="deny"?`<span class="dot bad"></span> La base en ligne d'EPS Mania a refusé l'envoi. Utilisez les liens ou les QR codes à la place.`:DIR.st==="err"?`<span class="dot bad"></span> Pas de connexion à Internet.`:DIR.actif&&DIR.online&&DIR.st==="ok"?`<span class="dot on"></span> En direct : les tablettes reçoivent vos envois. ${DIR.recu} réponse(s) reçue(s).`:DIR.actif?`<span class="dot wait"></span> Connexion en cours…`:`<span class="dot"></span> Séance arrêtée.`}
 /* enseignant : ouvrir la séance, publier, écouter les réponses */
@@ -4541,9 +4651,13 @@ function ouvrirDirect(){const c=cls();if(!c||!c.eleves.length){toast("Ajoutez d'
  m.onclick=e=>{const b=e.target.closest("[data-cp]");if(b)copier(b.dataset.cp)};
  $("#dOn",m).onclick=async()=>{DIR.actif=true;S.direct.actif=true;save();DIR.st="conn";dirStatut();await dirPublier();dirEcouter();closeModal();ouvrirDirect()};
  const off=$("#dOff",m);if(off)off.onclick=()=>{dirArreter();closeModal();ouvrirDirect()};
- $("#dNew",m).onclick=()=>confirmer("Créer une nouvelle clé ? Les QR codes déjà imprimés ne marcheront plus, et ce que la séance avait mis en ligne est effacé.",()=>{dirEffacer(S.direct.lk,S.direct.ns||DIR.ns,c.eleves.length);dirArreter();S.direct={lk:dirKey(),cls:c.id,actif:false,ns:"psl"};DIR.ns="psl";save();ouvrirDirect()});
+ $("#dNew",m).onclick=()=>confirmer("Créer une nouvelle clé ? Les QR codes déjà imprimés ne marcheront plus, et ce que la séance avait mis en ligne est effacé.",()=>{dirEffacer(S.direct.lk,S.direct.ns||DIR.ns,c.eleves.length,Object.values(S.direct.aud||{}));dirArreter();S.direct={lk:dirKey(),cls:c.id,actif:false,ns:"psl"};DIR.ns="psl";save();ouvrirDirect()});
  $("#dPr",m).onclick=()=>imprimerPages([`<section class="doc-page"><h2>Séance en direct · ${esc(c.nom)}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm">${qrs().map(x=>`<div style="border:1px dashed #999;border-radius:3mm;padding:3mm;text-align:center"><img src="${x.img}" style="width:40mm;height:40mm"><div style="font:700 15px Arial">${esc(x.e.ps)}</div></div>`).join("")}</div></section>`])}
-async function dirPublier(){const c=S.classes.find(x=>x.id===S.direct.cls);if(!c||!S.direct.lk)return;let ok=true;for(let i=0;i<c.eleves.length;i++){const r=await dirEcrire(S.direct.lk,i,paquetEleve(c.eleves[i]));if(!r){ok=false;break}}if(ok){DIR.st="ok";dirStatut()}}
+function audSlot(id){if(!S.direct||!S.direct.lk)return null;const a=S.direct.aud=S.direct.aud||{};if(a[id]===undefined){const u=Object.values(a);let n=500;while(u.includes(n))n++;if(n>999)return null;a[id]=n;save()}return a[id]}
+async function dirAudios(c){const w=S.direct.audW=S.direct.audW||{};for(const cap of S.capsules){if(!cap.audio)continue;if(!S.travaux.some(t=>t.type==="capsule"&&t.ref===cap.id&&t.eleves.some(id=>c.eleves.some(e=>e.id===id))))continue;const s=audSlot(cap.id);if(s===null)continue;const ver=String(cap.audioV||1);if(w[cap.id]===ver)continue;
+  const b=await IDB.get(cap.audio);if(!b)continue;const b64=await blobB64(b);if(b64.length>990000){toast("« "+cap.titre+" » est trop long pour la séance en direct : raccourcissez le message (2 minutes au plus).");continue}
+  if(await dirEcrire(S.direct.lk,s,{m:b.type||cap.mime||"audio/webm",b:b64})){w[cap.id]=ver;save()}}}
+async function dirPublier(){const c=S.classes.find(x=>x.id===S.direct.cls);if(!c||!S.direct.lk)return;try{await dirAudios(c)}catch(e){}let ok=true;for(let i=0;i<c.eleves.length;i++){const r=await dirEcrire(S.direct.lk,i,paquetEleve(c.eleves[i]));if(!r){ok=false;break}}if(ok){DIR.st="ok";dirStatut()}}
 function dirEcouter(){const c=S.classes.find(x=>x.id===S.direct.cls);if(!c)return;dirDb().then(db=>{DIR.subs.forEach(q=>q.off());DIR.subs=[];
  c.eleves.forEach((e,i)=>{const q=dirRef(dirRet(S.direct.lk),i);DIR.subs.push(q);const h=x=>{const v=x.val();if(!v||typeof v.d!=="string")return;let d;try{d=JSON.parse(v.d)}catch(er){return}(d.r||[]).forEach(r=>{if(!S.resultats.some(y=>y.id===r.id)){r.eleve=e.id;r.via="en direct";S.resultats.push(r);DIR.recu++;toast(`${e.ps} : ${r.titre||""} · ${r.score||""}`)}});save();dirStatut();if(["suivi","remis","accueil"].includes(VUE)&&!document.querySelector("#ov.on"))route()};q.on("value",h,()=>{DIR.st="deny";dirStatut()})})}).catch(()=>{DIR.st="err";dirStatut()})}
 function dirArreter(){DIR.subs.forEach(q=>{try{q.off()}catch(e){}});DIR.subs=[];DIR.actif=false;S.direct.actif=false;DIR.st="off";save();dirStatut()}
@@ -4561,7 +4675,7 @@ function dirStopEleve(){if(DIRE.q){try{DIRE.q.off()}catch(e){}DIRE.q=null}DIRE.l
 /* ---------- démarrage ---------- */
 function init(){load();const th=localStorage.getItem("epsmania-theme");if(th)document.documentElement.setAttribute("data-theme",th);
  $("#hBrand").onclick=()=>go("accueil");$("#hCls").onchange=e=>{if(e.target.value==="+"){dlgClasse(null);entete();return}S.cls=e.target.value;save();route()};
- $("#hLive").onclick=ouvrirDirect;$("#hEleve").onclick=()=>{const c=cls();if(!c||!c.eleves.length)return toast("Ajoutez d'abord des élèves.");const m=modal(`<h2>Ouvrir le mode élève sur cet appareil</h2><p>Pour une autre tablette, utilisez la séance en direct ou un lien.</p>${selEleves("meEl",false)}<div class="row end" style="margin-top:12px"><button class="btn ghost" data-close>Annuler</button></div>`);brancherSel("meEl",false,v=>{if(v[0]){closeModal();elOuvrirLocal(eleve(v[0]))}})};
+ $("#hLive").onclick=ouvrirDirect;$("#hVoc").onclick=()=>messageVocal();$("#hEleve").onclick=()=>{const c=cls();if(!c||!c.eleves.length)return toast("Ajoutez d'abord des élèves.");const m=modal(`<h2>Ouvrir le mode élève sur cet appareil</h2><p>Pour une autre tablette, utilisez la séance en direct ou un lien.</p>${selEleves("meEl",false)}<div class="row end" style="margin-top:12px"><button class="btn ghost" data-close>Annuler</button></div>`);brancherSel("meEl",false,v=>{if(v[0]){closeModal();elOuvrirLocal(eleve(v[0]))}})};
  $("#hTheme").onclick=()=>{const d=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",d);localStorage.setItem("epsmania-theme",d)};
  $("#hSave").onclick=()=>{const m=modal(`<h2>Sauvegarde et réglages</h2><div class="g2"><div class="stack"><h3>Sauvegarde</h3><p class="small">Un fichier avec vos classes, élèves, plans et contenus. À garder en lieu sûr : il contient des informations sur les élèves.</p><button class="btn" id="svE">${ic("save")} Enregistrer une sauvegarde</button><button class="btn" id="svI">Ouvrir une sauvegarde</button></div>
   <div class="stack"><h3>Voix de lecture</h3><select id="selVoix"></select><p class="small mute" style="margin:0">Automatique choisit la voix la plus naturelle de chaque appareil. Votre choix est transmis aux tablettes : si une tablette n'a pas cette voix, elle prend sa meilleure voix.</p><div class="note" id="svQ"></div><h3>Lecture des photos</h3><select id="selOcr"><option value="precis">Précise (recommandée) : PaddleOCR, téléchargée une fois</option><option value="standard">Standard : Tesseract, fonctionne hors ligne</option></select><p class="small mute" style="margin:0">La lecture précise reconnaît mieux les photos prises en classe (page penchée, ombre, petits caractères). Si elle n'est pas disponible, la lecture standard prend le relais.</p><h3>Prédiction de mots</h3><p class="small mute" style="margin:0">La prédiction apprend les mots que l'élève écrit souvent, sur cet appareil seulement.</p><button class="btn sm" id="svOub">Oublier les mots appris sur cet appareil</button><h3>Correcteur</h3><p class="small mute" style="margin:0">Le correcteur de Passerelle relit sur l'appareil : rien n'est envoyé. Les erreurs sont soulignées dans le texte.</p><select id="svAide"><option value="indice">Souligner et donner un indice : l'élève demande la réponse s'il en a besoin</option><option value="reponse">Souligner et proposer la réponse tout de suite</option></select><label class="chk"><input type="checkbox" id="svGL"${S.reglages.gl!==false?" checked":""}><span>Correcteur avancé Grammalecte, logiciel libre, qui travaille sur l'appareil : rien n'est envoyé. Environ 9 Mo téléchargés la première fois, puis gardés.</span></label><label class="chk"><input type="checkbox" id="svLT"${S.reglages.lt?" checked":""}><span>Proposer aussi une vérification en ligne avec LanguageTool (gratuit). Le texte de l'élève est alors envoyé à LanguageTool, une société privée : à réserver aux textes sans nom ni lieu.</span></label><button class="btn sm" id="svT">${ic("play")} Essayer</button><h3>Code enseignant</h3><input id="svC" inputmode="numeric" maxlength="8" value="${esc(S.reglages.code||"")}" placeholder="4 à 8 chiffres"><h3>Tout effacer</h3><button class="btn dgr" id="svX">Effacer les données de cet appareil</button></div></div><div class="row end" style="margin-top:12px"><button class="btn pri" data-close>Fermer</button></div>`,true);
@@ -4591,8 +4705,16 @@ function elAffichage(){const P=()=>elProfil();const set=(k,v)=>{EL.data.perso=Ob
  $("#afR",m).onclick=()=>{delete EL.data.perso;elSave();dessine();elRoute()}}
 function elPauseOuvrir(){stopParler();let n=60,tm=null;const m=modal(`<div class="pause"><h2>Une petite pause</h2><p>Respire doucement. Inspire quand le cercle grandit, souffle quand il rétrécit.</p><div class="souffle" aria-hidden="true"></div><p class="small" id="paN">${n} secondes</p><button class="btn pri bigbtn" id="paOk">Je reprends</button></div>`);
  tm=setInterval(()=>{n--;const z=$("#paN");if(!z){clearInterval(tm);return}z.textContent=n>0?n+" secondes":"Tu peux reprendre quand tu es prêt ou prête.";if(n<=0)clearInterval(tm)},1000);$("#paOk",m).onclick=()=>{clearInterval(tm);closeModal()}}
-const BUTS={texte:"Lis ou écoute le texte. Tu peux surligner des mots. Puis réponds à l'oral ou à l'écrit.",dictee:"Écoute chaque phrase et écris ce qui manque. Tu peux réécouter autant de fois que tu veux.",paquet:"Révise avec les cartes ou les questions. Tu peux écouter chaque question.",consigne:"Écoute chaque étape, fais-la, puis coche « Fait ».",capsule:"Écoute l'explication. Tu peux la réécouter.",fiche:"Choisis un surligneur et touche les bonnes réponses.",ecrire:"Écris ton texte. Les mots proposés et le micro peuvent t'aider."};
+const BUTS={vocal:"Touche le grand bouton pour écouter le message. Tu peux l'écouter plusieurs fois.",planning:"Regarde ce qui vient aujourd'hui. Le moment en cours est en couleur. Coche ce qui est fait.",texte:"Lis ou écoute le texte. Tu peux surligner des mots. Puis réponds à l'oral ou à l'écrit.",dictee:"Écoute chaque phrase et écris ce qui manque. Tu peux réécouter autant de fois que tu veux.",paquet:"Révise avec les cartes ou les questions. Tu peux écouter chaque question.",consigne:"Écoute chaque étape, fais-la, puis coche « Fait ».",capsule:"Écoute l'explication. Tu peux la réécouter.",fiche:"Choisis un surligneur et touche les bonnes réponses.",ecrire:"Écris ton texte. Les mots proposés et le micro peuvent t'aider."};
 function elBut(m,type){const t=BUTS[type];const h=m.querySelector("h1");if(!t||!h)return;h.insertAdjacentHTML("afterend",`<div class="but">${ic("info")}<span><b>Ce que tu vas faire :</b> ${t}</span><button class="btn sm" id="butE" aria-label="Écouter ce que tu vas faire">${ic("play")}</button></div>`);$("#butE").onclick=()=>parler(t)}
+
+ELV.planning=(m,t)=>{const c=t.c;const faits=((EL.data.plans||{})[t.id])||{};const cur=planCourant(c.items,c.date);const suiv=cur+1<c.items.length?c.items[cur+1]:null;
+ const dire=x=>(x.h?"À "+hdire(x.h)+" : ":"")+x.t;
+ m.innerHTML=`<h1>${esc(c.titre||"Ma journée")}</h1>${cur>=0?`<div class="card plan-mt"><div><span class="small mute">Maintenant</span><b>${esc(c.items[cur].t)}</b></div>${suiv?`<div><span class="small mute">Ensuite, à ${esc(hvoir(suiv.h))}</span><b>${esc(suiv.t)}</b></div>`:""}<button class="btn" id="plMn">${ic("play")} Écouter</button></div>`:""}${planListe(c.items,{cur,cocher:true,ecouter:true,faits})}<div class="row" style="margin-top:12px"><button class="btn pri bigbtn" id="plTo">${ic("play")} Écouter toute la journée</button><button class="btn bigbtn" id="plSt">${ic("stop")}</button></div>`;
+ let r=null;$("#plTo").onclick=()=>{r&&r.stop();r=lireSuite(c.items.map(dire),{vitesse:.85,pause:600,debut:k=>$$("[data-pl]",m).forEach((p,j)=>p.classList.toggle("lu",j===k))})};$("#plSt").onclick=()=>{r&&r.stop();stopParler()};
+ const mn=$("#plMn");if(mn)mn.onclick=()=>parler("Maintenant : "+c.items[cur].t+"."+(suiv?" Ensuite, "+dire(suiv)+".":""));
+ m.onclick=e=>{const b=e.target.closest("[data-ec]");if(b)parler(dire(c.items[+b.dataset.ec]))};
+ m.onchange=e=>{const i=e.target.dataset.fait;if(i===undefined)return;EL.data.plans=EL.data.plans||{};const f=EL.data.plans[t.id]=EL.data.plans[t.id]||{};f[i]=e.target.checked;elSave();e.target.closest("li").classList.toggle("coche",e.target.checked)}};
 
 init();
 </script>
