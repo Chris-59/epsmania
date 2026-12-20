@@ -331,6 +331,15 @@ body.lit .toast{bottom:146px}
 .ew-hl .sl{text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}
 .ew-hl .sl-orth{text-decoration-color:#C9605A}.ew-hl .sl-gram{text-decoration-color:#4F7FB8}.ew-hl .sl-typo{text-decoration-color:#9AA57A;text-decoration-style:dotted}
 .card.stack:has(#csX){display:flex;flex-direction:column}.card.stack:has(#csX)>.fld{flex:1;display:flex;flex-direction:column}.card.stack:has(#csX) #csX{flex:1}
+.cj-l{gap:8px;flex-wrap:nowrap;margin-bottom:10px}.cj-l input{flex:1;min-width:0}
+.cj-v{margin-bottom:12px}.cj-t{margin:4px 0 10px}
+.cj-g{gap:10px}.cj-c{border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.cj-0{background:#DCEAF6}.cj-1{background:#E1F0DA}.cj-2{background:#EEE1F3}.cj-3{background:#FBE7D3}
+[data-theme=dark] .cj-c{background:var(--card)}
+.cj-h{justify-content:space-between;align-items:center;margin-bottom:4px}.cj-h h3{margin:0}
+.cj-c ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}.cj-c li button{width:100%;text-align:left;background:rgba(255,255,255,.65);border:1px solid transparent;border-radius:8px;padding:6px 10px;font-size:18px;cursor:pointer;color:inherit}
+.cj-c li button:hover,.cj-c li button:focus-visible{border-color:var(--line)}
+[data-theme=dark] .cj-c li button{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -3446,6 +3455,44 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
  return R.sort((a,b)=>a.i-b.i)}
 function appliquerCorrection(texte,r,s){if(r.fin)return texte.trimEnd()+s+texte.slice(texte.trimEnd().length);let a=texte.slice(0,r.i),b=texte.slice(r.i+r.l);if(s===""){a=a.replace(/\s+$/,"")}return a+s+b}
 
+/* ---------- conjugueur : présent, imparfait, futur, passé composé ---------- */
+const FUT={aller:"ir",être:"ser",avoir:"aur",faire:"fer",dire:"dir",prendre:"prendr",venir:"viendr",pouvoir:"pourr",vouloir:"voudr",voir:"verr",partir:"partir",sortir:"sortir",finir:"finir",mettre:"mettr",savoir:"saur",devoir:"devr",lire:"lir",écrire:"écrir",courir:"courr",dormir:"dormir",envoyer:"enverr",tenir:"tiendr",falloir:"faudr",pleuvoir:"pleuvr",boire:"boir",croire:"croir",rire:"rir",vivre:"vivr",suivre:"suivr",ouvrir:"ouvrir",offrir:"offrir",connaître:"connaîtr",naître:"naîtr",peindre:"peindr",éteindre:"éteindr",conduire:"conduir",construire:"construir",cuire:"cuir",recevoir:"recevr",mourir:"mourr",asseoir:"assiér"};
+const IRR2={tenir:"tiens tiens tient tenons tenez tiennent|ten",boire:"bois bois boit buvons buvez boivent|buv",croire:"crois crois croit croyons croyez croient|croy",rire:"ris ris rit rions riez rient|ri",vivre:"vis vis vit vivons vivez vivent|viv",suivre:"suis suis suit suivons suivez suivent|suiv",ouvrir:"ouvre ouvres ouvre ouvrons ouvrez ouvrent|ouvr",offrir:"offre offres offre offrons offrez offrent|offr",connaître:"connais connais connaît connaissons connaissez connaissent|connaiss",naître:"nais nais naît naissons naissez naissent|naiss",peindre:"peins peins peint peignons peignez peignent|peign",éteindre:"éteins éteins éteint éteignons éteignez éteignent|éteign",conduire:"conduis conduis conduit conduisons conduisez conduisent|conduis",construire:"construis construis construit construisons construisez construisent|construis",cuire:"cuis cuis cuit cuisons cuisez cuisent|cuis",recevoir:"reçois reçois reçoit recevons recevez reçoivent|recev",mourir:"meurs meurs meurt mourons mourez meurent|mour",envoyer:"envoie envoies envoie envoyons envoyez envoient|envoy",falloir:"- - faut - - -|fall",pleuvoir:"- - pleut - - -|pleuv",asseoir:"assieds assieds assied asseyons asseyez asseyent|assey"};
+const PART2={tenir:"tenu",boire:"bu",croire:"cru",rire:"ri",vivre:"vécu",suivre:"suivi",ouvrir:"ouvert",offrir:"offert",connaître:"connu",naître:"né",peindre:"peint",éteindre:"éteint",conduire:"conduit",construire:"construit",cuire:"cuit",recevoir:"reçu",mourir:"mort",envoyer:"envoyé",falloir:"fallu",pleuvoir:"plu",asseoir:"assis",aller:"allé",être:"été",avoir:"eu"};
+const ETRE_V=new Set("aller venir devenir revenir partir repartir sortir arriver rester tomber entrer rentrer monter descendre naître mourir retourner".split(" "));
+const PREFIXES=[["prendre",["apprendre","comprendre","reprendre","surprendre","entreprendre"]],["venir",["devenir","revenir","prévenir","parvenir","souvenir"]],["tenir",["obtenir","retenir","appartenir","contenir","maintenir"]],["mettre",["permettre","promettre","remettre","admettre","soumettre","transmettre"]],["faire",["refaire","défaire","satisfaire"]],["voir",["revoir","prévoir"]],["lire",["relire","élire"]],["écrire",["décrire","inscrire","réécrire","récrire"]],["partir",["repartir"]],["sortir",["ressortir"]],["dormir",["endormir","rendormir"]],["courir",["parcourir","secourir","accourir"]],["ouvrir",["couvrir","découvrir","recouvrir","rouvrir"]],["offrir",["souffrir"]],["construire",["détruire","produire","réduire","traduire","introduire","instruire"]],["éteindre",["atteindre","teindre","plaindre","craindre","joindre","rejoindre"]],["recevoir",["apercevoir","décevoir","concevoir"]],["connaître",["reconnaître","paraître","disparaître","apparaître"]]];
+const GRP2=new Set("choisir grandir rougir réfléchir réussir remplir bâtir obéir punir nourrir guérir agir applaudir atterrir avertir salir vieillir maigrir grossir ralentir rétablir réunir saisir unir fournir garnir envahir frémir gémir jaillir blanchir noircir jaunir verdir bondir rafraîchir enrichir embellir élargir établir finir franchir investir ravir resplendir rôtir subir trahir vernir".split(" "));
+const DRE=new Set("attendre rendre répondre descendre entendre vendre perdre mordre tordre fondre pondre défendre tendre étendre prétendre correspondre confondre détendre suspendre fendre tondre".split(" "));
+const DOUBLE=new Set("appeler rappeler jeter rejeter épeler renouveler projeter feuilleter étiqueter".split(" "));
+const PR6=["je","tu","il / elle","nous","vous","ils / elles"];
+function _base(inf){for(const [b,L] of PREFIXES){if(L.includes(inf))return [b,inf.slice(0,inf.length-b.length)]}return [inf,""]}
+function _tables(inf){const [b,px]=_base(inf);const src=IRR[b]||IRR2[b];
+ if(src){const [pr,st]=src.split("|");const P=pr.split(" ").map(x=>x==="-"?null:px+x);const pp=(PARTS[b]||PART2[b]);const fut=FUT[b];
+  return {pres:P,imp:px+st,fut:fut?px+fut:null,pp:pp?px+pp:null}}
+ if(/er$/.test(inf)&&inf!=="aller"){const st=inf.slice(0,-2);let mut=st,futSt=inf;
+  if(DOUBLE.has(inf)){mut=st+st.slice(-1);futSt=mut+"er"}
+  else if(/e[bcdfgjklmnpqrstvz]$/.test(st)){mut=st.replace(/e([bcdfgjklmnpqrstvz])$/,"è$1");futSt=mut+"er"}
+  else if(/é([^aeiouyéèê]+)$/.test(st)){mut=st.replace(/é([^aeiouyéèê]+)$/,"è$1")}
+  else if(/[ou]y$/.test(st)){mut=st.slice(0,-1)+"i";futSt=mut+"er"}
+  const nous=/g$/.test(st)?st+"eons":/c$/.test(st)?st.slice(0,-1)+"çons":st+"ons";
+  return {pres:[mut+"e",mut+"es",mut+"e",nous,st+"ez",mut+"ent"],imp:nous.slice(0,-3),imp2:st,fut:futSt,pp:st+"é"}}
+ if(GRP2.has(inf)||/ir$/.test(inf)&&MOTS.set&&MOTS.set.has(inf.slice(0,-2)+"issons")){const st=inf.slice(0,-2);return {pres:[st+"is",st+"is",st+"it",st+"issons",st+"issez",st+"issent"],imp:st+"iss",fut:inf,pp:st+"i"}}
+ if(DRE.has(inf)){const st=inf.slice(0,-2);return {pres:[st+"s",st+"s",st,st+"ons",st+"ez",st+"ent"],imp:st,fut:inf.slice(0,-1),pp:st+"u"}}
+ return null}
+function conjuguerVerbe(saisie){let v=low((saisie||"").trim()).replace(/\s+/g," ").replace("’","'");let refl="";const m=v.match(/^(se |s')(.+)$/);if(m){refl="se";v=m[2]}
+ if(!/(er|ir|re|oir)$/.test(v)||!(_tables(v))){const i=LX.ok?infinitif(v):null;if(i)v=i;else{const ir=Object.keys({...IRR,...IRR2}).find(k=>(IRR[k]||IRR2[k]).split("|")[0].split(" ").includes(v));if(ir)v=ir}}
+ const T=_tables(v);if(!T)return null;const [bv]=_base(v);if(!(IRR[bv]||IRR2[bv]||GRP2.has(v)||DRE.has(v)||(LX.ok&&lexHas(v))||(MOTS.set&&MOTS.set.has(v))))return null;
+ const etre=refl||ETRE_V.has(v)||ETRE_V.has(_base(v)[0]);const RF=["me","te","se","nous","vous","se"];
+ const voy=s=>/^[aeiouyhàâéèêîôû]/.test(s);
+ const ligne=(k,f)=>{if(!f)return null;let r=refl?(voy(f)&&k!==3&&k!==4?RF[k][0]+"'"+f:RF[k]+" "+f):f;const pr=PR6[k];return (k===0&&voy(r)?"j'":pr+" ")+r};
+ const IMPF=["ais","ais","ait","ions","iez","aient"],FUTF=["ai","as","a","ons","ez","ont"];
+ const AV=IRR.avoir.split("|")[0].split(" "),ET=IRR.être.split("|")[0].split(" ");
+ const pcl=k=>{if(!T.pp)return null;const aux=etre?ET[k]:AV[k];const acc=etre?(k<3?T.pp+"(e)":T.pp+"(e)s"):T.pp;return ligne(k,aux+" "+acc)};
+ const seul=T.pres.filter(Boolean).length===1;const ks=seul?[2]:[0,1,2,3,4,5];
+ const mk=fn=>ks.map(k=>{const l=fn(k);return l&&seul?l.replace("il / elle","il"):l}).filter(Boolean);
+ return {inf:(refl?(voy(v)?"s'":"se ")+v:v),etre:!!etre,
+  temps:[["Présent",mk(k=>ligne(k,T.pres[k]))],["Imparfait",mk(k=>ligne(k,(k===3||k===4?T.imp2||T.imp:T.imp)+IMPF[k]))],["Futur",T.fut?mk(k=>ligne(k,T.fut+FUTF[k])):[]],["Passé composé",mk(pcl)]].filter(x=>x[1].length)}}
+
 /* ===================== Passerelle : socle ===================== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -4177,7 +4224,7 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
  const pr=o.profil||PROFIL0;const onglet=()=>{try{return localStorage.getItem("passerelle-onglet-ecrire")||"corr"}catch(e){return "corr"}};
  const carte=(x,tag)=>`<div class="rv rv-${x.c}"><div class="rv-h"><span class="rv-n">${tag}</span><b>${esc(x.t)}</b>${x.k?`<span class="pill rv-c" data-cat="${x.k}">0</span>`:""}</div><ul>${x.q.map(q=>`<li><label class="chk"><input type="checkbox"><span>${esc(q)}</span></label></li>`).join("")}</ul></div>`;
  zone.innerHTML=`<div class="ecrire2">${o.consigne?`<div class="card t"><b>${esc(o.consigne)}</b></div>`:""}
-  <div class="row ew-bar"><button class="btn sm" id="ewLire">${ic("play")} Lire mon texte</button><button class="btn sm" id="ewMic">${ic("mic")} Dicter</button><label class="chk"><input type="checkbox" id="ewDm"${dire.mot?" checked":""}><span>Dire chaque mot</span></label><label class="chk"><input type="checkbox" id="ewDp"${dire.phrase?" checked":""}><span>Dire chaque phrase</span></label></div>
+  <div class="row ew-bar"><button class="btn sm" id="ewLire">${ic("play")} Lire mon texte</button><button class="btn sm" id="ewMic">${ic("mic")} Dicter</button><button class="btn sm" id="ewCj">${ic("ecrire")} Conjuguer</button><label class="chk"><input type="checkbox" id="ewDm"${dire.mot?" checked":""}><span>Dire chaque mot</span></label><label class="chk"><input type="checkbox" id="ewDp"${dire.phrase?" checked":""}><span>Dire chaque phrase</span></label></div>
   <div class="ew-zone"><div class="ew-hl" id="ewH" aria-hidden="true"></div><textarea id="ewX" class="zone" style="font-family:'${pr.police}';font-size:${Math.max(18,pr.taille)}px;line-height:${Math.max(1.6,pr.interligne)}" spellcheck="false" autocapitalize="sentences" placeholder="Écris ici…">${esc(o.texte||"")}</textarea></div>
   <div class="ew-sug"><span class="small mute">Suggestions : touche un mot, ou Tab pour le premier</span><div class="pred" id="ewP"></div></div>
   <div class="seg ew-tabs" id="ewT">${[["corr","Correcteur"],["relis","Je relis"],["corrige","Je me corrige"],["plan","Mon plan"],["mots","Mots pour écrire"]].map(([k,t])=>`<button data-t="${k}" class="${onglet()===k?"on":""}">${t}${k==="corr"?` <span class="pill" id="ewKn">0</span>`:""}</button>`).join("")}</div>
@@ -4240,6 +4287,7 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
  P.onclick=e=>{const b=e.target.closest("button");if(b)insere(b.dataset.w,!b.dataset.n)};
  const chip=id=>{$("#"+id,zone).onclick=e=>{const b=e.target.closest("button");if(b)insere(b.textContent,false)}};chip("ewB");chip("ewA");chip("ewC");
  $("#ewDm",zone).onchange=e=>dire.mot=e.target.checked;$("#ewDp",zone).onchange=e=>dire.phrase=e.target.checked;
+ $("#ewCj",zone).onclick=()=>{const c=motCourant()||words(X.value.slice(0,X.selectionStart)).pop()||"";ouvrirConjugueur(c&&LX.ok&&estVerbe(low(c).replace(ELIDE,""))?low(c).replace(ELIDE,""):"")};
  $("#ewLire",zone).onclick=()=>parler(X.value||"Ton texte est vide.");
  const pl=$("#ewPl",zone);const plQ=()=>{const p=PLANS[pl.value];$("#ewPq",zone).innerHTML=p?p.q.map(q=>`<li>${esc(q)}</li>`).join(""):""};pl.onchange=plQ;plQ();
  let rec=null;$("#ewMic",zone).onclick=()=>{const b=$("#ewMic",zone);if(rec){rec.stop();return}const base=X.value;rec=ecouterOral({continu:true,texte:t=>{X.value=(base?base.replace(/\s*$/," "):"")+t;maj()},fin:()=>{rec=null;b.innerHTML=ic("mic")+" Dicter";b.classList.remove("on")},erreur:m=>toast(m)});if(rec){b.innerHTML=ic("stop")+" Arrêter";b.classList.add("on")}};
@@ -4320,6 +4368,17 @@ V.pos=a=>{const tab=a||"lettres";
    $("#poT").innerHTML=`<div class="numer" style="grid-template-columns:repeat(${cols},1fr)">${cl.map(c=>`<div class="h" style="grid-column:span 3;background:var(--soft)">${c}</div>`).join("")}${pad.split("").map((_,i)=>`<div class="h k-${k[i%3]}">${["centaines","dizaines","unités"][i%3]}</div>`).join("")}${pad.split("").map((d,i)=>`<div class="k-${k[i%3]}" style="${i<cols-s.length?"opacity:.25":""}">${d}</div>`).join("")}</div>`;
    $("#poLe").textContent=nombreLettres(n);const parts=[];s.split("").forEach((d,i)=>{const p=s.length-1-i;if(d!=="0")parts.push(d+"0".repeat(p))});$("#poDe").textContent=parts.length>1?s.replace(/\B(?=(\d{3})+(?!\d))/g," ")+" = "+parts.map(x=>x.replace(/\B(?=(\d{3})+(?!\d))/g," ")).join(" + "):""};
   $("#poN").oninput=maj;maj();$("#poX10").onclick=()=>{$("#poN").value=Math.min(999999999,(+$("#poN").value||0)*10);maj()};$("#poD10").onclick=()=>{$("#poN").value=Math.floor((+$("#poN").value||0)/10);maj()};$("#poEn").onclick=()=>parler(nombreLettres(+$("#poN").value||0).replace(/-/g," "))}};
+
+/* ---------- conjugueur (fenêtre) ---------- */
+function ouvrirConjugueur(pre){const VB=["être","avoir","aller","faire","manger","finir","prendre","venir","jouer","dire"];
+ const m=modal(`<h2>Conjuguer un verbe</h2><div class="row cj-l"><input id="cjV" placeholder="Écris un verbe : chanter, finir, prendre…" value="${esc(pre||"")}" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn pri" id="cjGo">Conjuguer</button></div>
+  <div class="mots-g cj-v">${VB.map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div><div id="cjR"></div><div class="row end" style="margin-top:12px"><button class="btn" data-close>Fermer</button></div>`,true);
+ const R=$("#cjR"),I=$("#cjV");const dire=t=>t.replace(/il \/ elle/g,"il ou elle").replace(/ils \/ elles/g,"ils ou elles").replace(/\(e\)s?/g,"");
+ const go=()=>{const v=I.value.trim();if(!v){R.innerHTML="";return}lexLoad().then(()=>{const c=conjuguerVerbe(v);
+  if(!c){R.innerHTML=`<p class="note">Je ne connais pas encore ce verbe. Vérifie qu'il est à l'infinitif (il finit par -er, -ir, -re ou -oir).</p>`;return}
+  R.innerHTML=`<p class="cj-t"><b>${esc(c.inf)}</b>${c.etre?` <span class="small mute">· au passé composé, il se conjugue avec être : on accorde avec le sujet.</span>`:""}</p><div class="g2 cj-g">${c.temps.map(([t,L],j)=>`<div class="cj-c cj-${j}"><div class="row cj-h"><h3>${t}</h3><button class="btn sm" data-tout="${j}" aria-label="Écouter le ${t.toLowerCase()}">${ic("play")}</button></div><ol>${L.map((l,i)=>`<li><button data-l="${j}.${i}">${esc(l)}</button></li>`).join("")}</ol></div>`).join("")}</div>`;
+  R.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tout!==undefined){lireSuite(c.temps[+b.dataset.tout][1].map(dire),{vitesse:.85,pause:500});return}if(b.dataset.l){const [j,i]=b.dataset.l.split(".").map(Number);parler(dire(c.temps[j][1][i]),{vitesse:.85})}}})};
+ $("#cjGo").onclick=go;I.onkeydown=e=>{if(e.key==="Enter")go()};$(".cj-v",m||document).onclick=e=>{const b=e.target.closest("[data-v]");if(b){I.value=b.dataset.v;go()}};if(pre)go();setTimeout(()=>I.focus(),50)}
 
 /* ===================== Passerelle : mode élève et séance en direct ===================== */
 /* EL : l'état du mode élève. local = même appareil que l'enseignant ; sinon tablette (lien ou direct) */
