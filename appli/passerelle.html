@@ -330,6 +330,7 @@ body.lit .toast{bottom:146px}
 .ew-hl{position:absolute;z-index:0;box-sizing:border-box;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;overflow:hidden;color:transparent;pointer-events:none;background:var(--card);border-radius:10px}
 .ew-hl .sl{text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}
 .ew-hl .sl-orth{text-decoration-color:#C9605A}.ew-hl .sl-gram{text-decoration-color:#4F7FB8}.ew-hl .sl-typo{text-decoration-color:#9AA57A;text-decoration-style:dotted}
+.card.stack:has(#csX){display:flex;flex-direction:column}.card.stack:has(#csX)>.fld{flex:1;display:flex;flex-direction:column}.card.stack:has(#csX) #csX{flex:1}
 </style>
 </head>
 <body>
@@ -4137,7 +4138,7 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
   verifier();o.change&&o.change(X.value)};
  let ignores=new Set(),vues=new Set(),kT=null,ltRes=[],LC=[];const aide=()=>(typeof EL!=="undefined"&&EL.mode&&EL.data&&EL.data.aide)||(S.reglages&&S.reglages.aide)||"indice";
  const H=$("#ewH",zone);const calque=()=>{const X=$("#ewX",zone);if(!H||!X)return;const cs=getComputedStyle(X);["fontFamily","fontSize","lineHeight","letterSpacing","paddingTop","paddingRight","paddingBottom","paddingLeft","wordSpacing","textIndent"].forEach(k=>H.style[k]=cs[k]);H.style.top=X.clientTop+"px";H.style.left=X.clientLeft+"px";H.style.width=X.clientWidth+"px";H.style.height=X.clientHeight+"px";
-  const t=X.value;let h="",a=0;LC.filter(r=>r.l>0).forEach(r=>{if(r.i<a)return;h+=esc(t.slice(a,r.i))+`<span class="sl sl-${r.type}">${esc(t.slice(r.i,r.i+r.l))}</span>`;a=r.i+r.l});H.innerHTML=h+esc(t.slice(a))+"\n";H.scrollTop=X.scrollTop};
+  const t=X.value;let h="",a=0;LC.filter(r=>r.l>0&&t.slice(r.i,r.i+r.l)===r.mot).forEach(r=>{if(r.i<a)return;h+=esc(t.slice(a,r.i))+`<span class="sl sl-${r.type}">${esc(t.slice(r.i,r.i+r.l))}</span>`;a=r.i+r.l});H.innerHTML=h+esc(t.slice(a))+"\n";H.scrollTop=X.scrollTop};
  const connus=()=>[...ban,...(typeof EL!=="undefined"&&EL.mode&&EL.data&&EL.data.ps?[EL.data.ps]:[]),...Object.entries(persoData().u).filter(x=>x[1]>=3).map(x=>x[0])];
  const indice=r=>{const m=r.msg;const ap=(m.match(/^(Après « [^»]+ »)/)||[])[1]||"Ici";if(r.type==="orth")return /nom propre/.test(m)?m:"Ce mot est peut-être mal écrit : relis-le lettre par lettre, écoute-le, cherche-le dans tes outils.";
   if(/pluriel : il prend/.test(m))return m.replace(/ : il prend souvent un s\./," : que faut-il ajouter à la fin du mot ?");if(/au singulier/.test(m))return m.replace(/ : pas de s\./," : regarde la fin du mot.");
@@ -4164,7 +4165,7 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
   try{const r=await fetch("https://api.languagetool.org/v2/check",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({text:X.value.slice(0,15000),language:"fr"})});const j=await r.json();
    ltRes=(j.matches||[]).map(m=>({i:m.offset,l:m.length,mot:X.value.slice(m.offset,m.offset+m.length),type:/TYPO|MISSPELL/i.test(m.rule&&m.rule.issueType||"")?"orth":"gram",msg:m.message,sugg:(m.replacements||[]).slice(0,4).map(x=>x.value)}));corriges();toast(ltRes.length?ltRes.length+" remarque(s) en ligne.":"Rien de plus à signaler en ligne.")}
   catch(e){toast("La vérification en ligne n'a pas répondu.")}ltBtn.disabled=false;ltBtn.textContent="Vérifier aussi en ligne"}}
- const verifier=()=>{clearTimeout(kT);kT=setTimeout(corriges,450);const t=X.value;const al=[];const W=words(t).map(low);const cnt={};W.forEach(w=>{if(w.length>3&&!STOP.has(w))cnt[w]=(cnt[w]||0)+1});Object.entries(cnt).filter(x=>x[1]>=3).forEach(([w,n])=>al.push(`Le mot « ${w} » revient ${n} fois : cherche un autre mot.`));
+ const verifier=()=>{clearTimeout(kT);kT=setTimeout(corriges,450);calque();const t=X.value;const al=[];const W=words(t).map(low);const cnt={};W.forEach(w=>{if(w.length>3&&!STOP.has(w))cnt[w]=(cnt[w]||0)+1});Object.entries(cnt).filter(x=>x[1]>=3).forEach(([w,n])=>al.push(`Le mot « ${w} » revient ${n} fois : cherche un autre mot.`));
   paragraphs(t).flatMap(sentences).forEach(s=>{if(nbMots(s)>(PHRASE_MAX[niv]+8))al.push(`Phrase très longue : « ${s.slice(0,25)}… ». Coupe-la en deux ?`)});
   
   $("#ewR",zone).innerHTML=al.length?`<div class="g2" style="margin-top:12px">${al.map(a=>`<div class="alerte">${esc(a)}</div>`).join("")}</div>`:""};
