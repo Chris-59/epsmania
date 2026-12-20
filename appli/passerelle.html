@@ -340,6 +340,9 @@ body.lit .toast{bottom:146px}
 .cj-c ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}.cj-c li button{width:100%;text-align:left;background:rgba(255,255,255,.65);border:1px solid transparent;border-radius:8px;padding:6px 10px;font-size:18px;cursor:pointer;color:inherit}
 .cj-c li button:hover,.cj-c li button:focus-visible{border-color:var(--line)}
 [data-theme=dark] .cj-c li button{background:var(--bg)}
+.cj-v{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}.cj-v button{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 8px;font-size:16px;cursor:pointer;color:inherit}
+@media (max-width:620px){.cj-v{grid-template-columns:repeat(2,1fr)}}
+.cj-c li button{padding:4px 10px}
 </style>
 </head>
 <body>
@@ -4372,11 +4375,11 @@ V.pos=a=>{const tab=a||"lettres";
 /* ---------- conjugueur (fenêtre) ---------- */
 function ouvrirConjugueur(pre){const VB=["être","avoir","aller","faire","manger","finir","prendre","venir","jouer","dire"];
  const m=modal(`<h2>Conjuguer un verbe</h2><div class="row cj-l"><input id="cjV" placeholder="Écris un verbe : chanter, finir, prendre…" value="${esc(pre||"")}" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn pri" id="cjGo">Conjuguer</button></div>
-  <div class="mots-g cj-v">${VB.map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div><div id="cjR"></div><div class="row end" style="margin-top:12px"><button class="btn" data-close>Fermer</button></div>`,true);
+  <div class="cj-v">${VB.map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div><div id="cjR"></div><div class="row end" style="margin-top:12px"><button class="btn" data-close>Fermer</button></div>`,true);
  const R=$("#cjR"),I=$("#cjV");const dire=t=>t.replace(/il \/ elle/g,"il ou elle").replace(/ils \/ elles/g,"ils ou elles").replace(/\(e\)s?/g,"");
  const go=()=>{const v=I.value.trim();if(!v){R.innerHTML="";return}lexLoad().then(()=>{const c=conjuguerVerbe(v);
   if(!c){R.innerHTML=`<p class="note">Je ne connais pas encore ce verbe. Vérifie qu'il est à l'infinitif (il finit par -er, -ir, -re ou -oir).</p>`;return}
-  R.innerHTML=`<p class="cj-t"><b>${esc(c.inf)}</b>${c.etre?` <span class="small mute">· au passé composé, il se conjugue avec être : on accorde avec le sujet.</span>`:""}</p><div class="g2 cj-g">${c.temps.map(([t,L],j)=>`<div class="cj-c cj-${j}"><div class="row cj-h"><h3>${t}</h3><button class="btn sm" data-tout="${j}" aria-label="Écouter le ${t.toLowerCase()}">${ic("play")}</button></div><ol>${L.map((l,i)=>`<li><button data-l="${j}.${i}">${esc(l)}</button></li>`).join("")}</ol></div>`).join("")}</div>`;
+  R.innerHTML=`<p class="cj-t"><b>${esc(c.inf)}</b>${c.etre?` <span class="small mute">· au passé composé, il se conjugue avec être : on accorde avec le sujet.</span>`:""}</p><div class="g2 cj-g">${c.temps.map(([t,L],j)=>`<div class="cj-c cj-${j}"><div class="row cj-h"><h3>${t}</h3><button class="btn sm" data-tout="${j}" aria-label="Écouter ${/^[aeiouéi]/i.test(t)?"l'":"le "}${t.toLowerCase()}">${ic("play")}</button></div><ol>${L.map((l,i)=>`<li><button data-l="${j}.${i}">${esc(l)}</button></li>`).join("")}</ol></div>`).join("")}</div>`;
   R.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tout!==undefined){lireSuite(c.temps[+b.dataset.tout][1].map(dire),{vitesse:.85,pause:500});return}if(b.dataset.l){const [j,i]=b.dataset.l.split(".").map(Number);parler(dire(c.temps[j][1][i]),{vitesse:.85})}}})};
  $("#cjGo").onclick=go;I.onkeydown=e=>{if(e.key==="Enter")go()};$(".cj-v",m||document).onclick=e=>{const b=e.target.closest("[data-v]");if(b){I.value=b.dataset.v;go()}};if(pre)go();setTimeout(()=>I.focus(),50)}
 
