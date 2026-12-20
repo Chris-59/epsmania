@@ -1,0 +1,35 @@
+Voix naturelles de Passerelle (EPS Mania)
+=========================================
+
+Ce dossier contient tout ce qu'il faut pour que Passerelle lise les textes avec une voix
+naturelle, calculée sur l'appareil de l'élève, sans service extérieur. Les fichiers sont
+téléchargés une seule fois par appareil puis gardés en mémoire du navigateur.
+
+Voix
+----
+- siwis/ : voix de femme « Siwis », français de France, qualité moyenne (22 050 Hz).
+  Données : SIWIS French Speech Synthesis Database, Université d'Édimbourg et partenaires,
+  https://datashare.is.ed.ac.uk/handle/10283/2353
+  Licence : Creative Commons Attribution 4.0 (CC BY 4.0).
+
+- upmc/ : voix « UPMC », deux locuteurs (Jessica et Pierre). Passerelle utilise Pierre (voix d'homme).
+  Données : UPMC Pierre, https://github.com/marytts/upmc-pierre-data
+  Licence : Creative Commons Attribution, partage dans les mêmes conditions 4.0 (CC BY-SA 4.0).
+  Le modèle reste sous cette licence ; il est redistribué ici sans modification.
+
+Modèles entraînés par le projet Piper (Rhasspy), copie diffusionstudio/piper-voices sur Hugging Face.
+
+Moteur
+------
+- voix-neuronale.js : piper-tts-web 1.0.5 (@mintplex-labs, licence MIT), avec onnxruntime-web
+  intégré (Microsoft, licence MIT). Copie adaptée pour Passerelle : les fichiers sont lus dans ce
+  dossier et le locuteur peut être choisi.
+- ort/ : onnxruntime-web 1.18.0 (Microsoft, licence MIT), https://github.com/microsoft/onnxruntime
+- piper/ : piper-wasm 1.0.0 (@diffusionstudio, licence MIT). Le fichier piper-phonemize.data
+  contient les données de prononciation d'espeak-ng (licence GPL version 3 ou ultérieure),
+  sources : https://github.com/espeak-ng/espeak-ng et https://github.com/rhasspy/piper-phonemize
+
+Empreintes SHA-256 des modèles
+------------------------------
+siwis-medium.onnx  641d1ab097da2b81128c076810edb052b385decc8be3381814802a64a73baf99
+upmc-medium.onnx   9abb3800c199148897a9ed64e100d224f3de83579f100044174ad19418f1786f
