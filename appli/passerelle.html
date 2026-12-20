@@ -3042,6 +3042,8 @@ function lexLoad(){if(LX.p)return LX.p;LX.p=new Promise((ok,ko)=>{const go=()=>{
 function lexConjugaisons(){LX.rk=LX.rk||[];const n0=LX.W.length;const P=["je","tu","il","nous","vous","ils"];
  for(let i=0;i<Math.min(n0,9000);i++){const inf=LX.W[i];if(LX.lem[i]!==inf||!/v/.test(LX.pos[i]||"")||!(IRR[inf]||/er$/.test(inf)))continue;
   P.forEach(pr=>{(conjFormes(inf,pr)||[]).forEach(f=>{if(!f||LX.I[f]!==undefined)return;const k=LX.W.length;LX.W[k]=f;LX.I[f]=k;LX.ipa[k]="";LX.pos[k]="v";LX.lem[k]=inf;LX.gen[k]="";LX.rk[k]=i+60;(LX.byLem[inf]=LX.byLem[inf]||[]).push(k)})})}}
+const MOTS={set:null,p:null};
+function motsLoad(){if(MOTS.p)return MOTS.p;MOTS.p=(typeof fetch==="function"?fetch("passerelle-mots.txt?v=1"):Promise.reject(new Error("fetch"))).then(r=>{if(!r.ok)throw new Error("mots");return r.text()}).then(t=>{MOTS.set=new Set(t.split("\n").filter(l=>l&&l[0]!=="#"));return MOTS.set}).catch(e=>{MOTS.p=null;throw e});return MOTS.p}
 function lexParse(raw){const L=raw.split("\n");L.forEach((l,i)=>{const f=l.split("|");LX.W[i]=f[0];LX.I[f[0]]=i;LX.ipa[i]=f[1]||"";LX.pos[i]=f[2]||"";LX.lem[i]=f[3]||f[0];LX.gen[i]=f[4]||"";(LX.byLem[LX.lem[i]]=LX.byLem[LX.lem[i]]||[]).push(i)});
  lexConjugaisons();
  LX.W.forEach((w,i)=>{const c=[];if(LX.ipa[i])c.push(ipaCode(LX.ipa[i]));const g=g2p(w);if(!c.includes(g))c.push(g);LX.code[i]=c;c.forEach(k=>{(LX.codeIdx[k]=LX.codeIdx[k]||[]).push(i)})});LX.ok=true;delete window.PSL_LEX}
@@ -3318,6 +3320,7 @@ function infinitif(w){w=low(w);const i=lexI(w);if(i!==undefined&&LX.pos[i].inclu
  for(const [re,r] of [[/(ent|es|e)$/,"er"],[/(ons|ez)$/,"er"],[/(issent|issons|issez|is|it)$/,"ir"]]){if(re.test(w)){const f=w.replace(re,r);const k=lexI(f);if(k!==undefined&&LX.pos[k].includes("v"))return f}}return null}
 function estVerbe(w){return !!infinitif(w)}
 function conjugue(inf,pers){if(!/er$/.test(inf)||inf==="aller")return null;const st=inf.slice(0,-2);const nous=/g$/.test(st)?st+"eons":/c$/.test(st)?st.slice(0,-1)+"çons":st+"ons";return {tu:st+"es",ils:st+"ent",nous,vous:st+"ez",il:st+"e",je:st+"e"}[pers]}
+const PIEGES={pa:"pas",for:"fort",fors:"forts",mai:"mais"};
 const IRR={aller:"vais vas va allons allez vont|all",être:"suis es est sommes êtes sont|ét",avoir:"ai as a avons avez ont|av",faire:"fais fais fait faisons faites font|fais",dire:"dis dis dit disons dites disent|dis",prendre:"prends prends prend prenons prenez prennent|pren",venir:"viens viens vient venons venez viennent|ven",pouvoir:"peux peux peut pouvons pouvez peuvent|pouv",vouloir:"veux veux veut voulons voulez veulent|voul",voir:"vois vois voit voyons voyez voient|voy",partir:"pars pars part partons partez partent|part",sortir:"sors sors sort sortons sortez sortent|sort",finir:"finis finis finit finissons finissez finissent|finiss",mettre:"mets mets met mettons mettez mettent|mett",savoir:"sais sais sait savons savez savent|sav",devoir:"dois dois doit devons devez doivent|dev",lire:"lis lis lit lisons lisez lisent|lis",écrire:"écris écris écrit écrivons écrivez écrivent|écriv",courir:"cours cours court courons courez courent|cour",dormir:"dors dors dort dormons dormez dorment|dorm",};
 const PERS_I={je:0,j:0,tu:1,il:2,elle:2,on:2,nous:3,vous:4,ils:5,elles:5};
 function conjFormes(inf,pron){const k=PERS_I[pron];if(k===undefined)return null;const IMP=["ais","ais","ait","ions","iez","aient"];
@@ -3345,13 +3348,16 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
   if(w==="ont"&&(debut.has(t.i)||/^(et|mais|puis|alors|quand)$/.test(p))&&n&&estVerbe(n)&&!estVerbe(p)){add(t,"gram","Ici, c'est « on » (on peut dire « il »).",[garde("on",t)]);continue}
   if(w==="son"&&SUJ_6.has(p)){add(t,"gram","Après « "+p+" », c'est le verbe être : « sont » (on peut dire « étaient »).",["sont"]);continue}
   if(w==="ce"&&(SUJ_3.has(p)||SUJ_6.has(p))&&n&&estVerbe(n)){add(t,"gram","Devant un verbe, après « "+p+" », on écrit « se » (se laver, se cacher).",["se"]);continue}
+  if(t.i&&/\d/.test(texte[t.i-1]))continue;
   /* mots inconnus */
-  if(LX.ok&&nu.length>1&&/[a-zà-ÿ]/i.test(nu)&&!lexHas(nu)&&!connus.has(w)&&!connus.has(nu)&&!/\d/.test(w)&&!(!/^[A-ZÀ-Ö]/.test(t.t)&&connuMorpho(nu))){
+  if(LX.ok&&nu.length>1&&/[a-zà-ÿ]/i.test(nu)&&!lexHas(nu)&&!(MOTS.set&&(MOTS.set.has(nu)||MOTS.set.has(w)))&&!connus.has(w)&&!connus.has(nu)&&!/\d/.test(w)&&!(!/^[A-ZÀ-Ö]/.test(t.t)&&connuMorpho(nu))){
    const majus=/^[A-ZÀ-Ö]/.test(t.t);const pref=t.t.match(ELIDE)?t.t.match(ELIDE)[0]:"";
    let s=[...phonSuggest(nu,2),...suggLettres(nu,3)];s=[...new Set(s)];{const dn=deacc(low(nu));const ac=s.find(x=>deacc(low(x))===dn);if(ac)s=[ac,...s.filter(x=>x!==ac&&lev(deacc(low(x)),dn,2)<=2)]}
    if(majus&&!debut.has(t.i)){const bizarre=/^[^aeiouyàâéèêîïôûœ]{3}|^[bcdfgkmnpqstvxz][lr]?[bcdfgkmnpqstvxz](?!h)/i.test(deacc(nu))&&!/^(ch|ph|th|sc|sp|st|ps|pt|gn)/.test(deacc(nu));const pr=s.find(x=>{const a=deacc(low(x)),b=deacc(nu);return a!==b&&(a.length===b.length&&[...a].sort().join("")===[...b].sort().join("")||bizarre&&lev(a,b,1)<=1)});if(pr)s=[pr,...s.filter(x=>x!==pr)];if(pr)add(t,"orth","Si ce n'est pas un nom propre, ce mot est peut-être mal écrit.",s.slice(0,3).map(x=>cap(pref+x)));continue}
    add(t,"orth",s.length?"Je ne connais pas ce mot. Tu voulais écrire :":"Je ne connais pas ce mot : vérifie son orthographe.",s.map(x=>garde(pref+x,t)));continue}
   if(!LX.ok)continue;
+  /* mot qui existe mais rare, quand un mot qui se prononce pareil est bien plus courant (« pa » pour pas, « for » pour fort) */
+  {const h=PIEGES[nu];const avant=texte.slice(Math.max(0,t.i-6),t.i);if(h&&!connus.has(nu)&&!(/^[A-ZÀ-Ö]/.test(t.t)&&!debut.has(t.i))&&!(nu==="mai"&&(/^(en|de|du|au|le|mois|ce|fin|début|mi|er)$/.test(p)||/\d\s*(er)?\s*$/.test(avant)))){add(t,"orth","Ce mot existe, mais ce n'est sans doute pas celui-là : vérifie son orthographe.",[garde(h,t)]);continue}}
   /* verbe resté à l'infinitif après le pronom sujet : « j'aller » -> je vais, j'allais */
   {const i0=lexI(w);if(k&&!pVu&&i0!==undefined&&LX.lem[i0]===w&&LX.pos[i0].includes("v")&&/(er|ir|re|oir)$/.test(w)&&(/^(je|j|tu|il|elle|on|ils|elles)$/.test(p)||/^(nous|vous)$/.test(p)&&(debut.has(W[k-1].i)||k>1&&/^(et|puis|mais|alors|ensuite|après|quand)$/.test(low(W[k-2].t))))&&!(k>1&&/^(pour|de|d|sans|à|que|qu)$/.test(low(W[k-2].t).replace(/'$/,"")))){
    const fs=conjFormes(w,p);if(fs){const pt=W[k-1];if(p==="je"||p==="j"){const maj=/^J/.test(pt.t)||debut.has(pt.i);const tt={i:pt.i,t:texte.slice(pt.i,t.i+t.t.length)};const mk=f=>(/^[aeiouyhàâéèêîôû]/.test(f)?"j'"+f:"je "+f);add(tt,"gram","Après « "+(p==="j"?"j'":pt.t)+" », le verbe se conjugue : il ne reste pas à l'infinitif.",fs.map(f=>maj?cap(mk(f)):mk(f)));vu.add(t.i);continue}
@@ -3364,8 +3370,9 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
   const inf=estVerbe(w)?infinitif(w):null;if(inf&&!pVu&&!(estNomAdj(p)&&!/^(il|elle|on|ils|elles|je|tu|nous|vous)$/.test(p))){
    if(SUJ_6.has(p)&&!/(nt)$/.test(w)&&!/^(sont|ont|vont|font)$/.test(w)){const f=conjugue(inf,"ils")||forme(w,f=>/(ent|ont)$/.test(f)&&f.startsWith(w.replace(/(e|s|t|x)$/,"").slice(0,Math.max(2,w.length-3))));if(f){add(t,"gram","Avec « "+p+" », le verbe se termine souvent par -nt.",[f]);continue}}
    if((SUJ_3.has(p)||p==="je"||p==="tu")&&/ent$/.test(w)){const f=p==="tu"?w.replace(/ent$/,"es"):w.replace(/ent$/,"e");if(lexHas(f)){add(t,"gram","Avec « "+p+" », le verbe ne prend pas -nt.",[f]);continue}}
-   if(p==="nous"&&w!==inf&&!/(ons|mes)$/.test(w)){const f=conjugue(inf,"nous")||forme(w,f=>/ons$/.test(f)&&!/(ions|erons|rons)$/.test(f));if(f){add(t,"gram","Avec « nous », le verbe se termine par -ons.",[f]);continue}}
-   if(p==="vous"&&w!==inf&&!/(ez|tes)$/.test(w)){const f=conjugue(inf,"vous")||forme(w,f=>/ez$/.test(f)&&!/(iez|erez|rez)$/.test(f));if(f){add(t,"gram","Avec « vous », le verbe se termine par -ez.",[f]);continue}}
+   const nvSuj=k<2||debut.has(W[k-1].i)||/^(et|mais|puis|alors|ensuite|quand|lorsque|si|car|donc|où|que|qu|comme|enfin|demain|hier|aujourd|ensemble)$/.test(low(W[k-2].t).replace(/'$/,""))||/[,;:]/.test(texte.slice(W[k-2].i+W[k-2].t.length,W[k-1].i));
+   if(p==="nous"&&nvSuj&&w!==inf&&!/(ons|mes)$/.test(w)){const f=conjugue(inf,"nous")||forme(w,f=>/ons$/.test(f)&&!/(ions|erons|rons)$/.test(f));if(f){add(t,"gram","Avec « nous », le verbe se termine par -ons.",[f]);continue}}
+   if(p==="vous"&&nvSuj&&w!==inf&&!/(ez|tes)$/.test(w)){const f=conjugue(inf,"vous")||forme(w,f=>/ez$/.test(f)&&!/(iez|erez|rez)$/.test(f));if(f){add(t,"gram","Avec « vous », le verbe se termine par -ez.",[f]);continue}}
    if(p==="tu"&&!/[sx]$/.test(w)&&(lexHas(w+"s")||conjugue(inf,"tu")===w+"s")){add(t,"gram","Avec « tu », le verbe se termine par -s.",[w+"s"]);continue}}
   /* accords dans le groupe nominal : les / des / ces… + nom ou adjectif au pluriel */
   if(pVu&&!vuPl.has(W[k-1].i))continue;const det2=k>1?low(W[k-2].t):"";const plDet=DET_PL.has(p)||(DET_PL.has(det2)&&estNomAdj(p));
@@ -4178,7 +4185,7 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
  $("#ewLire",zone).onclick=()=>parler(X.value||"Ton texte est vide.");
  const pl=$("#ewPl",zone);const plQ=()=>{const p=PLANS[pl.value];$("#ewPq",zone).innerHTML=p?p.q.map(q=>`<li>${esc(q)}</li>`).join(""):""};pl.onchange=plQ;plQ();
  let rec=null;$("#ewMic",zone).onclick=()=>{const b=$("#ewMic",zone);if(rec){rec.stop();return}const base=X.value;rec=ecouterOral({continu:true,texte:t=>{X.value=(base?base.replace(/\s*$/," "):"")+t;maj()},fin:()=>{rec=null;b.innerHTML=ic("mic")+" Dicter";b.classList.remove("on")},erreur:m=>toast(m)});if(rec){b.innerHTML=ic("stop")+" Arrêter";b.classList.add("on")}};
- lexLoad().then(maj).catch(()=>{});maj();return {texte:()=>X.value}}
+ lexLoad().then(maj).catch(()=>{});motsLoad().then(()=>{if(X.value.trim())corriges()}).catch(()=>{});maj();return {texte:()=>X.value}}
 V.ecrire=()=>{const c=cls();if(c)c.banque=c.banque||[];const niv=niveauxCls()[0];
  $("#main").innerHTML=titre("Aide à l'écriture","Prédiction de mots, mots retrouvés par le son (« otomobil » donne automobile), lecture à voix haute de chaque mot, mots de la classe, débuts de phrases, plan et relecture guidée. Le même outil s'ouvre en mode élève.")+
  `<div class="g2" style="margin-bottom:16px"><div class="card"><h3>Mots de la classe</h3><p class="small mute">Les mots du thème en cours : ils passent en tête des suggestions et s'affichent en étiquettes.</p><textarea id="wBa" style="min-height:90px" placeholder="sapin, cadeau, traîneau, neige">${esc(c?(c.banque||[]).join(", "):"")}</textarea></div>
