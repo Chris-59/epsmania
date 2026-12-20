@@ -468,6 +468,9 @@ body.eleve .pied{display:none!important}
 .rg-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rg-2 .btn{width:100%}
 @media (max-width:700px){.rg{grid-template-columns:1fr}.rg-2{grid-template-columns:1fr}}
+/* en-tête enseignant : libellés seulement quand la place suffit */
+body:not(.eleve) .top .tb{white-space:nowrap}
+@media (max-width:1239px){body:not(.eleve) .top .lbl{display:none}body:not(.eleve) .brand small{display:none}}
 </style>
 </head>
 <body>
