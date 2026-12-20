@@ -226,7 +226,14 @@ th{font-size:14px;color:var(--mute)}
 .qrbox img,.qrbox canvas{width:220px;height:220px;image-rendering:pixelated}
 
 /* mode élève */
-body.eleve .top{background:#3E5B48}
+body.eleve .top{background:#E4E0F4;color:#2E2A52;border-bottom:1px solid #D3CDEB}
+body.eleve .top .tb{background:#FFFFFF;color:#3B3470;border:1px solid #CFC8EA}
+body.eleve .top .tb:hover{background:#F4F2FB}
+body.eleve .top .tb.live{background:#FFFFFF}
+body.eleve .top .brand{color:#2E2A52}
+[data-theme=dark] body.eleve .top,[data-theme=dark].eleve .top{background:#2A2638;color:#ECEAF6;border-bottom-color:#3A3550}
+[data-theme=dark] body.eleve .top .tb,[data-theme=dark].eleve .top .tb{background:#36314A;color:#ECEAF6;border-color:#4A4466}
+[data-theme=dark] body.eleve .top .brand,[data-theme=dark].eleve .top .brand{color:#ECEAF6}
 .etiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .etile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;cursor:pointer;font:inherit;color:inherit;text-align:left;min-height:150px}
 .etile b{font-size:22px}
