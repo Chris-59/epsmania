@@ -3125,7 +3125,7 @@ function accord(prev,i){if(!prev)return 0;const w=LX.W[i],ps=LX.pos[i]||"",g=LX.
 const PERSO={k:null,d:null};
 function persoCle(){return "passerelle-mots-"+((typeof EL!=="undefined"&&EL.mode&&EL.data&&(EL.data.ps||EL.data.i))||"classe")}
 function persoData(){const k=persoCle();if(PERSO.k!==k){PERSO.k=k;try{PERSO.d=JSON.parse(localStorage.getItem(k)||"null")}catch(e){PERSO.d=null}PERSO.d=PERSO.d||{u:{},b:{}}}return PERSO.d}
-function persoApprendre(prev,mot){mot=low(mot||"");if(!mot||mot.length<2||!/[a-zà-ÿ]/.test(mot))return;const d=persoData();d.u[mot]=Math.min(50,(d.u[mot]||0)+1);
+function persoApprendre(prev,mot){mot=low(mot||"");if(!mot||mot.length<2||!/[a-zà-ÿ]/.test(mot))return;if(LX.ok&&!lexHas(mot.replace(ELIDE,""))&&!(MOTS.set&&MOTS.set.has(mot)))return;const d=persoData();d.u[mot]=Math.min(50,(d.u[mot]||0)+1);
  if(prev){prev=low(prev);const b=d.b[prev]=d.b[prev]||{};b[mot]=Math.min(50,(b[mot]||0)+1)}
  const ks=Object.keys(d.u);if(ks.length>1500){ks.sort((x,y)=>d.u[x]-d.u[y]).slice(0,300).forEach(x=>delete d.u[x])}
  const kb=Object.keys(d.b);if(kb.length>800){kb.slice(0,200).forEach(x=>delete d.b[x])}
@@ -3320,6 +3320,20 @@ function infinitif(w){w=low(w);const i=lexI(w);if(i!==undefined&&LX.pos[i].inclu
  for(const [re,r] of [[/(ent|es|e)$/,"er"],[/(ons|ez)$/,"er"],[/(issent|issons|issez|is|it)$/,"ir"]]){if(re.test(w)){const f=w.replace(re,r);const k=lexI(f);if(k!==undefined&&LX.pos[k].includes("v"))return f}}return null}
 function estVerbe(w){return !!infinitif(w)}
 function conjugue(inf,pers){if(!/er$/.test(inf)||inf==="aller")return null;const st=inf.slice(0,-2);const nous=/g$/.test(st)?st+"eons":/c$/.test(st)?st.slice(0,-1)+"çons":st+"ons";return {tu:st+"es",ils:st+"ent",nous,vous:st+"ez",il:st+"e",je:st+"e"}[pers]}
+/* erreurs d'écriture au son, fréquentes chez les élèves (mot inconnu -> mot voulu) */
+const KID={sest:["c'est","s'est"],cest:["c'est"],ces:null,se:null,cé:["c'est"],sé:["c'est"],set:["c'est","cet","sept"],setait:["c'était","s'était"],sétait:["c'était","s'était"],cetait:["c'était"],cétait:["c'était"],sera:null,
+ jai:["j'ai"],jé:["j'ai"],jaime:["j'aime"],javais:["j'avais"],jetais:["j'étais"],jétais:["j'étais"],jirai:["j'irai"],jaimerais:["j'aimerais"],jarrive:["j'arrive"],jadore:["j'adore"],
+ ya:["il y a"],iya:["il y a"],ilya:["il y a"],iliya:["il y a"],yavait:["il y avait"],ilyavait:["il y avait"],
+ kan:["quand"],kand:["quand"],quan:["quand"],kant:["quand"],ki:["qui"],qi:["qui"],ke:["que"],keu:["que"],kel:["quel","quelle"],kelle:["quelle"],kom:["comme"],kome:["comme"],come:["comme"],
+ bocou:["beaucoup"],boucou:["beaucoup"],bocoup:["beaucoup"],beaucou:["beaucoup"],bocoud:["beaucoup"],tro:["trop"],trè:["très"],tré:["très"],tres:["très"],
+ ojourdui:["aujourd'hui"],aujourdui:["aujourd'hui"],aujourdhui:["aujourd'hui"],ojourd:["aujourd'hui"],parceque:["parce que"],parsque:["parce que"],parske:["parce que"],parsceque:["parce que"],
+ oci:["aussi"],ossi:["aussi"],osi:["aussi"],dabor:["d'abord"],dabord:["d'abord"],apré:["après"],aprés:["après"],apres:["après"],isi:["ici"],mème:["même"],méme:["même"],meme:["même"],pluto:["plutôt"],toujour:["toujours"],jamé:["jamais"],jamè:["jamais"],
+ peutetre:["peut-être"],peutêtre:["peut-être"],quelquechose:["quelque chose"],nimporte:["n'importe"],sava:["ça va"],ca:["ça"],sa:null,maitresse:["maîtresse"],maitre:["maître"],fénétre:["fenêtre"],fenetre:["fenêtre"],
+ pourkoi:["pourquoi"],dor:["dort","dors"],mai_:null,pourquoa:["pourquoi"],pourquoit:["pourquoi"],koi:["quoi"],quoa:["quoi"],voila:["voilà"],déja:["déjà"],deja:["déjà"],la_bas:["là-bas"],labas:["là-bas"],ossitôt:["aussitôt"],ensuitte:["ensuite"],ensuit:["ensuite"],
+ dan:["dans"],dant:["dans"],sur:null,mé:["mais","mes"],mè:["mais"],vrémen:["vraiment"],vrément:["vraiment"],vraimen:["vraiment"],souvan:["souvent"],souven:["souvent"],maintenan:["maintenant"],mintenan:["maintenant"],
+ avek:["avec"],avè:["avec"],avé:["avec"],ovec:["avec"],pui:["puis"],pi:null,ensemb:["ensemble"],jaurai:["j'aurai"],ilété:["il était"],ilet:["il est"],eletait:["elle était"],elle_est:null};
+for(const k of Object.keys(KID))if(!KID[k])delete KID[k];
+const MOTS_ENFANTS=new Set("doudou doudous papi papy mamie mamy pépé mémé tata tonton nounou câlin câlins bisou bisous dodo pipi caca miam ouah youpi zut tchoupi lego legos playmobil pokémon pokémons trottinette trampoline toboggan pyjama pyjamas maîtresse maitresse cantine récré tablette console dino dinos".split(" "));
 const PIEGES={pa:"pas",for:"fort",fors:"forts",mai:"mais"};
 const IRR={aller:"vais vas va allons allez vont|all",être:"suis es est sommes êtes sont|ét",avoir:"ai as a avons avez ont|av",faire:"fais fais fait faisons faites font|fais",dire:"dis dis dit disons dites disent|dis",prendre:"prends prends prend prenons prenez prennent|pren",venir:"viens viens vient venons venez viennent|ven",pouvoir:"peux peux peut pouvons pouvez peuvent|pouv",vouloir:"veux veux veut voulons voulez veulent|voul",voir:"vois vois voit voyons voyez voient|voy",partir:"pars pars part partons partez partent|part",sortir:"sors sors sort sortons sortez sortent|sort",finir:"finis finis finit finissons finissez finissent|finiss",mettre:"mets mets met mettons mettez mettent|mett",savoir:"sais sais sait savons savez savent|sav",devoir:"dois dois doit devons devez doivent|dev",lire:"lis lis lit lisons lisez lisent|lis",écrire:"écris écris écrit écrivons écrivez écrivent|écriv",courir:"cours cours court courons courez courent|cour",dormir:"dors dors dort dormons dormez dorment|dorm",};
 const PERS_I={je:0,j:0,tu:1,il:2,elle:2,on:2,nous:3,vous:4,ils:5,elles:5};
@@ -3349,8 +3363,28 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
   if(w==="son"&&SUJ_6.has(p)){add(t,"gram","Après « "+p+" », c'est le verbe être : « sont » (on peut dire « étaient »).",["sont"]);continue}
   if(w==="ce"&&(SUJ_3.has(p)||SUJ_6.has(p))&&n&&estVerbe(n)){add(t,"gram","Devant un verbe, après « "+p+" », on écrit « se » (se laver, se cacher).",["se"]);continue}
   if(t.i&&/\d/.test(texte[t.i-1]))continue;
+  /* lettre seule sans apostrophe : « c est », « j ai », « l école » */
+  if(/^(c|j|l|d|n|s|m|t|qu)$/.test(w)&&!/['’]$/.test(t.t)&&W[k+1]&&/^[aeiouyhàâéèêîôû]/i.test(W[k+1].t)&&texte.slice(t.i+t.t.length,W[k+1].i)===" "){const nx=W[k+1];add({i:t.i,t:texte.slice(t.i,nx.i+nx.t.length)},"orth","Il manque l'apostrophe.",[t.t+"'"+nx.t]);vu.add(nx.i);continue}
+  /* erreurs au son fréquentes : « sest », « jai », « kan », « bocou » */
+  if(LX.ok&&!lexHas(nu)&&!connus.has(nu)){let kd=KID[nu]||KID[deacc(nu)];
+   if(!kd&&/^(c|s|j|l|d|n|m|t|qu)[aeiouyhàâéèêîôû]/.test(nu)){const a=nu.match(/^(qu|.)/)[1],rest=nu.slice(a.length);if(rest.length>2&&(lexHas(rest)||MOTS.set&&MOTS.set.has(rest)))kd=[a+"'"+rest]}
+   if(kd){let sg=kd.slice();if(/^s'/.test(sg[1]||"")&&SUJ_3.has(p))sg=[sg[1],sg[0]];if(nu==="sest"&&!SUJ_3.has(p))sg=["c'est"];
+    add(t,"orth","Ce mot s'écrit autrement : écoute-le et pense au mot que tu connais.",sg.map(x=>garde(x,t)));continue}}
+  /* ça / sa : « sa va », « sa fait » -> ça */
+  if(w==="sa"&&(n&&(estVerbe(n)&&!estNomAdj(n)||/^(va|fait|marche|suffit|y|me|te|nous|vous|ne|n|m|t)$/.test(n))||!n||/^[\s]*[.!?,]/.test(texte.slice(t.i+t.t.length)))){add(t,"gram","Ici, c'est « ça » (on peut dire « cela »).",[garde("ça",t)]);continue}
+  /* ses / ces / sait devant super, bien, un… -> c'est */
+  if(/^(ses|ces|sait|sais|cet|ce)$/.test(w)&&n&&/^(super|bien|génial|beau|belle|joli|jolie|trop|très|pas|un|une|mon|ma|moi|toi|lui|vrai|facile|dur|difficile|nul|nulle|cool|drôle|rigolo|fini|ça|parce|pour|quand|comme|grand|petit|long|loin|tard|bon|bonne)$/.test(n)&&!/^(ne|n|je|j|tu|il|elle|on|qui|que)$/.test(p)&&!(/^(ce|cet)$/.test(w)&&/^(beau|joli|petit|grand|long|bon)$/.test(n))){add(t,"gram","Ici, on peut dire « cela est » : on écrit « c'est ».",[garde("c'est",t)]);continue}
+  /* mes -> mais devant il, elle, je… */
+  if(w==="mes"&&n&&/^(il|elle|je|j|tu|on|nous|vous|ils|elles|c|ce|ça|quand|après|soudain)$/.test(n.replace(/'$/,""))){add(t,"gram","Ici, c'est « mais » (comme « pourtant »).",[garde("mais",t)]);continue}
+  /* peu / peut / peux */
+  if(w==="peu"&&(SUJ_3.has(p)||/^(je|j|tu)$/.test(p))){add(t,"gram","Ici, c'est le verbe pouvoir.",[SUJ_3.has(p)?"peut":"peux"]);continue}
+  /* verbes courants irréguliers : je fait -> fais, il vas -> va, il dis -> dit */
+  {const pk=PERS_I[p];if(pk!==undefined&&pk!==3&&pk!==4){const inf=Object.keys(IRR).find(v=>IRR[v].split("|")[0].split(" ").includes(w));if(inf){const bon=IRR[inf].split("|")[0].split(" ")[pk];if(bon&&bon!==w&&!(pk===0&&inf==="avoir")){add(t,"gram","Avec « "+pd.replace(/'$/,"")+" », le verbe s'écrit « "+bon+" ».",[bon]);continue}}}}
+  /* je/tu + forme en -t (je peut, je fait) ; il + forme en -s/-x (il peux) */
+  if(/^(je|j|tu)$/.test(p)&&/t$/.test(w)&&estVerbe(w)){const f=[w.slice(0,-1)+"s",w.slice(0,-1)+"x"].find(x=>lexHas(x)&&infinitif(x)===infinitif(w));if(f){add(t,"gram","Avec « "+pd.replace(/'$/,"")+" », le verbe finit par -s ou -x.",[f]);continue}}
+  if(SUJ_3.has(p)&&/[sx]$/.test(w)&&!/(ais|ois)$/.test(w)&&estVerbe(w)){const f=[w.slice(0,-1)+"t",w.slice(0,-1)].find(x=>lexHas(x)&&infinitif(x)===infinitif(w)&&/v/.test(LX.pos[lexI(x)]));if(f&&!/^(es|as|vas|suis)$/.test(w)){add(t,"gram","Avec « "+p+" », le verbe ne finit pas par -s.",[f]);continue}}
   /* mots inconnus */
-  if(LX.ok&&nu.length>1&&/[a-zà-ÿ]/i.test(nu)&&!lexHas(nu)&&!(MOTS.set&&(MOTS.set.has(nu)||MOTS.set.has(w)))&&!connus.has(w)&&!connus.has(nu)&&!/\d/.test(w)&&!(!/^[A-ZÀ-Ö]/.test(t.t)&&connuMorpho(nu))){
+  if(LX.ok&&nu.length>1&&/[a-zà-ÿ]/i.test(nu)&&!lexHas(nu)&&!MOTS_ENFANTS.has(nu)&&!(MOTS.set&&(MOTS.set.has(nu)||MOTS.set.has(w)))&&!connus.has(w)&&!connus.has(nu)&&!/\d/.test(w)&&!(!/^[A-ZÀ-Ö]/.test(t.t)&&connuMorpho(nu))){
    const majus=/^[A-ZÀ-Ö]/.test(t.t);const pref=t.t.match(ELIDE)?t.t.match(ELIDE)[0]:"";
    let s=[...phonSuggest(nu,2),...suggLettres(nu,3)];s=[...new Set(s)];{const dn=deacc(low(nu));const ac=s.find(x=>deacc(low(x))===dn);if(ac)s=[ac,...s.filter(x=>x!==ac&&lev(deacc(low(x)),dn,2)<=2)]}
    if(majus&&!debut.has(t.i)){const bizarre=/^[^aeiouyàâéèêîïôûœ]{3}|^[bcdfgkmnpqstvxz][lr]?[bcdfgkmnpqstvxz](?!h)/i.test(deacc(nu))&&!/^(ch|ph|th|sc|sp|st|ps|pt|gn)/.test(deacc(nu));const pr=s.find(x=>{const a=deacc(low(x)),b=deacc(nu);return a!==b&&(a.length===b.length&&[...a].sort().join("")===[...b].sort().join("")||bizarre&&lev(a,b,1)<=1)});if(pr)s=[pr,...s.filter(x=>x!==pr)];if(pr)add(t,"orth","Si ce n'est pas un nom propre, ce mot est peut-être mal écrit.",s.slice(0,3).map(x=>cap(pref+x)));continue}
@@ -4137,10 +4171,10 @@ function editeurEcriture(zone,o){const niv=o.niveau||"CE1";const ban=o.banque||[
  const motCourant=()=>{const v=X.value.slice(0,X.selectionStart);const m=v.match(/([A-Za-zÀ-ÿœ'’-]+)$/);return m?m[1]:""};
  const insere=(w,remplace)=>{const pos=X.selectionStart;const v=X.value;let a=v.slice(0,pos),b=v.slice(pos);if(remplace){const m=a.match(/([A-Za-zÀ-ÿœ'’-]+)$/);if(m){const cur=m[1];a=a.slice(0,-cur.length);if(/^[A-ZÀ-Ö]/.test(cur))w=cap(w)}}else if(a&&!/\s$/.test(a))a+=" ";
   if(!a.trim()||/[.!?]\s*$/.test(a))w=cap(w);const sep=/^[,.]/.test(b)?"":" ";X.value=a+w+sep+b.replace(/^\s/,"");const np=(a+w+sep).length;X.setSelectionRange(np,np);X.focus();if(dire.mot)parler(w,{vitesse:.9});maj()};
- const ctx=()=>[...ban,...words(X.value)].filter(w=>w.length>2);
+ const ctx=()=>[...ban,...words(X.value).filter(w=>!LX.ok||lexHas(low(w).replace(ELIDE,""))||MOTS.set&&MOTS.set.has(low(w)))].filter(w=>w.length>2);
  const avant=()=>{const v=X.value.slice(0,X.selectionStart);const ws=words(v);return motCourant()?ws[ws.length-2]||"":ws[ws.length-1]||""};let dernier="";
  const apprendre=()=>{const v=X.value.slice(0,X.selectionStart);if(!/[\s.,!?;:]$/.test(v))return;const ws=words(v);const w=ws[ws.length-1]||"";const k=ws.length+"|"+w;if(!w||k===dernier)return;dernier=k;persoApprendre(ws[ws.length-2]||"",w)};
- const maj=()=>{apprendre();const cur=motCourant();if(cur){cand=predict(cur,ctx(),6,{prev:avant()});const el=(cur.match(ELIDE)||[""])[0],bas=cur.slice(el.length);const ph=LX.ok&&bas.length>=3&&!lexHas(bas)?phonSuggest(bas,6).filter(w=>!el||/^[aeiouyhàâéèêîôû]/i.test(w)).map(w=>el+w).filter(w=>!cand.includes(w)).slice(0,4):[];cand=[...cand.slice(0,6-Math.min(ph.length,3)),...ph.slice(0,3)].slice(0,6);P.innerHTML=cand.map((w,i)=>`<button data-w="${esc(w)}" class="${ph.includes(w)?"ph":""}" title="${ph.includes(w)?"Mot trouvé à partir du son":""}"><i>${i+1}</i>${esc(w)}</button>`).join("")||`<span class="small mute">Aucune suggestion.</span>`}
+ const maj=()=>{apprendre();const cur=motCourant();if(cur){cand=predict(cur,ctx(),6,{prev:avant()});const el=(cur.match(ELIDE)||[""])[0],bas=cur.slice(el.length);const ph=LX.ok&&bas.length>=3&&!lexHas(bas)?phonSuggest(bas,6).filter(w=>!el||/^[aeiouyhàâéèêîôû]/i.test(w)).map(w=>el+w).filter(w=>!cand.includes(w)).slice(0,4):[];cand=[...cand.slice(0,6-Math.min(ph.length,3)),...ph.slice(0,3)].slice(0,6);const kd=LX.ok&&!lexHas(low(cur))&&KID[low(cur)];if(kd)cand=[...kd,...cand.filter(x=>!kd.includes(x))].slice(0,6);P.innerHTML=cand.map((w,i)=>`<button data-w="${esc(w)}" class="${ph.includes(w)?"ph":""}" title="${ph.includes(w)?"Mot trouvé à partir du son":""}"><i>${i+1}</i>${esc(w)}</button>`).join("")||`<span class="small mute">Aucune suggestion.</span>`}
   else{const vv=X.value.slice(0,X.selectionStart);const prev=/[.!?]\s*$/.test(vv)||!vv.trim()?"":(words(vv).pop()||"");cand=nextWords(prev,o.bigrammes||{},6);P.innerHTML=cand.map((w,i)=>`<button data-w="${esc(w)}" data-n="1"><i>${i+1}</i>${esc(w)}</button>`).join("")||`<span class="small mute">Commence un mot : les suggestions apparaissent.</span>`}
   verifier();o.change&&o.change(X.value)};
  let ignores=new Set(),vues=new Set(),kT=null,ltRes=[],LC=[];const aide=()=>(typeof EL!=="undefined"&&EL.mode&&EL.data&&EL.data.aide)||(S.reglages&&S.reglages.aide)||"indice";
