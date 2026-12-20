@@ -1,0 +1,6 @@
+Grammalecte 2.3.0, correcteur grammatical et orthographique du français.
+Fichiers repris sans modification de l'extension Firefox officielle « Grammalecte [fr] »
+(addons.mozilla.org, publiée par Algoo), d'après l'œuvre d'Olivier R.
+Licence : GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.html).
+Site et code source : https://grammalecte.net
+Passerelle (EPS Mania) l'utilise dans le navigateur de l'élève : aucun texte n'est envoyé.
