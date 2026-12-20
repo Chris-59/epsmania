@@ -4386,7 +4386,7 @@ function ouvrirConjugueur(pre){const VB=["être","avoir","aller","faire","manger
 /* ---------- Grammalecte (correcteur libre, dans un worker, sur l'appareil) ---------- */
 const GL={w:null,n:0,cb:{},off:false};
 function glActif(){return !(typeof EL!=="undefined"&&EL.mode&&EL.data&&EL.data.gl===false)&&!(S.reglages&&S.reglages.gl===false)&&!GL.off}
-function glVerifier(texte){return new Promise(ok=>{if(GL.off||typeof Worker==="undefined")return ok(null);try{if(!GL.w){GL.w=new Worker("passerelle-gc.js?v=1");GL.w.onmessage=e=>{const d=e.data||{};const c=GL.cb[d.id];delete GL.cb[d.id];if(d.err){GL.off=true;c&&c(null)}else c&&c(d.res)};GL.w.onerror=()=>{GL.off=true;Object.values(GL.cb).forEach(f=>f(null));GL.cb={}}}const id=++GL.n;GL.cb[id]=ok;GL.w.postMessage({id,texte})}catch(e){GL.off=true;ok(null)}})}
+function glVerifier(texte){return new Promise(ok=>{if(GL.off||typeof Worker==="undefined")return ok(null);try{if(!GL.w){GL.w=new Worker("passerelle-gc.js?v=2");GL.w.onmessage=e=>{const d=e.data||{};const c=GL.cb[d.id];delete GL.cb[d.id];if(d.err){GL.off=true;c&&c(null)}else c&&c(d.res)};GL.w.onerror=()=>{GL.off=true;Object.values(GL.cb).forEach(f=>f(null));GL.cb={}}}const id=++GL.n;GL.cb[id]=ok;GL.w.postMessage({id,texte})}catch(e){GL.off=true;ok(null)}})}
 
 /* ===================== Passerelle : mode élève et séance en direct ===================== */
 /* EL : l'état du mode élève. local = même appareil que l'enseignant ; sinon tablette (lien ou direct) */

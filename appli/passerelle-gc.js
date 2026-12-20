@@ -6,8 +6,9 @@ const B="grammalecte/";
 let pret=false,SC=null;
 function simple(m){m=String(m||"");const q=m.match(/[“«]\s*([^”»]+?)\s*[”»]/);
  if(/devrait être un verbe/.test(m))return "Ce mot ne va pas ici : on attend sans doute un verbe.";
- if(/Accord de nombre|pluriel|singulier/i.test(m))return /pluriel/.test(m)?"Vérifie l'accord : ce mot devrait peut-être être au pluriel.":"Vérifie l'accord : ce mot devrait peut-être être au singulier.";
- if(/Accord de genre|féminin|masculin/i.test(m))return "Vérifie l'accord : masculin ou féminin ?";
+ if(/accord|pluriel|singulier|féminin|masculin/i.test(m)){const g=(m.match(/féminin|masculin/)||[""])[0],n=(m.match(/pluriel|singulier/)||[""])[0];
+  if(!g&&!n)return "Vérifie l'accord de ce mot avec le mot dont il dépend.";
+  return "Vérifie l'accord : ce mot devrait peut-être être au "+[g,n].filter(Boolean).join(" ")+"."}
  if(/Confusion|homonyme|probable/i.test(m))return "Attention, ce mot ressemble à un autre : vérifie le sens.";
  if(/onjugaison|personne|\bverbe/i.test(m))return "Vérifie la conjugaison de ce verbe.";
  return m}
