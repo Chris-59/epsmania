@@ -439,16 +439,33 @@ body.eleve .pied{display:none!important}
 .a2hs .a2b{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:700 15px var(--body);text-decoration:none;cursor:pointer}
 .a2hs .a2b.p{background:var(--acc);border-color:transparent;color:#fff}
 [data-theme=dark] .a2hs .a2b.p{color:#13202B}
+/* en-tête sur téléphone : nom et classe en haut, cinq boutons égaux en dessous */
+.lbm{display:none}
+@media (max-width:640px){
+ body:not(.eleve) .top .in{flex-wrap:wrap;row-gap:0;column-gap:8px;padding-top:8px;padding-bottom:8px}
+ body:not(.eleve) .top .in::after{content:"";order:1;flex:0 0 100%;height:0}
+ body:not(.eleve) .top .sp{display:none}
+ body:not(.eleve) .top .brand{flex:1 1 auto;min-width:0;font-size:19px;gap:8px}
+ body:not(.eleve) .top .brand>span{overflow:visible;white-space:nowrap}
+ body:not(.eleve) #hCls{flex:0 1 52%;min-width:0;max-width:52%;font-size:15px}
+ body:not(.eleve) .top .tb:not(.stoplec-h){order:2;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;margin-top:8px}
+ body:not(.eleve) .top .tb .lbl{display:none}
+ body:not(.eleve) .top .tb .lbm{display:block;font-size:11.5px;font-weight:700;line-height:1.1;white-space:nowrap}
+ body:not(.eleve) .top .tb svg{width:20px;height:20px}
+ body:not(.eleve) .top .tb .dot{width:12px;height:12px;margin:4px 0}
+ body:not(.eleve) .top .stoplec-h{order:3;flex:1 1 100%;justify-content:center;margin-top:8px}
+}
+@media (max-width:360px){body:not(.eleve) .top .tb .lbm{font-size:10.5px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in"><button class="brand" id="hBrand" aria-label="Accueil de Passerelle"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#DCE9DF"/><path d="M5 21c4-7 18-7 22 0" fill="none" stroke="#4F7558" stroke-width="2.6" stroke-linecap="round"/><path d="M9 21v4M16 18v7M23 21v4" stroke="#3F6688" stroke-width="2.6" stroke-linecap="round"/><path d="M4 25h24" stroke="#2B343C" stroke-width="2.6" stroke-linecap="round"/></svg><span>Passerelle<small>Adapter pour apprendre · EPS Mania</small></span></button><span class="sp"></span>
 <select id="hCls" aria-label="Classe"></select>
-<button class="tb" id="hLive" title="Séance en direct"><span class="dot"></span><span class="lbl">En direct</span></button>
-<button class="tb" id="hVoc" title="Message vocal aux élèves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="lbl">Message vocal</span></button>
-<button class="tb" id="hEleve" title="Mode élève"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Mode élève</span></button>
-<button class="tb" id="hSave" title="Sauvegarde et réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span class="lbl">Sauvegarde</span></button>
-<button class="tb" id="hTheme" aria-label="Mode clair ou sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="tb" id="hLive" title="Séance en direct"><span class="dot"></span><span class="lbl">En direct</span><span class="lbm">En direct</span></button>
+<button class="tb" id="hVoc" title="Message vocal aux élèves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="lbl">Message vocal</span><span class="lbm">Vocal</span></button>
+<button class="tb" id="hEleve" title="Mode élève"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Mode élève</span><span class="lbm">Élève</span></button>
+<button class="tb" id="hSave" title="Sauvegarde et réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span class="lbl">Sauvegarde</span><span class="lbm">Sauvegarde</span></button>
+<button class="tb" id="hTheme" aria-label="Mode clair ou sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbm">Thème</span></button>
 </div></header>
 <main class="wrap" id="main"></main>
 <div class="navbar" id="navbar" hidden></div>
