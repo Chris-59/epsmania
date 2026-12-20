@@ -3041,7 +3041,7 @@ function lexLoad(){if(LX.p)return LX.p;LX.p=new Promise((ok,ko)=>{const go=()=>{
 /* formes conjuguées courantes absentes de la liste (ex. « allais ») : présent et imparfait des verbes fréquents */
 function lexConjugaisons(){LX.rk=LX.rk||[];const n0=LX.W.length;const P=["je","tu","il","nous","vous","ils"];
  for(let i=0;i<Math.min(n0,9000);i++){const inf=LX.W[i];if(LX.lem[i]!==inf||!/v/.test(LX.pos[i]||"")||!(IRR[inf]||/er$/.test(inf)))continue;
-  P.forEach(pr=>{(conjFormes(inf,pr)||[]).forEach(f=>{if(!f||LX.I[f]!==undefined)return;const k=LX.W.length;LX.W[k]=f;LX.I[f]=k;LX.ipa[k]="";LX.pos[k]="v";LX.lem[k]=inf;LX.gen[k]="";LX.rk[k]=i+60;(LX.byLem[inf]=LX.byLem[inf]||[]).push(k)})})}}
+  P.forEach(pr=>{(conjFormes(inf,pr)||[]).forEach(f=>{if(f&&LX.I[f]!==undefined&&!/v/.test(LX.pos[LX.I[f]]||""))LX.pos[LX.I[f]]+="v";if(!f||LX.I[f]!==undefined)return;const k=LX.W.length;LX.W[k]=f;LX.I[f]=k;LX.ipa[k]="";LX.pos[k]="v";LX.lem[k]=inf;LX.gen[k]="";LX.rk[k]=i+60;(LX.byLem[inf]=LX.byLem[inf]||[]).push(k)})})}}
 const MOTS={set:null,p:null};
 function motsLoad(){if(MOTS.p)return MOTS.p;MOTS.p=(typeof fetch==="function"?fetch("passerelle-mots.txt?v=1"):Promise.reject(new Error("fetch"))).then(r=>{if(!r.ok)throw new Error("mots");return r.text()}).then(t=>{MOTS.set=new Set(t.split("\n").filter(l=>l&&l[0]!=="#"));return MOTS.set}).catch(e=>{MOTS.p=null;throw e});return MOTS.p}
 function lexParse(raw){const L=raw.split("\n");L.forEach((l,i)=>{const f=l.split("|");LX.W[i]=f[0];LX.I[f[0]]=i;LX.ipa[i]=f[1]||"";LX.pos[i]=f[2]||"";LX.lem[i]=f[3]||f[0];LX.gen[i]=f[4]||"";(LX.byLem[LX.lem[i]]=LX.byLem[LX.lem[i]]||[]).push(i)});
@@ -3318,8 +3318,8 @@ function formes(w){const i=lexI(w);if(i===undefined)return [];return (LX.byLem[L
 function forme(w,test){const lw=low(w);return formes(w).find(f=>f!==lw&&test(f))||null}
 function infinitif(w){w=low(w);const i=lexI(w);if(i!==undefined&&LX.pos[i].includes("v")&&/(er|ir|re|oir)$/.test(LX.lem[i]))return LX.lem[i];
  for(const [re,r] of [[/(ent|es|e)$/,"er"],[/(ons|ez)$/,"er"],[/(issent|issons|issez|is|it)$/,"ir"]]){if(re.test(w)){const f=w.replace(re,r);const k=lexI(f);if(k!==undefined&&LX.pos[k].includes("v"))return f}}return null}
-function estVerbe(w){return !!infinitif(w)}
-function conjugue(inf,pers){if(!/er$/.test(inf)||inf==="aller")return null;const st=inf.slice(0,-2);const nous=/g$/.test(st)?st+"eons":/c$/.test(st)?st.slice(0,-1)+"çons":st+"ons";return {tu:st+"es",ils:st+"ent",nous,vous:st+"ez",il:st+"e",je:st+"e"}[pers]}
+function estVerbe(w){if(infinitif(w))return true;const lw=low(w);return Object.keys(IRR).some(v=>IRR[v].split("|")[0].split(" ").includes(lw))}
+function conjugue(inf,pers){if(!/er$/.test(inf)||inf==="aller")return null;const st=inf.slice(0,-2);if(/[ou]y$/.test(st)&&/^(je|tu|il|ils)$/.test(pers)){const si=st.slice(0,-1)+"i";return {je:si+"e",tu:si+"es",il:si+"e",ils:si+"ent"}[pers]}const nous=/g$/.test(st)?st+"eons":/c$/.test(st)?st.slice(0,-1)+"çons":st+"ons";return {tu:st+"es",ils:st+"ent",nous,vous:st+"ez",il:st+"e",je:st+"e"}[pers]}
 /* erreurs d'écriture au son, fréquentes chez les élèves (mot inconnu -> mot voulu) */
 const KID={sest:["c'est","s'est"],cest:["c'est"],ces:null,se:null,cé:["c'est"],sé:["c'est"],set:["c'est","cet","sept"],setait:["c'était","s'était"],sétait:["c'était","s'était"],cetait:["c'était"],cétait:["c'était"],sera:null,
  jai:["j'ai"],jé:["j'ai"],jaime:["j'aime"],javais:["j'avais"],jetais:["j'étais"],jétais:["j'étais"],jirai:["j'irai"],jaimerais:["j'aimerais"],jarrive:["j'arrive"],jadore:["j'adore"],
@@ -3336,6 +3336,7 @@ for(const k of Object.keys(KID))if(!KID[k])delete KID[k];
 const MOTS_ENFANTS=new Set("doudou doudous papi papy mamie mamy pépé mémé tata tonton nounou câlin câlins bisou bisous dodo pipi caca miam ouah youpi zut tchoupi lego legos playmobil pokémon pokémons trottinette trampoline toboggan pyjama pyjamas maîtresse maitresse cantine récré tablette console dino dinos".split(" "));
 const PIEGES={pa:"pas",for:"fort",fors:"forts",mai:"mais"};
 const IRR={aller:"vais vas va allons allez vont|all",être:"suis es est sommes êtes sont|ét",avoir:"ai as a avons avez ont|av",faire:"fais fais fait faisons faites font|fais",dire:"dis dis dit disons dites disent|dis",prendre:"prends prends prend prenons prenez prennent|pren",venir:"viens viens vient venons venez viennent|ven",pouvoir:"peux peux peut pouvons pouvez peuvent|pouv",vouloir:"veux veux veut voulons voulez veulent|voul",voir:"vois vois voit voyons voyez voient|voy",partir:"pars pars part partons partez partent|part",sortir:"sors sors sort sortons sortez sortent|sort",finir:"finis finis finit finissons finissez finissent|finiss",mettre:"mets mets met mettons mettez mettent|mett",savoir:"sais sais sait savons savez savent|sav",devoir:"dois dois doit devons devez doivent|dev",lire:"lis lis lit lisons lisez lisent|lis",écrire:"écris écris écrit écrivons écrivez écrivent|écriv",courir:"cours cours court courons courez courent|cour",dormir:"dors dors dort dormons dormez dorment|dorm",};
+const PARTS={faire:"fait",dire:"dit",mettre:"mis",prendre:"pris",apprendre:"appris",comprendre:"compris",écrire:"écrit",lire:"lu",voir:"vu",pouvoir:"pu",vouloir:"voulu",savoir:"su",devoir:"dû",courir:"couru",venir:"venu",partir:"parti",sortir:"sorti",finir:"fini",dormir:"dormi"};
 const PERS_I={je:0,j:0,tu:1,il:2,elle:2,on:2,nous:3,vous:4,ils:5,elles:5};
 function conjFormes(inf,pron){const k=PERS_I[pron];if(k===undefined)return null;const IMP=["ais","ais","ait","ions","iez","aient"];
  if(IRR[inf]){const [pr,st]=IRR[inf].split("|");return [pr.split(" ")[k],st+IMP[k]]}
@@ -3374,10 +3375,33 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
   if(w==="sa"&&(n&&(estVerbe(n)&&!estNomAdj(n)||/^(va|fait|marche|suffit|y|me|te|nous|vous|ne|n|m|t)$/.test(n))||!n||/^[\s]*[.!?,]/.test(texte.slice(t.i+t.t.length)))){add(t,"gram","Ici, c'est « ça » (on peut dire « cela »).",[garde("ça",t)]);continue}
   /* ses / ces / sait devant super, bien, un… -> c'est */
   if(/^(ses|ces|sait|sais|cet|ce)$/.test(w)&&n&&/^(super|bien|génial|beau|belle|joli|jolie|trop|très|pas|un|une|mon|ma|moi|toi|lui|vrai|facile|dur|difficile|nul|nulle|cool|drôle|rigolo|fini|ça|parce|pour|quand|comme|grand|petit|long|loin|tard|bon|bonne)$/.test(n)&&!/^(ne|n|je|j|tu|il|elle|on|qui|que)$/.test(p)&&!(/^(ce|cet)$/.test(w)&&/^(beau|joli|petit|grand|long|bon)$/.test(n))){add(t,"gram","Ici, on peut dire « cela est » : on écrit « c'est ».",[garde("c'est",t)]);continue}
+  /* déterminant et genre du nom : « un pizza » -> une pizza, « la vélo » -> le vélo */
+  {const nx=W[k+1];const nn=nx?low(nx.t):"";const ni=nx?lexI(nn):undefined;const pv=/^(je|j|tu|il|elle|on|nous|vous|ils|elles|ne|n|me|te|se)$/.test(p);
+   if(nx&&ni!==undefined&&!pv&&LX.pos[ni]==="n"&&texte.slice(t.i+t.t.length,nx.i)===" "){const g=LX.gen[ni],voy=/^[aeiouyhàâéèêîôû]/.test(nn);let bon=null;
+    if(g==="f"){bon={un:"une",le:voy?null:"la",ce:"cette",cet:"cette",du:voy?null:"de la",au:voy?null:"à la",mon:voy?null:"ma",ton:voy?null:"ta",son:voy?null:"sa"}[w]||null}
+    else if(g==="m"){bon={une:"un",la:voy?"l'":"le",cette:voy?"cet":"ce",ma:"mon",ta:"ton",sa:"son"}[w]||null}
+    if(g==="f"&&voy&&/^(ma|ta|sa)$/.test(w))bon={ma:"mon",ta:"ton",sa:"son"}[w];
+    if(bon&&!/^(ne|n)$/.test(p)){add(t,"gram","« "+nn+" » est un nom "+(g==="f"?"féminin (une, la)":"masculin (un, le)")+" : regarde le petit mot devant.",[garde(bon,t)]);continue}}}
+  /* il ses / il c'est + participe -> s'est */
+  if(/^(ses|ces|sait|sais|cest)$/.test(w)&&SUJ_3.has(p)&&n&&/(é|ée|és|ées|i|ie|is|u|ue)$/.test(n)&&(estVerbe(n)||lexHas(n.replace(/(é|ée|és|ées)$/,"er")))){add(t,"gram","Ici, c'est « s'est » (il s'est lavé, elle s'est blessée).",["s'est"]);continue}
+  /* mais -> mes devant un nom au pluriel */
+  if(w==="mais"&&n&&lexI(n)!==undefined&&LX.pos[lexI(n)]==="n"&&/[sx]$/.test(n)&&!debut.has(t.i)){add(t,"gram","Devant un nom, c'est « mes » (mes amis, mes jouets).",[garde("mes",t)]);continue}
+  /* ma donné -> m'a donné */
+  if(/^(ma|ta|la)$/.test(w)&&n&&/(é|ée|és|ées|i|is|it|u|ue|ert|ait|ort)$/.test(n)&&(estVerbe(n)||lexHas(n.replace(/(é|ée|és|ées)$/,"er")))&&LX.pos[lexI(n)]!=="n"&&!(lexI(n)!==undefined&&/n/.test(LX.pos[lexI(n)])&&LX.gen[lexI(n)]==="f")){add(t,"gram","Ici, c'est le verbe avoir : « "+w[0]+"'a » (on peut dire « "+w[0]+"'avait »).",[garde(w[0]+"'a",t)]);continue}
+  /* participe des verbes courants après avoir ou être : « j'ai fais » -> fait */
+  if((AUX_AV.has(p)||AUX_ET.has(p))&&!pVu){const inf=Object.keys(PARTS).find(v=>IRR[v]&&IRR[v].split("|")[0].split(" ").includes(w));if(inf&&PARTS[inf]!==w){add(t,"gram","Après « "+pd+" », on écrit le participe passé : « "+PARTS[inf]+" ».",[PARTS[inf]]);continue}}
   /* mes -> mais devant il, elle, je… */
   if(w==="mes"&&n&&/^(il|elle|je|j|tu|on|nous|vous|ils|elles|c|ce|ça|quand|après|soudain)$/.test(n.replace(/'$/,""))){add(t,"gram","Ici, c'est « mais » (comme « pourtant »).",[garde("mais",t)]);continue}
   /* peu / peut / peux */
   if(w==="peu"&&(SUJ_3.has(p)||/^(je|j|tu)$/.test(p))){add(t,"gram","Ici, c'est le verbe pouvoir.",[SUJ_3.has(p)?"peut":"peux"]);continue}
+  /* après « je, tu, il… » (et « je m' », « il ne »…), on attend un verbe : « je par » -> pars, « je m'appel » -> appelle */
+  {const CLI=/^(me|m|te|t|se|s|ne|n|le|la|les|l|lui|leur|y|en|nous|vous)$/;const SUJ=/^(je|j|tu|il|elle|on|ils|elles)$/;let sj=null;
+   if(SUJ.test(p))sj=p;else if(k>1&&CLI.test(p)&&SUJ.test(low(W[k-2].t).replace(/'$/,"")))sj=low(W[k-2].t).replace(/'$/,"");else if(k>2&&CLI.test(p)&&CLI.test(low(W[k-2].t).replace(/'$/,""))&&SUJ.test(low(W[k-3].t).replace(/'$/,"")))sj=low(W[k-3].t).replace(/'$/,"");
+   if(sj&&!pVu&&!CLI.test(w)&&!/^(ses|ces|cest|sest)$/.test(w)&&!/^(aussi|toujours|jamais|souvent|déjà|encore|bien|vite|même|tout|tous|pas|plus|rien|personne|seul|seule|seuls|seules|non|oui|si|donc|alors|enfin|ensuite|puis|y|en|qui|que|aussitôt|parfois|toujours|beaucoup|peu|très|trop|vraiment|surtout|certainement|sûrement|peut-être|ainsi|là|ici|demain|hier|maintenant|aujourd'hui)$/.test(w)&&lexHas(nu)&&!estVerbe(w)&&!/v/.test(LX.pos[lexI(nu)]||"")){
+    const cods=LX.code[lexI(nu)]||[g2p(nu)];const cand=[];cods.forEach(c=>(LX.codeIdx[c]||[]).forEach(i=>{if(/v/.test(LX.pos[i]||"")&&accord(sj,i)>0&&!cand.includes(i))cand.push(i)}));cand.sort((a,b)=>a-b);
+    if(cand.length){add(t,"gram","Après « "+(sj==="j"?"j'":sj)+" », on attend un verbe : écoute le mot et pense au verbe.",cand.slice(0,2).map(i=>LX.W[i]));continue}}}
+  /* participe passé directement après le pronom (« il mangé ») */
+  if(!pVu&&/^(je|j|tu|il|elle|on|ils|elles)$/.test(p)&&/(é|ée|és|ées)$/.test(w)&&(lexHas(nu)&&/v/.test(LX.pos[lexI(nu)])||lexHas(w.replace(/(é|ée|és|ées)$/,"er"))||MOTS.set&&MOTS.set.has(w.replace(/(é|ée|és|ées)$/,"er")))){const inf=infinitif(w)||w.replace(/(é|ée|és|ées)$/,"er");const fs=conjFormes(inf,p);const aux=IRR.avoir.split("|")[0].split(" ")[PERS_I[p]];if(fs){const msg="Après « "+pd.replace(/'$/,"")+" », il manque peut-être un mot, ou le verbe s'écrit autrement.";if(p==="je"||p==="j"){const pt=W[k-1];const maj=/^J/.test(pt.t)||debut.has(pt.i);const mk=f=>(/^[aeiouyhàâéèêîôû]/.test(f)?"j'"+f:"je "+f);add({i:pt.i,t:texte.slice(pt.i,t.i+t.t.length)},"gram",msg,[mk(fs[0]),"j'ai "+w].map(x=>maj?cap(x):x));vu.add(t.i)}else add(t,"gram",msg,[fs[0],aux+" "+w]);continue}}
   /* verbes courants irréguliers : je fait -> fais, il vas -> va, il dis -> dit */
   {const pk=PERS_I[p];if(pk!==undefined&&pk!==3&&pk!==4){const inf=Object.keys(IRR).find(v=>IRR[v].split("|")[0].split(" ").includes(w));if(inf){const bon=IRR[inf].split("|")[0].split(" ")[pk];if(bon&&bon!==w&&!(pk===0&&inf==="avoir")){add(t,"gram","Avec « "+pd.replace(/'$/,"")+" », le verbe s'écrit « "+bon+" ».",[bon]);continue}}}}
   /* je/tu + forme en -t (je peut, je fait) ; il + forme en -s/-x (il peux) */
@@ -3399,7 +3423,7 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
   /* infinitif ou participe passé (verbes en -er) */
   const infP=w.replace(/(é|ée|és|ées|ez|ait|ais)$/,"er");
   if(/(é|ée|és|ées|ez|ait|ais)$/.test(w)&&infP!==w&&lexHas(infP)&&(AV_INF.has(p)||p==="d"||(k>1&&AV_INF.has(low(W[k-2].t))&&/^(se|s|me|m|te|t|le|la|les|l|lui|leur|nous|vous)$/.test(p)))&&!(SUJ_3.has(p)||SUJ_6.has(p))){add(t,"gram","Après « "+p+" », le verbe est à l'infinitif : « "+infP+" » (on peut dire « prendre »).",[garde(infP,t)]);continue}
-  if(/er$/.test(w)&&w.length>3&&lexHas(w.slice(0,-2)+"é")&&(AUX_AV.has(p)||AUX_ET.has(p))&&!/^(hier|cher|fer|mer|ver|super|premier|dernier|léger|entier|clocher|rocher|boucher|plancher|goûter|dîner|déjeuner|souper|papier|panier|cahier|métier|sentier|escalier|soulier|tablier|quartier|janvier|février|hiver)$/.test(w)){const pp=w.slice(0,-2)+"é";add(t,"gram","Après « "+p+" », on écrit le participe passé « "+pp+" » (on peut dire « pris »).",[garde(pp,t),...(AUX_ET.has(p)?[garde(pp+"e",t),garde(pp+"s",t)]:[])]);continue}
+  if(/er$/.test(w)&&w.length>3&&lexHas(w.slice(0,-2)+"é")&&(AUX_AV.has(p)||AUX_ET.has(p))&&!/^(hier|cher|fer|mer|ver|super|premier|dernier|léger|entier|clocher|rocher|boucher|plancher|goûter|dîner|déjeuner|souper|papier|panier|cahier|métier|sentier|escalier|soulier|tablier|quartier|janvier|février|hiver)$/.test(w)){const pp=w.slice(0,-2)+"é";const sj2=k>1?low(W[k-2].t):"";let sg=[garde(pp,t),...(AUX_ET.has(p)?[garde(pp+"e",t),garde(pp+"s",t)]:[])];if(AUX_ET.has(p)&&/^(elle|elles)$/.test(sj2))sg=[garde(pp+(sj2==="elles"?"es":"e"),t),...sg];if(AUX_ET.has(p)&&/^(ils|nous|vous)$/.test(sj2))sg=[garde(pp+"s",t),...sg];add(t,"gram","Après « "+p+" », on écrit le participe passé « "+pp+" » (on peut dire « pris »).",sg);continue}
   /* accord sujet - verbe */
   const inf=estVerbe(w)?infinitif(w):null;if(inf&&!pVu&&!(estNomAdj(p)&&!/^(il|elle|on|ils|elles|je|tu|nous|vous)$/.test(p))){
    if(SUJ_6.has(p)&&!/(nt)$/.test(w)&&!/^(sont|ont|vont|font)$/.test(w)){const f=conjugue(inf,"ils")||forme(w,f=>/(ent|ont)$/.test(f)&&f.startsWith(w.replace(/(e|s|t|x)$/,"").slice(0,Math.max(2,w.length-3))));if(f){add(t,"gram","Avec « "+p+" », le verbe se termine souvent par -nt.",[f]);continue}}
@@ -3413,7 +3437,7 @@ function corriger(texte,opt={}){if(!texte||!texte.trim())return [];const R=[];co
   if(plDet&&estNomAdj(w)&&!/[sxz]$/.test(w)&&!estVerbe(w)){const f=lexHas(w+"s")?w+"s":lexHas(w+"x")?w+"x":lexHas(w.replace(/al$/,"aux"))?w.replace(/al$/,"aux"):null;if(f){add(t,"gram","Après « "+(DET_PL.has(p)?p:det2)+" », le mot est au pluriel : il prend souvent un s.",[garde(f,t)]);vuPl.add(t.i);continue}}
   /* sujet au pluriel (les chats + verbe) */
   {let j=k-1,nb=0;while(j>=0&&nb<4&&(vuPl.has(W[j].i)||/[sxz]$/.test(low(W[j].t))&&estNomAdj(low(W[j].t)))&&!DET_PL.has(low(W[j].t))){j--;nb++}const gnPl=!debut.has(t.i)&&nb>0&&j>=0&&DET_PL.has(low(W[j].t))&&!W.slice(j+1,k).some(x=>debut.has(x.i));
-   if(gnPl&&/e$/.test(w)&&estVerbe(w)){const i2=infinitif(w);const f=i2&&conjugue(i2,"il")===w?conjugue(i2,"ils"):null;if(f&&lexHas(f)){add(t,"gram","Le sujet est au pluriel : le verbe se termine par -nt.",[garde(f,t)]);continue}}}
+   if(gnPl&&/e$/.test(w)&&estVerbe(w)){const i2=infinitif(w);const f=i2&&conjugue(i2,"il")===w?conjugue(i2,"ils"):null;if(f&&(lexHas(f)||MOTS.set&&MOTS.set.has(f)||/er$/.test(i2))){add(t,"gram","Le sujet est au pluriel : le verbe se termine par -nt.",[garde(f,t)]);continue}}}
   if((DET_F.has(p)||DET_M.has(p))&&estNomAdj(w)&&/[sx]$/.test(w)){const i=lexI(w);const sg=w.replace(/[sx]$/,"");if(LX.lem[i]!==w&&lexHas(sg)&&LX.lem[lexI(sg)]===LX.lem[i]){add(t,"gram","Après « "+p+" », le mot est au singulier : pas de s.",[garde(sg,t)]);continue}}
  }
  /* majuscule en début de phrase et point final */
