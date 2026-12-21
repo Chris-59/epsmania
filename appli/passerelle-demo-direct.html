@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passerelle · démonstration du direct (deux appareils) | EPS Mania</title>
+<style>
+ html,body{margin:0;height:100%;background:#e9e6f2;font-family:Inter,system-ui,sans-serif;color:#2b2b33}
+ .scene{display:flex;gap:28px;align-items:center;justify-content:center;height:100%;padding:12px;box-sizing:border-box}
+ .app{display:flex;flex-direction:column;align-items:center;gap:8px}
+ .lab{font-size:14px;font-weight:600;color:#5b5873}
+ .ordi{background:#2f3140;border-radius:16px;padding:14px 14px 18px}
+ .ordi iframe{width:1100px;height:880px;border:0;border-radius:6px;background:#fff;display:block}
+ .tab{background:#2f3140;border-radius:34px;padding:22px}
+ .tab iframe{width:740px;height:880px;border:0;border-radius:14px;background:#fff;display:block}
+ .vide{width:740px;height:880px;border-radius:14px;background:#f6f4fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+ .vide button{font:inherit;font-size:16px;padding:10px 16px;border-radius:10px;border:1px solid #cfcbe0;background:#fff;cursor:pointer}
+ .vide select{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #cfcbe0}
+</style>
+</head>
+<body>
+<div class="scene">
+ <div class="app"><div class="lab">Ordinateur de l'enseignant</div><div class="ordi"><iframe id="prof" title="Passerelle, espace enseignant" src="passerelle.html#/direct"></iframe></div></div>
+ <div class="app"><div class="lab">Tablette de l'élève</div><div class="tab" id="tabZ"><div class="vide" id="vide"><b>Tablette de l'élève</b><span>Ouvrir le lien individuel de l'élève, celui que donne son QR code.</span><select id="qui" aria-label="Élève"></select><button id="ouvrir">Ouvrir le lien de l'élève</button></div></div></div>
+</div>
+<script>
+/* Deux vraies instances de Passerelle : l'enseignant à gauche, l'élève à droite.
+   Le lien de l'élève est le même que celui de son QR code (passerelle.html#d=clé.numéro) ;
+   tout ce qui circule passe par la base en ligne de la séance, comme entre deux appareils. */
+const prof=document.getElementById("prof");
+function eleves(){try{const S=prof.contentWindow.eval('S');const c=S.classes.find(x=>x.id===S.direct.cls);const C=prof.contentWindow.eval('dirChoisis')(c);return c.eleves.map((e,i)=>({e,i})).filter(x=>C.has(x.e.id))}catch(e){return []}}
+function remplir(){const q=document.getElementById("qui");const L=eleves();q.innerHTML=L.map(x=>`<option value="${x.i}">${x.e.ps}</option>`).join("")}
+document.getElementById("qui").onfocus=remplir;setInterval(()=>{if(!document.getElementById("qui").options.length)remplir()},1500);
+document.getElementById("ouvrir").onclick=()=>{const S=prof.contentWindow.eval("S");if(!S.direct||!S.direct.lk)return alert("Démarrez d'abord la séance en direct.");
+ const i=document.getElementById("qui").value;const ns=S.direct.ns==="gpm"?".g":"";
+ const f=document.createElement("iframe");f.title="Passerelle, tablette de l'élève";f.src="passerelle.html#d="+S.direct.lk+"."+i+ns;
+ const z=document.getElementById("tabZ");z.innerHTML="";z.appendChild(f)};
+</script>
+</body>
+</html>
