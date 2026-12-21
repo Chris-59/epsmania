@@ -605,6 +605,11 @@ svg:not([width]){max-width:100%}p>svg,small>svg,span>svg:only-child{vertical-ali
 .plan-acc{display:block;font-size:.8em;color:var(--mute);font-weight:400}
 .plan-ed-f{max-width:110px}
 #mmT .btn.on{box-shadow:0 0 0 2px var(--bleu2) inset}
+
+.ag-it.mini{flex-direction:row;align-items:center;padding:0 6px}
+.ag-it.mini .ag-s{display:none}
+.ag-it.mini .ag-t img,.ag-it.mini .ag-t svg{width:14px;height:14px;flex-basis:14px}
+#plZ{width:auto}
 </style>
 </head>
 <body>
@@ -5228,7 +5233,7 @@ function agendaHTML(PS,jours){const D=jours.map(j=>({j,p:planPour(PS,j,S.reglage
  a=Math.floor(a/60)*60;b=Math.ceil(b/60)*60;const H=(b-a)*AG_PPM;const heures=[];for(let m=a;m<b;m+=60)heures.push(m);
  return `<div class="ag" data-a="${a}" data-b="${b}"><div class="ag-hd"><span></span>${D.map(({j})=>`<button class="ag-j${j===today()?" auj":""}" data-agj="${j}" title="Ouvrir ce jour">${esc(capJ(JOURS[dDe(j).getDay()]))} ${dDe(j).getDate()}</button>`).join("")}</div>
   <div class="ag-bd" style="height:${H}px"><div class="ag-h">${heures.map(m=>`<span style="top:${(m-a)*AG_PPM}px">${Math.floor(m/60)} h</span>`).join("")}</div>
-  ${D.map(({j,p})=>`<div class="ag-c${p&&p.off?" off":""}" data-agc="${j}" style="background-size:100% ${60*AG_PPM}px">${p&&p.off?`<div class="ag-off">${esc(p.auto||"Pas de classe")}</div>`:(p&&p.items||[]).map((x,i)=>{const h=hmin(x.h);if(h===null)return "";const f=finMoment(p.items,i,p);const top=(h-a)*AG_PPM,ht=Math.max(20,(f-h)*AG_PPM-2);return `<button class="ag-it c-${COUL_M[x.p]||"gris"}" data-agi="${i}" data-agp="${p.id}" style="top:${top}px;height:${ht}px" title="${esc((x.t||"")+" · "+hvoir(x.h)+" à "+hvoir(hm(f))+(x.acc?" · avec "+x.acc:""))}"><span class="ag-t">${pictoM(x.p,x.a)}<b>${esc(x.t||"")}</b></span><span class="ag-s">${esc(hvoir(x.h))} – ${esc(hvoir(hm(f)))}${x.acc?" · "+esc(x.acc):""}</span>${x.d&&ht>50?`<span class="ag-s">${esc(court(x.d,60))}</span>`:""}</button>`}).join("")}</div>`).join("")}</div></div>
+  ${D.map(({j,p})=>`<div class="ag-c${p&&p.off?" off":""}" data-agc="${j}" style="background-size:100% ${60*AG_PPM}px">${p&&p.off?`<div class="ag-off">${esc(p.auto||"Pas de classe")}</div>`:(p&&p.items||[]).map((x,i)=>{const h=hmin(x.h);if(h===null)return "";const f=finMoment(p.items,i,p);const top=(h-a)*AG_PPM,ht=Math.max(20,(f-h)*AG_PPM-2);return `<button class="ag-it c-${COUL_M[x.p]||"gris"}${ht<36?" mini":""}" data-agi="${i}" data-agp="${p.id}" style="top:${top}px;height:${ht}px" title="${esc((x.t||"")+" · "+hvoir(x.h)+" à "+hvoir(hm(f))+(x.acc?" · avec "+x.acc:""))}"><span class="ag-t">${pictoM(x.p,x.a)}<b>${esc(x.t||"")}</b></span><span class="ag-s">${esc(hvoir(x.h))} – ${esc(hvoir(hm(f)))}${x.acc?" · "+esc(x.acc):""}</span>${x.d&&ht>50?`<span class="ag-s">${esc(court(x.d,60))}</span>`:""}</button>`}).join("")}</div>`).join("")}</div></div>
   <p class="small mute" style="margin:8px 0 0">Touchez un horaire libre pour ajouter un moment, ou un moment pour le modifier. Le nom d'un jour ouvre la vue Jour.</p>`}
 function brancherAgenda(z,jours,apres,ouvrirJour){const ag=$(".ag",z);if(!ag)return;const a=+ag.dataset.a;
  ag.onclick=e=>{const jb=e.target.closest("[data-agj]");if(jb){ouvrirJour(jb.dataset.agj);return}
