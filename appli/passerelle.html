@@ -4970,14 +4970,15 @@ function calcAdapt(T){const A=normAdapt(T.adapt);let t=(T.orig||"").replace(/\r/
  const M=[];
  if(A.phr==="couper"||A.voc==="simple"||A.inc){const r=simplifier(t,{niveau:A.niveau,couper:A.phr==="couper",mots:A.voc==="simple",parentheses:A.inc,proteger:A.proteger,marquer:true});t=r.text;M.push(...r.marks)}
  if(A.voc==="riche"||A.phr==="relier"){const r=complexifier(t,{mots:A.voc==="riche",relier:A.phr==="relier",proteger:A.proteger});t=r.text;M.push(...r.marks)}
- T.bilan={coupes:M.filter(m=>m.coupe).length,inc:M.filter(m=>m.retrait==="inc").length,mots:M.filter(m=>m.par).length,relie:M.filter(m=>m.relie).length};
+ const lim=PHRASE_MAX[A.niveau]||12;const reste=A.phr==="couper"?paragraphs(sansMarques(t)).flatMap(sentences).filter(x=>nbMots(x)>lim).length:0;
+ T.bilan={reste,coupes:M.filter(m=>m.coupe).length,inc:M.filter(m=>m.retrait==="inc").length,mots:M.filter(m=>m.par).length,relie:M.filter(m=>m.relie).length};
  return t.replace(/⟦⟦([^⟦⟧]*)⟧([^⟦⟧]*)⟧/g,"⟦$1$2⟧")}
 function bilanAdapt(T,A){const b=T.bilan||{};const L=[];const pl=(n,s,p)=>n+" "+(n>1?p:s);
- if(A.phr==="couper")L.push(b.coupes?pl(b.coupes,"phrase coupée","phrases coupées"):`aucune phrase de plus de ${PHRASE_MAX[A.niveau]} mots à couper`);
+ if(A.phr==="couper"){if(b.coupes)L.push(pl(b.coupes,"phrase coupée","phrases coupées"));if(b.reste)L.push(["jaune",b.reste>1?`${b.reste} phrases longues sans coupure sûre : à relire`:"1 phrase longue sans coupure sûre : à relire"]);if(!b.coupes&&!b.reste)L.push(`aucune phrase de plus de ${PHRASE_MAX[A.niveau]} mots à couper`)}
  if(A.phr==="relier")L.push(b.relie?pl(b.relie,"paire de phrases reliée","paires de phrases reliées"):"aucune phrase courte à relier");
  if(A.inc)L.push(b.inc?pl(b.inc,"parenthèse ou incise retirée","parenthèses ou incises retirées"):"aucune parenthèse ni incise entre tirets");
  if(A.voc!=="garder")L.push(b.mots?pl(b.mots,"mot changé","mots changés"):"aucun mot à changer");
- return L.length?`<div class="row">${L.map(x=>`<span class="pill lav">${esc(x)}</span>`).join("")}</div>`:""}
+ return L.length?`<div class="row">${L.map(x=>Array.isArray(x)?`<span class="pill ${x[0]}">${esc(x[1])}</span>`:`<span class="pill lav">${esc(x)}</span>`).join("")}</div>`:""}
 function enregistrerTexte(T){const o=S.textes.find(t=>t.id===T.id);const d={id:T.id,titre:T.titre||"Texte du "+fdate(today()),orig:T.orig,final:T.final,adapt:T.adapt,questions:T.questions,motscles:T.motscles,profil:T.profil,date:today()};if(o)Object.assign(o,d);else S.textes.push(d);T.titre=d.titre;save()}
 function demandeIA(T){const A=normAdapt(T.adapt);A.mode=A.voc==="riche"||A.phr==="relier"?"riche":"simple";const kw=[...(A.proteger||[]),...motsCles(T.orig,8)].join(", ");const p=`Je suis enseignant en école élémentaire. Réécris le texte ci-dessous pour des élèves de ${nivNom(A.niveau)}${qc()?" (école québécoise)":""}${A.mode==="riche"?" qui ont besoin d'un texte plus riche et plus exigeant":" qui ont des difficultés de lecture"}.
 Consignes :
