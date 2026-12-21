@@ -4973,7 +4973,8 @@ function calcAdapt(T){const A=normAdapt(T.adapt);let t=(T.orig||"").replace(/\r/
  const lim=PHRASE_MAX[A.niveau]||12;const reste=A.phr==="couper"?paragraphs(sansMarques(t)).flatMap(sentences).filter(x=>nbMots(x)>lim).length:0;
  T.bilan={reste,coupes:M.filter(m=>m.coupe).length,inc:M.filter(m=>m.retrait==="inc").length,mots:M.filter(m=>m.par).length,relie:M.filter(m=>m.relie).length};
  return t.replace(/⟦⟦([^⟦⟧]*)⟧([^⟦⟧]*)⟧/g,"⟦$1$2⟧")}
-function bilanAdapt(T,A){const b=T.bilan||{};const L=[];const pl=(n,s,p)=>n+" "+(n>1?p:s);
+function bilanAdapt(T,A){if(!T.bilan&&T.orig){const C=Object.assign({},T);calcAdapt(C);T.bilan=C.bilan}
+ const b=Object.assign({},T.bilan||{});if(A.phr==="couper"&&T.final){const lim=PHRASE_MAX[A.niveau]||12;b.reste=paragraphs(sansMarques(T.final)).flatMap(sentences).filter(x=>nbMots(x)>lim).length}const L=[];const pl=(n,s,p)=>n+" "+(n>1?p:s);
  if(A.phr==="couper"){if(b.coupes)L.push(pl(b.coupes,"phrase coupée","phrases coupées"));if(b.reste)L.push(["jaune",b.reste>1?`${b.reste} phrases longues sans coupure sûre : à relire`:"1 phrase longue sans coupure sûre : à relire"]);if(!b.coupes&&!b.reste)L.push(`aucune phrase de plus de ${PHRASE_MAX[A.niveau]} mots à couper`)}
  if(A.phr==="relier")L.push(b.relie?pl(b.relie,"paire de phrases reliée","paires de phrases reliées"):"aucune phrase courte à relier");
  if(A.inc)L.push(b.inc?pl(b.inc,"parenthèse ou incise retirée","parenthèses ou incises retirées"):"aucune parenthèse ni incise entre tirets");
