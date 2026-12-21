@@ -551,6 +551,30 @@ svg:not([width]){max-width:100%}p>svg,small>svg,span>svg:only-child{vertical-ali
 
 .btn.btn-ex{background:var(--jaune);border-color:transparent}
 @media (max-width:600px){.crumb{gap:8px}.crumb h1{flex-basis:100%;order:3;font-size:28px}.crumb .btn-acc{min-height:44px}.crumb .btn-ex{margin-left:auto}}
+
+.bl-l{max-height:46vh;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:2px 12px 10px;background:var(--card)}
+.bl-l h3{margin:14px 0 4px;font-size:15px}
+.bl-it{display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--line)}
+.bl-it:last-child{border-bottom:0}
+.bl-it .chk{flex:1}
+.bl-it .pill{margin-top:8px}
+.bl-o{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.bl-o .pill{font-size:11.5px;padding:2px 8px;margin:0}
+.bl-aj{margin-top:12px}
+.bl-aj summary{cursor:pointer;font-weight:700;display:flex;gap:6px;align-items:center}
+.bl-p{margin-top:8px}
+.bl-p .bl-l{max-height:34vh;padding:6px}
+.bl-b{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 6px;cursor:pointer;color:inherit;font:inherit;border-radius:8px}
+.bl-b:hover,.bl-b:focus-visible{background:var(--sauge1,rgba(120,160,130,.12))}
+
+.avant .barre-i{text-decoration:line-through;color:var(--mute,#8a8a8a)}
+
+.mdp{display:flex;gap:6px;align-items:center}.mdp input{flex:1;min-width:0}
+
+.remis-v{margin-top:16px}
+.remis-l{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.remis-l .remis-t{flex:1;min-width:180px}
+.remis-l .remis-b{display:flex;gap:6px;margin-left:auto}
 </style>
 </head>
 <body>
@@ -2934,7 +2958,14 @@ const DOMAINES=[
  {id:"memo",t:"Mémoriser",d:"retenir, rappeler"},
  {id:"orga",t:"S'organiser",d:"temps, matériel, étapes"},
  {id:"langue",t:"Langue de l'école",d:"élève allophone"},
- {id:"emo",t:"Émotions et relations",d:"confiance, rapport aux autres"}
+ {id:"emo",t:"Émotions et relations",d:"confiance, rapport aux autres"},
+ {id:"maths",t:"Calculer, résoudre",d:"nombres, calcul, problèmes"},
+ {id:"motri",t:"Bouger, manipuler",d:"gestes fins, déplacements, activité physique"},
+ {id:"audi",t:"Entendre",d:"suivre ce qui est dit"},
+ {id:"sens",t:"Sensations",d:"bruit, lumière, toucher"},
+ {id:"sante",t:"Santé, fatigue",d:"énergie, absences, soins"},
+ {id:"defi",t:"Aller plus loin",d:"approfondir, chercher, créer"},
+ {id:"auto",t:"Autonomie",d:"routines, déplacements, vie de l'école"}
 ];
 const CUA={eng:"Engagement · le pourquoi",rep:"Représentation · le quoi",act:"Action et expression · le comment"};
 
@@ -3320,6 +3351,195 @@ const MOMENTS={
 const MOMENTS_NOMS={accueil:"Accueil",lecture:"Lecture",ecriture:"Écriture",edl:"Étude de la langue",vocab:"Vocabulaire",pdt:"Plan de travail",maths:"Mathématiques",recre:"Récréation",cantine:"Cantine",sport:"EPS",arts:"Arts plastiques",musique:"Musique",langue:"Anglais",sciences:"Sciences",calme:"Temps calme",sortie:"Sortie",rangement:"Ranger",maison:"Retour à la maison",autre:"Autre"};
 const JOURNEE_TYPE=[["08:30","accueil","Accueil"],["08:45","lecture","Lecture"],["09:30","maths","Mathématiques"],["10:15","recre","Récréation"],["10:30","ecriture","Écriture"],["11:30","cantine","Cantine"],["13:30","calme","Temps calme"],["13:45","sciences","Sciences"],["14:45","recre","Récréation"],["15:00","sport","EPS"],["16:15","rangement","Ranger"],["16:30","maison","Retour à la maison"]];
 
+/* banque de besoins formulés « besoin de… pour… » : [domaine, besoin, réponse possible, outils Passerelle, aménagements] */
+const BESOINS_LISTE=[
+["decod","Besoin de syllabes colorées en alternance pour déchiffrer les mots longs d'un seul trait","Syllabes colorées dans le texte adapté","texte modeeleve","syllabes"],
+["decod","Besoin d'un repère de ligne pour suivre le texte sans sauter de ligne","Règle de lecture ou une ligne sur deux surlignée","texte modeeleve","regle lignes"],
+["decod","Besoin d'entendre le texte une première fois pour reconnaître ensuite les mots déjà entendus","Écoute du texte avant la lecture seule","texte caps","audio"],
+["decod","Besoin de lettres muettes grisées pour lire les mots sans prononcer ce qui ne s'entend pas","Lettres muettes en gris","texte modeeleve","muettes"],
+["decod","Besoin d'un espacement plus large entre les lettres et les mots pour distinguer chaque mot","Espacement agrandi","texte modeeleve","espacement police"],
+["decod","Besoin d'un texte plus court pour lire jusqu'au bout avec la même précision","Texte réduit aux phrases à garder","texte","simplifier moinsecrit"],
+["decod","Besoin de mots fréquents affichés pour reconnaître les petits mots sans les déchiffrer","Affichage des mots outils avec pictogrammes","texte pictos","memoire"],
+["decod","Besoin d'un temps de préparation pour lire à voix haute un passage déjà entraîné","Passage donné la veille, à écouter à la maison","texte caps","audio succes"],
+["decod","Besoin de toucher le mot lu pour entendre sa prononciation pendant la lecture","Lecture à voix haute depuis le mot touché","texte modeeleve","audio ordi"],
+["decod","Besoin de repérer la place des lettres dans le mot pour lire les sons complexes","Lettres selon leur place","pos texte","syllabes"],
+["decod","Besoin de phrases courtes et de mots fréquents pour lire un texte de son âge","Version simplifiée du texte","texte","simplifier"],
+["compr","Besoin de lire les questions avant le texte pour chercher l'information utile","Questions données en premier","texte rev","questionsavant"],
+["compr","Besoin d'images qui illustrent les mots nouveaux pour comprendre le texte","Pictogrammes sur les mots clés","texte pictos","pictos vocab"],
+["compr","Besoin d'une consigne découpée en étapes pour réaliser la tâche dans l'ordre","Consigne en étapes illustrées","cons","pauses pictos"],
+["compr","Besoin de reformuler la consigne avec ses mots pour vérifier ce qui est attendu","Reformulation à un camarade ou à l'adulte","cons","reformuler"],
+["compr","Besoin d'un exemple déjà fait pour comprendre ce que la tâche demande","Premier item réalisé ensemble","cons doc","reformuler succes"],
+["compr","Besoin des mots clés surlignés pour retrouver les idées importantes du texte","Mots clés surlignés","texte doc","motscles"],
+["compr","Besoin d'un résumé illustré de la leçon pour retrouver l'essentiel avant l'exercice","Fiche mémo illustrée","rev doc","memoire pictos"],
+["compr","Besoin de questions à choix pour montrer ce qu'il ou elle a compris sans tout rédiger","Réponses à entourer ou à cocher","rev doc","qcm"],
+["compr","Besoin d'écouter la consigne autant de fois que nécessaire pour la garder en tête pendant la tâche","Consigne à écouter sur la tablette","cons caps","consoral audio"],
+["compr","Besoin d'une explication du vocabulaire de la leçon pour comprendre les mots de la discipline","Capsule qui explique un mot","caps rev","vocab"],
+["compr","Besoin de questions de compréhension placées près du passage concerné pour retrouver la réponse","Questions numérotées à côté du paragraphe","texte doc","questionsavant moinsecrit"],
+["compr","Besoin d'un texte remis en page, une idée par paragraphe, pour suivre le fil du récit","Texte aéré et découpé","texte doc","interligne moinsecrit"],
+["compr","Besoin de voir les étapes d'un problème en images pour se représenter la situation","Schéma ou suite d'images","doc cons pictos","pictos"],
+["graph","Besoin de lignes plus espacées pour former les lettres à la bonne taille","Lignage agrandi","doc","agrandir soin"],
+["graph","Besoin d'un modèle placé à côté de la feuille pour copier sans lever souvent la tête","Texte à copier posé sur la table ou la tablette","doc direct","place"],
+["graph","Besoin d'une copie réduite à l'essentiel pour garder son énergie pour la tâche","Texte à trous ou fiche à compléter","doc dict","quantite moinsecrit"],
+["graph","Besoin d'un outil d'écriture adapté pour tenir le crayon sans se fatiguer","Guide-doigts ou crayon triangulaire","","regle soin"],
+["graph","Besoin d'écrire sur un clavier pour produire un texte de la même longueur que la classe","Tablette ou ordinateur avec Aide à l'écriture","ecrire","ordi"],
+["graph","Besoin de repères de marge et de début de ligne pour organiser sa page","Marge colorée et point de départ","doc","police"],
+["graph","Besoin de pauses courtes pour continuer à écrire de façon lisible","Pause de deux minutes entre deux parties","plan","pauses"],
+["graph","Besoin de répondre par une photo, un dessin ou des images pour montrer ce qu'il ou elle sait sans écrire","Réponse par photo, dessin ou pictogrammes","modeeleve direct","oraleval ordi"],
+["graph","Besoin que le soin et la forme des lettres ne comptent pas pour valoriser le contenu de sa réponse","Évaluation centrée sur le contenu","","soin ortheval"],
+["graph","Besoin de parler au lieu d'écrire pour garder le fil de sa pensée","Dictée vocale dans Aide à l'écriture","ecrire","dicteeens ordi"],
+["redac","Besoin d'une banque de mots sur le thème pour trouver ses idées plus vite","Mots pour écrire, illustrés","ecrire pictos","memoire vocab"],
+["redac","Besoin d'un plan en étapes pour organiser son texte du début à la fin","Plan d'écriture de la page Écrire","ecrire","pauses"],
+["redac","Besoin de dire ses idées à l'oral pour les garder avant de les écrire","Enregistrement vocal ou dictée à l'adulte","ecrire caps","dicteeens"],
+["redac","Besoin d'amorces de phrases pour commencer chaque partie du texte","Débuts de phrases fournis","ecrire","memoire"],
+["redac","Besoin d'images à décrire pour produire des phrases à partir d'un support concret","Image ou suite d'images","ecrire pictos","pictos"],
+["redac","Besoin d'une longueur attendue plus courte pour terminer un texte complet","Nombre de phrases réduit","ecrire","quantite succes"],
+["redac","Besoin d'un prédicteur de mots pour écrire sans s'arrêter sur chaque mot","Prédiction de mots","ecrire","ordi"],
+["redac","Besoin de réécouter son texte pour repérer les phrases incomplètes","Lecture à voix haute de son texte","ecrire","audio"],
+["redac","Besoin d'un modèle de texte du même genre pour savoir à quoi ressemble le résultat attendu","Texte exemple à côté du sujet","ecrire texte","objectif"],
+["redac","Besoin de connecteurs affichés pour enchaîner ses phrases dans l'ordre","Liste illustrée de mots pour relier","ecrire","memoire"],
+["ortho","Besoin d'une grille de relecture courte pour corriger un type d'erreur à la fois","Grille de deux ou trois points","ecrire","progres"],
+["ortho","Besoin d'un affichage des homophones pour choisir la bonne écriture","Fiche des homophones","rev doc","memoire"],
+["ortho","Besoin d'une dictée préparée pour écrire des mots déjà rencontrés","Dictée de la semaine préparée","dict","succes"],
+["ortho","Besoin d'une dictée à trous pour se concentrer sur les mots étudiés","Dictée à compléter","dict","quantite"],
+["ortho","Besoin de couleurs pour repérer le sujet et le verbe avant d'accorder","Sujet et verbe en couleur","doc ecrire","pictos"],
+["ortho","Besoin d'un correcteur pour vérifier les mots écrits","Correcteur de l'Aide à l'écriture","ecrire","ordi"],
+["ortho","Besoin d'un conjugueur pour vérifier la terminaison d'un verbe","Conjugueur","ecrire","memoire"],
+["ortho","Besoin d'une évaluation centrée sur l'orthographe étudiée pour montrer ses progrès","Barème limité aux mots appris","dict","ortheval progres"],
+["ortho","Besoin d'entendre la dictée à son rythme pour écrire chaque mot sans se presser","Dictée audio à écouter et réécouter","dict","audio temps"],
+["ortho","Besoin d'une liste de mots plus courte pour apprendre l'orthographe des mots les plus fréquents","Mots à apprendre en nombre réduit","dict rev","motsclesappr"],
+["ortho","Besoin de mots à choisir parmi plusieurs écritures pour reconnaître la bonne orthographe","Dictée à choix","dict","qcm"],
+["oral","Besoin d'un temps de préparation pour prendre la parole devant le groupe","Question donnée à l'avance","cons","succes"],
+["oral","Besoin de supports visuels pour présenter son exposé sans tout mémoriser","Images ou mots clés affichés","doc pictos","pictos memoire"],
+["oral","Besoin de s'exprimer d'abord à deux pour participer ensuite en classe entière","Échange à deux avant la mise en commun","","tutorat"],
+["oral","Besoin d'une consigne dite et montrée pour comprendre ce qui est demandé à l'oral","Consigne dite et affichée en étapes","cons","consoral pictos"],
+["oral","Besoin d'un repère visible pour attendre son tour et participer aux échanges","Bâton de parole ou carte de tour","pictos","pictos"],
+["oral","Besoin de phrases modèles pour poser une question ou demander de l'aide","Cartes de phrases utiles","pictos doc","memoire"],
+["oral","Besoin de s'enregistrer pour réécouter sa lecture et l'améliorer","Enregistrement de sa voix","modeeleve direct","progres"],
+["oral","Besoin de répondre par images ou par gestes pour montrer ce qu'il ou elle sait sans parler","Réponse par pictogrammes","modeeleve pictos","oraleval"],
+["oral","Besoin d'une évaluation orale pour montrer ce qu'il ou elle sait sans passer par l'écrit","Réponse orale enregistrée","modeeleve direct","oraleval"],
+["oral","Besoin de messages courts et clairs pour suivre une explication orale jusqu'au bout","Explication découpée en capsules","caps","consoral"],
+["visu","Besoin d'un texte agrandi et aéré pour lire sans fatigue visuelle","Police agrandie et interligne augmenté","texte modeeleve","agrandir interligne police"],
+["visu","Besoin d'une page avec une seule activité pour repérer ce qu'il faut faire","Une consigne par page","doc cons","moinsecrit"],
+["visu","Besoin de recevoir le contenu du tableau sur sa table ou sa tablette pour le lire de près","Copie du tableau sur la tablette","direct doc","place ordi"],
+["visu","Besoin d'un fond coloré pour lire le texte avec moins d'éblouissement","Fond crème ou pastel","modeeleve texte","fond"],
+["visu","Besoin de cadres et de couleurs pour se repérer dans un document","Zones encadrées","doc","police"],
+["visu","Besoin d'une place proche du tableau pour suivre les explications écrites","Place face au tableau","","place"],
+["visu","Besoin de repères de couleur sur la feuille pour savoir où commencer et où finir","Point de départ et d'arrivée en couleur","doc","police"],
+["visu","Besoin de documents sans image derrière l'écrit pour lire le texte sans être gêné","Texte détaché des images","doc","police moinsecrit"],
+["visu","Besoin d'écouter les documents écrits pour accéder au contenu sans tout lire des yeux","Lecture à voix haute du document","texte doc caps","audio ordi"],
+["visu","Besoin de zoomer sur une image ou un schéma pour en distinguer les détails","Document sur la tablette, agrandi","doc direct","agrandir ordi"],
+["visu","Besoin de calculs posés en colonnes avec des repères de couleur pour aligner les chiffres","Colonnes colorées","doc","colonnes"],
+["atten","Besoin de tâches courtes et découpées pour rester engagé jusqu'à la fin","Travail en étapes à cocher","cons doc","pauses"],
+["atten","Besoin d'un minuteur visuel pour gérer le temps de travail","Minuteur visible","plan","pauses temps"],
+["atten","Besoin d'une place au calme pour se concentrer sur la tâche","Place loin des passages","","place"],
+["atten","Besoin de pauses en mouvement pour reprendre le travail avec attention","Petite mission de déplacement","plan","pauses"],
+["atten","Besoin d'un objectif clair et visible pour savoir quand la tâche est finie","Critère de réussite affiché","cons","objectif"],
+["atten","Besoin d'un signal discret pour revenir à la tâche sans être interpellé devant le groupe","Geste convenu à l'avance","","reformuler"],
+["atten","Besoin de choisir entre deux activités pour s'engager dans le travail","Deux supports au choix","doc cons","succes"],
+["atten","Besoin d'une page peu chargée pour garder son attention sur l'essentiel","Moins d'écrit par page","texte doc","moinsecrit"],
+["atten","Besoin d'un retour rapide sur chaque étape pour continuer à avancer","Correction après chaque étape","cons direct","progres"],
+["atten","Besoin de connaître le but de l'activité pour s'engager dans le travail","Objectif annoncé au début","cons","objectif"],
+["atten","Besoin d'une tâche à manipuler pour entrer dans l'activité","Matériel concret à déplacer","doc","succes"],
+["memo","Besoin d'une fiche mémo illustrée pour retrouver la règle pendant l'exercice","Fiche mémo sur la table","rev doc","memoire"],
+["memo","Besoin de réviser en plusieurs courtes séances pour retenir la leçon","Révisions espacées","rev","mnemo"],
+["memo","Besoin d'écouter la leçon enregistrée pour la revoir à la maison","Capsule audio de la leçon","caps rev","audio"],
+["memo","Besoin de cartes questions-réponses pour s'entraîner à se rappeler","Cartes de révision","rev","mnemo"],
+["memo","Besoin de gestes ou d'images associés aux mots pour mémoriser le vocabulaire","Pictogrammes associés aux mots","pictos rev","pictos mnemo"],
+["memo","Besoin de moins de notions à apprendre à la fois pour les retenir solidement","Leçon réduite aux mots clés","rev","motsclesappr"],
+["memo","Besoin d'outils de calcul à côté pour résoudre le problème sans perdre le fil","Table de multiplication ou calculatrice","doc","memoire"],
+["memo","Besoin d'un rappel des étapes déjà vues pour enchaîner une procédure","Affiche des étapes","cons","memoire"],
+["memo","Besoin d'un moyen mnémotechnique pour garder une suite d'informations en tête","Phrase ou image mnémotechnique","rev caps","mnemo"],
+["memo","Besoin de revoir la consigne pendant la tâche pour terminer chaque étape demandée","Consigne affichée jusqu'à la fin","cons","consoral memoire"],
+["orga","Besoin d'un planning visuel de la journée pour anticiper ce qui vient ensuite","Planning de la journée sur la tablette","plan","pictos"],
+["orga","Besoin d'une liste de matériel en images pour préparer ses affaires","Liste illustrée du matériel","pictos cons","pictos"],
+["orga","Besoin d'un code couleur par matière pour retrouver ses documents","Pochettes de couleur","","memoire"],
+["orga","Besoin d'une liste d'étapes à cocher pour savoir où il ou elle en est","Étapes cochées une à une","cons","pauses"],
+["orga","Besoin d'un temps supplémentaire pour terminer l'évaluation","Temps majoré ou exercices en moins","","temps quantite"],
+["orga","Besoin d'un rappel écrit et illustré des devoirs pour les faire à la maison","Devoirs envoyés sur la tablette","caps direct","memoire"],
+["orga","Besoin d'être prévenu des changements pour s'adapter à une situation nouvelle","Annonce à l'avance, séquence avant, pendant, après","seq plan","pictos"],
+["orga","Besoin d'une table dégagée pour garder seulement le matériel utile","Table rangée avant chaque activité","","moinsecrit"],
+["orga","Besoin d'une estimation de la durée de chaque tâche pour organiser son temps","Durée notée sur chaque travail","plan cons","temps"],
+["orga","Besoin d'un ordre clair des activités pour passer de l'une à l'autre","Liste des activités de la séance","plan","pauses"],
+["orga","Besoin d'un modèle de page rangée pour présenter son travail","Exemple de page présentée","doc","memoire"],
+["langue","Besoin de pictogrammes associés aux mots de la consigne pour comprendre ce qu'il faut faire","Consigne illustrée","cons pictos","pictos"],
+["langue","Besoin d'un imagier de la classe pour nommer les objets et les lieux de l'école","Imagier de la classe","pictos","vocab"],
+["langue","Besoin d'entendre les mots nouveaux plusieurs fois pour les prononcer","Mots à écouter et répéter","caps rev","audio"],
+["langue","Besoin d'un mot dans sa langue pour accéder au sens du texte","Traduction des mots clés","texte","vocab"],
+["langue","Besoin de phrases courtes et simples pour comprendre le contenu de la leçon","Texte simplifié","texte","simplifier"],
+["langue","Besoin d'un camarade tuteur pour suivre les routines de la classe","Tutorat par un pair","","tutorat"],
+["langue","Besoin d'un énoncé court, lu et illustré, pour montrer ses compétences en mathématiques","Énoncé lu et illustré","doc caps","audio pictos"],
+["langue","Besoin de phrases utiles affichées pour demander de l'aide ou aller aux toilettes","Cartes de phrases utiles","pictos","memoire"],
+["langue","Besoin d'écouter le texte lu pour associer l'écrit et l'oral du français","Lecture à voix haute qui suit le mot","texte","audio"],
+["langue","Besoin d'un vocabulaire de la leçon réduit et illustré pour participer à l'activité","Mots clés illustrés","rev pictos","motsclesappr pictos"],
+["emo","Besoin d'un coin calme pour retrouver son calme et revenir au travail","Coin calme avec un retour prévu","seq","pauses"],
+["emo","Besoin d'un adulte repère pour parler de ce qui l'inquiète","Adulte repère identifié","","reformuler"],
+["emo","Besoin d'encouragements sur ses réussites pour oser essayer de nouveau","Réussites notées et dites","suivi","progres succes"],
+["emo","Besoin d'une histoire sociale pour comprendre ce qui va se passer dans une situation nouvelle","Histoire sociale à écouter","seq","pictos"],
+["emo","Besoin de rôles définis dans le groupe pour travailler avec les autres","Rôles illustrés","pictos","tutorat"],
+["emo","Besoin d'une échelle des émotions pour nommer ce qu'il ou elle ressent","Échelle illustrée","pictos","pictos"],
+["emo","Besoin de règles de jeu expliquées avant la récréation pour jouer avec les autres","Règles en images, séquence avant, pendant, après","seq pictos","pictos"],
+["emo","Besoin de savoir que l'erreur est permise pour se lancer dans une tâche nouvelle","Droit à l'erreur affiché, entraînement non noté","","succes progres"],
+["emo","Besoin d'activités qu'il ou elle peut réussir pour reprendre confiance en ses capacités","Tâche à sa portée en début de séance","doc cons","succes"],
+["emo","Besoin d'une routine d'accueil stable pour commencer la journée","Accueil identique chaque matin","plan seq","pictos"],
+["emo","Besoin d'un moyen discret de signaler qu'il ou elle ne va pas bien pour demander une pause","Carte pause sur la table","pictos","pauses"],
+["maths","Besoin de matériel à manipuler pour comprendre les nombres","Cubes, jetons ou abaque","doc","succes"],
+["maths","Besoin d'un énoncé lu à voix haute pour résoudre le problème","Énoncé à écouter","texte caps","audio"],
+["maths","Besoin d'un énoncé court, une question à la fois, pour chercher la solution","Problème découpé en étapes","doc cons","moinsecrit pauses"],
+["maths","Besoin d'un schéma ou d'un dessin pour se représenter le problème","Schéma modèle","doc pictos","pictos"],
+["maths","Besoin des tables affichées pour se concentrer sur le raisonnement","Table de multiplication sur la table","doc","memoire"],
+["maths","Besoin de calculs posés avec des repères de couleur pour aligner unités, dizaines et centaines","Colonnes colorées","doc","colonnes"],
+["maths","Besoin d'une fiche des étapes de la technique opératoire pour poser une opération seul","Fiche des étapes","cons rev","memoire"],
+["maths","Besoin d'un nombre d'exercices réduit pour montrer qu'il ou elle maîtrise la notion","Exercices en moins, même difficulté","doc","quantite"],
+["maths","Besoin d'une calculatrice pour résoudre des problèmes sans être arrêté par le calcul","Calculatrice autorisée","","memoire"],
+["maths","Besoin de vocabulaire mathématique illustré pour comprendre les mots des énoncés","Lexique illustré (somme, différence…)","rev pictos","vocab pictos"],
+["maths","Besoin de figures déjà tracées pour se concentrer sur la propriété à trouver","Figure fournie","doc","soin"],
+["motri","Besoin d'outils de géométrie adaptés pour tracer sans que la règle glisse","Règle antidérapante, gabarits","","regle soin"],
+["motri","Besoin d'un support fixé sur la table pour écrire sans que la feuille glisse","Sous-main antidérapant","","soin"],
+["motri","Besoin de découper moins pour réaliser l'activité dans le même temps","Pièces déjà découpées","doc","quantite"],
+["motri","Besoin de consignes illustrées en EPS pour réaliser l'enchaînement","Étapes en images","cons pictos","pictos"],
+["motri","Besoin d'un espace de déplacement dégagé pour circuler dans la classe en sécurité","Passages dégagés","","place"],
+["motri","Besoin de règles de jeu adaptées pour participer à l'activité physique avec les autres","Variante du jeu","cons","succes"],
+["motri","Besoin de répondre sur la tablette pour éviter les gestes fins répétés","Réponses à toucher","modeeleve direct","ordi"],
+["motri","Besoin de temps supplémentaire à l'habillage pour suivre la sortie avec le groupe","Départ anticipé, séquence avant, pendant, après","seq","temps"],
+["motri","Besoin d'une aide humaine pour manipuler le matériel tout en gardant son autonomie dans la tâche","Aide humaine (AESH) centrée sur l'autonomie","","aesh"],
+["audi","Besoin d'une place face à l'enseignant pour lire sur les lèvres","Place au premier rang, face à l'adulte","","place"],
+["audi","Besoin de consignes écrites ou illustrées pour comprendre ce qui est dit","Consigne écrite et en images","cons pictos","pictos consoral"],
+["audi","Besoin de recevoir le vocabulaire de la leçon à l'avance pour suivre les explications","Mots clés donnés avant la séance","rev","vocab"],
+["audi","Besoin de silence pendant les explications pour entendre ce qui est dit","Règle de silence à l'oral","","place"],
+["audi","Besoin d'une seule personne qui parle à la fois pour suivre un échange","Bâton de parole","pictos","pictos"],
+["audi","Besoin d'un résumé écrit de ce qui a été dit pour retrouver les informations de la séance","Résumé de séance","doc rev","memoire"],
+["audi","Besoin d'un signal visuel pour savoir quand l'activité change","Signal lumineux ou geste","plan pictos","pictos"],
+["sens","Besoin d'un casque anti-bruit pour travailler pendant les moments bruyants","Casque anti-bruit","seq","pauses"],
+["sens","Besoin d'une lumière douce et d'un écran moins lumineux pour lire sans gêne","Fond pastel, place loin de la fenêtre","modeeleve","fond place"],
+["sens","Besoin d'un objet à manipuler pour rester assis pendant l'écoute","Objet de manipulation","","pauses"],
+["sens","Besoin d'être prévenu des bruits forts prévus pour se préparer à l'alarme ou à la sonnerie","Histoire sociale de l'exercice d'évacuation","seq","pictos"],
+["sens","Besoin d'un lieu de repli calme pour retrouver son calme après un moment bruyant","Coin calme","seq","pauses"],
+["sens","Besoin de repas dans un lieu moins bruyant pour manger avec les autres","Place calme à la cantine","seq","place"],
+["sens","Besoin d'une page sans surcharge visuelle pour garder les yeux sur la tâche","Page épurée","doc texte","moinsecrit police"],
+["sante","Besoin de pauses prévues dans la journée pour suivre les apprentissages malgré la fatigue","Pauses inscrites au planning","plan","pauses"],
+["sante","Besoin de recevoir les cours manqués pour suivre les apprentissages après une absence","Leçon et capsule envoyées","caps rev direct","memoire"],
+["sante","Besoin d'un allègement du travail écrit pour garder son énergie pour l'essentiel","Quantité réduite","doc dict","quantite"],
+["sante","Besoin d'un accès libre à l'eau ou aux toilettes pour rester en classe","Autorisation convenue","pictos","pauses"],
+["sante","Besoin d'un travail à faire à distance pour garder le lien avec la classe","Travaux par lien ou séance en direct","direct caps","ordi"],
+["sante","Besoin d'évaluations regroupées sur les moments de forme pour montrer ses acquis","Évaluations au meilleur moment de la journée","plan","temps"],
+["sante","Besoin d'un programme de la semaine pour anticiper les soins et les rendez-vous","Planning de la semaine","plan","pictos"],
+["defi","Besoin de défis de recherche pour approfondir une notion déjà comprise","Problème ouvert ou défi","doc","succes"],
+["defi","Besoin de choisir le sujet de son travail pour garder sa motivation","Choix entre plusieurs sujets","ecrire doc","objectif"],
+["defi","Besoin de comprendre l'utilité de l'activité pour s'engager pleinement","Objectif et utilité annoncés","cons","objectif"],
+["defi","Besoin d'un projet personnel suivi pour aller plus loin dans un domaine qui le ou la passionne","Projet sur plusieurs séances","ecrire","progres"],
+["defi","Besoin de présenter ses recherches à la classe pour partager ce qu'il ou elle a appris","Exposé avec supports","doc pictos","oraleval"],
+["defi","Besoin de textes plus riches pour lire à la hauteur de ce qu'il ou elle comprend","Version enrichie du texte","texte","vocab"],
+["defi","Besoin de moins de répétitions dans les exercices pour garder son engagement","Exercices de synthèse à la place","doc","quantite"],
+["auto","Besoin d'une séquence avant, pendant, après pour se préparer seul à un moment de la journée","Séquence illustrée","seq","pictos"],
+["auto","Besoin de repères en images dans l'école pour se déplacer seul","Pictogrammes sur les portes","pictos","pictos"],
+["auto","Besoin d'une liste des étapes du rangement pour préparer son sac en fin de journée","Étapes illustrées","cons pictos","pictos pauses"],
+["auto","Besoin d'aides qui s'estompent peu à peu pour travailler seul","Aides d'office, puis à la demande","modeeleve eleves","aesh"],
+["auto","Besoin d'un bouton d'appel à l'aide sur la tablette pour poursuivre sans attendre l'adulte","Bouton Aide sur la tablette","modeeleve","aesh"],
+["auto","Besoin de savoir où trouver le matériel pour s'installer seul","Matériel rangé et étiqueté","pictos","memoire"],
+["auto","Besoin d'un tuteur pour les premières fois pour réaliser ensuite la routine seul","Tutorat par un pair","","tutorat"],
+["auto","Besoin d'une consigne qui se lit seule sur la tablette pour commencer sans attendre l'adulte","Consigne à écouter","cons caps","audio consoral"]];
+const OUTILS_NOM={texte:"Adapter un texte",doc:"Document ou fiche",cons:"Consignes",seq:"Séquences",caps:"Audio",ecrire:"Aide à l'écriture",dict:"Dictées",rev:"Réviser",plan:"Planning",pictos:"Pictogrammes",pos:"Lettres selon leur place",modeeleve:"Profil d'affichage",direct:"Séance en direct",eleves:"Élèves",suivi:"Suivi"};
+
 /* ===================== Passerelle : traitement de la langue (règles, sans serveur) ===================== */
 const VOY="aeiouyàâäéèêëîïôöûùüœæ";
 const isV=c=>VOY.includes(c);
@@ -3512,7 +3732,12 @@ function remplaceMots(text,pairs,marks){let out=text;
    if(/^[A-ZÀ-Ö]/.test(w))rep=cap(rep);marks&&marks.push({de:w,par:rep});return pre+"⟦"+rep+"⟧"})});
  return out.replace(/⟦(Mais|mais)⟧,\s*/g,"⟦$1⟧ ")}
 const NOMS_SUJETS=/^(il|elle|ils|elles|on|je|tu|nous|vous|le|la|les|l['’]|un|une|des|son|sa|ses|mon|ma|mes|ton|ta|tes|leur|leurs|ce|cette|ces|[A-ZÀ-Ö][a-zà-ÿ]+)\b/;
-function couperPhrase(s,max,marks){if(nbMots(s)<=max)return [s];
+const DET_IND={un:"ce",une:"cette",des:"ces"};
+function antecedent(a){const m=a.match(/(?:^|\s)(le|la|les|l['’]|un|une|des|son|sa|ses|mon|ma|mes|ton|ta|tes|notre|nos|votre|vos|leur|leurs|ce|cet|cette|ces)\s*([^\s,;:]+(?:\s+[^\s,;:]+)?)$/i);if(!m)return null;let d=m[1].toLowerCase(),r=m[2];if(/^(qui|que|dont|où|et|ou|de|du|à|au)$/i.test(r.split(/\s+/)[0]))return null;if(DET_IND[d])d=d==="un"&&/^[aeiouyàâéèêîôûh]/i.test(r)?"cet":DET_IND[d];return cap(d+(/['’]$/.test(d)?"":" ")+r)}
+const SUJ_DEB=/^(Il|Elle|Ils|Elles|On|Tu|Nous|Vous)\b/;
+function sujetDe(a){const m=a.match(SUJ_DEB);if(m)return m[1];const w=(a.match(/^([A-ZÀ-Ö][a-zà-ÿ-]+)\s/)||[])[1];return w&&LX.ok&&!lexPos(low(w))?w:null}
+function estVerbeFin(w){if(!w)return false;const p=LX.ok?lexPos(low(w)):"";return /v/.test(p)&&!/a/.test(p)||!p&&LX.ok&&/(ait|aient|it|irent|ut|urent|a|èrent|ra|ront|ent)$/.test(w)&&w.length>2}
+function couperPhrase(s,max,marks,pre){if(nbMots(s)<=max)return [s];
  const fin=(s.match(/[.!?…]+["»”)]?$/)||[""])[0];const body=s.slice(0,s.length-fin.length);
  const essais=[
   [/\s*;\s*/,x=>x],[/\s*:\s+(?!«)/,x=>x],
@@ -3520,11 +3745,13 @@ function couperPhrase(s,max,marks){if(nbMots(s)<=max)return [s];
   [/,\s+et\s+(?=(il|elle|ils|elles|on|je|tu|nous|vous|le|la|les|l['’]|un|une|des|son|sa|ses|leur|leurs)\b)/i,x=>x],
   [/\s+et\s+(?=(il|elle|ils|elles|on|je|tu|nous|vous)\b)/i,x=>x],
   [/,\s+(?=(il|elle|ils|elles|on|je|tu|nous|vous)\s+[a-zà-ÿ]+)/i,x=>x],
-  [/\s+(?:parce que|parce qu['’])\s*/i,x=>"C'est parce que "+x]
+  [/\s+(?:parce que|parce qu['’])\s*/i,x=>"C'est parce que "+x],
+  [/,\s+qui\s+/i,(x,a)=>{const n=antecedent(a);if(!n)return null;pre&&pre.push(n);return n+" "+x},true],
+  [/\s+et\s+(?=[a-zà-ÿ]+\s)/i,(x,a)=>{const sj=sujetDe(a);const v=(x.match(/^[a-zà-ÿ]+/i)||[""])[0];if(!sj||!estVerbeFin(v))return null;pre&&pre.push(sj);return sj+" "+x},true]
  ];
- for(const [re,f] of essais){const m=body.match(re);if(!m)continue;const a=body.slice(0,m.index).trim(),b=body.slice(m.index+m[0].length).trim();
-  if(nbMots(a)<3||nbMots(b)<3)continue;if(/^,/.test(m[0])&&/^(Vers|En|Dans|Pendant|Durant|Après|Avant|Au|Aux|À|Depuis|Dès|Chaque|Tous|Toutes|Le matin|Le soir|La nuit|L['’]hiver|L['’]été|Au printemps|Un jour|Ce jour|Hier|Demain|Aujourd['’]hui|Ensuite|Puis|Enfin|D['’]abord|Soudain|Sous|Sur|Près|Loin|Pour|Avec|Sans|Grâce|Selon|Malgré|Parmi|Chez|Par|De temps|Parfois|Souvent|Toujours|Autrefois|Plus tard|Peu après|Le lendemain)\b/i.test(a)&&!/\b(il|elle|ils|elles|on|je|tu|nous|vous|j['’]|c['’]est|qui|que)\b/i.test(a))continue;if(/^,/.test(m[0])&&!/,\s+(car|mais|donc|puis|alors)\s/i.test(m[0])&&/^(Quand|Lorsqu|Si |S['’]|Comme|Dès|Pendant|Alors qu|Bien qu|Avant qu|Après qu|Puisqu|Tandis qu|Parce qu|Pour qu|Afin qu|Même si|Au moment où)/i.test(a))continue;let b2=f(b);if(b2===b)b2=cap(b);b2=b2.replace(/^C'est parce que (il|elle|ils|elles|on)\b/i,(x,p)=>"C'est parce qu'"+p.toLowerCase());
-  marks&&marks.push({coupe:true});return [...couperPhrase(a+".",max,marks),...couperPhrase(b2+(fin||"."),max,marks)]}
+ for(const [re,f,libre] of essais){const m=body.match(re);if(!m)continue;const a=body.slice(0,m.index).trim(),b=body.slice(m.index+m[0].length).trim();
+  if(nbMots(a)<3||nbMots(b)<3)continue;if(!libre&&/^,/.test(m[0])&&/^(Vers|En|Dans|Pendant|Durant|Après|Avant|Au|Aux|À|Depuis|Dès|Chaque|Tous|Toutes|Le matin|Le soir|La nuit|L['’]hiver|L['’]été|Au printemps|Un jour|Ce jour|Hier|Demain|Aujourd['’]hui|Ensuite|Puis|Enfin|D['’]abord|Soudain|Sous|Sur|Près|Loin|Pour|Avec|Sans|Grâce|Selon|Malgré|Parmi|Chez|Par|De temps|Parfois|Souvent|Toujours|Autrefois|Plus tard|Peu après|Le lendemain)\b/i.test(a)&&!/\b(il|elle|ils|elles|on|je|tu|nous|vous|j['’]|c['’]est|qui|que)\b/i.test(a))continue;if(!libre&&/^,/.test(m[0])&&!/,\s+(car|mais|donc|puis|alors)\s/i.test(m[0])&&/^(Quand|Lorsqu|Si |S['’]|Comme|Dès|Pendant|Alors qu|Bien qu|Avant qu|Après qu|Puisqu|Tandis qu|Parce qu|Pour qu|Afin qu|Même si|Au moment où)/i.test(a))continue;let b2=f(b,a);if(b2==null)continue;if(b2===b)b2=cap(b);else{const ad=b2.slice(0,b2.length-b.length).trim();if(ad&&pre&&!pre.includes(ad))pre.push(ad)}b2=b2.replace(/^C'est parce que (il|elle|ils|elles|on)\b/i,(x,p)=>"C'est parce qu'"+p.toLowerCase());
+  marks&&marks.push({coupe:true});return [...couperPhrase(a+".",max,marks,pre),...couperPhrase(b2+(fin||"."),max,marks,pre)]}
  return [s]}
 function motsCles(text,n=8){const T=tokens(text);const cnt={},first={};let deb=true;
  T.forEach((t,k)=>{if(t.k==="p"&&/[.!?]/.test(t.t)){deb=true;return}if(t.k!=="w")return;const lw=low(t.t).replace(ELIDE,"");
@@ -3538,9 +3765,9 @@ function essentiel(text,ratio){const P=paragraphs(text);const all=[];P.forEach((
  const nb=Math.max(1,Math.round(all.length*ratio));const ord=[...all.keys()].sort((a,b)=>all[b].sc-all[a].sc).slice(0,nb);const keep=all.map((_,k)=>ord.includes(k));return {keep,all}}
 /* opts : {niveau, couper, mots, ratio, parentheses} -> {text, marks} */
 function simplifier(text,o){const marks=[];const max=PHRASE_MAX[o.niveau]||12;let t=text.replace(/\r/g,"");
- if(o.parentheses)t=t.replace(/\s*\([^)]{2,120}\)/g,()=>{marks.push({retrait:true});return ""}).replace(/\s+[—–]\s+[^—–.!?]{2,120}\s+[—–]\s+/g,()=>{marks.push({retrait:true});return " "});
+ if(o.parentheses)t=t.replace(/\s*\([^)]{2,120}\)/g,()=>{marks.push({retrait:"inc"});return ""}).replace(/\s+[—–]\s+[^—–.!?]{2,120}\s+[—–]\s+/g,()=>{marks.push({retrait:"inc"});return " "});
  if(o.ratio&&o.ratio<1){const {keep,all}=essentiel(t,o.ratio);const parts={};all.forEach((x,k)=>{if(keep[k])(parts[x.pi]=parts[x.pi]||[]).push(x.s)});t=Object.keys(parts).sort((a,b)=>a-b).map(k=>parts[k].join(" ")).join("\n\n");marks.push({resume:all.length-keep.filter(Boolean).length})}
- if(o.couper)t=paragraphs(t).map(p=>sentences(p).flatMap(s=>couperPhrase(s,max,marks)).join(" ")).join("\n\n");
+ if(o.couper)t=paragraphs(t).map(p=>sentences(p).flatMap(s=>{const pre=[];const P=couperPhrase(s,max,marks,pre);return !o.marquer?P:P.map((x,i)=>{if(!i)return x;const q=pre.find(y=>y&&x.startsWith(y))||(x.match(/^[^\s,;:]+/)||[""])[0];return q?"⟦"+q+"⟧"+x.slice(q.length):x})}).join(" ")).join("\n\n");
  if(o.mots){t=t.replace(/,\s*(néanmoins|cependant|toutefois|pourtant|en revanche|par ailleurs),\s*/gi,()=>{marks.push({retrait:true});return " "});t=remplaceMots(t,protegerPaires(simpleMap(),o.proteger),marks)}
  return {text:t,marks}}
 function complexifier(text,o){const marks=[];let t=text;
@@ -3823,7 +4050,7 @@ const picto=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${PICTO[k]||PICTO.au
 
 /* ---------- état ---------- */
 const PROFIL0={police:"Atkinson Hyperlegible",taille:18,interligne:1.6,lettres:0,mots:0,syllabes:false,muettes:false,pictos:false,choix:true,alterne:false,regle:false,fond:"blanc",motscles:false,numeros:false,audio:true,vitesse:.9};
-function etat0(){return {v:1,classes:[],cls:null,textes:[],fiches:[],dictees:[],paquets:[],consignes:[],capsules:[],plannings:[],banques:[],journal:[],resultats:[],travaux:[],ecrits:{},pictos:[],sequences:[],reglages:{voix:"",vitesse:.9,code:""},direct:{lk:"",cls:"",actif:false}}}
+function etat0(){return {v:1,classes:[],cls:null,textes:[],fiches:[],dictees:[],paquets:[],consignes:[],capsules:[],plannings:[],banques:[],journal:[],resultats:[],travaux:[],ecrits:{},pictos:[],sequences:[],besoinsPerso:[],reglages:{voix:"",vitesse:.9,code:""},direct:{lk:"",cls:"",actif:false}}}
 let S=etat0();
 /* verrou : données de l'appareil chiffrées (AES-GCM) avec une clé tirée du code enseignant (PBKDF2) */
 const VER={blob:null,cle:null,sel:null,code:null};
@@ -4177,7 +4404,38 @@ function nouvelleClasse(nom,niv){const c={id:uid(),nom:(nom||"Ma classe").trim()
 function dlgClasse(c){const m=modal(`<h2>${c?"Modifier la classe":"Nouvelle classe"}</h2><form class="stack" id="fc"><label class="fld"><span>Nom</span><input name="nom" value="${esc(c?c.nom:"")}" required></label><div class="fld"><span>Niveaux (classe à plusieurs niveaux possible)</span><div class="row">${nivListe().map(n=>`<label class="chk"><input type="checkbox" name="niv" value="${n}"${c&&c.niveaux.includes(n)?" checked":""}><span>${nivNom(n)}</span></label>`).join("")}</div></div>
  <div class="row sb">${c?`<button type="button" class="btn dgr" id="fcDel">${ic("trash")} Supprimer la classe</button>`:"<span></span>"}<div class="row"><button type="button" class="btn ghost" data-close>Annuler</button><button class="btn pri">Enregistrer</button></div></div></form>`);
  $("#fc",m).onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);if(c){c.nom=fd.get("nom");c.niveaux=fd.getAll("niv");if(!c.niveaux.length)c.niveaux=["CE1"]}else nouvelleClasse(fd.get("nom"),fd.getAll("niv"));save();closeModal();route()};
- const d=$("#fcDel",m);if(d)d.onclick=()=>confirmer(`Supprimer la classe « ${c.nom} » et ses élèves de cet appareil ?`,()=>{S.classes=S.classes.filter(x=>x!==c);S.cls=S.classes[0]?S.classes[0].id:null;save();go("accueil");route()},"Supprimer")}
+ const d=$("#fcDel",m);if(d)d.onclick=()=>confirmer(`Supprimer la classe « ${c.nom} » de cet appareil, avec ses élèves, leurs résultats, leurs enregistrements et le journal ? Pensez à faire une sauvegarde avant si vous voulez les garder.`,()=>{effacerClasse(c);closeModal();go("accueil");route();toast("Classe supprimée.")},"Supprimer")}
+function effacerClasse(c){const ids=new Set(c.eleves.map(e=>e.id));
+ S.resultats.filter(r=>ids.has(r.eleve)).forEach(r=>[r.audio,r.image].forEach(k=>{if(k&&typeof k==="string"&&!/^(https?:|data:|blob:)/.test(k))IDB.del(k).catch(()=>{})}));
+ S.resultats=S.resultats.filter(r=>!ids.has(r.eleve));S.journal=S.journal.filter(j=>j.cls!==c.id&&!ids.has(j.el));
+ S.travaux=S.travaux.filter(t=>{const n=(t.eleves||[]).length;t.eleves=(t.eleves||[]).filter(id=>!ids.has(id));return t.eleves.length||!n});
+ if(S.direct&&S.direct.cls===c.id){if(S.direct.lk&&typeof effacerDirectMaintenant==="function")effacerDirectMaintenant().catch(()=>{}).finally(()=>{S.direct.cls="";S.direct.actif=false;save()});else{S.direct.cls="";S.direct.actif=false}}
+ S.classes=S.classes.filter(x=>x!==c);S.cls=S.classes[0]?S.classes[0].id:null;save()}
+/* import d'une liste d'élèves : seuls le prénom et l'initiale du nom sont gardés */
+function decoderTexte(buf){let t;try{t=new TextDecoder("utf-8",{fatal:true}).decode(buf)}catch(e){try{t=new TextDecoder("windows-1252").decode(buf)}catch(er){t=new TextDecoder().decode(buf)}}return t.replace(/^\ufeff/,"")}
+function csvLignes(t){const L=t.split(/\r\n|\n|\r/).filter(l=>l.trim());if(!L.length)return [];const sep=[";","\t",","].map(x=>[x,L.slice(0,5).reduce((a,l)=>a+l.split(x).length-1,0)]).sort((a,b)=>b[1]-a[1])[0][0];
+ return L.map(l=>{const o=[];let cur="",q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===sep){o.push(cur.trim());cur=""}else cur+=ch}o.push(cur.trim());return o})}
+const sansAcc=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+function colType(h){h=sansAcc(h);if(!h)return "";if(/prenom/.test(h)&&/\bnom\b/.test(h.replace(/prenom/g,"")))return "complet";if(/prenom/.test(h))return "prenom";if(/\bnom\b/.test(h))return "nom";if(/pseudo|initiale|alias/.test(h))return "pseudo";if(/niveau|classe|annee|cycle|grade/.test(h))return "niv";if(/^(eleve|enfant)s?$/.test(h))return "complet";return ""}
+const estMaj=s=>/\p{L}{2}/u.test(s)&&s===s.toUpperCase();
+const capP=s=>{s=String(s||"").trim();return s===s.toUpperCase()||s===s.toLowerCase()?s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(a,b,c)=>b+c.toUpperCase()):s};
+const iniN=n=>{const m=/\p{L}/u.exec(String(n||""));return m?m[0].toUpperCase()+".":""};
+function couperComplet(s){const w=String(s||"").trim().split(/\s+/).filter(Boolean);if(w.length<2)return {p:w[0]||"",n:""};const N=w.filter(estMaj),P=w.filter(x=>!estMaj(x));if(N.length&&P.length)return {p:P.join(" "),n:N.join(" ")};return {p:w[0],n:w.slice(1).join(" ")}}
+function lireListeCSV(t,c){const L=csvLignes(t);if(!L.length)return {E:[],ign:[]};let T=L[0].map(colType);let corps=L,ign=[];
+ if(T.some(Boolean)){ign=L[0].filter((h,i)=>!T[i]&&h);corps=L.slice(1)}
+ else{const nc=Math.max(...L.map(r=>r.length));T=Array(nc).fill("");const part=j=>corps.filter(r=>r[j]).length||1;
+  for(let j=0;j<nc;j++){const v=corps.map(r=>r[j]||"").filter(Boolean);if(v.length&&v.filter(x=>nivLire(x)).length/part(j)>=.6)T[j]="niv"}
+  const tx=[...Array(nc).keys()].filter(j=>!T[j]&&corps.some(r=>/\p{L}{2}/u.test(r[j]||"")&&!/\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}/.test(r[j]||"")));
+  if(tx.length>=2){const up=j=>corps.filter(r=>estMaj(r[j]||"")).length>corps.length/2;const [a,b]=tx;if(up(b)&&!up(a)){T[a]="prenom";T[b]="nom"}else{T[a]="nom";T[b]="prenom"}}
+  else if(tx.length===1)T[tx[0]]=corps.some(r=>/\./.test(r[tx[0]]||""))?"pseudo":"complet"}
+ const vu=new Set((c?c.eleves:[]).map(e=>low(e.ps)));const E=[];
+ corps.forEach(r=>{const g=k=>{const j=T.indexOf(k);return j<0?"":(r[j]||"").trim()};let p=g("prenom"),n=g("nom");if(!p&&!n&&g("complet")){const x=couperComplet(g("complet"));p=x.p;n=x.n}
+  let ps=g("pseudo")||(p?(capP(p)+(n?" "+iniN(n):"")):(n?iniN(n):""));ps=ps.replace(/[;,\t]/g," ").replace(/\s+/g," ").trim().slice(0,30);if(!ps)return;
+  if(vu.has(low(ps))&&p&&n){const nn=capP(n).replace(/[^\p{L}]/gu,"");ps=(capP(p)+" "+nn.slice(0,2)+".").slice(0,30)}let k=2,b=ps;while(vu.has(low(ps)))ps=b+" "+k++;
+  vu.add(low(ps));E.push({ps,niv:nivLire(g("niv"))||""})});
+ return {E,ign}}
+function exempleCSV(){const L=qc()?[["Léa","Tremblay","2e année"],["Noah","Gagnon","3e année"],["Jade","Roy","2e année"],["Félix","Côté","3e année"]]:[["Léa","Martin","CE1"],["Yanis","Bernard","CE2"],["Inès","Petit","CE1"],["Noah","Durand","CE2"]];
+ telecharger("Exemple liste élèves.csv","\ufeffPrénom;Nom;Niveau\n"+L.map(r=>r.join(";")).join("\n")+"\n","text/csv")}
 
 /* ---------- élèves ---------- */
 const CATS=[["forme","Mise en forme"],["support","Supports et lecture"],["consigne","Consignes"],["quantite","Quantité"],["evaluation","Évaluation"],["outil organisation","Outils et organisation"]];
@@ -4193,7 +4451,14 @@ V.eleves=a=>{if(a)return ficheEleve(a);const c=cls();if(!c){$("#main").innerHTML
  $("#main").innerHTML=titre("Élèves et besoins","Un pseudonyme ou des initiales par élève. Chaque fiche rassemble les plans, les besoins écrits « besoin de… pour… », le profil d'affichage et les aménagements retenus.",`<button class="btn ghost sm" id="eCls">Modifier la classe</button>`)+
  `<div class="row" style="margin-bottom:14px"><button class="btn pri" id="eAdd">${ic("plus")} Ajouter des élèves</button><button class="btn" onclick="go('suivi','besoins')">Tableau des besoins de la classe</button><button class="btn" onclick="go('amen')">Conseiller d'aménagements</button></div>
  ${c.eleves.length?`<div class="eleves">${c.eleves.map(e=>{const p=profil(e);return `<button class="el" onclick="go('eleves','${e.id}')"><b>${esc(e.ps)}</b><span class="row"><span class="pill">${nivNom(e.niv||c.niveaux[0])}</span>${(e.plans||[]).map(x=>`<span class="${PLAN_T[x.type]||"pill"}">${x.type}</span>`).join("")}</span><span class="small mute">${(e.besoins||[]).length} besoin${(e.besoins||[]).length>1?"s":""} · ${(e.amen||[]).length} aménagement${(e.amen||[]).length>1?"s":""}${p.syllabes?" · syllabes":""}</span></button>`}).join("")}</div>`:`<div class="empty">Aucun élève pour l'instant.</div>`}`;
- $("#eCls").onclick=()=>dlgClasse(c);$("#eAdd").onclick=()=>{const m=modal(`<h2>Ajouter des élèves</h2><p class="mute">Un élève par ligne : pseudonyme ou initiales, puis le niveau si la classe en a plusieurs (ex. « L. M. ; ${qc()?"3e":"CE2"} »). Évitez les noms complets.</p><textarea id="eL" placeholder="${qc()?"L. M. ; 2e&#10;Tom B. ; 3e":"L. M. ; CE1&#10;Tom B. ; CE2"}"></textarea><div class="row end" style="margin-top:12px"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="eOk">Ajouter</button></div>`);
+ $("#eCls").onclick=()=>dlgClasse(c);$("#eAdd").onclick=()=>{const m=modal(`<h2>Ajouter des élèves</h2><p class="mute">Un élève par ligne : pseudonyme ou initiales, puis le niveau si la classe en a plusieurs (ex. « L. M. ; ${qc()?"3e":"CE2"} »). Évitez les noms complets. Vous pouvez aussi importer un fichier CSV (colonnes Prénom, Nom, Niveau) : seuls le prénom et l'initiale du nom sont repris, le fichier n'est pas gardé.</p><textarea id="eL" placeholder="${qc()?"L. M. ; 2e&#10;Tom B. ; 3e":"L. M. ; CE1&#10;Tom B. ; CE2"}"></textarea><div id="eCsvS" class="small" style="margin-top:6px"></div><div class="row sb" style="margin-top:12px"><div class="row"><button type="button" class="btn" id="eCsv">${ic("file")} Importer un fichier CSV</button><button type="button" class="btn ghost sm" id="eCsvX">Fichier exemple</button></div><div class="row"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="eOk">Ajouter</button></div></div>`);
+  $("#eCsvX",m).onclick=exempleCSV;
+  $("#eCsv",m).onclick=async()=>{const f=(await choisirFichier(".csv,.tsv,.txt,text/csv"))[0];if(!f)return;const st=$("#eCsvS",m);
+   if(/\.(xlsx?|ods)$/i.test(f.name)){st.innerHTML=`<span class="note">${ic("info")}<span>Dans le tableur, choisissez Enregistrer sous, format CSV, puis importez ce fichier.</span></span>`;return}
+   const r=lireListeCSV(decoderTexte(await f.arrayBuffer()),c);
+   if(!r.E.length){st.innerHTML=`<span class="note">${ic("info")}<span>Aucun élève trouvé. Le fichier doit avoir une colonne Prénom, et si possible Nom et Niveau.</span></span>`;return}
+   const ta=$("#eL",m);ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+r.E.map(x=>x.ps+(x.niv?" ; "+nivNom(x.niv):"")).join("\n");
+   st.innerHTML=`<span class="note sauge">${ic("check")}<span><b>${r.E.length} élève${r.E.length>1?"s":""} lu${r.E.length>1?"s":""}.</b> Vérifiez la liste ci-dessus, puis Ajouter.${r.ign.length?` Colonnes non reprises : ${esc(r.ign.join(", "))}.`:""}</span></span>`};
   $("#eOk",m).onclick=()=>{$("#eL",m).value.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{const [ps,nv]=l.split(/[;,\t]/).map(x=>x.trim());c.eleves.push({id:uid(),ps:ps.slice(0,30),niv:nivLire(nv)||c.niveaux[0],plans:[],besoins:[],amen:[],profil:{}})});save();closeModal();route()}}};
 function ficheEleve(id){const e=eleve(id);if(!e){go("eleves");return}const c=cls();const p=profil(e);e.plans=e.plans||[];e.besoins=e.besoins||[];e.amen=e.amen||[];
  const sug=suggestions(e);
@@ -4202,7 +4467,7 @@ function ficheEleve(id){const e=eleve(id);if(!e){go("eleves");return}const c=cls
   <div class="card"><div class="row sb"><h2>Identité</h2><button class="btn sm dgr" id="feDel">${ic("trash")} Retirer</button></div><div class="g2"><label class="fld"><span>Pseudonyme</span><input id="fePs" value="${esc(e.ps)}" maxlength="30"></label><label class="fld"><span>Niveau</span><select id="feNiv">${nivListe().map(n=>`<option value="${n}"${n===(e.niv||c.niveaux[0])?" selected":""}>${nivNom(n)}</option>`).join("")}</select></label></div></div>
   <div class="card"><div class="row sb"><h2>Plans</h2><button class="btn sm pri" id="fePlan">${ic("plus")} Ajouter un plan</button></div>
    ${e.plans.length?e.plans.map(pl=>planHTML(pl)).join(""):`<p class="mute">Aucun plan. Un élève sans plan peut avoir des besoins particuliers dans une tâche : notez-les ci-dessous.</p>`}</div>
-  <div class="card"><div class="row sb"><h2>Besoins</h2><button class="btn sm pri" id="feBes">${ic("plus")} Écrire un besoin</button></div>
+  <div class="card"><div class="row sb"><h2>Besoins</h2><div class="row"><button class="btn sm" id="feBl">${ic("search")} Choisir dans la liste</button><button class="btn sm pri" id="feBes">${ic("plus")} Écrire un besoin</button></div></div>
    ${e.besoins.length?e.besoins.sort((a,b)=>(a.rang||9)-(b.rang||9)).map(b=>besoinHTML(b,e)).join(""):`<p class="mute">Partir des faits observés, répétés, dans une tâche ; écrire « besoin de… pour… » ; dater et prévoir quand le relire.</p>`}</div>
  <div class="card"><h2>Travaux et résultats</h2>${travauxEleveHTML(e)}</div>
  </div><div class="stack">
@@ -4213,7 +4478,7 @@ function ficheEleve(id){const e=eleve(id);if(!e){go("eleves");return}const c=cls
   <div id="feAm" class="g3">${CATS.map(([cat,ti])=>`<div><h3>${ti}</h3>${AMEN.filter(a=>cat.split(" ").includes(a.cat)).map(a=>{const on=e.amen.includes(a.id);const s=sug.includes(a.id);return `<label class="chk" style="${s&&!on?"background:var(--bleu);border-radius:8px;padding:7px":""}"><input type="checkbox" value="${a.id}"${on?" checked":""}><span>${esc(a.t)} ${a.src&&!qc()?`<span class="pill bleu">${a.src}</span>`:""}</span></label>`}).join("")}</div>`).join("")}</div></div>`;
  $("#fePs").onchange=x=>{e.ps=x.target.value.trim()||e.ps;save()};$("#feNiv").onchange=x=>{e.niv=x.target.value;save()};
  $("#feDel").onclick=()=>confirmer(`Retirer ${e.ps} et ses données de cet appareil ?`,()=>{c.eleves=c.eleves.filter(x=>x!==e);save();go("eleves")},"Retirer");
- $("#fePlan").onclick=()=>dlgPlan(e);$("#feBes").onclick=()=>dlgBesoin(e);
+ $("#fePlan").onclick=()=>dlgPlan(e);$("#feBes").onclick=()=>dlgBesoin(e);$("#feBl").onclick=()=>dlgListeBesoins(e);
  $$("[data-aid]").forEach(g=>g.onclick=x=>{const b=x.target.closest("[data-v]");if(!b)return;e.estompe=e.estompe||{};if(b.dataset.v==="office")delete e.estompe[g.dataset.aid];else e.estompe[g.dataset.aid]=b.dataset.v;save();DIR.actif&&dirPublier();g.querySelectorAll("[data-v]").forEach(y=>y.classList.toggle("on",y===b));toast("Réglage enregistré : il arrive sur la tablette à la prochaine connexion.")});
  $$("[data-plan]").forEach(b=>b.onclick=()=>{const pl=e.plans.find(x=>x.id===b.dataset.plan);if(b.dataset.act==="del")confirmer("Supprimer ce plan de cet appareil ?",()=>{e.plans=e.plans.filter(x=>x!==pl);pl.fic&&IDB.del(pl.fic);save();route()},"Supprimer");else if(b.dataset.act==="voir")voirPlan(e,pl);else if(b.dataset.act==="ret"){(pl.synth.amen||[]).forEach(a=>{if(!e.amen.includes(a))e.amen.push(a)});appliquerAmenProfil(e);save();toast("Aménagements du plan retenus.");route()}});
  $$("[data-bes]").forEach(b=>b.onclick=()=>{const bs=e.besoins.find(x=>x.id===b.dataset.bes);if(b.dataset.act==="del")confirmer("Supprimer ce besoin ?",()=>{e.besoins=e.besoins.filter(x=>x!==bs);save();route()},"Supprimer");else dlgBesoin(e,bs)});
@@ -4280,6 +4545,30 @@ function testsBesoin(b){const t=(b.bes||"").trim();const lt=low(t);const pour=(l
   {k:"Le contexte",ok:!!(b.faits||"").trim()&&!!b.date,x:"Appuyé sur des faits répétés, daté."},
   {k:"La prise",ok:!!(b.rep||"").trim(),x:"Une réponse sur laquelle vous pouvez agir."},
   {k:"La place",ok:!/\b(dys\w*|tdah|tsa|autis\w*|hpi|diagnos\w*)\b/.test(lt)&&!/^(veiller|faire|rassurer|aider)/.test(lt),x:"Ni un diagnostic, ni une action de l'enseignant."}]}
+/* banque de besoins déjà formulés, et ceux que l'enseignant ajoute */
+const qcB=s=>!qc()?s:s.replace(/\bAESH\b/g,"TES").replace(/\btrousse\b/g,"étui à crayons").replace(/\bgomme\b/g,"efface").replace(/à la cantine/g,"au dîner").replace(/\bEPS\b/g,"éducation physique");
+const domNom=d=>(DOMAINES.find(x=>x.id===d)||{t:"Autre"}).t;
+function besoinsTous(){return BESOINS_LISTE.map(([d,b,r,o,a],i)=>({k:"l"+i,d,b:qcB(b),r:qcB(r||""),o:(o||"").split(" ").filter(Boolean),a:(a||"").split(" ").filter(x=>x&&AMEN_BY[x])})).concat((S.besoinsPerso||[]).map(x=>({k:"p"+x.id,id:x.id,d:x.d,b:x.b,r:x.r||"",o:[],a:[],perso:true})))}
+function besFiltre(L,dom,q){q=sansAcc(q);return L.filter(x=>(!dom||x.d===dom)&&(!q||sansAcc(x.b+" "+x.r+" "+domNom(x.d)).includes(q)))}
+function dlgListeBesoins(e){let dom="",q="";const pris=new Set();
+ const m=modal(`<h2>Choisir des besoins · ${esc(e.ps)}</h2><p class="small mute">${BESOINS_LISTE.length} besoins déjà formulés « besoin de… pour… », rangés par domaine et sans partir d'un diagnostic, avec les outils de Passerelle qui y répondent. Cochez ceux qui correspondent à ce que vous observez, puis complétez chaque besoin avec les faits observés. Vous pouvez toujours ajouter les vôtres.</p>
+ <div class="g2"><label class="fld"><span>Domaine</span><select id="blD"><option value="">Tous les domaines</option>${DOMAINES.map(d=>`<option value="${d.id}">${esc(d.t)}</option>`).join("")}</select></label><label class="fld"><span>Chercher</span><input id="blQ" type="search" placeholder="Ex. consigne, fatigue, bruit"></label></div>
+ <div class="bl-l" id="blL"></div>
+ <details class="bl-aj"><summary>${ic("plus")} Ajouter un besoin à ma liste</summary><div class="g2" style="margin-top:8px"><label class="fld"><span>Domaine</span><select id="blAd">${DOMAINES.map(d=>`<option value="${d.id}">${esc(d.t)}</option>`).join("")}</select></label><label class="fld"><span>Réponse possible (facultatif)</span><input id="blAr"></label></div><label class="fld" style="margin-top:8px"><span>Besoin « besoin de… pour… »</span><input id="blAb" value="Besoin de "></label><div class="tests" id="blAt" style="margin-top:6px"></div><div class="row end" style="margin-top:8px"><button type="button" class="btn" id="blAo">Ajouter à ma liste</button></div></details>
+ <label class="chk" style="margin-top:10px"><input type="checkbox" id="blAm" checked><span>Retenir aussi les aménagements qui y répondent</span></label>
+ <div class="row sb" style="margin-top:10px"><span class="small mute" id="blN">Aucun besoin coché</span><div class="row"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="blOk" disabled>Ajouter à la fiche</button></div></div>`,true);
+ const compte=()=>{const n=pris.size;$("#blN",m).textContent=n?`${n} besoin${n>1?"s":""} coché${n>1?"s":""}`:"Aucun besoin coché";$("#blOk",m).disabled=!n};
+ const draw=()=>{const L=besFiltre(besoinsTous(),dom,q);const G=DOMAINES.filter(d=>L.some(x=>x.d===d.id));
+  $("#blL",m).innerHTML=L.length?G.map(d=>`<section><h3>${esc(d.t)} <span class="small mute">· ${esc(d.d)}</span></h3>${L.filter(x=>x.d===d.id).map(x=>`<div class="bl-it"><label class="chk"><input type="checkbox" data-bk="${x.k}"${pris.has(x.k)?" checked":""}><span><b>${esc(x.b)}</b>${x.r?`<br><span class="small mute">Réponse possible : ${esc(x.r)}</span>`:""}${x.o.length?`<span class="bl-o">${x.o.map(o=>`<span class="pill">${esc(OUTILS_NOM[o]||o)}</span>`).join("")}</span>`:""}</span></label>${x.perso?`<span class="pill sauge">Ma liste</span><button type="button" class="btn sm ghost" data-bdel="${x.id}" title="Retirer de ma liste" aria-label="Retirer de ma liste">${ic("trash")}</button>`:""}</div>`).join("")}</section>`).join(""):`<p class="mute">Aucun besoin ne correspond. Vous pouvez l'ajouter à votre liste ci-dessous.</p>`;
+  $$("[data-bk]",m).forEach(x=>x.onchange=()=>{x.checked?pris.add(x.dataset.bk):pris.delete(x.dataset.bk);compte()});
+  $$("[data-bdel]",m).forEach(b=>b.onclick=()=>{S.besoinsPerso=(S.besoinsPerso||[]).filter(x=>x.id!==b.dataset.bdel);pris.delete("p"+b.dataset.bdel);save();draw();compte()})};
+ const tAj=()=>{$("#blAt",m).innerHTML=testsBesoin({bes:$("#blAb",m).value,faits:"-",date:"-",rep:"-"}).filter(t=>t.k!=="Le contexte"&&t.k!=="La prise").map(t=>`<span class="${t.ok?"ok":"ko"}">${t.ok?"✓":"·"} ${t.k} : ${esc(t.x)}</span>`).join("")};tAj();$("#blAb",m).oninput=tAj;
+ $("#blD",m).onchange=x=>{dom=x.target.value;draw()};$("#blQ",m).oninput=x=>{q=x.target.value;draw()};
+ $("#blAo",m).onclick=()=>{const b=$("#blAb",m).value.trim();if(!b||low(b)==="besoin de"){toast("Écrivez le besoin.");return}const id=uid();(S.besoinsPerso=S.besoinsPerso||[]).push({id,d:$("#blAd",m).value,b,r:$("#blAr",m).value.trim()});pris.add("p"+id);save();$("#blAb",m).value="Besoin de ";$("#blAr",m).value="";dom="";q="";$("#blD",m).value="";$("#blQ",m).value="";tAj();draw();compte();toast("Ajouté à votre liste et coché.")};
+ $("#blOk",m).onclick=()=>{const T=besoinsTous();const X=[...pris].map(k=>T.find(y=>y.k===k)).filter(Boolean);X.forEach(x=>e.besoins.push({id:uid(),dom:x.d,date:today(),relire:plusJours(today(),42),faits:"",bes:x.b,rep:x.r,rang:e.besoins.length+1}));
+  let na=0;if($("#blAm",m).checked){e.amen=e.amen||[];[...new Set(X.flatMap(x=>x.a))].forEach(a=>{if(!e.amen.includes(a)){e.amen.push(a);na++}})}
+  save();closeModal();route();toast(`${X.length} besoin${X.length>1?"s":""} ajouté${X.length>1?"s":""}${na?` et ${na} aménagement${na>1?"s":""}`:""}. Complétez les faits observés.`)};
+ draw()}
 /* efficacité : seulement ce que le journal a enregistré, sans rien en déduire */
 const obsDe=(e,dom)=>S.journal.filter(j=>j.el===e.id&&(!dom||j.dom===dom));
 function syntheseObs(J){const d=J.map(j=>j.date).sort();return {n:J.length,p:J.filter(j=>j.effet==="+").length,st:J.filter(j=>j.effet==="=").length,r:J.filter(j=>j.effet==="-").length,du:d[0],au:d[d.length-1]}}
@@ -4305,12 +4594,16 @@ function dlgBesoin(e,b){const n=!b;b=b||{id:uid(),date:today(),relire:plusJours(
  <label class="fld" style="margin-top:10px"><span>1 · Faits observés, répétés, dans cette tâche</span><textarea id="bF" style="min-height:70px" placeholder="Ex. Sur trois lectures du texte documentaire, saute une ligne sur deux et revient au début.">${esc(b.faits||"")}</textarea></label>
  <label class="fld" style="margin-top:10px"><span>2 · Obstacle à franchir</span><input id="bO" value="${esc(b.obst||"")}" placeholder="Ex. Suivre une ligne de texte jusqu'au bout."></label>
  <label class="fld" style="margin-top:10px"><span>3 · Besoin « besoin de… pour… »</span><input id="bB" value="${esc(b.bes||"Besoin de ")}" placeholder="Besoin d'un repère de ligne pour lire le texte sans sauter de ligne."></label>
- <div class="tests" id="bT" style="margin-top:6px"></div>
+ <div class="tests" id="bT" style="margin-top:6px"></div><div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="bLi">${ic("search")} Choisir une formulation dans la liste</button></div><div id="bLp" class="bl-p" hidden></div>
  <div class="g2" style="margin-top:10px"><label class="fld"><span>4 · Réponse retenue (une parmi d'autres)</span><input id="bRe" value="${esc(b.rep||"")}"></label><label class="fld"><span>5 · Ce qui dira que le besoin est satisfait</span><input id="bV" value="${esc(b.verif||"")}"></label></div>
  <div class="g2" style="margin-top:10px"><label class="fld"><span>Principe de la CUA servi</span><select id="bC"><option value="">—</option>${Object.entries(CUA).map(([k,t])=>`<option value="${k}"${b.cua===k?" selected":""}>${t}</option>`).join("")}</select></label><label class="fld"><span>Rang (2 ou 3 besoins hiérarchisés)</span><select id="bRg">${[1,2,3,4,5].map(r=>`<option${+b.rang===r?" selected":""}>${r}</option>`).join("")}</select></label></div>
  <div class="row end" style="margin-top:14px"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="bOk">Enregistrer</button></div>`,true);
  const lire=()=>({id:b.id,dom:$("#bD",m).value,date:$("#bDa",m).value,relire:$("#bR",m).value,faits:$("#bF",m).value.trim(),obst:$("#bO",m).value.trim(),bes:$("#bB",m).value.trim(),rep:$("#bRe",m).value.trim(),verif:$("#bV",m).value.trim(),cua:$("#bC",m).value,rang:+$("#bRg",m).value});
  const maj=()=>{$("#bT",m).innerHTML=testsBesoin(lire()).map(t=>`<span class="${t.ok?"ok":"ko"}">${t.ok?"✓":"·"} ${t.k} : ${esc(t.x)}</span>`).join("")};maj();m.oninput=maj;
+ $("#bLi",m).onclick=()=>{const p=$("#bLp",m);if(!p.hidden){p.hidden=true;return}p.hidden=false;p.innerHTML=`<label class="fld"><span>Chercher ${$("#bD",m).value?"dans « "+esc(domNom($("#bD",m).value))+" »":"dans tous les domaines"}</span><input id="bLq" type="search" placeholder="Ex. consigne, fatigue, bruit"></label><div class="bl-l" id="bLl"></div>`;
+  const draw=()=>{const L=besFiltre(besoinsTous(),$("#bD",m).value,$("#bLq",m).value);$("#bLl",m).innerHTML=L.length?L.map(x=>`<button type="button" class="bl-b" data-bk="${x.k}"><b>${esc(x.b)}</b><span class="small mute">${esc(domNom(x.d))}${x.r?" · "+esc(x.r):""}</span></button>`).join(""):`<p class="mute">Aucune formulation ne correspond : écrivez la vôtre ci-dessus.</p>`;
+   $$("[data-bk]",m).forEach(b=>b.onclick=()=>{const x=besoinsTous().find(y=>y.k===b.dataset.bk);if(!x)return;$("#bB",m).value=x.b;if(!$("#bRe",m).value.trim())$("#bRe",m).value=x.r;if(!$("#bD",m).value)$("#bD",m).value=x.d;p.hidden=true;maj()})};
+  $("#bLq",m).oninput=ev=>{ev.stopPropagation();draw()};draw()};
  $("#bOk",m).onclick=()=>{const nb=lire();if(!nb.bes||nb.bes==="Besoin de"){toast("Écrivez le besoin.");return}if(n)e.besoins.push(nb);else Object.assign(b,nb);save();closeModal();route()}}
 function travauxEleveHTML(e){const T=S.travaux.filter(t=>t.eleves.includes(e.id));const R=S.resultats.filter(r=>r.eleve===e.id).slice(-8).reverse();
  return `${T.length?`<ul class="small">${T.map(t=>`<li>${esc(t.titre)} <span class="mute">· ${esc(TYPES_T[t.type]||t.type)} · ${fdate(t.date)}${t.fin?(t.fin>=today()?" · jusqu'au "+fdate(t.fin):" · terminé"):""}</span> <button class="link small" onclick="retirerTravail('${t.id}','${e.id}')">Retirer</button></li>`).join("")}</ul>`:`<p class="mute small">Aucun travail envoyé.</p>`}
@@ -4399,7 +4692,9 @@ function remisCarte(r,i){const e=eleve(r.eleve)||{ps:"?"};const rs=r.ressenti?`<
  return `<div class="card remis${r.vu?"":" neuf"}"><div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:18px">${esc(e.ps)}</b>${r.vu?"":`<span class="pill bleu">Nouveau</span>`}</div>
   <div>${esc(r.titre||"")} <span class="small mute">· ${esc(TYPES_T[r.type]||r.type||"")} · ${fdate(r.date)}${r.h?" "+esc(r.h):""}${r.via?" · "+esc(r.via):""}</span></div>
   <div class="row" style="gap:8px;align-items:center"><span class="pill">${esc(r.score||"rendu")}</span>${Array.isArray(r.aidesU)?`<span class="pill ${r.aidesU.length?"jaune":"sauge"}" title="${esc(aidesTexte(r))}">${r.aidesU.length?"Avec aide":"Sans aide"}</span>`:""}${r.oral?`<span class="pill rose">oral</span>`:""}${r.audio?`<span class="pill lav">voix</span>`:""}${r.image?`<span class="pill bleu">image</span>`:""}${(r.pictosR||[]).length?`<span class="pill peche">pictogrammes</span>`:""}${r.but==="eval"?`<span class="pill peche">Évaluation</span>`:""}${rs}</div>
-  ${apercu?`<p class="small" style="margin:0">${apercu}</p>`:""}<button class="btn${r.vu?"":" pri"}" data-rv="${i}" style="margin-top:auto">Ouvrir</button></div>`}
+  ${apercu?`<p class="small" style="margin:0">${apercu}</p>`:""}<div class="rg-2" style="margin-top:auto"><button class="btn${r.vu?"":" pri"}" data-rv="${i}">Ouvrir</button><button class="btn ghost" data-rc="${i}" title="Masquer ce travail, sans l'effacer">Masquer</button></div></div>`}
+function remisLigne(r,i,cache){const e=eleve(r.eleve)||{ps:"?"};
+ return `<div class="remis-l"><b>${esc(e.ps)}</b><span class="remis-t">${esc(r.titre||"")} <span class="small mute">· ${esc(TYPES_T[r.type]||r.type||"")} · ${fdate(r.date)}${r.h?" "+esc(r.h):""}</span></span><span class="pill">${esc(r.score||"rendu")}</span>${r.but==="eval"?`<span class="pill peche">Évaluation</span>`:""}<span class="remis-b"><button class="btn sm" data-rv="${i}">Ouvrir</button>${cache?`<button class="btn sm ghost" data-ru="${i}">Afficher</button>`:`<button class="btn sm ghost" data-rc="${i}" title="Masquer ce travail, sans l'effacer">Masquer</button>`}</span></div>`}
 async function remisOuvrir(r){const e=eleve(r.eleve)||{ps:"?"};r.vu=true;save();
  const m=modal(`<h2>${esc(e.ps)} · ${esc(r.titre||"")}</h2><p class="small mute">${esc(TYPES_T[r.type]||r.type||"")} · ${fdate(r.date)}${r.h?" "+esc(r.h):""}${r.via?" · "+esc(r.via):""}</p>
   <div class="${r.texte||r.detail?"g2":"stack"}"><div class="stack"><div class="note bleu">${ic("info")}<span><b>Résultat :</b> ${esc(r.score||"rendu")}${r.ressenti?` · ${esc(RESS_T[r.ressenti]||"")}`:""}${r.aide&&r.aide.length?`<br><b>L'a aidé :</b> ${esc(r.aide.join(", "))}`:""}${Array.isArray(r.aidesU)?`<br><b>Aides utilisées :</b> ${esc(aidesTexte(r).replace(/^Avec aide : /,""))}`:""}</span></div>
@@ -4412,14 +4707,19 @@ async function remisOuvrir(r){const e=eleve(r.eleve)||{ps:"?"};r.vu=true;save();
  if(r.audio){try{const b=await IDB.get(r.audio);if(b)$("#rvA",m).src=URL.createObjectURL(b)}catch(er){}}if(r.image){try{const b=await IDB.get(r.image);if(b)$("#rvIm",m).src=URL.createObjectURL(b)}catch(er){}}}
 V.remis=a=>{const c=cls();if(!c){$("#main").innerHTML=titre("Travaux remis","")+`<div class="empty">Créez d'abord une classe.</div>`;return}
  const ids=new Set(c.eleves.map(e=>e.id));let el=a&&ids.has(a)?a:"";let vue=VUE_REMIS;
- const draw=()=>{const R=S.resultats.filter(r=>ids.has(r.eleve)&&(!el||r.eleve===el)&&(vue==="tout"||!r.vu)).slice().reverse();const nv=S.resultats.filter(r=>ids.has(r.eleve)&&!r.vu).length;
+ const draw=()=>{const D=S.resultats.filter(r=>ids.has(r.eleve)&&(!el||r.eleve===el));const nv=S.resultats.filter(r=>ids.has(r.eleve)&&!r.vu&&!r.cache).length;const nc=D.filter(r=>r.cache).length;
+  const red=S.reglages.remisReduits!==false;const R=D.filter(r=>vue==="cache"?r.cache:!r.cache&&(vue==="tout"||!r.vu)).slice().reverse();const Rn=vue==="cache"?[]:R.filter(r=>!r.vu||!red);const Rv=vue==="cache"?R:R.filter(r=>r.vu&&red);
   $("#main").innerHTML=titre("Travaux remis","Ce que les élèves ont rendu, du plus récent au plus ancien. Les travaux arrivent ici en direct, ou depuis le mode élève de cet appareil.")+
-  `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="seg"><button class="${vue==="tout"?"on":""}" data-vu="tout">Tout</button><button class="${vue==="neuf"?"on":""}" data-vu="neuf">À voir (${nv})</button></div>
+  `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div class="row"><div class="seg"><button class="${vue==="tout"?"on":""}" data-vu="tout">Tout</button><button class="${vue==="neuf"?"on":""}" data-vu="neuf">À voir (${nv})</button><button class="${vue==="cache"?"on":""}" data-vu="cache">Masqués (${nc})</button></div>${vue==="tout"?`<label class="chk"><input type="checkbox" id="rmRed"${red?" checked":""}><span>Réduire les travaux déjà vus</span></label>`:""}</div>
    <div class="row"><select id="rmE" aria-label="Élève" style="width:auto"><option value="">Tous les élèves</option>${c.eleves.map(e=>`<option value="${e.id}"${e.id===el?" selected":""}>${esc(e.ps)}</option>`).join("")}</select>${nv?`<button class="btn" id="rmTout">Tout marquer comme vu</button>`:""}</div></div>
-   ${R.length?`<div class="g3 remisg">${R.map(r=>remisCarte(r,S.resultats.indexOf(r))).join("")}</div>`:`<div class="empty">${vue==="neuf"?"Tout a été vu.":"Aucun travail remis pour l'instant. Donnez un support aux élèves, puis lancez la séance en direct ou le mode élève."}</div>`}`;
+   ${R.length?`${Rn.length?`<div class="g3 remisg">${Rn.map(r=>remisCarte(r,S.resultats.indexOf(r))).join("")}</div>`:""}${Rv.length?`<div class="card remis-v"><div class="row sb"><h3 style="margin:0">${vue==="cache"?"Travaux masqués":"Déjà vus"} <span class="small mute">· ${Rv.length}</span></h3>${vue==="cache"?`<span class="small mute">Rien n'est effacé : « Afficher » les remet dans la liste.</span>`:`<button class="btn sm ghost" id="rmCv">Masquer tous les travaux vus</button>`}</div>${Rv.map(r=>remisLigne(r,S.resultats.indexOf(r),vue==="cache")).join("")}</div>`:""}`:`<div class="empty">${vue==="neuf"?"Tout a été vu.":vue==="cache"?"Aucun travail masqué.":"Aucun travail remis pour l'instant. Donnez un support aux élèves, puis lancez la séance en direct ou le mode élève."}</div>`}`;
   $$("[data-vu]").forEach(b=>b.onclick=()=>{vue=VUE_REMIS=b.dataset.vu;draw()});$("#rmE").onchange=e=>{el=e.target.value;draw()};
   const t=$("#rmTout");if(t)t.onclick=()=>{S.resultats.forEach(r=>{if(ids.has(r.eleve))r.vu=true});save();draw()};
-  $("#main").onclick=e=>{const b=e.target.closest("[data-rv]");if(b){remisOuvrir(S.resultats[+b.dataset.rv]);draw()}}};draw()};
+  const rr=$("#rmRed");if(rr)rr.onchange=e=>{S.reglages.remisReduits=e.target.checked;save();draw()};
+  const cv=$("#rmCv");if(cv)cv.onclick=()=>{D.forEach(r=>{if(r.vu)r.cache=true});save();draw();toast("Travaux vus masqués. Ils restent dans l'onglet « Masqués ».")};
+  $("#main").onclick=e=>{const b=e.target.closest("[data-rv]");if(b){remisOuvrir(S.resultats[+b.dataset.rv]);draw();return}
+   const c=e.target.closest("[data-rc]");if(c){const r=S.resultats[+c.dataset.rc];r.cache=true;r.vu=true;save();draw();return}
+   const u=e.target.closest("[data-ru]");if(u){delete S.resultats[+u.dataset.ru].cache;save();draw()}}};draw()};
 
 /* ===================== Passerelle : outils (texte, document, consignes, capsules, écriture, dictées, réviser, position) ===================== */
 function etapes(id,liste,cur,cb){return {html:`<nav class="stn" id="${id}" aria-label="Étapes">${liste.map((t,i)=>`<button data-s="${i}" class="${i===cur?"on":i<cur?"done":""}"><i>${i<cur?"✓":i+1}</i>${t}</button>`).join("")}</nav>`,brancher(){$("#"+id).onclick=e=>{const b=e.target.closest("button");b&&cb(+b.dataset.s)}}}}
@@ -4473,8 +4773,8 @@ function texteEtape(){const T=TX;const st=etapes("txS",["Le texte","Adapter","Me
    <div class="row"><button class="btn sm" id="txIA">Préparer une demande pour un assistant IA</button></div></div>
    <div class="card"><h3>Pour quels élèves ?</h3>${selEleves("txEl",true)}<div id="txPr" style="margin-top:10px"></div></div></div>
    <div class="card stack"><div class="row sb"><div class="seg" id="txVu">${[["apres","Après"],["avant","Avant"]].map(([k,t])=>`<button data-vu="${k}" class="${vue===k?"on":""}">${t}</button>`).join("")}</div><button class="btn sm" id="txEd"${vue==="avant"?" hidden":""}>Modifier à la main</button></div>
-    <div class="row">${statsHTML(vue==="avant"?T.orig:T.final)}</div><div id="txV"></div><textarea id="txF" hidden style="min-height:300px">${esc(sansMarques(T.final))}</textarea>
-    <p class="small mute">${vue==="avant"?"Touchez une phrase pour la marquer « à garder » (en vert). Les phrases barrées sont retirées dans « Après ».":"En violet : les mots et tournures changés. Relisez : un remplacement peut changer le sens."}</p></div></div>`;
+    <div class="row">${statsHTML(vue==="avant"?T.orig:T.final)}</div>${vue==="apres"?bilanAdapt(T,A):""}<div id="txV"></div><textarea id="txF" hidden style="min-height:300px">${esc(sansMarques(T.final))}</textarea>
+    <p class="small mute">${vue==="avant"?"Touchez une phrase pour la marquer « à garder » (en vert). Les phrases et les incises barrées sont retirées dans « Après ».":"En violet : les mots changés et le début des phrases coupées. Relisez : un remplacement peut changer le sens."}</p></div></div>`;
   const re=()=>{T.final=calcAdapt(T);texteEtape()};
   $$("[data-ad]",z).forEach(g=>g.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;let v=b.dataset.v;if(v==="true"||v==="false")v=v==="true";A[g.dataset.ad]=v;if(g.dataset.ad==="qte"&&v==="garder"&&!(A.garder||[]).length)TXVUE="avant";re()});
   $("#txN").onchange=e=>{A.niveau=e.target.value;re()};
@@ -4482,7 +4782,7 @@ function texteEtape(){const T=TX;const st=etapes("txS",["Le texte","Adapter","Me
   $("#txVu").onclick=e=>{const b=e.target.closest("[data-vu]");if(b){TXVUE=b.dataset.vu;texteEtape()}};
   const v=$("#txV");
   if(vue==="avant"){const G=new Set(A.garder||[]);const gard=A.qte==="garder"&&G.size;
-   v.innerHTML=`<div class="avant" style="font-size:17px;line-height:1.7">${paragraphs(T.orig).map(p=>`<p>${sentences(p).map(x=>{const k=x.trim();const on=G.has(k);return `<span class="ph${on?" g":""}${gard&&!on?" barre":""}" data-ph="${esc(k)}">${esc(x)}</span>`}).join(" ")}</p>`).join("")}</div>`;
+   v.innerHTML=`<div class="avant" style="font-size:17px;line-height:1.7">${paragraphs(T.orig).map(p=>`<p>${sentences(p).map(x=>{const k=x.trim();const on=G.has(k);return `<span class="ph${on?" g":""}${gard&&!on?" barre":""}" data-ph="${esc(k)}">${A.inc?esc(x).replace(/\s*\([^)]{2,120}\)|\s+[—–]\s+[^—–.!?]{2,120}\s+[—–](?=\s)/g,y=>`<s class="barre-i">${y}</s>`):esc(x)}</span>`}).join(" ")}</p>`).join("")}</div>`;
    v.onclick=e=>{const sp=e.target.closest("[data-ph]");if(!sp)return;const k=sp.dataset.ph;const g=new Set(A.garder||[]);g.has(k)?g.delete(k):g.add(k);A.garder=[...g];if(g.size&&A.qte!=="garder")A.qte="garder";re()}}
   else{v.innerHTML=rendu(T.final,Object.assign({},PROFIL0,{taille:17}));brancherLecteur(v,T.final)}
   $("#txEd").onclick=()=>{const f=$("#txF");f.hidden=!f.hidden;v.hidden=!f.hidden;if(f.hidden){T.final=f.value;texteEtape()}};$("#txF").onchange=e=>{T.final=e.target.value};
@@ -4511,9 +4811,17 @@ function normAdapt(A){A=A||{};if(A.phr)return A;const m=A.mode||"simple";
  return Object.assign(A,{phr:m==="simple"&&A.couper!==false?"couper":m==="riche"&&A.relier?"relier":"garder",voc:m==="simple"&&A.mots!==false?"simple":m==="riche"&&A.mots?"riche":"garder",inc:m==="simple"&&!!A.parentheses,qte:"tout",garder:[],proteger:[],niveau:A.niveau||niveauxCls()[0]})}
 function calcAdapt(T){const A=normAdapt(T.adapt);let t=(T.orig||"").replace(/\r/g,"");
  if(A.qte==="garder"&&(A.garder||[]).length){const G=new Set(A.garder);t=paragraphs(t).map(p=>sentences(p).filter(x=>G.has(x.trim())).join(" ")).filter(Boolean).join("\n\n")}
- if(A.phr==="couper"||A.voc==="simple"||A.inc)t=simplifier(t,{niveau:A.niveau,couper:A.phr==="couper",mots:A.voc==="simple",parentheses:A.inc,proteger:A.proteger}).text;
- if(A.voc==="riche"||A.phr==="relier")t=complexifier(t,{mots:A.voc==="riche",relier:A.phr==="relier",proteger:A.proteger}).text;
- return t}
+ const M=[];
+ if(A.phr==="couper"||A.voc==="simple"||A.inc){const r=simplifier(t,{niveau:A.niveau,couper:A.phr==="couper",mots:A.voc==="simple",parentheses:A.inc,proteger:A.proteger,marquer:true});t=r.text;M.push(...r.marks)}
+ if(A.voc==="riche"||A.phr==="relier"){const r=complexifier(t,{mots:A.voc==="riche",relier:A.phr==="relier",proteger:A.proteger});t=r.text;M.push(...r.marks)}
+ T.bilan={coupes:M.filter(m=>m.coupe).length,inc:M.filter(m=>m.retrait==="inc").length,mots:M.filter(m=>m.par).length,relie:M.filter(m=>m.relie).length};
+ return t.replace(/⟦⟦([^⟦⟧]*)⟧([^⟦⟧]*)⟧/g,"⟦$1$2⟧")}
+function bilanAdapt(T,A){const b=T.bilan||{};const L=[];const pl=(n,s,p)=>n+" "+(n>1?p:s);
+ if(A.phr==="couper")L.push(b.coupes?pl(b.coupes,"phrase coupée","phrases coupées"):`aucune phrase de plus de ${PHRASE_MAX[A.niveau]} mots à couper`);
+ if(A.phr==="relier")L.push(b.relie?pl(b.relie,"paire de phrases reliée","paires de phrases reliées"):"aucune phrase courte à relier");
+ if(A.inc)L.push(b.inc?pl(b.inc,"parenthèse ou incise retirée","parenthèses ou incises retirées"):"aucune parenthèse ni incise entre tirets");
+ if(A.voc!=="garder")L.push(b.mots?pl(b.mots,"mot changé","mots changés"):"aucun mot à changer");
+ return L.length?`<div class="row">${L.map(x=>`<span class="pill lav">${esc(x)}</span>`).join("")}</div>`:""}
 function enregistrerTexte(T){const o=S.textes.find(t=>t.id===T.id);const d={id:T.id,titre:T.titre||"Texte du "+fdate(today()),orig:T.orig,final:T.final,adapt:T.adapt,questions:T.questions,motscles:T.motscles,profil:T.profil,date:today()};if(o)Object.assign(o,d);else S.textes.push(d);T.titre=d.titre;save()}
 function demandeIA(T){const A=normAdapt(T.adapt);A.mode=A.voc==="riche"||A.phr==="relier"?"riche":"simple";const kw=[...(A.proteger||[]),...motsCles(T.orig,8)].join(", ");const p=`Je suis enseignant en école élémentaire. Réécris le texte ci-dessous pour des élèves de ${nivNom(A.niveau)}${qc()?" (école québécoise)":""}${A.mode==="riche"?" qui ont besoin d'un texte plus riche et plus exigeant":" qui ont des difficultés de lecture"}.
 Consignes :
@@ -4858,8 +5166,22 @@ function lettreSem(s,semA){if(!semA)return "";const n=Math.round((dDe(lundiDe(s)
 function jourLong(s){try{return dDe(s).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}catch(e){return s}}
 const capJ=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function planNom(p){const r=p.rep||"jour";if(r==="hebdo")return "Chaque "+JOURS[p.jour];if(r==="ab")return capJ(JOURS[p.jour])+", semaine "+(p.sem||"A");return capJ(jourLong(p.date))+(p.off?" · pas de classe":"")}
-function planPour(plans,s,semA){const wd=dDe(s).getDay();const lt=lettreSem(s,semA);const der=a=>a.length?a[a.length-1]:null;
- return der(plans.filter(p=>(p.rep||"jour")==="jour"&&p.date===s))||(lt?der(plans.filter(p=>p.rep==="ab"&&+p.jour===wd&&(p.sem||"A")===lt)):null)||der(plans.filter(p=>p.rep==="hebdo"&&+p.jour===wd))}
+/* jours sans classe : fériés calculés chaque année, vacances scolaires officielles 2026-2027 (France) */
+function paques(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return y+"-"+String(mo).padStart(2,"0")+"-"+String(da).padStart(2,"0")}
+const nLundi=(y,mo,n)=>{let d=y+"-"+String(mo).padStart(2,"0")+"-01";while(dDe(d).getDay()!==1)d=plus(d,1);return plus(d,7*(n-1))};
+function feries(y,q){const P=paques(y),F={};const f=(md,t)=>F[y+"-"+md]=t;
+ if(q){f("01-01","Jour de l'An");F[plus(P,-2)]="Vendredi saint";F[plus(P,1)]="Lundi de Pâques";let p=y+"-05-24";while(dDe(p).getDay()!==1)p=plus(p,-1);F[p]="Journée nationale des patriotes";f("06-24","Fête nationale du Québec");f("07-01","Fête du Canada");F[nLundi(y,9,1)]="Fête du Travail";F[nLundi(y,10,2)]="Action de grâce";f("12-25","Noël")}
+ else{f("01-01","Jour de l'An");F[plus(P,1)]="Lundi de Pâques";f("05-01","Fête du Travail");f("05-08","Victoire 1945");F[plus(P,39)]="Ascension";F[plus(P,50)]="Lundi de Pentecôte";f("07-14","Fête nationale");f("08-15","Assomption");f("11-01","Toussaint");f("11-11","Armistice");f("12-25","Noël")}
+ return F}
+const VAC_FR=[["2026-10-17","2026-11-01","Vacances de la Toussaint"],["2026-12-19","2027-01-03","Vacances de Noël"],["2027-05-07","2027-05-07","Pont de l'Ascension"],["2027-07-03","2027-08-31","Vacances d'été"]];
+const VAC_ZONE={A:[["2027-02-13","2027-02-28","Vacances d'hiver"],["2027-04-10","2027-04-25","Vacances de printemps"]],B:[["2027-02-20","2027-03-07","Vacances d'hiver"],["2027-04-17","2027-05-02","Vacances de printemps"]],C:[["2027-02-06","2027-02-21","Vacances d'hiver"],["2027-04-03","2027-04-18","Vacances de printemps"]]};
+function sansClasse(j,cal){cal=cal||{q:qc(),zone:S.reglages.zone||""};const y=+j.slice(0,4);const F=feries(y,cal.q);if(F[j])return F[j];
+ if(cal.q){const md=j.slice(5);return md>="12-24"||md<="01-02"?"Congé des Fêtes":""}
+ const v=[...VAC_FR,...(VAC_ZONE[cal.zone]||[])].find(([a,b])=>j>=a&&j<=b);return v?v[2]:""}
+function planPour(plans,s,semA,cal){const wd=dDe(s).getDay();const lt=lettreSem(s,semA);const der=a=>a.length?a[a.length-1]:null;
+ const jour=der(plans.filter(p=>(p.rep||"jour")==="jour"&&p.date===s));if(jour)return jour;
+ const sc=sansClasse(s,cal);if(sc)return {off:true,auto:sc,items:[]};
+ return (lt?der(plans.filter(p=>p.rep==="ab"&&+p.jour===wd&&(p.sem||"A")===lt)):null)||der(plans.filter(p=>p.rep==="hebdo"&&+p.jour===wd))}
 const plansCls=()=>{const c=cls();return (S.plannings||[]).filter(p=>!p.cls||!c||p.cls===c.id)};
 let PLT=null;const planPublier=()=>{if(!DIR.actif)return;clearTimeout(PLT);PLT=setTimeout(()=>dirPublier(),1500)};
 V.plan=a=>{S.plannings=S.plannings||[];const semCour=()=>{const t=today();const w=dDe(t).getDay();return lundiDe(w===0||w===6?plus(t,2):t)};let semaine=V.plan.sem||semCour();
@@ -4880,11 +5202,11 @@ V.plan=a=>{S.plannings=S.plannings||[];const semCour=()=>{const t=today();const 
   <div class="card" id="plLs"></div></div></div>`;
  function semaineDraw(){const z=$("#plW");if(!z)return;const PS=plansCls();const lt=lettreSem(semaine,S.reglages.semA);const jours=[0,1,2,3,4].map(k=>plus(semaine,k));const ab=PS.some(p=>p.rep==="ab");
   z.innerHTML=`<div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" id="plWp" aria-label="Semaine précédente">‹</button><h3 style="margin:0">Semaine du ${esc(jourLong(semaine).replace(/^\S+\s/,""))}</h3><button class="btn sm" id="plWn" aria-label="Semaine suivante">›</button>${semaine!==semCour()?`<button class="btn sm" id="plWt">Cette semaine</button>`:""}</div>
-   <div class="row"><span class="small mute">Cette semaine est une semaine</span><div class="seg" id="plAB"><button data-l="A" class="${lt==="A"?"on":""}">A</button><button data-l="B" class="${lt==="B"?"on":""}">B</button></div></div></div>
-   <div class="plan-sem">${jours.map(j=>{const p=planPour(PS,j,S.reglages.semA);const auj=j===today();return `<button class="plan-j${auj?" auj":""}${p&&p.id===P.id?" on":""}" data-j="${j}"><span class="plan-jn">${esc(capJ(JOURS[dDe(j).getDay()]))} ${dDe(j).getDate()}</span>${p?(p.off?`<span class="small mute">Pas de classe</span>`:`<span class="plan-jr">${p.rep==="hebdo"?"Chaque semaine":p.rep==="ab"?"Semaine "+p.sem:"Ce jour"}${p.debut&&p.fin?" · "+esc(hvoir(p.debut))+"–"+esc(hvoir(p.fin)):""}</span><span class="plan-ji">${p.items.slice(0,4).map(x=>`<i>${pictoM(x.p,x.a)}</i>`).join("")}${p.items.length>4?`<b>+${p.items.length-4}</b>`:""}</span>`):`<span class="small mute">Rien de prévu</span><span class="plan-jr">${ic("plus")} Créer</span>`}</button>`}).join("")}</div>${!S.reglages.semA&&ab?`<p class="small mute">Indiquez si cette semaine est une semaine A ou B : Passerelle en déduit les semaines suivantes.</p>`:""}`;
+   <div class="row"><span class="small mute">Cette semaine est une semaine</span><div class="seg" id="plAB"><button data-l="A" class="${lt==="A"?"on":""}">A</button><button data-l="B" class="${lt==="B"?"on":""}">B</button></div>${qc()?"":`<label class="row small" style="gap:6px"><span class="mute">Vacances</span><select id="plZ" aria-label="Zone de vacances scolaires"><option value="">Communes à toutes les zones</option>${["A","B","C"].map(z=>`<option value="${z}"${S.reglages.zone===z?" selected":""}>Zone ${z}</option>`).join("")}</select></label>`}</div></div>
+   <div class="plan-sem">${jours.map(j=>{const p=planPour(PS,j,S.reglages.semA);const auj=j===today();return `<button class="plan-j${auj?" auj":""}${p&&p.id===P.id?" on":""}" data-j="${j}"><span class="plan-jn">${esc(capJ(JOURS[dDe(j).getDay()]))} ${dDe(j).getDate()}</span>${p?(p.off?`<span class="small mute">${esc(p.auto||"Pas de classe")}</span>`:`<span class="plan-jr">${p.rep==="hebdo"?"Chaque semaine":p.rep==="ab"?"Semaine "+p.sem:"Ce jour"}${p.debut&&p.fin?" · "+esc(hvoir(p.debut))+"–"+esc(hvoir(p.fin)):""}</span><span class="plan-ji">${p.items.slice(0,4).map(x=>`<i>${pictoM(x.p,x.a)}</i>`).join("")}${p.items.length>4?`<b>+${p.items.length-4}</b>`:""}</span>`):`<span class="small mute">Rien de prévu</span><span class="plan-jr">${ic("plus")} Créer</span>`}</button>`}).join("")}</div>${!S.reglages.semA&&ab?`<p class="small mute">Indiquez si cette semaine est une semaine A ou B : Passerelle en déduit les semaines suivantes.</p>`:""}`;
   $("#plWp").onclick=()=>{semaine=V.plan.sem=plus(semaine,-7);semaineDraw()};$("#plWn").onclick=()=>{semaine=V.plan.sem=plus(semaine,7);semaineDraw()};const wt=$("#plWt");if(wt)wt.onclick=()=>{semaine=V.plan.sem=semCour();semaineDraw()};
-  $("#plAB").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.reglages.semA=b.dataset.l==="A"?semaine:plus(semaine,-7);save();planPublier();semaineDraw();quand();prev()};
-  z.querySelector(".plan-sem").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const j=b.dataset.j;const p=planPour(plansCls(),j,S.reglages.semA);location.hash=p?"#/plan/"+p.id:"#/plan/n-"+j}}
+  const pz=$("#plZ");if(pz)pz.onchange=e=>{S.reglages.zone=e.target.value;save();planPublier();semaineDraw();prev()};$("#plAB").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;S.reglages.semA=b.dataset.l==="A"?semaine:plus(semaine,-7);save();planPublier();semaineDraw();quand();prev()};
+  z.querySelector(".plan-sem").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const j=b.dataset.j;const p=planPour(plansCls(),j,S.reglages.semA);location.hash=p&&p.id?"#/plan/"+p.id:"#/plan/n-"+j}}
  function listeDraw(){const z=$("#plLs");if(!z)return;const PS=plansCls();if(!PS.length){z.hidden=true;return}z.hidden=false;
   const grp=[["hebdo","Chaque semaine"],["ab","Semaine A et semaine B"],["jour","Jours précis"]];
   z.innerHTML=`<h3>Plannings enregistrés</h3>${grp.map(([k,t])=>{const G=PS.filter(p=>(p.rep||"jour")===k).sort((x,y)=>k==="jour"?String(y.date).localeCompare(x.date):(+x.jour-+y.jour)||String(x.sem).localeCompare(y.sem));return G.length?`<p class="small mute" style="margin:10px 0 4px">${t}</p><ul class="plan-ls">${G.slice(0,k==="jour"?8:20).map(p=>`<li class="${p.id===P.id?"on":""}"><a href="#/plan/${p.id}">${esc(planNom(p))}</a><span class="sp"></span><button class="btn sm" data-cp="${p.id}" aria-label="Copier ${esc(planNom(p))}">${ic("plus")}</button><button class="btn sm dgr" data-x="${p.id}" aria-label="Supprimer ${esc(planNom(p))}">${ic("trash")}</button></li>`).join("")}</ul>`:""}).join("")}`;
@@ -4965,7 +5287,7 @@ function importerCahier(P,fin){const m=modal(`<h2>Importer un cahier journal</h2
   catch(e){s.textContent=e.message==="scan"?"Ce PDF est une image scannée : importez une photo de la page.":"Lecture impossible : "+(e.message||e)}}}
 
 /* ---------- rattacher un travail à un moment du planning ---------- */
-function momentsAVenir(){const PS=plansCls();if(!PS.length)return [];const out=[];const t0=today();for(let k=0;k<10&&out.length<5;k++){const j=plus(t0,k);const p=planPour(PS,j,S.reglages.semA);if(p&&!p.off&&p.items&&p.items.length)out.push({j,p})}return out}
+function momentsAVenir(){const PS=plansCls();if(!PS.length)return [];const out=[];const t0=today();for(let k=0;k<21&&out.length<5;k++){const j=plus(t0,k);const p=planPour(PS,j,S.reglages.semA);if(p&&!p.off&&p.items&&p.items.length)out.push({j,p})}return out}
 function selPlanning(id,val){const L=momentsAVenir();if(!L.length)return "";const aj=today();
  return `<label class="fld plan-att"><span>${ic("plan")} Rattacher à un moment du planning</span><select id="${id}"><option value="">Ne pas rattacher</option>${L.map(({j,p})=>`<optgroup label="${esc(j===aj?"Aujourd'hui":j===plus(aj,1)?"Demain":capJ(jourLong(j)))}">${p.items.map(x=>{const v=j+"|"+x.h+"|"+(x.t||"");return `<option value="${esc(v)}"${v===val?" selected":""}>${esc((j===aj?"Aujourd'hui":j===plus(aj,1)?"Demain":capJ(jourLong(j)))+" · "+hvoir(x.h)+" · "+(x.t||""))}</option>`}).join("")}</optgroup>`).join("")}</select><small class="mute">L'élève le verra à côté de ce moment dans « Ma journée ».</small></label>`}
 /* durée pendant laquelle un travail reste dans « Mon travail » de l'élève */
@@ -5003,7 +5325,7 @@ function seqImprimer(o){const im=p=>p?`<img src="${araImg(p.id)}" style="width:2
  const c=o.genre==="hist"?(o.pages||[]).map(p=>`<div style="display:flex;align-items:center;border:1px solid #ccc;border-radius:3mm;padding:3mm;margin-bottom:3mm;font:20px Arial">${im(p.p)}<span>${esc(p.t)}</span></div>`).join("")
   :`<table style="width:100%;border-collapse:collapse;font:17px Arial"><tr>${SQ_COL.map(([k,t])=>`<th style="border:1px solid #ccc;padding:2mm;background:#eef">${t}</th>`).join("")}</tr><tr>${SQ_COL.map(([k])=>`<td style="border:1px solid #ccc;padding:2mm;vertical-align:top">${(o[k]||[]).map(s=>`<div style="margin-bottom:3mm">${im(s.p)}${esc(s.t)}</div>`).join("")}</td>`).join("")}</tr></table>`;
  imprimerPages([pageDoc(o.titre,c)])}
-V.seq=a=>{S.sequences=S.sequences||[];if(a&&!String(a).startsWith("nouveau")){const f=S.sequences.find(x=>x.id===a);if(f)SQ=JSON.parse(JSON.stringify(f))}
+V.seq=a=>{S.sequences=S.sequences||[];const exT=[EXEMPLES_OUTILS.seq.titre,EXEMPLES_OUTILS.hist.titre];const n0=S.sequences.length;S.sequences=S.sequences.filter(x=>x.ex||seqTextes(seqObjet(x)).length||!exT.includes(x.titre));if(S.sequences.length!==n0)save();if(a&&!String(a).startsWith("nouveau")){const f=S.sequences.find(x=>x.id===a);if(f)SQ=JSON.parse(JSON.stringify(f))}
  if(!SQ||String(a||"").startsWith("nouveau"))SQ={id:uid(),titre:"",genre:a==="nouveau-hist"?"hist":"seq",avant:"",pendant:"",apres:"",pages:""};const g=SQ.genre;
  const L=S.sequences.slice().reverse();
  $("#main").innerHTML=titre("Séquences et histoires sociales","Annoncer ce qui va se passer, en images et à écouter : avant, pendant et après une activité, ou une courte histoire sociale à la première personne.",`<button class="btn" onclick="go('cons')">${ic("cons")} Consignes en étapes</button>`)+
@@ -5014,9 +5336,11 @@ V.seq=a=>{S.sequences=S.sequences||[];if(a&&!String(a).startsWith("nouveau")){co
   <div class="row"><button class="btn pri" id="sqS">${ic("send")} Donner aux élèves</button><button class="btn" id="sqL">${ic("qr")} Lien ou QR code</button><button class="btn" id="sqP">${ic("print")} Imprimer</button></div></div>
   <div class="card stack"><div class="row sb"><h3 style="margin:0">Aperçu</h3><button class="btn sm" id="sqE">${ic("play")} Écouter</button></div><div id="sqV"></div>
   <h3 style="margin-top:14px">Enregistrées</h3>${L.length?`<ul>${L.map(q=>`<li><a href="#/seq/${q.id}">${esc(q.titre||"Sans titre")}</a> <span class="small mute">· ${q.genre==="hist"?"histoire sociale":"avant, pendant, après"}</span> <button class="link small" data-sqx="${q.id}">supprimer</button></li>`).join("")}</ul>`:`<p class="mute small">Aucune pour l'instant.</p>`}</div></div>`;
- const sv=()=>{const o=S.sequences.find(x=>x.id===SQ.id);const d=JSON.parse(JSON.stringify(SQ));if(o)Object.assign(o,d);else if(seqTextes(seqObjet(SQ)).length||SQ.titre)S.sequences.push(d);save()};
+ const sv=()=>{SQ.exemple=false;const o=S.sequences.find(x=>x.id===SQ.id);const d=JSON.parse(JSON.stringify(SQ));delete d.exemple;if(o)Object.assign(o,d);else if(seqTextes(seqObjet(SQ)).length)S.sequences.push(d);save()};
  const ap=()=>{$("#sqV").innerHTML=seqHTML(seqObjet(SQ))};ap();
- $("#sqG").onclick=e=>{const b=e.target.closest("[data-g]");if(!b||b.dataset.g===SQ.genre)return;SQ.genre=b.dataset.g;sv();V.seq(SQ.id)};
+ $("#sqG").onclick=e=>{const b=e.target.closest("[data-g]");if(!b||b.dataset.g===SQ.genre)return;const g2=b.dataset.g;const ex=SQ.exemple;
+  SQ=ex?Object.assign(JSON.parse(JSON.stringify(g2==="hist"?EXEMPLES_OUTILS.hist:EXEMPLES_OUTILS.seq)),{id:uid(),exemple:true}):{id:uid(),titre:"",genre:g2,avant:"",pendant:"",apres:"",pages:""};
+  if(location.hash!=="#/seq")history.replaceState(null,"","#/seq");V.seq()};
  $("#sqT").oninput=e=>{SQ.titre=e.target.value;sv()};$$("[data-k]").forEach(x=>x.oninput=()=>{SQ[x.dataset.k]=x.value;ap();sv()});
  $("#sqV").onclick=e=>{const b=e.target.closest("[data-sq]");if(b)parler(b.textContent.trim())};
  $("#sqE").onclick=()=>lireSuite(seqTextes(seqObjet(SQ)),{pause:600});
@@ -5034,7 +5358,7 @@ async function voirExemple(v){const X=JSON.parse(JSON.stringify(EXEMPLES_OUTILS[
  else if(v==="cons"){await lexLoad().catch(()=>{});CS={id:uid(),texte:X.texte,etapes:[],simple:false};try{CS.etapes=etapesConsigne(X.texte)}catch(e){}location.hash="#/cons";route();fin()}
  else if(v==="doc"){FI={id:uid(),titre:X.titre,consigne:X.consigne,texte:X.texte,cibles:{},couleurs:X.couleurs};location.hash="#/doc/fiche";route();fin()}
  else if(v==="caps"){CAP={id:uid(),titre:X.titre,type:X.type,segs:X.segs};location.hash="#/caps/edit";route();fin()}
- else if(v==="seq"){const H=SQ&&SQ.genre==="hist";const Y=H?EXEMPLES_OUTILS.hist:X;SQ=Object.assign(JSON.parse(JSON.stringify(Y)),{id:uid()});location.hash="#/seq";route();fin()}
+ else if(v==="seq"){const H=SQ&&SQ.genre==="hist";const Y=H?EXEMPLES_OUTILS.hist:X;SQ=Object.assign(JSON.parse(JSON.stringify(Y)),{id:uid(),exemple:true});location.hash="#/seq";route();fin()}
  else if(v==="ecrire"){const a=$("#wCo"),b=$("#wPl");if(a){a.value=X.consigne;a.focus()}if(b)b.value=X.plan;toast("Exemple de sujet d'écriture prêt : il reste à le donner aux élèves.")}}
 
 /* ===================== Passerelle : mode élève et séance en direct ===================== */
@@ -5049,7 +5373,7 @@ function contenuTravail(t,e){const v=t.var||{};
  if(t.type==="paquet"){const p=S.paquets.find(y=>y.id===t.ref);return p&&{titre:p.titre,cartes:p.cartes,qcm:p.qcm}}
  if(t.type==="consigne"){const c=S.consignes.find(y=>y.id===t.ref);return c&&{titre:t.titre,etapes:c.etapes}}
  if(t.type==="capsule"){const c=S.capsules.find(y=>y.id===t.ref);return c&&{titre:c.titre,segs:c.segs,vocal:c.type==="vocal",aud:c.audio?{k:c.id,v:c.audioV||1,s:audSlot(c.id),m:c.mime||"audio/webm"}:null}}
- if(t.type==="planning"){if(t.ref==="agenda"){const c=S.classes.find(x=>x.eleves.some(y=>y.id===e.id));const PS=(S.plannings||[]).filter(p=>!p.cls||!c||p.cls===c.id).map(p=>({rep:p.rep||"jour",date:p.date,jour:p.jour,sem:p.sem,off:p.off,debut:p.debut,fin:p.fin,items:p.items}));return {titre:"Ma journée",agenda:true,semA:S.reglages.semA||"",plans:PS}}const p=(S.plannings||[]).find(y=>y.id===t.ref);return p&&{titre:p.titre,date:p.date,items:p.items}}
+ if(t.type==="planning"){if(t.ref==="agenda"){const c=S.classes.find(x=>x.eleves.some(y=>y.id===e.id));const PS=(S.plannings||[]).filter(p=>!p.cls||!c||p.cls===c.id).map(p=>({rep:p.rep||"jour",date:p.date,jour:p.jour,sem:p.sem,off:p.off,debut:p.debut,fin:p.fin,items:p.items}));return {titre:"Ma journée",agenda:true,semA:S.reglages.semA||"",cal:{q:qc(),zone:S.reglages.zone||""},plans:PS}}const p=(S.plannings||[]).find(y=>y.id===t.ref);return p&&{titre:p.titre,date:p.date,items:p.items}}
  if(t.type==="fiche"){const f=S.fiches.find(y=>y.id===t.ref);return f&&{titre:f.titre,consigne:f.consigne,texte:f.texte,couleurs:f.couleurs,cibles:f.cibles}}
  if(t.type==="seq"){const q=(S.sequences||[]).find(y=>y.id===t.ref);return q&&seqObjet(q)}
  if(t.type==="ecrire"){const s=(S.ecrits.sujets||[]).find(y=>y.id===t.ref);return s&&{titre:s.consigne,consigne:s.consigne,plan:s.plan}}
@@ -5297,12 +5621,12 @@ function init(){load();if(VER.blob&&!VER.cle&&!/^#[eld]=/.test(location.hash)){e
   <section class="rg-c"><h3>${ic("check")} Correcteur</h3><p class="small mute">Passerelle souligne les erreurs dans le texte de l'élève et relit sur l'appareil.</p><select id="svAide"><option value="indice">Souligner et donner un indice</option><option value="reponse">Souligner et proposer la réponse</option></select><p class="small mute">Avec l'indice, l'élève cherche d'abord seul, puis peut demander la réponse.</p><label class="chk"><input type="checkbox" id="svGL"${S.reglages.gl!==false?" checked":""}><span>Correcteur avancé Grammalecte, sur l'appareil : rien n'est envoyé. Environ 9 Mo la première fois.</span></label><label class="chk"><input type="checkbox" id="svLT"${S.reglages.lt?" checked":""}><span>Vérification en ligne avec LanguageTool : le texte est envoyé à une société privée. Pour des textes sans nom ni lieu.</span></label></section>
   <section class="rg-c"><h3>${ic("doc")} Lecture des photos</h3><select id="selOcr"><option value="precis">Précise (recommandée) : PaddleOCR</option><option value="standard">Standard : Tesseract, hors ligne</option></select><p class="small mute">La lecture précise reconnaît mieux les photos prises en classe. Sans Internet, la lecture standard prend le relais.</p><p class="small" id="svHl">${ocrPret()?`${ic("check")} Lecture sans Internet prête sur cet appareil.`:`<button class="link" id="svHlB">Préparer la lecture sans Internet (8 Mo)</button>`}</p></section>
   <section class="rg-c"><h3>${ic("ecrire")} Prédiction de mots</h3><p class="small mute">La prédiction apprend les mots que l'élève écrit souvent, sur cet appareil seulement.</p><button class="btn sm" id="svOub">Oublier les mots appris</button></section>
-  <section class="rg-c"><h3>${ic("lock")} Espace enseignant</h3><div class="rg-2" id="svPays"><button class="btn${qc()?"":" on"}" data-p="fr">France</button><button class="btn${qc()?" on":""}" data-p="qc">Québec</button></div><input id="svC" inputmode="numeric" maxlength="8" value="${esc(S.reglages.code||"")}" placeholder="Code enseignant : 4 à 8 chiffres" aria-label="Code enseignant"><label class="chk"><input type="checkbox" id="svVer"${S.reglages.verrou?" checked":""}${S.reglages.code?"":" disabled"}><span>Verrouiller les données avec ce code</span></label><p class="small mute">Le lieu d'exercice règle les niveaux, les plans et le vocabulaire. Le code ferme l'espace enseignant quand un élève utilise l'appareil ; verrouillées, les données sont chiffrées et le code est demandé à l'ouverture.</p></section>
+  <section class="rg-c"><h3>${ic("lock")} Espace enseignant</h3><div class="rg-2" id="svPays"><button class="btn${qc()?"":" on"}" data-p="fr">France</button><button class="btn${qc()?" on":""}" data-p="qc">Québec</button></div><div class="mdp"><input id="svC" type="password" inputmode="numeric" autocomplete="off" maxlength="8" value="${esc(S.reglages.code||"")}" placeholder="Code enseignant : 4 à 8 chiffres" aria-label="Code enseignant"><button type="button" class="btn sm ghost" id="svCv" aria-label="Afficher le code" title="Afficher le code">${ic("eye")}</button></div><label class="chk"><input type="checkbox" id="svVer"${S.reglages.verrou?" checked":""}${S.reglages.code?"":" disabled"}><span>Verrouiller les données avec ce code</span></label><p class="small mute">Le lieu d'exercice règle les niveaux, les plans et le vocabulaire. Le code ferme l'espace enseignant quand un élève utilise l'appareil ; verrouillées, les données sont chiffrées et le code est demandé à l'ouverture.</p></section>
   <section class="rg-c"><h3>${ic("save")} Données de l'appareil</h3><p class="small mute">Vos classes, élèves, plans et réponses, dans un fichier.</p>${SV_BTNS(true)}<label class="chk"><input type="checkbox" id="svCh"${S.reglages.code&&S.reglages.bkClair!==true?" checked":""}${S.reglages.code?"":" disabled"}><span>Chiffrer les sauvegardes avec le code enseignant</span></label>${localStorage.getItem(KEY+"-verrouille")?`<button class="btn sm" id="svRv">${ic("lock")} Rouvrir les données verrouillées mises de côté</button>`:""}<button class="btn sm dgr" id="svX">Effacer les données de cet appareil</button></section>
   </div><div class="row end" style="margin-top:14px"><button class="btn pri" data-close>Fermer</button></div>`,true);
   svBrancher(m);
   $("#svPays",m).onclick=e=>{const b=e.target.closest("[data-p]");if(!b||b.dataset.p===(S.reglages.pays||"fr"))return;$("#svPays",m).querySelectorAll("[data-p]").forEach(x=>x.classList.toggle("on",x===b));changerPays(b.dataset.p)};
-  remplirVoix($("#selVoix",m));const hb=$("#svHlB",m);if(hb)hb.onclick=async()=>{$("#svHl",m).textContent="Préparation…";const ok=await ocrPrecharger();const z=$("#svHl",m);if(z)z.innerHTML=ok?ic("check")+" Lecture sans Internet prête sur cet appareil.":"Internet est nécessaire pour la préparer."};$("#selOcr",m).value=ocrMoteur();$("#svLT",m).onchange=e=>{S.reglages.lt=e.target.checked;save()};$("#svGL",m).onchange=e=>{S.reglages.gl=e.target.checked;save()};$("#svAide",m).value=S.reglages.aide||"indice";$("#svAide",m).onchange=e=>{S.reglages.aide=e.target.value;save();toast("Réglage enregistré : il est transmis aux tablettes à la prochaine connexion.")};$("#svOub",m).onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith("passerelle-mots-")).forEach(k=>localStorage.removeItem(k));PERSO.k=null;toast("Mots appris oubliés sur cet appareil.")};$("#selOcr",m).onchange=e=>{S.reglages.ocr=e.target.value;save()};const svQ=()=>{const q=voixQualite(),z=$("#svQ",m);if(z)z.innerHTML=`${ic(q.n>=3?"eye":"info")}<span><b>${esc(q.t)}</b>${q.n>=3?"":"<br>"+esc(voixConseil())}</span>`};svQ();$("#selVoix",m).onchange=e=>{S.reglages.voix=e.target.value;save();svQ()};$("#svT",m).onclick=()=>parler("Bonjour, je lis les textes à voix haute. Le petit renard traverse la forêt enneigée.");$("#svC",m).onchange=e=>{if(/^\d{4,8}$/.test(e.target.value)){S.reglages.code=e.target.value;save();const v=$("#svVer",m);if(v)v.disabled=false;toast(S.reglages.verrou?"Code enregistré : les données sont maintenant verrouillées avec ce code.":"Code enregistré.")}};
+  remplirVoix($("#selVoix",m));const hb=$("#svHlB",m);if(hb)hb.onclick=async()=>{$("#svHl",m).textContent="Préparation…";const ok=await ocrPrecharger();const z=$("#svHl",m);if(z)z.innerHTML=ok?ic("check")+" Lecture sans Internet prête sur cet appareil.":"Internet est nécessaire pour la préparer."};$("#selOcr",m).value=ocrMoteur();$("#svLT",m).onchange=e=>{S.reglages.lt=e.target.checked;save()};$("#svGL",m).onchange=e=>{S.reglages.gl=e.target.checked;save()};$("#svAide",m).value=S.reglages.aide||"indice";$("#svAide",m).onchange=e=>{S.reglages.aide=e.target.value;save();toast("Réglage enregistré : il est transmis aux tablettes à la prochaine connexion.")};$("#svOub",m).onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith("passerelle-mots-")).forEach(k=>localStorage.removeItem(k));PERSO.k=null;toast("Mots appris oubliés sur cet appareil.")};$("#selOcr",m).onchange=e=>{S.reglages.ocr=e.target.value;save()};const svQ=()=>{const q=voixQualite(),z=$("#svQ",m);if(z)z.innerHTML=`${ic(q.n>=3?"eye":"info")}<span><b>${esc(q.t)}</b>${q.n>=3?"":"<br>"+esc(voixConseil())}</span>`};svQ();$("#selVoix",m).onchange=e=>{S.reglages.voix=e.target.value;save();svQ()};$("#svT",m).onclick=()=>parler("Bonjour, je lis les textes à voix haute. Le petit renard traverse la forêt enneigée.");$("#svCv",m).onclick=()=>{const i=$("#svC",m);const v=i.type==="password";i.type=v?"text":"password";$("#svCv",m).setAttribute("aria-label",v?"Masquer le code":"Afficher le code");$("#svCv",m).title=v?"Masquer le code":"Afficher le code"};$("#svC",m).onchange=e=>{if(/^\d{4,8}$/.test(e.target.value)){S.reglages.code=e.target.value;save();const v=$("#svVer",m);if(v)v.disabled=false;toast(S.reglages.verrou?"Code enregistré : les données sont maintenant verrouillées avec ce code.":"Code enregistré.")}};
   const vv=$("#svVer",m);if(vv)vv.onchange=()=>{if(vv.checked){vv.checked=false;dlgVerrou(()=>{vv.checked=true})}else{vv.checked=true;confirmer("Déverrouiller les données ? Elles seront de nouveau lisibles sur cet appareil sans le code.",async()=>{S.reglages.verrou=false;await ecrireDonnees();vv.checked=false;toast("Données déverrouillées.")},"Déverrouiller")}};
   const rv=$("#svRv",m);if(rv)rv.onclick=()=>{let o;try{o=JSON.parse(localStorage.getItem(KEY+"-verrouille"))}catch(e){return}const q=modal(`<h2>Données mises de côté</h2><p>Entrez le code avec lequel elles avaient été verrouillées. Elles remplaceront les données actuelles : enregistrez d'abord une sauvegarde si besoin.</p><form id="rvF" class="row"><input id="rvC" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Ancien code"><button class="btn pri">Rouvrir</button></form><p id="rvM" class="small"></p>`);
    $("#rvF",q).onsubmit=async e=>{e.preventDefault();const c=$("#rvC",q).value.trim();try{const r=await dechiffrer(o,c);const d=JSON.parse(r.txt);S=Object.assign(etat0(),d);S.reglages.code=c;S.reglages.verrou=true;VER.cle=null;await ecrireDonnees();localStorage.removeItem(KEY+"-verrouille");closeModal();toast("Données rouvertes, verrouillées avec ce code.");route()}catch(er){$("#rvM",q).textContent="Code incorrect."}}};
@@ -5333,11 +5657,11 @@ const BUTS={vocal:"Touche le grand bouton pour écouter le message. Tu peux l'é
 function elBut(m,type){const t=BUTS[type];const h=m.querySelector("h1");if(!t||!h)return;h.insertAdjacentHTML("afterend",`<div class="but">${ic("info")}<span><b>Ce que tu vas faire :</b> ${t}</span><button class="btn sm" id="butE" aria-label="Écouter ce que tu vas faire">${ic("play")}</button></div>`);$("#butE").onclick=()=>parler(t)}
 
 ELV.planning=(m,t,vu)=>{const c0=t.c;const aj=today();let j=vu||aj;let c=c0;let cle=t.id;
- if(c0.agenda){const p=planPour(c0.plans||[],j,c0.semA);c={titre:"Ma journée",date:j,items:p&&!p.off?p.items:[],off:p&&p.off,debut:p&&p.debut,fin:p&&p.fin};cle=t.id+":"+j}
+ if(c0.agenda){const p=planPour(c0.plans||[],j,c0.semA,c0.cal);c={titre:"Ma journée",date:j,items:p&&!p.off?p.items:[],off:p&&p.off,offT:p&&p.auto,debut:p&&p.debut,fin:p&&p.fin};cle=t.id+":"+j}
  const faits=((EL.data.plans||{})[cle])||{};const et=planEtat(c.items,j,c.debut,c.fin);const cur=et.apres?-1:et.cur;const suiv=et.apres?null:cur+1<c.items.length?c.items[cur+1]:(cur<0&&j===aj?c.items.find(x=>(hmin(x.h)??-1)>new Date().getHours()*60+new Date().getMinutes()):null);const fin2=cur>=0?(c.items[cur+1]?c.items[cur+1].h:c.fin):"";
  const dire=x=>(x.h?"À "+hdire(x.h)+" : ":"")+x.t+(x.d?". "+x.d:"");
  const nav=c0.agenda?`<div class="plan-nav"><button class="btn bigbtn" id="plPv" aria-label="Jour d'avant">‹</button><div><b>${esc(j===aj?"Aujourd'hui":j===plus(aj,1)?"Demain":j===plus(aj,-1)?"Hier":"")}</b><span>${esc(capJ(jourLong(j)))}</span></div><button class="btn bigbtn" id="plNx" aria-label="Jour d'après">›</button></div>`:"";
- const vide=c.off?"Pas de classe ce jour-là.":"Pas de planning pour ce jour.";
+ const vide=c.off?(c.offT?c.offT+" : pas de classe ce jour-là.":"Pas de classe ce jour-là."):"Pas de planning pour ce jour.";
  const pl=plageJour(c.debut,c.fin);m.innerHTML=`<h1>${esc(c0.agenda?"Ma journée":(c.titre||"Ma journée"))}</h1>${nav}${pl&&c.items.length?`<p class="plan-pl">${ic("plan")} ${esc(pl)}</p>`:""}${et.apres&&c.items.length?`<div class="card plan-mt"><div><span class="small mute">${j===aj?"Fini pour aujourd'hui":"Cette journée est passée"}</span><b>La journée est terminée.</b></div><div></div><div></div></div>`:""}${cur>=0||suiv?`<div class="card plan-mt">${cur>=0?`<div><span class="small mute">Maintenant${fin2?", jusqu'à "+esc(hvoir(fin2)):""}</span><b>${esc(c.items[cur].t)}</b></div>`:`<div><span class="small mute">${et.avant&&c.debut?"La journée commence à "+esc(hvoir(c.debut)):"Pas encore commencé"}</span><b>…</b></div>`}${suiv?`<div><span class="small mute">Ensuite, à ${esc(hvoir(suiv.h))}</span><b>${esc(suiv.t)}</b></div>`:"<div></div>"}<button class="btn" id="plMn">${ic("play")} Écouter</button></div>`:""}${c.items.length?planListe(c.items,{cur,cocher:j===aj,ecouter:true,faits,liens:liensMoments(c.items,j,(EL.data.travaux||[]).filter(t=>!t.fin||t.fin>=today()),true)}):`<div class="card empty">${esc(vide)}</div>`}${c.items.length?`<div class="row" style="margin-top:12px"><button class="btn pri bigbtn" id="plTo">${ic("play")} Écouter toute la journée</button><button class="btn bigbtn" id="plSt">${ic("stop")}</button></div>`:""}`;
  if(c0.agenda){$("#plPv").onclick=()=>{stopParler();ELV.planning(m,t,plus(j,-1));elBut(m,"planning")};$("#plNx").onclick=()=>{stopParler();ELV.planning(m,t,plus(j,1));elBut(m,"planning")}}
  let r=null;const to=$("#plTo");if(to)to.onclick=()=>{r&&r.stop();r=lireSuite([...(pl?[pl.replace(/(\d+) h (\d+)/g,(x,a,b)=>hdire(a+":"+b))+"."]:[]),...c.items.map(dire)],{vitesse:.85,pause:600,debut:k=>$$("[data-pl]",m).forEach((p,x)=>p.classList.toggle("lu",x===k))})};const st=$("#plSt");if(st)st.onclick=()=>{r&&r.stop();stopParler()};
