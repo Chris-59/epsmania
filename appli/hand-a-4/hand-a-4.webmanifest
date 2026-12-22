@@ -1,0 +1,17 @@
+{
+  "name": "Hand à 4 · tous traverseurs, tous marqueurs",
+  "short_name": "Hand à 4",
+  "description": "Le hand à 4 et le numérique éducatif pour l'enseignant d'EPS : FSP, clubs, saisie des matchs, ratios, vidéo différée, transfert direct.",
+  "id": "hand-a-4.html",
+  "start_url": "hand-a-4.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f1ec",
+  "theme_color": "#1F2328",
+  "lang": "fr",
+  "icons": [
+    { "src": "icones/h4-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/h4-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/h4-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

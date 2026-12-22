@@ -1,0 +1,3 @@
+SDK Firebase 10.12.2 (Google), versions « compat » de l'application et de la base en temps réel.
+Licence : Apache 2.0, https://www.apache.org/licenses/LICENSE-2.0
+Source : paquet npm firebase 10.12.2, https://github.com/firebase/firebase-js-sdk
