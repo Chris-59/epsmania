@@ -191,6 +191,9 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .pp{border-radius:14px;padding:11px 12px;background:var(--viv)}
 .pp b{display:block;line-height:1.2}.pp span{font-size:13.5px;color:var(--soft)}
 .kids{border-top:2px solid var(--line);padding-top:12px}
+.grp.wide{grid-column:1/-1}
+.grp .two.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.grp .two.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* pistes */
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -420,7 +423,8 @@ const F=[
  {t:'Votre foyer',a:[['Christophe Honthaas','h',''],['Marie Benoit-Gonin','','épouse Honthaas, née en 1980']],k:[['Ulysse Honthaas','h','naissance : 2010'],['Héloïse Honthaas','h','naissance : 2012']]},
  {t:'Votre frère',a:[['Thierry Honthaas','h','frère'],['Aurélie Noel','','compagne']],k:[['Iban Honthaas','h','enfant de Thierry et Aurélie'],['Camille Honthaas','h','enfant de Thierry et Aurélie']]},
  {t:'Votre tante et vos cousins',a:[['Élisabeth Pozet','t','née Tauran, demi-sœur de Françoise'],['Pierre Freysson','','son premier mari']],k:[['Laurent Freysson','t','cousin'],['Sandrine Freysson','t','cousine']],n:'Élisabeth est la fille de Louis Tauran et de sa première épouse, Annie Buchrucker. C\'est très probablement elle qui tient l\'arbre « epozet », source de la branche Tauran.'},
- {t:'La famille de Laurent',a:[['Laurent Freysson','t','votre cousin'],['Emmanuelle Freysson','','son épouse']],k:[['Victor Freysson','t','leur fils'],['Juliette Freysson','t','leur fille']],g:[['Edgar Freysson','t','né en 2025, fils de Victor et de Manon'],['Abel Laurent Kossi','t','né en 2026, fils de Juliette et de Manu']]}
+ {t:'La famille de Laurent',a:[['Laurent Freysson','t','votre cousin'],['Emmanuelle Freysson','','son épouse']],k:[['Victor Freysson','t','leur fils'],['Juliette Freysson','t','leur fille']],g:[['Edgar Freysson','t','né en 2025, fils de Victor et de Manon'],['Abel Laurent Kossi','t','né en 2026, fils de Juliette et de Manu']]},
+ {t:'Jeanine et ses frères et sœurs',w:1,a:[['François Henri Blacher','b','son père, 1884–1954'],['Philiberte Émilie Boucher','b','sa mère, 1889–1962']],k:[['Suzanne Blacher','b','née en 1908'],['Francis Blacher','b','né en 1909'],['Ernest Blacher','b','né en 1913'],['Antoine Pierre Blacher','b','1916–1994'],['Marie-Louise Blacher','b','votre grand-tante, 1918–2009'],['Jeanine Blacher','b','votre grand-mère, 1926–2011']],n:'Les six enfants viennent de l\'arbre « cblacher », tenu par une descendante d\'Antoine Pierre. L\'arbre ne cite pas d\'acte pour eux : leurs dates restent à confirmer.'}
 ];
 
 const VIEWS=[['eventail','Éventail','M3 19a9 9 0 0 1 18 0M7 19a5 5 0 0 1 10 0M12 19v-9'],['arbre','Arbre','M12 4v6M6 10h12M6 10v4M18 10v4M4 14h4v5H4zM16 14h4v5h-4zM10 2h4v4h-4z'],['frise','Frise','M3 7h10M7 12h12M5 17h8'],['lieux','Lieux','M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10zM12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['famille','Famille','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0'],['pistes','Pistes','M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5']];
@@ -620,8 +624,8 @@ const mx=Math.max(...dep.map(d=>d[1].length));
 $('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${[...new Set(h)].join(', ')}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
 
 /* famille */
-const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade(c==='h'?'hon':'tau',3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
-$('fam').innerHTML=F.map(g=>`<div class="grp"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
+const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'tau',b:'bla',m:'mar'}[c],3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
+$('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
 
 /* pistes */
 $('qs').innerHTML=Q.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
