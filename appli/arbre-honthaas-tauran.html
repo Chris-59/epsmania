@@ -331,14 +331,24 @@ const P=[
  {s:23,n:"Marie Alexandrine Mignot",b:"1861",by:1861,d:"1927",dy:1927,c:"Spéculatif",src:["cbb"]},
  {s:40,n:"Alphonse Victorien Blacher, dit Auguste",b:"14 septembre 1822, Chomérac (Ardèche)",by:1822,d:"25 novembre 1906, Vénissieux (Rhône)",dy:1906,c:"Modéré",src:["cbb"],note:"Marié le 5 juillet 1860 à Lyon 5e (acte n° 198). C'est lui qui amène les Blacher d'Ardèche à Lyon. L'arbre cite ses actes aux Archives de l'Ardèche et du Rhône."},
  {s:41,n:"Annie Peguey",b:"1828",by:1828,c:"Spéculatif",src:["cbb"]},
- {s:42,n:"François Guillaume",b:"1823",by:1823,d:"1878",dy:1878,c:"Spéculatif",src:["cbb"]},
- {s:43,n:"Marie Claudine Favre",b:"1825",by:1825,c:"Spéculatif",src:["cbb"]},
+ {s:42,n:"François Guillaume",b:"8 août 1823, Villeurbanne",by:1823,d:"8 janvier 1878, Saint-Rambert-l'Île-Barbe (Lyon)",dy:1878,c:"Modéré",src:["cbb"],note:"Marié le 16 novembre 1844 à Villeurbanne avec Marie Claudine Favre (acte n° 43)."},
+ {s:43,n:"Marie Claudine Favre",b:"23 mai 1825, Bourg-en-Bresse (Ain)",by:1825,c:"Modéré",src:["cbb"],note:"Date de décès non connue."},
  {s:46,n:"Claude Mignot",b:"1833",by:1833,c:"Spéculatif",src:["cbb"]},
  {s:47,n:"Rosalie Ferroir",b:"1833",by:1833,c:"Spéculatif",src:["cbb"]},
  {s:80,n:"Jacques Pierre Blacher",b:"1785",by:1785,c:"Spéculatif",src:["cbb"],note:"Le plus ancien Blacher trouvé, sans doute à Chomérac."},
  {s:81,n:"Marie Louise Cartinbrun",b:"",c:"Spéculatif",src:["cbb"],note:"Nom aussi écrit Cottembron. Aucune date connue."},
  {s:82,n:"Joseph Peguay",b:"1783",by:1783,d:"1844",dy:1844,c:"Spéculatif",src:["cbb"],note:"Marié en 1816."},
  {s:83,n:"Marianne Guillaud Planas",b:"1787",by:1787,d:"1860",dy:1860,c:"Spéculatif",src:["cbb"]},
+ {s:84,n:"Antoine Guillaume",b:"1791",by:1791,c:"Spéculatif",src:["cbb"]},
+ {s:85,n:"Marie Bessenet",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
+ {s:86,n:"François Favre",b:"1793",by:1793,d:"1826",dy:1826,c:"Spéculatif",src:["cbb"]},
+ {s:87,n:"Victoire Petit",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
+ {s:168,n:"Jean Marie Guillaume",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue. L'arbre ne précise pas s'il était marié à Jeanne Laffet."},
+ {s:169,n:"Jeanne Laffet",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
+ {s:170,n:"Benoit Bessenet",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue. L'arbre ne précise pas s'il était marié à Anne Marechal."},
+ {s:171,n:"Anne Marechal",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
+ {s:172,n:"Claude Marie Favre",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
+ {s:173,n:"Jeanne Marie Rivoire",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
  {s:12,n:"Antoine Tauran",b:"11 septembre 1887, Freix-Anglards (Cantal)",by:1887,d:"3 mai 1960, Vals-les-Bains (Ardèche)",dy:1960,job:"Cordonnier",c:"Modéré",src:["epo"],note:"A fait la Grande Guerre. Marié le 6 avril 1921 à Freix-Anglards ; il habitait alors aux Mages (Gard)."},
  {s:13,n:"Maria Rebeyrol",b:"16 avril 1890, Freix-Anglards (Cantal)",by:1890,d:"3 mai 1977, Villeneuve-de-Berg (Ardèche)",dy:1977,c:"Modéré",src:["epo"],note:""},
  {s:24,n:"Antoine Sylvain Tauran",b:"18 août 1848, Calviac ou Vayrac (Lot)",by:1848,d:"7 août 1909, Freix-Anglards (Cantal)",dy:1909,job:"Cultivateur, taupier, vendangeur dans l'Hérault",c:"Modéré",src:["epo"],note:"Marié le 26 janvier 1870 à Freix-Anglards ; orphelin, il était assisté de son grand-père Antoine. Contrat chez Me Émile Bastid, à Saint-Cernin. C'est lui qui fait passer la famille du Lot au Cantal."},
@@ -538,7 +548,7 @@ const ROUTES=[
  {v:'mar',t:'Les Martin',p:'Une lignée du sud de l\'Ardèche, encore à explorer.',st:[['1924','Suzanne Martin naît à Rosières'],['2014','Suzanne meurt à Joyeuse']]}
 ];
 $('routes').innerHTML=ROUTES.map(r=>`<div class="route" style="background:color-mix(in srgb,var(--${r.v}) 70%,var(--card))"><h3>${r.t}</h3><p>${r.p}</p><ol>${r.st.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>`).join('');
-const PL={'Pyrénées-Atlantiques':['Asasp-Arros'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages']};
+const PL={'Pyrénées-Atlantiques':['Asasp-Arros'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
 const dep=Object.entries(PL).map(([d,ls])=>{const hits=[];P.forEach(p=>[p.b,p.d].forEach(t=>{if(t&&ls.some(l=>t.includes(l)))hits.push(ls.find(l=>t.includes(l)))}));return[d,hits]}).sort((a,b)=>b[1].length-a[1].length);
 const mx=Math.max(...dep.map(d=>d[1].length));
 $('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${[...new Set(h)].join(', ')}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
