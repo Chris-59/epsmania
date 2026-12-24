@@ -39,7 +39,7 @@ button{cursor:pointer}
 
 /* barre du haut */
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);gap:16px;align-items:center;padding-block:10px}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);gap:16px;align-items:center;padding-block:10px}
 .brand{display:flex;gap:10px;align-items:center}
 .brand svg{flex:none}
 .brand small{display:block;color:var(--soft);font-size:13px;margin-top:2px;white-space:nowrap}
@@ -193,7 +193,7 @@ footer{color:var(--soft);font-size:14px;padding-block:20px;text-align:center}
 /* mobile */
 nav.mob{display:none}
 @media(max-width:1000px){
- .bar{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+ .topbar{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
  .tabs{display:none}
  nav.mob{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
  nav.mob button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--soft);min-height:52px;border-radius:12px}
@@ -220,7 +220,7 @@ nav.mob{display:none}
 </head>
 <body>
 <header class="top">
- <div class="wrap bar">
+ <div class="wrap topbar">
   <div class="brand">
    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30a15 15 0 0 1 30 0z" fill="var(--hon)"/><path d="M18 15a15 15 0 0 1 15 15H18z" fill="var(--tau)"/><path d="M10 30a8 8 0 0 1 16 0z" fill="var(--card)"/><circle cx="18" cy="30" r="3.2" fill="var(--acc)"/></svg>
    <div><h1>Honthaas et Tauran</h1><small>Arbre de la famille de Christophe</small></div>
