@@ -6,7 +6,7 @@
 <title>Arbre Honthaas Tauran</title>
 <meta name="claude:search" content="Application d'arbre généalogique familial : un grand éventail des ancêtres sur huit générations, une fiche détaillée pour chaque personne avec ses sources et un niveau de confiance, un arbre navigable, une frise des vies, les lieux d'origine et les pistes de recherche. Couleurs pastel par lignée, mise en page symétrique, comme la vue en éventail de MyHeritage.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f6f4fa">
+<meta name="theme-color" content="#f4f6f8">
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261112">
 <script>try{var t=localStorage.getItem('epsmania-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
@@ -15,13 +15,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f6f4fa,#16151c);--ink:light-dark(#24222d,#eceaf3);--soft:light-dark(#696577,#aaa6b9);
---card:light-dark(#ffffff,#211f2a);--line:light-dark(#e3dfec,#353243);--chip:light-dark(#efecf6,#2b2936);
---acc:light-dark(#6c58b8,#c3b3f3);--accbg:light-dark(#ebe5fb,#2e2747);
---hon:light-dark(#bcd6ee,#2f4a66);--bla:light-dark(#d9cff3,#41385f);--tau:light-dark(#f6cfb9,#5a3b30);--mar:light-dark(#f3c9d6,#573344);
---honk:light-dark(#3f6b94,#a9cdf0);--blak:light-dark(#6553a3,#cbbdf5);--tauk:light-dark(#a35a39,#f3bea2);--mark:light-dark(#a24c68,#f1b4c8);
+--bg:light-dark(#f4f6f8,#14181d);--ink:light-dark(#1f2630,#e9edf2);--soft:light-dark(#5e6a77,#a3adb9);
+--card:light-dark(#ffffff,#1c2229);--line:light-dark(#dfe5ec,#313a45);--chip:light-dark(#edf1f5,#262e37);
+--acc:light-dark(#3d6f9e,#a9c9e8);--accbg:light-dark(#e2edf7,#22344a);
+--hon:light-dark(#bcd6ee,#2f4a66);--bla:light-dark(#f1e2b6,#544826);--tau:light-dark(#f6cfb9,#5a3b30);--mar:light-dark(#f3c9d6,#573344);
+--honk:light-dark(#3f6b94,#a9cdf0);--blak:light-dark(#8a6a1c,#ecd394);--tauk:light-dark(#a35a39,#f3bea2);--mark:light-dark(#a24c68,#f1b4c8);
 --fort:light-dark(#d3ead6,#284330);--mod:light-dark(#f5eabf,#4a4122);--spe:light-dark(#f3d6e0,#4b2a37);--viv:light-dark(#e4e2eb,#34323e);
---empty:light-dark(#efedf4,#25232e);--shadow:0 1px 2px rgb(30 20 60/.06),0 8px 24px rgb(30 20 60/.07)}
+--empty:light-dark(#eef1f4,#222930);--shadow:0 1px 2px rgb(20 35 55/.06),0 8px 24px rgb(20 35 55/.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -305,7 +305,6 @@ const S={
  insee:{t:"Fichier des décès de l'Insee (deces-en-france.fr et Geneanet)",u:"https://www.deces-en-france.fr/resultats/19919493-honthaas-alfred"},
  cbl:{t:"Arbre Geneanet « cblacher »",u:"https://gw.geneanet.org/cblacher?lang=fr&n=honthaas&p=alfred"},
  epo:{t:"Arbre Geneanet « epozet » d'Élisabeth Pozet, demi-sœur de Françoise, qui cite des actes",u:"https://gw.geneanet.org/epozet?lang=fr&n=tauran&p=louis"},
- msg:{t:"Témoignage de Christophe (décembre 2026)",u:""},
  fil:{t:"Filae, page du nom HONTHAAS",u:"https://www.filae.com/nom-de-famille/HONTHAAS.html"},
  gnh:{t:"Geneanet, page du nom HONTHAAS",u:"https://en.geneanet.org/genealogy/honthaas/HONTHAAS"},
  gnt:{t:"Geneanet, page du nom TAURAN",u:"https://www.geneanet.org/nom-de-famille/TAURAN"},
@@ -317,13 +316,13 @@ const S={
  ad64:{t:"Archives des Pyrénées-Atlantiques, registres matricules",u:"https://earchives.le64.fr/"}
 };
 const P=[
- {s:1,n:"Christophe Honthaas",b:"",by:null,d:"",dy:null,c:"Vivant",src:["msg"],note:"Point de départ de l'arbre. Marié à Marie Benoit-Gonin ; deux enfants, Ulysse et Héloïse ; un frère, Thierry."},
- {s:2,n:"Henri Honthaas",b:"Né à Lyon",by:null,c:"Vivant",src:["msg","cbl"],note:"L'arbre « cblacher » le donne comme fils d'Alfred Honthaas et de Jeanine Blacher."},
- {s:3,n:"Françoise Tauran",b:"Née à Rosières (Ardèche)",by:null,c:"Vivant",src:["msg"],note:"Épouse Honthaas."},
- {s:4,n:"Alfred Honthaas",b:"4 avril 1926, Asasp-Arros (Pyrénées-Atlantiques)",by:1926,d:"4 août 2011, Lyon 3e (acte n° 1098)",dy:2011,c:"Fort",src:["insee","cbl","gno","msg"],note:"Né dans la vallée d'Aspe. L'arbre « cblacher » donne 1925, l'Insee 1926 : l'Insee fait foi. Deux Honthaas sont nés eux aussi à Asasp-Arros : Martin (21 février 1913 – 1987, Pau) et Thomas Louis (18 janvier 1920 – 2008, Pau). Ce sont peut-être ses frères, sans preuve. Ses parents sont inconnus : son acte de décès les nomme."},
- {s:5,n:"Jeanine Blacher",b:"2 janvier 1926, Villeurbanne (Rhône)",by:1926,d:"2011, Lyon 3e",dy:2011,c:"Fort",src:["insee","cbb","msg"],note:"L'état civil l'enregistre « Jeannine Alphonsine ». Dernière de six enfants. L'arbre « cblacher » la fait naître à Lyon et mourir le 20 août 2011 ; l'Insee donne Villeurbanne et fait foi. Blacher est une forme ardéchoise de Blachère, « bois de chênes blancs » en occitan."},
- {s:6,n:"Louis Tauran",b:"23 novembre 1922, Les Mages (Gard)",by:1922,d:"26 avril 1995, Bron (Rhône)",dy:1995,job:"Fonctionnaire des PTT",c:"Fort",src:["epo","msg"],note:"Marié d'abord à Annie Buchrucker, mère d'Élisabeth (aujourd'hui Pozet), puis à Suzanne Martin, mère de Françoise. L'arbre ne cite pas d'acte pour ses dates : à vérifier aux Archives du Gard."},
- {s:7,n:"Suzanne Martin",b:"22 janvier 1924, Rosières (Ardèche)",by:1924,d:"4 janvier 2014, Joyeuse (Ardèche)",dy:2014,c:"Modéré",src:["ins7","msg"],note:"Épouse Tauran. L'Insee enregistre Suzanne Josette Louise Martin, née à Rosières et morte à Joyeuse. Vous pensiez au 24 janvier et à 2015 : l'acte de naissance tranchera. Ses parents sont inconnus ; cet acte les donnera."},
+ {s:1,n:"Christophe Honthaas",b:"",by:null,d:"",dy:null,c:"Vivant",src:[],note:"Point de départ de l'arbre. Marié à Marie Benoit-Gonin ; deux enfants, Ulysse et Héloïse ; un frère, Thierry."},
+ {s:2,n:"Henri Honthaas",b:"Né à Lyon",by:null,c:"Vivant",src:["cbl"],note:"L'arbre « cblacher » le donne comme fils d'Alfred Honthaas et de Jeanine Blacher."},
+ {s:3,n:"Françoise Tauran",b:"Née à Rosières (Ardèche)",by:null,c:"Vivant",src:[],note:"Épouse Honthaas."},
+ {s:4,n:"Alfred Honthaas",b:"4 avril 1926, Asasp-Arros (Pyrénées-Atlantiques)",by:1926,d:"4 août 2011, Lyon 3e (acte n° 1098)",dy:2011,c:"Fort",src:["insee","cbl","gno"],note:"Né dans la vallée d'Aspe. L'arbre « cblacher » donne 1925, l'Insee 1926 : l'Insee fait foi. Deux Honthaas sont nés eux aussi à Asasp-Arros : Martin (21 février 1913 – 1987, Pau) et Thomas Louis (18 janvier 1920 – 2008, Pau). Ce sont peut-être ses frères, sans preuve. Ses parents sont inconnus : son acte de décès les nomme."},
+ {s:5,n:"Jeanine Blacher",b:"2 janvier 1926, Villeurbanne (Rhône)",by:1926,d:"2011, Lyon 3e",dy:2011,c:"Fort",src:["insee","cbb"],note:"L'état civil l'enregistre « Jeannine Alphonsine ». Dernière de six enfants. L'arbre « cblacher » la fait naître à Lyon et mourir le 20 août 2011 ; l'Insee donne Villeurbanne et fait foi. Blacher est une forme ardéchoise de Blachère, « bois de chênes blancs » en occitan."},
+ {s:6,n:"Louis Tauran",b:"23 novembre 1922, Les Mages (Gard)",by:1922,d:"26 avril 1995, Bron (Rhône)",dy:1995,job:"Fonctionnaire des PTT",c:"Fort",src:["epo"],note:"Marié d'abord à Annie Buchrucker, mère d'Élisabeth (aujourd'hui Pozet), puis à Suzanne Martin, mère de Françoise. L'arbre ne cite pas d'acte pour ses dates : à vérifier aux Archives du Gard."},
+ {s:7,n:"Suzanne Martin",b:"22 janvier 1924, Rosières (Ardèche)",by:1924,d:"4 janvier 2014, Joyeuse (Ardèche)",dy:2014,c:"Fort",src:["ins7"],note:"Épouse Tauran. L'Insee enregistre Suzanne Josette Louise Martin, née le 22 janvier 1924 à Rosières et morte le 4 janvier 2014 à Joyeuse. Ses parents sont inconnus : son acte de naissance les donnera."},
  {s:10,n:"François Henri Blacher",b:"14 août 1884, Lyon 4e",by:1884,d:"6 janvier 1954, Lyon 4e",dy:1954,c:"Modéré",src:["cbb"],note:"Marié le 26 octobre 1907 à Villeurbanne avec Philiberte Émilie Boucher. Six enfants : Suzanne (1908), Francis (1909), Ernest (1913), Antoine Pierre (1916–1994), Marie Louise (1918–2009) et Jeanine (1926). L'arbre est tenu par une descendante d'Antoine Pierre ; il ne cite pas d'acte pour lui."},
  {s:11,n:"Philiberte Émilie Boucher",b:"26 mai 1889, Villeurbanne",by:1889,d:"10 septembre 1962, Lyon 5e",dy:1962,c:"Modéré",src:["cbb"]},
  {s:20,n:"Antoine Marie Blacher",b:"29 décembre 1860, Lyon 2e",by:1860,d:"22 février 1916, Villeurbanne",dy:1916,c:"Modéré",src:["cbb"],note:"Marié le 23 décembre 1882 à Lyon 5e avec Claudine Guillaume."},
@@ -382,7 +381,7 @@ const P=[
 const Q=[
  ['Les parents d\'Alfred Honthaas','Son acte de décès (mairie de Lyon 3e, 2011, n° 1098) les nomme et se demande librement. Son acte de naissance est à la mairie d\'Asasp-Arros.'],
  ['Les frères probables d\'Alfred','Martin (1913) et Thomas Louis (1920), nés comme lui à Asasp-Arros. Leurs actes de naissance donnent les noms de leurs parents ; s\'ils sont les mêmes que ceux d\'Alfred, la branche avance.'],
- ['Les parents de Suzanne Martin','Son acte de naissance de janvier 1924, à la mairie de Rosières, donne leurs noms et confirme le jour exact.'],
+ ['Les parents de Suzanne Martin','Son acte de naissance de janvier 1924, à la mairie de Rosières, donne leurs noms.'],
  ['Le lien avec les Honthaas de Lanne-en-Barétous','Les registres militaires montrent à Lanne Jean Pierre Honthaas et Anne Magdeleine, parents de Martin (1873), Thomas (1875), Grat (1878) et Jean (1881). Les prénoms Martin et Thomas reviennent à Asasp : piste à vérifier.'],
  ['Les dates de Louis Tauran','Son acte de naissance aux Mages (Archives du Gard), car l\'arbre public ne cite pas d\'acte pour lui.'],
  ['Antoine Tauran pendant la Grande Guerre','Son registre matricule (classe 1907), aux Archives du Cantal.']
@@ -492,7 +491,7 @@ function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark
  ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
  <div class="lab">Parents</div><div class="rel">${relBtn(2*s,'Père')}${relBtn(2*s+1,'Mère')}</div>
  ${s>1?`<div class="lab">Famille proche</div><div class="rel">${relBtn(spouse,s%2?'Époux':'Épouse')}${relBtn(s>>1,'Enfant dans la lignée')}</div>`:''}
- <div class="lab">Sources</div><ul class="src">${sr}</ul>
+ ${sr?`<div class="lab">Sources</div><ul class="src">${sr}</ul>`:''}
  <div class="acts"><button class="ib" type="button" id="shRoot"${(M.has(2*s)||M.has(2*s+1))&&state.root!==s?'':' disabled'}>Centrer l'éventail ici</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button></div>`;
  sheet.classList.toggle('open',openSheet&&matchMedia('(max-width:1000px)').matches);save()}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){select(+b.dataset.go);if(state.view==='eventail'&&!inFan(+b.dataset.go)){state.root=Math.max(1,+b.dataset.go>>3);drawFan()}return}
