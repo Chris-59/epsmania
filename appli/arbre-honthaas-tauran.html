@@ -242,7 +242,9 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .vp{border:2px solid transparent;background:var(--card);border-radius:14px;padding:10px 12px;width:134px;min-height:74px;text-align:center;line-height:1.25;display:grid;align-content:center;gap:2px}
 .vp b{font-size:15.5px}.vp small{color:var(--soft);font-size:13.5px}
 .vp:hover{border-color:var(--line)}.vp[aria-pressed=true]{border-color:var(--acc)}
-@media(max-width:1330px){.vrow{max-width:660px;margin-inline:auto}}
+.vrow.n5{max-width:960px;margin-inline:auto}
+@media(max-width:1330px){.vrow:not(.n5){max-width:660px;margin-inline:auto}}
+@media(max-width:1010px){.vrow.n5{max-width:660px}}
 @media(max-width:600px){.vsel .near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vsel .near button:last-child:nth-child(odd){grid-column:1/-1}.vfam{width:100%}.vp{width:auto;flex:1 1 40%}.vtool .seg{width:100%}.vtool .seg button{flex:1;padding:0 6px}}
 
 /* actes */
@@ -672,9 +674,10 @@ const DONE=[
 ];
 const F=[
  {t:'Votre foyer',a:[['Christophe Honthaas','h',''],['Marie Benoit-Gonin','','épouse Honthaas, née en 1980']],k:[['Ulysse Honthaas','h','naissance : 2010'],['Héloïse Honthaas','h','naissance : 2012']]},
- {t:'Votre frère',a:[['Thierry Honthaas','h','frère'],['Aurélie Noel','','compagne']],k:[['Iban Honthaas','h','enfant de Thierry et Aurélie'],['Camille Honthaas','h','enfant de Thierry et Aurélie']]},
- {t:'Votre tante et vos cousins',a:[['Élisabeth Pozet','t','née Tauran, demi-sœur de Françoise'],['Marc Pozet','','son mari'],['Pierre Freysson','','son premier mari, père de Laurent et Sandrine']],k:[['Laurent Freysson','t','cousin'],['Sandrine Freysson','t','cousine']],n:'Élisabeth est la fille de Louis Tauran et de sa première épouse, Annie Buchrucker. C\'est très probablement elle qui tient l\'arbre « epozet », source de la branche Tauran.'},
+ {t:'Votre frère',a:[['Thierry Honthaas','h','frère'],['Aurélie Noel','','compagne']],k:[['Iban Honthaas','h','fils de Thierry et Aurélie'],['Camille Honthaas','h','fille de Thierry et Aurélie']]},
+ {t:'Votre tante et vos cousins',w:1,a:[['Élisabeth Pozet','t','née Tauran, demi-sœur de Françoise'],['Marc Pozet','','son mari'],['Pierre Freysson','','son premier mari, père de Laurent et Sandrine']],k:[['Laurent Freysson','t','cousin'],['Sandrine Freysson','t','cousine']],n:'Élisabeth est la fille de Louis Tauran et de sa première épouse, Annie Buchrucker. C\'est très probablement elle qui tient l\'arbre « epozet », source de la branche Tauran.'},
  {t:'La famille de Laurent',a:[['Laurent Freysson','t','votre cousin'],['Emmanuelle Freysson','','son épouse']],k:[['Victor Freysson','t','leur fils'],['Juliette Freysson','t','leur fille']],g:[['Edgar Freysson','t','né en 2025, fils de Victor et de Manon'],['Abel Laurent Kossi','t','né en 2026, fils de Juliette et de Manu']]},
+ {t:'La famille de Sandrine',a:[['Sandrine Freysson','t','votre cousine'],['Georges','','son mari, décédé']],k:[['Louis','t','son fils, né à Lyon'],['Martin','t','son fils, né à Lyon']]},
  {t:'Alfred et ses frères et sœur',w:1,a:[['Jacques Honthaas','h','son père, né en 1875'],['Marie Anne Bayle','h','sa mère, née en 1886']],k:[['Marie-Louise Honthaas','h','1911–1996'],['Martin Honthaas','h','1913–1987'],['Jean Adrien Hontaas','h','né en 1916 à Issor, à confirmer'],['Thomas Louis Honthaas','h','1920–2008'],['Pierre Honthaas','h','1923–2004'],['Alfred Honthaas','h','votre grand-père, 1926–2011']],n:'La famille confirme qu\'Alfred avait des frères. L\'arbre « kunz » donne Marie-Louise comme fille de Jacques et de Marie Bayle. Martin, Thomas Louis et Pierre portent le même nom et sont nés à Asasp comme Alfred. Leurs actes de naissance restent à demander.'},
  {t:'Louis et sa sœur',w:1,a:[['Antoine Tauran','t','son père, 1887–1960'],['Maria Rebeyrol','t','sa mère, 1890–1977']],k:[['Louis Tauran','t','votre grand-père, 1922–1995'],['Élise Antoinette Tauran','t','votre grand-tante, 1927–2020']]},
  {t:'Jeanine et ses frères et sœurs',w:1,a:[['François Henri Blacher','b','son père, 1884–1954'],['Philiberte Émilie Boucher','b','sa mère, 1889–1962']],k:[['Suzanne Blacher','b','née en 1908'],['Francis Blacher','b','né en 1909'],['Ernest Blacher','b','né en 1913'],['Antoine Pierre Blacher','b','1916–1994'],['Marie-Louise Blacher','b','votre grand-tante, 1918–2009'],['Jeanine Blacher','b','votre grand-mère, 1926–2011']],n:'Les six enfants viennent de l\'arbre « cblacher », tenu par une descendante d\'Antoine Pierre. L\'arbre ne cite pas d\'acte pour eux : leurs dates restent à confirmer.'}
@@ -823,7 +826,7 @@ const BRX={n:'Élisabeth Pozet',y:'née Tauran, fille de Louis et d\'Annie Buchr
  {n:'Laurent Freysson',y:'cousin de Christophe',sp:['Emmanuelle Freysson','son épouse'],k:[
   {n:'Victor Freysson',y:'fils de Laurent',sp:['Manon','sa compagne'],k:[{n:'Edgar Freysson',y:'né en 2025'}]},
   {n:'Juliette Freysson',y:'fille de Laurent',sp:['Manu','son compagnon'],k:[{n:'Abel Laurent Kossi',y:'né en 2026'}]}]},
- {n:'Sandrine Freysson',y:'cousine de Christophe'}]};
+ {n:'Sandrine Freysson',y:'cousine de Christophe',sp:['Georges','son mari, décédé'],k:[{n:'Louis',y:'fils de Sandrine, né à Lyon'},{n:'Martin',y:'fils de Sandrine, né à Lyon'}]}]};
 const BRLAB={1:'Votre tante Élisabeth et ses descendants',3:'Sa demi-sœur Élisabeth et ses descendants',6:'Sa fille Élisabeth, d\'un premier mariage, et ses descendants'};
 const dnode0=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}${x.sp2?`<small>auparavant avec ${esc(x.sp2[0])}, ${esc(x.sp2[1])}</small>`:''}</span>`;
 const dnode=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}${x.sp2?`<small>auparavant avec ${esc(x.sp2[0])}, ${esc(x.sp2[1])}</small>`:''}</span>${x.k?`<ul>${x.k.map(c=>`<li>${dnode(c)}</li>`).join('')}</ul>`:''}`;
@@ -916,8 +919,10 @@ const V={
  sandrine:{n:'Sandrine Freysson',s:'f',l:'tau',g:2,p:['elis','xpierre']},
  ulysse:{n:'Ulysse Honthaas',s:'h',l:'hon',g:3,p:['chris','marie'],y:'né en 2010'},
  helo:{n:'Héloïse Honthaas',s:'f',l:'hon',g:3,p:['chris','marie'],y:'née en 2012'},
- iban:{n:'Iban Honthaas',s:'',l:'hon',g:3,p:['thierry','aur']},
- camille:{n:'Camille Honthaas',s:'',l:'hon',g:3,p:['thierry','aur']},
+ iban:{n:'Iban Honthaas',s:'h',l:'hon',g:3,p:['thierry','aur']},
+ camille:{n:'Camille Honthaas',s:'f',l:'hon',g:3,p:['thierry','aur']},
+ louis:{n:'Louis',s:'h',l:'tau',g:3,p:['sandrine','xgeorges'],y:'né à Lyon'},
+ martin:{n:'Martin',s:'h',l:'tau',g:3,p:['sandrine','xgeorges'],y:'né à Lyon'},
  victor:{n:'Victor Freysson',s:'h',l:'tau',g:3,p:['laurent','emma'],c:['manon','u']},
  manon:{n:'Manon',s:'f',g:3,c:['victor','u']},
  juliette:{n:'Juliette Freysson',s:'f',l:'tau',g:3,p:['laurent','emma'],c:['manu','u']},
@@ -928,7 +933,7 @@ const V={
 const VG=[
  ['Les aînés',[['Henri et Françoise','hon',['henri','fran']],['Élisabeth et Marc','tau',['elis','marc']]]],
  ['Leurs enfants',[['Chez Christophe','hon',['chris','marie']],['Chez Thierry','hon',['thierry','aur']],['Chez Laurent','tau',['laurent','emma']],['Sandrine','tau',['sandrine']]]],
- ['Leurs petits-enfants',[['Enfants de Christophe et Marie','hon',['ulysse','helo']],['Enfants de Thierry et Aurélie','hon',['iban','camille']],['Chez Victor','tau',['victor','manon']],['Chez Juliette','tau',['juliette','manu']]]],
+ ['Leurs petits-enfants',[['Enfants de Christophe et Marie','hon',['ulysse','helo']],['Enfants de Thierry et Aurélie','hon',['iban','camille']],['Enfants de Sandrine','tau',['louis','martin']],['Chez Victor','tau',['victor','manon']],['Chez Juliette','tau',['juliette','manu']]]],
  ['Leurs arrière-petits-enfants',[['Enfant de Victor et Manon','tau',['edgar']],['Enfant de Juliette et Manu','tau',['abel']]]]
 ];
 const vpar=k=>(V[k]&&V[k].p)||[];
@@ -942,11 +947,12 @@ function vterm(a,b){const r=vblood(a,b);if(!r)return'';const[i,j,c]=r,k=i+'-'+j;
  '1-1':()=>(c===1?'demi-':'')+gx(b,'frère','sœur','frère ou sœur'),
  '1-2':()=>gx(b,'neveu','nièce','enfant '+vof2(vup(b,1))),'1-3':()=>gx(b,'petit-neveu','petite-nièce','petit-enfant '+vof2(vup(b,2))),'1-4':()=>gx(b,'arrière-petit-neveu','arrière-petite-nièce','arrière-petit-enfant de sa fratrie'),
  '2-1':()=>gx(b,'oncle','tante','frère ou sœur d\'un parent'),'3-1':()=>gx(b,'grand-oncle','grand-tante','frère ou sœur d\'un grand-parent'),'4-1':()=>gx(b,'arrière-grand-oncle','arrière-grand-tante',''),
- '2-2':()=>gx(b,'cousin','cousine','enfant '+vof2(vup(b,1))),'2-3':()=>gx(b,'fils d\'un cousin','fille d\'un cousin','enfant '+vof2(vup(b,1))),'3-2':()=>gx(b,'cousin d\'un parent','cousine d\'un parent',''),
- '3-3':()=>gx(b,'petit-cousin','petite-cousine','enfant '+vof2(vup(b,1))),'2-4':()=>'petit-fils d\'un cousin','4-2':()=>gx(b,'cousin d\'un grand-parent','cousine d\'un grand-parent','')}[k]||(()=>gx(b,'cousin éloigné','cousine éloignée','enfant '+vof2(vup(b,1)))))()}
+ '2-2':()=>gx(b,'cousin','cousine','enfant '+vof2(vup(b,1))),'2-3':()=>gx(b,'fils '+vcz(vup(b,1)),'fille '+vcz(vup(b,1)),'enfant '+vof2(vup(b,1))),'3-2':()=>gx(b,'cousin d\'un parent','cousine d\'un parent',''),
+ '3-3':()=>gx(b,'petit-cousin','petite-cousine','enfant '+vof2(vup(b,1))),'2-4':()=>gx(b,'petit-fils ','petite-fille ','petit-enfant ')+vcz(vup(b,2)),'4-2':()=>gx(b,'cousin d\'un grand-parent','cousine d\'un grand-parent','')}[k]||(()=>gx(b,'cousin éloigné','cousine éloignée','enfant '+vof2(vup(b,1)))))()}
 const vfirst=k=>V[k]?V[k].n.split(' ')[0]:'';
 /* parent de b qui descend de la lignée, n crans plus haut */
 const vup=(b,n)=>{let x=b;while(n--)x=vpar(x).find(q=>V[q]&&V[q].l)||x;return x};
+const vcz=k=>V[k].s==='f'?'d\'une cousine':'d\'un cousin';
 const vof2=k=>vof(vfirst(k));
 const vof=x=>/^[aeiouyéèêhœ]/i.test(x)?'d\''+x:'de '+x;
 function vrel(a,b){if(a===b)return'';const A=V[a],B=V[b];
@@ -966,7 +972,7 @@ const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function drawViv(){const w=V[vwho];
  const near=[];if(w.c)near.push(w.c[0]);vpar(vwho).filter(k=>V[k]).forEach(k=>near.push(k));Object.keys(V).filter(k=>k!==vwho&&(vpar(vwho).some(q=>vpar(k).includes(q))||vpar(k).includes(vwho))).forEach(k=>near.push(k));
  $('viv').innerHTML=`<div class="vsel" aria-live="polite"><div><h3>${esc(w.n)}</h3><p>${w.y?cap(esc(w.y))+'. ':''}${near.length>1?'Ses plus proches':'Son plus proche'}, parmi les ${Object.keys(V).length} vivants de l'arbre</p></div><div class="near">${near.map(k=>`<button type="button" data-viv="${k}"><b>${esc(V[k].n)}</b><small>${esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`+
- VG.map(([t,fs])=>`<div class="vgen"><h3>${t}</h3><div class="vrow">${fs.map(([n,l,ks])=>`<div class="vfam" style="background:color-mix(in srgb,var(--${l}) 55%,var(--card))"><small>${esc(n)}</small><div>${ks.map(k=>`<button type="button" class="vp" data-viv="${k}" aria-pressed="${k===vwho}"><b>${esc(V[k].n)}</b><small>${k===vwho?'Point de vue choisi':esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`).join('')}</div></div>`).join('')}
+ VG.map(([t,fs])=>`<div class="vgen"><h3>${t}</h3><div class="vrow${fs.length===5?' n5':''}">${fs.map(([n,l,ks])=>`<div class="vfam" style="background:color-mix(in srgb,var(--${l}) 55%,var(--card))"><small>${esc(n)}</small><div>${ks.map(k=>`<button type="button" class="vp" data-viv="${k}" aria-pressed="${k===vwho}"><b>${esc(V[k].n)}</b><small>${k===vwho?'Point de vue choisi':esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`).join('')}</div></div>`).join('')}
 $('viv').addEventListener('click',e=>{const b=e.target.closest('[data-viv]');if(!b)return;const k=b.dataset.viv,inT=b.classList.contains('vp'),y=b.getBoundingClientRect().top;vwho=k;drawViv();const n=$('viv').querySelector(`.vp[data-viv="${k}"]`);if(inT)scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})});
 function famMode(v){$('viv').hidden=!v;$('fam').hidden=v;$('fViv').setAttribute('aria-pressed',v);$('fAll').setAttribute('aria-pressed',!v)}
 $('fViv').onclick=()=>famMode(true);$('fAll').onclick=()=>famMode(false);
