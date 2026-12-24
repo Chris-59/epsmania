@@ -195,6 +195,25 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .grp .two.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:600px){.grp .two.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* actes */
+.acts9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.act{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column;width:100%}
+.act:hover{border-color:var(--acc)}
+.act .pic{height:170px;background:var(--chip) center 22%/cover no-repeat;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:0 16px}
+.act .tx{padding:11px 14px 13px}.act b{display:block;line-height:1.25}.act small{color:var(--soft);font-size:13px}
+.sheet .act{margin:6px 0 10px}.sheet .act .pic{height:112px}
+dialog.vue{border:0;border-radius:20px;padding:0;background:var(--card);color:var(--ink);width:min(1080px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
+dialog.vue::backdrop{background:rgb(15 22 32/.6)}
+.vue .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.vue .in.sans{grid-template-columns:minmax(0,1fr)}
+.vue img{display:block;width:100%;height:auto}
+.vue .side{padding:22px;position:sticky;top:0;align-self:start}
+.vue .side h3{font-size:21px;line-height:1.2;margin:4px 0 12px}
+.vue .side a{color:var(--acc);overflow-wrap:anywhere}
+.vue .side .ib{margin-top:16px}
+@media(max-width:1000px){.acts9{grid-template-columns:repeat(2,minmax(0,1fr))}.acts9 .act:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:700px){.vue .in{grid-template-columns:minmax(0,1fr)}.vue .side{position:static;order:-1}}
+@media(max-width:600px){.acts9{grid-template-columns:minmax(0,1fr)}}
 /* pistes */
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .q{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
@@ -316,6 +335,9 @@ nav.mob{display:none}
    <div class="panel"><h3>Ancêtres trouvés par génération</h3><div class="comp" id="comp"></div></div>
    <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
   </div>
+  <h3 id="les-actes" style="margin:26px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
+  <p class="muted" style="margin-bottom:12px">Neuf actes d'état civil lus dans les registres d'origine. Touchez un acte pour l'agrandir.</p>
+  <div class="acts9" id="acts9"></div>
   <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
   <footer>Recherches de décembre 2026 dans des sources publiques. La branche Martin vient d'actes originaux. Les arbres publics n'ont pas été vérifiés acte par acte.</footer>
  </section>
@@ -323,6 +345,7 @@ nav.mob{display:none}
 
 <nav class="mob" id="mob" aria-label="Vues"></nav>
 <div class="tip" id="tip" role="tooltip"></div>
+<dialog class="vue" id="vue" aria-label="Acte"></dialog>
 
 <script>
 {
@@ -351,6 +374,18 @@ const S={
  s53:{t:"Acte de mariage Cortial et Blanc, Sagnes-et-Goudoulet, 1853 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vtadc4cf3aca28dae75/daogrp/0/2"},
  s48:{t:"Acte de naissance d'Adrien Joseph Martin, Sagnes-et-Goudoulet, 1848, n° 18 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta8e381df966bcbe83/daogrp/0/10"},
  b39:{t:"Acte de mariage Haond et Calichon, Burzet, 1839, n° 12 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta12b65fcff9c1bde5/daogrp/0/13"}
+};
+/* actes originaux : image, ce qu'il prouve */
+const ACT={
+ b39:{i:'mariage-haond-calichon-1839',d:'24 mars 1839',t:'Mariage de Bénézet Haond et de Victoire Mélanie Calichon',v:'Bénézet, 27 ans, meunier, est le fils de feu Jean Haond, maréchal, et de Marie Anne. Victoire Mélanie, 20 ans, est la fille de Jean Baptiste Calichon, propriétaire à Colombier, et de Rose Bernard.'},
+ s48:{i:'naissance-adrien-martin-1848',d:'2 juin 1848',t:'Naissance d\'Adrien Joseph Martin',v:'Enfant de Régis Martin, 40 ans, cultivateur, et de Rosalie Volle, 30 ans. L\'acte écrit ses prénoms dans l\'ordre « Joseph Adrien ».'},
+ s53:{i:'mariage-cortial-blanc-1853',d:'3 février 1853',t:'Mariage de Joseph Cortial et de Marie Victoire Blanc',v:'Joseph, 24 ans, né à Saint-Martial, est le fils de Joseph Cortial et de feue Marianne Charreyre. Marie Victoire, 18 ans, est la fille de Pierre Blanc et de Marianne Fargier (ou Largier).'},
+ s77:{i:'mariage-martin-cortial-1877',d:'10 octobre 1877',t:'Mariage d\'Adrien Joseph Martin et de Marie Victoire Cortial',v:'Adrien, cultivateur et meunier, né le 2 juin 1848, est le fils de Régis Martin et de feue Rosalie Volle. Marie Victoire, née le 18 décembre 1856 à Usclades, est la fille de Joseph Cortial et de feue Marie Victoire Blanc.'},
+ b84:{i:'mariage-augier-haond-1884',d:'3 octobre 1884',t:'Mariage de Louis Augier et de Louise Haond',v:'Louis, né le 21 mars 1857, est le fils de Célestin Augier et de Rose Jourdan. Louise, née le 23 juillet 1857 à Burzet, est la fille de feu Bénézet Haond et de Victoire Calichon.'},
+ b87:{i:'naissance-maria-augier-1887',d:'28 juillet 1887',t:'Naissance de Maria Rose Joséphine Augier',v:'Enfant de Louis Augier, cultivateur, et de Louise Haond, tous deux 30 ans. En haut, une mention donne son décès à Rosières le 27 septembre 1973.'},
+ s87:{i:'naissance-marius-martin-1887',d:'11 décembre 1887',t:'Naissance de Marius Victorin Martin',v:'Enfant d\'Adrien Martin, 39 ans, cultivateur au Rieu du Fer, et de Marie Victoire Cortial, 32 ans selon l\'acte. Le père signe.'},
+ a22:{d:'23 novembre 1922',t:'Naissance de Louis Marcel Tauran',v:'Enfant d\'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans, domiciliés aux Mages. La marge confirme son mariage à Lyon le 30 mars 1954 avec Suzanne Martin.'},
+ a24:{i:'naissance-suzanne-martin-1924',d:'22 janvier 1924',t:'Naissance de Suzanne Josette Louise Martin',v:'Enfant de Marius Victorin Martin, facteur-receveur des Postes, et de Maria Rose Joséphine Augier. En bleu dans la marge : mariée à Lyon le 30 mars 1954 avec Louis Marcel Tauran.'}
 };
 const P=[
  {s:1,n:"Christophe Honthaas",b:"",by:null,d:"",dy:null,c:"Vivant",src:[],note:"Point de départ de l'arbre. Marié à Marie Benoit-Gonin ; deux enfants, Ulysse et Héloïse ; un frère, Thierry."},
@@ -408,8 +443,8 @@ const P=[
  {s:171,n:"Anne Marechal",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
  {s:172,n:"Claude Marie Favre",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
  {s:173,n:"Jeanne Marie Rivoire",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
- {s:12,n:"Antoine Tauran",b:"11 septembre 1887, Freix-Anglards (Cantal)",by:1887,d:"3 mai 1960, Vals-les-Bains (Ardèche)",dy:1960,job:"Cordonnier",c:"Modéré",src:["epo"],note:"A fait la Grande Guerre. Marié le 6 avril 1921 à Freix-Anglards ; il habitait alors aux Mages (Gard)."},
- {s:13,n:"Maria Rebeyrol",b:"16 avril 1890, Freix-Anglards (Cantal)",by:1890,d:"3 mai 1977, Villeneuve-de-Berg (Ardèche)",dy:1977,c:"Modéré",src:["epo"],note:""},
+ {s:12,n:"Antoine Tauran",b:"11 septembre 1887, Freix-Anglards (Cantal)",by:1887,d:"3 mai 1960, Vals-les-Bains (Ardèche)",dy:1960,job:"Cordonnier",c:"Modéré",src:["a22","epo"],note:"A fait la Grande Guerre. Marié le 6 avril 1921 à Freix-Anglards ; il habitait alors aux Mages (Gard)."},
+ {s:13,n:"Maria Rebeyrol",b:"16 avril 1890, Freix-Anglards (Cantal)",by:1890,d:"3 mai 1977, Villeneuve-de-Berg (Ardèche)",dy:1977,c:"Modéré",src:["a22","epo"],note:""},
  {s:24,n:"Antoine Sylvain Tauran",b:"18 août 1848, Calviac ou Vayrac (Lot)",by:1848,d:"7 août 1909, Freix-Anglards (Cantal)",dy:1909,job:"Cultivateur, taupier, vendangeur dans l'Hérault",c:"Modéré",src:["epo"],note:"Marié le 26 janvier 1870 à Freix-Anglards ; orphelin, il était assisté de son grand-père Antoine. Contrat chez Me Émile Bastid, à Saint-Cernin. C'est lui qui fait passer la famille du Lot au Cantal."},
  {s:25,n:"Marie Longeon",b:"27 février 1849, Freix-Anglards (Cantal)",by:1849,d:"29 mai 1939, Ayrens (Cantal)",dy:1939,c:"Modéré",src:["epo"],note:""},
  {s:26,n:"Pierre Louis Rebeyrol",b:"15 juillet 1857, Castagnié, Calviac (Lot)",by:1857,d:"9 novembre 1924, Freix-Anglards (Cantal)",dy:1924,job:"Cultivateur",c:"Modéré",src:["epo"],note:"Marié le 28 septembre 1887 à Freix-Anglards ; contrat chez Me Couderc, à Aurillac. Né à Calviac comme les Tauran."},
@@ -600,13 +635,19 @@ addEventListener('resize',()=>{if(isFull())applyView()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull()&&!sheet.classList.contains('open'))setFull(false)});
 $('fanHome').onclick=()=>{state.root=1;drawFan()};
 
+/* actes */
+const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-act="${k}"><span class="pic"${a.i?` style="background-image:url(actes/${a.i}.jpg)"`:''}>${a.i?'':'Image à consulter sur le site des Archives du Gard'}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`};
+const vue=$('vue');
+function openAct(k){const a=ACT[k],x=S[k];vue.innerHTML=`<div class="in${a.i?'':' sans'}">${a.i?`<img src="actes/${a.i}.jpg" alt="${esc(a.t)}, acte manuscrit">`:''}<div class="side"><small class="muted">${esc(a.d)}</small><h3>${esc(a.t)}</h3><p>${esc(a.v)}</p><p style="font-size:14.5px">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></p>${a.i?'<p class="muted" style="font-size:13px">Image : Archives départementales de l\'Ardèche, Licence Ouverte 2.0, page recadrée.</p>':''}<button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal();vue.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
+vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-close]'))vue.close()});
 /* fiche */
 const sheet=$('sheet');
 const relBtn=(s,lab)=>{const p=M.get(s);return p?`<button type="button" data-go="${s}"><small>${lab}</small><b>${esc(p.n)}</b></button>`:`<div class="none">${lab} à trouver</div>`};
 function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark();
  const[l,v]=linOf(s);const g=gen(s);
  const age=p.by&&p.dy&&p.c!=='Vivant'?`vers ${p.dy-p.by} ans`:'';
- const sr=(p.src||[]).map(k=>S[k]).filter(Boolean).map(x=>x.u?`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`:`<li>${esc(x.t)}</li>`).join('');
+ const ac=(p.src||[]).filter(k=>ACT[k]);const sr=(p.src||[]).filter(k=>!ACT[k]).map(k=>S[k]).filter(Boolean).map(x=>x.u?`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`:`<li>${esc(x.t)}</li>`).join('');
  const spouse=s>1?(s%2?s-1:s+1):0;
  sheet.innerHTML=`<button class="ib close" type="button" id="shClose" aria-label="Fermer la fiche">✕</button>
  <div class="who"><div class="av" style="background:${s===1?'var(--accbg)':shade(v,3)}">${esc(initials(p.n))}</div><div><div class="role">${esc(role(s))}${l&&s>1?' · lignée '+esc(l):''}</div><h3>${esc(p.n)}</h3></div></div>
@@ -615,7 +656,8 @@ function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark
  ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
  <div class="lab">Parents</div><div class="rel">${relBtn(2*s,'Père')}${relBtn(2*s+1,'Mère')}</div>
  ${s>1?`<div class="lab">Famille proche</div><div class="rel">${relBtn(spouse,s%2?'Époux':'Épouse')}${relBtn(s>>1,'Enfant dans la lignée')}</div>`:''}
- ${sr?`<div class="lab">Sources</div><ul class="src">${sr}</ul>`:''}
+ ${ac.length?`<div class="lab">${ac.length>1?'Actes qui le prouvent':'Acte qui le prouve'}</div>${ac.map(actCard).join('')}`:p.c==='Vivant'?'':`<p class="muted" style="font-size:14px">Aucun acte original lu pour cette personne : les informations viennent des sources ci-dessous.</p>`}
+ ${sr?`<div class="lab">${ac.length?'Autres sources':'Sources'}</div><ul class="src">${sr}</ul>`:''}
  <div class="acts"><button class="ib" type="button" id="shRoot"${(M.has(2*s)||M.has(2*s+1))&&state.root!==s?'':' disabled'}>Centrer l'éventail ici</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button></div>`;
  sheet.classList.toggle('open',openSheet&&(matchMedia('(max-width:1000px)').matches||isFull()));save()}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){select(+b.dataset.go);if(state.view==='eventail'&&!inFan(+b.dataset.go)){state.root=Math.max(1,+b.dataset.go>>3);drawFan()}return}
@@ -672,6 +714,7 @@ const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'ta
 $('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
 
 /* pistes */
+$('acts9').innerHTML=Object.keys(ACT).map(actCard).join('');
 $('done').innerHTML=DONE.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('qs').innerHTML=Q.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('comp').innerHTML=Array.from({length:maxG-1},(_,i)=>i+2).map(g=>{const n=2**(g-1),f=P.filter(p=>gen(p.s)===g).length;return`<div><span>Génération ${g}</span><div class="t"><i style="width:${f/n*100}%"></i></div><span>${f} / ${n}</span></div>`}).join('');
