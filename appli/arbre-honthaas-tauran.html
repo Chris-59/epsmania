@@ -223,6 +223,28 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .grp .two.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:600px){.grp .two.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* famille vivante */
+.vtool{display:flex;justify-content:center;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:16px}
+.vtool[hidden],.viv[hidden],.fam[hidden]{display:none}
+.viv{display:grid;gap:16px}
+.vsel{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;gap:12px;text-align:center}
+.vsel h3{font-size:22px}.vsel p{margin:0;color:var(--soft)}
+.vsel .near{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.vsel .near button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;text-align:center;line-height:1.25}
+.vsel .near button:hover{border-color:var(--acc)}
+.vsel .near small{display:block;color:var(--soft);font-size:13px}
+.vgen{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;gap:14px}
+.vgen h3{text-align:center;font-size:17px}
+.vrow{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.vfam{border-radius:18px;padding:12px;display:grid;gap:8px;flex:0 1 auto;max-width:100%}
+.vfam>small{text-align:center;color:var(--soft);font-size:13.5px}
+.vfam>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.vp{border:2px solid transparent;background:var(--card);border-radius:14px;padding:10px 12px;width:134px;min-height:74px;text-align:center;line-height:1.25;display:grid;align-content:center;gap:2px}
+.vp b{font-size:15.5px}.vp small{color:var(--soft);font-size:13.5px}
+.vp:hover{border-color:var(--line)}.vp[aria-pressed=true]{border-color:var(--acc)}
+@media(max-width:1330px){.vrow{max-width:660px;margin-inline:auto}}
+@media(max-width:600px){.vsel .near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.vsel .near button:last-child:nth-child(odd){grid-column:1/-1}.vfam{width:100%}.vp{width:auto;flex:1 1 40%}.vtool .seg{width:100%}.vtool .seg button{flex:1;padding:0 6px}}
+
 /* actes */
 .acts9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .act{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column;width:100%}
@@ -352,8 +374,10 @@ nav.mob{display:none}
  </section>
 
  <section class="view wrap" id="v-famille" aria-label="Famille">
-  <div class="intro"><div><h2>La famille d'aujourd'hui</h2><p>Les vivants n'apparaissent qu'avec leur année de naissance.</p></div><div></div></div>
-  <div class="fam" id="fam"></div>
+  <div class="intro"><div><h2>La famille d'aujourd'hui</h2><p>Touchez une personne pour voir qui sont les autres pour elle.</p></div><div></div></div>
+  <div class="vtool"><div class="seg" role="group" aria-label="Partie de la famille"><button type="button" id="fViv" aria-pressed="true">Famille vivante</button><button type="button" id="fAll" aria-pressed="false">Tous les foyers</button></div></div>
+  <div class="viv" id="viv"></div>
+  <div class="fam" id="fam" hidden></div>
  </section>
 
  <section class="view wrap" id="v-pistes" aria-label="Pistes">
@@ -876,6 +900,76 @@ $('deps').classList.toggle('c3',dep.length%2===1&&dep.length%3===0);$('deps').in
 /* famille */
 const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'tau',b:'bla',m:'mar'}[c],3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
 $('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w&&g.k.length>2?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
+
+/* famille vivante : p = parents connus (x… = personne décédée, sert au calcul du lien), c = conjoint */
+const V={
+ henri:{n:'Henri Honthaas',s:'h',l:'hon',g:1,c:['fran','m']},
+ fran:{n:'Françoise Honthaas',s:'f',l:'tau',g:1,p:['xlouis','xsuz'],c:['henri','m'],y:'née Tauran'},
+ elis:{n:'Élisabeth Pozet',s:'f',l:'tau',g:1,p:['xlouis','xannie'],y:'née Tauran'},
+ chris:{n:'Christophe Honthaas',s:'h',l:'hon',g:2,p:['henri','fran'],c:['marie','m']},
+ marie:{n:'Marie Benoit-Gonin',s:'f',g:2,c:['chris','m'],y:'née en 1980'},
+ thierry:{n:'Thierry Honthaas',s:'h',l:'hon',g:2,p:['henri','fran'],c:['aur','u']},
+ aur:{n:'Aurélie Noel',s:'f',g:2,c:['thierry','u']},
+ laurent:{n:'Laurent Freysson',s:'h',l:'tau',g:2,p:['elis','xpierre'],c:['emma','m']},
+ emma:{n:'Emmanuelle Freysson',s:'f',g:2,c:['laurent','m']},
+ sandrine:{n:'Sandrine Freysson',s:'f',l:'tau',g:2,p:['elis','xpierre']},
+ ulysse:{n:'Ulysse Honthaas',s:'h',l:'hon',g:3,p:['chris','marie'],y:'né en 2010'},
+ helo:{n:'Héloïse Honthaas',s:'f',l:'hon',g:3,p:['chris','marie'],y:'née en 2012'},
+ iban:{n:'Iban Honthaas',s:'',l:'hon',g:3,p:['thierry','aur']},
+ camille:{n:'Camille Honthaas',s:'',l:'hon',g:3,p:['thierry','aur']},
+ victor:{n:'Victor Freysson',s:'h',l:'tau',g:3,p:['laurent','emma'],c:['manon','u']},
+ manon:{n:'Manon',s:'f',g:3,c:['victor','u']},
+ juliette:{n:'Juliette Freysson',s:'f',l:'tau',g:3,p:['laurent','emma'],c:['manu','u']},
+ manu:{n:'Manu',s:'h',g:3,c:['juliette','u']},
+ edgar:{n:'Edgar Freysson',s:'h',l:'tau',g:4,p:['victor','manon'],y:'né en 2025'},
+ abel:{n:'Abel Laurent Kossi',s:'h',l:'tau',g:4,p:['juliette','manu'],y:'né en 2026'}
+};
+const VG=[
+ ['Les aînés',[['Henri et Françoise','hon',['henri','fran']],['Élisabeth','tau',['elis']]]],
+ ['Leurs enfants',[['Chez Christophe','hon',['chris','marie']],['Chez Thierry','hon',['thierry','aur']],['Chez Laurent','tau',['laurent','emma']],['Sandrine','tau',['sandrine']]]],
+ ['Leurs petits-enfants',[['Enfants de Christophe et Marie','hon',['ulysse','helo']],['Enfants de Thierry et Aurélie','hon',['iban','camille']],['Chez Victor','tau',['victor','manon']],['Chez Juliette','tau',['juliette','manu']]]],
+ ['Leurs arrière-petits-enfants',[['Enfant de Victor et Manon','tau',['edgar']],['Enfant de Juliette et Manu','tau',['abel']]]]
+];
+const vpar=k=>(V[k]&&V[k].p)||[];
+const vanc=k=>{const m=new Map([[k,0]]),f=[k];while(f.length){const x=f.shift();vpar(x).forEach(q=>{if(!m.has(q)){m.set(q,m.get(x)+1);f.push(q)}})}return m};
+/* lien de sang : [distance de a, distance de b, nombre d'ancêtres communs les plus proches] */
+const vblood=(a,b)=>{const A=vanc(a),B=vanc(b);let r=null;A.forEach((i,k)=>{if(!B.has(k))return;const j=B.get(k);if(!r||i+j<r[0]+r[1])r=[i,j,1];else if(i+j===r[0]+r[1])r[2]++});return r};
+const gx=(b,h,f,n)=>V[b].s==='h'?h:V[b].s==='f'?f:n;
+function vterm(a,b){const r=vblood(a,b);if(!r)return'';const[i,j,c]=r,k=i+'-'+j;
+ return({'1-0':()=>gx(b,'père','mère','parent'),'2-0':()=>gx(b,'grand-père','grand-mère','grand-parent'),'3-0':()=>gx(b,'arrière-grand-père','arrière-grand-mère','arrière-grand-parent'),
+ '0-1':()=>gx(b,'fils','fille','enfant'),'0-2':()=>gx(b,'petit-fils','petite-fille','petit-enfant'),'0-3':()=>gx(b,'arrière-petit-fils','arrière-petite-fille','arrière-petit-enfant'),
+ '1-1':()=>(c===1?'demi-':'')+gx(b,'frère','sœur','frère ou sœur'),
+ '1-2':()=>gx(b,'neveu','nièce','enfant '+vof2(vup(b,1))),'1-3':()=>gx(b,'petit-neveu','petite-nièce','petit-enfant '+vof2(vup(b,2))),'1-4':()=>gx(b,'arrière-petit-neveu','arrière-petite-nièce','arrière-petit-enfant de sa fratrie'),
+ '2-1':()=>gx(b,'oncle','tante','frère ou sœur d\'un parent'),'3-1':()=>gx(b,'grand-oncle','grand-tante','frère ou sœur d\'un grand-parent'),'4-1':()=>gx(b,'arrière-grand-oncle','arrière-grand-tante',''),
+ '2-2':()=>gx(b,'cousin','cousine','enfant '+vof2(vup(b,1))),'2-3':()=>gx(b,'fils d\'un cousin','fille d\'un cousin','enfant '+vof2(vup(b,1))),'3-2':()=>gx(b,'cousin d\'un parent','cousine d\'un parent',''),
+ '3-3':()=>gx(b,'petit-cousin','petite-cousine','enfant '+vof2(vup(b,1))),'2-4':()=>'petit-fils d\'un cousin','4-2':()=>gx(b,'cousin d\'un grand-parent','cousine d\'un grand-parent','')}[k]||(()=>gx(b,'cousin éloigné','cousine éloignée','enfant '+vof2(vup(b,1)))))()}
+const vfirst=k=>V[k]?V[k].n.split(' ')[0]:'';
+/* parent de b qui descend de la lignée, n crans plus haut */
+const vup=(b,n)=>{let x=b;while(n--)x=vpar(x).find(q=>V[q]&&V[q].l)||x;return x};
+const vof2=k=>vof(vfirst(k));
+const vof=x=>/^[aeiouyéèêhœ]/i.test(x)?'d\''+x:'de '+x;
+function vrel(a,b){if(a===b)return'';const A=V[a],B=V[b];
+ if(A.c&&A.c[0]===b)return A.c[1]==='m'?gx(b,'mari','épouse','conjoint'):gx(b,'compagnon','compagne','conjoint');
+ const r=vterm(a,b);if(r)return r;
+ const ca=A.c&&A.c[0],cb=B.c&&B.c[0];
+ if(cb){const r2=vblood(a,cb);if(r2){const k=r2[0]+'-'+r2[1];
+  if(k==='0-1')return gx(b,'gendre','belle-fille','');if(k==='1-1')return gx(b,'beau-frère','belle-sœur','');if(k==='2-1')return gx(b,'oncle par alliance','tante par alliance','');
+  return (B.c[1]==='m'?gx(b,'mari','épouse',''):gx(b,'compagnon','compagne',''))+' '+vof(vfirst(cb))}}
+ if(ca){const r3=vblood(ca,b);if(r3){const k=r3[0]+'-'+r3[1];
+  if(k==='1-0')return gx(b,'beau-père','belle-mère','');if(k==='1-1')return gx(b,'beau-frère','belle-sœur','');
+  const w=vterm(ca,b);return /^(enfant|petit-enfant) d/.test(w)?w:w+' '+vof(vfirst(ca))}
+  if(cb&&vblood(ca,cb))return (B.c[1]==='m'?gx(b,'mari','épouse',''):gx(b,'compagnon','compagne',''))+' '+vof(vfirst(cb))}
+ return'par alliance'}
+let vwho='chris';
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+function drawViv(){const w=V[vwho];
+ const near=[];if(w.c)near.push(w.c[0]);vpar(vwho).filter(k=>V[k]).forEach(k=>near.push(k));Object.keys(V).filter(k=>k!==vwho&&(vpar(vwho).some(q=>vpar(k).includes(q))||vpar(k).includes(vwho))).forEach(k=>near.push(k));
+ $('viv').innerHTML=`<div class="vsel" aria-live="polite"><div><h3>${esc(w.n)}</h3><p>${w.y?cap(esc(w.y))+'. ':''}${near.length>1?'Ses plus proches':'Son plus proche'}, parmi les ${Object.keys(V).length} vivants de l'arbre</p></div><div class="near">${near.map(k=>`<button type="button" data-viv="${k}"><b>${esc(V[k].n)}</b><small>${esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`+
+ VG.map(([t,fs])=>`<div class="vgen"><h3>${t}</h3><div class="vrow">${fs.map(([n,l,ks])=>`<div class="vfam" style="background:color-mix(in srgb,var(--${l}) 55%,var(--card))"><small>${esc(n)}</small><div>${ks.map(k=>`<button type="button" class="vp" data-viv="${k}" aria-pressed="${k===vwho}"><b>${esc(V[k].n)}</b><small>${k===vwho?'Point de vue choisi':esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`).join('')}</div></div>`).join('')}
+$('viv').addEventListener('click',e=>{const b=e.target.closest('[data-viv]');if(!b)return;const k=b.dataset.viv,inT=b.classList.contains('vp'),y=b.getBoundingClientRect().top;vwho=k;drawViv();const n=$('viv').querySelector(`.vp[data-viv="${k}"]`);if(inT)scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})});
+function famMode(v){$('viv').hidden=!v;$('fam').hidden=v;$('fViv').setAttribute('aria-pressed',v);$('fAll').setAttribute('aria-pressed',!v)}
+$('fViv').onclick=()=>famMode(true);$('fAll').onclick=()=>famMode(false);
+drawViv();
 
 /* pistes */
 $('nact').textContent=Object.keys(ACT).length;
