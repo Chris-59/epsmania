@@ -200,8 +200,8 @@ nav.mob{display:none}
  nav.mob button[aria-selected=true]{color:var(--acc);background:var(--accbg)}
  nav.mob svg{width:22px;height:22px}
  .stage{grid-template-columns:minmax(0,1fr)}
- aside.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:35;border-radius:22px 22px 0 0;max-height:78vh;transform:translateY(105%);transition:transform .25s;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
- aside.sheet.open{transform:none}
+ aside.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:35;border-radius:22px 22px 0 0;max-height:78vh;transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .25s,visibility .25s;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ aside.sheet.open{transform:none;visibility:visible}
  .sheet .close{display:inline-grid;position:absolute;top:12px;right:12px}
  .intro{grid-template-columns:minmax(0,1fr)}
  .fam,.routes,.qs,.two-col,.deps{grid-template-columns:minmax(0,1fr)}
