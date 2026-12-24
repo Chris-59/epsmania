@@ -228,6 +228,7 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .act:hover{border-color:var(--acc)}
 .act .pic{height:170px;background:var(--chip) center 22%/cover no-repeat;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:0 16px}
 .act .tx{padding:11px 14px 13px}.act b{display:block;line-height:1.25}.act small{color:var(--soft);font-size:13px}
+.acts9.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.actl{display:flex;align-items:center;gap:9px;font-size:18px;margin:22px 0 10px}.actl i{width:14px;height:14px;border-radius:5px}.actrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.actrow .act{flex:1 1 290px;width:auto}.actrow.r3 .act{flex-basis:min(380px,100%)}
 .sheet .act{margin:6px 0 10px}.sheet .act .pic{height:112px}
 dialog.vue{border:0;border-radius:20px;padding:0;background:var(--card);color:var(--ink);width:min(1080px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
 dialog.vue::backdrop{background:rgb(15 22 32/.6)}
@@ -238,9 +239,9 @@ dialog.vue::backdrop{background:rgb(15 22 32/.6)}
 .vue .side h3{font-size:21px;line-height:1.2;margin:4px 0 12px}
 .vue .side a{color:var(--acc);overflow-wrap:anywhere}
 .vue .side .ib{margin-top:16px}
-@media(max-width:1000px){.acts9{grid-template-columns:repeat(2,minmax(0,1fr))}.acts9 .act:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:1000px){.acts9,.acts9.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.acts9 .act:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:700px){.vue .in{grid-template-columns:minmax(0,1fr)}.vue .side{position:static;order:-1}}
-@media(max-width:600px){.acts9{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.acts9,.acts9.c4{grid-template-columns:minmax(0,1fr)}}
 /* pistes */
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .q{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
@@ -364,10 +365,10 @@ nav.mob{display:none}
    <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
   </div>
   <h3 id="les-actes" style="margin:26px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
-  <p class="muted" style="margin-bottom:12px">Neuf actes d'état civil lus dans les registres d'origine. Touchez un acte pour l'agrandir.</p>
-  <div class="acts9" id="acts9"></div>
+  <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes d'état civil lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
+  <div id="acts9"></div>
   <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
-  <footer>Recherches de décembre 2026 dans des sources publiques. La branche Martin vient d'actes originaux. Les arbres publics n'ont pas été vérifiés acte par acte.</footer>
+  <footer>Recherches de décembre 2026 dans des sources publiques. Les branches Honthaas, Blacher, Tauran (partie du Lot) et Martin s'appuient sur des actes originaux. La partie du Cantal et les générations les plus anciennes viennent encore d'arbres publics.</footer>
  </section>
 </main>
 
@@ -378,6 +379,31 @@ nav.mob{display:none}
 <script>
 {
 const S={
+ m50:{t:"Acte de mariage Honthaas et Blacher, Lyon 3e, 1950, n° 390 (Archives municipales de Lyon, 2E/4012)",u:"https://recherches.archives-lyon.fr/ark:/18811/5z2cqlr9m8x3/bd14b7c2-a427-45d8-99d2-c8c18dd6699d"},
+ h75:{t:"Acte de naissance de Jacques Honthaas, Lanne, 1875, n° 29 (Archives des Pyrénées-Atlantiques, vue 851)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r23141zd7m39nk/f851"},
+ h69:{t:"Acte de mariage Honthaas et Hum, Lanne, 1869, n° 11 (Archives des Pyrénées-Atlantiques, vue 30)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r23142zr4fbg6k/f30"},
+ h43:{t:"Acte de naissance de Jean-Pierre Honthaas, Lanne, 1843, n° 3 (Archives des Pyrénées-Atlantiques, vue 548)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r23141zd7m39nk/f548"},
+ h36:{t:"Acte de mariage Honthaas et Escoubez, Lanne, 1836, n° 2 (Archives des Pyrénées-Atlantiques, vue 1238)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r23141zd7m39nk/f1238"},
+ v07:{t:"Acte de mariage Blacher et Boucher, Villeurbanne, 1907, n° 283 (Archives du Rhône, 4E12290)",u:"https://archives.rhone.fr/ark:/28729/d7f205l1qzwt/dd76095d-2347-43e4-b311-e3a5ec4a54f2"},
+ l84:{t:"Acte de naissance de François Henri Blacher, Lyon 4e, 1884, n° 508 (Archives municipales de Lyon, 2E/1102)",u:"https://recherches.archives-lyon.fr/ark:/18811/tqgd01rlz8vn/c4036f80-510f-42a3-adfc-d4cc451a7e21"},
+ v89:{t:"Acte de naissance de Philiberte Émilie Boucher, Villeurbanne, 1889, n° 148 (Archives du Rhône, 4E8014)",u:"https://archives.rhone.fr/ark:/28729/7pkdsj136tw0/505879aa-2742-491b-a3fe-2129e1d939be"},
+ l82:{t:"Acte de mariage Blacher et Guillaume, Lyon 5e, 1882, n° 409 (Archives municipales de Lyon, 2E/1229)",u:"https://recherches.archives-lyon.fr/ark:/18811/107cvmr2qs53/e5d2d455-3c33-4859-8fd7-cfc55a9b60d3"},
+ l62:{t:"Acte de naissance de Claudine Guillaume, Lyon 5e, 1862, n° 922 (Archives municipales de Lyon, 2E/1162)",u:"https://recherches.archives-lyon.fr/ark:/18811/v4mq8925jfp3/d8b3ff92-a218-423b-8b56-0d1c2f34807d"},
+ l60:{t:"Acte de naissance d'Antoine Marie Blacher, Lyon 2e, 1860, n° 3089 (Archives municipales de Lyon, 2E/669)",u:"https://recherches.archives-lyon.fr/ark:/18811/sn3bdw6jv51c/44b0d13d-6634-4182-acd0-4e4e46697ba5"},
+ m60:{t:"Acte de mariage Blacher et Peguey, Lyon 5e, 1860, n° 198 (Archives municipales de Lyon, 2E/1157)",u:"https://recherches.archives-lyon.fr/ark:/18811/9qjs7bcd5xkz/8daa5576-61af-4906-8b94-dcf080528b0e"},
+ c22:{t:"Acte de naissance d'Alphonse Victorien Blacher, Chomérac, 1822 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vtace383800b5d7faa1/daogrp/0/24"},
+ v06:{t:"Acte de décès d'Alphonse Blacher, Vénissieux, 1906, n° 109 (Archives du Rhône, 4E12258)",u:"https://archives.rhone.fr/ark:/28729/j80chbm9v1rx/c4e45658-1edd-4cfd-abee-744a76b2ccf4"},
+ v44:{t:"Acte de mariage Guillaume et Favre, Villeurbanne, 1844, n° 43 (Archives du Rhône, 4E5490)",u:"https://archives.rhone.fr/ark:/28729/jsnm6k847fz1/515e2c28-6828-477d-abe2-9eea09878782"},
+ v13:{t:"Acte de mariage Guillaume et Bessonnay, Villeurbanne, 1813, n° 3 (Archives du Rhône, 4E5488)",u:"https://archives.rhone.fr/ark:/28729/f82kzqv43bx7/6f721e08-876b-4b90-9ffc-6a39ff2b1290"},
+ t57:{t:"Acte de naissance de Pierre Louis Ribayrol, Calviac, 1857, n° 12 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168478/image/167215/2"},
+ t68:{t:"Acte de décès d'Antoine Tauran, Sousceyrac, 1868, n° 41 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/99058/image/97767/9"},
+ t54:{t:"Acte de décès de Justine Lafage, Calviac, 1854, n° 4 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168515/image/167252/1"},
+ t48:{t:"Acte de mariage Tauran et Lafage, Comiac, 1848, n° 4 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/16044/image/14742/2"},
+ t27:{t:"Acte de naissance de Justine Lafage, Comiac, 1827, n° 10 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/15950/image/14649/2"},
+ t15:{t:"Acte de naissance d'Antoine Tauran, Calviac, 1815 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168296/image/167033/4"},
+ s18:{t:"Acte de naissance d'Antoine Sylvain Tauran, Calviac, 1848, n° 13 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168454/image/167191/2"},
+ t37:{t:"Acte de décès de Marie Honorée Capmau, Calviac, 1837, n° 3 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168408/image/167145/1"},
+ t35:{t:"Acte de décès de Catherine Vers, Calviac, 1835, n° 4 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168406/image/167143/1"},
  insee:{t:"Fichier des décès de l'Insee (deces-en-france.fr et Geneanet)",u:"https://www.deces-en-france.fr/resultats/19919493-honthaas-alfred"},
  cbl:{t:"Arbre Geneanet « cblacher »",u:"https://gw.geneanet.org/cblacher?lang=fr&n=honthaas&p=alfred"},
  epo:{t:"Arbre Geneanet « epozet » d'Élisabeth Pozet, demi-sœur de Françoise, qui cite des actes",u:"https://gw.geneanet.org/epozet?lang=fr&n=tauran&p=louis"},
@@ -392,7 +418,7 @@ const S={
  ad64:{t:"Archives des Pyrénées-Atlantiques, registres matricules des Honthaas de Lanne",u:"https://earchives.le64.fr/"},
  mid:{t:"Fichier des décès de l'Insee, recherche matchID",u:"https://deces.matchid.io/search?q=Honthaas"},
  kun:{t:"Arbre Geneanet « kunz » (Honthaas de Lanne et d'Aydius)",u:"https://gw.geneanet.org/kunz?lang=fr&m=N&v=honthaas"},
- cja:{t:"Arbre Geneanet « cjarassier » (Martin Honthaas et Marianne Etchanchu)",u:"https://gw.geneanet.org/cjarassier?lang=fr&m=N&v=honthaas"},
+ cja:{t:"Arbre Geneanet « cjarassier » (tous les Honthaas de Lanne)",u:"https://gw.geneanet.org/cjarassier?lang=fr&m=N&v=honthaas"},
  a24:{t:"Acte de naissance de Suzanne Martin, Rosières, 1924, n° 3 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/1647957/daogrp/0/3"},
  a22:{t:"Acte de naissance de Louis Tauran, Les Mages, 1922, n° 20 (Archives du Gard, 5 E 7493, vue 58)",u:"https://earchives.gard.fr/archives/show/FRAD030_RPEC_LES_MAGES_de-22"},
  s87:{t:"Acte de naissance de Marius Victorin Martin, Sagnes-et-Goudoulet, 1887, n° 29 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta5d293699ffac7ef6/daogrp/0/18"},
@@ -405,23 +431,48 @@ const S={
 };
 /* actes originaux : image, ce qu'il prouve */
 const ACT={
- b39:{i:'mariage-haond-calichon-1839',d:'24 mars 1839',t:'Mariage de Bénézet Haond et de Victoire Mélanie Calichon',v:'Bénézet, 27 ans, meunier, est le fils de feu Jean Haond, maréchal, et de Marie Anne. Victoire Mélanie, 20 ans, est la fille de Jean Baptiste Calichon, propriétaire à Colombier, et de Rose Bernard.'},
- s48:{i:'naissance-adrien-martin-1848',d:'2 juin 1848',t:'Naissance d\'Adrien Joseph Martin',v:'Enfant de Régis Martin, 40 ans, cultivateur, et de Rosalie Volle, 30 ans. L\'acte écrit ses prénoms dans l\'ordre « Joseph Adrien ».'},
- s53:{i:'mariage-cortial-blanc-1853',d:'3 février 1853',t:'Mariage de Joseph Cortial et de Marie Victoire Blanc',v:'Joseph, 24 ans, né à Saint-Martial, est le fils de Joseph Cortial et de feue Marianne Charreyre. Marie Victoire, 18 ans, est la fille de Pierre Blanc et de Marianne Fargier (ou Largier).'},
- s77:{i:'mariage-martin-cortial-1877',d:'10 octobre 1877',t:'Mariage d\'Adrien Joseph Martin et de Marie Victoire Cortial',v:'Adrien, cultivateur et meunier, né le 2 juin 1848, est le fils de Régis Martin et de feue Rosalie Volle. Marie Victoire, née le 18 décembre 1856 à Usclades, est la fille de Joseph Cortial et de feue Marie Victoire Blanc.'},
- b84:{i:'mariage-augier-haond-1884',d:'3 octobre 1884',t:'Mariage de Louis Augier et de Louise Haond',v:'Louis, né le 21 mars 1857, est le fils de Célestin Augier et de Rose Jourdan. Louise, née le 23 juillet 1857 à Burzet, est la fille de feu Bénézet Haond et de Victoire Calichon.'},
- b87:{i:'naissance-maria-augier-1887',d:'28 juillet 1887',t:'Naissance de Maria Rose Joséphine Augier',v:'Enfant de Louis Augier, cultivateur, et de Louise Haond, tous deux 30 ans. En haut, une mention donne son décès à Rosières le 27 septembre 1973.'},
- s87:{i:'naissance-marius-martin-1887',d:'11 décembre 1887',t:'Naissance de Marius Victorin Martin',v:'Enfant d\'Adrien Martin, 39 ans, cultivateur au Rieu du Fer, et de Marie Victoire Cortial, 32 ans selon l\'acte. Le père signe.'},
- a22:{d:'23 novembre 1922',t:'Naissance de Louis Marcel Tauran',v:'Enfant d\'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans, domiciliés aux Mages. La marge confirme son mariage à Lyon le 30 mars 1954 avec Suzanne Martin.'},
- a24:{i:'naissance-suzanne-martin-1924',d:'22 janvier 1924',t:'Naissance de Suzanne Josette Louise Martin',v:'Enfant de Marius Victorin Martin, facteur-receveur des Postes, et de Maria Rose Joséphine Augier. En bleu dans la marge : mariée à Lyon le 30 mars 1954 avec Louis Marcel Tauran.'}
+ m50:{l:"hon",d:"5 août 1950",t:"Mariage d'Alfred Honthaas et de Jeannine Blacher",v:"Alfred, représentant, né à Asasp le 4 avril 1926, est le fils de Jacques Honthaas, décédé, et de Marie Bayle, sans profession à Abos. Jeannine Alphonsine, mécanicienne-fourreuse, est la fille de François Henri Blacher, graveur lithographe, et de Philiberte Émilie Boucher. La table du registre écrit « Montmas » au lieu de Honthaas."},
+ h75:{l:"hon",d:"22 novembre 1875",t:"Naissance de Jacques Honthaas",v:"Jacques est le jumeau de Thomas (acte n° 28). Il est le fils de Jean-Pierre Honthaas, laboureur, et de Magdelaine Hum, 29 ans. En marge : il a épousé Marie Anne Bayle à Aydius le 18 février 1908."},
+ h69:{l:"hon",d:"18 septembre 1869",t:"Mariage de Jean-Pierre Honthaas et de Magdelaine Hum",v:"Jean-Pierre, 26 ans, né à Lanne le 31 janvier 1843, est le fils de feu Pierre Honthaas et de feue Marie Escoubez. Magdelaine, 24 ans, d'Arette, est la fille de Thomas Hum et de Catherine Estournex (nom à la lecture incertaine)."},
+ h43:{l:"hon",d:"31 janvier 1843",t:"Naissance de Jean-Pierre Honthaas",v:"Enfant de Pierre Honthaas, 40 ans, cultivateur à Lanne, et de Marie Escoubez, dite Lacazette Poueyredon. Le père signe « hontas »."},
+ h36:{l:"hon",d:"23 février 1836",t:"Mariage de Pierre Honthaas et de Marie Escoubez",v:"Pierre, 33 ans, né à Lanne le 15 nivôse an XI (5 janvier 1803), est le fils de Pierre Honthaas et de Marie Rachou. Marie, 23 ans, d'Aramits, est la fille de Grat Escoubez et de Jeanne Poueyredon, dite Lacazette."},
+ v07:{l:"bla",d:"26 octobre 1907",t:"Mariage de François Henri Blacher et de Philiberte Boucher",v:"François Henri, lithographe, est le fils d'Antoine Marie Blacher et de Claudine Guillaume. Philiberte Émilie, tisseuse, est la fille de Jean François Antoine Boucher et de Marie Alexandrine Mignot."},
+ l84:{l:"bla",d:"14 août 1884",t:"Naissance de François Henri Blacher",v:"Enfant d'Antoine Marie Blacher, imprimeur lithographe quai de Serin, et de Claudine Guillaume. En marge : son mariage à Villeurbanne en 1907 et son décès à Lyon 4e le 6 janvier 1954."},
+ v89:{l:"bla",d:"26 mai 1889",t:"Naissance de Philiberte Émilie Boucher",v:"Enfant de Jean François Antoine Boucher, 39 ans, jardinier, et de Marie Alexandrine Mignot, 28 ans, tisseuse. En marge : son décès à Lyon 5e le 10 septembre 1962."},
+ l82:{l:"bla",d:"23 décembre 1882",t:"Mariage d'Antoine Marie Blacher et de Claudine Guillaume",v:"Antoine Marie, ouvrier lithographe, né le 29 décembre 1860, est le fils d'Alphonse Victorin Blacher et d'Anne Peguey. Claudine, tailleuse, née le 1er octobre 1862, est la fille de feu François Guillaume, mort à Saint-Rambert le 8 janvier 1878, et de Marie Favre."},
+ l62:{l:"bla",d:"1er octobre 1862",t:"Naissance de Claudine Guillaume",v:"Enfant de François Guillaume, 39 ans, syndic des crocheteurs à la gare d'eau de Vaise, et de Marie Favre."},
+ l60:{l:"bla",d:"29 décembre 1860",t:"Naissance d'Antoine Marie Blacher",v:"Né à l'Hôtel-Dieu à deux heures du matin. Enfant d'Alphonse Victorin Blacher, 38 ans, homme de peine, et d'Anne Peguey, 33 ans."},
+ m60:{l:"bla",d:"5 juillet 1860",t:"Mariage d'Alphonse Victorin Blacher et d'Anne Peguey",v:"Alphonse, employé au chemin de fer, est le fils de Jacques Pierre Blacher, tisserand à Beauchastel, et de Marie Louise Cartinbrun, journalière à Crest. Anne, couturière, née à Sérézin le 10 mars 1828, est la fille de feu Joseph Peguey et de Marianne Planaz. Ils reconnaissent deux fils nés avant le mariage, Jean (1853) et Alphonse (1858)."},
+ c22:{l:"bla",d:"14 septembre 1822",t:"Naissance d'Alphonse Victorien Blacher",v:"Enfant de Jacques Pierre Blacher, 37 ans, tisserand de toile à la Vialatte, et de Marie Louise Cartinbrun, « non mariée »."},
+ v06:{l:"bla",d:"25 novembre 1906",t:"Décès d'Alphonse Blacher, dit Auguste",v:"Journalier à Vénissieux, né à Chomérac le 14 septembre 1822. L'acte écrit le nom de sa mère « Cottembron »."},
+ v44:{l:"bla",d:"16 novembre 1844",t:"Mariage de François Guillaume et de Marie Claudine Favre",v:"François, tourneur en cuivre aux Charpennes, né à Villeurbanne le 8 août 1823, est le fils d'Antoine Guillaume, meunier, et de Marie Bessenet. Marie Claudine, née à Bourg le 23 mai 1825, est la fille de feu François Favre, gendarme, et de Victoire Petit, aubergiste."},
+ v13:{l:"bla",d:"31 mars 1813",t:"Mariage d'Antoine Guillaume et de Marie Bessonnay",v:"Antoine est le fils de feu Jean Marie Guillaume et de feue Jeanne Laffet. Marie est la fille de feu Benoît Bessonnay et d'Anne Maréchal, présente."},
+ t57:{l:"tau",i:"naissance-pierre-louis-rebeyrol-1857",o:"du Lot",d:"15 juillet 1857",t:"Naissance de Pierre Louis Rebeyrol",v:"Né à Castagné, commune de Calviac. Enfant de Jean Pierre « Ribayrol », 40 ans, et de Suzanne Arnal, 30 ans, cultivateurs."},
+ t68:{l:"tau",i:"deces-antoine-tauran-1868",o:"du Lot",d:"7 septembre 1868",t:"Décès d'Antoine Tauran",v:"Cultivateur au Mascourt, 53 ans, originaire de Lacaze à Calviac. Veuf de Justine Lafage, époux de Marie Ségérie, fils d'Antoine Tauran et de feue Honorée Capmau."},
+ t54:{l:"tau",i:"deces-justine-lafage-1854",o:"du Lot",d:"6 mai 1854",t:"Décès de Justine Lafage",v:"Morte à Vayrac, commune de Calviac. Épouse d'Antoine Tauran, fille de feu Antoine Lafage et de Marie Daval."},
+ t48:{l:"tau",i:"mariage-tauran-lafage-1848",o:"du Lot",d:"2 mars 1848",t:"Mariage d'Antoine Tauran et de Justine Lafage",v:"Antoine est le fils d'Antoine Tauran, propriétaire et adjoint au maire de Calviac, et de feue Honorée Capmau, morte le 15 mai 1837. Justine est la fille de feu Antoine Lafage, mort le 7 septembre 1830, et de Marie Daval."},
+ t27:{l:"tau",i:"naissance-justine-lafage-1827",o:"du Lot",d:"2 février 1827",t:"Naissance de Justine Lafage",v:"Née à Nauvioles, commune de Comiac, à dix heures du soir. Enfant d'Antoine Lafage, 38 ans, cultivateur, et de Marie Daval, 35 ans."},
+ t15:{l:"tau",i:"naissance-antoine-tauran-1815",o:"du Lot",d:"29 octobre 1815",t:"Naissance d'Antoine Tauran",v:"Né à Lacaze, commune de Calviac, à quatre heures du matin. Enfant d'Antoine Tauran, 22 ans, cultivateur, et d'Honorée Capmau. Le père signe."},
+ s18:{l:"tau",d:"18 août 1848",t:"Naissance d'Antoine Sylvain Tauran",v:"Né au village de Vayrac, commune de Calviac, à cinq heures du soir. Enfant d'Antoine Tauran, 32 ans, qui signe, et de Justine Lafage, 21 ans."},
+ t37:{l:"tau",d:"15 mai 1837",t:"Décès de Marie Honorée Capmau",v:"Morte à Lacaze à 42 ans, née dans la commune de Siran (Cantal). Épouse d'Antoine Tauran, fille de feu Pierre Capmau et de Victoire Larmandie."},
+ t35:{l:"tau",d:"1er avril 1835",t:"Décès de Catherine Vers",v:"Morte à Castagné, commune de Calviac, à 36 ans, née dans la commune de Siran (Cantal). Épouse de Jean Ribeyrol."},
+ b39:{l:"mar",i:'mariage-haond-calichon-1839',d:'24 mars 1839',t:'Mariage de Bénézet Haond et de Victoire Mélanie Calichon',v:'Bénézet, 27 ans, meunier, est le fils de feu Jean Haond, maréchal, et de Marie Anne. Victoire Mélanie, 20 ans, est la fille de Jean Baptiste Calichon, propriétaire à Colombier, et de Rose Bernard.'},
+ s48:{l:"mar",i:'naissance-adrien-martin-1848',d:'2 juin 1848',t:'Naissance d\'Adrien Joseph Martin',v:'Enfant de Régis Martin, 40 ans, cultivateur, et de Rosalie Volle, 30 ans. L\'acte écrit ses prénoms dans l\'ordre « Joseph Adrien ».'},
+ s53:{l:"mar",i:'mariage-cortial-blanc-1853',d:'3 février 1853',t:'Mariage de Joseph Cortial et de Marie Victoire Blanc',v:'Joseph, 24 ans, né à Saint-Martial, est le fils de Joseph Cortial et de feue Marianne Charreyre. Marie Victoire, 18 ans, est la fille de Pierre Blanc et de Marianne Fargier (ou Largier).'},
+ s77:{l:"mar",i:'mariage-martin-cortial-1877',d:'10 octobre 1877',t:'Mariage d\'Adrien Joseph Martin et de Marie Victoire Cortial',v:'Adrien, cultivateur et meunier, né le 2 juin 1848, est le fils de Régis Martin et de feue Rosalie Volle. Marie Victoire, née le 18 décembre 1856 à Usclades, est la fille de Joseph Cortial et de feue Marie Victoire Blanc.'},
+ b84:{l:"mar",i:'mariage-augier-haond-1884',d:'3 octobre 1884',t:'Mariage de Louis Augier et de Louise Haond',v:'Louis, né le 21 mars 1857, est le fils de Célestin Augier et de Rose Jourdan. Louise, née le 23 juillet 1857 à Burzet, est la fille de feu Bénézet Haond et de Victoire Calichon.'},
+ b87:{l:"mar",i:'naissance-maria-augier-1887',d:'28 juillet 1887',t:'Naissance de Maria Rose Joséphine Augier',v:'Enfant de Louis Augier, cultivateur, et de Louise Haond, tous deux 30 ans. En haut, une mention donne son décès à Rosières le 27 septembre 1973.'},
+ s87:{l:"mar",i:'naissance-marius-martin-1887',d:'11 décembre 1887',t:'Naissance de Marius Victorin Martin',v:'Enfant d\'Adrien Martin, 39 ans, cultivateur au Rieu du Fer, et de Marie Victoire Cortial, 32 ans selon l\'acte. Le père signe.'},
+ a22:{l:"tau",d:'23 novembre 1922',t:'Naissance de Louis Marcel Tauran',v:'Enfant d\'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans, domiciliés aux Mages. La marge confirme son mariage à Lyon le 30 mars 1954 avec Suzanne Martin.'},
+ a24:{l:"mar",i:'naissance-suzanne-martin-1924',d:'22 janvier 1924',t:'Naissance de Suzanne Josette Louise Martin',v:'Enfant de Marius Victorin Martin, facteur-receveur des Postes, et de Maria Rose Joséphine Augier. En bleu dans la marge : mariée à Lyon le 30 mars 1954 avec Louis Marcel Tauran.'}
 };
 const P=[
  {s:1,n:"Christophe Honthaas",b:"",by:null,d:"",dy:null,c:"Vivant",src:[],note:"Point de départ de l'arbre. Marié à Marie Benoit-Gonin ; deux enfants, Ulysse et Héloïse ; un frère, Thierry."},
  {s:2,n:"Henri Honthaas",b:"Né à Lyon",by:null,c:"Vivant",src:["cbl"],note:"L'arbre « cblacher » le donne comme fils d'Alfred Honthaas et de Jeanine Blacher."},
  {s:3,n:"Françoise Tauran",b:"Née à Rosières (Ardèche)",by:null,c:"Vivant",src:[],note:"Épouse Honthaas."},
- {s:4,n:"Alfred Honthaas",b:"4 avril 1926, Asasp-Arros (Pyrénées-Atlantiques)",by:1926,d:"4 août 2011, Lyon 3e (acte n° 1098)",dy:2011,c:"Fort",src:["insee","mid","cbl","gno"],note:"Né dans la vallée d'Aspe. L'arbre « cblacher » donne 1925, l'Insee 1926 : l'Insee fait foi. Trois autres Honthaas sont nés à Asasp-Arros : Martin (21 février 1913 – 1987, Pau), Thomas Louis (18 janvier 1920 – 2008, Pau) et Pierre (31 mai 1923 – 2004, Bordeaux). Ce sont probablement ses frères, sans preuve à ce jour. Ses parents restent inconnus : son acte de décès peut les nommer."},
- {s:5,n:"Jeanine Blacher",b:"2 janvier 1926, Villeurbanne (Rhône)",by:1926,d:"20 août 2011, Lyon 3e (acte n° 1178)",dy:2011,c:"Fort",src:["insee","cbb"],note:"L'état civil l'enregistre « Jeannine Alphonsine ». Dernière de six enfants. Elle est morte seize jours après Alfred. L'arbre « cblacher » la fait naître à Lyon ; l'Insee donne Villeurbanne et fait foi. Blacher est une forme ardéchoise de Blachère, « bois de chênes blancs » en occitan."},
- {s:6,n:"Louis Tauran",b:"23 novembre 1922, Les Mages (Gard)",by:1922,d:"26 avril 1995, Bron (Rhône, acte n° 314)",dy:1995,job:"Fonctionnaire des PTT",c:"Fort",src:["a22","mid","epo"],note:"Louis Marcel à l'état civil. Son acte de naissance le dit fils d'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans. La marge indique ses deux mariages à Lyon : le 26 mars 1946 (2e arrondissement) avec Ilse Anneliese Buchrucker, dite Annie, mère d'Élisabeth ; puis le 30 mars 1954 avec Suzanne Martin, mère de Françoise. Une Élise Antoinette Tauran, née aux Mages le 11 novembre 1927 et morte à Guilherand en 2020, est probablement sa sœur."},
+ {s:4,n:"Alfred Honthaas",b:"4 avril 1926, Asasp-Arros (Pyrénées-Atlantiques)",by:1926,d:"4 août 2011, Lyon 3e (acte n° 1098)",dy:2011,job:"Représentant",c:"Fort",src:["m50", "insee", "mid", "cbl", "gno"],note:"Marié à Jeanine Blacher le 5 août 1950 à Lyon 3e ; il habitait 115 rue Servient. Son acte de mariage nomme ses parents, Jacques Honthaas et Marie Bayle, et confirme sa naissance en 1926. Il avait des frères, la famille le confirme. L'Insee connaît Martin (1913–1987), Thomas Louis (1920–2008) et Pierre (1923–2004), nés eux aussi à Asasp."},
+ {s:5,n:"Jeanine Blacher",b:"2 janvier 1926, Villeurbanne (Rhône)",by:1926,d:"20 août 2011, Lyon 3e (acte n° 1178)",dy:2011,job:"Mécanicienne-fourreuse",c:"Fort",src:["m50", "insee", "cbb"],note:"L'état civil l'enregistre « Jeannine Alphonsine ». Dernière de six enfants. Elle est morte seize jours après Alfred. Son acte de mariage confirme sa naissance à Villeurbanne. Blacher est une forme ardéchoise de Blachère, « bois de chênes blancs » en occitan."},
+ {s:6,n:"Louis Tauran",b:"23 novembre 1922, Les Mages (Gard)",by:1922,d:"26 avril 1995, Bron (Rhône, acte n° 314)",dy:1995,job:"Fonctionnaire des PTT",c:"Fort",src:["a22","mid","epo"],note:"Louis Marcel à l'état civil. Son acte de naissance le dit fils d'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans. La marge indique ses deux mariages à Lyon : le 26 mars 1946 (2e arrondissement) avec Ilse Anneliese Buchrucker, dite Annie, mère d'Élisabeth ; puis le 30 mars 1954 avec Suzanne Martin, mère de Françoise. Une Élise Antoinette Tauran, née aux Mages le 11 novembre 1927 et morte à Guilherand en 2020, est sa sœur, la famille le confirme."},
  {s:7,n:"Suzanne Martin",b:"22 janvier 1924, Maisonneuve, Rosières (Ardèche)",by:1924,d:"4 janvier 2014, Joyeuse (Ardèche, acte n° 1)",dy:2014,c:"Fort",src:["a24","ins7"],note:"Suzanne Josette Louise à l'état civil. Son acte de naissance (n° 3) nomme ses parents, Marius Victorin Martin et Maria Rose Joséphine Augier. La marge indique son mariage à Lyon le 30 mars 1954 avec Louis Marcel Tauran."},
  {s:14,n:"Marius Victorin Martin",b:"11 décembre 1887, Rieu du Fer, Sagnes-et-Goudoulet (Ardèche)",by:1887,c:"Fort",src:["s87","a24"],job:"Facteur-receveur des Postes et Télégraphes",note:"En poste à Rosières à la naissance de Suzanne, en 1924. Date de décès et mariage encore à trouver."},
  {s:15,n:"Maria Rose Joséphine Augier",b:"28 juillet 1887, Burzet (Ardèche)",by:1887,d:"27 septembre 1973, Rosières (Ardèche)",dy:1973,c:"Fort",src:["b87","a24"],note:"Son décès est noté en marge de son acte de naissance."},
@@ -445,56 +496,70 @@ const P=[
  {s:125,n:"Marie Anne, épouse Haond",b:"",c:"Modéré",src:["b39"],note:"L'acte de 1839 ne donne pas son nom de famille. Elle est alors vivante, à Burzet."},
  {s:126,n:"Jean Baptiste Calichon",b:"",c:"Fort",src:["b39"],job:"Propriétaire",note:"Présent au mariage de sa fille en 1839. Il vit à Colombier."},
  {s:127,n:"Rose Bernard",b:"",c:"Fort",src:["b39"],note:"Vit à Colombier en 1839."},
- {s:10,n:"François Henri Blacher",b:"14 août 1884, Lyon 4e",by:1884,d:"6 janvier 1954, Lyon 4e",dy:1954,c:"Modéré",src:["cbb"],note:"Marié le 26 octobre 1907 à Villeurbanne avec Philiberte Émilie Boucher. Six enfants : Suzanne (1908), Francis (1909), Ernest (1913), Antoine Pierre (1916–1994), Marie Louise (1918–2009) et Jeanine (1926). L'arbre est tenu par une descendante d'Antoine Pierre ; il ne cite pas d'acte pour lui."},
- {s:11,n:"Philiberte Émilie Boucher",b:"26 mai 1889, Villeurbanne",by:1889,d:"10 septembre 1962, Lyon 5e",dy:1962,c:"Modéré",src:["cbb"]},
- {s:20,n:"Antoine Marie Blacher",b:"29 décembre 1860, Lyon 2e",by:1860,d:"22 février 1916, Villeurbanne",dy:1916,c:"Modéré",src:["cbb"],note:"Marié le 23 décembre 1882 à Lyon 5e avec Claudine Guillaume."},
- {s:21,n:"Claudine Guillaume",b:"1er octobre 1862, Lyon 5e",by:1862,c:"Modéré",src:["cbb"],note:"Date de décès non connue."},
- {s:22,n:"Jean François Antoine Boucher",b:"1850",by:1850,c:"Spéculatif",src:["cbb"]},
- {s:23,n:"Marie Alexandrine Mignot",b:"1861",by:1861,d:"1927",dy:1927,c:"Spéculatif",src:["cbb"]},
- {s:40,n:"Alphonse Victorien Blacher, dit Auguste",b:"14 septembre 1822, Chomérac (Ardèche)",by:1822,d:"25 novembre 1906, Vénissieux (Rhône)",dy:1906,c:"Modéré",src:["cbb"],note:"Marié le 5 juillet 1860 à Lyon 5e (acte n° 198). C'est lui qui amène les Blacher d'Ardèche à Lyon. L'arbre cite ses actes aux Archives de l'Ardèche et du Rhône."},
- {s:41,n:"Annie Peguey",b:"1828",by:1828,c:"Spéculatif",src:["cbb"]},
- {s:42,n:"François Guillaume",b:"8 août 1823, Villeurbanne",by:1823,d:"8 janvier 1878, Saint-Rambert-l'Île-Barbe (Lyon)",dy:1878,c:"Modéré",src:["cbb"],note:"Marié le 16 novembre 1844 à Villeurbanne avec Marie Claudine Favre (acte n° 43)."},
- {s:43,n:"Marie Claudine Favre",b:"23 mai 1825, Bourg-en-Bresse (Ain)",by:1825,c:"Modéré",src:["cbb"],note:"Date de décès non connue."},
+ {s:8,n:"Jacques Honthaas",b:"22 novembre 1875, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1875,d:"Avant août 1950",c:"Fort",src:["h75", "m50", "cja", "kun"],note:"Jumeau de Thomas. Marié le 18 février 1908 à Aydius avec Marie Anne Bayle. La famille s'installe ensuite à Asasp, où naît Alfred."},
+ {s:9,n:"Marie Anne Bayle",b:"9 mars 1886, Aydius (Pyrénées-Atlantiques)",by:1886,c:"Modéré",src:["h75", "m50", "kun"],note:"Son nom et son mariage sont sûrs. Sa date de naissance vient de la table d'Aydius, où une seule Marie Anne Bayle est née entre 1883 et 1892. Vivante en 1950, à Abos."},
+ {s:16,n:"Jean-Pierre Honthaas",b:"31 janvier 1843, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1843,job:"Cultivateur",c:"Fort",src:["h43", "h69", "h75", "cja"],note:"Marié le 18 septembre 1869 à Lanne. Sept enfants, dont les jumeaux Thomas et Jacques, et Grat, parti en Californie."},
+ {s:17,n:"Magdelaine Hum",b:"Vers 1845, Arette (Pyrénées-Atlantiques)",by:1845,c:"Fort",src:["h69", "h75", "cja"],note:""},
+ {s:32,n:"Pierre Honthaas",b:"5 janvier 1803, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1803,d:"2 février 1864, Lanne-en-Barétous (Pyrénées-Atlantiques)",dy:1864,job:"Cultivateur",c:"Fort",src:["h36", "h43", "h69", "cja"],note:"L'acte dit « 15 nivôse an XI ». Marié le 23 février 1836 à Lanne."},
+ {s:33,n:"Marie Escoubez, dite Lacazette",b:"Vers 1812, Aramits (Pyrénées-Atlantiques)",by:1812,d:"1862, Lanne-en-Barétous (Pyrénées-Atlantiques)",dy:1862,c:"Fort",src:["h36", "h43", "h69", "cja"],note:""},
+ {s:34,n:"Thomas Hum",b:"",job:"Cultivateur",c:"Fort",src:["h69"],note:"Vivant en 1869, à Arette."},
+ {s:35,n:"Catherine Estournex",b:"",c:"Fort",src:["h69"],note:"Vivante en 1869, à Arette. La lecture de son nom reste à confirmer."},
+ {s:64,n:"Pierre Honthaas",b:"1771",by:1771,d:"1850",dy:1850,job:"Cultivateur",c:"Fort",src:["h36", "cja", "ile"],note:"Vivant en 1836, au mariage de son fils. Ses dates viennent des arbres « cjarassier » et « ileavallon »."},
+ {s:65,n:"Marie Rachou",b:"1778",by:1778,d:"1855",dy:1855,c:"Fort",src:["h36", "cja", "ile"],note:"Mariée en 1796, selon l'arbre « cjarassier »."},
+ {s:66,n:"Grat Escoubez",b:"",job:"Cultivateur",c:"Fort",src:["h36"],note:"Vivant en 1836, à Aramits. Il signe l'acte."},
+ {s:67,n:"Jeanne Poueyredon, dite Lacazette",b:"",c:"Fort",src:["h36"],note:"Vivante en 1836, à Aramits."},
+ {s:130,n:"Jean Rachou",b:"1754",by:1754,d:"1816",dy:1816,c:"Spéculatif",src:["ile"],note:""},
+ {s:131,n:"Engrâce Casamajor",b:"1750",by:1750,d:"1813",dy:1813,c:"Spéculatif",src:["ile"],note:"Nom aussi écrit Casamayou."},
+ {s:10,n:"François Henri Blacher",b:"14 août 1884, Lyon 4e",by:1884,d:"6 janvier 1954, Lyon 4e",dy:1954,job:"Graveur lithographe",c:"Fort",src:["l84", "v07", "m50", "cbb"],note:"Marié le 26 octobre 1907 à Villeurbanne avec Philiberte Émilie Boucher. Six enfants : Suzanne (1908), Francis (1909), Ernest (1913), Antoine Pierre (1916–1994), Marie Louise (1918–2009) et Jeanine (1926)."},
+ {s:11,n:"Philiberte Émilie Boucher",b:"26 mai 1889, Villeurbanne",by:1889,d:"10 septembre 1962, Lyon 5e",dy:1962,job:"Tisseuse",c:"Fort",src:["v89", "v07", "m50", "cbb"]},
+ {s:20,n:"Antoine Marie Blacher",b:"29 décembre 1860, Lyon 2e",by:1860,d:"22 février 1916 selon l'arbre « cblacher », lieu à vérifier",dy:1916,job:"Lithographe",c:"Fort",src:["l60", "l82", "l84", "v07", "cbb"],note:"Né à l'Hôtel-Dieu. Marié le 23 décembre 1882 à Lyon 5e avec Claudine Guillaume. L'arbre le fait mourir à Villeurbanne, mais son nom n'est pas dans la table des décès de cette ville en 1916."},
+ {s:21,n:"Claudine Guillaume",b:"1er octobre 1862, Lyon 5e",by:1862,job:"Couturière",c:"Fort",src:["l62", "l82", "l84", "v07", "cbb"],note:"Vivante en 1907, au mariage de son fils. Date de décès non connue."},
+ {s:22,n:"Jean François Antoine Boucher",b:"Vers 1850",by:1850,job:"Jardinier, puis employé",note:"39 ans en 1889, vivant en 1907. Son lieu de naissance n'est pas connu.",c:"Fort",src:["v89", "v07", "cbb"]},
+ {s:23,n:"Marie Alexandrine Mignot",b:"Vers 1861",by:1861,d:"1927",dy:1927,job:"Tisseuse",note:"28 ans en 1889. Son décès en 1927 vient de l'arbre « cblacher ».",c:"Fort",src:["v89", "v07", "cbb"]},
+ {s:40,n:"Alphonse Victorien Blacher, dit Auguste",b:"14 septembre 1822, Chomérac (Ardèche)",by:1822,d:"25 novembre 1906, Vénissieux (Rhône)",dy:1906,job:"Homme de peine, employé au chemin de fer",c:"Fort",src:["c22", "m60", "l60", "v06", "cbb"],note:"Marié le 5 juillet 1860 à Lyon 5e avec Anne Peguey. C'est lui qui amène les Blacher d'Ardèche à Lyon. Ses parents n'étaient pas mariés à sa naissance."},
+ {s:41,n:"Anne Peguey",b:"10 mars 1828, Sérézin (Isère)",by:1828,job:"Couturière",note:"L'arbre « cblacher » l'appelle Annie ; les actes écrivent Anne.",c:"Fort",src:["m60", "l60", "l82", "cbb"]},
+ {s:42,n:"François Guillaume",b:"8 août 1823, Villeurbanne",by:1823,d:"8 janvier 1878, Saint-Rambert-l'Île-Barbe (Lyon)",dy:1878,job:"Tourneur en cuivre, puis syndic des crocheteurs",c:"Fort",src:["v44", "l62", "l82", "cbb"],note:"Marié le 16 novembre 1844 à Villeurbanne. Sa naissance a été enregistrée après coup, par un jugement d'octobre 1844."},
+ {s:43,n:"Marie Claudine Favre",b:"23 mai 1825, Bourg-en-Bresse (Ain)",by:1825,c:"Fort",src:["v44", "l62", "l82", "cbb"],note:"Appelée Marie Favre dans les actes de Lyon. Vivante en 1882. Date de décès non connue."},
  {s:46,n:"Claude Mignot",b:"1833",by:1833,c:"Spéculatif",src:["cbb"]},
  {s:47,n:"Rosalie Ferroir",b:"1833",by:1833,c:"Spéculatif",src:["cbb"]},
- {s:80,n:"Jacques Pierre Blacher",b:"1785",by:1785,c:"Spéculatif",src:["cbb"],note:"Le plus ancien Blacher trouvé, sans doute à Chomérac."},
- {s:81,n:"Marie Louise Cartinbrun",b:"",c:"Spéculatif",src:["cbb"],note:"Nom aussi écrit Cottembron. Aucune date connue."},
- {s:82,n:"Joseph Peguay",b:"1783",by:1783,d:"1844",dy:1844,c:"Spéculatif",src:["cbb"],note:"Marié en 1816."},
- {s:83,n:"Marianne Guillaud Planas",b:"1787",by:1787,d:"1860",dy:1860,c:"Spéculatif",src:["cbb"]},
- {s:84,n:"Antoine Guillaume",b:"1791",by:1791,c:"Spéculatif",src:["cbb"],note:"Marié en 1813 à Villeurbanne avec Marie Bessenet, selon l'arbre « cblacher »."},
- {s:85,n:"Marie Bessenet",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
- {s:86,n:"François Favre",b:"1793",by:1793,d:"1826",dy:1826,c:"Spéculatif",src:["cbb"]},
- {s:87,n:"Victoire Petit",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
- {s:168,n:"Jean Marie Guillaume",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue. L'arbre ne précise pas s'il était marié à Jeanne Laffet."},
- {s:169,n:"Jeanne Laffet",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
- {s:170,n:"Benoit Bessenet",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue. L'arbre ne précise pas s'il était marié à Anne Marechal."},
- {s:171,n:"Anne Marechal",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
+ {s:80,n:"Jacques Pierre Blacher",b:"Vers 1785",by:1785,job:"Tisserand",c:"Fort",src:["c22", "m60", "cbb"],note:"37 ans en 1822, à la Vialatte, à Chomérac. Encore vivant en 1860, à Beauchastel (Ardèche)."},
+ {s:81,n:"Marie Louise Cartinbrun",b:"",job:"Journalière",c:"Fort",src:["c22", "m60", "v06", "cbb"],note:"Vivante en 1860, à Crest (Drôme). Son nom est aussi écrit Cottembron."},
+ {s:82,n:"Joseph Peguey",b:"1783",by:1783,d:"8 avril 1844, Sérézin (Isère)",dy:1844,c:"Fort",src:["m60", "cbb"],note:"Son année de naissance et son mariage en 1816 viennent de l'arbre « cblacher »."},
+ {s:83,n:"Marianne Planaz",b:"1787",by:1787,d:"1860",dy:1860,job:"Cultivatrice",note:"Vivante en juillet 1860, à Sérézin. L'arbre « cblacher » l'appelle Guillaud Planas.",c:"Fort",src:["m60", "cbb"]},
+ {s:84,n:"Antoine Guillaume",b:"1791",by:1791,job:"Meunier",c:"Fort",src:["v13", "v44", "cbb"],note:"Marié le 31 mars 1813 à Villeurbanne. Vivant en 1844, aux Charpennes."},
+ {s:85,n:"Marie Bessonnay",b:"",c:"Fort",src:["v13", "v44", "cbb"],note:"Le nom est aussi écrit Bessenet. Vivante en 1844."},
+ {s:86,n:"François Favre",b:"1793",by:1793,d:"25 mai 1826, Bourg-en-Bresse (Ain)",dy:1826,job:"Gendarme",c:"Fort",src:["v44", "cbb"]},
+ {s:87,n:"Victoire Petit",b:"",job:"Aubergiste aux Charpennes",c:"Fort",src:["v44", "cbb"],note:"Remariée avant 1844."},
+ {s:168,n:"Jean Marie Guillaume",b:"",c:"Fort",src:["v13", "cbb"],note:"Mort avant 1813. Père d'Antoine avec Jeanne Laffet, selon l'acte de mariage de leur fils."},
+ {s:169,n:"Jeanne Laffet",b:"",c:"Fort",src:["v13", "cbb"],note:"Morte avant 1813."},
+ {s:170,n:"Benoît Bessonnay",b:"",c:"Fort",src:["v13", "cbb"],note:"Mort avant 1813."},
+ {s:171,n:"Anne Maréchal",b:"",c:"Fort",src:["v13", "cbb"],note:"Vivante en 1813, présente au mariage de sa fille."},
  {s:172,n:"Claude Marie Favre",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
  {s:173,n:"Jeanne Marie Rivoire",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
  {s:12,n:"Antoine Tauran",b:"11 septembre 1887, Freix-Anglards (Cantal)",by:1887,d:"3 mai 1960, Vals-les-Bains (Ardèche)",dy:1960,job:"Cordonnier",c:"Modéré",src:["a22","epo"],note:"A fait la Grande Guerre. Marié le 6 avril 1921 à Freix-Anglards ; il habitait alors aux Mages (Gard)."},
  {s:13,n:"Maria Rebeyrol",b:"16 avril 1890, Freix-Anglards (Cantal)",by:1890,d:"3 mai 1977, Villeneuve-de-Berg (Ardèche)",dy:1977,c:"Modéré",src:["a22","epo"],note:""},
- {s:24,n:"Antoine Sylvain Tauran",b:"18 août 1848, Calviac ou Vayrac (Lot)",by:1848,d:"7 août 1909, Freix-Anglards (Cantal)",dy:1909,job:"Cultivateur, taupier, vendangeur dans l'Hérault",c:"Modéré",src:["epo"],note:"Marié le 26 janvier 1870 à Freix-Anglards ; orphelin, il était assisté de son grand-père Antoine. Contrat chez Me Émile Bastid, à Saint-Cernin. C'est lui qui fait passer la famille du Lot au Cantal."},
+ {s:24,n:"Antoine Sylvain Tauran",b:"18 août 1848, Vayrac, Calviac (Lot)",by:1848,d:"7 août 1909, Freix-Anglards (Cantal)",dy:1909,job:"Cultivateur, taupier, vendangeur dans l'Hérault",c:"Fort",src:["s18", "epo"],note:"Marié le 26 janvier 1870 à Freix-Anglards ; orphelin, il était assisté de son grand-père Antoine. Contrat chez Me Émile Bastid, à Saint-Cernin. C'est lui qui fait passer la famille du Lot au Cantal."},
  {s:25,n:"Marie Longeon",b:"27 février 1849, Freix-Anglards (Cantal)",by:1849,d:"29 mai 1939, Ayrens (Cantal)",dy:1939,c:"Modéré",src:["epo"],note:""},
- {s:26,n:"Pierre Louis Rebeyrol",b:"15 juillet 1857, Castagnié, Calviac (Lot)",by:1857,d:"9 novembre 1924, Freix-Anglards (Cantal)",dy:1924,job:"Cultivateur",c:"Modéré",src:["epo"],note:"Marié le 28 septembre 1887 à Freix-Anglards ; contrat chez Me Couderc, à Aurillac. Né à Calviac comme les Tauran."},
+ {s:26,n:"Pierre Louis Rebeyrol",b:"15 juillet 1857, Castagnié, Calviac (Lot)",by:1857,d:"9 novembre 1924, Freix-Anglards (Cantal)",dy:1924,job:"Cultivateur",c:"Fort",src:["t57", "epo"],note:"Marié le 28 septembre 1887 à Freix-Anglards ; contrat chez Me Couderc, à Aurillac. Né à Calviac comme les Tauran."},
  {s:27,n:"Marie Elizabeth Poux",b:"14 octobre 1853, Laboutat, Saint-Illide (Cantal)",by:1853,d:"26 janvier 1931, Sarrus, Freix-Anglards (Cantal)",dy:1931,c:"Modéré",src:["epo"],note:""},
- {s:48,n:"Antoine Tauran",b:"29 octobre 1815, Lacaze, Calviac (Lot)",by:1815,d:"7 septembre 1868, Mascourt, Sousceyrac (Lot)",dy:1868,job:"Cultivateur",c:"Modéré",src:["epo"],note:"Marié le 2 mars 1848 à Comiac avec Justine Lafage, remarié en 1862 à Sousceyrac."},
- {s:49,n:"Justine Lafage",b:"2 février 1827, Nauvioles, Comiac (Lot)",by:1827,d:"6 mai 1854, Vayrac, Calviac (Lot)",dy:1854,c:"Modéré",src:["epo"],note:"Morte à 27 ans."},
+ {s:48,n:"Antoine Tauran",b:"29 octobre 1815, Lacaze, Calviac (Lot)",by:1815,d:"7 septembre 1868, Mascourt, Sousceyrac (Lot)",dy:1868,job:"Cultivateur",c:"Fort",src:["t15", "t48", "s18", "t68", "epo"],note:"Marié le 2 mars 1848 à Comiac avec Justine Lafage, remarié en 1862 à Sousceyrac avec Marie Ségérie."},
+ {s:49,n:"Justine Lafage",b:"2 février 1827, Nauvioles, Comiac (Lot)",by:1827,d:"6 mai 1854, Vayrac, Calviac (Lot)",dy:1854,c:"Fort",src:["t27", "t48", "s18", "t54", "epo"],note:"Morte à 27 ans. Un fils, Louis, est mort à cinq mois, en octobre de la même année."},
  {s:50,n:"Jacques Longeon",b:"1823",by:1823,d:"1860",dy:1860,c:"Spéculatif",src:["epo"]},
  {s:51,n:"Marie Vialard",b:"1823",by:1823,d:"1902",dy:1902,c:"Spéculatif",src:["epo"]},
- {s:52,n:"Jean Pierre Rebeyrol",b:"1817",by:1817,d:"1892",dy:1892,c:"Spéculatif",src:["epo"]},
- {s:53,n:"Suzanne Arnal",b:"1828",by:1828,d:"1885",dy:1885,c:"Spéculatif",src:["epo"]},
+ {s:52,n:"Jean Pierre Rebeyrol",b:"1817",by:1817,d:"1892",dy:1892,job:"Cultivateur",note:"40 ans en 1857. Sa date de décès vient de l'arbre « epozet ».",c:"Fort",src:["t57", "epo"]},
+ {s:53,n:"Suzanne Arnal",b:"1828",by:1828,d:"1885",dy:1885,note:"30 ans en 1857. Sa date de décès vient de l'arbre « epozet ».",c:"Fort",src:["t57", "epo"]},
  {s:54,n:"Jean Pierre Poux",b:"1824",by:1824,d:"1899",dy:1899,c:"Spéculatif",src:["epo"]},
  {s:55,n:"Antoinette Longuevergne",b:"1818",by:1818,d:"1889",dy:1889,c:"Spéculatif",src:["epo"]},
- {s:96,n:"Antoine Tauran",b:"1794",by:1794,d:"1876",dy:1876,c:"Spéculatif",src:["epo"],note:"Il assiste son petit-fils Antoine Sylvain à son mariage en 1870."},
- {s:97,n:"Marguerite Honorée Capmau",b:"1795",by:1795,d:"1837",dy:1837,c:"Spéculatif",src:["epo"]},
- {s:98,n:"Antoine Lafage, dit Lie",b:"1789",by:1789,d:"1830",dy:1830,c:"Spéculatif",src:["epo"]},
- {s:99,n:"Marie Daval",b:"1791",by:1791,d:"1864",dy:1864,c:"Spéculatif",src:["epo"]},
+ {s:96,n:"Antoine Tauran",b:"Vers 1793",by:1793,d:"1876",dy:1876,job:"Propriétaire, adjoint au maire de Calviac",c:"Fort",src:["t15", "t48", "t68", "epo"],note:"22 ans en 1815, à Lacaze. Il assiste son petit-fils Antoine Sylvain à son mariage en 1870. Son décès en 1876 n'est pas dans la table de Calviac."},
+ {s:97,n:"Marie Honorée Capmau",b:"Vers 1795, commune de Siran (Cantal)",by:1795,d:"15 mai 1837, Lacaze, Calviac (Lot)",dy:1837,c:"Fort",src:["t15", "t48", "t37", "epo"]},
+ {s:98,n:"Antoine Lafage, dit Lie",b:"1789",by:1789,d:"7 septembre 1830",dy:1830,job:"Cultivateur",c:"Fort",src:["t27", "t48", "epo"]},
+ {s:99,n:"Marie Daval",b:"1791",by:1791,d:"1864",dy:1864,c:"Fort",src:["t27", "t48", "epo"]},
  {s:100,n:"Pierre Longeon",b:"1790",by:1790,d:"1862",dy:1862,c:"Spéculatif",src:["epo"]},
  {s:101,n:"Marie Anne Deplagnes",b:"1785",by:1785,d:"1840",dy:1840,c:"Spéculatif",src:["epo"]},
  {s:102,n:"Étienne Vialard",b:"1784",by:1784,d:"1859",dy:1859,c:"Spéculatif",src:["epo"]},
  {s:103,n:"Anne Penayne",b:"1784",by:1784,d:"1867",dy:1867,c:"Spéculatif",src:["epo"]},
- {s:104,n:"Jean Ribeyrol",b:"1794",by:1794,d:"1875",dy:1875,c:"Spéculatif",src:["epo"]},
- {s:105,n:"Catherine Ver",b:"1799",by:1799,d:"1835",dy:1835,c:"Spéculatif",src:["epo"],note:"Écrit aussi Vern."},
+ {s:104,n:"Jean Ribeyrol",b:"1794",by:1794,d:"21 juin 1875, Castagné, Calviac (Lot)",dy:1875,note:"La date vient de la table des décès de Calviac.",c:"Modéré",src:["t35", "epo"]},
+ {s:105,n:"Catherine Vers",b:"1799",by:1799,d:"1er avril 1835, Castagné, Calviac (Lot)",dy:1835,c:"Modéré",src:["t35", "epo"],note:"Née dans la commune de Siran (Cantal). Le lien avec son fils Jean Pierre vient de l'arbre « epozet »."},
  {s:106,n:"Jean Arnal",b:"1798",by:1798,d:"1874",dy:1874,c:"Spéculatif",src:["epo"]},
  {s:107,n:"Marie Dilhac",b:"1797",by:1797,d:"1835",dy:1835,c:"Spéculatif",src:["epo"]},
  {s:108,n:"Pierre Poux",b:"1789",by:1789,d:"1859",dy:1859,c:"Spéculatif",src:["epo"]},
@@ -503,26 +568,30 @@ const P=[
  {s:111,n:"Hélis Barthélemy",b:"1777",by:1777,d:"1847",dy:1847,c:"Spéculatif",src:["epo"],note:"Prénom aussi écrit Élisabeth."},
  {s:192,n:"Antoine Tauran",b:"1764",by:1764,d:"1831",dy:1831,c:"Spéculatif",src:["epo"],note:"Le plus ancien Tauran trouvé dans la lignée."},
  {s:193,n:"Marie Roudergues",b:"1766",by:1766,d:"1838",dy:1838,c:"Spéculatif",src:["epo"]},
- {s:194,n:"Pierre Capmau",b:"1755",by:1755,d:"1817",dy:1817,c:"Spéculatif",src:["epo"]},
- {s:195,n:"Marie Magdeleine Victoire Larmandie",b:"1772",by:1772,d:"1842",dy:1842,c:"Spéculatif",src:["epo"]},
+ {s:194,n:"Pierre Capmau",b:"1755",by:1755,d:"1817",dy:1817,c:"Fort",src:["t37", "epo"]},
+ {s:195,n:"Marie Magdeleine Victoire Larmandie",b:"1772",by:1772,d:"1842",dy:1842,c:"Fort",src:["t37", "epo"]},
  {s:196,n:"Jean Lafage, dit Lie",b:"1765",by:1765,d:"1832",dy:1832,c:"Spéculatif",src:["epo"],note:"Écrit aussi Fages."},
  {s:197,n:"Marie Viallard",b:"1767",by:1767,d:"1820",dy:1820,c:"Spéculatif",src:["epo"]},
  {s:198,n:"Jean Pierre Daval",b:"1761",by:1761,d:"1829",dy:1829,c:"Spéculatif",src:["epo"]},
  {s:199,n:"Claire Pratoussy",b:"1765",by:1765,d:"1833",dy:1833,c:"Spéculatif",src:["epo"]}
 ];
 const Q=[
- ['Les parents d\'Alfred Honthaas','Demander la copie intégrale de son acte de décès (mairie de Lyon 3e, 2011, n° 1098) : il peut les nommer. Pour son acte de naissance, écrire à la mairie d\'Asasp-Arros : les registres en ligne s\'arrêtent à 1905.'],
- ['Un couple à vérifier : Martin Honthaas et Marianne Etchanchu','Martin (1873-1962), aîné des frères de Lanne, s\'est marié en 1905. Deux garçons d\'Asasp s\'appellent Martin et Thomas, comme lui et son frère. Hypothèse seulement : l\'arbre « cjarassier » ne cite pas d\'enfants pour ce couple.'],
- ['Les autres frères de Lanne','Thomas et Jacques (1875) ont fondé leur famille à Aydius, Grat (1878) en Californie. Jean (1881) vivait aussi en Amérique. Ils sont peu probables comme père d\'Alfred. Si Alfred vient de cette famille, la lignée remonte à Jean-Pierre (1843) et Magdelaine Hum, Pierre (1802-1864) et Marie Escoubez, puis Pierre Honthaas (1771-1850) et Marie Rachou.'],
- ['Un frère d\'Alfred né à Issor ?','L\'Insee connaît Jean Adrien Hontaas, né à Issor le 10 octobre 1916. Sa naissance tombe entre celles de Martin (1913) et de Thomas Louis (1920). Son acte, à la mairie d\'Issor, donne ses parents.'],
+ ['Les parents de Marie Anne Bayle','Demander son acte de naissance à la mairie d\'Aydius (9 mars 1886) : il n\'est pas en ligne. Le couple le plus probable est Martin Bayle, fils de Jean-François Bayle et de Magdelaine Lapoumère, et Marie Louise Bergez, mariés à Aydius le 26 octobre 1884.'],
+ ['Les frères et sœurs d\'Alfred','Demander aux mairies d\'Asasp-Arros (1913, 1920, 1923, 1926) et d\'Issor (Jean Adrien Hontaas, 10 octobre 1916) les actes de naissance. S\'ils nomment Jacques Honthaas et Marie Bayle, la fratrie est prouvée.'],
+ ['Le décès d\'Antoine Marie Blacher','L\'arbre « cblacher » donne le 22 février 1916 à Villeurbanne. La table de 1916 ne contient aucun Blacher. À chercher dans les registres de Lyon.'],
+ ['Les Tauran dans le Cantal','Les registres de Freix-Anglards, Saint-Illide et Ayrens restent à lire sur le site des Archives du Cantal. Le registre matricule d\'Antoine Tauran (classe 1907) dira aussi où il a combattu.'],
+ ['Les parents de Jean François Antoine Boucher','Son mariage avec Marie Alexandrine Mignot, avant 1889, donnera leurs lieux de naissance et leurs parents.'],
  ['Le mariage de Marius Martin et Maria Augier','Avant janvier 1924. Il n\'est pas dans les tables de Burzet déjà lues (1903-1922). À chercher à Sagnes-et-Goudoulet et dans les communes où Marius a été facteur.'],
  ['Les parents de Régis Martin et de Rosalie Volle','Leur mariage, avant 1848, donnera la génération suivante. Il n\'est pas dans les tables de Sagnes-et-Goudoulet ni de Sainte-Eulalie entre 1833 et 1852.'],
- ['Célestin Augier et Rose Jourdan','Les tables d\'Usclades citent un mariage entre Jean Louis Augier et Rosalie Jourdan le 28 septembre 1848. C\'est peut-être le même couple, mais l\'acte n\'a pas été trouvé dans le registre.'],
- ['Antoine Tauran pendant la Grande Guerre','Son registre matricule (classe 1907), aux Archives du Cantal, dira où il a combattu et où il a vécu ensuite.']
+ ['Célestin Augier et Rose Jourdan','Les tables d\'Usclades citent un mariage entre Jean Louis Augier et Rosalie Jourdan le 28 septembre 1848. C\'est peut-être le même couple, mais l\'acte n\'a pas été trouvé dans le registre.']
 ];
 const DONE=[
+ ['Les parents d\'Alfred Honthaas','Jacques Honthaas et Marie Bayle, nommés dans son acte de mariage du 5 août 1950 à Lyon 3e. L\'acte était introuvable par son nom : la table écrit « Montmas ».'],
+ ['Le lien avec les Honthaas de Lanne','Jacques est né à Lanne le 22 novembre 1875, jumeau de Thomas. Quatre actes remontent de lui à Pierre Honthaas (1771-1850) et Marie Rachou.'],
+ ['La branche de Jeanine Blacher','Onze actes lus à Lyon, Villeurbanne, Vénissieux et Chomérac. Ils confirment la lignée jusqu\'aux couples Guillaume et Bessonnay d\'avant 1813. Une seule date ne tient pas : le décès de 1916.'],
+ ['La branche de Louis Tauran dans le Lot','Neuf actes lus à Calviac, Comiac et Sousceyrac. Toutes les dates de l\'arbre « epozet » vérifiées sont justes. Antoine Sylvain est né à Vayrac, un hameau de Calviac.'],
+ ['La sœur de Louis Tauran','Élise Antoinette, née aux Mages le 11 novembre 1927 et morte à Guilherand en 2020. La famille le confirme.'],
  ['Les parents de Suzanne Martin','Son acte de naissance est en ligne. Il ouvre une branche entière : 22 ancêtres nouveaux, sur les hauts plateaux de l\'Ardèche.'],
- ['Les dates de Louis Tauran','Son acte de naissance aux Mages et le fichier de l\'Insee confirment tout ce que donnait l\'arbre « epozet ».'],
  ['Le mariage de Louis et de Suzanne','Le 30 mars 1954 à Lyon, noté en marge de leurs deux actes de naissance.'],
  ['La date de décès de Jeanine Blacher','Le 20 août 2011 à Lyon 3e (acte n° 1178) : l\'Insee et l\'arbre « cblacher » disent la même chose.']
 ];
@@ -531,6 +600,8 @@ const F=[
  {t:'Votre frère',a:[['Thierry Honthaas','h','frère'],['Aurélie Noel','','compagne']],k:[['Iban Honthaas','h','enfant de Thierry et Aurélie'],['Camille Honthaas','h','enfant de Thierry et Aurélie']]},
  {t:'Votre tante et vos cousins',a:[['Élisabeth Pozet','t','née Tauran, demi-sœur de Françoise'],['Pierre Freysson','','son premier mari']],k:[['Laurent Freysson','t','cousin'],['Sandrine Freysson','t','cousine']],n:'Élisabeth est la fille de Louis Tauran et de sa première épouse, Annie Buchrucker. C\'est très probablement elle qui tient l\'arbre « epozet », source de la branche Tauran.'},
  {t:'La famille de Laurent',a:[['Laurent Freysson','t','votre cousin'],['Emmanuelle Freysson','','son épouse']],k:[['Victor Freysson','t','leur fils'],['Juliette Freysson','t','leur fille']],g:[['Edgar Freysson','t','né en 2025, fils de Victor et de Manon'],['Abel Laurent Kossi','t','né en 2026, fils de Juliette et de Manu']]},
+ {t:'Alfred et ses frères et sœur',w:1,a:[['Jacques Honthaas','h','son père, né en 1875'],['Marie Anne Bayle','h','sa mère, née en 1886']],k:[['Marie-Louise Honthaas','h','1911–1996'],['Martin Honthaas','h','1913–1987'],['Jean Adrien Hontaas','h','né en 1916 à Issor, à confirmer'],['Thomas Louis Honthaas','h','1920–2008'],['Pierre Honthaas','h','1923–2004'],['Alfred Honthaas','h','votre grand-père, 1926–2011']],n:'La famille confirme qu\'Alfred avait des frères. L\'arbre « kunz » donne Marie-Louise comme fille de Jacques et de Marie Bayle. Martin, Thomas Louis et Pierre portent le même nom et sont nés à Asasp comme Alfred. Leurs actes de naissance restent à demander.'},
+ {t:'Louis et sa sœur',w:1,a:[['Antoine Tauran','t','son père, 1887–1960'],['Maria Rebeyrol','t','sa mère, 1890–1977']],k:[['Louis Tauran','t','votre grand-père, 1922–1995'],['Élise Antoinette Tauran','t','votre grand-tante, 1927–2020']]},
  {t:'Jeanine et ses frères et sœurs',w:1,a:[['François Henri Blacher','b','son père, 1884–1954'],['Philiberte Émilie Boucher','b','sa mère, 1889–1962']],k:[['Suzanne Blacher','b','née en 1908'],['Francis Blacher','b','né en 1909'],['Ernest Blacher','b','né en 1913'],['Antoine Pierre Blacher','b','1916–1994'],['Marie-Louise Blacher','b','votre grand-tante, 1918–2009'],['Jeanine Blacher','b','votre grand-mère, 1926–2011']],n:'Les six enfants viennent de l\'arbre « cblacher », tenu par une descendante d\'Antoine Pierre. L\'arbre ne cite pas d\'acte pour eux : leurs dates restent à confirmer.'}
 ];
 
@@ -664,9 +735,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull()&&!sheet.classList.c
 $('fanHome').onclick=()=>{state.root=1;drawFan()};
 
 /* actes */
-const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-act="${k}"><span class="pic"${a.i?` style="background-image:url(actes/${a.i}.jpg)"`:''}>${a.i?'':'Image à consulter sur le site des Archives du Gard'}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`};
+const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-act="${k}">${a.i?`<span class="pic" style="background-image:url(actes/${a.i}.jpg)"></span>`:''}<span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`};
 const vue=$('vue');
-function openAct(k){const a=ACT[k],x=S[k];vue.innerHTML=`<div class="in${a.i?'':' sans'}">${a.i?`<img src="actes/${a.i}.jpg" alt="${esc(a.t)}, acte manuscrit">`:''}<div class="side"><small class="muted">${esc(a.d)}</small><h3>${esc(a.t)}</h3><p>${esc(a.v)}</p><p style="font-size:14.5px">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></p>${a.i?'<p class="muted" style="font-size:13px">Image : Archives départementales de l\'Ardèche, Licence Ouverte 2.0, page recadrée.</p>':''}<button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal();vue.scrollTop=0}
+function openAct(k){const a=ACT[k],x=S[k];vue.innerHTML=`<div class="in${a.i?'':' sans'}">${a.i?`<img src="actes/${a.i}.jpg" alt="${esc(a.t)}, acte manuscrit">`:''}<div class="side"><small class="muted">${esc(a.d)}</small><h3>${esc(a.t)}</h3><p>${esc(a.v)}</p><p style="font-size:14.5px">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></p>${a.i?'<p class="muted" style="font-size:13px">Image : Archives départementales '+(a.o||'de l\'Ardèche')+', Licence Ouverte 2.0, page recadrée.</p>':'<p class="muted" style="font-size:13px">Le lien ouvre la page du registre sur le site des Archives.</p>'}<button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal();vue.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
 vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-close]'))vue.close()});
 /* fiche */
@@ -740,23 +811,24 @@ $('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 
 /* lieux */
 const ROUTES=[
- {v:'hon',t:'Les Honthaas',p:'Un nom de maison béarnais, de la vallée de Barétous à la vallée d\'Aspe.',st:[['1869','Jean-Pierre Honthaas épouse Magdelaine Hum, lien avec Alfred non prouvé'],['1913','Martin Honthaas naît à Asasp-Arros, frère possible d\'Alfred'],['1926','Alfred naît à Asasp-Arros, dans la vallée d\'Aspe'],['2011','Alfred meurt à Lyon 3e']]},
+ {v:'hon',t:'Les Honthaas',p:'Un nom de maison béarnais, de la vallée de Barétous à la vallée d\'Aspe.',st:[['1803','Pierre Honthaas naît à Lanne-en-Barétous'],['1875','Jacques et son jumeau Thomas naissent à Lanne'],['1908','Jacques épouse Marie Anne Bayle à Aydius'],['1950','Alfred, né à Asasp, épouse Jeanine à Lyon']]},
  {v:'bla',t:'Les Blacher',p:'Un nom ardéchois, « le bois de chênes blancs » en occitan.',st:[['1822','Alphonse Victorien Blacher naît à Chomérac (Ardèche)'],['1860','Il se marie à Lyon 5e'],['1907','François Henri épouse Philiberte Boucher à Villeurbanne'],['1926','Jeanine naît à Villeurbanne']]},
  {v:'tau',t:'Les Tauran',p:'Du Lot au Cantal, puis au Gard et à l\'Ardèche.',st:[['1764','Antoine Tauran, le plus ancien de la lignée, dans le Lot'],['1870','Antoine Sylvain se marie à Freix-Anglards (Cantal)'],['1921','Antoine, cordonnier, vit aux Mages (Gard)'],['1995','Louis meurt à Bron, près de Lyon']]},
  {v:'mar',t:'Les Martin',p:'Des meuniers et cultivateurs des hauts plateaux de l\'Ardèche, descendus vers Rosières.',st:[['1839','Bénézet Haond, meunier, se marie à Burzet'],['1877','Adrien Joseph Martin se marie à Sagnes-et-Goudoulet'],['1924','Suzanne naît à Rosières, où son père Marius est facteur-receveur'],['2014','Suzanne meurt à Joyeuse']]}
 ];
 $('routes').innerHTML=ROUTES.map(r=>`<div class="route" style="background:color-mix(in srgb,var(--${r.v}) 70%,var(--card))"><h3>${r.t}</h3><p>${r.p}</p><ol>${r.st.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>`).join('');
-const PL={'Pyrénées-Atlantiques':['Asasp-Arros'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg','Burzet','Sagnes-et-Goudoulet','Usclades','Cros-de-Géorand','Saint-Martial','Colombier'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
+const PL={'Pyrénées-Atlantiques':['Lanne-en-Barétous','Asasp-Arros','Aydius','Arette','Aramits'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg','Burzet','Sagnes-et-Goudoulet','Usclades','Cros-de-Géorand','Saint-Martial','Colombier'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens','Siran'],'Isère':['Sérézin'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
 const dep=Object.entries(PL).map(([d,ls])=>{const hits=[];P.forEach(p=>[p.b,p.d].forEach(t=>{if(t&&ls.some(l=>t.includes(l)))hits.push(ls.find(l=>t.includes(l)))}));return[d,hits]}).sort((a,b)=>b[1].length-a[1].length);
 const mx=Math.max(...dep.map(d=>d[1].length));
 $('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${(u=>u.slice(0,5).join(', ')+(u.length>5?'…':''))([...new Set(h)])}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
 
 /* famille */
 const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'tau',b:'bla',m:'mar'}[c],3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
-$('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
+$('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w&&g.k.length>2?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
 
 /* pistes */
-$('acts9').innerHTML=Object.keys(ACT).map(actCard).join('');
+$('nact').textContent=Object.keys(ACT).length;
+$('acts9').innerHTML=[['hon','Les Honthaas'],['bla','Les Blacher'],['tau','Les Tauran'],['mar','Les Martin']].map(([v,n])=>{const k=Object.keys(ACT).filter(k=>ACT[k].l===v),a=k.filter(k=>ACT[k].i),b=k.filter(k=>!ACT[k].i);return`<h4 class="actl"><i style="background:var(--${v})"></i>${n}</h4>${a.length?`<div class="acts9${a.length%4?'':' c4'}">${a.map(actCard).join('')}</div>`:''}${b.length?`<div class="actrow${b.length===5?' r3':''}">${b.map(actCard).join('')}</div>`:''}`}).join('');
 $('done').innerHTML=DONE.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('qs').innerHTML=Q.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('comp').innerHTML=Array.from({length:maxG-1},(_,i)=>i+2).map(g=>{const n=2**(g-1),f=P.filter(p=>gen(p.s)===g).length;return`<div><span>Génération ${g}</span><div class="t"><i style="width:${f/n*100}%"></i></div><span>${f} / ${n}</span></div>`}).join('');
