@@ -207,6 +207,7 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .route li b{font-variant-numeric:tabular-nums}
 .deps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:16px}
 .dep{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:15px}
+@media(min-width:1001px){.deps.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dep .t{height:12px;background:var(--chip);border-radius:99px;overflow:hidden}
 .dep .t i{display:block;height:100%;background:var(--acc);border-radius:99px;opacity:.55}
 .dep small{display:block;color:var(--soft);font-size:12.5px}
@@ -365,10 +366,10 @@ nav.mob{display:none}
    <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
   </div>
   <h3 id="les-actes" style="margin:26px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
-  <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes d'état civil lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
+  <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
   <div id="acts9"></div>
   <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
-  <footer>Recherches de décembre 2026 dans des sources publiques. Les branches Honthaas, Blacher, Tauran (partie du Lot) et Martin s'appuient sur des actes originaux. La partie du Cantal et les générations les plus anciennes viennent encore d'arbres publics.</footer>
+  <footer>Recherches de décembre 2026 dans des sources publiques. Les branches Honthaas, Blacher, Tauran et Martin s'appuient sur des actes originaux. Les générations les plus anciennes viennent encore en partie d'arbres publics.</footer>
  </section>
 </main>
 
@@ -395,6 +396,27 @@ const S={
  v06:{t:"Acte de décès d'Alphonse Blacher, Vénissieux, 1906, n° 109 (Archives du Rhône, 4E12258)",u:"https://archives.rhone.fr/ark:/28729/j80chbm9v1rx/c4e45658-1edd-4cfd-abee-744a76b2ccf4"},
  v44:{t:"Acte de mariage Guillaume et Favre, Villeurbanne, 1844, n° 43 (Archives du Rhône, 4E5490)",u:"https://archives.rhone.fr/ark:/28729/jsnm6k847fz1/515e2c28-6828-477d-abe2-9eea09878782"},
  v13:{t:"Acte de mariage Guillaume et Bessonnay, Villeurbanne, 1813, n° 3 (Archives du Rhône, 4E5488)",u:"https://archives.rhone.fr/ark:/28729/f82kzqv43bx7/6f721e08-876b-4b90-9ffc-6a39ff2b1290"},
+ k21:{t:"Acte de mariage Tauran et Rebeyrol, Freix-Anglards, 1921, n° 2 (Archives du Cantal, 5 Mi 700/4)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226206/image/109068/220"},
+ km:{t:"Registre matricule d'Antoine Tauran, classe 1907, n° 578 (Archives du Cantal, 1 R 1672)",u:"https://www.archives.cantal.fr/_recherche-images/show/1958858/image/59886/122"},
+ k87:{t:"Acte de naissance d'Antoine Tauran, Freix-Anglards, 1887, n° 11 (Archives du Cantal, 5 Mi 141/2)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226219/image/109075/183"},
+ k90:{t:"Acte de naissance de Maria Rebeyrol, Freix-Anglards, 1890, n° 9 (Archives du Cantal, 5 Mi 141/2)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226219/image/109075/204"},
+ k39:{t:"Acte de décès de Marie Longeon, Ayrens, 1939, n° 4 (Archives du Cantal, 5 Mi 684/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2224177/image/126633/166"},
+ k31:{t:"Acte de décès de Marie Elisabeth Poux, Freix-Anglards, 1931, n° 1 (Archives du Cantal, 5 Mi 700/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226217/image/109074/141"},
+ k24:{t:"Acte de décès de Pierre Rebeyrol, Freix-Anglards, 1924, n° 11 (Archives du Cantal, 5 Mi 700/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226217/image/109074/112"},
+ k09:{t:"Acte de décès d'Antoine Sylvain Tauran, Freix-Anglards, 1909, n° 7 (Archives du Cantal, 5 Mi 700/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226217/image/109074/15"},
+ k02:{t:"Acte de décès de Marie Vialard, Freix-Anglards, 1902, n° 4 (Archives du Cantal, 5 Mi 141/6)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226212/image/109071/214"},
+ k99:{t:"Acte de décès de Jean Poux, Freix-Anglards, 1899, n° 3 (Archives du Cantal, 5 Mi 141/6)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226212/image/109071/194"},
+ k89:{t:"Acte de décès d'Antoinette Longuevergne, Freix-Anglards, 1889, n° 3 (Archives du Cantal, 5 Mi 141/6)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226212/image/109071/128"},
+ kr7:{t:"Acte de mariage Rebeyrol et Poux, Freix-Anglards, 1887, n° 9 (Archives du Cantal, 5 Mi 141/4)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226209/image/109070/188"},
+ k76:{t:"Acte de décès d'Antoine Tauran, Laroquebrou, 1876, n° 37 (Archives du Cantal, 5 Mi 171/2)",u:"https://www.archives.cantal.fr/_recherche-images/show/2227014/image/109472/33"},
+ k70:{t:"Acte de mariage Tauran et Longeon, Freix-Anglards, 1870, n° 1 (Archives du Cantal, 5 Mi 141/4)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226209/image/109070/41"},
+ k67:{t:"Acte de décès d'Anne Penayne, Freix-Anglards, 1867, n° 7 (Archives du Cantal, 5 Mi 141/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226213/image/109072/312"},
+ k60:{t:"Acte de décès de Jacques Longeon, Freix-Anglards, 1860, n° 2 (Archives du Cantal, 5 Mi 141/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226213/image/109072/263"},
+ k59:{t:"Acte de décès d'Étienne Vialard, Freix-Anglards, 1859, n° 14 (Archives du Cantal, 5 Mi 141/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226213/image/109072/256"},
+ k53:{t:"Acte de naissance de Marie Elizabeth Poux, Saint-Illide, 1853, n° 23 (Archives du Cantal, 5 Mi 358/5)",u:"https://www.archives.cantal.fr/_recherche-images/show/2230816/image/111622/238"},
+ k50:{t:"Acte de mariage Poux et Longuevergne, Saint-Illide, 1850, n° 5 (Archives du Cantal, 5 Mi 359/3)",u:"https://www.archives.cantal.fr/_recherche-images/show/2230822/image/111627/309"},
+ k49:{t:"Acte de naissance de Marie Longeon, Freix-Anglards, 1849, n° 3 (Archives du Cantal, 5 Mi 141/1)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226215/image/109073/244"},
+ k45:{t:"Acte de mariage Longeon et Vialard, Freix-Anglards, 1845, n° 4 (Archives du Cantal, 5 Mi 141/3)",u:"https://www.archives.cantal.fr/_recherche-images/show/2226208/image/109069/173"},
  t57:{t:"Acte de naissance de Pierre Louis Ribayrol, Calviac, 1857, n° 12 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168478/image/167215/2"},
  t68:{t:"Acte de décès d'Antoine Tauran, Sousceyrac, 1868, n° 41 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/99058/image/97767/9"},
  t54:{t:"Acte de décès de Justine Lafage, Calviac, 1854, n° 4 (Archives du Lot)",u:"https://archives.lot.fr/_recherche-images/show/168515/image/167252/1"},
@@ -447,6 +469,27 @@ const ACT={
  v06:{l:"bla",d:"25 novembre 1906",t:"Décès d'Alphonse Blacher, dit Auguste",v:"Journalier à Vénissieux, né à Chomérac le 14 septembre 1822. L'acte écrit le nom de sa mère « Cottembron »."},
  v44:{l:"bla",d:"16 novembre 1844",t:"Mariage de François Guillaume et de Marie Claudine Favre",v:"François, tourneur en cuivre aux Charpennes, né à Villeurbanne le 8 août 1823, est le fils d'Antoine Guillaume, meunier, et de Marie Bessenet. Marie Claudine, née à Bourg le 23 mai 1825, est la fille de feu François Favre, gendarme, et de Victoire Petit, aubergiste."},
  v13:{l:"bla",d:"31 mars 1813",t:"Mariage d'Antoine Guillaume et de Marie Bessonnay",v:"Antoine est le fils de feu Jean Marie Guillaume et de feue Jeanne Laffet. Marie est la fille de feu Benoît Bessonnay et d'Anne Maréchal, présente."},
+ k21:{l:"tau",i:"mariage-tauran-rebeyrol-1921",o:"du Cantal",d:"6 avril 1921",t:"Mariage d'Antoine Tauran et de Maria Rebeyrol",v:"Antoine, cordonnier, vit aux Mages (Gard). Il est le fils de feu Antoine Sylvain Tauran et de Marie Longeon, domiciliée à Ayrens. Maria est la fille de Pierre Louis Rebeyrol et de Marie Elizabeth Poux, de Sarrus."},
+ km:{l:"tau",i:"matricule-antoine-tauran-1907",o:"du Cantal",d:"Classe 1907",t:"Registre matricule d'Antoine Tauran",v:"Cordonnier, 1,69 m, cheveux châtains, yeux bleus, menton à fossette. Artilleur, mobilisé le 3 août 1914, il part pour l'armée d'Orient le 5 novembre 1917. Évacué le 20 novembre 1918, il est démobilisé le 10 juillet 1919 et s'installe aux Mages quatre jours plus tard."},
+ k87:{l:"tau",i:"naissance-antoine-tauran-1887",o:"du Cantal",d:"11 septembre 1887",t:"Naissance d'Antoine Tauran",v:"Enfant d'Antoine Sylvain Tauran, cultivateur, 39 ans, et de Marie Longeon, 38 ans. En marge : décédé à Vals-les-Bains le 3 mai 1960."},
+ k90:{l:"tau",i:"naissance-maria-rebeyrol-1890",o:"du Cantal",d:"16 avril 1890",t:"Naissance de Maria Rebeyrol",v:"Née à Sarrus, commune de Freix-Anglards. Enfant de Pierre Louis Rebeyrol, 32 ans, et de Marie Elizabeth Poux, 36 ans. Son grand-père Jean Poux est témoin. En marge : décédée à Villeneuve-de-Berg le 3 mai 1977."},
+ k39:{l:"tau",i:"deces-marie-longeon-1939",o:"du Cantal",d:"29 mai 1939",t:"Décès de Marie Longeon",v:"Morte à 90 ans dans sa maison du bourg d'Ayrens. Fille de Jacques Longeon et de Marie Vialard, veuve d'Antoine Sylvain Tauran. Son gendre Jean Albert Reynier, maçon, déclare le décès."},
+ k31:{l:"tau",i:"deces-marie-elizabeth-poux-1931",o:"du Cantal",d:"26 janvier 1931",t:"Décès de Marie Elizabeth Poux",v:"Morte à Sarrus, veuve de Pierre Rebeyrol. L'acte la dit née à Saint-Illide le 14 octobre 1853, de Jean Poux et d'Antoinette Longuevergne."},
+ k24:{l:"tau",i:"deces-pierre-louis-rebeyrol-1924",o:"du Cantal",d:"9 novembre 1924",t:"Décès de Pierre Louis Rebeyrol",v:"Mort à Sarrus. L'acte le dit né à Calviac le 15 juillet 1857, de Jean Pierre Rebeyrol et de Suzanne Arnal."},
+ k09:{l:"tau",i:"deces-antoine-sylvain-tauran-1909",o:"du Cantal",d:"7 août 1909",t:"Décès d'Antoine Sylvain Tauran",v:"Cultivateur, originaire de Calviac, mort chez lui à Freix-Anglards. Époux de Marie Longeon, fils de feu Antoine Tauran et de feue Justine Lafage."},
+ k02:{l:"tau",i:"deces-marie-vialard-1902",o:"du Cantal",d:"9 juillet 1902",t:"Décès de Marie Vialard",v:"Morte à 79 ans à Freix-Anglards, veuve de Jacques Longeon, fille de feu Étienne Vialard et de feue Anne Penayne."},
+ k99:{l:"tau",i:"deces-jean-poux-1899",o:"du Cantal",d:"2 février 1899",t:"Décès de Jean Poux",v:"Cultivateur, mort à Sarrus, veuf d'Antoinette Longuevergne. Né dans la commune de Laroquevieille, fils de feu Pierre Poux et de feue Antoinette Raoux."},
+ k89:{l:"tau",i:"deces-antoinette-longuevergne-1889",o:"du Cantal",d:"3 février 1889",t:"Décès d'Antoinette Longuevergne",v:"Morte à Sarrus, épouse de Jean Poux, fille de feu Jean Longuevergne et de feue Élise Barthélemy. L'acte lui donne 61 ans ; elle en avait 71 d'après son acte de mariage."},
+ kr7:{l:"tau",i:"mariage-rebeyrol-poux-1887",o:"du Cantal",d:"28 septembre 1887",t:"Mariage de Pierre Louis Rebeyrol et de Marie Elizabeth Poux",v:"Pierre Louis, cultivateur à Teissières-de-Cornet, est le fils de Jean Pierre Rebeyrol, 70 ans, présent, et de Suzanne Arnal, morte à Calviac le 5 mai 1885. Marie Elizabeth est née à Laboutat le 14 octobre 1853 ; ses parents sont présents."},
+ k76:{l:"tau",i:"deces-antoine-tauran-1876",o:"du Cantal",d:"26 août 1876",t:"Décès d'Antoine Tauran, le grand-père",v:"Mort à Laroquebrou, remarié avec Marthe Courbouleix, fils de feu Antoine Tauran et de feue Marie Roudergue. L'acte lui donne 86 ans, mais celui de 1870 en donnait 73."},
+ k70:{l:"tau",i:"mariage-tauran-longeon-1870",o:"du Cantal",d:"26 janvier 1870",t:"Mariage d'Antoine Sylvain Tauran et de Marie Longeon",v:"Orphelin de 21 ans, Antoine Sylvain est assisté de son grand-père Antoine, commissionnaire à Laroquebrou. Marie, 20 ans, est la fille de feu Jacques Longeon, mort le 1er février 1860, et de Marie Vialard."},
+ k67:{l:"tau",i:"deces-anne-penayne-1867",o:"du Cantal",d:"29 juin 1867",t:"Décès d'Anne Penayne",v:"Morte à Freix-Anglards, née à Bassinhac, veuve d'Étienne Vialard. Fille de feu Étienne Penayne et de feue Anne Lagarde."},
+ k60:{l:"tau",i:"deces-jacques-longeon-1860",o:"du Cantal",d:"1er février 1860",t:"Décès de Jacques Longeon",v:"Terrassier, mort à 36 ans à Freix-Anglards. Né à La Chapelle-Bertin (Haute-Loire), fils de feu Pierre Longeon et de feue Marie Anne de Plagnes."},
+ k59:{l:"tau",i:"deces-etienne-vialard-1859",o:"du Cantal",d:"21 mai 1859",t:"Décès d'Étienne Vialard",v:"Cultivateur, mort à 72 ans dans sa maison de Freix-Anglards. Époux d'Anne Penayne, fils de feu Louis Vialard et de feue Françoise Peyremal (nom à la lecture incertaine)."},
+ k53:{l:"tau",i:"naissance-marie-elizabeth-poux-1853",o:"du Cantal",d:"14 octobre 1853",t:"Naissance de Marie Elizabeth Poux",v:"Née à Laboutat, commune de Saint-Illide, à cinq heures du matin. Enfant de Jean Poux, bouvier, et d'Antoinette Longuevergne."},
+ k50:{l:"tau",i:"mariage-poux-longuevergne-1850",o:"du Cantal",d:"4 juin 1850",t:"Mariage de Jean Poux et d'Antoinette Longuevergne",v:"Jean, bouvier, né à Laroquevieille le 13 décembre 1824, est le fils de Pierre Poux et d'Antoinette Raoux, fermiers, présents. Antoinette, née à Saint-Illide le 23 janvier 1818, est la fille de feu Jean Longuevergne, mort le 25 janvier 1832, et de feue Hélis Barthélemy."},
+ k49:{l:"tau",i:"naissance-marie-longeon-1849",o:"du Cantal",d:"27 février 1849",t:"Naissance de Marie Longeon",v:"Née à midi à Freix-Anglards. Enfant de Jacques Longeon, terrassier, et de Marie Vialard."},
+ k45:{l:"tau",i:"mariage-longeon-vialard-1845",o:"du Cantal",d:"2 avril 1845",t:"Mariage de Jacques Longeon et de Marie Vialard",v:"Jacques, terrassier, est né le 1er juillet 1823 à Larbre, La Chapelle-Bertin (Haute-Loire), de Pierre Longeon, propriétaire, et de Marie Anne de Plagnes, morte à Larbre le 4 février 1840. Marie est née à Bassinhac le 15 janvier 1823, d'Étienne Vialard et d'Anne Penayne."},
  t57:{l:"tau",i:"naissance-pierre-louis-rebeyrol-1857",o:"du Lot",d:"15 juillet 1857",t:"Naissance de Pierre Louis Rebeyrol",v:"Né à Castagné, commune de Calviac. Enfant de Jean Pierre « Ribayrol », 40 ans, et de Suzanne Arnal, 30 ans, cultivateurs."},
  t68:{l:"tau",i:"deces-antoine-tauran-1868",o:"du Lot",d:"7 septembre 1868",t:"Décès d'Antoine Tauran",v:"Cultivateur au Mascourt, 53 ans, originaire de Lacaze à Calviac. Veuf de Justine Lafage, époux de Marie Ségérie, fils d'Antoine Tauran et de feue Honorée Capmau."},
  t54:{l:"tau",i:"deces-justine-lafage-1854",o:"du Lot",d:"6 mai 1854",t:"Décès de Justine Lafage",v:"Morte à Vayrac, commune de Calviac. Épouse d'Antoine Tauran, fille de feu Antoine Lafage et de Marie Daval."},
@@ -536,50 +579,56 @@ const P=[
  {s:171,n:"Anne Maréchal",b:"",c:"Fort",src:["v13", "cbb"],note:"Vivante en 1813, présente au mariage de sa fille."},
  {s:172,n:"Claude Marie Favre",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
  {s:173,n:"Jeanne Marie Rivoire",b:"",c:"Spéculatif",src:["cbb"],note:"Aucune date connue."},
- {s:12,n:"Antoine Tauran",b:"11 septembre 1887, Freix-Anglards (Cantal)",by:1887,d:"3 mai 1960, Vals-les-Bains (Ardèche)",dy:1960,job:"Cordonnier",c:"Modéré",src:["a22","epo"],note:"A fait la Grande Guerre. Marié le 6 avril 1921 à Freix-Anglards ; il habitait alors aux Mages (Gard)."},
- {s:13,n:"Maria Rebeyrol",b:"16 avril 1890, Freix-Anglards (Cantal)",by:1890,d:"3 mai 1977, Villeneuve-de-Berg (Ardèche)",dy:1977,c:"Modéré",src:["a22","epo"],note:""},
- {s:24,n:"Antoine Sylvain Tauran",b:"18 août 1848, Vayrac, Calviac (Lot)",by:1848,d:"7 août 1909, Freix-Anglards (Cantal)",dy:1909,job:"Cultivateur, taupier, vendangeur dans l'Hérault",c:"Fort",src:["s18", "epo"],note:"Marié le 26 janvier 1870 à Freix-Anglards ; orphelin, il était assisté de son grand-père Antoine. Contrat chez Me Émile Bastid, à Saint-Cernin. C'est lui qui fait passer la famille du Lot au Cantal."},
- {s:25,n:"Marie Longeon",b:"27 février 1849, Freix-Anglards (Cantal)",by:1849,d:"29 mai 1939, Ayrens (Cantal)",dy:1939,c:"Modéré",src:["epo"],note:""},
- {s:26,n:"Pierre Louis Rebeyrol",b:"15 juillet 1857, Castagnié, Calviac (Lot)",by:1857,d:"9 novembre 1924, Freix-Anglards (Cantal)",dy:1924,job:"Cultivateur",c:"Fort",src:["t57", "epo"],note:"Marié le 28 septembre 1887 à Freix-Anglards ; contrat chez Me Couderc, à Aurillac. Né à Calviac comme les Tauran."},
- {s:27,n:"Marie Elizabeth Poux",b:"14 octobre 1853, Laboutat, Saint-Illide (Cantal)",by:1853,d:"26 janvier 1931, Sarrus, Freix-Anglards (Cantal)",dy:1931,c:"Modéré",src:["epo"],note:""},
+ {s:12,n:"Antoine Tauran",b:"11 septembre 1887, Freix-Anglards (Cantal)",by:1887,d:"3 mai 1960, Vals-les-Bains (Ardèche)",dy:1960,job:"Cordonnier",c:"Fort",src:["k87", "k21", "km", "a22", "epo"],note:"Artilleur pendant la Grande Guerre : mobilisé le 3 août 1914, il part pour l'armée d'Orient en novembre 1917 et rentre en décembre 1918, après un passage à l'hôpital de Sidi Fathallah. Cordonnier au Martinet (Gard) dès 1911, puis aux Mages en juillet 1919. Marié le 6 avril 1921 à Freix-Anglards."},
+ {s:13,n:"Maria Rebeyrol",b:"16 avril 1890, Sarrus, Freix-Anglards (Cantal)",by:1890,d:"3 mai 1977, Villeneuve-de-Berg (Ardèche)",dy:1977,c:"Fort",src:["k90", "k21", "a22", "epo"],note:"Mariée le 6 avril 1921 à Freix-Anglards."},
+ {s:24,n:"Antoine Sylvain Tauran",b:"18 août 1848, Vayrac, Calviac (Lot)",by:1848,d:"7 août 1909, Freix-Anglards (Cantal)",dy:1909,job:"Cultivateur, taupier, vendangeur dans l'Hérault",c:"Fort",src:["s18", "k70", "k09", "epo"],note:"Marié le 26 janvier 1870 à Freix-Anglards ; orphelin, il était assisté de son grand-père Antoine. C'est lui qui fait passer la famille du Lot au Cantal. Les métiers de taupier et de vendangeur viennent de l'arbre « epozet »."},
+ {s:25,n:"Marie Longeon",b:"27 février 1849, Freix-Anglards (Cantal)",by:1849,d:"29 mai 1939, Ayrens (Cantal)",dy:1939,c:"Fort",src:["k49", "k70", "k39", "epo"],note:"Morte à 90 ans chez elle, au bourg d'Ayrens. Son acte de décès la fait naître le 26 février ; l'acte de naissance dit le 27."},
+ {s:26,n:"Pierre Louis Rebeyrol",b:"15 juillet 1857, Castagnié, Calviac (Lot)",by:1857,d:"9 novembre 1924, Sarrus, Freix-Anglards (Cantal)",dy:1924,job:"Cultivateur",c:"Fort",src:["t57", "kr7", "k24", "epo"],note:"Marié le 28 septembre 1887 à Freix-Anglards. Né à Calviac comme les Tauran, il vivait alors à Teissières-de-Cornet."},
+ {s:27,n:"Marie Elizabeth Poux",b:"14 octobre 1853, Laboutat, Saint-Illide (Cantal)",by:1853,d:"26 janvier 1931, Sarrus, Freix-Anglards (Cantal)",dy:1931,c:"Fort",src:["k53", "kr7", "k31", "epo"],note:"Mariée le 28 septembre 1887 à Freix-Anglards, en présence de ses parents."},
  {s:48,n:"Antoine Tauran",b:"29 octobre 1815, Lacaze, Calviac (Lot)",by:1815,d:"7 septembre 1868, Mascourt, Sousceyrac (Lot)",dy:1868,job:"Cultivateur",c:"Fort",src:["t15", "t48", "s18", "t68", "epo"],note:"Marié le 2 mars 1848 à Comiac avec Justine Lafage, remarié en 1862 à Sousceyrac avec Marie Ségérie."},
  {s:49,n:"Justine Lafage",b:"2 février 1827, Nauvioles, Comiac (Lot)",by:1827,d:"6 mai 1854, Vayrac, Calviac (Lot)",dy:1854,c:"Fort",src:["t27", "t48", "s18", "t54", "epo"],note:"Morte à 27 ans. Un fils, Louis, est mort à cinq mois, en octobre de la même année."},
- {s:50,n:"Jacques Longeon",b:"1823",by:1823,d:"1860",dy:1860,c:"Spéculatif",src:["epo"]},
- {s:51,n:"Marie Vialard",b:"1823",by:1823,d:"1902",dy:1902,c:"Spéculatif",src:["epo"]},
- {s:52,n:"Jean Pierre Rebeyrol",b:"1817",by:1817,d:"1892",dy:1892,job:"Cultivateur",note:"40 ans en 1857. Sa date de décès vient de l'arbre « epozet ».",c:"Fort",src:["t57", "epo"]},
- {s:53,n:"Suzanne Arnal",b:"1828",by:1828,d:"1885",dy:1885,note:"30 ans en 1857. Sa date de décès vient de l'arbre « epozet ».",c:"Fort",src:["t57", "epo"]},
- {s:54,n:"Jean Pierre Poux",b:"1824",by:1824,d:"1899",dy:1899,c:"Spéculatif",src:["epo"]},
- {s:55,n:"Antoinette Longuevergne",b:"1818",by:1818,d:"1889",dy:1889,c:"Spéculatif",src:["epo"]},
- {s:96,n:"Antoine Tauran",b:"Vers 1793",by:1793,d:"1876",dy:1876,job:"Propriétaire, adjoint au maire de Calviac",c:"Fort",src:["t15", "t48", "t68", "epo"],note:"22 ans en 1815, à Lacaze. Il assiste son petit-fils Antoine Sylvain à son mariage en 1870. Son décès en 1876 n'est pas dans la table de Calviac."},
+ {s:50,n:"Jacques Longeon",b:"1er juillet 1823, Larbre, La Chapelle-Bertin (Haute-Loire)",by:1823,d:"1er février 1860, Freix-Anglards (Cantal)",dy:1860,job:"Terrassier",note:"Marié le 2 avril 1845 à Freix-Anglards. Venu de Haute-Loire, il meurt à 36 ans.",c:"Fort",src:["k45", "k60", "k70", "epo"]},
+ {s:51,n:"Marie Vialard",b:"15 janvier 1823, Bassinhac, Freix-Anglards (Cantal)",by:1823,d:"9 juillet 1902, Freix-Anglards (Cantal)",dy:1902,note:"Veuve à 37 ans.",c:"Fort",src:["k45", "k02", "k70", "epo"]},
+ {s:52,n:"Jean Pierre Rebeyrol",b:"1817",by:1817,d:"1892",dy:1892,job:"Cultivateur",note:"40 ans en 1857, 70 ans et présent au mariage de son fils en 1887. Sa date de décès vient de l'arbre « epozet ».",c:"Fort",src:["t57", "kr7", "epo"]},
+ {s:53,n:"Suzanne Arnal",b:"1828",by:1828,d:"5 mai 1885, Calviac (Lot)",dy:1885,note:"30 ans en 1857. Sa date de décès est donnée par l'acte de mariage de son fils.",c:"Fort",src:["t57", "kr7", "epo"]},
+ {s:54,n:"Jean Poux",b:"13 décembre 1824, Laroquevieille (Cantal)",by:1824,d:"2 février 1899, Sarrus, Freix-Anglards (Cantal)",dy:1899,job:"Bouvier, puis cultivateur",note:"Marié le 4 juin 1850 à Saint-Illide. Les actes le nomment Jean ; l'arbre « epozet » écrit Jean Pierre.",c:"Fort",src:["k50", "k99", "k53", "epo"]},
+ {s:55,n:"Antoinette Longuevergne",b:"23 janvier 1818, Saint-Illide (Cantal)",by:1818,d:"3 février 1889, Sarrus, Freix-Anglards (Cantal)",dy:1889,note:"Aussi appelée Toinette. Son acte de décès lui donne dix ans de moins.",c:"Fort",src:["k50", "k89", "k53", "epo"]},
+ {s:96,n:"Antoine Tauran",b:"Vers 1793",by:1793,d:"26 août 1876, Laroquebrou (Cantal)",dy:1876,job:"Propriétaire, adjoint au maire de Calviac, puis commissionnaire",c:"Fort",src:["t15", "t48", "t68", "k70", "k76", "epo"],note:"22 ans en 1815, à Lacaze. Remarié avec Marthe Courbouleix, il finit sa vie à Laroquebrou, d'où il vient assister son petit-fils à son mariage en 1870."},
  {s:97,n:"Marie Honorée Capmau",b:"Vers 1795, commune de Siran (Cantal)",by:1795,d:"15 mai 1837, Lacaze, Calviac (Lot)",dy:1837,c:"Fort",src:["t15", "t48", "t37", "epo"]},
  {s:98,n:"Antoine Lafage, dit Lie",b:"1789",by:1789,d:"7 septembre 1830",dy:1830,job:"Cultivateur",c:"Fort",src:["t27", "t48", "epo"]},
  {s:99,n:"Marie Daval",b:"1791",by:1791,d:"1864",dy:1864,c:"Fort",src:["t27", "t48", "epo"]},
- {s:100,n:"Pierre Longeon",b:"1790",by:1790,d:"1862",dy:1862,c:"Spéculatif",src:["epo"]},
- {s:101,n:"Marie Anne Deplagnes",b:"1785",by:1785,d:"1840",dy:1840,c:"Spéculatif",src:["epo"]},
- {s:102,n:"Étienne Vialard",b:"1784",by:1784,d:"1859",dy:1859,c:"Spéculatif",src:["epo"]},
- {s:103,n:"Anne Penayne",b:"1784",by:1784,d:"1867",dy:1867,c:"Spéculatif",src:["epo"]},
+ {s:100,n:"Pierre Longeon",b:"1790 selon l'arbre « epozet »",by:1790,d:"Avant le 1er février 1860",dy:1860,job:"Propriétaire",note:"Vivant en janvier 1845 à Larbre, commune de La Chapelle-Bertin. L'arbre « epozet » le fait mourir en 1862, mais l'acte de décès de son fils le dit déjà mort en 1860.",c:"Modéré",src:["k45", "k60", "epo"]},
+ {s:101,n:"Marie Anne de Plagnes",b:"1785",by:1785,d:"4 février 1840, Larbre, La Chapelle-Bertin (Haute-Loire)",dy:1840,note:"Écrit aussi Deplagnes. L'année de naissance vient de l'arbre « epozet ».",c:"Fort",src:["k45", "k60", "epo"]},
+ {s:102,n:"Étienne Vialard",b:"1784",by:1784,d:"21 mai 1859, Freix-Anglards (Cantal)",dy:1859,job:"Laboureur",note:"L'arbre « epozet » le fait naître en 1784 ; son acte de décès lui donne 72 ans, donc vers 1787.",c:"Fort",src:["k45", "k59", "k02", "epo"]},
+ {s:103,n:"Anne Penayne",b:"1784",by:1784,d:"29 juin 1867, Freix-Anglards (Cantal)",dy:1867,note:"Née à Bassinhac. Son acte de décès lui donne 80 ans, donc vers 1787 ; l'arbre « epozet » dit 1784.",c:"Fort",src:["k45", "k67", "k02", "epo"]},
  {s:104,n:"Jean Ribeyrol",b:"1794",by:1794,d:"21 juin 1875, Castagné, Calviac (Lot)",dy:1875,note:"La date vient de la table des décès de Calviac.",c:"Modéré",src:["t35", "epo"]},
  {s:105,n:"Catherine Vers",b:"1799",by:1799,d:"1er avril 1835, Castagné, Calviac (Lot)",dy:1835,c:"Modéré",src:["t35", "epo"],note:"Née dans la commune de Siran (Cantal). Le lien avec son fils Jean Pierre vient de l'arbre « epozet »."},
  {s:106,n:"Jean Arnal",b:"1798",by:1798,d:"1874",dy:1874,c:"Spéculatif",src:["epo"]},
  {s:107,n:"Marie Dilhac",b:"1797",by:1797,d:"1835",dy:1835,c:"Spéculatif",src:["epo"]},
- {s:108,n:"Pierre Poux",b:"1789",by:1789,d:"1859",dy:1859,c:"Spéculatif",src:["epo"]},
- {s:109,n:"Antoinette Raoux",b:"1793",by:1793,d:"1869",dy:1869,c:"Spéculatif",src:["epo"]},
- {s:110,n:"Jean Longuevergne",b:"1765",by:1765,d:"1832",dy:1832,c:"Spéculatif",src:["epo"]},
- {s:111,n:"Hélis Barthélemy",b:"1777",by:1777,d:"1847",dy:1847,c:"Spéculatif",src:["epo"],note:"Prénom aussi écrit Élisabeth."},
- {s:192,n:"Antoine Tauran",b:"1764",by:1764,d:"1831",dy:1831,c:"Spéculatif",src:["epo"],note:"Le plus ancien Tauran trouvé dans la lignée."},
- {s:193,n:"Marie Roudergues",b:"1766",by:1766,d:"1838",dy:1838,c:"Spéculatif",src:["epo"]},
+ {s:108,n:"Pierre Poux",b:"1789",by:1789,d:"1859",dy:1859,job:"Fermier",note:"Vivant en 1850, au Bruel. Ses dates viennent de l'arbre « epozet ».",c:"Modéré",src:["k50", "k99", "epo"]},
+ {s:109,n:"Antoinette Raoux",b:"1793",by:1793,d:"1869",dy:1869,note:"Aussi appelée Toinette. Vivante en 1850. Ses dates viennent de l'arbre « epozet ».",c:"Modéré",src:["k50", "k99", "epo"]},
+ {s:110,n:"Jean Longuevergne",b:"1765",by:1765,d:"25 janvier 1832, Saint-Illide (Cantal)",dy:1832,note:"Sa date de décès est donnée par l'acte de mariage de sa fille. L'année de naissance vient de l'arbre « epozet ».",c:"Fort",src:["k50", "k89", "epo"]},
+ {s:111,n:"Hélis Barthélemy",b:"1777",by:1777,d:"19 mars 1847, Saint-Illide (Cantal)",dy:1847,c:"Fort",src:["k50", "k89", "epo"],note:"Prénom aussi écrit Élise ou Élisabeth. La date de décès vient de la table décennale de Saint-Illide."},
+ {s:192,n:"Antoine Tauran",b:"1764",by:1764,d:"1831",dy:1831,c:"Modéré",src:["k76", "epo"],note:"Le plus ancien Tauran trouvé dans la lignée. Nommé dans l'acte de décès de son fils ; ses dates viennent de l'arbre « epozet »."},
+ {s:193,n:"Marie Roudergues",b:"1766",by:1766,d:"1838",dy:1838,note:"Nommée dans l'acte de décès de son fils ; ses dates viennent de l'arbre « epozet ».",c:"Modéré",src:["k76", "epo"]},
  {s:194,n:"Pierre Capmau",b:"1755",by:1755,d:"1817",dy:1817,c:"Fort",src:["t37", "epo"]},
  {s:195,n:"Marie Magdeleine Victoire Larmandie",b:"1772",by:1772,d:"1842",dy:1842,c:"Fort",src:["t37", "epo"]},
  {s:196,n:"Jean Lafage, dit Lie",b:"1765",by:1765,d:"1832",dy:1832,c:"Spéculatif",src:["epo"],note:"Écrit aussi Fages."},
  {s:197,n:"Marie Viallard",b:"1767",by:1767,d:"1820",dy:1820,c:"Spéculatif",src:["epo"]},
  {s:198,n:"Jean Pierre Daval",b:"1761",by:1761,d:"1829",dy:1829,c:"Spéculatif",src:["epo"]},
- {s:199,n:"Claire Pratoussy",b:"1765",by:1765,d:"1833",dy:1833,c:"Spéculatif",src:["epo"]}
+ {s:199,n:"Claire Pratoussy",b:"1765",by:1765,d:"1833",dy:1833,c:"Spéculatif",src:["epo"]},
+ {s:204,n:"Louis Vialard",b:"",by:null,c:"Modéré",src:["k59"],note:"Nommé dans l'acte de décès de son fils Étienne. Dates inconnues."},
+ {s:205,n:"Françoise Peyremal",b:"",by:null,c:"Modéré",src:["k59"],note:"Nommée dans l'acte de décès de son fils Étienne. La fin du nom se lit mal. Dates inconnues."},
+ {s:206,n:"Étienne Penayne",b:"",by:null,c:"Modéré",src:["k67"],note:"Nommé dans l'acte de décès de sa fille Anne. Dates inconnues."},
+ {s:207,n:"Anne Lagarde",b:"",by:null,c:"Modéré",src:["k67"],note:"Nommée dans l'acte de décès de sa fille Anne. Dates inconnues."}
 ];
 const Q=[
  ['Les parents de Marie Anne Bayle','Demander son acte de naissance à la mairie d\'Aydius (9 mars 1886) : il n\'est pas en ligne. Le couple le plus probable est Martin Bayle, fils de Jean-François Bayle et de Magdelaine Lapoumère, et Marie Louise Bergez, mariés à Aydius le 26 octobre 1884.'],
  ['Les frères et sœurs d\'Alfred','Demander aux mairies d\'Asasp-Arros (1913, 1920, 1923, 1926) et d\'Issor (Jean Adrien Hontaas, 10 octobre 1916) les actes de naissance. S\'ils nomment Jacques Honthaas et Marie Bayle, la fratrie est prouvée.'],
  ['Le décès d\'Antoine Marie Blacher','L\'arbre « cblacher » donne le 22 février 1916 à Villeurbanne. La table de 1916 ne contient aucun Blacher. À chercher dans les registres de Lyon.'],
- ['Les Tauran dans le Cantal','Les registres de Freix-Anglards, Saint-Illide et Ayrens restent à lire sur le site des Archives du Cantal. Le registre matricule d\'Antoine Tauran (classe 1907) dira aussi où il a combattu.'],
+ ['Les Longeon en Haute-Loire','Jacques est né à Larbre, commune de La Chapelle-Bertin. Les registres de cette commune donneront le mariage de ses parents et la date exacte du décès de son père, que l\'arbre « epozet » place en 1862 alors qu\'il était déjà mort en 1860.'],
+ ['Les plus anciens du Cantal','Les registres paroissiaux de Freix-Anglards, Saint-Illide, Laroquevieille et Siran restent à lire pour les Vialard, Penayne, Poux, Longuevergne, Vers et Capmau.'],
+ ['Les Rebeyrol et les Arnal','La date de décès de Jean Pierre Rebeyrol (1892) et celles de Jean Arnal et de Marie Dilhac viennent encore de l\'arbre « epozet ». Les registres de Calviac et de Comiac permettront de les contrôler.'],
  ['Les parents de Jean François Antoine Boucher','Son mariage avec Marie Alexandrine Mignot, avant 1889, donnera leurs lieux de naissance et leurs parents.'],
  ['Le mariage de Marius Martin et Maria Augier','Avant janvier 1924. Il n\'est pas dans les tables de Burzet déjà lues (1903-1922). À chercher à Sagnes-et-Goudoulet et dans les communes où Marius a été facteur.'],
  ['Les parents de Régis Martin et de Rosalie Volle','Leur mariage, avant 1848, donnera la génération suivante. Il n\'est pas dans les tables de Sagnes-et-Goudoulet ni de Sainte-Eulalie entre 1833 et 1852.'],
@@ -590,6 +639,8 @@ const DONE=[
  ['Le lien avec les Honthaas de Lanne','Jacques est né à Lanne le 22 novembre 1875, jumeau de Thomas. Quatre actes remontent de lui à Pierre Honthaas (1771-1850) et Marie Rachou.'],
  ['La branche de Jeanine Blacher','Onze actes lus à Lyon, Villeurbanne, Vénissieux et Chomérac. Ils confirment la lignée jusqu\'aux couples Guillaume et Bessonnay d\'avant 1813. Une seule date ne tient pas : le décès de 1916.'],
  ['La branche de Louis Tauran dans le Lot','Neuf actes lus à Calviac, Comiac et Sousceyrac. Toutes les dates de l\'arbre « epozet » vérifiées sont justes. Antoine Sylvain est né à Vayrac, un hameau de Calviac.'],
+ ['La branche de Louis Tauran dans le Cantal','Vingt actes et un registre matricule lus à Freix-Anglards, Saint-Illide, Ayrens et Laroquebrou. Presque toutes les dates de l\'arbre « epozet » sont confirmées, et quatre ancêtres nouveaux apparaissent.'],
+ ['La guerre d\'Antoine Tauran','Artilleur du 3 août 1914 au 10 juillet 1919, parti pour l\'armée d\'Orient le 5 novembre 1917. Son registre matricule raconte tout le parcours.'],
  ['La sœur de Louis Tauran','Élise Antoinette, née aux Mages le 11 novembre 1927 et morte à Guilherand en 2020. La famille le confirme.'],
  ['Les parents de Suzanne Martin','Son acte de naissance est en ligne. Il ouvre une branche entière : 22 ancêtres nouveaux, sur les hauts plateaux de l\'Ardèche.'],
  ['Le mariage de Louis et de Suzanne','Le 30 mars 1954 à Lyon, noté en marge de leurs deux actes de naissance.'],
@@ -735,7 +786,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull()&&!sheet.classList.c
 $('fanHome').onclick=()=>{state.root=1;drawFan()};
 
 /* actes */
-const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-act="${k}">${a.i?`<span class="pic" style="background-image:url(actes/${a.i}.jpg)"></span>`:''}<span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`};
+const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-act="${k}">${a.i?`<span class="pic" style="background-image:url(actes/mini/${a.i}.jpg)"></span>`:''}<span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`};
 const vue=$('vue');
 function openAct(k){const a=ACT[k],x=S[k];vue.innerHTML=`<div class="in${a.i?'':' sans'}">${a.i?`<img src="actes/${a.i}.jpg" alt="${esc(a.t)}, acte manuscrit">`:''}<div class="side"><small class="muted">${esc(a.d)}</small><h3>${esc(a.t)}</h3><p>${esc(a.v)}</p><p style="font-size:14.5px">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></p>${a.i?'<p class="muted" style="font-size:13px">Image : Archives départementales '+(a.o||'de l\'Ardèche')+', Licence Ouverte 2.0, page recadrée.</p>':'<p class="muted" style="font-size:13px">Le lien ouvre la page du registre sur le site des Archives.</p>'}<button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal();vue.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
@@ -813,14 +864,14 @@ $('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 const ROUTES=[
  {v:'hon',t:'Les Honthaas',p:'Un nom de maison béarnais, de la vallée de Barétous à la vallée d\'Aspe.',st:[['1803','Pierre Honthaas naît à Lanne-en-Barétous'],['1875','Jacques et son jumeau Thomas naissent à Lanne'],['1908','Jacques épouse Marie Anne Bayle à Aydius'],['1950','Alfred, né à Asasp, épouse Jeanine à Lyon']]},
  {v:'bla',t:'Les Blacher',p:'Un nom ardéchois, « le bois de chênes blancs » en occitan.',st:[['1822','Alphonse Victorien Blacher naît à Chomérac (Ardèche)'],['1860','Il se marie à Lyon 5e'],['1907','François Henri épouse Philiberte Boucher à Villeurbanne'],['1926','Jeanine naît à Villeurbanne']]},
- {v:'tau',t:'Les Tauran',p:'Du Lot au Cantal, puis au Gard et à l\'Ardèche.',st:[['1764','Antoine Tauran, le plus ancien de la lignée, dans le Lot'],['1870','Antoine Sylvain se marie à Freix-Anglards (Cantal)'],['1921','Antoine, cordonnier, vit aux Mages (Gard)'],['1995','Louis meurt à Bron, près de Lyon']]},
+ {v:'tau',t:'Les Tauran',p:'Du Lot au Cantal, puis au Gard et à l\'Ardèche.',st:[['1764','Antoine Tauran, le plus ancien de la lignée, dans le Lot'],['1870','Antoine Sylvain se marie à Freix-Anglards (Cantal)'],['1919','Antoine, cordonnier, rentre de guerre et s\'installe aux Mages (Gard)'],['1995','Louis meurt à Bron, près de Lyon']]},
  {v:'mar',t:'Les Martin',p:'Des meuniers et cultivateurs des hauts plateaux de l\'Ardèche, descendus vers Rosières.',st:[['1839','Bénézet Haond, meunier, se marie à Burzet'],['1877','Adrien Joseph Martin se marie à Sagnes-et-Goudoulet'],['1924','Suzanne naît à Rosières, où son père Marius est facteur-receveur'],['2014','Suzanne meurt à Joyeuse']]}
 ];
 $('routes').innerHTML=ROUTES.map(r=>`<div class="route" style="background:color-mix(in srgb,var(--${r.v}) 70%,var(--card))"><h3>${r.t}</h3><p>${r.p}</p><ol>${r.st.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>`).join('');
-const PL={'Pyrénées-Atlantiques':['Lanne-en-Barétous','Asasp-Arros','Aydius','Arette','Aramits'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg','Burzet','Sagnes-et-Goudoulet','Usclades','Cros-de-Géorand','Saint-Martial','Colombier'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens','Siran'],'Isère':['Sérézin'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
+const PL={'Pyrénées-Atlantiques':['Lanne-en-Barétous','Asasp-Arros','Aydius','Arette','Aramits'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg','Burzet','Sagnes-et-Goudoulet','Usclades','Cros-de-Géorand','Saint-Martial','Colombier'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens','Siran','Laroquebrou','Laroquevieille'],'Haute-Loire':['La Chapelle-Bertin'],'Isère':['Sérézin'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
 const dep=Object.entries(PL).map(([d,ls])=>{const hits=[];P.forEach(p=>[p.b,p.d].forEach(t=>{if(t&&ls.some(l=>t.includes(l)))hits.push(ls.find(l=>t.includes(l)))}));return[d,hits]}).sort((a,b)=>b[1].length-a[1].length);
 const mx=Math.max(...dep.map(d=>d[1].length));
-$('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${(u=>u.slice(0,5).join(', ')+(u.length>5?'…':''))([...new Set(h)])}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
+$('deps').classList.toggle('c3',dep.length%2===1&&dep.length%3===0);$('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${(u=>u.slice(0,5).join(', ')+(u.length>5?'…':''))([...new Set(h)])}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
 
 /* famille */
 const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'tau',b:'bla',m:'mar'}[c],3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
