@@ -664,7 +664,7 @@ const BRX={n:'Élisabeth Pozet',y:'née Tauran, fille de Louis et d\'Annie Buchr
   {n:'Juliette Freysson',y:'fille de Laurent',sp:['Manu','son compagnon'],k:[{n:'Abel Laurent Kossi',y:'né en 2026'}]}]},
  {n:'Sandrine Freysson',y:'cousine de Christophe'}]};
 const BRLAB={1:'Votre tante Élisabeth et ses descendants',3:'Sa demi-sœur Élisabeth et ses descendants',6:'Sa fille Élisabeth, d\'un premier mariage, et ses descendants'};
-const dnode=x=>`<div class="pair"><span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}</span>${x.sp?`<span class="dn sp"><b>${esc(x.sp[0])}</b><small>${esc(x.sp[1])}</small></span>`:''}</div>${x.k?`<ul>${x.k.map(c=>`<li>${dnode(c)}</li>`).join('')}</ul>`:''}`;
+const dnode=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}</span>${x.k?`<ul>${x.k.map(c=>`<li>${dnode(c)}</li>`).join('')}</ul>`:''}`;
 const dtree=()=>`<div class="dtree"><ul><li>${dnode(BRX)}</li></ul></div>`;
 function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark();
  const[l,v]=linOf(s);const g=gen(s);
