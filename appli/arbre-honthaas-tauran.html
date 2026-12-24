@@ -76,6 +76,10 @@ main{padding-bottom:96px}
 .seg button{border:0;background:none;border-radius:9px;min-height:38px;padding:0 12px;font-size:14px;font-weight:700;color:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .ib{border:1px solid var(--line);background:var(--card);border-radius:11px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0 12px;font-weight:700;font-size:14px}
+.zt{display:flex;gap:6px}
+.ctr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--soft);min-width:0}
+.ctr select{min-height:44px;max-width:230px;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:0 10px;font:inherit}
+@media(max-width:600px){.fantools>*{width:100%}.fantools .seg button{flex:1}.ctr select{flex:1;max-width:none;font-size:16px}.zt .ib{flex:1;min-width:40px;padding:0 6px}#fanHome{flex:3;white-space:nowrap}}
 .ib:disabled{opacity:.4;cursor:default}
 .fanscroll{overflow:hidden;border-radius:14px;position:relative}
 .fanhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;max-width:80%}
@@ -316,7 +320,7 @@ nav.mob{display:none}
  <div class="wrap topbar">
   <div class="brand">
    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30a15 15 0 0 1 30 0z" fill="var(--hon)"/><path d="M18 15a15 15 0 0 1 15 15H18z" fill="var(--tau)"/><path d="M10 30a8 8 0 0 1 16 0z" fill="var(--card)"/><circle cx="18" cy="30" r="3.2" fill="var(--acc)"/></svg>
-   <div><h1>Honthaas et Tauran</h1><small>Arbre de la famille de Christophe</small></div>
+   <div><h1>Honthaas et Tauran</h1><small id="sub">Arbre de la famille de Christophe</small></div>
   </div>
   <div class="tabs" role="tablist" aria-label="Vues" id="tabs"></div>
   <div class="find">
@@ -332,7 +336,7 @@ nav.mob{display:none}
   <div class="intro">
    <div>
     <h2>Quatre lignées, huit générations</h2>
-    <p>Les Honthaas du Béarn et les Blacher d'Ardèche à gauche, les Tauran du Lot et les Martin d'Ardèche à droite. Touchez une case pour ouvrir la fiche.</p>
+    <p id="intro">Les Honthaas du Béarn et les Blacher d'Ardèche à gauche, les Tauran du Lot et les Martin d'Ardèche à droite. Touchez une case pour ouvrir la fiche.</p>
    </div>
    <div class="figs" id="figs"></div>
   </div>
@@ -343,7 +347,8 @@ nav.mob{display:none}
       <button type="button" id="cLin" aria-pressed="true">Par lignée</button>
       <button type="button" id="cConf" aria-pressed="false">Par confiance</button>
      </div>
-     <div style="display:flex;gap:6px">
+     <label class="ctr"><span>Au centre</span><select id="ctr"></select></label>
+     <div class="zt">
       <button class="ib" type="button" id="zOut" aria-label="Dézoomer">−</button>
       <button class="ib" type="button" id="zIn" aria-label="Zoomer">+</button>
       <button class="ib" type="button" id="fanHome">Revenir à Christophe</button>
@@ -407,6 +412,20 @@ nav.mob{display:none}
 {
 const S={
  m50:{t:"Acte de mariage Honthaas et Blacher, Lyon 3e, 1950, n° 390 (Archives municipales de Lyon, 2E/4012)",u:"https://recherches.archives-lyon.fr/ark:/18811/5z2cqlr9m8x3/bd14b7c2-a427-45d8-99d2-c8c18dd6699d"},
+ m84:{t:"Acte de mariage Bayle et Bergez, Aydius, 1884, n° 4 (Archives des Pyrénées-Atlantiques, vue 7)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r17246zsw8p3vk/f7"},
+ d86:{t:"Acte de décès de Marie Louise Bayle, Aydius, 1886, n° 2 (Archives des Pyrénées-Atlantiques, vue 13)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r17249zwz2z81k/f13"},
+ d81:{t:"Acte de décès de Jean-François Bayle, Aydius, 1881, n° 6 (Archives des Pyrénées-Atlantiques, vue 43)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r17248z3d2vgtk/f43"},
+ b39b:{t:"Acte de mariage Bergez et Prétou, Sarrance, 1839, n° 10 (Archives des Pyrénées-Atlantiques, vue 69)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r28148z88d7p2k/f69"},
+ b36b:{t:"Acte de mariage Bergès et Sabatté, Sarrance, 1836, n° 4 (Archives des Pyrénées-Atlantiques, vue 33)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r28148z88d7p2k/f33"},
+ c22:{t:"Extrait de naissance de Catherine Prétou, joint à son mariage, Sarrance, 1839 (Archives des Pyrénées-Atlantiques, vue 66)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r28148z88d7p2k/f66"},
+ ta83:{t:"Tables décennales d'Aydius : naissances de 1882 et de 1886, mariage Bayle et Lapoumère de 1857 (Archives des Pyrénées-Atlantiques)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r17259z5nt4m7k/f1"},
+ tay:{t:"Tables décennales d'Aydius, 1823-1843 : naissances Bayle et Lapoumère, mariage Bayle et Fourcade (Archives des Pyrénées-Atlantiques)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r17253zzs678rk/f1"},
+ d82:{t:"Acte de décès de Jean-Baptiste Bayle, Aydius, 1882, n° 13 (Archives des Pyrénées-Atlantiques, vue 49)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r17248z3d2vgtk/f49"},
+ tsa:{t:"Tables décennales de Sarrance : naissances de 1859, décès de 1870 et de 1891 (Archives des Pyrénées-Atlantiques)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r28159znx9jtjk/f2"},
+ tlo:{t:"Tables décennales de Lourdios-Ichère, décès de 1834, 1841, 1851 et 1869 (Archives des Pyrénées-Atlantiques)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r24021zln4jr4k/f10"},
+ jak:{t:"Arbre Geneanet « jakes » (Bergez de Sarrance et Prétou de Lourdios)",u:"https://gw.geneanet.org/jakes?lang=fr&n=bergez&p=marie+louise"},
+ ins15:{t:"Fichier des décès de l'Insee, décès Martin de 2015 (acte-deces.fr)",u:"https://www.acte-deces.fr/recherche-deces-famille-martin-2015"},
+ fami:{t:"Souvenirs de la famille"},
  h75:{t:"Acte de naissance de Jacques Honthaas, Lanne, 1875, n° 29 (Archives des Pyrénées-Atlantiques, vue 851)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r23141zd7m39nk/f851"},
  h69:{t:"Acte de mariage Honthaas et Hum, Lanne, 1869, n° 11 (Archives des Pyrénées-Atlantiques, vue 30)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r23142zr4fbg6k/f30"},
  h43:{t:"Acte de naissance de Jean-Pierre Honthaas, Lanne, 1843, n° 3 (Archives des Pyrénées-Atlantiques, vue 548)",u:"https://earchives.le64.fr/archives-en-ligne/ark:/81221/r23141zd7m39nk/f548"},
@@ -474,6 +493,7 @@ const S={
  mid:{t:"Fichier des décès de l'Insee, recherche matchID",u:"https://deces.matchid.io/search?q=Honthaas"},
  kun:{t:"Arbre Geneanet « kunz » (Honthaas de Lanne et d'Aydius)",u:"https://gw.geneanet.org/kunz?lang=fr&m=N&v=honthaas"},
  cja:{t:"Arbre Geneanet « cjarassier » (tous les Honthaas de Lanne)",u:"https://gw.geneanet.org/cjarassier?lang=fr&m=N&v=honthaas"},
+ m16:{t:"Acte de naissance de Marius Louis Adrien Martin, Annonay, 1916, n° 113 (Archives de l'Ardèche, 4 E 2432 02)",u:"https://archives.ardeche.fr/ark:/39673/1309341/daogrp/0/58"},
  a24:{t:"Acte de naissance de Suzanne Martin, Rosières, 1924, n° 3 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/1647957/daogrp/0/3"},
  a22:{t:"Acte de naissance de Louis Tauran, Les Mages, 1922, n° 20 (Archives du Gard, 5 E 7493, vue 58)",u:"https://earchives.gard.fr/archives/show/FRAD030_RPEC_LES_MAGES_de-22"},
  s87:{t:"Acte de naissance de Marius Victorin Martin, Sagnes-et-Goudoulet, 1887, n° 29 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta5d293699ffac7ef6/daogrp/0/18"},
@@ -487,6 +507,12 @@ const S={
 /* actes originaux : image, ce qu'il prouve */
 const ACT={
  m50:{l:"hon",d:"5 août 1950",t:"Mariage d'Alfred Honthaas et de Jeannine Blacher",v:"Alfred, représentant, né à Asasp le 4 avril 1926, est le fils de Jacques Honthaas, décédé, et de Marie Bayle, sans profession à Abos. Jeannine Alphonsine, mécanicienne-fourreuse, est la fille de François Henri Blacher, graveur lithographe, et de Philiberte Émilie Boucher. La table du registre écrit « Montmas » au lieu de Honthaas."},
+ m84:{l:"hon",d:"26 octobre 1884",t:"Mariage de Martin Bayle et de Marie Louise Bergez",v:"À Aydius. Martin, né le 14 août 1860, est le fils de Jean-François Bayle, mort le 15 novembre 1881, et de Magdelaine Lapoumère, 49 ans. Marie Louise, née à Sarrance le 15 octobre 1859, est la fille d'Urbain Bergez, mort le 4 mars 1883, et de Catherine Prétou, 63 ans."},
+ d86:{l:"hon",d:"29 avril 1886",t:"Décès de Marie Louise Bayle",v:"Morte à six ans à Aydius, sept semaines après la naissance de Marie Anne. Elle est la fille de feu Jean-François Bayle et de Magdelaine Lapoumère, donc une petite sœur de Martin."},
+ d81:{l:"hon",d:"15 novembre 1881",t:"Décès de Jean-François Bayle",v:"Cultivateur, mort à 56 ans dans sa maison d'Aydius, marié à Magdelaine Lapoumère. Son beau-frère Martin Pée déclare le décès."},
+ b39b:{l:"hon",d:"21 novembre 1839",t:"Mariage d'Urbain Bergez et de Catherine Prétou",v:"À Sarrance. Urbain, laboureur, né le 20 mars 1813, est le fils d'Alexandre Bergez, présent, et de feue Engrace Sabatté. Catherine, 17 ans, est la fille de Jacques Prétou et de Catherine Condou, dite Bourgès, laboureurs à Lourdios-Ichère."},
+ b36b:{l:"hon",d:"28 avril 1836",t:"Remariage d'Alexandre Bergez",v:"Alexandre, veuf d'Engrace Sabatté, épouse sa belle-sœur Marie-Anne Sabatté : il a fallu une dispense du roi Louis-Philippe. L'acte nomme les parents des deux époux et donne leurs dates de décès."},
+ c22:{l:"hon",d:"22 février 1822",t:"Naissance de Catherine Prétou",v:"Née à Lourdios-Ichère, enfant de Jacques Prétou, 30 ans, laboureur, et de Catherine Condou, dite Bourgès. Le maire qui dresse l'acte s'appelle Louis Prétou."},
  h75:{l:"hon",d:"22 novembre 1875",t:"Naissance de Jacques Honthaas",v:"Jacques est le jumeau de Thomas (acte n° 28). Il est le fils de Jean-Pierre Honthaas, laboureur, et de Magdelaine Hum, 29 ans. En marge : il a épousé Marie Anne Bayle à Aydius le 18 février 1908."},
  h69:{l:"hon",d:"18 septembre 1869",t:"Mariage de Jean-Pierre Honthaas et de Magdelaine Hum",v:"Jean-Pierre, 26 ans, né à Lanne le 31 janvier 1843, est le fils de feu Pierre Honthaas et de feue Marie Escoubez. Magdelaine, 24 ans, d'Arette, est la fille de Thomas Hum et de Catherine Estournex (nom à la lecture incertaine)."},
  h43:{l:"hon",d:"31 janvier 1843",t:"Naissance de Jean-Pierre Honthaas",v:"Enfant de Pierre Honthaas, 40 ans, cultivateur à Lanne, et de Marie Escoubez, dite Lacazette Poueyredon. Le père signe « hontas »."},
@@ -547,6 +573,7 @@ const ACT={
  b87:{l:"mar",i:'naissance-maria-augier-1887',d:'28 juillet 1887',t:'Naissance de Maria Rose Joséphine Augier',v:'Enfant de Louis Augier, cultivateur, et de Louise Haond, tous deux 30 ans. En haut, une mention donne son décès à Rosières le 27 septembre 1973.'},
  s87:{l:"mar",i:'naissance-marius-martin-1887',d:'11 décembre 1887',t:'Naissance de Marius Victorin Martin',v:'Enfant d\'Adrien Martin, 39 ans, cultivateur au Rieu du Fer, et de Marie Victoire Cortial, 32 ans selon l\'acte. Le père signe.'},
  a22:{l:"tau",d:'23 novembre 1922',t:'Naissance de Louis Marcel Tauran',v:'Enfant d\'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans, domiciliés aux Mages. La marge confirme son mariage à Lyon le 30 mars 1954 avec Suzanne Martin.'},
+ m16:{l:"mar",i:"naissance-marius-martin-1916",d:"31 août 1916",t:"Naissance de Marius Louis Adrien Martin",v:"Le frère de Suzanne, né à l'hospice d'Annonay. Son père, Marius Victorin Martin, facteur des Postes, est noté « absent » : c'est la guerre. Sa mère est Maria Rose Joséphine Augier. Le couple habite Davézieux."},
  a24:{l:"mar",i:'naissance-suzanne-martin-1924',d:'22 janvier 1924',t:'Naissance de Suzanne Josette Louise Martin',v:'Enfant de Marius Victorin Martin, facteur-receveur des Postes, et de Maria Rose Joséphine Augier. En bleu dans la marge : mariée à Lyon le 30 mars 1954 avec Louis Marcel Tauran.'}
 };
 const P=[
@@ -557,8 +584,8 @@ const P=[
  {s:5,n:"Jeanine Blacher",b:"2 janvier 1926, Villeurbanne (Rhône)",by:1926,d:"20 août 2011, Lyon 3e (acte n° 1178)",dy:2011,job:"Mécanicienne-fourreuse",c:"Fort",src:["m50", "insee", "cbb"],note:"L'état civil l'enregistre « Jeannine Alphonsine ». Dernière de six enfants. Elle est morte seize jours après Alfred. Son acte de mariage confirme sa naissance à Villeurbanne. Blacher est une forme ardéchoise de Blachère, « bois de chênes blancs » en occitan."},
  {s:6,n:"Louis Tauran",b:"23 novembre 1922, Les Mages (Gard)",by:1922,d:"26 avril 1995, Bron (Rhône, acte n° 314)",dy:1995,job:"Fonctionnaire des PTT",c:"Fort",src:["a22","mid","epo"],note:"Louis Marcel à l'état civil. Son acte de naissance le dit fils d'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans. La marge indique ses deux mariages à Lyon : le 26 mars 1946 (2e arrondissement) avec Ilse Anneliese Buchrucker, dite Annie, mère d'Élisabeth ; puis le 30 mars 1954 avec Suzanne Martin, mère de Françoise. Une Élise Antoinette Tauran, née aux Mages le 11 novembre 1927 et morte à Guilherand en 2020, est sa sœur, la famille le confirme."},
  {s:7,n:"Suzanne Martin",b:"22 janvier 1924, Maisonneuve, Rosières (Ardèche)",by:1924,d:"4 janvier 2014, Joyeuse (Ardèche, acte n° 1)",dy:2014,c:"Fort",src:["a24","ins7"],note:"Suzanne Josette Louise à l'état civil. Son acte de naissance (n° 3) nomme ses parents, Marius Victorin Martin et Maria Rose Joséphine Augier. La marge indique son mariage à Lyon le 30 mars 1954 avec Louis Marcel Tauran."},
- {s:14,n:"Marius Victorin Martin",b:"11 décembre 1887, Rieu du Fer, Sagnes-et-Goudoulet (Ardèche)",by:1887,c:"Fort",src:["s87","a24"],job:"Facteur-receveur des Postes et Télégraphes",note:"En poste à Rosières à la naissance de Suzanne, en 1924. Date de décès et mariage encore à trouver."},
- {s:15,n:"Maria Rose Joséphine Augier",b:"28 juillet 1887, Burzet (Ardèche)",by:1887,d:"27 septembre 1973, Rosières (Ardèche)",dy:1973,c:"Fort",src:["b87","a24"],note:"Son décès est noté en marge de son acte de naissance."},
+ {s:14,n:"Marius Victorin Martin",b:"11 décembre 1887, Rieu du Fer, Sagnes-et-Goudoulet (Ardèche)",by:1887,c:"Fort",src:["s87", "m16", "a24"],job:"Facteur des Postes, puis facteur-receveur",note:"Facteur en 1916, il habite Davézieux, près d'Annonay, et il est absent à la naissance de son fils Marius. En poste à Rosières en 1924, à la naissance de Suzanne. Date de décès et mariage encore à trouver."},
+ {s:15,n:"Maria Rose Joséphine Augier",b:"28 juillet 1887, Burzet (Ardèche)",by:1887,d:"27 septembre 1973, Rosières (Ardèche)",dy:1973,c:"Fort",src:["b87", "m16", "a24"],note:"Son décès est noté en marge de son acte de naissance."},
  {s:28,n:"Adrien Joseph Martin",b:"2 juin 1848, Sagnes-et-Goudoulet (Ardèche)",by:1848,c:"Fort",src:["s77","s48","s87"],job:"Cultivateur et meunier",note:"Marié le 10 octobre 1877 à Sagnes-et-Goudoulet avec Marie Victoire Cortial. Il vit au Rieu du Fer."},
  {s:29,n:"Marie Victoire Cortial",b:"18 décembre 1856, Usclades (Ardèche)",by:1856,c:"Fort",src:["s77","s87"],note:"Elle vit à Lachamp-Raphaël au moment de son mariage, en 1877."},
  {s:30,n:"Louis Augier",b:"21 mars 1857, Besseyre, Cros-de-Géorand (Ardèche)",by:1857,c:"Fort",src:["b84","b87"],job:"Cultivateur",note:"Marié le 3 octobre 1884 à Burzet avec Louise Haond. Sa date de naissance vient de son acte de mariage ; le registre du Cros-de-Géorand de mars 1857 ne la porte pas. L'acte est peut-être dans une commune voisine."},
@@ -580,7 +607,7 @@ const P=[
  {s:126,n:"Jean Baptiste Calichon",b:"",c:"Fort",src:["b39"],job:"Propriétaire",note:"Présent au mariage de sa fille en 1839. Il vit à Colombier."},
  {s:127,n:"Rose Bernard",b:"",c:"Fort",src:["b39"],note:"Vit à Colombier en 1839."},
  {s:8,n:"Jacques Honthaas",b:"22 novembre 1875, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1875,d:"Avant août 1950",c:"Fort",src:["h75", "m50", "cja", "kun"],note:"Jumeau de Thomas. Marié le 18 février 1908 à Aydius avec Marie Anne Bayle. La famille s'installe ensuite à Asasp, où naît Alfred."},
- {s:9,n:"Marie Anne Bayle",b:"9 mars 1886, Aydius (Pyrénées-Atlantiques)",by:1886,c:"Modéré",src:["h75", "m50", "kun"],note:"Son nom et son mariage sont sûrs. Sa date de naissance vient de la table d'Aydius, où une seule Marie Anne Bayle est née entre 1883 et 1892. Vivante en 1950, à Abos."},
+ {s:9,n:"Marie Anne Bayle",b:"9 mars 1886, Aydius (Pyrénées-Atlantiques), à confirmer",by:1886,c:"Modéré",src:["h75", "m50", "ta83", "m84", "kun"],note:"Son nom et son mariage, le 18 février 1908 à Aydius, sont sûrs. Deux Marie Anne Bayle sont nées à Aydius : le 11 février 1882 et le 9 mars 1886. La seconde est la plus probable. Elle est née seize mois après le mariage de Martin Bayle et de Marie Louise Bergez, seul couple Bayle marié à Aydius entre 1883 et 1892, et une Marie-Louise et un Martin Honthaas portent justement ces deux prénoms. Vivante en 1950, à Abos."},
  {s:16,n:"Jean-Pierre Honthaas",b:"31 janvier 1843, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1843,job:"Cultivateur",c:"Fort",src:["h43", "h69", "h75", "cja"],note:"Marié le 18 septembre 1869 à Lanne. Sept enfants, dont les jumeaux Thomas et Jacques, et Grat, parti en Californie."},
  {s:17,n:"Magdelaine Hum",b:"Vers 1845, Arette (Pyrénées-Atlantiques)",by:1845,c:"Fort",src:["h69", "h75", "cja"],note:""},
  {s:32,n:"Pierre Honthaas",b:"5 janvier 1803, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1803,d:"2 février 1864, Lanne-en-Barétous (Pyrénées-Atlantiques)",dy:1864,job:"Cultivateur",c:"Fort",src:["h36", "h43", "h69", "cja"],note:"L'acte dit « 15 nivôse an XI ». Marié le 23 février 1836 à Lanne."},
@@ -593,6 +620,24 @@ const P=[
  {s:67,n:"Jeanne Poueyredon, dite Lacazette",b:"",c:"Fort",src:["h36"],note:"Vivante en 1836, à Aramits."},
  {s:130,n:"Jean Rachou",b:"1754",by:1754,d:"1816",dy:1816,c:"Spéculatif",src:["ile"],note:""},
  {s:131,n:"Engrâce Casamajor",b:"1750",by:1750,d:"1813",dy:1813,c:"Spéculatif",src:["ile"],note:"Nom aussi écrit Casamayou."},
+ {s:18,n:"Martin Bayle",b:"14 août 1860, Aydius (Pyrénées-Atlantiques)",by:1860,job:"Cultivateur",c:"Modéré",src:["m84", "ta83"],note:"Père très probable de Marie Anne. Marié le 26 octobre 1884 à Aydius. Son acte de naissance n'est pas en ligne ; la date vient de son acte de mariage. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:19,n:"Marie Louise Bergez",b:"15 octobre 1859, Sarrance (Pyrénées-Atlantiques)",by:1859,job:"Cultivatrice",c:"Modéré",src:["m84", "tsa", "jak"],note:"Mère très probable de Marie Anne. Elle avait une sœur jumelle, Marie-Rose. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:36,n:"Jean-François Bayle",b:"17 mai 1825, Aydius (Pyrénées-Atlantiques)",by:1825,d:"15 novembre 1881, Aydius (Pyrénées-Atlantiques)",dy:1881,job:"Cultivateur",c:"Modéré",src:["m84", "d81", "tay", "ta83"],note:"Marié le 15 septembre 1857 à Aydius avec Magdelaine Lapoumère. Leur fille Marie Rose, née en 1862, épouse François Lacazotte en 1884. Leur fille Marie Louise meurt à six ans en 1886. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:37,n:"Magdelaine Lapoumère",b:"23 février 1835, Aydius (Pyrénées-Atlantiques)",by:1835,job:"Ménagère",c:"Modéré",src:["m84", "d86", "tay"],note:"Présente au mariage de son fils Martin, en 1884. Vivante en 1886. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:38,n:"Urbain Bergez",b:"20 mars 1813, Sarrance (Pyrénées-Atlantiques)",by:1813,d:"4 mars 1883, Sarrance (Pyrénées-Atlantiques)",dy:1883,job:"Laboureur",c:"Modéré",src:["b39b", "m84", "jak"],note:"Marié le 21 novembre 1839 à Sarrance avec Catherine Prétou. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:39,n:"Catherine Prétou",b:"22 février 1822, Lourdios-Ichère (Pyrénées-Atlantiques)",by:1822,d:"24 mai 1891, Sarrance (Pyrénées-Atlantiques)",dy:1891,job:"Ménagère",c:"Modéré",src:["c22", "b39b", "m84", "tsa"],note:"Mariée à 17 ans. Présente au mariage de sa fille Marie Louise, en 1884. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:76,n:"Alexandre Bergez",b:"3 octobre 1787, Sarrance (Pyrénées-Atlantiques)",by:1787,d:"27 février 1870, Sarrance (Pyrénées-Atlantiques)",dy:1870,job:"Laboureur",c:"Modéré",src:["b36b", "b39b", "tsa", "jak"],note:"Écrit aussi Bergès. Veuf d'Engrace Sabatté, il épouse en 1836 la sœur de celle-ci, Marie-Anne, avec une dispense du roi. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:77,n:"Engrace Sabatté",b:"1785 selon l'arbre « jakes »",by:1785,d:"12 décembre 1820, Sarrance (Pyrénées-Atlantiques)",dy:1820,job:"Ménagère",c:"Modéré",src:["b36b", "b39b", "jak"],note:"Première femme d'Alexandre Bergez et mère d'Urbain. Sa sœur Marie-Anne, née en 1782, a épousé Alexandre après elle : ce sont bien deux personnes différentes. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:78,n:"Jacques Prétou",b:"Vers 1791",by:1791,ca:1,d:"1869, Lourdios-Ichère (Pyrénées-Atlantiques)",dy:1869,job:"Laboureur, adjoint au maire de Lourdios",c:"Modéré",src:["c22", "b39b", "tlo", "jak"],note:"30 ans en 1822. La table des décès porte un Jacques Prétou mort le 20 octobre 1869 ; l'arbre « jakes » donne la même année. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:79,n:"Catherine Condou, dite Bourgès",b:"1799 selon l'arbre « jakes »",by:1799,d:"7 mai 1851, Lourdios-Ichère (Pyrénées-Atlantiques)",dy:1851,c:"Modéré",src:["c22", "b39b", "tlo", "jak"],note:"Bourgès est le nom de sa maison ; son mari est parfois appelé Prétou-Bourgès. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:152,n:"Jean Pierre Bergès",b:"",by:null,d:"13 juin 1795, Sarrance (Pyrénées-Atlantiques)",dy:1795,job:"Laboureur",c:"Modéré",src:["b36b"],note:"Son décès, le 25 prairial an III, est donné par l'acte de remariage de son fils Alexandre. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:153,n:"Engrace Garhaste",b:"",by:null,d:"11 novembre 1815, Sarrance (Pyrénées-Atlantiques)",dy:1815,c:"Modéré",src:["b36b"],note:"Son décès est donné par l'acte de remariage de son fils Alexandre. Le nom se lit mal. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:154,n:"Jean Sabatté",b:"",by:null,d:"23 novembre 1823, Sarrance (Pyrénées-Atlantiques)",dy:1823,job:"Laboureur",c:"Modéré",src:["b36b"],note:"Nommé comme père de Marie-Anne Sabatté, la sœur d'Engrace. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:155,n:"Magdelaine Pauly",b:"",by:null,d:"15 mai 1816, Sarrance (Pyrénées-Atlantiques)",dy:1816,c:"Modéré",src:["b36b"],note:"Nommée comme mère de Marie-Anne Sabatté, la sœur d'Engrace. Cette filiation dépend de l'identité de Marie Anne, encore à prouver."},
+ {s:72,n:"Pierre Bayle",b:"",by:null,job:"Laboureur",c:"Spéculatif",src:["tay", "d82"],note:"Père supposé de Jean-François. Il épouse une Fourcade à Aydius le 15 octobre 1823, dix-neuf mois avant la naissance de Jean-François. Il vit encore en novembre 1882, à la mort de Jean-Baptiste, un autre de ses fils."},
+ {s:73,n:"Rose Fourcade",b:"",by:null,d:"Avant novembre 1882",c:"Spéculatif",src:["tay", "d82", "d86"],note:"Mère supposée de Jean-François. La table des mariages l'appelle Anne. En 1886, le meunier Jean-Baptiste Fourcade se dit cousin de la fille de Jean-François."},
+ {s:156,n:"Louis Prétou",b:"1760 selon l'arbre « jakes »",by:1760,d:"24 septembre 1834, Lourdios-Ichère (Pyrénées-Atlantiques)",dy:1834,c:"Spéculatif",src:["tlo", "jak"],note:"Le lien avec Jacques vient de l'arbre « jakes ». Un Louis Prétou est maire de Lourdios en 1822 et en 1829 ; c'est peut-être lui."},
+ {s:157,n:"Catherine Capdaspe",b:"1756 selon l'arbre « jakes »",by:1756,d:"3 août 1841, Lourdios-Ichère (Pyrénées-Atlantiques)",dy:1841,c:"Spéculatif",src:["tlo", "jak"],note:"Le lien avec Jacques vient de l'arbre « jakes »."},
  {s:10,n:"François Henri Blacher",b:"14 août 1884, Lyon 4e",by:1884,d:"6 janvier 1954, Lyon 4e",dy:1954,job:"Graveur lithographe",c:"Fort",src:["l84", "v07", "m50", "cbb"],note:"Marié le 26 octobre 1907 à Villeurbanne avec Philiberte Émilie Boucher. Six enfants : Suzanne (1908), Francis (1909), Ernest (1913), Antoine Pierre (1916–1994), Marie Louise (1918–2009) et Jeanine (1926)."},
  {s:11,n:"Philiberte Émilie Boucher",b:"26 mai 1889, Villeurbanne",by:1889,d:"10 septembre 1962, Lyon 5e",dy:1962,job:"Tisseuse",c:"Fort",src:["v89", "v07", "m50", "cbb"]},
  {s:20,n:"Antoine Marie Blacher",b:"29 décembre 1860, Lyon 2e",by:1860,d:"22 février 1916 selon l'arbre « cblacher », lieu à vérifier",dy:1916,job:"Lithographe",c:"Fort",src:["l60", "l82", "l84", "v07", "cbb"],note:"Né à l'Hôtel-Dieu. Marié le 23 décembre 1882 à Lyon 5e avec Claudine Guillaume. L'arbre le fait mourir à Villeurbanne, mais son nom n'est pas dans la table des décès de cette ville en 1916."},
@@ -667,14 +712,16 @@ const P=[
  {s:207,n:"Anne Lagarde",b:"",by:null,c:"Modéré",src:["k67"],note:"Nommée dans l'acte de décès de sa fille Anne. Dates inconnues."}
 ];
 const Q=[
- ['Les parents de Marie Anne Bayle','Demander son acte de naissance à la mairie d\'Aydius (9 mars 1886) : il n\'est pas en ligne. Le couple le plus probable est Martin Bayle, fils de Jean-François Bayle et de Magdelaine Lapoumère, et Marie Louise Bergez, mariés à Aydius le 26 octobre 1884.'],
- ['Les frères et sœurs d\'Alfred','Demander aux mairies d\'Asasp-Arros (1913, 1920, 1923, 1926) et d\'Issor (Jean Adrien Hontaas, 10 octobre 1916) les actes de naissance. S\'ils nomment Jacques Honthaas et Marie Bayle, la fratrie est prouvée.'],
+ ['Les parents de Marie Anne Bayle','Un seul papier suffit à trancher : son acte de mariage du 18 février 1908, à demander à la mairie d\'Aydius. Il donnera sa date de naissance et ses parents. Si c\'est la Marie Anne du 9 mars 1886, ses parents sont presque sûrement Martin Bayle et Marie Louise Bergez. Si c\'est celle du 11 février 1882, elle serait plutôt la fille de Jean-François Bayle et de Magdelaine Lapoumère, ou de Jean-Baptiste Bayle et de Marie Louise Laplassotte.'],
+ ['Les Bayle et les Lapoumère d\'Aydius','L\'acte de mariage du 15 septembre 1857 nommera les parents de Jean-François et de Magdelaine. Il n\'est pas en ligne : à demander à la mairie d\'Aydius. Pierre Bayle et Rose Fourcade restent une hypothèse.'],
+ ['Les frères et sœurs d\'Alfred','Demander aux mairies d\'Asasp-Arros (1913, 1920, 1923, 1926) et d\'Issor (Jean Adrien Hontaas, 10 octobre 1916) les actes de naissance. S\'ils nomment Jacques Honthaas et Marie Bayle, la fratrie est prouvée. À Aydius, l\'Insee connaît aussi Madeleine (1909), Eulalie (1910), Catherine (1912) et Simone (1914) Honthaas : leurs dates, trop proches de celle de Marie-Louise, font penser à une autre famille.'],
  ['Le décès d\'Antoine Marie Blacher','L\'arbre « cblacher » donne le 22 février 1916 à Villeurbanne. La table de 1916 ne contient aucun Blacher. À chercher dans les registres de Lyon.'],
  ['Les Longeon avant 1790','Larbre dépendait alors de la paroisse de Murs, et le parrain de Pierre vivait à Vernassal. Le mariage de Jean Longeon et d\'Anne Marie Vergniat, avant 1790, est à chercher dans ces deux paroisses.'],
  ['Les plus anciens du Cantal','Les registres paroissiaux de Freix-Anglards, Saint-Illide, Laroquevieille et Siran restent à lire pour les Vialard, Penayne, Poux, Longuevergne, Vers et Capmau.'],
  ['Les Rebeyrol et les Arnal','La date de décès de Jean Pierre Rebeyrol (1892) et celles de Jean Arnal et de Marie Dilhac viennent encore de l\'arbre « epozet ». Les registres de Calviac et de Comiac permettront de les contrôler.'],
  ['Les parents de Jean François Antoine Boucher','Son mariage avec Marie Alexandrine Mignot, avant 1889, donnera leurs lieux de naissance et leurs parents.'],
- ['Le mariage de Marius Martin et Maria Augier','Avant janvier 1924. Il n\'est pas dans les tables de Burzet déjà lues (1903-1922). À chercher à Sagnes-et-Goudoulet et dans les communes où Marius a été facteur.'],
+ ['Le mariage de Marius Martin et Maria Augier','Avant le 31 août 1916, date de naissance de leur fils Marius. Il n\'est pas dans les tables de Burzet déjà lues (1903-1922). Le couple habitait Davézieux en 1916 : à chercher là, puis à Sagnes-et-Goudoulet.'],
+ ['Lilli, la sœur de Suzanne','Elle a épousé un Échallier et vivait à Chamandre, près de Rosières. Il manque son prénom d\'état civil et son année de naissance. Le livret de famille ou une tombe suffirait. Le nom s\'écrit souvent Eschalier dans ce coin d\'Ardèche.'],
  ['Les parents de Régis Martin et de Rosalie Volle','Leur mariage, avant 1848, donnera la génération suivante. Il n\'est pas dans les tables de Sagnes-et-Goudoulet ni de Sainte-Eulalie entre 1833 et 1852.'],
  ['Célestin Augier et Rose Jourdan','Les tables d\'Usclades citent un mariage entre Jean Louis Augier et Rosalie Jourdan le 28 septembre 1848. C\'est peut-être le même couple, mais l\'acte n\'a pas été trouvé dans le registre.']
 ];
@@ -690,7 +737,9 @@ const DONE=[
  ['Le mariage de Louis et de Suzanne','Le 30 mars 1954 à Lyon, noté en marge de leurs deux actes de naissance.'],
  ['La date de décès de Jeanine Blacher','Le 20 août 2011 à Lyon 3e (acte n° 1178) : l\'Insee et l\'arbre « cblacher » disent la même chose.'],
  ['Les Longeon en Haute-Loire','Sept actes lus à La Chapelle-Bertin, de 1790 à 1862. Ils donnent quatre ancêtres nouveaux : Jean Longeon, Anne Marie Vergniat, Benoît Deplagne et Marie Giraud.'],
- ['Le décès de Pierre Longeon','Il est mort le 29 mars 1862, comme l\'indiquait l\'arbre « epozet ». L\'acte de 1860 qui le disait déjà mort se trompe.']
+ ['Le décès de Pierre Longeon','Il est mort le 29 mars 1862, comme l\'indiquait l\'arbre « epozet ». L\'acte de 1860 qui le disait déjà mort se trompe.'],
+ ['Le mariage Bergez et Prétou','Le 21 novembre 1839 à Sarrance. L\'acte et ses pièces jointes confirment l\'arbre « jakes » et nomment les quatre parents. Les deux femmes Sabatté d\'Alexandre Bergez étaient bien deux sœurs.'],
+ ['Le frère de Suzanne Martin','Marius Louis Adrien, né à Annonay le 31 août 1916 et mort à Rosières le 26 novembre 2015, à 99 ans. Son acte de naissance nomme les mêmes parents que celui de Suzanne.']
 ];
 const F=[
  {t:'Votre foyer',a:[['Christophe Honthaas','h',''],['Marie Benoit-Gonin','','épouse Honthaas, née en 1980']],k:[['Ulysse Honthaas','h','naissance : 2010'],['Héloïse Honthaas','h','naissance : 2012']]},
@@ -699,6 +748,7 @@ const F=[
  {t:'La famille de Laurent',a:[['Laurent Freysson','t','votre cousin'],['Emmanuelle Freysson','','son épouse']],k:[['Victor Freysson','t','leur fils'],['Juliette Freysson','t','leur fille']],g:[['Edgar Freysson','t','né en 2025, fils de Victor et de Manon'],['Abel Laurent Kossi','t','né en 2026, fils de Juliette et de Manu']]},
  {t:'La famille de Sandrine',a:[['Sandrine Freysson','t','votre cousine'],['Georges','','son mari, décédé']],k:[['Louis Freysson','t','son fils, né à Lyon'],['Martin Freysson','t','son fils, né à Lyon']]},
  {t:'Alfred et ses frères et sœur',w:1,a:[['Jacques Honthaas','h','son père, né en 1875'],['Marie Anne Bayle','h','sa mère, née en 1886']],k:[['Marie-Louise Honthaas','h','1911–1996'],['Martin Honthaas','h','1913–1987'],['Jean Adrien Hontaas','h','né en 1916 à Issor, à confirmer'],['Thomas Louis Honthaas','h','1920–2008'],['Pierre Honthaas','h','1923–2004'],['Alfred Honthaas','h','votre grand-père, 1926–2011']],n:'La famille confirme qu\'Alfred avait des frères. L\'arbre « kunz » donne Marie-Louise comme fille de Jacques et de Marie Bayle. Martin, Thomas Louis et Pierre portent le même nom et sont nés à Asasp comme Alfred. Leurs actes de naissance restent à demander.'},
+ {t:'Suzanne, son frère et sa sœur',w:1,a:[['Marius Victorin Martin','m','son père, né en 1887'],['Maria Augier','m','sa mère, 1887–1973']],k:[['Marius Martin','m','votre grand-oncle, 1916–2015, marié à Andrée'],['Suzanne Martin','m','votre grand-mère, 1924–2014'],['Lilli Échallier','m','votre grand-tante, née Martin, de Chamandre']],n:'L\'acte de naissance de Marius prouve qu\'il est le frère de Suzanne. Lilli vient des souvenirs de la famille : ses dates restent à trouver.'},
  {t:'Louis et sa sœur',w:1,a:[['Antoine Tauran','t','son père, 1887–1960'],['Maria Rebeyrol','t','sa mère, 1890–1977']],k:[['Louis Tauran','t','votre grand-père, 1922–1995'],['Élise Antoinette Tauran','t','votre grand-tante, 1927–2020']]},
  {t:'Jeanine et ses frères et sœurs',w:1,a:[['François Henri Blacher','b','son père, 1884–1954'],['Philiberte Émilie Boucher','b','sa mère, 1889–1962']],k:[['Suzanne Blacher','b','née en 1908'],['Francis Blacher','b','né en 1909'],['Ernest Blacher','b','né en 1913'],['Antoine Pierre Blacher','b','1916–1994'],['Marie-Louise Blacher','b','votre grand-tante, 1918–2009'],['Jeanine Blacher','b','votre grand-mère, 1926–2011']],n:'Les six enfants viennent de l\'arbre « cblacher », tenu par une descendante d\'Antoine Pierre. L\'arbre ne cite pas d\'acte pour eux : leurs dates restent à confirmer.'}
 ];
@@ -710,11 +760,30 @@ const M=new Map(P.map(p=>[p.s,p]));
 const gen=s=>Math.floor(Math.log2(s))+1;
 const LIN={4:['Honthaas','hon'],5:['Blacher','bla'],6:['Tauran','tau'],7:['Martin','mar']};
 const quarter=s=>{if(s<4)return s===1?0:(s===2?2:3);while(s>7)s>>=1;return s};
-const linOf=s=>{const q=quarter(s);return q>=4?LIN[q]:q===2?['Honthaas','hon']:q===3?['Tauran','tau']:['','viv']};
+const LN={hon:'Honthaas',bla:'Blacher',tau:'Tauran',mar:'Martin'};
+const linOf=s=>{if(typeof s!=='number'){const v=(V[s]||COL[s]||{}).l;return v?[LN[v],v]:['','viv']}if(s===1)return['Honthaas','hon'];const q=quarter(s);return q>=4?LIN[q]:q===2?['Honthaas','hon']:q===3?['Tauran','tau']:['','viv']};
 const side=s=>{let q=quarter(s);return q===0?'':(q===2||q===4||q===5)?'Côté paternel':'Côté maternel'};
-const fem=p=>p.s>1&&p.s%2===1;
+const fem=p=>typeof p.s==='number'?p.s>1&&p.s%2===1:p.sx==='f';
 const yrs=p=>p.c==='Vivant'?(p.by?(fem(p)?'née':'né')+' en '+p.by:'vivant'+(fem(p)?'e':'')):!p.by?'dates inconnues':(p.ca?'vers ':'')+p.by+(p.dy?' – '+p.dy:p.ca?'':' – ');
-const role=s=>{const g=gen(s),f=s%2===1;if(s===1)return'Point de départ';if(g===2)return f?'Mère':'Père';if(g===3)return f?'Grand-mère':'Grand-père';if(g===4)return f?'Arrière-grand-mère':'Arrière-grand-père';if(g===5)return f?'Arrière-arrière-grand-mère':'Arrière-arrière-grand-père';return'Ancêtre, génération '+g};
+const pid=v=>/^\d+$/.test(v)?+v:v;
+/* clés de la famille vivante qui ont déjà un numéro dans l'arbre */
+const NUM={chris:1,henri:2,fran:3,xlouis:6,xsuz:7},KEY={1:'chris',2:'henri',3:'fran'};
+const cid=k=>NUM[k]||k;
+/* parents [père, mère] : 2n et 2n+1 dans la lignée, la liste p ailleurs */
+const par=id=>{if(id==null)return[null,null];if(typeof id==='number')return[2*id,2*id+1];const ps=((V[id]||COL[id]||{}).p||[]).map(cid),o=[null,null];ps.forEach(q=>{const m=M.get(q);if(m)o[fem(m)?1:0]=q});return o};
+const at=(root,k)=>{let id=root;for(let i=gen(k)-2;i>=0;i--)id=par(id)[(k>>i)&1];return id};
+/* place de quelqu'un parmi les ancêtres de root : 1, 2, 3… ou 0 */
+function slotOf(root,id){const f=[[root,1]];while(f.length){const[n,k]=f.shift();if(n===id)return k;if(typeof n==='number'){if(typeof id==='number'&&id>n){const g=gen(id)-gen(n);if(id>>g===n)return k*2**g+(id-n*2**g)}continue}if(gen(k)<12)par(n).forEach((q,i)=>{if(q!=null)f.push([q,2*k+i])})}return 0}
+const INTRO=$('intro').textContent;
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const role=id=>{const r=state.root,p=M.get(id),f=fem(p),k=slotOf(r,id);if(k)return k===1?'Au centre':roleK(k);
+ const d=slotOf(id,r);if(d){const g=gen(d);return(g>3?'Arrière-'.concat('arrière-'.repeat(g-4)):'')+(g===2?(f?'Fille':'Fils'):(g===3?(f?'Petite-fille':'Petit-fils'):(f?'petite-fille':'petit-fils')))}
+ const a=KEY[r]||r,b=KEY[id]||id;if(V[a]&&V[b])return cap(vrel(a,b));
+ const ks=par(id).filter(q=>q!=null).map(q=>slotOf(r,q)).filter(Boolean);
+ if(ks.length){const g=gen(ks[0]);return(par(id)[0]!=null&&par(id)[1]!=null&&ks.length<2?'Demi-':'')&&g===2?(f?'Demi-sœur':'Demi-frère'):g===2?(f?'Sœur':'Frère'):g===3?(f?'Tante':'Oncle'):g===4?(f?'Grand-tante':'Grand-oncle'):(f?'Arrière-grand-tante':'Arrière-grand-oncle')}
+ const e=COL[id]&&COL[id].y;if(e)return e;
+ const c=slotOf(1,id);return c===1?'Point de départ de l\'arbre':c?roleK(c)+' de Christophe':'Famille de Christophe'};
+const roleK=s=>{const g=gen(s),f=s%2===1;if(g===2)return f?'Mère':'Père';if(g===3)return f?'Grand-mère':'Grand-père';if(g===4)return f?'Arrière-grand-mère':'Arrière-grand-père';if(g===5)return f?'Arrière-arrière-grand-mère':'Arrière-arrière-grand-père';return'Ancêtre, génération '+g};
 const initials=n=>n.split(/[ ,]+/).filter(w=>/^[A-ZÉÈ]/.test(w)).slice(0,2).map(w=>w[0]).join('');
 const first=n=>n.split(' ')[0];
 const last=n=>{const w=n.split(',')[0].split(' ');return w.slice(1).join(' ')||w[0]};
@@ -745,7 +814,7 @@ const pt=(r,a)=>[CX+r*Math.cos(a),CY-r*Math.sin(a)];
 const arcPath=(r0,r1,a0,a1)=>{const[x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);const lg=(a0-a1)>Math.PI?1:0;
  return r0===0?`M${CX} ${CY}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z`:
  `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 ${lg} 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`};
-const act=k=>{const g=gen(k),b=2**(g-1);return state.root*b+(k-b)};
+
 const fit=(t,px,fs)=>{const m=Math.max(1,Math.floor(px/(fs*.56)));return t.length>m?t.slice(0,Math.max(1,m-1))+'…':t};
 const shade=(v,g)=>`color-mix(in srgb,var(--${v}) ${Math.min(100,Math.max(38,100-(g-2)*10))}%,var(--card))`;
 let tsc=1;const bucket=z=>z>=3?.6:z>=1.8?.75:1;
@@ -753,8 +822,8 @@ const CONF={Fort:'fort',Modéré:'mod',Spéculatif:'spe',Vivant:'viv'};
 function fill(s,g){const p=M.get(s);if(!p)return'var(--empty)';if(s===state.root&&state.mode==='lin')return'var(--accbg)';if(state.mode==='conf')return`var(--${CONF[p.c]})`;return shade(linOf(s)[1],g)}
 function drawFan(){
  const svg=$('fan');let h='';tsc=bucket(state.zoom);
- for(let k=1;k<2**G;k++){const g=gen(k),n=2**(g-1),i=k-n,da=Math.PI/n,a0=Math.PI-i*da,a1=a0-da,s=act(k),p=M.get(s);
-  h+=`<path class="seg${p?'':' x'}" data-s="${s}" d="${arcPath(R[g-1],R[g],a0,a1)}" style="fill:${fill(s,g)}" ${p?`tabindex="${g<=4?0:-1}" role="button" aria-label="${esc(p.n)}, ${esc(yrs(p))}"`:'aria-hidden="true"'}/>`;
+ for(let k=1;k<2**G;k++){const g=gen(k),n=2**(g-1),i=k-n,da=Math.PI/n,a0=Math.PI-i*da,a1=a0-da,s=at(state.root,k),p=M.get(s);
+  h+=`<path class="seg${p?'':' x'}" data-k="${k}" data-s="${s??''}" d="${arcPath(R[g-1],R[g],a0,a1)}" style="fill:${fill(s,g)}" ${p?`tabindex="${g<=4?0:-1}" role="button" aria-label="${esc(p.n)}, ${esc(yrs(p))}"`:'aria-hidden="true"'}/>`;
   if(!p)continue;
   const am=(a0+a1)/2,rm=(R[g-1]+R[g])/2,deg=am*180/Math.PI,[x,y]=pt(rm,am),band=R[g]-R[g-1],arc=rm*da;
   if(g===1){h+=`<text x="${CX}" y="${CY-30}" text-anchor="middle" class="b" font-size="16">${esc(first(p.n))}</text><text x="${CX}" y="${CY-12}" text-anchor="middle" class="b" font-size="14">${esc(last(p.n))}</text>`;continue}
@@ -770,19 +839,19 @@ function drawFan(){
  const lb=state.root===1&&state.mode==='lin';vb0={x:0,y:lb?-14:4,w:W,h:CY+(lb?14:-4)+6};
  if(state.root!==lastRoot){lastRoot=state.root;state.zoom=1;state.cx=state.cy=null}
  svg.innerHTML=h;mark();
- $('fanHome').disabled=state.root===1;
+ $('fanHome').disabled=state.root===1;$('ctr').value=String(state.root);$('intro').textContent=state.root===1?INTRO:'Les ancêtres '+fam1(M.get(state.root).n)+' : côté père à gauche, côté mère à droite. Touchez une case pour ouvrir la fiche.';$('sub').textContent='Arbre de la famille '+fam1(first(M.get(state.root).n));
  $('cLin').setAttribute('aria-pressed',state.mode==='lin');$('cConf').setAttribute('aria-pressed',state.mode==='conf');
  $('legend').innerHTML=state.mode==='lin'?Object.values(LIN).map(([n,v])=>`<span><i style="background:var(--${v})"></i>${n}</span>`).join('')+`<span><i style="background:var(--empty);outline:1px dashed var(--line)"></i>À trouver</span>`
   :Object.entries(CONF).map(([n,v])=>`<span><i style="background:var(--${v})"></i>${n}</span>`).join('')+`<span><i style="background:var(--empty)"></i>À trouver</span>`;
  applyView()}
-function mark(hover){const svg=$('fan');const t=hover??state.sel;const chain=new Set();let s=t;while(s>=1){chain.add(s);s>>=1}
- svg.querySelectorAll('path.seg').forEach(e=>{const s=+e.dataset.s;e.classList.toggle('hl',chain.has(s));e.classList.toggle('sel',s===state.sel)});
+function mark(hover){const svg=$('fan');const chain=new Set();let k=hover??slotOf(state.root,state.sel);while(k>=1){chain.add(k);k>>=1}
+ svg.querySelectorAll('path.seg').forEach(e=>{e.classList.toggle('hl',chain.has(+e.dataset.k));e.classList.toggle('sel',e.dataset.s===String(state.sel))});
  svg.classList.toggle('dim',hover!=null)}
 const fan=$('fan'),tip=$('tip');
-fan.addEventListener('click',e=>{const t=e.target.closest('path.seg:not(.x)');if(t)select(+t.dataset.s)});
-fan.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('path.seg')){e.preventDefault();select(+e.target.dataset.s)}});
+fan.addEventListener('click',e=>{const t=e.target.closest('path.seg:not(.x)');if(t)select(pid(t.dataset.s))});
+fan.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('path.seg')){e.preventDefault();select(pid(e.target.dataset.s))}});
 fan.addEventListener('pointermove',e=>{const t=e.target.closest('path.seg:not(.x)');if(!t||e.pointerType!=='mouse'){tip.classList.remove('on');mark();return}
- const p=M.get(+t.dataset.s);tip.innerHTML=`<b>${esc(p.n)}</b><br>${esc(yrs(p))} · ${esc(role(p.s))}`;tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.classList.add('on');mark(p.s)});
+ const p=M.get(pid(t.dataset.s));tip.innerHTML=`<b>${esc(p.n)}</b><br>${esc(yrs(p))} · ${esc(role(p.s))}`;tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.classList.add('on');mark(+t.dataset.k)});
 fan.addEventListener('pointerleave',()=>{tip.classList.remove('on');mark()});
 $('cLin').onclick=()=>{state.mode='lin';drawFan()};$('cConf').onclick=()=>{state.mode='conf';drawFan()};
 /* zoom et déplacement */
@@ -830,7 +899,13 @@ helpText();
 $('fanFull').onclick=()=>setFull(!isFull());
 addEventListener('resize',()=>{if(isFull())applyView()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull()&&!sheet.classList.contains('open'))setFull(false)});
-$('fanHome').onclick=()=>{state.root=1;drawFan()};
+$('fanHome').onclick=()=>center(1);
+/* qui est au centre */
+const fam1=n=>/^[aeiouyéèêhœ]/i.test(n)?'d\''+n:'de '+n;
+function center(id){state.root=id;drawFan();const k=KEY[id]||id;if(V[k]){vwho=k;drawViv()}select(id,false)}
+function fillCtr(){const o=(id,x)=>`<option value="${id}">${esc(M.get(id).n)}${x?', '+esc(x):''}</option>`,yr=p=>p.by?String(p.by):'';
+ $('ctr').innerHTML=`<optgroup label="Famille vivante">${Object.keys(V).sort((a,b)=>(a!=='chris')-(b!=='chris')).map(k=>o(cid(k))).join('')}</optgroup><optgroup label="Frères, sœurs et conjoints disparus">${Object.keys(COL).map(k=>o(k,yr(M.get(k)))).join('')}</optgroup>`+Object.entries(LIN).map(([q,[n]])=>`<optgroup label="Ancêtres ${n}">${P.filter(p=>p.s>3&&quarter(p.s)===+q).sort((a,b)=>a.s-b.s).map(p=>o(p.s,yr(p))).join('')}</optgroup>`).join('')}
+$('ctr').addEventListener('change',e=>center(pid(e.target.value)));
 
 /* actes */
 const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-act="${k}">${a.i?`<span class="pic" style="background-image:url(actes/mini/${a.i}.jpg)"></span>`:''}<span class="tx"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span></button>`};
@@ -840,6 +915,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-close]'))vue.close()});
 /* fiche */
 const sheet=$('sheet');
+/* conjoint, fratrie et enfants */
+function kin(id){const o=[],sx=q=>fem(M.get(q)),num=typeof id==='number',v=V[KEY[id]||id],x=COL[id];
+ if(v&&v.c)o.push([cid(v.c[0]),v.c[1]==='m'?(sx(cid(v.c[0]))?'Épouse':'Mari'):(sx(cid(v.c[0]))?'Compagne':'Compagnon')]);
+ else if(num&&id>3&&M.has(id^1))o.push([id^1,id%2?'Époux':'Épouse']);else if(x&&x.sp)o.push([cid(x.sp),sx(cid(x.sp))?'Épouse':'Mari']);
+ const me=par(id).filter(q=>q!=null&&M.has(q)),sib=[],kid=[];
+ M.forEach((p,q)=>{if(q===id)return;const pp=par(q).filter(z=>z!=null&&M.has(z)),n=pp.filter(z=>me.includes(z)).length;
+  if(n)sib.push([q,(n===1&&me.length===2&&pp.length===2?'Demi-':'')+(sx(q)?'sœur':'frère')]);if(pp.includes(id))kid.push([q,sx(q)?'Fille':'Fils'])});
+ return o.concat(sib.map(([q,l])=>[q,cap(l)]),kid)}
 const relBtn=(s,lab)=>{const p=M.get(s);return p?`<button type="button" data-go="${s}"><small>${lab}</small><b>${esc(p.n)}</b></button>`:`<div class="none">${lab} à trouver</div>`};
 /* collatéraux : Élisabeth et sa descendance */
 const BRX={n:'Élisabeth Pozet',y:'née Tauran, fille de Louis et d\'Annie Buchrucker',sp:['Marc Pozet','son mari'],sp2:['Pierre Freysson','son premier mari'],k:[
@@ -854,42 +937,44 @@ const hnode=x=>`${dnode0(x)}${x.k?`<ul>${x.k.map(c=>`<li>${hnode(c)}</li>`).join
 const htree=()=>`<div class="ht"><ul><li>${hnode(BRX)}</li></ul></div>`;
 const dtree=()=>`<div class="dtree"><ul><li>${dnode(BRX)}</li></ul></div>`;
 function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark();
- const[l,v]=linOf(s);const g=gen(s);
+ const[l,v]=linOf(s);
  const age=p.by&&p.dy&&p.c!=='Vivant'?`vers ${p.dy-p.by} ans`:'';
  const ac=(p.src||[]).filter(k=>ACT[k]);const sr=(p.src||[]).filter(k=>!ACT[k]).map(k=>S[k]).filter(Boolean).map(x=>x.u?`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`:`<li>${esc(x.t)}</li>`).join('');
- const spouse=s>1?(s%2?s-1:s+1):0;
+ const num=typeof s==='number',k0=slotOf(state.root,s);
  sheet.innerHTML=`<button class="ib close" type="button" id="shClose" aria-label="Fermer la fiche">✕</button>
  <div class="who"><div class="av" style="background:${s===1?'var(--accbg)':shade(v,3)}">${esc(initials(p.n))}</div><div><div class="role">${esc(role(s))}${l&&s>1?' · lignée '+esc(l):''}</div><h3>${esc(p.n)}</h3></div></div>
  <span class="tag ${p.c}">${p.c}</span>
- <dl class="facts">${p.b?`<dt>Naissance</dt><dd>${esc(p.b)}</dd>`:''}${p.d?`<dt>Décès</dt><dd>${esc(p.d)}${age?' ('+age+')':''}</dd>`:''}${p.job?`<dt>Métier</dt><dd>${esc(p.job)}</dd>`:''}<dt>Génération</dt><dd>${g}${s>1?' · numéro '+s:''}</dd></dl>
+ <dl class="facts">${p.b?`<dt>Naissance</dt><dd>${esc(p.b)}</dd>`:''}${p.d?`<dt>Décès</dt><dd>${esc(p.d)}${age?' ('+age+')':''}</dd>`:''}${p.job?`<dt>Métier</dt><dd>${esc(p.job)}</dd>`:''}${k0?`<dt>Génération</dt><dd>${gen(k0)}${k0>1?' · numéro '+k0:''}</dd>`:''}</dl>
  ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
- <div class="lab">Parents</div><div class="rel">${relBtn(2*s,'Père')}${relBtn(2*s+1,'Mère')}</div>
- ${s>1?`<div class="lab">Famille proche</div><div class="rel">${relBtn(spouse,s%2?'Époux':'Épouse')}${relBtn(s>>1,'Enfant dans la lignée')}</div>`:''}
+ <div class="lab">Parents</div><div class="rel">${relBtn(par(s)[0],'Père')}${relBtn(par(s)[1],'Mère')}</div>
+ ${kin(s).length?`<div class="lab">Famille proche</div><div class="rel">${kin(s).map(([i,t])=>relBtn(i,t)).join('')}</div>`:''}
  ${BRLAB[s]?`<div class="lab">${BRLAB[s]}</div>${dtree()}`:''}
  ${ac.length?`<div class="lab">${ac.length>1?'Actes qui le prouvent':'Acte qui le prouve'}</div>${ac.map(actCard).join('')}`:p.c==='Vivant'?'':`<p class="muted" style="font-size:14px">Aucun acte original lu pour cette personne : les informations viennent des sources ci-dessous.</p>`}
  ${sr?`<div class="lab">${ac.length?'Autres sources':'Sources'}</div><ul class="src">${sr}</ul>`:''}
- <div class="acts"><button class="ib" type="button" id="shRoot"${(M.has(2*s)||M.has(2*s+1))&&state.root!==s?'':' disabled'}>Centrer l'éventail ici</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button></div>`;
+ <div class="acts"><button class="ib" type="button" id="shRoot"${state.root!==s?'':' disabled'}>Mettre au centre</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button></div>`;
  sheet.classList.toggle('open',openSheet&&(matchMedia('(max-width:1000px)').matches||isFull()));save()}
-sheet.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){select(+b.dataset.go);if(state.view==='eventail'&&!inFan(+b.dataset.go)){state.root=Math.max(1,+b.dataset.go>>3);drawFan()}return}
+sheet.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){goTo(pid(b.dataset.go));return}
  if(e.target.closest('#shClose'))sheet.classList.remove('open');
- if(e.target.closest('#shRoot')){state.root=state.sel;drawFan();sheet.classList.remove('open')}
- if(e.target.closest('#shPed')){state.ped=(M.has(2*state.sel)||M.has(2*state.sel+1))?state.sel:Math.max(1,state.sel>>1);drawPed();show('arbre',true);sheet.classList.remove('open')}});
-const inFan=s=>{let k=s,g=0;while(k>state.root){k>>=1;g++}return k===state.root&&g<G};
+ if(e.target.closest('#shRoot')){center(state.sel);sheet.classList.remove('open')}
+ if(e.target.closest('#shPed')){state.ped=hasP(state.sel)||typeof state.sel!=='number'?state.sel:Math.max(1,state.sel>>1);drawPed();show('arbre',true);sheet.classList.remove('open')}});
+const inFan=(s,r=state.root)=>{const k=slotOf(r,s);return k>0&&gen(k)<=G};
+const hasP=id=>par(id).some(q=>q!=null&&M.has(q));
+/* ouvre la fiche et garde la personne visible : sinon retour à Christophe, sinon elle passe au centre */
+function goTo(s){if(!inFan(s)){state.root=inFan(s,1)?1:s;drawFan()}select(s)}
 addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open')});
 
 /* arbre */
-function pcard(s){const p=M.get(s);
- if(!p){const kid=M.get(s>>1);return`<div class="pc x"><b class="n">À trouver</b><span class="y">${s%2?'Mère':'Père'}${kid?' de '+esc(first(kid.n)):''}</span></div>`}
- const has=M.has(2*s)||M.has(2*s+1);
- return`<button type="button" class="pc${s===state.ped?' on':''}" data-p="${s}" style="background:${s===1?'var(--accbg)':shade(linOf(s)[1],3)}"><b class="n">${esc(p.n)}</b><span class="y">${esc(yrs(p))}</span><span class="k"><span class="tag ${p.c}">${p.c}</span></span>${has&&s!==state.ped?'<span class="more">↑ parents</span>':''}</button>`}
-function drawPed(){const f=state.ped;
- $('ped').innerHTML=`<div class="prow r4">${[4*f,4*f+1,4*f+2,4*f+3].map(pcard).join('')}</div><div class="joint j4"><i></i><i></i></div><div class="prow r2">${[2*f,2*f+1].map(pcard).join('')}</div><div class="joint j2"><i></i></div><div class="prow r1">${pcard(f)}</div>`;
- const chain=[];let s=f;while(s>=1){chain.unshift(s);s>>=1}
- const br=$('pedbr');br.hidden=![1,3,6].includes(f);if(!br.hidden)br.innerHTML=`<h3>La branche d'Élisabeth</h3><p class="muted" style="margin:0">Élisabeth est la demi-sœur de Françoise : même père, Louis Tauran, mais pas la même mère. Les vivants n'apparaissent qu'avec leur année de naissance.</p>${htree()}${dtree()}`;
+function pcard(s,kid,mo){const p=M.get(s);
+ if(!p){const c=M.get(kid);return`<div class="pc x"><b class="n">À trouver</b><span class="y">${mo?'Mère':'Père'}${c?' '+fam1(first(c.n)):''}</span></div>`}
+ return`<button type="button" class="pc${s===state.ped?' on':''}" data-p="${s}" style="background:${s===state.root?'var(--accbg)':shade(linOf(s)[1],3)}"><b class="n">${esc(p.n)}</b><span class="y">${esc(yrs(p))}</span><span class="k"><span class="tag ${p.c}">${p.c}</span></span>${hasP(s)&&s!==state.ped?'<span class="more">↑ parents</span>':''}</button>`}
+function drawPed(){const f=state.ped,pr=par(f);
+ $('ped').innerHTML=`<div class="prow r4">${pr.map(q=>par(q).map((z,i)=>pcard(z,q,i)).join('')).join('')}</div><div class="joint j4"><i></i><i></i></div><div class="prow r2">${pr.map((q,i)=>pcard(q,f,i)).join('')}</div><div class="joint j2"><i></i></div><div class="prow r1">${pcard(f)}</div>`;
+ const chain=[];if(typeof f==='number'){let s=f;while(s>=1){chain.unshift(s);s>>=1}}else chain.push(f);
+ const br=$('pedbr');br.hidden=![1,3,6,'elis'].includes(f);if(!br.hidden)br.innerHTML=`<h3>La branche d'Élisabeth</h3><p class="muted" style="margin:0">Élisabeth est la demi-sœur de Françoise : même père, Louis Tauran, mais pas la même mère. Les vivants n'apparaissent qu'avec leur année de naissance.</p>${htree()}${dtree()}`;
  $('crumbs').innerHTML=chain.map(s=>`<button type="button" data-c="${s}">${esc(first(M.get(s).n))}</button>`).join('<span class="muted">›</span>');save()}
-$('ped').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=+b.dataset.p;
- if(s!==state.ped&&(M.has(2*s)||M.has(2*s+1))){state.ped=s;drawPed()}select(s)});
-$('crumbs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){state.ped=+b.dataset.c;drawPed();select(state.ped,false)}});
+$('ped').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=pid(b.dataset.p);
+ if(s!==state.ped&&hasP(s)){state.ped=s;drawPed()}select(s)});
+$('crumbs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){state.ped=pid(b.dataset.c);drawPed();select(state.ped,false)}});
 
 /* frise */
 const A=1750,Z=2030,X=y=>((y-A)/(Z-A)*100).toFixed(2)+'%';
@@ -905,7 +990,7 @@ function drawLanes(){
  document.querySelectorAll('#laneF button').forEach(b=>b.setAttribute('aria-pressed',state.lanes.includes(b.dataset.l)));save()}
 $('laneF').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=b.dataset.l;
  state.lanes=state.lanes.includes(v)?(state.lanes.length>1?state.lanes.filter(x=>x!==v):state.lanes):[...state.lanes,v];drawLanes()});
-$('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){const s=+b.dataset.g;show('eventail',true);if(!inFan(s))state.root=1;drawFan();select(s)}});
+$('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){const s=+b.dataset.g;show('eventail',true);goTo(s)}});
 
 /* lieux */
 const ROUTES=[
@@ -915,7 +1000,7 @@ const ROUTES=[
  {v:'mar',t:'Les Martin',p:'Des meuniers et cultivateurs des hauts plateaux de l\'Ardèche, descendus vers Rosières.',st:[['1839','Bénézet Haond, meunier, se marie à Burzet'],['1877','Adrien Joseph Martin se marie à Sagnes-et-Goudoulet'],['1924','Suzanne naît à Rosières, où son père Marius est facteur-receveur'],['2014','Suzanne meurt à Joyeuse']]}
 ];
 $('routes').innerHTML=ROUTES.map(r=>`<div class="route" style="background:color-mix(in srgb,var(--${r.v}) 70%,var(--card))"><h3>${r.t}</h3><p>${r.p}</p><ol>${r.st.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>`).join('');
-const PL={'Pyrénées-Atlantiques':['Lanne-en-Barétous','Asasp-Arros','Aydius','Arette','Aramits'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg','Burzet','Sagnes-et-Goudoulet','Usclades','Cros-de-Géorand','Saint-Martial','Colombier'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens','Siran','Laroquebrou','Laroquevieille'],'Haute-Loire':['La Chapelle-Bertin'],'Isère':['Sérézin'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
+const PL={'Pyrénées-Atlantiques':['Lanne-en-Barétous','Asasp-Arros','Aydius','Sarrance','Lourdios-Ichère','Arette','Aramits'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Annonay','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg','Burzet','Sagnes-et-Goudoulet','Usclades','Cros-de-Géorand','Saint-Martial','Colombier'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens','Siran','Laroquebrou','Laroquevieille'],'Haute-Loire':['La Chapelle-Bertin'],'Isère':['Sérézin'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
 const dep=Object.entries(PL).map(([d,ls])=>{const hits=[];P.forEach(p=>[p.b,p.d].forEach(t=>{if(t&&ls.some(l=>t.includes(l)))hits.push(ls.find(l=>t.includes(l)))}));return[d,hits]}).sort((a,b)=>b[1].length-a[1].length);
 const mx=Math.max(...dep.map(d=>d[1].length));
 $('deps').classList.toggle('c3',dep.length%2===1&&dep.length%3===0);$('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${(u=>u.slice(0,5).join(', ')+(u.length>5?'…':''))([...new Set(h)])}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
@@ -950,6 +1035,29 @@ const V={
  edgar:{n:'Edgar Freysson',s:'h',l:'tau',g:4,p:['victor','manon'],y:'né en 2025'},
  abel:{n:'Abel Laurent Kossi',s:'h',l:'tau',g:4,p:['juliette','manu'],y:'né en 2026'}
 };
+/* proches disparus hors de la lignée directe */
+const COL={
+ xmlou:{n:'Marie-Louise Honthaas',s:'f',l:'hon',p:[8,9],b:'1er septembre 1911, Aydius (Pyrénées-Atlantiques)',by:1911,d:'30 mai 1996, Pau (Pyrénées-Atlantiques)',dy:1996,c:'Modéré',src:['kun','mid']},
+ xmart:{n:'Martin Honthaas',s:'h',l:'hon',p:[8,9],b:'21 février 1913, Asasp-Arros (Pyrénées-Atlantiques)',by:1913,d:'14 novembre 1987, Pau (Pyrénées-Atlantiques)',dy:1987,c:'Modéré',src:['mid','fami']},
+ xjean:{n:'Jean Adrien Hontaas',s:'h',l:'hon',p:[8,9],b:'10 octobre 1916, Issor (Pyrénées-Atlantiques)',by:1916,d:'27 septembre 1984, Monein (Pyrénées-Atlantiques)',dy:1984,c:'Spéculatif',src:['mid'],note:'Frère possible d\'Alfred, à confirmer par son acte de naissance.'},
+ xthom:{n:'Thomas Louis Honthaas',s:'h',l:'hon',p:[8,9],b:'18 janvier 1920, Asasp-Arros (Pyrénées-Atlantiques)',by:1920,d:'30 octobre 2008, Pau (Pyrénées-Atlantiques)',dy:2008,c:'Modéré',src:['mid','fami']},
+ xpieh:{n:'Pierre Honthaas',s:'h',l:'hon',p:[8,9],b:'31 mai 1923, Asasp-Arros (Pyrénées-Atlantiques)',by:1923,d:'4 décembre 2004, Bordeaux (Gironde)',dy:2004,c:'Modéré',src:['mid','fami']},
+ xsuzb:{n:'Suzanne Blacher',s:'f',l:'bla',p:[10,11],b:'1908',by:1908,c:'Modéré',src:['cbl']},
+ xfran:{n:'Francis Blacher',s:'h',l:'bla',p:[10,11],b:'1909',by:1909,c:'Modéré',src:['cbl']},
+ xerne:{n:'Ernest Blacher',s:'h',l:'bla',p:[10,11],b:'1913',by:1913,c:'Modéré',src:['cbl']},
+ xantp:{n:'Antoine Pierre Blacher',s:'h',l:'bla',p:[10,11],b:'1916',by:1916,d:'1994',dy:1994,c:'Modéré',src:['cbl']},
+ xmlbl:{n:'Marie-Louise Blacher',s:'f',l:'bla',p:[10,11],b:'1918',by:1918,d:'2009',dy:2009,c:'Modéré',src:['cbl']},
+ xelis:{n:'Élise Antoinette Tauran',s:'f',l:'tau',p:[12,13],b:'11 novembre 1927, Les Mages (Gard)',by:1927,d:'2020, Guilherand-Granges (Ardèche)',dy:2020,c:'Fort',src:['mid','fami'],note:'Sœur de Louis, la famille le confirme.'},
+ xmariu:{n:'Marius Martin',s:'h',l:'mar',p:[14,15],sp:'xandre',b:'31 août 1916, Annonay (Ardèche)',by:1916,d:'26 novembre 2015, Rosières (Ardèche, acte n° 17)',dy:2015,c:'Fort',src:['m16','ins15','fami'],note:'Marius Louis Adrien à l\'état civil. Il porte les prénoms de son père et de ses deux grands-pères, Louis Augier et Adrien Martin. Mort à 99 ans.'},
+ xandre:{n:'Andrée Martin',s:'f',sp:'xmariu',y:'Épouse de Marius Martin',c:'Modéré',src:['fami'],note:'Femme de Marius Martin, le frère de Suzanne. Nom de naissance et dates à trouver.'},
+ xlilli:{n:'Lilli Échallier',s:'f',l:'mar',p:[14,15],c:'Modéré',src:['fami'],note:'Née Martin, sœur de Suzanne. Elle vivait à Chamandre, près de Rosières. Le nom de son mari s\'écrit peut-être Eschalier. Prénom d\'état civil et dates à trouver.'},
+ xannie:{n:'Annie Buchrucker',s:'f',sp:'xlouis',y:'Mère d\'Élisabeth',c:'Fort',src:['a22','epo'],note:'Ilse Anneliese à l\'état civil. Première épouse de Louis Tauran, le 26 mars 1946 à Lyon 2e, et mère d\'Élisabeth.'},
+ xpierre:{n:'Pierre Freysson',s:'h',sp:'elis',y:'Père de Laurent et de Sandrine',c:'Modéré',src:['fami'],note:'Premier mari d\'Élisabeth, père de Laurent et de Sandrine.'},
+ xgeorges:{n:'Georges',s:'h',sp:'sandrine',y:'Mari de Sandrine',c:'Modéré',src:['fami'],note:'Mari de Sandrine, décédé. Père de Louis et de Martin.'}
+};
+Object.entries(V).forEach(([k,v])=>{if(NUM[k])return;const m=/en (\d{4})/.exec(v.y||'');M.set(k,{s:k,n:v.n,sx:v.s,b:v.y?cap(v.y):'',by:m?+m[1]:null,c:'Vivant',src:[],note:''})});
+Object.entries(COL).forEach(([k,v])=>M.set(k,{...v,s:k,sx:v.s,by:v.by??null,note:v.note||''}));
+fillCtr();
 const VG=[
  ['Les aînés',[['Henri et Françoise','hon',['henri','fran']],['Élisabeth et Marc','tau',['elis','marc']]]],
  ['Leurs enfants',[['Chez Christophe','hon',['chris','marie']],['Chez Thierry','hon',['thierry','aur']],['Chez Laurent','tau',['laurent','emma']],['Sandrine','tau',['sandrine']]]],
@@ -988,7 +1096,6 @@ function vrel(a,b){if(a===b)return'';const A=V[a],B=V[b];
   if(cb&&vblood(ca,cb))return (B.c[1]==='m'?gx(b,'mari','épouse',''):gx(b,'compagnon','compagne',''))+' '+vof(vfirst(cb))}
  return'par alliance'}
 let vwho='chris';
-const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function drawViv(){const w=V[vwho];
  const near=[];if(w.c)near.push(w.c[0]);vpar(vwho).filter(k=>V[k]).forEach(k=>near.push(k));Object.keys(V).filter(k=>k!==vwho&&(vpar(vwho).some(q=>vpar(k).includes(q))||vpar(k).includes(vwho))).forEach(k=>near.push(k));
  $('viv').innerHTML=`<div class="vsel" aria-live="polite"><div><h3>${esc(w.n)}</h3><p>${w.y?cap(esc(w.y))+'. ':''}${near.length>1?'Ses plus proches':'Son plus proche'}, parmi les ${Object.keys(V).length} vivants de l'arbre</p></div><div class="near">${near.map(k=>`<button type="button" data-viv="${k}"><b>${esc(V[k].n)}</b><small>${esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`+
@@ -1010,14 +1117,15 @@ $('srcs').innerHTML=Object.values(S).map(x=>x.u?`<li><a href="${esc(x.u)}" targe
 const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const qi=$('q'),sug=$('sug');let hits=[],hi=0;
 function search(){const q=norm(qi.value.trim());if(!q){sug.classList.remove('on');qi.setAttribute('aria-expanded','false');return}
- hits=P.filter(p=>norm([p.n,p.b,p.d,p.job,p.by].join(' ')).includes(q)).slice(0,8);hi=0;
+ const rk=p=>{const n=norm(p.n);return n.startsWith(q)?0:n.split(/[ -]/).some(w=>w.startsWith(q))?1:n.includes(q)?2:3};
+ hits=[...M.values()].filter(p=>norm([p.n,p.b,p.d,p.job,p.by].join(' ')).includes(q)).map((p,i)=>[rk(p),i,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,8).map(x=>x[2]);hi=0;
  sug.innerHTML=hits.length?hits.map((p,i)=>`<button type="button" role="option" data-h="${p.s}" aria-selected="${i===hi}"><i style="background:var(--${linOf(p.s)[1]})"></i><span><b>${esc(p.n)}</b><span>${esc(yrs(p))} · ${esc(role(p.s))}</span></span></button>`).join(''):'<p class="muted" style="margin:8px">Personne ne correspond.</p>';
  sug.classList.add('on');qi.setAttribute('aria-expanded','true')}
-function pick(s){sug.classList.remove('on');qi.value='';qi.blur();show('eventail',true);if(!inFan(s))state.root=1;drawFan();select(s)}
+function pick(s){sug.classList.remove('on');qi.value='';qi.blur();show('eventail',true);goTo(s)}
 qi.addEventListener('input',search);
 qi.addEventListener('keydown',e=>{if(!sug.classList.contains('on'))return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;sug.querySelectorAll('[data-h]').forEach((b,i)=>b.setAttribute('aria-selected',i===hi))}
  if(e.key==='Enter'&&hits[hi]){e.preventDefault();pick(hits[hi].s)}if(e.key==='Escape')sug.classList.remove('on')});
-sug.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)pick(+b.dataset.h)});
+sug.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)pick(pid(b.dataset.h))});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))sug.classList.remove('on')});
 
 /* démarrage */
