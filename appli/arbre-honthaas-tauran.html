@@ -641,7 +641,7 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))sug.cl
 
 /* démarrage */
 if(!M.has(state.root))state.root=1;if(!M.has(state.sel))state.sel=1;if(!M.has(state.ped))state.ped=1;
-drawFan();drawPed();drawLanes();select(state.sel,false);show(location.hash.slice(1)||state.view,true);
+state.zoom=1;state.cx=state.cy=null;drawFan();drawPed();drawLanes();select(state.sel,false);show(location.hash.slice(1)||state.view,true);
 }
 </script>
 </body>
