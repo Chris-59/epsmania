@@ -168,6 +168,21 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .pair{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pedbr{margin-top:16px}.pedbr h3{font-size:20px;margin-bottom:4px}
 .pedbr .dtree{margin-top:10px}
+.ht{margin-top:14px;overflow-x:auto}
+.ht ul{display:flex;justify-content:center;list-style:none;margin:0;padding:18px 0 0;position:relative}
+.ht>ul{padding-top:0}
+.ht li{display:flex;flex-direction:column;align-items:center;position:relative;padding:18px 8px 0}
+.ht>ul>li{padding-top:0}
+.ht li::before,.ht li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:18px;border-top:2px solid var(--line)}
+.ht li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.ht li:only-child::before{display:none}.ht li:only-child::after{border-top:0}
+.ht li:first-child::before,.ht li:last-child::after{border:0}
+.ht li:last-child:not(:only-child)::before{border-right:2px solid var(--line)}
+.ht>ul>li::before,.ht>ul>li::after{display:none}
+.ht ul ul::before{content:'';position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--line)}
+.ht .dn{text-align:center;min-width:170px}
+.pedbr .dtree{display:none}
+@media(max-width:700px){.pedbr .ht{display:none}.pedbr .dtree{display:block}}
 .lane{margin-bottom:14px}
 .lane h3{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:16px}
 .lane h3 i{width:12px;height:12px;border-radius:4px}
@@ -664,7 +679,10 @@ const BRX={n:'Élisabeth Pozet',y:'née Tauran, fille de Louis et d\'Annie Buchr
   {n:'Juliette Freysson',y:'fille de Laurent',sp:['Manu','son compagnon'],k:[{n:'Abel Laurent Kossi',y:'né en 2026'}]}]},
  {n:'Sandrine Freysson',y:'cousine de Christophe'}]};
 const BRLAB={1:'Votre tante Élisabeth et ses descendants',3:'Sa demi-sœur Élisabeth et ses descendants',6:'Sa fille Élisabeth, d\'un premier mariage, et ses descendants'};
+const dnode0=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}</span>`;
 const dnode=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}</span>${x.k?`<ul>${x.k.map(c=>`<li>${dnode(c)}</li>`).join('')}</ul>`:''}`;
+const hnode=x=>`${dnode0(x)}${x.k?`<ul>${x.k.map(c=>`<li>${hnode(c)}</li>`).join('')}</ul>`:''}`;
+const htree=()=>`<div class="ht"><ul><li>${hnode(BRX)}</li></ul></div>`;
 const dtree=()=>`<div class="dtree"><ul><li>${dnode(BRX)}</li></ul></div>`;
 function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark();
  const[l,v]=linOf(s);const g=gen(s);
@@ -698,7 +716,7 @@ function pcard(s){const p=M.get(s);
 function drawPed(){const f=state.ped;
  $('ped').innerHTML=`<div class="prow r4">${[4*f,4*f+1,4*f+2,4*f+3].map(pcard).join('')}</div><div class="joint j4"><i></i><i></i></div><div class="prow r2">${[2*f,2*f+1].map(pcard).join('')}</div><div class="joint j2"><i></i></div><div class="prow r1">${pcard(f)}</div>`;
  const chain=[];let s=f;while(s>=1){chain.unshift(s);s>>=1}
- const br=$('pedbr');br.hidden=![1,3,6].includes(f);if(!br.hidden)br.innerHTML=`<h3>La branche d'Élisabeth</h3><p class="muted" style="margin:0">Élisabeth est la demi-sœur de Françoise : même père, Louis Tauran, mais pas la même mère. Les vivants n'apparaissent qu'avec leur année de naissance.</p>${dtree()}`;
+ const br=$('pedbr');br.hidden=![1,3,6].includes(f);if(!br.hidden)br.innerHTML=`<h3>La branche d'Élisabeth</h3><p class="muted" style="margin:0">Élisabeth est la demi-sœur de Françoise : même père, Louis Tauran, mais pas la même mère. Les vivants n'apparaissent qu'avec leur année de naissance.</p>${htree()}${dtree()}`;
  $('crumbs').innerHTML=chain.map(s=>`<button type="button" data-c="${s}">${esc(first(M.get(s).n))}</button>`).join('<span class="muted">›</span>');save()}
 $('ped').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=+b.dataset.p;
  if(s!==state.ped&&(M.has(2*s)||M.has(2*s+1))){state.ped=s;drawPed()}select(s)});
