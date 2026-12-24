@@ -673,7 +673,7 @@ const DONE=[
 const F=[
  {t:'Votre foyer',a:[['Christophe Honthaas','h',''],['Marie Benoit-Gonin','','épouse Honthaas, née en 1980']],k:[['Ulysse Honthaas','h','naissance : 2010'],['Héloïse Honthaas','h','naissance : 2012']]},
  {t:'Votre frère',a:[['Thierry Honthaas','h','frère'],['Aurélie Noel','','compagne']],k:[['Iban Honthaas','h','enfant de Thierry et Aurélie'],['Camille Honthaas','h','enfant de Thierry et Aurélie']]},
- {t:'Votre tante et vos cousins',a:[['Élisabeth Pozet','t','née Tauran, demi-sœur de Françoise'],['Pierre Freysson','','son premier mari']],k:[['Laurent Freysson','t','cousin'],['Sandrine Freysson','t','cousine']],n:'Élisabeth est la fille de Louis Tauran et de sa première épouse, Annie Buchrucker. C\'est très probablement elle qui tient l\'arbre « epozet », source de la branche Tauran.'},
+ {t:'Votre tante et vos cousins',a:[['Élisabeth Pozet','t','née Tauran, demi-sœur de Françoise'],['Marc Pozet','','son mari'],['Pierre Freysson','','son premier mari, père de Laurent et Sandrine']],k:[['Laurent Freysson','t','cousin'],['Sandrine Freysson','t','cousine']],n:'Élisabeth est la fille de Louis Tauran et de sa première épouse, Annie Buchrucker. C\'est très probablement elle qui tient l\'arbre « epozet », source de la branche Tauran.'},
  {t:'La famille de Laurent',a:[['Laurent Freysson','t','votre cousin'],['Emmanuelle Freysson','','son épouse']],k:[['Victor Freysson','t','leur fils'],['Juliette Freysson','t','leur fille']],g:[['Edgar Freysson','t','né en 2025, fils de Victor et de Manon'],['Abel Laurent Kossi','t','né en 2026, fils de Juliette et de Manu']]},
  {t:'Alfred et ses frères et sœur',w:1,a:[['Jacques Honthaas','h','son père, né en 1875'],['Marie Anne Bayle','h','sa mère, née en 1886']],k:[['Marie-Louise Honthaas','h','1911–1996'],['Martin Honthaas','h','1913–1987'],['Jean Adrien Hontaas','h','né en 1916 à Issor, à confirmer'],['Thomas Louis Honthaas','h','1920–2008'],['Pierre Honthaas','h','1923–2004'],['Alfred Honthaas','h','votre grand-père, 1926–2011']],n:'La famille confirme qu\'Alfred avait des frères. L\'arbre « kunz » donne Marie-Louise comme fille de Jacques et de Marie Bayle. Martin, Thomas Louis et Pierre portent le même nom et sont nés à Asasp comme Alfred. Leurs actes de naissance restent à demander.'},
  {t:'Louis et sa sœur',w:1,a:[['Antoine Tauran','t','son père, 1887–1960'],['Maria Rebeyrol','t','sa mère, 1890–1977']],k:[['Louis Tauran','t','votre grand-père, 1922–1995'],['Élise Antoinette Tauran','t','votre grand-tante, 1927–2020']]},
@@ -764,7 +764,7 @@ fan.addEventListener('pointerleave',()=>{tip.classList.remove('on');mark()});
 $('cLin').onclick=()=>{state.mode='lin';drawFan()};$('cConf').onclick=()=>{state.mode='conf';drawFan()};
 /* zoom et déplacement */
 let vb0={x:0,y:-14,w:W,h:534},lastRoot=state.root,redrawT;const ZMAX=6;
-function baseView(){if(!isFull())return[vb0.w,vb0.h];const r=$('fanscroll').getBoundingClientRect();if(!r.width||!r.height)return[vb0.w,vb0.h];const ar=r.width/r.height;return ar<vb0.w/vb0.h?[vb0.h*ar,vb0.h]:[vb0.w,vb0.w/ar]}
+function baseView(){if(!isFull())return[vb0.w,vb0.h];const r=$('fanscroll').getBoundingClientRect();if(!r.width||!r.height)return[vb0.w,vb0.h];const ar=r.width/r.height;return[vb0.h*ar,vb0.h]}
 let zmin=1;
 function applyView(){const[Wv,Hv]=baseView();zmin=Math.min(1,Wv/vb0.w);const z=state.zoom=Math.min(ZMAX,Math.max(zmin,state.zoom||1)),w=Wv/z,h=Hv/z;
  let cx=state.cx??vb0.x+vb0.w/2,cy=state.cy??vb0.y+vb0.h/2;
@@ -819,14 +819,14 @@ vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-clos
 const sheet=$('sheet');
 const relBtn=(s,lab)=>{const p=M.get(s);return p?`<button type="button" data-go="${s}"><small>${lab}</small><b>${esc(p.n)}</b></button>`:`<div class="none">${lab} à trouver</div>`};
 /* collatéraux : Élisabeth et sa descendance */
-const BRX={n:'Élisabeth Pozet',y:'née Tauran, fille de Louis et d\'Annie Buchrucker',sp:['Pierre Freysson','son premier mari'],k:[
+const BRX={n:'Élisabeth Pozet',y:'née Tauran, fille de Louis et d\'Annie Buchrucker',sp:['Marc Pozet','son mari'],sp2:['Pierre Freysson','son premier mari'],k:[
  {n:'Laurent Freysson',y:'cousin de Christophe',sp:['Emmanuelle Freysson','son épouse'],k:[
   {n:'Victor Freysson',y:'fils de Laurent',sp:['Manon','sa compagne'],k:[{n:'Edgar Freysson',y:'né en 2025'}]},
   {n:'Juliette Freysson',y:'fille de Laurent',sp:['Manu','son compagnon'],k:[{n:'Abel Laurent Kossi',y:'né en 2026'}]}]},
  {n:'Sandrine Freysson',y:'cousine de Christophe'}]};
 const BRLAB={1:'Votre tante Élisabeth et ses descendants',3:'Sa demi-sœur Élisabeth et ses descendants',6:'Sa fille Élisabeth, d\'un premier mariage, et ses descendants'};
-const dnode0=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}</span>`;
-const dnode=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}</span>${x.k?`<ul>${x.k.map(c=>`<li>${dnode(c)}</li>`).join('')}</ul>`:''}`;
+const dnode0=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}${x.sp2?`<small>auparavant avec ${esc(x.sp2[0])}, ${esc(x.sp2[1])}</small>`:''}</span>`;
+const dnode=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</small>`:''}${x.sp?`<small>avec ${esc(x.sp[0])}, ${esc(x.sp[1])}</small>`:''}${x.sp2?`<small>auparavant avec ${esc(x.sp2[0])}, ${esc(x.sp2[1])}</small>`:''}</span>${x.k?`<ul>${x.k.map(c=>`<li>${dnode(c)}</li>`).join('')}</ul>`:''}`;
 const hnode=x=>`${dnode0(x)}${x.k?`<ul>${x.k.map(c=>`<li>${hnode(c)}</li>`).join('')}</ul>`:''}`;
 const htree=()=>`<div class="ht"><ul><li>${hnode(BRX)}</li></ul></div>`;
 const dtree=()=>`<div class="dtree"><ul><li>${dnode(BRX)}</li></ul></div>`;
@@ -899,13 +899,14 @@ $('deps').classList.toggle('c3',dep.length%2===1&&dep.length%3===0);$('deps').in
 
 /* famille */
 const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'tau',b:'bla',m:'mar'}[c],3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
-$('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w&&g.k.length>2?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
+$('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two${g.a.length===3?' three':''}">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w&&g.k.length>2?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
 
 /* famille vivante : p = parents connus (x… = personne décédée, sert au calcul du lien), c = conjoint */
 const V={
  henri:{n:'Henri Honthaas',s:'h',l:'hon',g:1,c:['fran','m']},
  fran:{n:'Françoise Honthaas',s:'f',l:'tau',g:1,p:['xlouis','xsuz'],c:['henri','m'],y:'née Tauran'},
- elis:{n:'Élisabeth Pozet',s:'f',l:'tau',g:1,p:['xlouis','xannie'],y:'née Tauran'},
+ elis:{n:'Élisabeth Pozet',s:'f',l:'tau',g:1,p:['xlouis','xannie'],c:['marc','m'],y:'née Tauran'},
+ marc:{n:'Marc Pozet',s:'h',g:1,c:['elis','m']},
  chris:{n:'Christophe Honthaas',s:'h',l:'hon',g:2,p:['henri','fran'],c:['marie','m']},
  marie:{n:'Marie Benoit-Gonin',s:'f',g:2,c:['chris','m'],y:'née en 1980'},
  thierry:{n:'Thierry Honthaas',s:'h',l:'hon',g:2,p:['henri','fran'],c:['aur','u']},
@@ -925,7 +926,7 @@ const V={
  abel:{n:'Abel Laurent Kossi',s:'h',l:'tau',g:4,p:['juliette','manu'],y:'né en 2026'}
 };
 const VG=[
- ['Les aînés',[['Henri et Françoise','hon',['henri','fran']],['Élisabeth','tau',['elis']]]],
+ ['Les aînés',[['Henri et Françoise','hon',['henri','fran']],['Élisabeth et Marc','tau',['elis','marc']]]],
  ['Leurs enfants',[['Chez Christophe','hon',['chris','marie']],['Chez Thierry','hon',['thierry','aur']],['Chez Laurent','tau',['laurent','emma']],['Sandrine','tau',['sandrine']]]],
  ['Leurs petits-enfants',[['Enfants de Christophe et Marie','hon',['ulysse','helo']],['Enfants de Thierry et Aurélie','hon',['iban','camille']],['Chez Victor','tau',['victor','manon']],['Chez Juliette','tau',['juliette','manu']]]],
  ['Leurs arrière-petits-enfants',[['Enfant de Victor et Manon','tau',['edgar']],['Enfant de Juliette et Manu','tau',['abel']]]]
@@ -953,7 +954,7 @@ function vrel(a,b){if(a===b)return'';const A=V[a],B=V[b];
  const r=vterm(a,b);if(r)return r;
  const ca=A.c&&A.c[0],cb=B.c&&B.c[0];
  if(cb){const r2=vblood(a,cb);if(r2){const k=r2[0]+'-'+r2[1];
-  if(k==='0-1')return gx(b,'gendre','belle-fille','');if(k==='1-1')return gx(b,'beau-frère','belle-sœur','');if(k==='2-1')return gx(b,'oncle par alliance','tante par alliance','');
+  if(k==='1-0')return gx(b,'beau-père','belle-mère','');if(k==='0-1')return gx(b,'gendre','belle-fille','');if(k==='1-1')return gx(b,'beau-frère','belle-sœur','');if(k==='2-1')return gx(b,'oncle par alliance','tante par alliance','');
   return (B.c[1]==='m'?gx(b,'mari','épouse',''):gx(b,'compagnon','compagne',''))+' '+vof(vfirst(cb))}}
  if(ca){const r3=vblood(ca,b);if(r3){const k=r3[0]+'-'+r3[1];
   if(k==='1-0')return gx(b,'beau-père','belle-mère','');if(k==='1-1')return gx(b,'beau-frère','belle-sœur','');
