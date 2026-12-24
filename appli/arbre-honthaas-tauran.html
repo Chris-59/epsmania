@@ -201,7 +201,7 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .q h3{margin-bottom:6px;font-size:17px}
 .q p{color:var(--soft);margin:0;font-size:15px}
 .comp{display:grid;gap:8px;margin-top:8px}
-.comp div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.comp>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
 .comp .t{height:12px;background:var(--chip);border-radius:99px;overflow:hidden}
 .comp .t i{display:block;height:100%;background:var(--acc);opacity:.55}
 .srcs{columns:2 320px;padding-left:18px;font-size:15px}
@@ -310,12 +310,14 @@ nav.mob{display:none}
  <section class="view wrap" id="v-pistes" aria-label="Pistes">
   <div class="intro"><div><h2>Ce qui reste à trouver</h2><p>Chaque piste dit quel acte demander et où. Les actes de plus de 75 ans se demandent gratuitement en mairie.</p></div><div></div></div>
   <div class="qs" id="qs"></div>
+  <h3 style="margin:26px 0 12px;font-size:22px">Résolu le 24 décembre 2026</h3>
+  <div class="qs" id="done"></div>
   <div class="two-col">
    <div class="panel"><h3>Ancêtres trouvés par génération</h3><div class="comp" id="comp"></div></div>
-   <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public qui donne dates et lieux, souvent avec actes cités.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
+   <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
   </div>
   <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
-  <footer>Recherches de décembre 2026 dans des sources publiques, sans compte sur aucun site. Les arbres publics n'ont pas été vérifiés acte par acte.</footer>
+  <footer>Recherches de décembre 2026 dans des sources publiques. La branche Martin vient d'actes originaux. Les arbres publics n'ont pas été vérifiés acte par acte.</footer>
  </section>
 </main>
 
@@ -336,16 +338,50 @@ const S={
  cbb:{t:"Arbre Geneanet « cblacher », fiche de Jeanine Blacher et de ses parents",u:"https://gw.geneanet.org/cblacher?lang=fr&n=blacher&p=francois+henri"},
  gno:{t:"Gen&O, relevés d'état civil du Béarn (fichier Insee)",u:"https://geneoweb.fr/actes/tab_naiss.php/Asasp-Arros+[Pyr%C3%A9n%C3%A9es-Atlantiques]"},
  ins7:{t:"Fichier des décès de l'Insee, décès Martin de 2014 (acte-deces.fr)",u:"https://www.acte-deces.fr/recherche-deces-famille-martin-2014"},
- ad64:{t:"Archives des Pyrénées-Atlantiques, registres matricules",u:"https://earchives.le64.fr/"}
+ ad64:{t:"Archives des Pyrénées-Atlantiques, registres matricules des Honthaas de Lanne",u:"https://earchives.le64.fr/"},
+ mid:{t:"Fichier des décès de l'Insee, recherche matchID",u:"https://deces.matchid.io/search?q=Honthaas"},
+ kun:{t:"Arbre Geneanet « kunz » (Honthaas de Lanne et d'Aydius)",u:"https://gw.geneanet.org/kunz?lang=fr&m=N&v=honthaas"},
+ cja:{t:"Arbre Geneanet « cjarassier » (Martin Honthaas et Marianne Etchanchu)",u:"https://gw.geneanet.org/cjarassier?lang=fr&m=N&v=honthaas"},
+ a24:{t:"Acte de naissance de Suzanne Martin, Rosières, 1924, n° 3 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/1647957/daogrp/0/3"},
+ a22:{t:"Acte de naissance de Louis Tauran, Les Mages, 1922, n° 20 (Archives du Gard, 5 E 7493, vue 58)",u:"https://earchives.gard.fr/archives/show/FRAD030_RPEC_LES_MAGES_de-22"},
+ s87:{t:"Acte de naissance de Marius Victorin Martin, Sagnes-et-Goudoulet, 1887, n° 29 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta5d293699ffac7ef6/daogrp/0/18"},
+ b87:{t:"Acte de naissance de Maria Augier, Burzet, 1887, n° 54 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta79b3783b13373c53/daogrp/0/29"},
+ s77:{t:"Acte de mariage Martin et Cortial, Sagnes-et-Goudoulet, 1877, n° 9 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta3ffab37ec9dd9e44/daogrp/0/10"},
+ b84:{t:"Acte de mariage Augier et Haond, Burzet, 1884, n° 16 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta6b8c4f72bb3aa895/daogrp/0/17"},
+ s53:{t:"Acte de mariage Cortial et Blanc, Sagnes-et-Goudoulet, 1853 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vtadc4cf3aca28dae75/daogrp/0/2"},
+ s48:{t:"Acte de naissance d'Adrien Joseph Martin, Sagnes-et-Goudoulet, 1848, n° 18 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta8e381df966bcbe83/daogrp/0/10"},
+ b39:{t:"Acte de mariage Haond et Calichon, Burzet, 1839, n° 12 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta12b65fcff9c1bde5/daogrp/0/13"}
 };
 const P=[
  {s:1,n:"Christophe Honthaas",b:"",by:null,d:"",dy:null,c:"Vivant",src:[],note:"Point de départ de l'arbre. Marié à Marie Benoit-Gonin ; deux enfants, Ulysse et Héloïse ; un frère, Thierry."},
  {s:2,n:"Henri Honthaas",b:"Né à Lyon",by:null,c:"Vivant",src:["cbl"],note:"L'arbre « cblacher » le donne comme fils d'Alfred Honthaas et de Jeanine Blacher."},
  {s:3,n:"Françoise Tauran",b:"Née à Rosières (Ardèche)",by:null,c:"Vivant",src:[],note:"Épouse Honthaas."},
- {s:4,n:"Alfred Honthaas",b:"4 avril 1926, Asasp-Arros (Pyrénées-Atlantiques)",by:1926,d:"4 août 2011, Lyon 3e (acte n° 1098)",dy:2011,c:"Fort",src:["insee","cbl","gno"],note:"Né dans la vallée d'Aspe. L'arbre « cblacher » donne 1925, l'Insee 1926 : l'Insee fait foi. Deux Honthaas sont nés eux aussi à Asasp-Arros : Martin (21 février 1913 – 1987, Pau) et Thomas Louis (18 janvier 1920 – 2008, Pau). Ce sont peut-être ses frères, sans preuve. Ses parents sont inconnus : son acte de décès les nomme."},
- {s:5,n:"Jeanine Blacher",b:"2 janvier 1926, Villeurbanne (Rhône)",by:1926,d:"2011, Lyon 3e",dy:2011,c:"Fort",src:["insee","cbb"],note:"L'état civil l'enregistre « Jeannine Alphonsine ». Dernière de six enfants. L'arbre « cblacher » la fait naître à Lyon et mourir le 20 août 2011 ; l'Insee donne Villeurbanne et fait foi. Blacher est une forme ardéchoise de Blachère, « bois de chênes blancs » en occitan."},
- {s:6,n:"Louis Tauran",b:"23 novembre 1922, Les Mages (Gard)",by:1922,d:"26 avril 1995, Bron (Rhône)",dy:1995,job:"Fonctionnaire des PTT",c:"Fort",src:["epo"],note:"Marié d'abord à Annie Buchrucker, mère d'Élisabeth (aujourd'hui Pozet), puis à Suzanne Martin, mère de Françoise. L'arbre ne cite pas d'acte pour ses dates : à vérifier aux Archives du Gard."},
- {s:7,n:"Suzanne Martin",b:"22 janvier 1924, Rosières (Ardèche)",by:1924,d:"4 janvier 2014, Joyeuse (Ardèche)",dy:2014,c:"Fort",src:["ins7"],note:"Épouse Tauran. L'Insee enregistre Suzanne Josette Louise Martin, née le 22 janvier 1924 à Rosières et morte le 4 janvier 2014 à Joyeuse. Ses parents sont inconnus : son acte de naissance les donnera."},
+ {s:4,n:"Alfred Honthaas",b:"4 avril 1926, Asasp-Arros (Pyrénées-Atlantiques)",by:1926,d:"4 août 2011, Lyon 3e (acte n° 1098)",dy:2011,c:"Fort",src:["insee","mid","cbl","gno"],note:"Né dans la vallée d'Aspe. L'arbre « cblacher » donne 1925, l'Insee 1926 : l'Insee fait foi. Trois autres Honthaas sont nés à Asasp-Arros : Martin (21 février 1913 – 1987, Pau), Thomas Louis (18 janvier 1920 – 2008, Pau) et Pierre (31 mai 1923 – 2004, Bordeaux). Ce sont probablement ses frères, sans preuve à ce jour. Ses parents restent inconnus : son acte de décès peut les nommer."},
+ {s:5,n:"Jeanine Blacher",b:"2 janvier 1926, Villeurbanne (Rhône)",by:1926,d:"20 août 2011, Lyon 3e (acte n° 1178)",dy:2011,c:"Fort",src:["insee","cbb"],note:"L'état civil l'enregistre « Jeannine Alphonsine ». Dernière de six enfants. Elle est morte seize jours après Alfred. L'arbre « cblacher » la fait naître à Lyon ; l'Insee donne Villeurbanne et fait foi. Blacher est une forme ardéchoise de Blachère, « bois de chênes blancs » en occitan."},
+ {s:6,n:"Louis Tauran",b:"23 novembre 1922, Les Mages (Gard)",by:1922,d:"26 avril 1995, Bron (Rhône, acte n° 314)",dy:1995,job:"Fonctionnaire des PTT",c:"Fort",src:["a22","mid","epo"],note:"Louis Marcel à l'état civil. Son acte de naissance le dit fils d'Antoine Tauran, cordonnier, 35 ans, et de Maria Rebeyrol, 32 ans. La marge indique ses deux mariages à Lyon : le 26 mars 1946 (2e arrondissement) avec Ilse Anneliese Buchrucker, dite Annie, mère d'Élisabeth ; puis le 30 mars 1954 avec Suzanne Martin, mère de Françoise. Une Élise Antoinette Tauran, née aux Mages le 11 novembre 1927 et morte à Guilherand en 2020, est probablement sa sœur."},
+ {s:7,n:"Suzanne Martin",b:"22 janvier 1924, Maisonneuve, Rosières (Ardèche)",by:1924,d:"4 janvier 2014, Joyeuse (Ardèche, acte n° 1)",dy:2014,c:"Fort",src:["a24","ins7"],note:"Suzanne Josette Louise à l'état civil. Son acte de naissance (n° 3) nomme ses parents, Marius Victorin Martin et Maria Rose Joséphine Augier. La marge indique son mariage à Lyon le 30 mars 1954 avec Louis Marcel Tauran."},
+ {s:14,n:"Marius Victorin Martin",b:"11 décembre 1887, Rieu du Fer, Sagnes-et-Goudoulet (Ardèche)",by:1887,c:"Fort",src:["s87","a24"],job:"Facteur-receveur des Postes et Télégraphes",note:"En poste à Rosières à la naissance de Suzanne, en 1924. Date de décès et mariage encore à trouver."},
+ {s:15,n:"Maria Rose Joséphine Augier",b:"28 juillet 1887, Burzet (Ardèche)",by:1887,d:"27 septembre 1973, Rosières (Ardèche)",dy:1973,c:"Fort",src:["b87","a24"],note:"Son décès est noté en marge de son acte de naissance."},
+ {s:28,n:"Adrien Joseph Martin",b:"2 juin 1848, Sagnes-et-Goudoulet (Ardèche)",by:1848,c:"Fort",src:["s77","s48","s87"],job:"Cultivateur et meunier",note:"Marié le 10 octobre 1877 à Sagnes-et-Goudoulet avec Marie Victoire Cortial. Il vit au Rieu du Fer."},
+ {s:29,n:"Marie Victoire Cortial",b:"18 décembre 1856, Usclades (Ardèche)",by:1856,c:"Fort",src:["s77","s87"],note:"Elle vit à Lachamp-Raphaël au moment de son mariage, en 1877."},
+ {s:30,n:"Louis Augier",b:"21 mars 1857, Besseyre, Cros-de-Géorand (Ardèche)",by:1857,c:"Fort",src:["b84","b87"],job:"Cultivateur",note:"Marié le 3 octobre 1884 à Burzet avec Louise Haond. Sa date de naissance vient de son acte de mariage ; le registre du Cros-de-Géorand de mars 1857 ne la porte pas. L'acte est peut-être dans une commune voisine."},
+ {s:31,n:"Louise Haond",b:"23 juillet 1857, Burzet (Ardèche)",by:1857,c:"Fort",src:["b84","b87"],note:""},
+ {s:56,n:"Régis Martin",b:"vers 1808",by:1808,ca:1,c:"Fort",src:["s48","s77"],job:"Cultivateur",note:"40 ans en juin 1848. Encore vivant au mariage de son fils, en octobre 1877."},
+ {s:57,n:"Rosalie Volle",b:"vers 1818",by:1818,ca:1,d:"avant octobre 1877, Sagnes-et-Goudoulet (Ardèche)",c:"Fort",src:["s48","s77"],note:"30 ans en juin 1848."},
+ {s:58,n:"Joseph Cortial",b:"vers 1829, Saint-Martial (Ardèche)",by:1829,ca:1,c:"Fort",src:["s53","s77"],job:"Cultivateur",note:"24 ans à son mariage, le 3 février 1853 à Sagnes-et-Goudoulet. Encore vivant en 1877, à Lachamp-Raphaël."},
+ {s:59,n:"Marie Victoire Blanc",b:"vers 1835, Sagnes-et-Goudoulet (Ardèche)",by:1835,ca:1,d:"avant octobre 1877",c:"Fort",src:["s53","s77"],note:"18 ans à son mariage, en 1853."},
+ {s:60,n:"Célestin Augier",b:"",c:"Fort",src:["b84"],job:"Cultivateur",note:"Vit à Besseyre en 1884, au mariage de son fils. Aucune date connue."},
+ {s:61,n:"Rose Jourdan",b:"",c:"Fort",src:["b84"],note:"Vit à Besseyre en 1884. Aucune date connue."},
+ {s:62,n:"Bénézet Haond",b:"vers 1812, Burzet (Ardèche)",by:1812,ca:1,d:"avant octobre 1884",c:"Fort",src:["b39","b84"],job:"Meunier, puis cultivateur",note:"27 ans à son mariage, le 24 mars 1839 à Burzet. Il signe l'acte."},
+ {s:63,n:"Victoire Mélanie Calichon",b:"vers 1819, Colombier (Ardèche)",by:1819,ca:1,c:"Fort",src:["b39","b84"],note:"20 ans à son mariage, en 1839. Encore vivante en 1884. Colombier est sans doute l'actuel Saint-Pierre-de-Colombier."},
+ {s:116,n:"Joseph Cortial, père",b:"",c:"Fort",src:["s53"],job:"Cultivateur",note:"Présent au mariage de son fils Joseph en 1853."},
+ {s:117,n:"Marianne Charreyre",b:"",d:"avant février 1853",c:"Fort",src:["s53"],note:""},
+ {s:118,n:"Pierre Blanc",b:"",c:"Fort",src:["s53"],job:"Cultivateur",note:"Présent au mariage de sa fille en 1853. Il vit à la Petite Vestide."},
+ {s:119,n:"Marianne Fargier",b:"",c:"Modéré",src:["s53"],note:"Lecture du nom à confirmer : « Fargier » ou « Largier »."},
+ {s:124,n:"Jean Haond",b:"",d:"avant mars 1839, Burzet (Ardèche)",c:"Fort",src:["b39"],job:"Maréchal",note:""},
+ {s:125,n:"Marie Anne, épouse Haond",b:"",c:"Modéré",src:["b39"],note:"L'acte de 1839 ne donne pas son nom de famille. Elle est alors vivante, à Burzet."},
+ {s:126,n:"Jean Baptiste Calichon",b:"",c:"Fort",src:["b39"],job:"Propriétaire",note:"Présent au mariage de sa fille en 1839. Il vit à Colombier."},
+ {s:127,n:"Rose Bernard",b:"",c:"Fort",src:["b39"],note:"Vit à Colombier en 1839."},
  {s:10,n:"François Henri Blacher",b:"14 août 1884, Lyon 4e",by:1884,d:"6 janvier 1954, Lyon 4e",dy:1954,c:"Modéré",src:["cbb"],note:"Marié le 26 octobre 1907 à Villeurbanne avec Philiberte Émilie Boucher. Six enfants : Suzanne (1908), Francis (1909), Ernest (1913), Antoine Pierre (1916–1994), Marie Louise (1918–2009) et Jeanine (1926). L'arbre est tenu par une descendante d'Antoine Pierre ; il ne cite pas d'acte pour lui."},
  {s:11,n:"Philiberte Émilie Boucher",b:"26 mai 1889, Villeurbanne",by:1889,d:"10 septembre 1962, Lyon 5e",dy:1962,c:"Modéré",src:["cbb"]},
  {s:20,n:"Antoine Marie Blacher",b:"29 décembre 1860, Lyon 2e",by:1860,d:"22 février 1916, Villeurbanne",dy:1916,c:"Modéré",src:["cbb"],note:"Marié le 23 décembre 1882 à Lyon 5e avec Claudine Guillaume."},
@@ -412,12 +448,20 @@ const P=[
  {s:199,n:"Claire Pratoussy",b:"1765",by:1765,d:"1833",dy:1833,c:"Spéculatif",src:["epo"]}
 ];
 const Q=[
- ['Les parents d\'Alfred Honthaas','Son acte de décès (mairie de Lyon 3e, 2011, n° 1098) les nomme et se demande librement. Son acte de naissance est à la mairie d\'Asasp-Arros.'],
- ['Les frères probables d\'Alfred','Martin (1913) et Thomas Louis (1920), nés comme lui à Asasp-Arros. Leurs actes de naissance donnent les noms de leurs parents ; s\'ils sont les mêmes que ceux d\'Alfred, la branche avance.'],
- ['Les parents de Suzanne Martin','Son acte de naissance de janvier 1924, à la mairie de Rosières, donne leurs noms.'],
- ['Le lien avec les Honthaas de Lanne-en-Barétous','Les registres militaires montrent à Lanne Jean Pierre Honthaas et Anne Magdeleine, parents de Martin (1873), Thomas (1875), Grat (1878) et Jean (1881). Les prénoms Martin et Thomas reviennent à Asasp : piste à vérifier.'],
- ['Les dates de Louis Tauran','Son acte de naissance aux Mages (Archives du Gard), car l\'arbre public ne cite pas d\'acte pour lui.'],
- ['Antoine Tauran pendant la Grande Guerre','Son registre matricule (classe 1907), aux Archives du Cantal.']
+ ['Les parents d\'Alfred Honthaas','Demander la copie intégrale de son acte de décès (mairie de Lyon 3e, 2011, n° 1098) : il peut les nommer. Pour son acte de naissance, écrire à la mairie d\'Asasp-Arros : les registres en ligne s\'arrêtent à 1905.'],
+ ['Un couple à vérifier : Martin Honthaas et Marianne Etchanchu','Martin (1873-1962), aîné des frères de Lanne, s\'est marié en 1905. Deux garçons d\'Asasp s\'appellent Martin et Thomas, comme lui et son frère. Hypothèse seulement : l\'arbre « cjarassier » ne cite pas d\'enfants pour ce couple.'],
+ ['Les autres frères de Lanne','Thomas et Jacques (1875) ont fondé leur famille à Aydius, Grat (1878) en Californie. Jean (1881) vivait aussi en Amérique. Ils sont peu probables comme père d\'Alfred. Si Alfred vient de cette famille, la lignée remonte à Jean-Pierre (1843) et Magdelaine Hum, Pierre (1802-1864) et Marie Escoubez, puis Pierre Honthaas (1771-1850) et Marie Rachou.'],
+ ['Un frère d\'Alfred né à Issor ?','L\'Insee connaît Jean Adrien Hontaas, né à Issor le 10 octobre 1916. Sa naissance tombe entre celles de Martin (1913) et de Thomas Louis (1920). Son acte, à la mairie d\'Issor, donne ses parents.'],
+ ['Le mariage de Marius Martin et Maria Augier','Avant janvier 1924. Il n\'est pas dans les tables de Burzet déjà lues (1903-1922). À chercher à Sagnes-et-Goudoulet et dans les communes où Marius a été facteur.'],
+ ['Les parents de Régis Martin et de Rosalie Volle','Leur mariage, avant 1848, donnera la génération suivante. Il n\'est pas dans les tables de Sagnes-et-Goudoulet ni de Sainte-Eulalie entre 1833 et 1852.'],
+ ['Célestin Augier et Rose Jourdan','Les tables d\'Usclades citent un mariage entre Jean Louis Augier et Rosalie Jourdan le 28 septembre 1848. C\'est peut-être le même couple, mais l\'acte n\'a pas été trouvé dans le registre.'],
+ ['Antoine Tauran pendant la Grande Guerre','Son registre matricule (classe 1907), aux Archives du Cantal, dira où il a combattu et où il a vécu ensuite.']
+];
+const DONE=[
+ ['Les parents de Suzanne Martin','Son acte de naissance est en ligne. Il ouvre une branche entière : 22 ancêtres nouveaux, sur les hauts plateaux de l\'Ardèche.'],
+ ['Les dates de Louis Tauran','Son acte de naissance aux Mages et le fichier de l\'Insee confirment tout ce que donnait l\'arbre « epozet ».'],
+ ['Le mariage de Louis et de Suzanne','Le 30 mars 1954 à Lyon, noté en marge de leurs deux actes de naissance.'],
+ ['La date de décès de Jeanine Blacher','Le 20 août 2011 à Lyon 3e (acte n° 1178) : l\'Insee et l\'arbre « cblacher » disent la même chose.']
 ];
 const F=[
  {t:'Votre foyer',a:[['Christophe Honthaas','h',''],['Marie Benoit-Gonin','','épouse Honthaas, née en 1980']],k:[['Ulysse Honthaas','h','naissance : 2010'],['Héloïse Honthaas','h','naissance : 2012']]},
@@ -437,7 +481,7 @@ const quarter=s=>{if(s<4)return s===1?0:(s===2?2:3);while(s>7)s>>=1;return s};
 const linOf=s=>{const q=quarter(s);return q>=4?LIN[q]:q===2?['Honthaas','hon']:q===3?['Tauran','tau']:['','viv']};
 const side=s=>{let q=quarter(s);return q===0?'':(q===2||q===4||q===5)?'Côté paternel':'Côté maternel'};
 const fem=p=>p.s>1&&p.s%2===1;
-const yrs=p=>p.c==='Vivant'?(p.by?(fem(p)?'née':'né')+' en '+p.by:'vivant'+(fem(p)?'e':'')):!p.by?'dates inconnues':p.by+' – '+(p.dy??'');
+const yrs=p=>p.c==='Vivant'?(p.by?(fem(p)?'née':'né')+' en '+p.by:'vivant'+(fem(p)?'e':'')):!p.by?'dates inconnues':(p.ca?'vers ':'')+p.by+(p.dy?' – '+p.dy:p.ca?'':' – ');
 const role=s=>{const g=gen(s),f=s%2===1;if(s===1)return'Point de départ';if(g===2)return f?'Mère':'Père';if(g===3)return f?'Grand-mère':'Grand-père';if(g===4)return f?'Arrière-grand-mère':'Arrière-grand-père';if(g===5)return f?'Arrière-arrière-grand-mère':'Arrière-arrière-grand-père';return'Ancêtre, génération '+g};
 const initials=n=>n.split(/[ ,]+/).filter(w=>/^[A-ZÉÈ]/.test(w)).slice(0,2).map(w=>w[0]).join('');
 const first=n=>n.split(' ')[0];
@@ -483,7 +527,7 @@ function drawFan(){
   const am=(a0+a1)/2,rm=(R[g-1]+R[g])/2,deg=am*180/Math.PI,[x,y]=pt(rm,am),band=R[g]-R[g-1],arc=rm*da;
   if(g===1){h+=`<text x="${CX}" y="${CY-30}" text-anchor="middle" class="b" font-size="16">${esc(first(p.n))}</text><text x="${CX}" y="${CY-12}" text-anchor="middle" class="b" font-size="14">${esc(last(p.n))}</text>`;continue}
   if(g<=4){const fs=[0,0,15,13,11][g]*(g>2?tsc:1),rot=(90-deg).toFixed(1),aw=arc-10;
-   h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><text text-anchor="middle" y="${-fs*0.55}" class="b" font-size="${fs}">${esc(fit(first(p.n),aw,fs))}</text><text text-anchor="middle" y="${fs*0.6}" font-size="${fs-1}">${esc(fit(last(p.n),aw,fs-1))}</text><text text-anchor="middle" y="${fs*1.75}" class="s" font-size="${fs-2.5}">${esc(fit(p.c==='Vivant'?'':(p.by?p.by+(p.dy?'–'+p.dy:''):''),aw,fs-2.5))}</text></g>`}
+   h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><text text-anchor="middle" y="${-fs*0.55}" class="b" font-size="${fs}">${esc(fit(first(p.n),aw,fs))}</text><text text-anchor="middle" y="${fs*0.6}" font-size="${fs-1}">${esc(fit(last(p.n),aw,fs-1))}</text><text text-anchor="middle" y="${fs*1.75}" class="s" font-size="${fs-2.5}">${esc(fit(p.c==='Vivant'?'':(p.by?(p.ca?'v. ':'')+p.by+(p.dy?'–'+p.dy:''):''),aw,fs-2.5))}</text></g>`}
   else{const fs=[0,0,0,0,0,10.5,9,8,7][g]*tsc,left=deg>90,rot=(left?180-deg:-deg).toFixed(1),len=band-8,wide=arc-4;
    const lines=g>=7?[last(p.n)]:wide>fs*2.6?[first(p.n),last(p.n)]:[last(p.n)];
    const dy=lines.length===2?[-fs*0.15,fs*0.95]:[fs*0.35];
@@ -612,22 +656,23 @@ $('lanes').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 
 /* lieux */
 const ROUTES=[
- {v:'hon',t:'Les Honthaas',p:'Un nom de maison béarnais, de la vallée de Barétous à la vallée d\'Aspe.',st:[['1771','Pierre Honthaas à Lanne-en-Barétous, lien avec Alfred non prouvé'],['1913','Martin Honthaas naît à Asasp-Arros, frère possible d\'Alfred'],['1926','Alfred naît à Asasp-Arros, dans la vallée d\'Aspe'],['2011','Alfred meurt à Lyon 3e']]},
+ {v:'hon',t:'Les Honthaas',p:'Un nom de maison béarnais, de la vallée de Barétous à la vallée d\'Aspe.',st:[['1869','Jean-Pierre Honthaas épouse Magdelaine Hum, lien avec Alfred non prouvé'],['1913','Martin Honthaas naît à Asasp-Arros, frère possible d\'Alfred'],['1926','Alfred naît à Asasp-Arros, dans la vallée d\'Aspe'],['2011','Alfred meurt à Lyon 3e']]},
  {v:'bla',t:'Les Blacher',p:'Un nom ardéchois, « le bois de chênes blancs » en occitan.',st:[['1822','Alphonse Victorien Blacher naît à Chomérac (Ardèche)'],['1860','Il se marie à Lyon 5e'],['1907','François Henri épouse Philiberte Boucher à Villeurbanne'],['1926','Jeanine naît à Villeurbanne']]},
  {v:'tau',t:'Les Tauran',p:'Du Lot au Cantal, puis au Gard et à l\'Ardèche.',st:[['1764','Antoine Tauran, le plus ancien de la lignée, dans le Lot'],['1870','Antoine Sylvain se marie à Freix-Anglards (Cantal)'],['1921','Antoine, cordonnier, vit aux Mages (Gard)'],['1995','Louis meurt à Bron, près de Lyon']]},
- {v:'mar',t:'Les Martin',p:'Une lignée du sud de l\'Ardèche, encore à explorer.',st:[['1924','Suzanne Martin naît à Rosières'],['2014','Suzanne meurt à Joyeuse']]}
+ {v:'mar',t:'Les Martin',p:'Des meuniers et cultivateurs des hauts plateaux de l\'Ardèche, descendus vers Rosières.',st:[['1839','Bénézet Haond, meunier, se marie à Burzet'],['1877','Adrien Joseph Martin se marie à Sagnes-et-Goudoulet'],['1924','Suzanne naît à Rosières, où son père Marius est facteur-receveur'],['2014','Suzanne meurt à Joyeuse']]}
 ];
 $('routes').innerHTML=ROUTES.map(r=>`<div class="route" style="background:color-mix(in srgb,var(--${r.v}) 70%,var(--card))"><h3>${r.t}</h3><p>${r.p}</p><ol>${r.st.map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>`).join('');
-const PL={'Pyrénées-Atlantiques':['Asasp-Arros'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
+const PL={'Pyrénées-Atlantiques':['Asasp-Arros'],'Rhône':['Lyon','Villeurbanne','Bron','Vénissieux'],'Ardèche':['Rosières','Joyeuse','Chomérac','Vals-les-Bains','Villeneuve-de-Berg','Burzet','Sagnes-et-Goudoulet','Usclades','Cros-de-Géorand','Saint-Martial','Colombier'],'Cantal':['Freix-Anglards','Saint-Illide','Ayrens'],'Lot':['Calviac','Sousceyrac','Comiac'],'Gard':['Les Mages'],'Ain':['Bourg-en-Bresse']};
 const dep=Object.entries(PL).map(([d,ls])=>{const hits=[];P.forEach(p=>[p.b,p.d].forEach(t=>{if(t&&ls.some(l=>t.includes(l)))hits.push(ls.find(l=>t.includes(l)))}));return[d,hits]}).sort((a,b)=>b[1].length-a[1].length);
 const mx=Math.max(...dep.map(d=>d[1].length));
-$('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${[...new Set(h)].join(', ')}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
+$('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${(u=>u.slice(0,5).join(', ')+(u.length>5?'…':''))([...new Set(h)])}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
 
 /* famille */
 const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'tau',b:'bla',m:'mar'}[c],3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
 $('fam').innerHTML=F.map(g=>`<div class="grp${g.w?' wide':''}"><h3>${g.t}</h3><div class="two">${g.a.map(pc2).join('')}</div>${g.k.length?`<div class="two kids${g.w?' three':''}">${g.k.map(pc2).join('')}</div>`:''}${g.g?`<div class="two kids">${g.g.map(pc2).join('')}</div>`:''}${g.n?`<p class="muted" style="margin:0;font-size:14.5px">${g.n}</p>`:''}</div>`).join('');
 
 /* pistes */
+$('done').innerHTML=DONE.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('qs').innerHTML=Q.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('comp').innerHTML=Array.from({length:maxG-1},(_,i)=>i+2).map(g=>{const n=2**(g-1),f=P.filter(p=>gen(p.s)===g).length;return`<div><span>Génération ${g}</span><div class="t"><i style="width:${f/n*100}%"></i></div><span>${f} / ${n}</span></div>`}).join('');
 $('srcs').innerHTML=Object.values(S).map(x=>x.u?`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`:`<li>${esc(x.t)}</li>`).join('');
