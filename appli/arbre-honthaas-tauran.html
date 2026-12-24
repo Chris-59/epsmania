@@ -35,7 +35,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
 .muted{color:var(--soft)}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:max(16px,4vw)}
 
 /* barre du haut */
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -69,7 +69,7 @@ main{padding-bottom:96px}
 .fig span{font-size:13px;color:var(--soft)}
 
 /* éventail */
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px;align-items:start;padding-block:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:20px;align-items:start;padding-block:14px}
 .fanbox{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:14px;position:relative}
 .fantools{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
 .seg{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:3px}
@@ -77,8 +77,25 @@ main{padding-bottom:96px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 .ib{border:1px solid var(--line);background:var(--card);border-radius:11px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0 12px;font-weight:700;font-size:14px}
 .ib:disabled{opacity:.4;cursor:default}
-.fanscroll{overflow:auto;border-radius:14px}
-#fan{display:block;width:100%;height:auto;margin:0 auto;touch-action:manipulation}
+.fanscroll{overflow:hidden;border-radius:14px;position:relative}
+.fanhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;max-width:80%}
+.fanhint.on{opacity:.88}
+.fanhelp{text-align:center;font-size:13.5px;color:var(--soft);margin:6px 0 0}
+.ib svg{width:20px;height:20px}
+.stage.full .fanbox{position:fixed;inset:0;z-index:45;border-radius:0;display:flex;flex-direction:column;padding:12px max(12px,2vw)}
+.stage.full .fanscroll{flex:1;min-height:0;display:flex}
+.stage.full #fan{width:100%;height:100%}
+.stage.full aside.sheet{position:fixed;z-index:50;right:16px;top:80px;width:min(350px,calc(100vw - 32px));max-height:calc(100vh - 96px)}
+body.nofl{overflow:hidden}
+.stage.full aside.sheet:not(.open){display:none}
+.stage.full .sheet .close{display:inline-grid;position:absolute;top:12px;right:12px}
+#fan{display:block;width:100%;height:auto;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#fan.zm{touch-action:none;cursor:grab}
+#fan.grab{cursor:grabbing}
+#fan path.seg:focus{outline:none}
+#fan path.seg:focus-visible{stroke:var(--acc);stroke-width:3}
+#fan .g8{opacity:0;transition:opacity .2s}
+#fan.zin .g8{opacity:1}
 #fan path.seg{stroke:var(--card);stroke-width:1.4;cursor:pointer;transition:opacity .15s,filter .15s}
 #fan path.seg.x{cursor:default}
 #fan path.seg:hover:not(.x){filter:brightness(.94) saturate(1.2)}
@@ -202,6 +219,7 @@ nav.mob{display:none}
  .stage{grid-template-columns:minmax(0,1fr)}
  aside.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:35;border-radius:22px 22px 0 0;max-height:78vh;transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .25s,visibility .25s;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
  aside.sheet.open{transform:none;visibility:visible}
+ .stage.full aside.sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:60vh}
  .sheet .close{display:inline-grid;position:absolute;top:12px;right:12px}
  .intro{grid-template-columns:minmax(0,1fr)}
  .fam,.routes,.qs,.two-col,.deps{grid-template-columns:minmax(0,1fr)}
@@ -254,10 +272,12 @@ nav.mob{display:none}
       <button class="ib" type="button" id="zOut" aria-label="Dézoomer">−</button>
       <button class="ib" type="button" id="zIn" aria-label="Zoomer">+</button>
       <button class="ib" type="button" id="fanHome">Revenir à Christophe</button>
+      <button class="ib" type="button" id="fanFull" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
      </div>
     </div>
-    <div class="fanscroll" id="fanscroll"><svg id="fan" viewBox="0 0 1040 540" role="img" aria-label="Éventail des ancêtres"></svg></div>
+    <div class="fanscroll" id="fanscroll"><svg id="fan" viewBox="0 0 1040 540" role="img" aria-label="Éventail des ancêtres"></svg><div class="fanhint" id="fanhint"></div></div>
     <div class="legend" id="legend"></div>
+    <p class="fanhelp" id="fanhelp"></p>
    </div>
    <aside class="sheet" id="sheet" aria-live="polite"></aside>
   </div>
@@ -459,20 +479,21 @@ function drawFan(){
   if(g===1){h+=`<text x="${CX}" y="${CY-30}" text-anchor="middle" class="b" font-size="16">${esc(first(p.n))}</text><text x="${CX}" y="${CY-12}" text-anchor="middle" class="b" font-size="14">${esc(last(p.n))}</text>`;continue}
   if(g<=4){const fs=[0,0,15,13,11][g],rot=(90-deg).toFixed(1),aw=arc-10;
    h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><text text-anchor="middle" y="${-fs*0.55}" class="b" font-size="${fs}">${esc(fit(first(p.n),aw,fs))}</text><text text-anchor="middle" y="${fs*0.6}" font-size="${fs-1}">${esc(fit(last(p.n),aw,fs-1))}</text><text text-anchor="middle" y="${fs*1.75}" class="s" font-size="${fs-2.5}">${esc(fit(p.c==='Vivant'?'':(p.by?p.by+(p.dy?'–'+p.dy:''):''),aw,fs-2.5))}</text></g>`}
-  else if(g<=7){const fs=[0,0,0,0,0,10.5,9,8][g],left=deg>90,rot=(left?180-deg:-deg).toFixed(1),len=band-8,wide=arc-4;
-   const lines=g===7?[last(p.n)]:wide>fs*2.6?[first(p.n),last(p.n)]:[last(p.n)];
+  else{const fs=[0,0,0,0,0,10.5,9,8,7][g],left=deg>90,rot=(left?180-deg:-deg).toFixed(1),len=band-8,wide=arc-4;
+   const lines=g>=7?[last(p.n)]:wide>fs*2.6?[first(p.n),last(p.n)]:[last(p.n)];
    const dy=lines.length===2?[-fs*0.15,fs*0.95]:[fs*0.35];
-   h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})">${lines.map((t,j)=>`<text text-anchor="middle" y="${dy[j]}" font-size="${fs}" ${j===0&&lines.length===2?'class="b"':''}>${esc(fit(t,len,fs))}</text>`).join('')}</g>`}
+   h+=`<g${g===8?' class="g8"':''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})">${lines.map((t,j)=>`<text text-anchor="middle" y="${dy[j]}" font-size="${fs}" ${j===0&&lines.length===2?'class="b"':''}>${esc(fit(t,len,fs))}</text>`).join('')}</g>`}
  }
  if(state.root===1&&state.mode==='lin'){const lab=[['BÉARN · HONTHAAS',157.5],['ARDÈCHE · BLACHER',112.5],['LOT · TAURAN',67.5],['ARDÈCHE · MARTIN',22.5]];
   h+=lab.map(([t,d])=>{const a=d*Math.PI/180,[x,y]=pt(R[8]+14,a),rot=90-d;return`<text class="lin" text-anchor="middle" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})" fill="var(--soft)">${t}</text>`}).join('')}
- svg.setAttribute('viewBox',`0 ${state.root===1&&state.mode==='lin'?-14:4} ${W} ${CY+(state.root===1&&state.mode==='lin'?14:-4)+6}`);
+ const lb=state.root===1&&state.mode==='lin';vb0={x:0,y:lb?-14:4,w:W,h:CY+(lb?14:-4)+6};
+ if(state.root!==lastRoot){lastRoot=state.root;state.zoom=1;state.cx=state.cy=null}
  svg.innerHTML=h;mark();
  $('fanHome').disabled=state.root===1;
  $('cLin').setAttribute('aria-pressed',state.mode==='lin');$('cConf').setAttribute('aria-pressed',state.mode==='conf');
  $('legend').innerHTML=state.mode==='lin'?Object.values(LIN).map(([n,v])=>`<span><i style="background:var(--${v})"></i>${n}</span>`).join('')+`<span><i style="background:var(--empty);outline:1px dashed var(--line)"></i>À trouver</span>`
   :Object.entries(CONF).map(([n,v])=>`<span><i style="background:var(--${v})"></i>${n}</span>`).join('')+`<span><i style="background:var(--empty)"></i>À trouver</span>`;
- $('fan').style.width=(state.zoom*100)+'%';$('zOut').disabled=state.zoom<=1;$('zIn').disabled=state.zoom>=2.6;save()}
+ applyView()}
 function mark(hover){const svg=$('fan');const t=hover??state.sel;const chain=new Set();let s=t;while(s>=1){chain.add(s);s>>=1}
  svg.querySelectorAll('path.seg').forEach(e=>{const s=+e.dataset.s;e.classList.toggle('hl',chain.has(s));e.classList.toggle('sel',s===state.sel)});
  svg.classList.toggle('dim',hover!=null)}
@@ -483,7 +504,47 @@ fan.addEventListener('pointermove',e=>{const t=e.target.closest('path.seg:not(.x
  const p=M.get(+t.dataset.s);tip.innerHTML=`<b>${esc(p.n)}</b><br>${esc(yrs(p))} · ${esc(role(p.s))}`;tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.classList.add('on');mark(p.s)});
 fan.addEventListener('pointerleave',()=>{tip.classList.remove('on');mark()});
 $('cLin').onclick=()=>{state.mode='lin';drawFan()};$('cConf').onclick=()=>{state.mode='conf';drawFan()};
-$('zIn').onclick=()=>{state.zoom=Math.min(2.6,+(state.zoom+.4).toFixed(1));drawFan()};$('zOut').onclick=()=>{state.zoom=Math.max(1,+(state.zoom-.4).toFixed(1));drawFan()};
+/* zoom et déplacement */
+let vb0={x:0,y:-14,w:W,h:534},lastRoot=state.root;const ZMAX=6;
+function applyView(){const z=state.zoom=Math.min(ZMAX,Math.max(1,state.zoom||1)),w=vb0.w/z,h=vb0.h/z;
+ let cx=state.cx??vb0.x+vb0.w/2,cy=state.cy??vb0.y+vb0.h/2;
+ cx=Math.min(vb0.x+vb0.w-w/2,Math.max(vb0.x+w/2,cx));cy=Math.min(vb0.y+vb0.h-h/2,Math.max(vb0.y+h/2,cy));state.cx=cx;state.cy=cy;
+ fan.setAttribute('viewBox',`${(cx-w/2).toFixed(2)} ${(cy-h/2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+ fan.classList.toggle('zm',z>1.001);fan.classList.toggle('zin',z>=1.8);
+ $('zOut').disabled=z<=1;$('zIn').disabled=z>=ZMAX;save()}
+function toSvg(x,y){const m=fan.getScreenCTM&&fan.getScreenCTM();if(m){const q=new DOMPoint(x,y).matrixTransform(m.inverse());return[q.x,q.y]}
+ const r=fan.getBoundingClientRect(),z=state.zoom,w=vb0.w/z,h=vb0.h/z;return[state.cx-w/2+(x-r.left)/r.width*w,state.cy-h/2+(y-r.top)/r.height*h]}
+function zoomAt(f,x,y){const z0=state.zoom,z1=Math.min(ZMAX,Math.max(1,z0*f));if(z1===z0)return;
+ let px=state.cx,py=state.cy;if(x!=null)[px,py]=toSvg(x,y);
+ state.cx=px-(px-state.cx)*z0/z1;state.cy=py-(py-state.cy)*z0/z1;state.zoom=z1;applyView()}
+const scale=()=>{const m=fan.getScreenCTM&&fan.getScreenCTM();return m&&m.a?m.a:fan.getBoundingClientRect().width/(vb0.w/state.zoom)};
+$('zIn').onclick=()=>zoomAt(1.5);$('zOut').onclick=()=>zoomAt(1/1.5);
+const fine=()=>!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);let hintT;const hint=t=>{const h=$('fanhint');h.textContent=t;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),1400)};
+const isFull=()=>$('fanscroll').closest('.stage').classList.contains('full');
+fan.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||isFull())){if(fine())hint(/Mac/.test(navigator.platform)?'⌘ + molette pour zoomer':'Ctrl + molette pour zoomer');return}
+ e.preventDefault();const d=Math.max(-60,Math.min(60,e.deltaMode===1?e.deltaY*20:e.deltaY));zoomAt(Math.exp(-d*.012),e.clientX,e.clientY)},{passive:false});
+fan.addEventListener('dblclick',e=>{e.preventDefault();zoomAt(1.8,e.clientX,e.clientY)});
+const pts=new Map();let drag=null,pinch=null,dragged=false;
+fan.addEventListener('pointerdown',e=>{if(e.button>0)return;pts.set(e.pointerId,[e.clientX,e.clientY]);dragged=false;
+ if(pts.size===1)drag={x:e.clientX,y:e.clientY,cx:state.cx,cy:state.cy,id:e.pointerId,on:false};
+ if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:state.zoom};drag=null;try{fan.setPointerCapture(e.pointerId)}catch(_){}}});
+fan.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pinch&&pts.size>=2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);dragged=true;zoomAt(pinch.z*d/pinch.d/state.zoom,(a[0]+b[0])/2,(a[1]+b[1])/2);return}
+ if(drag&&state.zoom>1){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.on&&Math.hypot(dx,dy)>6){drag.on=true;dragged=true;fan.classList.add('grab');try{fan.setPointerCapture(e.pointerId)}catch(_){}}
+  if(drag.on){const k=scale();state.cx=drag.cx-dx/k;state.cy=drag.cy-dy/k;applyView()}}});
+const endPt=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){drag=null;fan.classList.remove('grab')}};
+fan.addEventListener('pointerup',endPt);fan.addEventListener('pointercancel',endPt);
+fan.addEventListener('click',e=>{if(dragged){e.stopImmediatePropagation();dragged=false}},true);
+fan.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();zoomAt(1.5)}else if(e.key==='-'){e.preventDefault();zoomAt(1/1.5)}});
+function setFull(on){const st=$('fanscroll').closest('.stage');st.classList.toggle('full',on);document.body.classList.toggle('nofl',on);
+ const b=$('fanFull');b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.title=b.getAttribute('aria-label');
+ b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+ helpText();applyView()}
+const helpText=()=>{$('fanhelp').textContent=fine()?(isFull()?'Molette pour zoomer, glisser pour se déplacer, double-clic pour approcher. Échap pour sortir.':'Ctrl + molette ou les boutons pour zoomer, glisser pour se déplacer, double-clic pour approcher.'):'Pincez pour zoomer, glissez pour vous déplacer, touchez deux fois pour approcher.'};
+helpText();
+$('fanFull').onclick=()=>setFull(!isFull());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull()&&!sheet.classList.contains('open'))setFull(false)});
 $('fanHome').onclick=()=>{state.root=1;drawFan()};
 
 /* fiche */
@@ -503,7 +564,7 @@ function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark
  ${s>1?`<div class="lab">Famille proche</div><div class="rel">${relBtn(spouse,s%2?'Époux':'Épouse')}${relBtn(s>>1,'Enfant dans la lignée')}</div>`:''}
  ${sr?`<div class="lab">Sources</div><ul class="src">${sr}</ul>`:''}
  <div class="acts"><button class="ib" type="button" id="shRoot"${(M.has(2*s)||M.has(2*s+1))&&state.root!==s?'':' disabled'}>Centrer l'éventail ici</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button></div>`;
- sheet.classList.toggle('open',openSheet&&matchMedia('(max-width:1000px)').matches);save()}
+ sheet.classList.toggle('open',openSheet&&(matchMedia('(max-width:1000px)').matches||isFull()));save()}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){select(+b.dataset.go);if(state.view==='eventail'&&!inFan(+b.dataset.go)){state.root=Math.max(1,+b.dataset.go>>3);drawFan()}return}
  if(e.target.closest('#shClose'))sheet.classList.remove('open');
  if(e.target.closest('#shRoot')){state.root=state.sel;drawFan();sheet.classList.remove('open')}
