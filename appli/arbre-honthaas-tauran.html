@@ -468,18 +468,19 @@ const arcPath=(r0,r1,a0,a1)=>{const[x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=p
 const act=k=>{const g=gen(k),b=2**(g-1);return state.root*b+(k-b)};
 const fit=(t,px,fs)=>{const m=Math.max(1,Math.floor(px/(fs*.56)));return t.length>m?t.slice(0,Math.max(1,m-1))+'…':t};
 const shade=(v,g)=>`color-mix(in srgb,var(--${v}) ${Math.min(100,Math.max(38,100-(g-2)*10))}%,var(--card))`;
+let tsc=1;const bucket=z=>z>=3?.6:z>=1.8?.75:1;
 const CONF={Fort:'fort',Modéré:'mod',Spéculatif:'spe',Vivant:'viv'};
 function fill(s,g){const p=M.get(s);if(!p)return'var(--empty)';if(s===state.root&&state.mode==='lin')return'var(--accbg)';if(state.mode==='conf')return`var(--${CONF[p.c]})`;return shade(linOf(s)[1],g)}
 function drawFan(){
- const svg=$('fan');let h='';
+ const svg=$('fan');let h='';tsc=bucket(state.zoom);
  for(let k=1;k<2**G;k++){const g=gen(k),n=2**(g-1),i=k-n,da=Math.PI/n,a0=Math.PI-i*da,a1=a0-da,s=act(k),p=M.get(s);
   h+=`<path class="seg${p?'':' x'}" data-s="${s}" d="${arcPath(R[g-1],R[g],a0,a1)}" style="fill:${fill(s,g)}" ${p?`tabindex="${g<=4?0:-1}" role="button" aria-label="${esc(p.n)}, ${esc(yrs(p))}"`:'aria-hidden="true"'}/>`;
   if(!p)continue;
   const am=(a0+a1)/2,rm=(R[g-1]+R[g])/2,deg=am*180/Math.PI,[x,y]=pt(rm,am),band=R[g]-R[g-1],arc=rm*da;
   if(g===1){h+=`<text x="${CX}" y="${CY-30}" text-anchor="middle" class="b" font-size="16">${esc(first(p.n))}</text><text x="${CX}" y="${CY-12}" text-anchor="middle" class="b" font-size="14">${esc(last(p.n))}</text>`;continue}
-  if(g<=4){const fs=[0,0,15,13,11][g],rot=(90-deg).toFixed(1),aw=arc-10;
+  if(g<=4){const fs=[0,0,15,13,11][g]*(g>2?tsc:1),rot=(90-deg).toFixed(1),aw=arc-10;
    h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><text text-anchor="middle" y="${-fs*0.55}" class="b" font-size="${fs}">${esc(fit(first(p.n),aw,fs))}</text><text text-anchor="middle" y="${fs*0.6}" font-size="${fs-1}">${esc(fit(last(p.n),aw,fs-1))}</text><text text-anchor="middle" y="${fs*1.75}" class="s" font-size="${fs-2.5}">${esc(fit(p.c==='Vivant'?'':(p.by?p.by+(p.dy?'–'+p.dy:''):''),aw,fs-2.5))}</text></g>`}
-  else{const fs=[0,0,0,0,0,10.5,9,8,7][g],left=deg>90,rot=(left?180-deg:-deg).toFixed(1),len=band-8,wide=arc-4;
+  else{const fs=[0,0,0,0,0,10.5,9,8,7][g]*tsc,left=deg>90,rot=(left?180-deg:-deg).toFixed(1),len=band-8,wide=arc-4;
    const lines=g>=7?[last(p.n)]:wide>fs*2.6?[first(p.n),last(p.n)]:[last(p.n)];
    const dy=lines.length===2?[-fs*0.15,fs*0.95]:[fs*0.35];
    h+=`<g${g===8?' class="g8"':''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})">${lines.map((t,j)=>`<text text-anchor="middle" y="${dy[j]}" font-size="${fs}" ${j===0&&lines.length===2?'class="b"':''}>${esc(fit(t,len,fs))}</text>`).join('')}</g>`}
@@ -505,13 +506,14 @@ fan.addEventListener('pointermove',e=>{const t=e.target.closest('path.seg:not(.x
 fan.addEventListener('pointerleave',()=>{tip.classList.remove('on');mark()});
 $('cLin').onclick=()=>{state.mode='lin';drawFan()};$('cConf').onclick=()=>{state.mode='conf';drawFan()};
 /* zoom et déplacement */
-let vb0={x:0,y:-14,w:W,h:534},lastRoot=state.root;const ZMAX=6;
+let vb0={x:0,y:-14,w:W,h:534},lastRoot=state.root,redrawT;const ZMAX=6;
 function applyView(){const z=state.zoom=Math.min(ZMAX,Math.max(1,state.zoom||1)),w=vb0.w/z,h=vb0.h/z;
  let cx=state.cx??vb0.x+vb0.w/2,cy=state.cy??vb0.y+vb0.h/2;
  cx=Math.min(vb0.x+vb0.w-w/2,Math.max(vb0.x+w/2,cx));cy=Math.min(vb0.y+vb0.h-h/2,Math.max(vb0.y+h/2,cy));state.cx=cx;state.cy=cy;
  fan.setAttribute('viewBox',`${(cx-w/2).toFixed(2)} ${(cy-h/2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
  fan.classList.toggle('zm',z>1.001);fan.classList.toggle('zin',z>=1.8);
- $('zOut').disabled=z<=1;$('zIn').disabled=z>=ZMAX;save()}
+ $('zOut').disabled=z<=1;$('zIn').disabled=z>=ZMAX;save();
+ if(bucket(z)!==tsc){clearTimeout(redrawT);redrawT=setTimeout(drawFan,140)}}
 function toSvg(x,y){const m=fan.getScreenCTM&&fan.getScreenCTM();if(m){const q=new DOMPoint(x,y).matrixTransform(m.inverse());return[q.x,q.y]}
  const r=fan.getBoundingClientRect(),z=state.zoom,w=vb0.w/z,h=vb0.h/z;return[state.cx-w/2+(x-r.left)/r.width*w,state.cy-h/2+(y-r.top)/r.height*h]}
 function zoomAt(f,x,y){const z0=state.zoom,z1=Math.min(ZMAX,Math.max(1,z0*f));if(z1===z0)return;
