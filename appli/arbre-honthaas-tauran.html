@@ -507,19 +507,21 @@ fan.addEventListener('pointerleave',()=>{tip.classList.remove('on');mark()});
 $('cLin').onclick=()=>{state.mode='lin';drawFan()};$('cConf').onclick=()=>{state.mode='conf';drawFan()};
 /* zoom et déplacement */
 let vb0={x:0,y:-14,w:W,h:534},lastRoot=state.root,redrawT;const ZMAX=6;
-function applyView(){const z=state.zoom=Math.min(ZMAX,Math.max(1,state.zoom||1)),w=vb0.w/z,h=vb0.h/z;
+function baseView(){if(!isFull())return[vb0.w,vb0.h];const r=$('fanscroll').getBoundingClientRect();if(!r.width||!r.height)return[vb0.w,vb0.h];const ar=r.width/r.height;return ar<vb0.w/vb0.h?[vb0.h*ar,vb0.h]:[vb0.w,vb0.w/ar]}
+let zmin=1;
+function applyView(){const[Wv,Hv]=baseView();zmin=Math.min(1,Wv/vb0.w);const z=state.zoom=Math.min(ZMAX,Math.max(zmin,state.zoom||1)),w=Wv/z,h=Hv/z;
  let cx=state.cx??vb0.x+vb0.w/2,cy=state.cy??vb0.y+vb0.h/2;
- cx=Math.min(vb0.x+vb0.w-w/2,Math.max(vb0.x+w/2,cx));cy=Math.min(vb0.y+vb0.h-h/2,Math.max(vb0.y+h/2,cy));state.cx=cx;state.cy=cy;
+ cx=w>=vb0.w?vb0.x+vb0.w/2:Math.min(vb0.x+vb0.w-w/2,Math.max(vb0.x+w/2,cx));cy=h>=vb0.h?vb0.y+vb0.h/2:Math.min(vb0.y+vb0.h-h/2,Math.max(vb0.y+h/2,cy));state.cx=cx;state.cy=cy;
  fan.setAttribute('viewBox',`${(cx-w/2).toFixed(2)} ${(cy-h/2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
- fan.classList.toggle('zm',z>1.001);fan.classList.toggle('zin',z>=1.8);
- $('zOut').disabled=z<=1;$('zIn').disabled=z>=ZMAX;save();
+ const pan=w<vb0.w-0.5||h<vb0.h-0.5;fan.classList.toggle('zm',pan);fan.classList.toggle('zin',vb0.w/w>=1.8);
+ $('zOut').disabled=z<=zmin+1e-6;$('zIn').disabled=z>=ZMAX;save();
  if(bucket(z)!==tsc){clearTimeout(redrawT);redrawT=setTimeout(drawFan,140)}}
 function toSvg(x,y){const m=fan.getScreenCTM&&fan.getScreenCTM();if(m){const q=new DOMPoint(x,y).matrixTransform(m.inverse());return[q.x,q.y]}
- const r=fan.getBoundingClientRect(),z=state.zoom,w=vb0.w/z,h=vb0.h/z;return[state.cx-w/2+(x-r.left)/r.width*w,state.cy-h/2+(y-r.top)/r.height*h]}
-function zoomAt(f,x,y){const z0=state.zoom,z1=Math.min(ZMAX,Math.max(1,z0*f));if(z1===z0)return;
+ const r=fan.getBoundingClientRect(),v=fan.viewBox.baseVal;return[v.x+(x-r.left)/r.width*v.width,v.y+(y-r.top)/r.height*v.height]}
+function zoomAt(f,x,y){const z0=state.zoom,z1=Math.min(ZMAX,Math.max(zmin,z0*f));if(z1===z0)return;
  let px=state.cx,py=state.cy;if(x!=null)[px,py]=toSvg(x,y);
  state.cx=px-(px-state.cx)*z0/z1;state.cy=py-(py-state.cy)*z0/z1;state.zoom=z1;applyView()}
-const scale=()=>{const m=fan.getScreenCTM&&fan.getScreenCTM();return m&&m.a?m.a:fan.getBoundingClientRect().width/(vb0.w/state.zoom)};
+const scale=()=>{const m=fan.getScreenCTM&&fan.getScreenCTM();return m&&m.a?m.a:fan.getBoundingClientRect().width/fan.viewBox.baseVal.width};
 $('zIn').onclick=()=>zoomAt(1.5);$('zOut').onclick=()=>zoomAt(1/1.5);
 const fine=()=>!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);let hintT;const hint=t=>{const h=$('fanhint');h.textContent=t;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),1400)};
 const isFull=()=>$('fanscroll').closest('.stage').classList.contains('full');
@@ -532,7 +534,7 @@ fan.addEventListener('pointerdown',e=>{if(e.button>0)return;pts.set(e.pointerId,
  if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:state.zoom};drag=null;try{fan.setPointerCapture(e.pointerId)}catch(_){}}});
 fan.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pinch&&pts.size>=2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);dragged=true;zoomAt(pinch.z*d/pinch.d/state.zoom,(a[0]+b[0])/2,(a[1]+b[1])/2);return}
- if(drag&&state.zoom>1){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(drag&&fan.classList.contains('zm')){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.on&&Math.hypot(dx,dy)>6){drag.on=true;dragged=true;fan.classList.add('grab');try{fan.setPointerCapture(e.pointerId)}catch(_){}}
   if(drag.on){const k=scale();state.cx=drag.cx-dx/k;state.cy=drag.cy-dy/k;applyView()}}});
 const endPt=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){drag=null;fan.classList.remove('grab')}};
@@ -542,10 +544,11 @@ fan.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault
 function setFull(on){const st=$('fanscroll').closest('.stage');st.classList.toggle('full',on);document.body.classList.toggle('nofl',on);
  const b=$('fanFull');b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.title=b.getAttribute('aria-label');
  b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
- helpText();applyView()}
+ state.zoom=1;state.cx=state.cy=null;helpText();applyView()}
 const helpText=()=>{$('fanhelp').textContent=fine()?(isFull()?'Molette pour zoomer, glisser pour se déplacer, double-clic pour approcher. Échap pour sortir.':'Ctrl + molette ou les boutons pour zoomer, glisser pour se déplacer, double-clic pour approcher.'):'Pincez pour zoomer, glissez pour vous déplacer, touchez deux fois pour approcher.'};
 helpText();
 $('fanFull').onclick=()=>setFull(!isFull());
+addEventListener('resize',()=>{if(isFull())applyView()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull()&&!sheet.classList.contains('open'))setFull(false)});
 $('fanHome').onclick=()=>{state.root=1;drawFan()};
 
