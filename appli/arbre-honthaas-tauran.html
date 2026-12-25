@@ -362,7 +362,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
  <section class="view wrap" id="v-eventail" aria-label="Éventail">
   <div class="intro">
    <div>
-    <h2>Quatre lignées, neuf générations</h2>
+    <h2>Quatre lignées, dix générations</h2>
     <p id="intro">Les Honthaas du Béarn et les Blacher d'Ardèche à gauche, les Tauran du Lot et les Martin d'Ardèche à droite. Touchez une case pour ouvrir la fiche.</p>
    </div>
    <div class="figs" id="figs"></div>
@@ -481,6 +481,11 @@ const S={
  v89:{t:"Acte de naissance de Philiberte Émilie Boucher, Villeurbanne, 1889, n° 148 (Archives du Rhône, 4E8014)",u:"https://archives.rhone.fr/ark:/28729/7pkdsj136tw0/505879aa-2742-491b-a3fe-2129e1d939be"},
  y11:{t:"Recensement de Villeurbanne, 1911, rue du Gaz (Archives du Rhône)",u:"https://archives.rhone.fr/ark:/28729/xh38v0rg2qnd"},
  y61:{t:"Acte de naissance de Marie Alexandrine Mignot, Vienne, 1861, n° 7 (Archives de l'Isère, 9NUM/5E547/220, vue 4)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d3b5bd5932/arko_default_68495562d31a4/image/94035"},
+ w97:{t:"Acte de mariage Mignot et Bourgey, Aoste, an V, n° 7 (Archives de l'Isère, 9NUM/AC012A/13, vues 8 et 9)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d389140e30/arko_default_68495562d31a4/image/82300"},
+ w77:{t:"Acte de baptême de Marie Bourgey, Chimilin, 1777, n° 2310 (Archives de l'Isère, 9NUM/AC104/8, vue 87)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d3949d0b62/arko_default_68495562d31a4/image/84247"},
+ w74:{t:"Acte de mariage Bourgey et Clusel, Chimilin, 1774, n° 2033 (Archives de l'Isère, 9NUM/AC104/8, vue 66)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d3949d0b62/arko_default_68495562d31a4/image/84247"},
+ w69:{t:"Acte de baptême de Jacques Mignot, Chimilin, 1769, n° 1574 (Archives de l'Isère, 9NUM/AC104/8, vue 35)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d3949d0b62/arko_default_68495562d31a4/image/84247"},
+ w63:{t:"Acte de mariage de Louis Mignot et de Marie Mignot, Chimilin, 1763, n° 1060 (Archives de l'Isère, 9NUM/AC104/7, vue 208)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d3949af294/arko_default_68495562d31a4/image/84244"},
  y65:{t:"Acte de décès d'Adrienne Villon, Vienne, 1865, n° 158 (Archives de l'Isère, 9NUM/5E547/234, vue 27)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d3b5bebc08/arko_default_68495562d31a4/image/94046"},
  y24:{t:"Acte de mariage Mignot et Villeton-Pachot, La Bâtie-Divisin, 1825, n° 2 (Archives de l'Isère, 9NUM/5E28/8, vues 113 et 114)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d38b54a442/arko_default_68495562d31a4/image/82687"},
  y79:{t:"Acte de mariage Mignot et Pascal, Vienne, 1879, n° 180 (Archives de l'Isère, 9NUM/5E547/275, vue 101)",u:"https://archivesenligne1.archives-isere.fr/etat-civil-et-registres-paroissiaux-5#/_recherche-api/visionneuse-infos/arko_default_68495321cfc3a/arko_fiche_685d3b5d7fae3/arko_default_68495562d31a4/image/94090"},
@@ -609,6 +614,11 @@ const ACT={
  v89:{l:"bla",d:"26 mai 1889",t:"Naissance de Philiberte Émilie Boucher",v:"Enfant de Jean François Antoine Boucher, 39 ans, jardinier, et de Marie Alexandrine Mignot, 28 ans, tisseuse. En marge : son décès à Lyon 5e le 10 septembre 1962."},
  y11:{l:"bla",d:"1911",t:"Les Boucher et les Blacher sous le même toit",v:"Au 10, rue du Gaz à Villeurbanne : Jean Boucher, né en 1850 à Limony, manœuvre, sa femme Marie, née à Vienne en 1861, leur fille Philiberte, leur gendre François Henri Blacher, imprimeur, et le petit Francis, né en 1909. C'est ce recensement qui a donné les deux lieux de naissance."},
  y61:{l:"bla",d:"4 janvier 1861",t:"Naissance de Marie Alexandrine Mignot",v:"À Vienne, quai Pajot n° 7. Fille de Claude Mignot, portefaix, 28 ans, et de Rosalie Ferroir, son épouse, 28 ans. Le nom de la mère est écrit tantôt Ferrier, tantôt Ferroir."},
+ w97:{l:"bla",d:"26 juin 1797",t:"Mariage de Jacques Mignot et de Marie Bourgey",v:"Le 8 messidor an V, à Aoste. Jacques, peigneur de chanvre, 28 ans, né le 11 janvier 1769, est le fils de Louis Mignot, journalier, et de feue Marie Mignot. Marie, 20 ans, née le 6 janvier 1777, est la fille de feu Gabriel Bourgey et d'Anne Clusel, dont le nom est écrit « Cruisel ». Les époux ne savent pas signer."},
+ w77:{l:"bla",d:"6 janvier 1777",t:"Baptême de Marie Bourgey",v:"À Chimilin. Fille légitime de Gabriel Bourgey et d'Anne Clusel, ici « Cruisel ». Le parrain est George Guinet, la marraine Marie Chaboud."},
+ w74:{l:"bla",d:"8 février 1774",t:"Mariage de Gabriel Bourgey et d'Anne Clusel",v:"À Chimilin. Gabriel, cordonnier, est le fils de feu Étienne Bourgey et de feue Marie Moulin. Anne est la fille de feu Pierre Clusel et de Benoîte Gras, vivante. Antoine Clusel est témoin."},
+ w69:{l:"bla",d:"11 janvier 1769",t:"Baptême de Jacques Mignot",v:"À Chimilin. Fils légitime de Louis Mignot et de Marie, que le curé appelle « Picard » : c'est le nom de sa mère à elle. Le parrain est Claude Guinet. Gabriel Bourgey est témoin."},
+ w63:{l:"bla",d:"27 juin 1763",t:"Mariage de Louis Mignot et de Marie Mignot",v:"À Chimilin. Les époux portent le même nom. Louis est le fils de Jacques Mignot et de feue Magdelaine Girard. Marie est la fille de Benoît et d'Antoinette Picard. Jean Mignot est témoin. L'écriture est abîmée : le nom de Girard reste à confirmer."},
  y65:{l:"bla",d:"24 mars 1865",t:"Décès d'Adrienne Villeton-Pachot",v:"À Vienne, place Saint-Ferréol, à neuf heures du matin. Ménagère, 58 ans, née à La Bâtie-Divisin, épouse de Claude Mignot. Ses fils Joseph, 38 ans, et Louis, 26 ans, déclarent le décès. L'acte l'appelle Villon, la table Vialleton."},
  y24:{l:"bla",d:"4 février 1825",t:"Mariage de Claude Mignot et d'Adrienne Villeton-Pachot",v:"À La Bâtie-Divisin. Claude, cultivateur, né à Chimilin, alors commune d'Aoste, le 13 frimaire an VIII, est le fils de feu Jacques Mignot, mort le 31 janvier 1822, et de Marie Bourgey, présente. Adrienne, fileuse, née le 25 janvier 1806, est la fille de feu Jean Villeton-Pachot et de feue Marguerite Gutin. Les époux ne savent pas signer."},
  y79:{l:"bla",d:"31 décembre 1879",t:"Remariage de Claude Mignot avec Marie Pascal",v:"À Vienne. Claude, tisseur, né le 28 juillet 1832 à Chimilin, est veuf de Rosalie Ferroir. Il est le fils de feu Claude Mignot et de feue Adrienne Villon, morts à Vienne. Son frère Jean, 33 ans, est témoin. Une note en marge signale le divorce, prononcé le 7 février 1896."},
@@ -795,8 +805,8 @@ const P=[
  {s:181,n:"Claudine Valentin",b:"",by:null,d:"Après octobre 1815",c:"Modéré",src:["y15"],note:"Vivante au mariage de son fils Mathieu, en 1815."},
  {s:182,n:"Pierre Magnet",b:"",by:null,d:"Après octobre 1815",c:"Modéré",src:["y15"],note:"Présent au mariage de sa fille Anne, en 1815. Il vit dans la commune d'Arlanc."},
  {s:183,n:"Catherine Bouteyron",b:"",by:null,d:"Avant octobre 1815",c:"Modéré",src:["y15"],note:"Nommée dans l'acte de mariage de sa fille Anne, qui la dit morte."},
- {s:184,n:"Jacques Mignot",b:"",by:null,d:"31 janvier 1822, Chimilin, commune d'Aoste (Isère)",dy:1822,c:"Fort",src:["y99", "y24"],note:"Nommé dans la table des naissances d'Aoste et dans l'acte de mariage de son fils."},
- {s:185,n:"Marie Bourgey",b:"",by:null,d:"Après février 1825",job:"Cultivatrice",c:"Fort",src:["y99", "y24"],note:"Présente au mariage de son fils Claude, en 1825. Le nom s'écrit aussi Bourjay. Elle ne sait pas signer."},
+ {s:184,n:"Jacques Mignot",b:"11 janvier 1769, Chimilin (Isère)",by:1769,d:"31 janvier 1822, Chimilin, commune d'Aoste (Isère)",dy:1822,job:"Peigneur de chanvre",c:"Fort",src:["w69", "w97", "y99", "y24"],note:"Marié le 26 juin 1797 à Aoste. Son acte de mariage donne sa date de naissance, et le registre de Chimilin la confirme."},
+ {s:185,n:"Marie Bourgey",b:"6 janvier 1777, Chimilin (Isère)",by:1777,d:"Après février 1825",job:"Cultivatrice",c:"Fort",src:["w77", "w97", "y99", "y24"],note:"Mariée à 20 ans, présente au mariage de son fils Claude en 1825. Le nom s'écrit aussi Bourjay. Elle ne sait pas signer."},
  {s:186,n:"Jean Villeton-Pachot",b:"",by:null,d:"Avant février 1825",job:"Cultivateur",c:"Fort",src:["y24"],note:"Nommé dans l'acte de mariage de sa fille Adrienne, qui le dit mort. Il vivait à La Bâtie-Divisin."},
  {s:187,n:"Marguerite Gutin",b:"",by:null,d:"Avant février 1825",job:"Cultivatrice",c:"Fort",src:["y24"],note:"Nommée dans l'acte de mariage de sa fille Adrienne, qui la dit morte. Elle vivait à La Bâtie-Divisin."},
  {s:240,n:"Jean François Augier",b:"",by:null,d:"Avant février 1819",c:"Modéré",src:["x19"],note:"Nommé dans l'acte de mariage de son fils, qui le dit mort. Un Jean François Augier meurt au Cros-de-Géorand le 24 juin 1804 : c'est peut-être lui."},
@@ -884,7 +894,19 @@ const P=[
  {s:204,n:"Louis Vialard",b:"",by:null,c:"Modéré",src:["k59"],note:"Nommé dans l'acte de décès de son fils Étienne. Dates inconnues."},
  {s:205,n:"Françoise Peyremal",b:"",by:null,c:"Modéré",src:["k59"],note:"Nommée dans l'acte de décès de son fils Étienne. La fin du nom se lit mal. Dates inconnues."},
  {s:206,n:"Étienne Penayne",b:"",by:null,c:"Modéré",src:["k67"],note:"Nommé dans l'acte de décès de sa fille Anne. Dates inconnues."},
- {s:207,n:"Anne Lagarde",b:"",by:null,c:"Modéré",src:["k67"],note:"Nommée dans l'acte de décès de sa fille Anne. Dates inconnues."}
+ {s:207,n:"Anne Lagarde",b:"",by:null,c:"Modéré",src:["k67"],note:"Nommée dans l'acte de décès de sa fille Anne. Dates inconnues."},
+ {s:368,n:"Louis Mignot",b:"",by:null,job:"Journalier",c:"Fort",src:["w63", "w69", "w97"],note:"Marié le 27 juin 1763 à Chimilin avec une femme du même nom que lui. L'acte de 1797 ne le dit pas mort."},
+ {s:369,n:"Marie Mignot",b:"",by:null,d:"Entre mai 1777 et juin 1797",c:"Fort",src:["w63", "w69", "w97"],note:"Elle porte le même nom que son mari. Le baptême de 1769 l'appelle Picard, comme sa mère. Elle a encore une fille en mai 1777."},
+ {s:370,n:"Gabriel Bourgey",b:"",by:null,d:"Avant juin 1797",job:"Cordonnier",c:"Fort",src:["w74", "w77", "w97"],note:"Marié le 8 février 1774 à Chimilin. Il est souvent témoin dans les actes de la paroisse, dont le baptême de Jacques Mignot, son futur gendre."},
+ {s:371,n:"Anne Clusel",b:"",by:null,c:"Fort",src:["w74", "w77", "w97"],note:"Mariée le 8 février 1774 à Chimilin. Son nom s'écrit aussi Cruisel."},
+ {s:736,n:"Jacques Mignot",b:"",by:null,c:"Fort",src:["w63"],note:"Nommé dans l'acte de mariage de son fils Louis, en 1763."},
+ {s:737,n:"Magdelaine Girard",b:"",by:null,d:"Avant juin 1763",c:"Modéré",src:["w63"],note:"Nommée dans l'acte de mariage de son fils Louis, qui la dit morte. Son nom est difficile à lire."},
+ {s:738,n:"Benoît Mignot",b:"",by:null,c:"Fort",src:["w63"],note:"Nommé dans l'acte de mariage de sa fille Marie, en 1763. Une rature suit son prénom."},
+ {s:739,n:"Antoinette Picard",b:"",by:null,c:"Fort",src:["w63"],note:"Nommée dans l'acte de mariage de sa fille Marie, en 1763. Le curé donne son nom à sa fille au baptême de 1769."},
+ {s:740,n:"Étienne Bourgey",b:"",by:null,d:"Avant février 1774",c:"Fort",src:["w74"],note:"Nommé dans l'acte de mariage de son fils Gabriel, qui le dit mort."},
+ {s:741,n:"Marie Moulin",b:"",by:null,d:"Avant février 1774",c:"Fort",src:["w74"],note:"Nommée dans l'acte de mariage de son fils Gabriel, qui la dit morte."},
+ {s:742,n:"Pierre Clusel",b:"",by:null,d:"Avant février 1774",c:"Fort",src:["w74"],note:"Nommé dans l'acte de mariage de sa fille Anne, qui le dit mort."},
+ {s:743,n:"Benoîte Gras",b:"",by:null,d:"Après février 1774",c:"Fort",src:["w74"],note:"Encore vivante au mariage de sa fille Anne, en 1774."}
 ];
 const Q=[
  ['Les parents de Marie Anne Bayle','Un seul papier suffit à trancher : son acte de mariage du 18 février 1908, à demander à la mairie d\'Aydius. Il donnera sa date de naissance et ses parents. Si c\'est la Marie Anne du 9 mars 1886, ses parents sont presque sûrement Martin Bayle et Marie Louise Bergez. Si c\'est celle du 11 février 1882, elle serait plutôt la fille de Jean-François Bayle et de Magdelaine Lapoumère, ou de Jean-Baptiste Bayle et de Marie Louise Laplassotte.'],
@@ -895,7 +917,7 @@ const Q=[
  ['Les plus anciens du Cantal','Les registres paroissiaux de Freix-Anglards, Saint-Illide, Laroquevieille et Siran restent à lire pour les Vialard, Penayne, Poux, Longuevergne, Vers et Capmau.'],
  ['Les Rebeyrol et les Arnal','La date de décès de Jean Pierre Rebeyrol (1892) et celles de Jean Arnal et de Marie Dilhac viennent encore de l\'arbre « epozet ». Les registres de Calviac et de Comiac permettront de les contrôler.'],
  ['Le mariage Boucher et Mignot','Avant mai 1889. Il n\'est ni à Villeurbanne (tables de 1873 à 1892), ni à Vienne (1880 à 1889). À chercher à Lyon, puis à Limony.'],
- ['Trois mariages en Isère','Antoine Ferroit et Reine Réguillon : pas à Lentiol entre 1823 et 1832. Jean Villeton-Pachot et Marguerite Gutin, avant 1806 : pas à La Bâtie-Divisin entre 1792 et 1812. Jacques Mignot et Marie Bourgey, avant 1798, sans doute à Aoste ou à Chimilin.'],
+ ['Deux mariages en Isère','Antoine Ferroit et Reine Réguillon : pas à Lentiol entre 1823 et 1832. Jean Villeton-Pachot et Marguerite Gutin, avant 1806 : pas à La Bâtie-Divisin entre 1792 et 1812.'],
  ['Les Guigal de Saint-Appolinard','Jean Pierre Guigal et Claudine Rouë, avant 1800. Les registres sont en ligne aux Archives de la Loire.'],
  ['Le mariage de Marius Martin et Maria Augier','Avant le 31 août 1916, date de naissance de leur fils Marius. Il n\'est pas dans les tables de Burzet déjà lues (1903-1922). Le couple habitait Davézieux en 1916 : à chercher là, puis à Sagnes-et-Goudoulet.'],
  ['Lilli, la sœur de Suzanne','Elle a épousé un Échallier et vivait à Chamandre, près de Rosières. Il manque son prénom d\'état civil et son année de naissance. Le livret de famille ou une tombe suffirait. Le nom s\'écrit souvent Eschalier dans ce coin d\'Ardèche.'],
@@ -930,7 +952,9 @@ const DONE=[
  ['Les parents de Claude Mignot','Son remariage à Vienne, en 1879, donne sa naissance à Chimilin et nomme ses parents. Deux homonymes morts à Vienne ont été vérifiés : l\'un est son père, l\'autre est étranger à la famille.'],
  ['Les parents de Rosalie Ferroir','Son décès à Vienne, en 1877, la dit née à Lentiol. Son acte de naissance y nomme Antoine Ferroit et Reine Réguillon.'],
  ['Le mariage de Claude Mignot et d\'Adrienne Villeton-Pachot','Le 4 février 1825 à La Bâtie-Divisin. Le décès d\'Adrienne à Vienne donnait son village. L\'acte nomme leurs quatre parents et confirme ceux de Claude.'],
- ['La piste de Corbelin','Le hameau de Tissieu en dépendait avant 1827. Aucun Mignot ne figure dans la table des mariages de 1823 à 1832.']
+ ['La piste de Corbelin','Le hameau de Tissieu en dépendait avant 1827. Aucun Mignot ne figure dans la table des mariages de 1823 à 1832.'],
+ ['Le mariage de Jacques Mignot et de Marie Bourgey','Le 26 juin 1797 à Aoste. L\'acte donne leurs dates de naissance et leurs parents. Les deux baptêmes, à Chimilin, les confirment.'],
+ ['Les Mignot et les Bourgey avant 1777','Le répertoire de la paroisse de Chimilin a mené aux mariages de 1763 et de 1774. Douze ancêtres nouveaux : c\'est la première branche qui atteint la dixième génération.']
 ];
 const F=[
  {t:'Votre foyer',a:[['Christophe Honthaas','h',''],['Marie Benoit-Gonin','','épouse Honthaas, née en 1980']],k:[['Ulysse Honthaas','h','naissance : 2010'],['Héloïse Honthaas','h','naissance : 2012']]},
