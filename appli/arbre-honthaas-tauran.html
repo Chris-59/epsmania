@@ -68,6 +68,8 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1
 main{padding-bottom:32px}
 .view{display:none}.view.on{display:block}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-block:22px 6px}
+#v-eventail .intro h2{white-space:nowrap;font-size:clamp(15px,5.1vw,36px)}
+@media(min-width:1001px){#v-eventail .intro{grid-template-columns:max-content minmax(0,1fr)}#v-eventail .intro>div:first-child{display:grid}#v-eventail .intro h2{font-size:clamp(26px,2.9vw,36px)}#v-eventail .intro p{width:0;min-width:100%}}
 .intro p{max-width:62ch;color:var(--soft);font-size:17px;margin:8px 0 0}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .fig{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
