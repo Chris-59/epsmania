@@ -227,6 +227,30 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .dep .t i{display:block;height:100%;background:var(--acc);border-radius:99px;opacity:.55}
 .dep small{display:block;color:var(--soft);font-size:12.5px}
 
+/* villes et villages */
+.vil .muted{margin:4px 0 16px;font-size:15px}
+.vhead,.vl>summary{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr) minmax(0,1fr) 16px;gap:14px;align-items:center}
+.vhead{padding:0 12px 8px;color:var(--soft);font-size:13px;font-weight:700}
+.vl{border-top:1px solid var(--line,var(--chip))}
+.vl>summary{list-style:none;cursor:pointer;padding:11px 12px;border-radius:12px;font-size:15px}
+.vl>summary::-webkit-details-marker{display:none}
+.vl>summary:hover{background:var(--chip)}
+.vl>summary::after{content:'';width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center}
+.vl[open]>summary::after{transform:rotate(225deg)}
+.vl b{font-size:16px}.vl small{display:block;color:var(--soft);font-size:13px}
+.vbr{display:flex;flex-wrap:wrap;gap:5px}
+.vbr i,.vwho button{font-style:normal;font-size:13.5px;font-weight:700;border-radius:99px;padding:3px 11px;color:var(--ink);border:0}
+.vg{display:flex;align-items:center;gap:10px}.vg b{min-width:1.1em;text-align:right;font-size:18px;font-variant-numeric:tabular-nums}
+.vg span{display:flex;gap:3px}.vg span i{width:8px;height:16px;border-radius:3px;background:var(--chip)}.vg span i.on{background:var(--acc);opacity:.7}
+.vl>summary:hover .vg span i:not(.on){background:var(--card)}
+.vwho{padding:2px 12px 14px;display:grid;gap:9px}
+.vwho div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.vwho div>span:first-child{color:var(--soft);padding-top:5px}
+.vwho button{cursor:pointer;min-height:32px;font-weight:600;text-align:left}
+.vmore{display:block;margin:14px auto 0;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font-weight:700;font-size:15px;min-height:44px;padding:0 20px;cursor:pointer}
+.vmore[hidden]{display:none}
+@media(max-width:700px){.vhead{display:none}.vl>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:7px 12px;padding:12px 4px}.vl .vbr{grid-column:1/-1;grid-row:2}.vwho{padding:2px 4px 14px}.vwho div{grid-template-columns:minmax(0,1fr);gap:4px}.vg span{display:none}.vg b::after{content:' gén.';font-size:13px;font-weight:600;color:var(--soft)}.vil .seg{width:100%}.vil .seg button{flex:1 1 auto;padding:0 4px;font-size:13px}.vwho button{min-height:38px}}
+
 /* famille */
 .fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grp{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;gap:12px;align-content:start}
@@ -410,6 +434,11 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
  <section class="view wrap" id="v-lieux" aria-label="Lieux">
   <div class="intro"><div><h2>Des montagnes jusqu'au Rhône</h2><p>Quatre chemins qui finissent tous près de Lyon ou dans le sud de l'Ardèche.</p></div><div></div></div>
   <div class="routes" id="routes"></div>
+  <div class="panel vil" style="margin-top:16px"><h3>Villes et villages de la famille</h3><p class="muted" id="vilsum"></p>
+   <div class="vtool"><div class="seg" role="group" aria-label="Branche familiale" id="vilb"></div></div>
+   <div class="vhead" aria-hidden="true"><span>Lieu</span><span>Branche</span><span>Générations</span></div>
+   <div id="vils"></div>
+   <button type="button" class="vmore" id="vilm"></button></div>
   <div class="panel" style="margin-top:16px"><h3>Naissances et décès par département</h3><div class="deps" id="deps"></div></div>
  </section>
 
@@ -1253,6 +1282,37 @@ const PL={'Pyrénées-Atlantiques':['Lanne-en-Barétous','Asasp-Arros','Aydius',
 const dep=Object.entries(PL).map(([d,ls])=>{const hits=[];P.forEach(p=>[p.b,p.d].forEach(t=>{if(t&&ls.some(l=>t.includes(l)))hits.push(ls.find(l=>t.includes(l)))}));return[d,hits]}).sort((a,b)=>b[1].length-a[1].length);
 const mx=Math.max(...dep.map(d=>d[1].length));
 $('deps').classList.toggle('c3',dep.length%2===1&&dep.length%3===0);$('deps').innerHTML=dep.map(([d,h])=>`<div class="dep"><span>${d}<small>${(u=>u.slice(0,5).join(', ')+(u.length>5?'…':''))([...new Set(h)])}</small></span><div class="t"><i style="width:${h.length/mx*100}%"></i></div><b>${h.length}</b></div>`).join('');
+
+/* villes et villages : nom cherché dans les naissances et décès, puis personnes mariées, installées ou nommées sur place (numéros de l'arbre) */
+const VIL=[
+ ['Lanne-en-Barétous','Pyrénées-Atlantiques',[16,17,32,33]],['Asasp-Arros','Pyrénées-Atlantiques',[8,9]],['Aydius','Pyrénées-Atlantiques',[8,9,18,19,36,37,72,73,74,75,144,145,146,147,148,149,300,301,302]],
+ ['Sarrance','Pyrénées-Atlantiques',[38,39,76,77]],['Lourdios-Ichère','Pyrénées-Atlantiques',[]],['Arette','Pyrénées-Atlantiques',[34,35]],['Aramits','Pyrénées-Atlantiques',[]],['Abos','Pyrénées-Atlantiques',[9]],['Bedous','Pyrénées-Atlantiques',[303]],
+ ['Lyon','Rhône',[20,21,40,41]],['Villeurbanne','Rhône',[10,11,22,23,42,43,84]],['Bron','Rhône',[]],['Vénissieux','Rhône',[]],
+ ['Rosières','Ardèche',[14]],['Davézieux','Ardèche',[14]],['Joyeuse','Ardèche',[]],['Chomérac','Ardèche',[80]],['Beauchastel','Ardèche',[80]],['Vals-les-Bains','Ardèche',[]],['Villeneuve-de-Berg','Ardèche',[]],
+ ['Burzet','Ardèche',[30,31,125]],['Sagnes-et-Goudoulet','Ardèche',[28,29,58,122,123]],['Lachamp-Raphaël','Ardèche',[29,58]],['Usclades','Ardèche',[60,61,120,122]],['Cros-de-Géorand','Ardèche',[56,57,60,61,122,242,244]],['Saint-Martial','Ardèche',[]],['Colombier','Ardèche',[126]],['Le Béage','Ardèche',[120]],['Limony','Ardèche',[44,45,88,89,176]],
+ ['Freix-Anglards','Cantal',[12,13,24,25,26,27,50,51]],['Saint-Illide','Cantal',[54,55]],['Ayrens','Cantal',[]],['Siran','Cantal',[]],['Laroquebrou','Cantal',[96]],['Laroquevieille','Cantal',[]],['Teissières-de-Cornet','Cantal',[26]],
+ ['La Chapelle-Bertin','Haute-Loire',[100,101]],['Usson-en-Forez','Loire',[90,91]],['Saint-Appolinard','Loire',[178]],['Arlanc','Puy-de-Dôme',[91,182]],
+ ['Vienne','Isère',[46,47]],['Sérézin','Isère',[]],['Chimilin','Isère',[92,368,369,370,371]],['Aoste','Isère',[184,185]],['La Bâtie-Divisin','Isère',[92,93,186,187]],['Lentiol','Isère',[94,95]],['Beaufort','Isère',[94,95,188,190,191]],['Beaurepaire','Isère',[]],
+ ['Hauterives','Drôme',[]],['Saint-Germain','Drôme',[]],['Crest','Drôme',[81]],
+ ['Calviac','Lot',[96]],['Sousceyrac','Lot',[48]],['Comiac','Lot',[48,49]],['Les Mages','Gard',[12]],['Le Martinet','Gard',[12]],['Bourg-en-Bresse','Ain',[]]];
+const vilr=new RegExp(VIL.map(v=>v[0]).sort((a,b)=>b.length-a.length).join('|'));
+const vilk=new Map(VIL.map(([n,d,x])=>[n,{n,d,s:new Set(x)}]));
+P.forEach(p=>[p.b,p.d].forEach(x=>{const m=vilr.exec(x||'');if(m)vilk.get(m[0]).s.add(p.s)}));
+const VB=['hon','bla','tau','mar'],MAXG=Math.max(...P.map(p=>gen(p.s)));
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+let vb='',vall=false;
+function drawVil(){
+ const L=[...vilk.values()].map(v=>{const s=[...v.s].filter(x=>M.has(x)&&(!vb||linOf(x)[1]===vb)).sort((a,b)=>a-b),g=[...new Set(s.map(gen))],c={};s.forEach(x=>{const k=linOf(x)[1];c[k]=(c[k]||0)+1});return{...v,s,g,c}}).filter(v=>v.s.length).sort((a,b)=>b.g.length-a.g.length||b.s.length-a.s.length||a.n.localeCompare(b.n,'fr'));
+ const n=vall?L.length:Math.min(12,L.length);
+ $('vilsum').textContent=pl(L.length,'lieu').replace('lieus','lieux')+' où un ancêtre'+(vb?' '+LN[vb]:'')+' est né, s\'est marié, a vécu ou est mort. Touchez un lieu pour voir qui.';
+ $('vilb').innerHTML=[['','Toutes'],...VB.map(k=>[k,LN[k]])].map(([k,l])=>`<button type="button" data-b="${k}" aria-pressed="${k===vb}">${l}</button>`).join('');
+ $('vils').innerHTML=L.slice(0,n).map(v=>`<details class="vl"><summary><span><b>${v.n}</b><small>${v.d}, ${pl(v.s.length,'personne')}</small></span><span class="vbr">${VB.filter(k=>v.c[k]).map(k=>`<i style="background:var(--${k})">${LN[k]}</i>`).join('')}</span><span class="vg" aria-label="${pl(v.g.length,'génération')}"><b>${v.g.length}</b><span aria-hidden="true">${Array.from({length:MAXG},(_,i)=>`<i class="${v.g.includes(i+1)?'on':''}"></i>`).join('')}</span></span></summary><div class="vwho">${v.g.map(g=>`<div><span>Génération ${g}</span><span class="vbr">${v.s.filter(x=>gen(x)===g).map(x=>`<button type="button" data-p="${x}" style="background:var(--${linOf(x)[1]})">${esc(M.get(x).n)}</button>`).join('')}</span></div>`).join('')}</div></details>`).join('');
+ $('vilm').hidden=L.length<=12;$('vilm').textContent=vall?'Réduire la liste':'Voir les '+L.length+' lieux';
+}
+$('vilb').onclick=e=>{const b=e.target.closest('button');if(b){vb=b.dataset.b;drawVil()}};
+$('vilm').onclick=()=>{vall=!vall;drawVil();if(!vall)$('vilb').scrollIntoView({block:'center'})};
+$('vils').onclick=e=>{const b=e.target.closest('button[data-p]');if(b){show('eventail',true);goTo(+b.dataset.p)}};
+drawVil();
 
 /* famille */
 const pc2=([n,c,y])=>`<div class="pp" style="background:${c?shade({h:'hon',t:'tau',b:'bla',m:'mar'}[c],3):'var(--viv)'}"><b>${esc(n)}</b>${y?`<span>${esc(y)}</span>`:''}</div>`;
