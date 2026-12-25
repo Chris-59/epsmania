@@ -29,7 +29,8 @@
 --empty:light-dark(#eef1f4,#222930);--shadow:0 1px 2px rgb(20 35 55/.06),0 8px 24px rgb(20 35 55/.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%}
+html{scroll-padding-top:calc(var(--hh,69px) + 12px)}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:108%;margin:0;line-height:1.08}
 h1{font-size:20px;font-weight:750;white-space:nowrap}
@@ -121,7 +122,7 @@ body.nofl{overflow:hidden}
 .tip.on{opacity:1}
 
 /* fiche */
-aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto}
+aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px;position:sticky;top:calc(var(--hh,69px) + 9px);max-height:calc(100vh - var(--hh,69px) - 27px);overflow:auto}
 .sheet .who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:750 20px/1 Archivo,sans-serif}
 .sheet .role{font-size:14px;color:var(--soft)}
@@ -201,7 +202,12 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .bars{position:absolute;inset:0}
 .bar{position:absolute;top:3px;bottom:3px;border-radius:99px;cursor:pointer;border:0;padding:0}
 .ev{position:absolute;top:0;bottom:0;background:var(--chip);border-radius:4px}
-.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;font-size:13px;color:var(--soft);position:sticky;top:64px;background:var(--card);z-index:2;padding:6px 0}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;font-size:13px;color:var(--soft);position:sticky;top:calc(var(--hh,69px) - 1px);background:var(--card);z-index:2;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.bar.op{-webkit-mask:linear-gradient(90deg,#000 var(--k),transparent);mask:linear-gradient(90deg,#000 var(--k),transparent)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin-bottom:8px}
+.leg span{display:flex;align-items:center;gap:8px}
+.leg i{width:52px;height:12px;border-radius:99px;background:var(--soft);opacity:.75}
+.leg i.op{-webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent)}
 .ticks{position:relative;height:18px}
 .ticks span{position:absolute;transform:translateX(-50%)}
 .events{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--soft);margin-top:6px}
@@ -397,8 +403,8 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
  </section>
 
  <section class="view wrap" id="v-frise" aria-label="Frise">
-  <div class="intro"><div><h2>Trois siècles de vies</h2><p>Chaque barre va de la naissance au décès connus, rangées par lignée. Les bandes grises marquent les grandes guerres et la Révolution.</p></div><div class="seg" role="group" aria-label="Lignées affichées" id="laneF"></div></div>
-  <div class="panel"><div class="axis"><span></span><div class="ticks" id="ticks"></div></div><div id="lanes"></div><div class="events" id="events"></div></div>
+  <div class="intro"><div><h2>Trois siècles de vies</h2><p>Chaque barre va de la naissance au décès, par lignée. Les bandes grises marquent les grandes guerres et la Révolution.</p></div><div class="seg" role="group" aria-label="Lignées affichées" id="laneF"></div></div>
+  <div class="panel"><div class="leg"><span><i></i>Vie connue du début à la fin</span><span><i class="op"></i>Décès encore à trouver</span></div><div class="axis"><span></span><div class="ticks" id="ticks"></div></div><div id="lanes"></div><div class="events" id="events"></div></div>
  </section>
 
  <section class="view wrap" id="v-lieux" aria-label="Lieux">
@@ -1191,17 +1197,23 @@ $('ped').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b
  if(s!==state.ped&&hasP(s)){state.ped=s;drawPed()}select(s)});
 $('crumbs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){state.ped=pid(b.dataset.c);drawPed();select(state.ped,false)}});
 
+/* hauteur du menu, pour ce qui se colle dessous */
+{const h=document.querySelector('header.top'),m=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');m();new ResizeObserver(m).observe(h)}
+
 /* frise */
-const A=1750,Z=2030,X=y=>((y-A)/(Z-A)*100).toFixed(2)+'%';
+const A=1720,Z=2030,X=y=>((y-A)/(Z-A)*100).toFixed(2)+'%';
 const EV=[[1789,1799,'Révolution'],[1870,1871,'Guerre de 1870'],[1914,1918,'Grande Guerre'],[1939,1945,'Seconde Guerre mondiale']];
 $('ticks').innerHTML=[1750,1800,1850,1900,1950,2000].map(y=>`<span style="left:${X(y)}">${y}</span>`).join('');
 $('events').innerHTML=EV.map(([a,b,t])=>`<span>${a}${b>a?'–'+b:''} : ${t}</span>`).join('');
 $('laneF').innerHTML=Object.values(LIN).map(([n,v])=>`<button type="button" data-l="${v}">${n}</button>`).join('');
+/* décès inconnu : plein jusqu'à la dernière trace, puis la barre s'efface */
+const fin=p=>{if(p.dy)return[p.dy,p.dy];const y=(p.d||'').match(/\d{4}/g)||[],w=(p.d||'')[0];
+ const sur=w==='A'&&p.d.startsWith('Après')||w==='E'?+y[0]:p.by,max=p.d&&/^(Avant|Entre)/.test(p.d)?+y[y.length-1]:Math.max(p.by+60,sur+15);return[sur,Math.min(Math.max(max,sur+3),2026)]};
 function drawLanes(){
  $('lanes').innerHTML=Object.entries(LIN).filter(([,[,v]])=>state.lanes.includes(v)).map(([q,[n,v]])=>{
   const ps=dead.filter(p=>p.s>3&&quarter(p.s)===+q).sort((a,b)=>a.by-b.by);
   const bands=EV.map(([a,b])=>`<i class="ev" style="left:${X(a)};width:calc(${X(b+1)} - ${X(a)})"></i>`).join('');
-  return`<div class="lane"><h3><i style="background:var(--${v})"></i>Lignée ${n}</h3>${ps.map(p=>`<div class="lr"><button type="button" data-g="${p.s}" title="${esc(p.n)}">${esc(p.n)}</button><div class="track"><div class="bars">${bands}</div><button type="button" class="bar" data-g="${p.s}" aria-label="${esc(p.n)}, ${p.by} à ${p.dy??'?'}" style="left:${X(p.by)};width:max(6px,calc(${X(p.dy??p.by+1)} - ${X(p.by)}));background:${p.dy?`var(--${v}k)`:`linear-gradient(90deg,var(--${v}k),transparent)`};opacity:.75"></button></div></div>`).join('')}</div>`}).join('');
+  return`<div class="lane"><h3><i style="background:var(--${v})"></i>Lignée ${n}</h3>${ps.map(p=>`<div class="lr"><button type="button" data-g="${p.s}" title="${esc(p.n)}">${esc(p.n)}</button><div class="track"><div class="bars">${bands}</div><button type="button" class="bar${p.dy?'':' op'}" data-g="${p.s}" aria-label="${esc(p.n)}, ${p.by} à ${p.dy??'date inconnue'}" title="${p.by} – ${p.dy??(p.d?esc(p.d):'décès à trouver')}" style="left:${X(p.by)};width:max(6px,calc(${X(fin(p)[1])} - ${X(p.by)}));background:var(--${v}k);opacity:.75${p.dy?'':`;--k:${Math.round((fin(p)[0]-p.by)/(fin(p)[1]-p.by)*100)}%`}"></button></div></div>`).join('')}</div>`}).join('');
  document.querySelectorAll('#laneF button').forEach(b=>b.setAttribute('aria-pressed',state.lanes.includes(b.dataset.l)));save()}
 $('laneF').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=b.dataset.l;
  state.lanes=state.lanes.includes(v)?(state.lanes.length>1?state.lanes.filter(x=>x!==v):state.lanes):[...state.lanes,v];drawLanes()});
