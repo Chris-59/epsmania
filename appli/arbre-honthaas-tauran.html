@@ -526,6 +526,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <h3 id="les-actes" style="margin:26px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
   <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
   <div id="acts9"></div>
+  <div class="panel" style="margin-top:16px"><h3>Garder une copie de l'arbre</h3><p class="muted" style="margin:6px 0 12px">Le fichier GEDCOM s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie. Il contient les ancêtres, leurs dates, les notes, le niveau de confiance et les sources. Les personnes vivantes y sont anonymes.</p><button type="button" class="bti p" id="ged">Exporter en GEDCOM</button> <span class="muted" id="gedm" role="status"></span></div>
   <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
   <p class="instf" id="instPied" hidden><button type="button" class="bti" data-inst>Installer l'arbre sur cet appareil</button></p>
   <footer>Recherches de décembre 2026 dans des sources publiques. Les branches Honthaas, Blacher, Tauran et Martin s'appuient sur des actes originaux. Les générations les plus anciennes viennent encore en partie d'arbres publics.</footer>
@@ -1688,6 +1689,36 @@ function livret(b){
  LIV.back=document.activeElement;LIV.el.hidden=false;LIV.el.scrollTop=0;document.body.classList.add('imp');document.documentElement.style.overflow='hidden';LIV.ti=document.title;document.title='Livret '+LN[b];LIV.el.querySelector('[data-lp]').focus()}
 function finLivret(){LIV.el.hidden=true;document.body.classList.remove('imp');document.documentElement.style.overflow='';document.title=LIV.ti;if(LIV.back)LIV.back.focus()}
 $('routes').onclick=e=>{const b=e.target.closest('[data-liv]');if(b)livret(b.dataset.liv)};
+/* export GEDCOM 5.5.1 : les vivants sont anonymes, les proches sans date de décès ni grand âge sont laissés de côté */
+const GM='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '),GE='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+const GD='(?:(\\d{1,2})(?:er)? )?(?:('+GM.join('|')+') )?(1[5-9]\\d\\d|20\\d\\d)';
+function gedDate(x,ca){const j=m=>[m[1],m[2]&&GE[GM.indexOf(m[2])],m[3]].filter(Boolean).join(' ');let m;
+ if(m=new RegExp('^entre '+GD+' et '+GD,'i').exec(x))return'BET '+j(m)+' AND '+j(m.slice(3));
+ if(m=new RegExp('^(avant|après|vers|sans doute)(?: le| en)? '+GD,'i').exec(x))return{avant:'BEF ','après':'AFT ',vers:'ABT ','sans doute':'ABT '}[m[1].toLowerCase()]+j(m.slice(1));
+ if(m=new RegExp('^'+GD).exec(x))return(ca?'ABT ':'')+j(m);return''}
+const gedLieu=x=>{x=x.replace(/ \(acte n° \d+\)/,'').replace(/,? acte n° \d+(?=\)|$)/,'').replace(/,? ?(lieu )?à (confirmer|vérifier)$/,'');const i=x.indexOf(', ');return(i>=0?x.slice(i+2):(/^(?:Née? à|à) (.+)/i.exec(x)||[])[1]||'').replace(/^dans (les )?/,'').replace(/ \(([^)]+)\)$/,', $1')};
+const gedNote=p=>typeof p.s==='number'&&p.s<8?p.note.split(/(?<=\.) /).filter(x=>!/Élisabeth|Françoise|Christophe|Thierry|Henri |Pozet|Freysson|la famille/.test(x)).join(' '):p.note;
+function gedcom(){
+ const o=[],z=x=>String(x).replace(/@/g,'@@').replace(/\s+/g,' ').trim(),
+ ln=(n,k,x)=>{let c=[...z(x)],a=c.splice(0,200);o.push(n+' '+k+' '+a.join(''));while(c.length){a=c.splice(0,200);/* une coupe ne doit pas tomber sur une espace */while(a.length&&a[0]===' '){o[o.length-1]+=a.shift()}o.push((n+1)+' CONC '+a.join(''))}};
+ const viv=p=>p.c==='Vivant',L=P.concat(Object.entries(COL).filter(([,c])=>(c.p||[]).length&&(c.dy||c.by&&c.by<1916)).map(([k])=>M.get(k))),
+ cs=new Map(),src=k=>{if(!cs.has(k))cs.set(k,cs.size+1);return'@S'+cs.get(k)+'@'},I=s=>typeof s==='number'?'@I'+s+'@':'@'+String(s).toUpperCase()+'@';
+ const F=new Map();L.forEach(p=>{const[a,b]=par(p.s);if(typeof a==='number'&&(M.has(a)||M.has(b))){if(!F.has(a))F.set(a,[]);F.get(a).push(p.s)}});
+ const ev=(k,x,y,ca)=>{x=x||'';const d=gedDate(x,ca)||(y?(ca?'ABT ':'')+y:''),l=gedLieu(x);if(!d&&!l)return;o.push('1 '+k+(d||l?'':' Y'));if(d)o.push('2 DATE '+d);if(l)ln(2,'PLAC',l)};
+ o.push('0 HEAD','1 SOUR ARBRE-HONTHAAS-TAURAN','2 NAME Arbre Honthaas Tauran','1 SUBM @SUBM1@','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','1 LANG French','0 @SUBM1@ SUBM','1 NAME Famille Honthaas');
+ L.forEach(p=>{o.push('0 '+I(p.s)+' INDI');const f=fem(p),v=viv(p);
+  if(v)o.push('1 NAME Personne /vivante/');else{const n=p.n.split(', '),w=n[0].split(' ');let i=w.findIndex((q,j)=>j&&/^(de|du|des|la|le)$/i.test(q));if(i<1)i=w.length-1;const h=p.nf&&n[0].endsWith(p.nf)?p.nf:w.slice(i).join(' ');ln(1,'NAME',n[0].slice(0,n[0].length-h.length).trim()+' /'+h+'/');if(/^dite? /.test(n[1]))ln(2,'NICK',n[1].replace(/^dite? /,''));else if(n[1]&&!/^épouse/.test(n[1]))ln(2,'NSFX',n[1])}
+  o.push('1 SEX '+(f?'F':'M'));
+  if(!v){ev('BIRT',p.b,p.by,p.ca);const d=o.length;ev('DEAT',p.d,p.dy);if(o.length===d)o.push('1 DEAT Y');if(p.job)ln(1,'OCCU',p.job);ln(1,'NOTE','Confiance : '+p.c.toLowerCase()+'.'+(p.note?' '+gedNote(p):''));(p.src||[]).filter(k=>S[k]).forEach(k=>o.push('1 SOUR '+src(k)))}
+  const[a]=par(p.s);if(F.has(a)&&F.get(a).includes(p.s))o.push('1 FAMC @F'+a+'@');
+  if(typeof p.s==='number'){const h=p.s&~1;if(p.s>1&&F.has(h))o.push('1 FAMS @F'+h+'@')}});
+ F.forEach((e,h)=>{const a=M.get(h),b=M.get(h+1);o.push('0 @F'+h+'@ FAM');if(a)o.push('1 HUSB '+I(h));if(b)o.push('1 WIFE '+I(h+1));e.forEach(x=>o.push('1 CHIL '+I(x)));
+  if([a,b].some(q=>q&&viv(q)))return;
+  for(const q of[a,b]){const m=q&&new RegExp('^(?:[^.]*\\. )?Mariée?(?: à (?:\\d+ ans,|[A-Z][^.;,0-9]*))? le ('+GD+')(?: à ([A-ZÉ][^ ,.]*(?: [A-Z0-9][^ ,.]*)*))?','').exec(q.note||'');if(m){o.push('1 MARR','2 DATE '+gedDate(m[1]));if(m[5])ln(2,'PLAC',m[5]);break}}});
+ cs.forEach((i,k)=>{o.push('0 @S'+i+'@ SOUR');const b=/Pozet/.test(S[k].t);ln(1,'TITL',b?S[k].t.replace(/ ».*/,' »'):S[k].t);if(S[k].u)ln(1,'PUBL',S[k].u)});
+ return o.concat('0 TRLR','').join('\r\n')}
+$('ged').onclick=()=>{const g=gedcom(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+g],{type:'text/plain;charset=utf-8'}));a.download='Arbre Honthaas Tauran.ged';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('gedm').textContent=pl((g.match(/ INDI\r/g)||[]).length,'personne')+' dans le fichier.'};
+
 document.addEventListener('keydown',e=>{if(!LIV.el||LIV.el.hidden)return;if(e.key==='Escape')finLivret();if(e.key==='Tab'){const q=[...LIV.el.querySelectorAll('button,a')],i=q.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===q.length-1){e.preventDefault();q[e.shiftKey?q.length-1:0].focus()}}});
 
 /* famille */
