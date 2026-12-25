@@ -1395,12 +1395,17 @@ drawVil();
 
 /* Wikipédia : texte et photo chargés seulement quand on ouvre un lieu */
 const WT={'Rosières':'Rosières (Ardèche)','Joyeuse':'Joyeuse (Ardèche)','Usclades':'Usclades-et-Rieutord','Saint-Martial':'Saint-Martial (Ardèche)','Colombier':'Saint-Pierre-de-Colombier','Siran':'Siran (Cantal)','Saint-Appolinard':'Saint-Appolinard (Loire)','Vienne':'Vienne (Isère)','Sérézin':null,'Aoste':'Aoste (Isère)','Beaufort':'Beaufort (Isère)','Beaurepaire':'Beaurepaire (Isère)','Saint-Germain':'Hauterives','Crest':'Crest (Drôme)'};
-const wkc=new Map();
-const wkGet=n=>{const ti=n in WT?WT[n]:n;if(!ti)return Promise.resolve(null);if(!wkc.has(n)){const q=(h,o)=>fetch('https://'+h+'/w/api.php?origin=*&format=json&formatversion=2&action=query&'+new URLSearchParams(o),{referrerPolicy:'no-referrer'}).then(r=>r.json());
- const p=(async()=>{const a=(await q('fr.wikipedia.org',{redirects:1,titles:ti,prop:'extracts|pageimages',exintro:1,explaintext:1,exsentences:2,piprop:'name|thumbnail',pithumbsize:660})).query.pages[0];if(!a||a.missing)return null;
-  const r={ti:a.title,tx:(a.extract||'').replace(/ \([^)]*(?:prononc|API|\[)[^)]*\)/g,'').trim(),im:a.thumbnail&&a.thumbnail.source,fi:a.pageimage};
-  if(r.im)try{const m=(await q('fr.wikipedia.org',{titles:'File:'+r.fi,prop:'imageinfo',iiprop:'extmetadata|url'})).query.pages[0].imageinfo[0],e=m.extmetadata,tx=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.replace(/\s+/g,' ').trim();r.au=tx((e.Artist||{}).value).slice(0,60)||'auteur non précisé';r.li=tx((e.LicenseShortName||{}).value);r.pg=m.descriptionurl}catch(_){r.im=null}
-  return r})();wkc.set(n,p);p.catch(()=>wkc.delete(n))}return wkc.get(n)};
+let wkp=null;
+/* tous les lieux en quelques requêtes groupées, gardées trente jours dans le navigateur */
+const wkAll=()=>wkp||(wkp=(async()=>{const K='wk-lieux-1';try{const c=JSON.parse(localStorage.getItem(K));if(c&&Date.now()-c.t<2592e6)return c.d}catch(_){}
+ const q=async o=>{const r=await fetch('https://fr.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&'+new URLSearchParams(o),{referrerPolicy:'no-referrer'});if(!r.ok)throw new Error(r.status);return(await r.json()).query},cut=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n)),tx=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.replace(/\s+/g,' ').trim(),key=s=>String(s).replace(/^[^:]*:/,'').replace(/_/g,' ');
+ const T=[...new Set(VIL.map(([n])=>n in WT?WT[n]:n).filter(Boolean))],d={},im={};
+ for(const g of cut(T,20)){const r=await q({redirects:1,titles:g.join('|'),prop:'extracts|pageimages',exintro:1,explaintext:1,exsentences:2,exlimit:20,piprop:'name|thumbnail',pithumbsize:660,pilimit:50});const by=new Map(r.pages.map(p=>[p.title,p])),re=new Map((r.redirects||[]).map(x=>[x.from,x.to]));
+  g.forEach(n=>{const p=by.get(re.get(n)||n);if(!p||p.missing||!p.extract)return;d[n]={ti:p.title,tx:p.extract.replace(/ ?\([^()]*[\/\[][^()]*\)| ?\[[^\]]*\]/g,'').replace(/ +/g,' ').replace(/ ([,.])/g,'$1').trim()};if(p.thumbnail){d[n].im=p.thumbnail.source;d[n].fi=key(p.pageimage);im[d[n].fi]=1}})}
+ for(const g of cut(Object.keys(im),50))try{(await q({titles:g.map(x=>'File:'+x).join('|'),prop:'imageinfo',iiprop:'extmetadata|url',iiextmetadatafilter:'Artist|LicenseShortName'})).pages.forEach(p=>{const m=p.imageinfo&&p.imageinfo[0];if(m)im[key(p.title)]={au:tx((m.extmetadata.Artist||{}).value).slice(0,60)||'auteur non précisé',li:tx((m.extmetadata.LicenseShortName||{}).value),pg:m.descriptionurl}})}catch(_){}
+ Object.values(d).forEach(r=>{const c=r.fi&&im[r.fi];if(c&&c.pg)Object.assign(r,c);else delete r.im});
+ try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d}))}catch(_){}return d})().catch(e=>{wkp=null;throw e}));
+const wkGet=async n=>{const ti=n in WT?WT[n]:n;return ti?(await wkAll())[ti]||null:null};
 const wkFill=(el,n)=>wkGet(n).then(r=>{if(!r||!el.isConnected||!r.tx)return;const L='https://fr.wikipedia.org/wiki/'+encodeURIComponent(r.ti.replace(/ /g,'_')),ok=u=>/^https:\/\/[a-z.]*wikimedia\.org\/|^https:\/\/[a-z.]*wikipedia\.org\//.test(u||'');
  const im=ok(r.im)&&ok(r.pg);el.classList.toggle('sans',!im);el.innerHTML=(im?`<img src="${esc(r.im)}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer">`:'')+`<span><p>${esc(r.tx)}</p><small><a href="${L}" target="_blank" rel="noopener">Wikipédia</a>, CC BY-SA${im?`. Photo : <a href="${esc(r.pg)}" target="_blank" rel="noopener">${esc(r.au)}${r.li?', '+esc(r.li):''}</a>`:''}</small></span>`;
  const i=el.querySelector('img');if(i)i.onerror=()=>{i.remove();el.classList.add('sans')}}).catch(()=>{});
