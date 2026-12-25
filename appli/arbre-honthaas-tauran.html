@@ -321,6 +321,11 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 @media(max-width:600px){.grp .two.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* famille vivante */
+.tem{display:grid;gap:16px}.tcl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tcl>div{border-radius:18px;padding:16px}.tcl h4{font-size:17px;margin:0 0 6px}.tcl p{margin:0;font-size:15px}
+.tnm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.tnm button{border:0;border-radius:99px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}.tnm button span{font-weight:400;margin-left:3px}.tnm button[aria-pressed=true]{outline:3px solid var(--acc)}
+.tgr{columns:var(--tc,3) 300px;column-gap:14px}.tac{break-inside:avoid;margin-bottom:14px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);border-top:6px solid;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.tac>button{border:0;background:none;color:var(--ink);text-align:start;padding:0;font-weight:700;font-size:16px;min-height:44px;line-height:1.25;cursor:pointer}.tac>button small{display:block;color:var(--soft);font-weight:400;font-size:13.5px}
+.twl{list-style:none;margin:0;padding:0;display:grid}.twl li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0}.twl li>span{color:var(--soft);font-size:13.5px}.twl small{display:block;color:var(--soft);font-size:13.5px}.twl button{border:0;background:none;color:var(--acc);font:inherit;font-weight:700;padding:10px 0;margin:-10px 0;text-align:start;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:1000px){.tcl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.tcl{grid-template-columns:minmax(0,1fr)}#v-famille .vtool .seg{width:100%}#v-famille .vtool .seg button{flex:1;padding:4px 6px;font-size:13.5px;line-height:1.2}}
 .vtool{display:flex;justify-content:center;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:16px}
 .vtool[hidden],.viv[hidden],.fam[hidden]{display:none}
 .viv{display:grid;gap:16px}
@@ -508,10 +513,11 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
  </section>
 
  <section class="view wrap" id="v-famille" aria-label="Famille">
-  <div class="intro"><div><h2>La famille d'aujourd'hui</h2><p>Touchez une personne pour voir qui sont les autres pour elle.</p></div><div></div></div>
-  <div class="vtool"><div class="seg" role="group" aria-label="Partie de la famille"><button type="button" id="fViv" aria-pressed="true">Famille vivante</button><button type="button" id="fAll" aria-pressed="false">Tous les foyers</button></div></div>
+  <div class="intro"><div><h2 id="famT">La famille d'aujourd'hui</h2><p id="famP">Touchez une personne pour voir qui sont les autres pour elle.</p></div><div></div></div>
+  <div class="vtool"><div class="seg" role="group" aria-label="Partie de la famille"><button type="button" id="fViv" aria-pressed="true">Famille vivante</button><button type="button" id="fAll" aria-pressed="false">Tous les foyers</button><button type="button" id="fTem" aria-pressed="false">Parrains et témoins</button></div></div>
   <div class="viv" id="viv"></div>
   <div class="fam" id="fam" hidden></div>
+  <div class="tem" id="tem" hidden></div>
  </section>
 
  <section class="view wrap" id="v-pistes" aria-label="Pistes">
@@ -1438,6 +1444,60 @@ const vue=$('vue');
 function openAct(k){const a=ACT[k],x=S[k];vue.innerHTML=`<div class="in${a.i?'':' sans'}">${a.i?`<img src="actes/${a.i}.jpg" alt="${esc(a.t)}, acte manuscrit">`:''}<div class="side"><small class="muted">${esc(a.d)}</small><h3>${esc(a.t)}</h3><p>${esc(a.v)}</p><p style="font-size:14.5px">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></p>${a.i?'<p class="muted" style="font-size:13px">Image : Archives départementales '+(a.o||'de l\'Ardèche')+', Licence Ouverte 2.0, page recadrée.</p>':'<p class="muted" style="font-size:13px">Le lien ouvre la page du registre sur le site des Archives.</p>'}<button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal();vue.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
 vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-close]'))vue.close()});
+/* parrains, marraines, témoins et déclarants : acte -> [personnes concernées, [nom, rôle, lien, numéro si ancêtre]] */
+const TEM={
+ ln96:[[64,65],[['Pierre Estrate','Témoin','oncle de Pierre'],['Pierre Lestanguet','Témoin','cousin de Pierre'],['Pierre Casamajor','Témoin','oncle de Marie']]],
+ lm78:[[130,131],[['Joseph Lanneretonne','Témoin','oncle de Jean'],['Louis Rachou','Témoin','frère de Jean'],['Jacques Loustau','Témoin','oncle de Jean, par alliance'],['Pierre Superville','Témoin','oncle et parrain d\'Engrâce']]],
+ ln77:[[128,129],[['Pierre Honthaas','Parrain','grand-père de Jeanne',256],['Jeanne Superville','Marraine','grand-mère de Jeanne',257]]],
+ ln70:[[64],[['Pierre Estrate','Parrain','sans doute son oncle']]],
+ ln68:[[128,129],[['Jacques Honthaas','Témoin','oncle et parrain de Jacques'],['Pierre Estrate','Témoin','frère de Marie'],['Jacques Estrate','Témoin','frère de Marie']]],
+ lb54:[[130],[['Jean Rachou','Parrain','lien non dit'],['Catherine Casenave','Marraine','belle-sœur du parrain']]],
+ lm54:[[262,263],[['Pierre Superville','Témoin','père de Catherine',526],['Pierre Superville, fils','Témoin','frère de Catherine'],['Jean Casamajor','Témoin','oncle de Pierre']]],
+ w41:[[34,35],[['Jean Hum','Témoin','frère de Thomas'],['Pierre Hum','Témoin','frère de Thomas'],['Jacques Estournez','Témoin','frère de Catherine'],['Anselme Estournez','Témoin','frère de Catherine']]],
+ a98:[[73],[['Anne Fourcade','Déclarante','sœur aînée']]],
+ a25:[[36],[['Élisabeth Trounet','Déclarante','grand-mère',145]]],
+ d81:[[36],[['Martin Pée','Déclarant','beau-frère']]],
+ bp88:[[188,189],[['Fleury Bertheau','Parrain','lien non dit'],['Anne Poipy','Marraine','lien non dit']]],
+ dr58:[[188],[['Antoine Lambert','Parrain','lien non dit']]],
+ bf14:[[94,95],[['Jean Baptiste Réguillon','Témoin','lien non dit'],['Pierre Réguillon','Témoin','lien non dit']]],
+ w06:[[93],[['André Gros','Témoin','lien non dit'],['Thomas Bouvier','Témoin','lien non dit']]],
+ w77:[[185],[['George Guinet','Parrain','lien non dit'],['Marie Chaboud','Marraine','lien non dit']]],
+ w74:[[370,371],[['Antoine Clusel','Témoin','lien non dit']]],
+ w69:[[184],[['Claude Guinet','Parrain','lien non dit'],['Gabriel Bourgey','Témoin','son futur beau-père',370]]],
+ w63:[[368,369],[['Jean Mignot','Témoin','lien non dit']]],
+ y65:[[93],[['Joseph Mignot','Déclarant','fils'],['Louis Mignot','Déclarant','fils']]],
+ y79:[[46],[['Jean Mignot','Témoin','frère']]],
+ y77:[[47],[['Claude Mignot','Déclarant','mari',46]]],
+ y49:[[44,45],[['Antoine Revollon','Témoin','second mari de la mère d\'Antoine']]],
+ y30:[[88],[['Angeli Boucher','Déclarant','frère'],['Jean Baptiste Boucher','Déclarant','frère']]],
+ y22:[[88,89],[['André Robert','Témoin','oncle d\'Antoine'],['Angeli Robert','Témoin','oncle d\'Antoine']]],
+ k90:[[13],[['Jean Poux','Témoin','grand-père',54]]],
+ k39:[[25],[['Jean Albert Reynier','Déclarant','gendre']]],
+ k70:[[24,25],[['Antoine Tauran','Présent','grand-père d\'Antoine Sylvain',96]]],
+ h30:[[200],[['Anne Marie Vergniat','Déclarante','épouse',201],['Pierre Longeon','Déclarant','fils',100]]],
+ h13:[[100,101],[['Jean Longeon','Témoin','lien non dit']]],
+ h90:[[100],[['Pierre Longeon','Parrain','du bourg de Vernassal']]],
+ cm92:[[212,213],[['Pierre Cassan','Parrain','grand-père de l\'enfant',426],['Louise Boularie','Marraine','grand-mère de l\'enfant',425]]],
+ cj84:[[102],[['Étienne Vialard','Parrain','cousin']]],
+ hl31:[[201],[['Pierre Longeon','Déclarant','fils',100],['Marianne Deplagne','Déclarante','belle-fille',101]]],
+ hl89:[[200,201],[['Pierre Longeon','Témoin','de Vacheresse']]],
+ hl85:[[101],[['Claude Deplagne','Parrain','de Larbre, sans doute son grand-père'],['Marianne Giraud','Marraine','de la paroisse de Sembadel']]],
+ hl62:[[201],[['Anne Marie Trevis','Marraine','lien non dit']]],
+ hl53:[[404,405],[['Robert Deplagne','Témoin','de La Motte']]],
+ lt29:[[198],[['Antoine Lafage','Déclarant','gendre',98]]],
+ lt20:[[197],[['Jean Lafage','Déclarant','mari',196]]],
+ lt66:[[193],[['Jean Roudergues','Parrain','grand-père',772]]],
+ lt4b:[[192],[['Antoine Tauran','Parrain','oncle, du village de Combret']]]
+};
+const TCL=[
+ ['hon','Pierre Estrate, présent pendant 28 ans','Témoin en 1768 au mariage de sa sœur Marie, parrain en 1770, puis témoin en 1796 au mariage de Pierre. C\'est sans doute le même homme à chaque fois.'],
+ ['hon','Les Lanneretonne mènent à Aramits','Joseph, l\'oncle de Jean Rachou, est témoin en 1778. L\'acte dit que sa sœur Marie est d\'Aramits : leurs parents sont à chercher là-bas.'],
+ ['bla','Deux Guinet à Chimilin','Claude est le parrain de Jacques Mignot en 1769, George celui de Marie Bourgey en 1777. Ces deux filleuls se marient en 1797. Un lien de famille est possible, pas prouvé.'],
+ ['bla','Un témoin devenu beau-père','Gabriel Bourgey est témoin au baptême de Jacques Mignot en 1769. Vingt-huit ans plus tard, Jacques épouse sa fille Marie.'],
+ ['tau','Pierre Longeon, de Vacheresse à Vernassal','Un Pierre Longeon de Vacheresse est témoin en 1789. L\'année suivante, un Pierre Longeon de Vernassal est parrain. Cela désigne deux paroisses où chercher la famille.'],
+ ['tau','Une marraine nommée Trevis','Anne Marie Trevis est la marraine en 1762 de la fille d\'Antoinette Fabre. C\'est un indice pour les parents possibles d\'Antoinette, Jean Fabre et Marie Trevis, mais pas une preuve.']
+];
+const temL=k=>`<ul class="twl">${TEM[k][1].map(([n,r,l,s])=>`<li><span>${r}</span><div>${s?`<button type="button" data-tg="${s}" data-go="${s}">${esc(n)}</button>`:`<b>${esc(n)}</b>`}<small>${esc(cap(l))}</small></div></li>`).join('')}</ul>`;
 /* fiche */
 const sheet=$('sheet');
 /* conjoint, fratrie et enfants */
@@ -1475,6 +1535,7 @@ function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark
  ${kin(s).length?`<div class="lab">Famille proche</div><div class="rel">${kin(s).map(([i,t])=>relBtn(i,t)).join('')}</div>`:''}
  ${BRLAB[s]?`<div class="lab">${BRLAB[s]}</div>${dtree()}`:''}
  ${ac.length?`<div class="lab">${ac.length>1?'Actes qui le prouvent':'Acte qui le prouve'}</div>${ac.map(actCard).join('')}`:p.c==='Vivant'?'':`<p class="muted" style="font-size:14px">Aucun acte original lu pour cette personne : les informations viennent des sources ci-dessous.</p>`}
+ ${(q=>q.length?`<div class="lab">Parrains et témoins</div>${q.map(k=>`<p class="muted" style="font-size:14px;margin:8px 0 2px">${esc(ACT[k].t)}, ${yr4(ACT[k].d)[0]}</p>${temL(k)}`).join('')}`:'')(Object.keys(TEM).filter(k=>TEM[k][0].includes(s)))}
  ${sr?`<div class="lab">${ac.length?'Autres sources':'Sources'}</div><ul class="src">${sr}</ul>`:''}
  <div class="acts"><button class="ib" type="button" id="shRoot"${state.root!==s?'':' disabled'}>Mettre au centre</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button></div>`;
  sheet.classList.toggle('open',openSheet&&(matchMedia('(max-width:1000px)').matches||isFull()));save()}
@@ -1855,8 +1916,24 @@ function drawViv(){const w=V[vwho];
  $('viv').innerHTML=`<div class="vsel" aria-live="polite"><div><h3>${esc(w.n)}</h3><p>${w.y?cap(esc(w.y))+'. ':''}${near.length>1?'Ses plus proches':'Son plus proche'}, parmi les ${Object.keys(V).length} vivants de l'arbre</p></div><div class="near">${near.map(k=>`<button type="button" data-viv="${k}"><b>${esc(V[k].n)}</b><small>${esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`+
  VG.map(([t,fs])=>`<div class="vgen"><h3>${t}</h3><div class="vrow${fs.length===5?' n5':''}">${fs.map(([n,l,ks])=>`<div class="vfam" style="background:color-mix(in srgb,var(--${l}) 55%,var(--card))"><small>${esc(n)}</small><div>${ks.map(k=>`<button type="button" class="vp" data-viv="${k}" aria-pressed="${k===vwho}"><b>${esc(V[k].n)}</b><small>${k===vwho?'Point de vue choisi':esc(cap(vrel(vwho,k)))}</small></button>`).join('')}</div></div>`).join('')}</div></div>`).join('')}
 $('viv').addEventListener('click',e=>{const b=e.target.closest('[data-viv]');if(!b)return;const k=b.dataset.viv,inT=b.classList.contains('vp'),y=b.getBoundingClientRect().top;vwho=k;drawViv();const n=$('viv').querySelector(`.vp[data-viv="${k}"]`);if(inT)scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})});
-function famMode(v){$('viv').hidden=!v;$('fam').hidden=v;$('fViv').setAttribute('aria-pressed',v);$('fAll').setAttribute('aria-pressed',!v)}
-$('fViv').onclick=()=>famMode(true);$('fAll').onclick=()=>famMode(false);
+function famMode(v){[['viv','fViv'],['fam','fAll'],['tem','fTem']].forEach(([d,b])=>{$(d).hidden=d!==v;$(b).setAttribute('aria-pressed',d===v)});
+ $('famT').textContent=v==='tem'?'Parrains et témoins':'La famille d\'aujourd\'hui';$('famP').textContent=v==='tem'?'Qui entourait vos ancêtres aux baptêmes, aux mariages et aux décès. Ces noms mènent souvent à la génération d\'avant.':v==='fam'?'Chaque foyer, avec les parents et les enfants.':'Touchez une personne pour voir qui sont les autres pour elle.';if(v==='tem')drawTem()}
+$('fViv').onclick=()=>famMode('viv');$('fAll').onclick=()=>famMode('fam');$('fTem').onclick=()=>famMode('tem');
+let tb='',tn='';
+const tdat=k=>{const m=/^(\d+)\S* (\S+) (\d{4})/.exec(ACT[k].d);return m[3]*400+GM.indexOf(m[2])*32+ +m[1]};
+const tfam=n=>n.split(', ')[0].split(' ').pop();
+function drawTem(){const K=Object.keys(TEM).filter(k=>!tb||ACT[k].l===tb),c=new Map();
+ K.forEach(k=>new Set(TEM[k][1].map(w=>tfam(w[0]))).forEach(n=>c.set(n,(c.get(n)||[]).concat(k))));
+ const N=[...c].filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));if(!N.some(x=>x[0]===tn))tn='';
+ const L=(tn?c.get(tn):K).slice().sort((a,b)=>tdat(a)-tdat(b)),w=new Set(K.flatMap(k=>TEM[k][1].map(x=>x[0]+(x[3]||k))));
+ const cl=TCL.filter(x=>!tb||x[0]===tb);
+ $('tem').innerHTML=`<div class="vtool" style="margin:0"><div class="seg" role="group" aria-label="Branche familiale">${[['','Toutes'],...VB.map(k=>[k,LN[k]])].filter(([k])=>!k||Object.keys(TEM).some(q=>ACT[q].l===k)).map(([k,l])=>`<button type="button" data-tb="${k}" aria-pressed="${k===tb}">${l}</button>`).join('')}</div></div>
+ <div class="panel"><h3>Ce que ces noms apprennent</h3><div class="tcl" style="margin-top:12px${cl.length===2?';grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))':''}">${cl.map(([l,h,p])=>`<div style="background:color-mix(in srgb,var(--${l}) 50%,var(--card))"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div></div>
+ <div class="panel" style="text-align:center"><h3>Les noms qui reviennent</h3><p class="muted" style="margin:6px 0 0">Touchez un nom pour ne garder que ses actes.</p><div class="tnm">${N.map(([n,a])=>`<button type="button" data-tn="${esc(n)}" aria-pressed="${n===tn}" style="background:color-mix(in srgb,var(--${ACT[a[0]].l}) 60%,var(--card))">${esc(n)} <span>${a.length} actes</span></button>`).join('')}</div></div>
+ <p class="muted" style="text-align:center;margin:0" role="status">${tn?pl(L.length,'acte')+' avec un'+' « '+esc(tn)+' »':pl(L.length,'acte')+' avec parrain, marraine, témoin ou déclarant'}</p>
+ <div class="tgr" style="--tc:${Math.min(3,L.length)}">${L.map(k=>`<div class="tac" style="border-color:var(--${ACT[k].l})"><button type="button" data-act="${k}">${esc(ACT[k].t)}<small>${esc(ACT[k].d)}</small></button>${temL(k)}</div>`).join('')}</div>`}
+$('tem').addEventListener('click',e=>{const g=e.target.closest('[data-tg]'),b=e.target.closest('[data-tb]'),n=e.target.closest('[data-tn]');if(g){show('eventail',true);goTo(+g.dataset.tg)}
+ if(b){tb=b.dataset.tb;tn='';drawTem();$('tem').querySelector(`[data-tb="${tb}"]`).focus({preventScroll:true})}if(n){tn=n.dataset.tn===tn?'':n.dataset.tn;const v=n.dataset.tn;drawTem();[...$('tem').querySelectorAll('[data-tn]')].find(x=>x.dataset.tn===v).focus({preventScroll:true})}});
 drawViv();
 
 /* pistes */
