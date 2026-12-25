@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arbre Honthaas Tauran</title>
-<meta name="claude:search" content="Application d'arbre généalogique familial : un grand éventail des ancêtres sur huit générations, une fiche détaillée pour chaque personne avec ses sources et un niveau de confiance, un arbre navigable, une frise des vies, les lieux d'origine et les pistes de recherche. Couleurs pastel par lignée, mise en page symétrique, comme la vue en éventail de MyHeritage.">
+<meta name="claude:search" content="Application d'arbre généalogique familial : un grand éventail des ancêtres sur onze générations, une fiche détaillée pour chaque personne avec ses sources et un niveau de confiance, un arbre navigable, une frise des vies, les lieux d'origine et les pistes de recherche. Couleurs pastel par lignée, mise en page symétrique, comme la vue en éventail de MyHeritage.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4f6f8">
 <link rel="icon" href="/favicon.ico?v=20261112" sizes="any">
@@ -104,8 +104,10 @@ body.nofl{overflow:hidden}
 #fan.grab{cursor:grabbing}
 #fan path.seg:focus{outline:none}
 #fan path.seg:focus-visible{stroke:var(--acc);stroke-width:3}
-#fan .g8{opacity:0;transition:opacity .2s}
-#fan.zin .g8{opacity:1}
+#fan path.pad{fill:color-mix(in srgb,var(--empty) 45%,var(--card));stroke:var(--card);stroke-width:1}
+.gens{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px;font-size:14px;font-weight:700;color:var(--soft)}
+.gens .seg button{min-width:48px;min-height:44px;font-size:15px}
+@media(max-width:600px){.gens .seg{width:100%}.gens .seg button{flex:1}}
 #fan path.seg{stroke:var(--card);stroke-width:1.4;cursor:pointer;transition:opacity .15s,filter .15s}
 #fan path.seg.x{cursor:default}
 #fan path.seg:hover:not(.x){filter:brightness(.94) saturate(1.2)}
@@ -490,6 +492,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
       <button class="ib" type="button" id="fanFull" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
      </div>
     </div>
+    <div class="gens" id="gens"><span>Générations affichées</span><div class="seg" role="group" aria-label="Nombre de générations affichées"></div></div>
     <div class="fanscroll" id="fanscroll"><svg id="fan" viewBox="0 0 1040 540" role="img" aria-label="Éventail des ancêtres"></svg><div class="fanhint" id="fanhint"></div></div>
     <div class="legend" id="legend"></div>
     <p class="fanhelp" id="fanhelp"></p>
@@ -1502,34 +1505,48 @@ const maxG=Math.max(...P.map(p=>gen(p.s)));
 $('figs').innerHTML=[[P.length,'personnes'],[maxG,'générations'],[Math.min(...dead.map(p=>p.by)),'plus ancienne naissance'],[4,'lignées']].map(([b,t])=>`<div class="fig"><b>${b}</b><span>${t}</span></div>`).join('');
 
 /* éventail */
-const W=1040,CX=520,CY=520,G=8;
-const R=[0,74,138,200,258,330,398,458,510];
+const W=1040,CX=520,CY=520;
+/* G : nombre de générations affichées. À 8, toutes les cases ont la même largeur ;
+   au-delà, chaque quart garde sa place et les branches connues loin prennent plus d'espace. */
+let G=8,R=[];
+const RB=[52,38,38,38,48,46,48,50,50,50,52];
+function setG(n){G=state.G=Math.min(maxG,Math.max(8,n||8));
+ if(G===8)R=[0,70,128,184,238,304,366,432,510];else{const b=RB.slice(0,G),q=510/b.reduce((a,c)=>a+c,0);R=[0];b.forEach(v=>R.push(R[R.length-1]+v*q))}
+ document.querySelectorAll('#gens button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===G))}
+let cells=new Map(),pads=[];
+function layout(){const kn=k=>M.has(at(state.root,k)),mem=new Map();cells=new Map();pads=[];
+ const w=k=>{if(mem.has(k))return mem.get(k);let v;if(!kn(k))v=.4;else if(gen(k)>=G||(!kn(2*k)&&!kn(2*k+1)))v=1;else v=Math.max(1,w(2*k)+w(2*k+1));mem.set(k,v);return v};
+ const go=(k,a0,a1)=>{const g=gen(k);cells.set(k,[a0,a1]);if(g>=G)return;
+  if(G>8&&g>=3&&!kn(2*k)&&!kn(2*k+1)){pads.push([g,a0,a1]);return}
+  const q=G===8||g<3?.5:w(2*k)/(w(2*k)+w(2*k+1)),am=a0-(a0-a1)*q;go(2*k,a0,am);go(2*k+1,am,a1)};
+ go(1,Math.PI,0)}
 const pt=(r,a)=>[CX+r*Math.cos(a),CY-r*Math.sin(a)];
 const arcPath=(r0,r1,a0,a1)=>{const[x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);const lg=(a0-a1)>Math.PI?1:0;
  return r0===0?`M${CX} ${CY}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z`:
  `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 ${lg} 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`};
 
-const fit=(t,px,fs)=>{const m=Math.max(1,Math.floor(px/(fs*.56)));return t.length>m?t.slice(0,Math.max(1,m-1))+'…':t};
+const fit=(t,px,fs)=>{const m=Math.max(1,Math.floor(px/(fs*.52)));return t.length>m?t.slice(0,Math.max(1,m-1))+'…':t};
 const shade=(v,g)=>`color-mix(in srgb,var(--${v}) ${Math.min(100,Math.max(38,100-(g-2)*10))}%,var(--card))`;
 let tsc=1;const bucket=z=>z>=3?.6:z>=1.8?.75:1;
 const CONF={Fort:'fort',Modéré:'mod',Spéculatif:'spe',Vivant:'viv'};
 function fill(s,g){const p=M.get(s);if(!p)return'var(--empty)';if(s===state.root&&state.mode==='lin')return'var(--accbg)';if(state.mode==='conf')return`var(--${CONF[p.c]})`;return shade(linOf(s)[1],g)}
 function drawFan(){
- const svg=$('fan');let h='';tsc=bucket(state.zoom);
- for(let k=1;k<2**G;k++){const g=gen(k),n=2**(g-1),i=k-n,da=Math.PI/n,a0=Math.PI-i*da,a1=a0-da,s=at(state.root,k),p=M.get(s);
+ const svg=$('fan');let h='';tsc=bucket(state.zoom);if(!R.length)setG(state.G);layout();
+ h+=pads.map(([g,a0,a1])=>`<path class="pad" d="${arcPath(R[g],R[G],a0,a1)}" aria-hidden="true"/>`).join('');
+ for(const[k,[a0,a1]]of cells){const g=gen(k),da=a0-a1,s=at(state.root,k),p=M.get(s);
   h+=`<path class="seg${p?'':' x'}" data-k="${k}" data-s="${s??''}" d="${arcPath(R[g-1],R[g],a0,a1)}" style="fill:${fill(s,g)}" ${p?`tabindex="${g<=4?0:-1}" role="button" aria-label="${esc(p.n)}, ${esc(yrs(p))}"`:'aria-hidden="true"'}/>`;
   if(!p)continue;
   const am=(a0+a1)/2,rm=(R[g-1]+R[g])/2,deg=am*180/Math.PI,[x,y]=pt(rm,am),band=R[g]-R[g-1],arc=rm*da;
-  if(g===1){h+=`<text x="${CX}" y="${CY-30}" text-anchor="middle" class="b" font-size="16">${esc(first(p.n))}</text><text x="${CX}" y="${CY-12}" text-anchor="middle" class="b" font-size="14">${esc(last(p.n))}</text>`;continue}
-  if(g<=4){const fs=[0,0,15,13,11][g]*(g>2?tsc:1),rot=(90-deg).toFixed(1),aw=arc-10;
+  if(g===1){h+=`<text x="${CX}" y="${CY-R[1]*.41}" text-anchor="middle" class="b" font-size="${R[1]*.22}">${esc(first(p.n))}</text><text x="${CX}" y="${CY-R[1]*.17}" text-anchor="middle" class="b" font-size="${R[1]*.19}">${esc(last(p.n))}</text>`;continue}
+  if(g<=4){const fs=[0,0,15,13,11][g]*(G>8?.72:1)*(g>2?tsc:1),rot=(90-deg).toFixed(1),aw=arc-10;
    h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><text text-anchor="middle" y="${-fs*0.55}" class="b" font-size="${fs}">${esc(fit(first(p.n),aw,fs))}</text><text text-anchor="middle" y="${fs*0.6}" font-size="${fs-1}">${esc(fit(last(p.n),aw,fs-1))}</text><text text-anchor="middle" y="${fs*1.75}" class="s" font-size="${fs-2.5}">${esc(fit(p.c==='Vivant'?'':(p.by?(p.ca?'v. ':'')+p.by+(p.dy?'–'+p.dy:''):''),aw,fs-2.5))}</text></g>`}
-  else{const fs=[0,0,0,0,0,10.5,9,8,7][g]*tsc,left=deg>90,rot=(left?180-deg:-deg).toFixed(1),len=band-8,wide=arc-4;
-   const lines=g>=7?[last(p.n)]:wide>fs*2.6?[first(p.n),last(p.n)]:[last(p.n)];
+  else{const fs=Math.min([0,0,0,0,0,10.5,9.3,9.2][g]*(G>8?.86:1)*tsc||9.2*(G>8?.86:1)*tsc,arc*.8),left=deg>90,rot=(left?180-deg:-deg).toFixed(1),len=band-5;
+   const lines=arc-3>fs*2.3?[first(p.n),last(p.n)]:tsc<1&&p.n.length*fs*.52<=len?[p.n]:[last(p.n)];
    const dy=lines.length===2?[-fs*0.15,fs*0.95]:[fs*0.35];
-   h+=`<g${g===8?' class="g8"':''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})">${lines.map((t,j)=>`<text text-anchor="middle" y="${dy[j]}" font-size="${fs}" ${j===0&&lines.length===2?'class="b"':''}>${esc(fit(t,len,fs))}</text>`).join('')}</g>`}
+   h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})">${lines.map((t,j)=>`<text text-anchor="middle" y="${dy[j]}" font-size="${fs}" ${j===0&&lines.length===2?'class="b"':''}>${esc(fit(t,len,fs))}</text>`).join('')}</g>`}
  }
  if(state.root===1&&state.mode==='lin'){const lab=[['BÉARN · HONTHAAS',157.5],['ARDÈCHE · BLACHER',112.5],['LOT · TAURAN',67.5],['ARDÈCHE · MARTIN',22.5]];
-  h+=lab.map(([t,d])=>{const a=d*Math.PI/180,[x,y]=pt(R[8]+14,a),rot=90-d;return`<text class="lin" text-anchor="middle" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})" fill="var(--soft)">${t}</text>`}).join('')}
+  h+=lab.map(([t,d])=>{const a=d*Math.PI/180,[x,y]=pt(R[G]+14,a),rot=90-d;return`<text class="lin" text-anchor="middle" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})" fill="var(--soft)">${t}</text>`}).join('')}
  const lb=state.root===1&&state.mode==='lin';vb0={x:0,y:lb?-14:4,w:W,h:CY+(lb?14:-4)+6};
  if(state.root!==lastRoot){lastRoot=state.root;state.zoom=1;state.cx=state.cy=null}
  svg.innerHTML=h;mark();
@@ -1547,6 +1564,8 @@ fan.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.m
 fan.addEventListener('pointermove',e=>{const t=e.target.closest('path.seg:not(.x)');if(!t||e.pointerType!=='mouse'){tip.classList.remove('on');mark();return}
  const p=M.get(pid(t.dataset.s));tip.innerHTML=`<b>${esc(p.n)}</b><br>${esc(yrs(p))} · ${esc(role(p.s))}`;tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.classList.add('on');mark(+t.dataset.k)});
 fan.addEventListener('pointerleave',()=>{tip.classList.remove('on');mark()});
+$('gens').lastElementChild.innerHTML=Array.from({length:maxG-7},(_,i)=>`<button type="button" data-n="${i+8}" aria-pressed="false" aria-label="${i+8} générations">${i+8}</button>`).join('');
+$('gens').onclick=e=>{const b=e.target.closest('button');if(!b)return;setG(+b.dataset.n);state.zoom=.01;state.cx=state.cy=null;drawFan()};
 $('cLin').onclick=()=>{state.mode='lin';drawFan()};$('cConf').onclick=()=>{state.mode='conf';drawFan()};
 /* zoom et déplacement */
 let vb0={x:0,y:-14,w:W,h:534},lastRoot=state.root,redrawT;const ZMAX=6;
@@ -1556,7 +1575,7 @@ function applyView(){const[Wv,Hv]=baseView();zmin=Math.min(1,Wv/vb0.w);const z=s
  let cx=state.cx??vb0.x+vb0.w/2,cy=state.cy??vb0.y+vb0.h/2;
  cx=w>=vb0.w?vb0.x+vb0.w/2:Math.min(vb0.x+vb0.w-w/2,Math.max(vb0.x+w/2,cx));cy=h>=vb0.h?vb0.y+vb0.h/2:Math.min(vb0.y+vb0.h-h/2,Math.max(vb0.y+h/2,cy));state.cx=cx;state.cy=cy;
  fan.setAttribute('viewBox',`${(cx-w/2).toFixed(2)} ${(cy-h/2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
- const pan=w<vb0.w-0.5||h<vb0.h-0.5;fan.classList.toggle('zm',pan);fan.classList.toggle('zin',vb0.w/w>=1.8);
+ const pan=w<vb0.w-0.5||h<vb0.h-0.5;fan.classList.toggle('zm',pan);
  $('zOut').disabled=z<=zmin+1e-6;$('zIn').disabled=z>=ZMAX;save();
  if(bucket(z)!==tsc){clearTimeout(redrawT);redrawT=setTimeout(drawFan,140)}}
 function toSvg(x,y){const m=fan.getScreenCTM&&fan.getScreenCTM();if(m){const q=new DOMPoint(x,y).matrixTransform(m.inverse());return[q.x,q.y]}
@@ -1587,7 +1606,7 @@ fan.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault
 function setFull(on){const st=$('fanscroll').closest('.stage');st.classList.toggle('full',on);document.body.classList.toggle('nofl',on);
  const b=$('fanFull');b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.title=b.getAttribute('aria-label');
  b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
- state.zoom=1;state.cx=state.cy=null;helpText();applyView()}
+ state.zoom=.01;state.cx=state.cy=null;helpText();applyView()}
 const helpText=()=>{$('fanhelp').textContent=fine()?(isFull()?'Molette pour zoomer, glisser pour se déplacer, double-clic pour approcher. Échap pour sortir.':'Ctrl + molette ou les boutons pour zoomer, glisser pour se déplacer, double-clic pour approcher.'):'Pincez pour zoomer, glissez pour vous déplacer, touchez deux fois pour approcher.'};
 helpText();
 $('fanFull').onclick=()=>setFull(!isFull());
@@ -1733,10 +1752,13 @@ sheet.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){g
  if(e.target.closest('#shClose'))sheet.classList.remove('open');
  if(e.target.closest('#shRoot')){center(state.sel);sheet.classList.remove('open')}
  if(e.target.closest('#shPed')){state.ped=hasP(state.sel)||typeof state.sel!=='number'?state.sel:Math.max(1,state.sel>>1);drawPed();show('arbre',true);sheet.classList.remove('open')}});
-const inFan=(s,r=state.root)=>{const k=slotOf(r,s);return k>0&&gen(k)<=G};
+const inFan=(s,r=state.root)=>{const k=slotOf(r,s);return k>0&&gen(k)<=maxG};
 const hasP=id=>par(id).some(q=>q!=null&&M.has(q));
 /* ouvre la fiche et garde la personne visible : sinon retour à Christophe, sinon elle passe au centre */
-function goTo(s){if(!inFan(s)){state.root=inFan(s,1)?1:typeof s==='number'?s>>(G-1):s;drawFan()}select(s)}
+function goTo(s){if(!inFan(s)){state.root=inFan(s,1)?1:typeof s==='number'?s>>(maxG-1):s;drawFan()}
+ const k=slotOf(state.root,s),g=gen(k);if(g>G){setG(g);drawFan()}
+ if(g>8&&cells.has(k)){const[a0,a1]=cells.get(k),[x,y]=pt((R[g-1]+R[g])/2,(a0+a1)/2);state.zoom=2.2;state.cx=x;state.cy=y;applyView()}
+ select(s)}
 addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open')});
 
 /* arbre */
