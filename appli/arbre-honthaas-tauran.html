@@ -229,7 +229,7 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 
 /* villes et villages */
 .vil .muted{margin:4px 0 16px;font-size:15px}
-.vhead,.vl>summary{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr) minmax(0,1fr) 16px;gap:14px;align-items:center}
+.vhead,.vl>summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr) minmax(0,.95fr) minmax(0,1.9fr) 16px;gap:14px;align-items:center}
 .vhead{padding:0 12px 8px;color:var(--soft);font-size:13px;font-weight:700}
 .vl{border-top:1px solid var(--line,var(--chip))}
 .vl>summary{list-style:none;cursor:pointer;padding:11px 12px;border-radius:12px;font-size:15px}
@@ -243,13 +243,18 @@ aside.sheet{background:var(--card);border-radius:22px;box-shadow:var(--shadow);p
 .vg{display:flex;align-items:center;gap:10px}.vg b{min-width:1.1em;text-align:right;font-size:18px;font-variant-numeric:tabular-nums}
 .vg span{display:flex;gap:3px}.vg span i{width:8px;height:16px;border-radius:3px;background:var(--chip)}.vg span i.on{background:var(--acc);opacity:.7}
 .vl>summary:hover .vg span i:not(.on){background:var(--card)}
+.vt{display:grid;gap:5px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.vt span{position:relative;height:10px;border-radius:99px;background:var(--chip)}
+.vt i{position:absolute;top:0;bottom:0;min-width:10px;border-radius:99px;background:var(--acc);opacity:.6}
+.vax{position:relative;height:1.4em}.vax i{position:absolute;font-style:normal;transform:translateX(-50%)}.vax i:first-child{transform:none}.vax i:last-child{transform:translateX(-100%)}
+.vl>summary:hover .vt span{background:var(--card)}
 .vwho{padding:2px 12px 14px;display:grid;gap:9px}
 .vwho div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
 .vwho div>span:first-child{color:var(--soft);padding-top:5px}
 .vwho button{cursor:pointer;min-height:32px;font-weight:600;text-align:left}
 .vmore{display:block;margin:14px auto 0;border:0;border-radius:12px;background:var(--chip);color:var(--ink);font-weight:700;font-size:15px;min-height:44px;padding:0 20px;cursor:pointer}
 .vmore[hidden]{display:none}
-@media(max-width:700px){.vhead{display:none}.vl>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:7px 12px;padding:12px 4px}.vl .vbr{grid-column:1/-1;grid-row:2}.vwho{padding:2px 4px 14px}.vwho div{grid-template-columns:minmax(0,1fr);gap:4px}.vg span{display:none}.vg b::after{content:' gén.';font-size:13px;font-weight:600;color:var(--soft)}.vil .seg{width:100%}.vil .seg button{flex:1 1 auto;padding:0 4px;font-size:13px}.vwho button{min-height:38px}}
+@media(max-width:700px){.vhead{display:none}.vl>summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:7px 12px;padding:12px 4px}.vl summary .vbr{grid-column:1/-1;grid-row:2}.vl summary .vt{grid-column:1/-1;grid-row:3}.vwho{padding:2px 4px 14px}.vwho div{grid-template-columns:minmax(0,1fr);gap:4px}.vg span{display:none}.vg b::after{content:' gén.';font-size:13px;font-weight:600;color:var(--soft)}.vil .seg{width:100%}.vil .seg button{flex:1 1 auto;padding:0 4px;font-size:13px}.vwho button{min-height:38px}}
 
 /* famille */
 .fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -436,7 +441,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="routes" id="routes"></div>
   <div class="panel vil" style="margin-top:16px"><h3>Villes et villages de la famille</h3><p class="muted" id="vilsum"></p>
    <div class="vtool"><div class="seg" role="group" aria-label="Branche familiale" id="vilb"></div></div>
-   <div class="vhead" aria-hidden="true"><span>Lieu</span><span>Branche</span><span>Générations</span></div>
+   <div class="vhead" aria-hidden="true"><span>Lieu</span><span>Branche</span><span>Générations</span><span class="vax" id="vax"></span></div>
    <div id="vils"></div>
    <button type="button" class="vmore" id="vilm"></button></div>
   <div class="panel" style="margin-top:16px"><h3>Naissances et décès par département</h3><div class="deps" id="deps"></div></div>
@@ -910,7 +915,7 @@ const P=[
  {s:13,n:"Maria Rebeyrol",b:"16 avril 1890, Sarrus, Freix-Anglards (Cantal)",by:1890,d:"3 mai 1977, Villeneuve-de-Berg (Ardèche)",dy:1977,c:"Fort",src:["k90", "k21", "a22", "epo"],note:"Mariée le 6 avril 1921 à Freix-Anglards."},
  {s:24,n:"Antoine Sylvain Tauran",b:"18 août 1848, Vayrac, Calviac (Lot)",by:1848,d:"7 août 1909, Freix-Anglards (Cantal)",dy:1909,job:"Cultivateur, taupier, vendangeur dans l'Hérault",c:"Fort",src:["s18", "k70", "k09", "epo"],note:"Marié le 26 janvier 1870 à Freix-Anglards ; orphelin, il était assisté de son grand-père Antoine. C'est lui qui fait passer la famille du Lot au Cantal. Les métiers de taupier et de vendangeur viennent de l'arbre « epozet »."},
  {s:25,n:"Marie Longeon",b:"27 février 1849, Freix-Anglards (Cantal)",by:1849,d:"29 mai 1939, Ayrens (Cantal)",dy:1939,c:"Fort",src:["k49", "k70", "k39", "epo"],note:"Morte à 90 ans chez elle, au bourg d'Ayrens. Son acte de décès la fait naître le 26 février ; l'acte de naissance dit le 27."},
- {s:26,n:"Pierre Louis Rebeyrol",b:"15 juillet 1857, Castagnié, Calviac (Lot)",by:1857,d:"9 novembre 1924, Sarrus, Freix-Anglards (Cantal)",dy:1924,job:"Cultivateur",c:"Fort",src:["t57", "kr7", "k24", "epo"],note:"Marié le 28 septembre 1887 à Freix-Anglards. Né à Calviac comme les Tauran, il vivait alors à Teissières-de-Cornet."},
+ {s:26,n:"Pierre Louis Rebeyrol",b:"15 juillet 1857, Castagnié, Calviac (Lot)",by:1857,d:"9 novembre 1924, Sarrus, Freix-Anglards (Cantal)",dy:1924,job:"Cultivateur",c:"Fort",src:["t57", "kr7", "k24", "epo"],note:"Marié le 28 septembre 1887 à Freix-Anglards. Né à Calviac comme les Tauran, il vivait en 1887 à Teissières-de-Cornet."},
  {s:27,n:"Marie Elizabeth Poux",b:"14 octobre 1853, Laboutat, Saint-Illide (Cantal)",by:1853,d:"26 janvier 1931, Sarrus, Freix-Anglards (Cantal)",dy:1931,c:"Fort",src:["k53", "kr7", "k31", "epo"],note:"Mariée le 28 septembre 1887 à Freix-Anglards, en présence de ses parents."},
  {s:48,n:"Antoine Tauran",b:"29 octobre 1815, Lacaze, Calviac (Lot)",by:1815,d:"7 septembre 1868, Mascourt, Sousceyrac (Lot)",dy:1868,job:"Cultivateur",c:"Fort",src:["t15", "t48", "s18", "t68", "epo"],note:"Marié le 2 mars 1848 à Comiac avec Justine Lafage, remarié en 1862 à Sousceyrac avec Marie Ségérie."},
  {s:49,n:"Justine Lafage",b:"2 février 1827, Nauvioles, Comiac (Lot)",by:1827,d:"6 mai 1854, Vayrac, Calviac (Lot)",dy:1854,c:"Fort",src:["t27", "t48", "s18", "t54", "epo"],note:"Morte à 27 ans. Un fils, Louis, est mort à cinq mois, en octobre de la même année."},
@@ -1302,15 +1307,25 @@ const VIL=[
 const vilr=new RegExp(VIL.map(v=>v[0]).sort((a,b)=>b.length-a.length).join('|'));
 const vilk=new Map(VIL.map(([n,d,x])=>[n,{n,d,s:new Set(x)}]));
 P.forEach(p=>[p.b,p.d].forEach(x=>{const m=vilr.exec(x||'');if(m)vilk.get(m[0]).s.add(p.s)}));
+/* dates d'un lieu : naissances et décès sur place, actes dressés sur place, années citées dans la phrase de la fiche qui nomme le lieu */
+const yr4=x=>(String(x||'').match(/\b1[6-9]\d\d\b|\b20\d\d\b/g)||[]).map(Number);
+const vdates=(n,p)=>{const o=[],here=x=>(vilr.exec(x||'')||[])[0]===n;
+ if(here(p.b)&&p.by)o.push(p.by);if(here(p.d))o.push(p.dy||yr4(p.d)[0]);
+ (p.src||[]).forEach(k=>{const a=ACT[k],s=S[k];if(a&&(here(String(s&&s.t||'').replace(/ \(.*/,''))||new RegExp('^À '+n).test(a.v||'')))o.push(yr4(a.d).pop())});
+ const m=n.replace(/^(Le|Les|La) /,'');
+ String(p.note||'').split(/(?<=[.;:]) /).forEach(q=>{if(!q.includes(m)||/ pas | entre |^Une? |autre|sœur/.test(q))return;const c=q.split(', ').filter(x=>x.includes(m)).flatMap(yr4),w=yr4(q);o.push(...(c.length?c:w.length===1?w:[]))});
+ return o.filter(Boolean)};
+const T0=1720,T1=2020,tx=y=>Math.max(0,Math.min(100,(y-T0)/(T1-T0)*100));
+$('vax').innerHTML=[1720,1800,1900,2020].map(y=>`<i style="left:${tx(y)}%">${y}</i>`).join('');
 const VB=['hon','bla','tau','mar'],MAXG=Math.max(...P.map(p=>gen(p.s)));
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 let vb='',vall=false;
 function drawVil(){
- const L=[...vilk.values()].map(v=>{const s=[...v.s].filter(x=>M.has(x)&&(!vb||linOf(x)[1]===vb)).sort((a,b)=>a-b),g=[...new Set(s.map(gen))],c={};s.forEach(x=>{const k=linOf(x)[1];c[k]=(c[k]||0)+1});return{...v,s,g,c}}).filter(v=>v.s.length).sort((a,b)=>b.g.length-a.g.length||b.s.length-a.s.length||a.n.localeCompare(b.n,'fr'));
+ const L=[...vilk.values()].map(v=>{const s=[...v.s].filter(x=>M.has(x)&&(!vb||linOf(x)[1]===vb)).sort((a,b)=>a-b),g=[...new Set(s.map(gen))],c={};s.forEach(x=>{const k=linOf(x)[1];c[k]=(c[k]||0)+1});const y=s.flatMap(x=>vdates(v.n,M.get(x)));if(!y.length){const a=s.flatMap(x=>(M.get(x).src||[]).map(k=>ACT[k]&&yr4(ACT[k].d).pop())).filter(Boolean);if(a.length)y.push(Math.min(...a))}return{...v,s,g,c,y0:y.length?Math.min(...y):0,y1:y.length?Math.max(...y):0}}).filter(v=>v.s.length).sort((a,b)=>b.g.length-a.g.length||b.s.length-a.s.length||a.n.localeCompare(b.n,'fr'));
  const n=vall?L.length:Math.min(12,L.length);
- $('vilsum').textContent=pl(L.length,'lieu').replace('lieus','lieux')+' où un ancêtre'+(vb?' '+LN[vb]:'')+' est né, s\'est marié, a vécu ou est mort. Touchez un lieu pour voir qui.';
+ $('vilsum').textContent=pl(L.length,'lieu').replace('lieus','lieux')+' où un ancêtre'+(vb?' '+LN[vb]:'')+' est né, s\'est marié, a vécu ou est mort. Les dates vont du premier au dernier fait connu sur place. Touchez un lieu pour voir qui.';
  $('vilb').innerHTML=[['','Toutes'],...VB.map(k=>[k,LN[k]])].map(([k,l])=>`<button type="button" data-b="${k}" aria-pressed="${k===vb}">${l}</button>`).join('');
- $('vils').innerHTML=L.slice(0,n).map(v=>`<details class="vl"><summary><span><b>${v.n}</b><small>${v.d}, ${pl(v.s.length,'personne')}</small></span><span class="vbr">${VB.filter(k=>v.c[k]).map(k=>`<i style="background:var(--${k})">${LN[k]}</i>`).join('')}</span><span class="vg" aria-label="${pl(v.g.length,'génération')}"><b>${v.g.length}</b><span aria-hidden="true">${Array.from({length:MAXG},(_,i)=>`<i class="${v.g.includes(i+1)?'on':''}"></i>`).join('')}</span></span></summary><div class="vwho">${v.g.map(g=>`<div><span>Génération ${g}</span><span class="vbr">${v.s.filter(x=>gen(x)===g).map(x=>`<button type="button" data-p="${x}" style="background:var(--${linOf(x)[1]})">${esc(M.get(x).n)}</button>`).join('')}</span></div>`).join('')}</div></details>`).join('');
+ $('vils').innerHTML=L.slice(0,n).map(v=>`<details class="vl"><summary><span><b>${v.n}</b><small>${v.d}, ${pl(v.s.length,'personne')}</small></span><span class="vbr">${VB.filter(k=>v.c[k]).map(k=>`<i style="background:var(--${k})">${LN[k]}</i>`).join('')}</span><span class="vg" aria-label="${pl(v.g.length,'génération')}"><b>${v.g.length}</b><span aria-hidden="true">${Array.from({length:MAXG},(_,i)=>`<i class="${v.g.includes(i+1)?'on':''}"></i>`).join('')}</span></span><span class="vt">${v.y0?`${v.y0===v.y1?v.y0:v.y0+' à '+v.y1}<span aria-hidden="true"><i style="left:min(${tx(v.y0)}%,100% - 10px);width:${tx(v.y1)-tx(v.y0)}%"></i></span>`:'Dates inconnues'}</span></summary><div class="vwho">${v.g.map(g=>`<div><span>Génération ${g}</span><span class="vbr">${v.s.filter(x=>gen(x)===g).map(x=>`<button type="button" data-p="${x}" style="background:var(--${linOf(x)[1]})">${esc(M.get(x).n)}</button>`).join('')}</span></div>`).join('')}</div></details>`).join('');
  $('vilm').hidden=L.length<=12;$('vilm').textContent=vall?'Réduire la liste':'Voir les '+L.length+' lieux';
 }
 $('vilb').onclick=e=>{const b=e.target.closest('button');if(b){vb=b.dataset.b;drawVil()}};
