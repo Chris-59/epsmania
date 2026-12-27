@@ -391,11 +391,13 @@ dialog.vue::backdrop{background:rgb(15 22 32/.6)}
 .vue .side a{color:var(--acc);overflow-wrap:anywhere}
 .vue .side .ib{margin-top:16px}
 .phhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 4px}.phhead h3{font-size:22px;margin:0}
-#phs.small{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}#phs.small .act .pic.ph{height:96px}#phs.small .act .tx{padding:7px 9px 9px}#phs.small .act b{font-size:13px}#phs.small .act small{display:none}
+.phs{display:flex;flex-direction:column;gap:18px}.phg h4{font-size:16px;margin:0 0 8px;text-align:center}.phg h4 small{display:block;font-weight:400;color:var(--soft);font-size:13px}.phgr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;max-width:calc(var(--n) * 33.333% + (var(--n) - 3) * 4.67px);margin:0 auto}.phs:not(.small) .phg{width:100%}
+#phs.small{flex-direction:row;gap:14px}#phs.small .phg{flex:var(--n) 1 0;min-width:0}#phs.small .phgr{max-width:none;gap:10px}#phs.small .act .pic.ph{height:96px}#phs.small .act .tx{padding:7px 9px 9px}#phs.small .act b{font-size:13px}#phs.small .act small{display:none}
 @media(max-width:1000px){.acts9,.acts9.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.acts9 .act:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:700px){.vue .in{grid-template-columns:minmax(0,1fr)}.vue .side{position:static;order:-1}}
 @media(max-width:600px){.acts9,.acts9.c4{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){#phs.small{grid-template-columns:repeat(3,minmax(0,1fr))}#phs.small .act:last-child:nth-child(odd){grid-column:auto}}
+@media(max-width:1000px){#phs.small{flex-wrap:wrap}#phs.small .phg{flex:1 1 100%}#phs.small .phgr{max-width:calc(var(--n) * 33.333%)}}
+@media(max-width:600px){.phs:not(.small) .phgr{grid-template-columns:minmax(0,1fr)}}
 /* pistes */
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .q{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
@@ -561,7 +563,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="tem" id="tem" hidden></div>
   <div class="phhead"><h3 id="photos">Photos de famille</h3><button type="button" class="ib" id="phTog" aria-controls="phs" aria-expanded="false">Agrandir les photos</button></div>
   <p class="muted" style="margin-bottom:12px">Photos transmises par la famille. Les légendes sont celles de la famille : elles restent à vérifier dans les actes.</p>
-  <div class="acts9 small" id="phs"></div>
+  <div class="phs small" id="phs"></div>
  </section>
 
  <section class="view wrap" id="v-pistes" aria-label="Pistes">
@@ -1985,7 +1987,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 const phCard=n=>{const f=PH[n];return`<button type="button" class="act" data-ph="${n}"><span class="pic ph" style="background-image:url(photos/mini/${f.i}.jpg)"></span><span class="tx"><b>${esc(f.t)}</b><small>${esc(f.d)}</small></span></button>`};
 function openPh(n){const f=PH[n];vue.innerHTML=`<div class="in"><img src="photos/${f.i}.jpg" alt="${esc(f.t)}, photo de famille"><div class="side"><small class="muted">${esc(f.d)}</small><h3>${esc(f.t)}</h3><p>${esc(f.v)}</p><p class="muted" style="font-size:13px">Photo de famille, collection privée.</p><button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)openPh(+b.dataset.ph)});
-$('phs').innerHTML=PH.map((f,n)=>phCard(n)).join('');
+const PHG=[['Jacques Honthaas et Marie Bayle','Arrière-grands-parents de Christophe',[0]],['Jean-Pierre Honthaas et Gracieuse Grangé','Branche de Montory, lien à confirmer',[1,2,3]],['Leurs fils Pierre et Eugène','Branche de Montory',[4,5]]];
+$('phs').innerHTML=PHG.map(([t,s,l])=>`<div class="phg" style="--n:${l.length}"><h4>${esc(t)}<small>${esc(s)}</small></h4><div class="phgr">${l.map(phCard).join('')}</div></div>`).join('');
 $('phTog').addEventListener('click',()=>{const s=$('phs').classList.toggle('small');$('phTog').textContent=s?'Agrandir les photos':'Réduire les photos';$('phTog').setAttribute('aria-expanded',String(!s))});
 vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-close]'))vue.close()});
 /* parrains, marraines, témoins et déclarants : acte -> [personnes concernées, [nom, rôle, lien, numéro si ancêtre]] */
