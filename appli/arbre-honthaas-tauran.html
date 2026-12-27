@@ -183,6 +183,9 @@ button.pc:hover{box-shadow:0 4px 14px rgb(20 35 55/.13)}
 
 /* frise */
 .panel{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px}
+.ovw{margin-top:26px}.ovh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.ovh p{margin:6px 0 0;font-size:14px}.ovh>div:last-child{display:grid;gap:6px;justify-items:end}#gedm{font-size:13px}
+.ovg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.ovg div{background:var(--chip);border-radius:16px;padding:16px 18px}.ovg b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.15;font-variant-numeric:tabular-nums}.ovg span{color:var(--soft);font-size:14px}
+@media(max-width:700px){.ovh{grid-template-columns:minmax(0,1fr)}.ovh>div:last-child{justify-items:stretch}.ovg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* branche d'Élisabeth */
 .dtree ul{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
 .dtree>ul{padding-left:0;border-left:0}
@@ -552,6 +555,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="qs" id="qs"></div>
   <h3 style="margin:26px 0 12px;font-size:22px">Résolu le 24 décembre 2026</h3>
   <div class="qs" id="done"></div>
+  <div class="panel ovw" id="vue-ensemble"><div class="ovh"><div><h3>Vue d'ensemble</h3><p class="muted">GEDCOM 5.5.1 · encodage UTF-8 · personnes vivantes anonymes. Le fichier s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie.</p></div><div><button type="button" class="bti p" id="ged">Exporter le fichier .ged</button><span class="muted" id="gedm" role="status"></span></div></div><div class="ovg" id="ovg"></div></div>
   <div class="two-col">
    <div class="panel"><h3>Ancêtres trouvés par génération</h3><div class="comp" id="comp"></div></div>
    <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
@@ -559,7 +563,6 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <h3 id="les-actes" style="margin:26px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
   <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
   <div id="acts9"></div>
-  <div class="panel" style="margin-top:16px"><h3>Garder une copie de l'arbre</h3><p class="muted" style="margin:6px 0 12px">Le fichier GEDCOM s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie. Il contient les ancêtres, leurs dates, les notes, le niveau de confiance et les sources. Les personnes vivantes y sont anonymes.</p><button type="button" class="bti p" id="ged">Exporter en GEDCOM</button> <span class="muted" id="gedm" role="status"></span></div>
   <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
   <p class="instf" id="instPied" hidden><button type="button" class="bti" data-inst>Installer l'arbre sur cet appareil</button></p>
   <footer>Recherches de décembre 2026 dans des sources publiques. Les branches Honthaas, Blacher, Tauran et Martin s'appuient sur des actes originaux. Les générations les plus anciennes viennent encore en partie d'arbres publics.</footer>
@@ -2331,6 +2334,17 @@ function gedcom(){
   for(const q of[a,b]){const m=q&&new RegExp('^(?:[^.]*\\. )?Mariée?(?: à (?:\\d+ ans,|[A-Z][^.;,0-9]*))? le ('+GD+')(?: à ([A-ZÉ][^ ,.]*(?: [A-Z0-9][^ ,.]*)*))?','').exec(q.note||'');if(m){o.push('1 MARR','2 DATE '+gedDate(m[1]));if(m[5])ln(2,'PLAC',m[5]);break}}});
  cs.forEach((i,k)=>{o.push('0 @S'+i+'@ SOUR');const b=/Pozet/.test(S[k].t);ln(1,'TITL',b?S[k].t.replace(/ ».*/,' »'):S[k].t);if(S[k].u)ln(1,'PUBL',S[k].u)});
  return o.concat('0 TRLR','').join('\r\n')}
+/* vue d'ensemble : chiffres tirés du fichier GEDCOM lui-même, pour qu'ils correspondent à l'export */
+function ovw(){const g=gedcom().split('\r\n'),R=[];let r=null,ev='';
+ for(const l of g){if(/^0 /.test(l)){r={t:(l.split(' ')[2]||''),l:[]};R.push(r);ev=''}else if(r){if(/^1 /.test(l))ev=l.split(' ')[1];r.l.push([ev,l])}}
+ const I=R.filter(x=>x.t==='INDI'),Fm=R.filter(x=>x.t==='FAM'),yr=l=>{const m=/(1[5-9]\d\d|20\d\d)/.exec(l);return m?+m[1]:null},sn=new Set(),ys=[],ages=[];let h=0,f=0;
+ I.forEach(x=>{let b=null,d=null;x.l.forEach(([e,l])=>{if(/^1 NAME /.test(l)){const m=/\/([^/]+)\//.exec(l);if(m&&m[1]!=='vivante')sn.add(m[1].normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(de|du|des|d') ?/i,'').toUpperCase())}
+  if(l==='1 SEX M')h++;if(l==='1 SEX F')f++;
+  if(/^2 DATE /.test(l)){const y=yr(l);if(y){ys.push(y);if(e==='BIRT'&&b==null)b=y;if(e==='DEAT'&&d==null)d=y}}});
+  if(b&&d&&d>=b&&d-b<115)ages.push(d-b)});
+ const n=x=>x.toLocaleString('fr-FR'),avg=ages.length?Math.round(ages.reduce((a,c)=>a+c,0)/ages.length):0,lo=Math.min(...ys),hi=Math.max(...ys);
+ $('ovg').innerHTML=[[n(I.length),'personnes'],[n(Fm.length),'familles'],[n(sn.size),'patronymes'],[n(h)+' / '+n(f),'hommes / femmes'],[lo+' – '+hi,'période couverte'],[avg+' ans','longévité moyenne ('+n(ages.length)+' cas)']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}
+setTimeout(()=>{try{ovw()}catch(e){console.log('ovw',e)}},0)
 $('ged').onclick=()=>{const g=gedcom(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+g],{type:'text/plain;charset=utf-8'}));a.download='Arbre Honthaas Tauran.ged';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('gedm').textContent=pl((g.match(/ INDI\r/g)||[]).length,'personne')+' dans le fichier.'};
 
 document.addEventListener('keydown',e=>{if(!LIV.el||LIV.el.hidden)return;if(e.key==='Escape')finLivret();if(e.key==='Tab'){const q=[...LIV.el.querySelectorAll('button,a')],i=q.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===q.length-1){e.preventDefault();q[e.shiftKey?q.length-1:0].focus()}}});
