@@ -555,7 +555,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="qs" id="qs"></div>
   <h3 style="margin:26px 0 12px;font-size:22px">Résolu le 24 décembre 2026</h3>
   <div class="qs" id="done"></div>
-  <div class="panel ovw" id="vue-ensemble"><div class="ovh"><div><h3>Vue d'ensemble</h3><p class="muted">GEDCOM 5.5.1 · encodage UTF-8 · personnes vivantes anonymes. Le fichier s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie.</p></div><div><button type="button" class="bti p" id="ged">Exporter le fichier .ged</button><span class="muted" id="gedm" role="status"></span></div></div><div class="ovg" id="ovg"></div></div>
+  <div class="panel ovw" id="vue-ensemble"><div class="ovh"><div><h3>Vue d'ensemble</h3><p class="muted">GEDCOM 5.5.1 · encodage UTF-8 · personnes vivantes anonymes, sauf Christophe, nommé sans date pour servir de souche. Le fichier s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie.</p></div><div><button type="button" class="bti p" id="ged">Exporter le fichier .ged</button><span class="muted" id="gedm" role="status"></span></div></div><div class="ovg" id="ovg"></div></div>
   <div class="two-col">
    <div class="panel"><h3>Ancêtres trouvés par génération</h3><div class="comp" id="comp"></div></div>
    <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
@@ -2319,7 +2319,7 @@ function livret(b){
  LIV.back=document.activeElement;LIV.el.hidden=false;LIV.el.scrollTop=0;document.body.classList.add('imp');document.documentElement.style.overflow='hidden';LIV.ti=document.title;document.title='Livret '+LN[b];LIV.el.querySelector('[data-lp]').focus()}
 function finLivret(){LIV.el.hidden=true;document.body.classList.remove('imp');document.documentElement.style.overflow='';document.title=LIV.ti;if(LIV.back)LIV.back.focus()}
 $('routes').onclick=e=>{const b=e.target.closest('[data-liv]');if(b)livret(b.dataset.liv)};
-/* export GEDCOM 5.5.1 : les vivants sont anonymes, les proches sans date de décès ni grand âge sont laissés de côté */
+/* export GEDCOM 5.5.1 : les vivants sont anonymes (sauf Christophe, nommé sans date pour servir de souche sur Geneanet), les proches sans date de décès ni grand âge sont laissés de côté */
 const GM='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '),GE='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
 const GD='(?:(\\d{1,2})(?:er)? )?(?:('+GM.join('|')+') )?(1[5-9]\\d\\d|20\\d\\d)';
 function gedDate(x,ca){const j=m=>[m[1],m[2]&&GE[GM.indexOf(m[2])],m[3]].filter(Boolean).join(' ');let m;
@@ -2337,7 +2337,7 @@ function gedcom(){
  const ev=(k,x,y,ca)=>{x=x||'';const d=gedDate(x,ca)||(y?(ca?'ABT ':'')+y:''),l=gedLieu(x);if(!d&&!l)return;o.push('1 '+k+(d||l?'':' Y'));if(d)o.push('2 DATE '+d);if(l)ln(2,'PLAC',l)};
  o.push('0 HEAD','1 SOUR ARBRE-HONTHAAS-TAURAN','2 NAME Arbre Honthaas Tauran','1 SUBM @SUBM1@','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','1 LANG French','0 @SUBM1@ SUBM','1 NAME Famille Honthaas');
  L.forEach(p=>{o.push('0 '+I(p.s)+' INDI');const f=fem(p),v=viv(p);
-  if(v)o.push('1 NAME Personne /vivante/');else{const n=p.n.split(', '),w=n[0].split(' ');let i=w.findIndex((q,j)=>j&&/^(de|du|des|la|le)$/i.test(q));if(i<1)i=w.length-1;const h=p.nf&&n[0].endsWith(p.nf)?p.nf:w.slice(i).join(' ');ln(1,'NAME',n[0].slice(0,n[0].length-h.length).trim()+' /'+h+'/');if(/^dite? /.test(n[1]))ln(2,'NICK',n[1].replace(/^dite? /,''));else if(n[1]&&!/^épouse/.test(n[1]))ln(2,'NSFX',n[1])}
+  if(v)o.push(p.s===1?'1 NAME Christophe /Honthaas/':'1 NAME Personne /vivante/');else{const n=p.n.split(', '),w=n[0].split(' ');let i=w.findIndex((q,j)=>j&&/^(de|du|des|la|le)$/i.test(q));if(i<1)i=w.length-1;const h=p.nf&&n[0].endsWith(p.nf)?p.nf:w.slice(i).join(' ');ln(1,'NAME',n[0].slice(0,n[0].length-h.length).trim()+' /'+h+'/');if(/^dite? /.test(n[1]))ln(2,'NICK',n[1].replace(/^dite? /,''));else if(n[1]&&!/^épouse/.test(n[1]))ln(2,'NSFX',n[1])}
   o.push('1 SEX '+(f?'F':'M'));
   if(!v){ev('BIRT',p.b,p.by,p.ca);const d=o.length;ev('DEAT',p.d,p.dy);if(o.length===d)o.push('1 DEAT Y');if(p.job)ln(1,'OCCU',p.job);ln(1,'NOTE','Confiance : '+p.c.toLowerCase()+'.'+(p.note?' '+gedNote(p):''));(p.src||[]).filter(k=>S[k]).forEach(k=>o.push('1 SOUR '+src(k)))}
   const[a0]=par(p.s),a=DUP[a0]||a0;if(F.has(a)&&F.get(a).includes(p.s))o.push('1 FAMC @F'+a+'@');
