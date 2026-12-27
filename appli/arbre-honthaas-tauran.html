@@ -471,6 +471,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
    <input id="q" type="search" placeholder="Chercher une personne" autocomplete="off" aria-label="Chercher une personne, un lieu ou une année" aria-controls="sug" aria-expanded="false">
    <div class="sug" id="sug" role="listbox"></div>
   </div>
+  <button type="button" class="thm" id="gedTop" title="Exporter le fichier .ged" aria-label="Exporter le fichier .ged"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
   <button type="button" class="thm" id="thm"></button>
   </div>
  </div>
@@ -510,6 +511,11 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
     <p class="fanhelp" id="fanhelp"></p>
    </div>
    <aside class="sheet" id="sheet" aria-live="polite"></aside>
+  </div>
+  <div class="panel ovw" id="vue-ensemble"><div class="ovh"><div><h3>Vue d'ensemble</h3><p class="muted">GEDCOM 5.5.1 · encodage UTF-8 · personnes vivantes anonymes, sauf Christophe, nommé sans date pour servir de souche. Le fichier s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie.</p></div><div><button type="button" class="bti p" id="ged">Exporter le fichier .ged</button><span class="muted" id="gedm" role="status"></span></div></div><div class="ovg" id="ovg"></div></div>
+  <div class="two-col">
+   <div class="panel"><h3>Ancêtres trouvés par génération</h3><div class="comp" id="comp"></div></div>
+   <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
   </div>
  </section>
 
@@ -555,11 +561,6 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="qs" id="qs"></div>
   <h3 style="margin:26px 0 12px;font-size:22px">Résolu le 24 décembre 2026</h3>
   <div class="qs" id="done"></div>
-  <div class="panel ovw" id="vue-ensemble"><div class="ovh"><div><h3>Vue d'ensemble</h3><p class="muted">GEDCOM 5.5.1 · encodage UTF-8 · personnes vivantes anonymes, sauf Christophe, nommé sans date pour servir de souche. Le fichier s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie.</p></div><div><button type="button" class="bti p" id="ged">Exporter le fichier .ged</button><span class="muted" id="gedm" role="status"></span></div></div><div class="ovg" id="ovg"></div></div>
-  <div class="two-col">
-   <div class="panel"><h3>Ancêtres trouvés par génération</h3><div class="comp" id="comp"></div></div>
-   <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
-  </div>
   <h3 id="les-actes" style="margin:26px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
   <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
   <div id="acts9"></div>
@@ -2359,6 +2360,7 @@ function ovw(){const g=gedcom().split('\r\n'),R=[];let r=null,ev='';
  $('ovg').innerHTML=[[n(I.length),'personnes'],[n(Fm.length),'familles'],[n(sn.size),'patronymes'],[n(h)+' / '+n(f),'hommes / femmes'],[lo+' – '+hi,'période couverte'],[avg+' ans','longévité moyenne ('+n(ages.length)+' cas)']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}
 setTimeout(()=>{try{ovw()}catch(e){console.log('ovw',e)}},0)
 $('ged').onclick=()=>{const g=gedcom(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+g],{type:'text/plain;charset=utf-8'}));a.download='Arbre Honthaas Tauran.ged';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('gedm').textContent=pl((g.match(/ INDI\r/g)||[]).length,'personne')+' dans le fichier.'};
+$('gedTop').onclick=()=>$('ged').click();
 
 document.addEventListener('keydown',e=>{if(!LIV.el||LIV.el.hidden)return;if(e.key==='Escape')finLivret();if(e.key==='Tab'){const q=[...LIV.el.querySelectorAll('button,a')],i=q.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===q.length-1){e.preventDefault();q[e.shiftKey?q.length-1:0].focus()}}});
 
