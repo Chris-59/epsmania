@@ -400,6 +400,28 @@ dialog.vue::backdrop{background:rgb(15 22 32/.6)}
 @media(max-width:600px){.phs:not(.small) .phgr{grid-template-columns:minmax(0,1fr)}}
 /* pistes */
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* histoires */
+.his{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hi{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.hi .hh{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--soft)}
+.hi .hh span{display:flex;align-items:center;gap:7px}.hi .hh i{width:12px;height:12px;border-radius:4px}
+.hi h4{font-size:19px;margin:0}.hi p{margin:0;line-height:1.55}
+.hi .hf{margin-top:auto;display:grid;gap:6px;padding-top:6px}
+.hi .hf small{font-size:12.5px;font-weight:700;color:var(--soft)}
+.hrow{display:flex;flex-wrap:wrap;gap:6px}
+.hrow button{border:0;background:var(--chip);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:13.5px;font-weight:600;text-align:left}
+.hrow button:hover{background:var(--accbg)}
+.arch{margin-top:30px}
+/* notre lien */
+.lien{margin-top:12px;background:var(--chip);border-radius:14px;padding:12px 14px}
+.lien p{margin:0 0 8px;font-size:14.5px}
+.lien ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.lien li{position:relative;padding-left:22px}
+.lien li:before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line,#ccc)}
+.lien li:first-child:before{top:50%}.lien li:last-child:before{bottom:50%}
+.lien li:after{content:'';position:absolute;left:2px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.lien button{border:0;background:var(--card);border-radius:10px;padding:6px 10px;margin:3px 0;width:100%;text-align:left;display:grid;color:var(--ink)}
+.lien button small{font-size:12px;color:var(--soft)}
 .q{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
 .q h3{margin-bottom:6px;font-size:17px}
 .q p{color:var(--soft);margin:0;font-size:15px}
@@ -418,8 +440,8 @@ nav.mob{display:none}
 @media(max-width:1000px){
  .topbar{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
  .tabs{display:none}
- nav.mob{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;max-width:640px;margin-inline:auto;padding:0 8px 6px}
- nav.mob button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--soft);min-height:50px;padding:4px 0;align-content:center;border-radius:12px}
+ nav.mob{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;max-width:640px;margin-inline:auto;padding:0 8px 6px}
+ nav.mob button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--soft);min-height:50px;padding:4px 0;align-content:center;border-radius:12px}
  nav.mob button[aria-selected=true]{color:var(--acc);background:var(--accbg)}
  nav.mob svg{width:22px;height:22px}
  .stage{grid-template-columns:minmax(0,1fr)}
@@ -428,7 +450,7 @@ nav.mob{display:none}
  .stage.full aside.sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:60vh}
  .sheet .close{display:inline-grid;position:absolute;top:12px;right:12px}
  .intro{grid-template-columns:minmax(0,1fr)}
- .fam,.routes,.qs,.two-col,.deps{grid-template-columns:minmax(0,1fr)}
+ .fam,.routes,.qs,.his,.two-col,.deps{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -561,9 +583,19 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="viv" id="viv"></div>
   <div class="fam" id="fam" hidden></div>
   <div class="tem" id="tem" hidden></div>
+ </section>
+
+ <section class="view wrap" id="v-histoires" aria-label="Histoires">
+  <div class="intro"><div><h2>Histoires de la famille</h2><p>Chaque récit ne dit que ce que les actes disent. Touchez un nom pour ouvrir sa fiche, ou un acte pour le lire.</p></div><div></div></div>
+  <div class="his" id="his"></div>
+  <div class="arch"><h2 id="archives" style="font-size:26px;margin:0 0 4px">Archives de la famille</h2><p class="muted" style="margin-bottom:14px">Les photos transmises par la famille, puis les actes originaux avec leur référence.</p></div>
   <div class="phhead"><h3 id="photos">Photos de famille</h3><button type="button" class="ib" id="phTog" aria-controls="phs" aria-expanded="false">Agrandir les photos</button></div>
   <p class="muted" style="margin-bottom:12px">Photos transmises par la famille. Les légendes sont celles de la famille : elles restent à vérifier dans les actes.</p>
   <div class="phs small" id="phs"></div>
+  <h3 id="les-actes" style="margin:30px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
+  <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
+  <div id="acts9"></div>
+  <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
  </section>
 
  <section class="view wrap" id="v-pistes" aria-label="Pistes">
@@ -571,10 +603,6 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="qs" id="qs"></div>
   <h3 style="margin:26px 0 12px;font-size:22px">Résolu le 24 décembre 2026</h3>
   <div class="qs" id="done"></div>
-  <h3 id="les-actes" style="margin:26px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
-  <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
-  <div id="acts9"></div>
-  <div class="panel" style="margin-top:16px"><h3>Sources consultées</h3><ul class="srcs" id="srcs"></ul></div>
   <p class="instf" id="instPied" hidden><button type="button" class="bti" data-inst>Installer l'arbre sur cet appareil</button></p>
   <footer>Recherches de décembre 2026 dans des sources publiques. Les branches Honthaas, Blacher, Tauran et Martin s'appuient sur des actes originaux. Les générations les plus anciennes viennent encore en partie d'arbres publics.</footer>
  </section>
@@ -1789,7 +1817,7 @@ const F=[
  {t:'Jeanine et ses frères et sœurs',w:1,a:[['François Henri Blacher','b','son père, 1884–1954'],['Philiberte Émilie Boucher','b','sa mère, 1889–1962']],k:[['Suzanne Blacher','b','née en 1908'],['Francis Blacher','b','né en 1909'],['Ernest Blacher','b','né en 1913'],['Antoine Pierre Blacher','b','1916–1994'],['Marie-Louise Blacher','b','votre grand-tante, 1918–2009'],['Jeanine Blacher','b','votre grand-mère, 1926–2011']],n:'Les six enfants viennent de l\'arbre « cblacher », tenu par une descendante d\'Antoine Pierre. L\'arbre ne cite pas d\'acte pour eux : leurs dates restent à confirmer.'}
 ];
 
-const VIEWS=[['eventail','Éventail','M3 19a9 9 0 0 1 18 0M7 19a5 5 0 0 1 10 0M12 19v-9'],['arbre','Arbre','M12 4v6M6 10h12M6 10v4M18 10v4M4 14h4v5H4zM16 14h4v5h-4zM10 2h4v4h-4z'],['frise','Frise','M3 7h10M7 12h12M5 17h8'],['lieux','Lieux','M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10zM12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['famille','Famille','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0'],['pistes','Pistes','M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5']];
+const VIEWS=[['eventail','Éventail','M3 19a9 9 0 0 1 18 0M7 19a5 5 0 0 1 10 0M12 19v-9'],['arbre','Arbre','M12 4v6M6 10h12M6 10v4M18 10v4M4 14h4v5H4zM16 14h4v5h-4zM10 2h4v4h-4z'],['frise','Frise','M3 7h10M7 12h12M5 17h8'],['lieux','Lieux','M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10zM12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],['famille','Famille','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0'],['histoires','Histoires','M12 6C10 4.5 7 4 4 4v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14'],['pistes','Pistes','M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5']];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 /* même personne à deux places de l'arbre : la seconde n'est ni comptée ni exportée */
@@ -2110,6 +2138,25 @@ const dnode=x=>`<span class="dn"><b>${esc(x.n)}</b>${x.y?`<small>${esc(x.y)}</sm
 const hnode=x=>`${dnode0(x)}${x.k?`<ul>${x.k.map(c=>`<li>${hnode(c)}</li>`).join('')}</ul>`:''}`;
 const htree=()=>`<div class="ht"><ul><li>${hnode(BRX)}</li></ul></div>`;
 const dtree=()=>`<div class="dtree"><ul><li>${dnode(BRX)}</li></ul></div>`;
+/* notre lien : le chemin, génération par génération, de Christophe à la personne */
+function lienPath(s){if(slotOf(1,s)>0){const u=[];for(let q=slotOf(1,s);q>=1;q>>=1)u.unshift(q);return{up:u,down:[],sp:null}}
+ const prev=new Map([[s,null]]),f=[s];let anc=null;
+ while(f.length&&anc==null){const n=f.shift();for(const q of par(n)){if(q==null||!M.has(q)||prev.has(q))continue;prev.set(q,n);if(slotOf(1,q)>0){anc=q;break}f.push(q)}}
+ if(anc!=null){const d=[];for(let n=prev.get(anc);n!=null;n=prev.get(n))d.push(n);const u=[];for(let q=slotOf(1,anc);q>=1;q>>=1)u.unshift(q);return{up:u,down:d,sp:null}}
+ const x=COL[s],v=V[s],sp=x&&x.sp?cid(x.sp):v&&v.c?cid(v.c[0]):null;
+ if(sp!=null&&sp!==s&&M.has(sp)){const r=lienPath(sp);if(r&&!r.sp)return{up:r.up,down:r.down,sp:s}}
+ return null}
+function lien(s){if(s===1||!M.has(1))return'';const r=lienPath(s);
+ if(!r)return'<p>Le lien avec Christophe reste à établir dans les actes.</p>';
+ const step=(q,g,lab)=>{const p=M.get(q);return`<li><button type="button" data-go="${q}">${g>=1?`<small>Génération ${g}</small>`:''}<b>${esc(p.n)}</b><small>${esc(lab)}</small></button></li>`};
+ const r0=state.root;state.root=1;const who=role(s);state.root=r0;
+ let h='',last=1;
+ r.up.forEach(q=>{h+=step(q,gen(q),q===1?'Point de départ':roleK(q)+' de Christophe');last=q});
+ let g=gen(last);
+ r.down.forEach(q=>{g--;const p=M.get(q),pr=M.get(last);h+=step(q,g,(fem(p)?'Fille':'Fils')+' de '+first(pr.n));last=q});
+ if(r.sp){const p=M.get(r.sp),pr=M.get(last);h+=step(r.sp,g,(fem(p)?'Épouse':'Mari')+' de '+first(pr.n))}
+ const n=r.up.length+r.down.length+(r.sp?1:0);
+ return`<p><b>${esc(who)}</b> · ${n} personnes sur le chemin, de Christophe jusqu'à ${esc(first(M.get(s).n))}.</p><ol>${h}</ol>`}
 function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark();
  const[l,v]=linOf(s);
  const age=p.by&&p.dy&&p.c!=='Vivant'?`vers ${p.dy-p.by} ans`:'';
@@ -2127,10 +2174,11 @@ function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark
  ${ac.length?`<div class="lab">${ac.length>1?'Actes qui le prouvent':'Acte qui le prouve'}</div>${ac.map(actCard).join('')}`:p.c==='Vivant'?'':`<p class="muted" style="font-size:14px">Aucun acte original lu pour cette personne : les informations viennent des sources ci-dessous.</p>`}
  ${(q=>q.length?`<div class="lab">Parrains et témoins</div>${q.map(k=>`<p class="muted" style="font-size:14px;margin:8px 0 2px">${esc(ACT[k].t)}, ${yr4(ACT[k].d)[0]}</p>${temL(k)}`).join('')}`:'')(Object.keys(TEM).filter(k=>TEM[k][0].includes(s)))}
  ${sr?`<div class="lab">${ac.length?'Autres sources':'Sources'}</div><ul class="src">${sr}</ul>`:''}
- <div class="acts"><button class="ib" type="button" id="shRoot"${state.root!==s?'':' disabled'}>Mettre au centre</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button></div>`;
+ <div class="acts"><button class="ib" type="button" id="shRoot"${state.root!==s?'':' disabled'}>Mettre au centre</button><button class="ib" type="button" id="shPed">Voir dans l'arbre</button>${s!==1&&M.has(1)?'<button class="ib" type="button" id="shLien" aria-expanded="false" aria-controls="lien">Voir notre lien</button>':''}</div><div class="lien" id="lien" hidden>${lien(s)}</div>`;
  sheet.classList.toggle('open',openSheet&&(matchMedia('(max-width:1000px)').matches||isFull()));save()}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){goTo(pid(b.dataset.go));return}
  if(e.target.closest('#shClose'))sheet.classList.remove('open');
+ if(e.target.closest('#shLien')){const l=$('lien'),b=$('shLien'),o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Masquer notre lien':'Voir notre lien';if(o)l.scrollIntoView({block:'nearest',behavior:'smooth'})}
  if(e.target.closest('#shRoot')){center(state.sel);sheet.classList.remove('open')}
  if(e.target.closest('#shPed')){state.ped=hasP(state.sel)||typeof state.sel!=='number'?state.sel:Math.max(1,state.sel>>1);drawPed();show('arbre',true);sheet.classList.remove('open')}});
 const inFan=(s,r=state.root)=>{const k=slotOf(r,s);return k>0&&gen(k)<=maxG};
@@ -2560,6 +2608,20 @@ $('tem').addEventListener('click',e=>{const g=e.target.closest('[data-tg]'),b=e.
 drawViv();
 
 /* pistes */
+/* histoires : rien d'autre que ce que disent les actes cités */
+const HIS=[
+ {l:'hon',c:'Fort',t:'Les jumeaux de novembre 1875',p:[8,16,17],a:['h75','t75'],v:"Le 22 novembre 1875, Magdelaine Hum met au monde deux garçons, Jacques et Thomas. Leur père, Jean-Pierre Honthaas, est laboureur. Les mentions en marge donnent la suite : Jacques épouse Marie Anne Bayle à Aydius en 1908, Thomas y épouse Marie Saralangue en 1909, et il meurt à Aydius en 1961."},
+ {l:'hon',c:'Fort',t:'De Lanne à la Californie et à l\'Espagne',p:[16,17,'xjp68'],a:['rm98','rm01','rjp88'],v:"Les registres militaires montrent des Honthaas partis loin. Grat, frère de Jacques, habite Sainte-Hélène, en Californie, vers 1907, puis revient à Lanne. Jean, un autre frère, vit « en Amérique » à vingt ans. Un autre Jean-Pierre Honthaas, né à Lanne en 1868, est boulanger en Espagne, dans la province de Guadalajara, de 1890 à 1916."},
+ {l:'hon',c:'Modéré',t:'Thomas Hum, qu\'on appelait de Lagarde',p:[272,273,143,136],a:['tl43','bm44','jh45'],v:"En 1743, à Arette, Thomas de Lagarde, environ 40 ans, épouse Jeanne de Pé, de Lanne. Leur fille Marie est baptisée en mars 1744. Quatorze mois plus tard, Jean naît « de Thomas Hum et de Jeanne de Pé ». C'est très probablement le même homme : Hum serait le nom de la maison de sa mère, Marie de Hum. Les actes ne le disent pas en toutes lettres."},
+ {l:'bla',c:'Fort',t:'Trois générations rue du Gaz',p:[10,11,22,23],a:['y11','v07'],v:"En 1911, au 10, rue du Gaz à Villeurbanne, le recensement trouve sous le même toit Jean Boucher, manœuvre né à Limony, sa femme Marie, née à Vienne, leur fille Philiberte, leur gendre François Henri Blacher, imprimeur, et le petit Francis, né en 1909. François Henri et Philiberte s'étaient mariés à Villeurbanne en 1907."},
+ {l:'bla',c:'Fort',t:'Un nom, plusieurs orthographes',p:[47,46,93,92],a:['y61','y32','y77','y65'],v:"Les curés et les maires écrivaient les noms à l'oreille. Rosalie est « Ferroit » à sa naissance en 1832 et « Ferroir » à son décès en 1877 ; en 1861, son nom est écrit Ferrier ou Ferroir. Sa belle-mère, Adrienne Villeton-Pachot, devient Villon dans un acte et Vialleton dans une table. Quand Claude Mignot déclare la mort de Rosalie, il ne sait pas signer."},
+ {l:'bla',c:'Fort',t:'Un syndic de la gare d\'eau',p:[42,43,87,21],a:['v44','l62'],v:"En 1844, François Guillaume, tourneur en cuivre aux Charpennes, épouse Marie Claudine Favre, née à Bourg, fille d'un gendarme et de Victoire Petit, aubergiste. En 1862, à la naissance de leur fille Claudine, François est syndic des crocheteurs à la gare d'eau de Vaise."},
+ {l:'tau',c:'Fort',t:'Antoine Tauran, de l\'artillerie à l\'armée d\'Orient',p:[12,13],a:['km','k87','k21'],v:"Né en 1887, Antoine Tauran est cordonnier : 1,69 m, cheveux châtains, yeux bleus, menton à fossette. Artilleur, il est mobilisé le 3 août 1914 et part pour l'armée d'Orient le 5 novembre 1917. Évacué en novembre 1918, il est démobilisé en juillet 1919 et s'installe aux Mages, dans le Gard, où il vit quand il épouse Maria Rebeyrol en 1921."},
+ {l:'tau',c:'Fort',t:'Un orphelin et son grand-père',p:[24,25,96],a:['k70','k76'],v:"En janvier 1870, Antoine Sylvain Tauran, 21 ans, épouse Marie Longeon. Il a déjà perdu ses parents : c'est son grand-père Antoine, commissionnaire à Laroquebrou, qui l'assiste. Ce grand-père meurt en 1876, remarié. Son acte de décès lui donne 86 ans, alors que celui de 1870 lui en donnait 73 : l'un des deux se trompe."},
+ {l:'mar',c:'Fort',t:'Marius, facteur des Postes',p:[14,15,'xmariu',7],a:['s87','m16','a24'],v:"Marius Victorin Martin naît en 1887, fils d'Adrien, cultivateur au Rieu du Fer. Il devient facteur des Postes. Quand son fils Marius naît à l'hospice d'Annonay, le 31 août 1916, l'acte le note « absent » : c'est la guerre. En 1924, à la naissance de Suzanne, il est facteur-receveur."},
+ {l:'mar',c:'Fort',t:'Des meuniers dans la montagne',p:[62,63,28,56],a:['b39','s77','x82'],v:"Dans la branche Martin, deux hommes sont meuniers. Bénézet Haond, fils d'un maréchal, l'est déjà en 1839 quand il épouse Victoire Mélanie Calichon. Adrien Joseph Martin est « cultivateur et meunier » à son mariage en 1877. Il vit au Rieu du Fer, où son père Régis meurt en 1882, à 79 ans."}];
+$('his').innerHTML=HIS.map(h=>`<article class="hi"><div class="hh"><span><i style="background:var(--${h.l})"></i>Les ${LN[h.l]}</span><span class="tag ${h.c}">${h.c}</span></div><h4>${esc(h.t)}</h4><p>${esc(h.v)}</p><div class="hf"><small>Les personnes</small><div class="hrow">${h.p.map(cid).filter(q=>M.has(q)).map(q=>`<button type="button" data-hp="${q}">${esc(M.get(q).n)}</button>`).join('')}</div><small>${h.a.length>1?'Les actes':'L\'acte'}</small><div class="hrow">${h.a.filter(k=>ACT[k]).map(k=>`<button type="button" data-act="${k}">${esc(ACT[k].t)}</button>`).join('')}</div></div></article>`).join('');
+$('his').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(b){show('eventail',true);goTo(pid(b.dataset.hp))}});
 $('nact').textContent=Object.keys(ACT).length;
 $('acts9').innerHTML=[['hon','Les Honthaas'],['bla','Les Blacher'],['tau','Les Tauran'],['mar','Les Martin']].map(([v,n])=>{const k=Object.keys(ACT).filter(k=>ACT[k].l===v),a=k.filter(k=>ACT[k].i),b=k.filter(k=>!ACT[k].i);return`<h4 class="actl"><i style="background:var(--${v})"></i>${n}</h4>${a.length?`<div class="acts9${a.length%4?'':' c4'}">${a.map(actCard).join('')}</div>`:''}${b.length?`<div class="actrow${b.length===5?' r3':''}">${b.map(actCard).join('')}</div>`:''}`}).join('');
 $('done').innerHTML=DONE.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
