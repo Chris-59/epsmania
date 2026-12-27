@@ -595,10 +595,10 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
  <section class="view wrap" id="v-histoires" aria-label="Histoires">
   <div class="intro"><div><h2>Histoires de la famille</h2><p>Chaque récit ne dit que ce que les actes disent. Touchez un nom pour ouvrir sa fiche, ou un acte pour le lire.</p></div><div></div></div>
   <div class="his" id="his"></div>
-  <div class="arch"><h2 id="archives" style="font-size:26px;margin:0 0 4px">Archives de la famille</h2><p class="muted" style="margin-bottom:14px">Les photos transmises par la famille, puis les actes originaux avec leur référence.</p></div>
-  <div class="phhead"><h3 id="photos">Photos de famille</h3><button type="button" class="ib" id="phTog" aria-controls="phs" aria-expanded="false">Agrandir les photos</button></div>
-  <p class="muted" style="margin-bottom:12px">Photos transmises par la famille. Les légendes sont celles de la famille : elles restent à vérifier dans les actes.</p>
-  <div class="phs small" id="phs"></div>
+  <div class="arch"><h2 id="archives" style="font-size:26px;margin:0 0 4px">Archives de la famille</h2><p class="muted" style="margin-bottom:14px">Les actes originaux, avec leur référence.</p></div>
+  <div class="phhead" hidden><h3 id="photos">Photos de famille</h3><button type="button" class="ib" id="phTog" aria-controls="phs" aria-expanded="false">Agrandir les photos</button></div>
+  <p class="muted" style="margin-bottom:12px" hidden>Photos transmises par la famille. Les légendes sont celles de la famille : elles restent à vérifier dans les actes.</p>
+  <div class="phs small" id="phs" hidden></div>
   <h3 id="les-actes" style="margin:30px 0 4px;font-size:22px">Les actes qui le prouvent</h3>
   <p class="muted" style="margin-bottom:12px"><span id="nact"></span> actes lus dans les registres d'origine. Touchez un acte pour le lire ou l'agrandir.</p>
   <div id="acts9"></div>
@@ -1024,14 +1024,7 @@ tl43:{t:"Acte de mariage Lagarde et de Pé, Arette, 1743 (Archives des Pyrénée
  b39:{t:"Acte de mariage Haond et Calichon, Burzet, 1839, n° 12 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta12b65fcff9c1bde5/daogrp/0/13"}
 };
 /* actes originaux : image, ce qu'il prouve */
-const PH=[
- {i:"jacques-honthaas-marie-bayle",t:"Jacques Honthaas et Marie Bayle",d:"Carte de famille annotée",v:"La carte les dit nés à Aydius, Jacques le 22 novembre 1875, et mariés à Aydius en 1908. Elle nomme sept enfants nés à Asasp : Madeleine, Marie-Louise, Louis, Jean, Pierre, Roger et Alfred. Une note au crayon dit Jacques jumeau du père d'Henri, à Aydius. Son acte de naissance le dit né à Lanne-en-Barétous : c'est l'acte qui fait foi.",p:[8,9]},
- {i:"jean-pierre-honthaas-gracieuse-grange",t:"Jean-Pierre Honthaas et Gracieuse Grangé",d:"Montory, photo de studio",v:"D'après la famille, Jean-Pierre Honthaas et sa femme Gracieuse Grangé, de Montory. Ce Jean-Pierre n'est pas l'ancêtre marié à Magdelaine Hum en 1869 : sa place dans l'arbre reste à trouver (voir les pistes).",p:[]},
- {i:"jean-pierre-honthaas-gracieuse-grange-portrait",t:"Jean-Pierre Honthaas et Gracieuse Grangé",d:"Montory, portrait",v:"D'après la famille, le même couple de Montory, en portrait.",p:[]},
- {i:"gracieuse-grange",t:"Gracieuse Grangé",d:"Montory, portrait",v:"D'après la famille, Gracieuse Grangé, de Montory, femme de Jean-Pierre Honthaas.",p:[]},
- {i:"jean-pierre-honthaas-pierre-eugene",t:"Jean-Pierre Honthaas et ses fils Pierre et Eugène",d:"Montory",v:"D'après la famille, Jean-Pierre Honthaas, à droite, avec ses fils Pierre, à gauche, et Eugène, au milieu.",p:[]},
- {i:"pierre-honthaas-moto",t:"Pierre Honthaas sur sa moto",d:"Montory",v:"D'après la famille, Pierre Honthaas, fils de Jean-Pierre et de Gracieuse Grangé, commerçant et hongreur à Montory.",p:[]},
-];
+const PH=[];
 const ACT={
  m50:{l:"hon",d:"5 août 1950",t:"Mariage d'Alfred Honthaas et de Jeannine Blacher",v:"Alfred, représentant, né à Asasp le 4 avril 1926, est le fils de Jacques Honthaas, décédé, et de Marie Bayle, sans profession à Abos. Jeannine Alphonsine, mécanicienne-fourreuse, est la fille de François Henri Blacher, graveur lithographe, et de Philiberte Émilie Boucher. La table du registre écrit « Montmas » au lieu de Honthaas."},
  a96:{l:"hon",d:"11 octobre 1796",t:"Mariage de Joseph Ichante et de Rose Casaubon",v:"À Aydius, le 20 vendémiaire an V. Joseph, 19 ans, pasteur, est né le 24 mai 1777 de Pierre Ichante et de Marie Casaubon. Rose, 26 ans, est née le 13 mars 1770 de Martin Casaubon et d'Anne Safores, de Bedous. Les deux pères sont présents : ils ont 60 et 70 ans."},
@@ -2029,7 +2022,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 const phCard=n=>{const f=PH[n];return`<button type="button" class="act" data-ph="${n}"><span class="pic ph" style="background-image:url(photos/mini/${f.i}.jpg)"></span><span class="tx"><b>${esc(f.t)}</b><small>${esc(f.d)}</small></span></button>`};
 function openPh(n){const f=PH[n];vue.innerHTML=`<div class="in"><img src="photos/${f.i}.jpg" alt="${esc(f.t)}, photo de famille"><div class="side"><small class="muted">${esc(f.d)}</small><h3>${esc(f.t)}</h3><p>${esc(f.v)}</p><p class="muted" style="font-size:13px">Photo de famille, collection privée.</p><button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)openPh(+b.dataset.ph)});
-const PHG=[['Jacques Honthaas et Marie Bayle','Arrière-grands-parents de Christophe',[0]],['Jean-Pierre Honthaas et Gracieuse Grangé','Branche de Montory, lien à confirmer',[1,2,3]],['Leurs fils Pierre et Eugène','Branche de Montory',[4,5]]];
+const PHG=[];
 $('phs').innerHTML=PHG.map(([t,s,l])=>`<div class="phg" style="--n:${l.length}"><h4>${esc(t)}<small>${esc(s)}</small></h4><div class="phgr">${l.map(phCard).join('')}</div></div>`).join('');
 $('phTog').addEventListener('click',()=>{const s=$('phs').classList.toggle('small');$('phTog').textContent=s?'Agrandir les photos':'Réduire les photos';$('phTog').setAttribute('aria-expanded',String(!s))});
 vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-close]'))vue.close()});
