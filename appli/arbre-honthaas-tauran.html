@@ -515,7 +515,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="panel ovw" id="vue-ensemble"><div class="ovh"><div><h3>Vue d'ensemble</h3><p class="muted">GEDCOM 5.5.1 · encodage UTF-8 · personnes vivantes anonymes, sauf Christophe, nommé sans date pour servir de souche. Le fichier s'ouvre dans Gramps, Geneanet et la plupart des logiciels de généalogie.</p></div><div><button type="button" class="bti p" id="ged">Exporter le fichier .ged</button><span class="muted" id="gedm" role="status"></span></div></div><div class="ovg" id="ovg"></div></div>
   <div class="two-col">
    <div class="panel"><h3>Ancêtres trouvés par génération</h3><div class="comp" id="comp"></div></div>
-   <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p></div>
+   <div class="panel"><h3>Niveaux de confiance</h3><p style="margin-top:8px"><span class="tag Fort">Fort</span> acte original lu, fichier officiel ou deux sources indépendantes.</p><p><span class="tag Modéré">Modéré</span> arbre public avec dates et lieux, ou lecture à confirmer.</p><p><span class="tag Spéculatif">Spéculatif</span> années seules, sans acte.</p><p style="margin:0"><span class="tag Vivant">Vivant</span> personne vivante, sans date précise.</p><h3 style="margin-top:18px">Ancêtres par niveau</h3><div class="comp" id="confc"></div></div>
   </div>
  </section>
 
@@ -2501,6 +2501,7 @@ $('nact').textContent=Object.keys(ACT).length;
 $('acts9').innerHTML=[['hon','Les Honthaas'],['bla','Les Blacher'],['tau','Les Tauran'],['mar','Les Martin']].map(([v,n])=>{const k=Object.keys(ACT).filter(k=>ACT[k].l===v),a=k.filter(k=>ACT[k].i),b=k.filter(k=>!ACT[k].i);return`<h4 class="actl"><i style="background:var(--${v})"></i>${n}</h4>${a.length?`<div class="acts9${a.length%4?'':' c4'}">${a.map(actCard).join('')}</div>`:''}${b.length?`<div class="actrow${b.length===5?' r3':''}">${b.map(actCard).join('')}</div>`:''}`}).join('');
 $('done').innerHTML=DONE.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
 $('qs').innerHTML=Q.map(([t,p])=>`<div class="q"><h3>${t}</h3><p>${p}</p></div>`).join('');
+{const A=P.filter(p=>typeof p.s==='number'&&p.s>1),T=A.length||1;$('confc').innerHTML=[['Fort','fort'],['Modéré','mod'],['Spéculatif','spe'],['Vivant','viv']].map(([c,v])=>{const f=A.filter(p=>p.c===c).length;return`<div><span>${c}</span><div class="t"><i style="width:${f/T*100}%;background:var(--${v});opacity:1"></i></div><span>${f}</span></div>`}).join('')}
 $('comp').innerHTML=Array.from({length:maxG-1},(_,i)=>i+2).map(g=>{const n=2**(g-1),f=P.filter(p=>gen(p.s)===g).length;return`<div><span>Génération ${g}</span><div class="t"><i style="width:${f/n*100}%"></i></div><span>${f} / ${n}</span></div>`}).join('');
 $('srcs').innerHTML=Object.values(S).map(x=>x.u?`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`:`<li>${esc(x.t)}</li>`).join('');
 
