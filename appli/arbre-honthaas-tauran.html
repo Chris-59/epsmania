@@ -113,6 +113,12 @@ body.nofl{overflow:hidden}
 #fan path.seg:focus{outline:none}
 #fan path.seg:focus-visible{stroke:var(--acc);stroke-width:3}
 #fan path.pad{fill:color-mix(in srgb,var(--empty) 45%,var(--card));stroke:var(--card);stroke-width:1}
+.proxy{display:none!important}
+.fsel{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;margin:8px 0 12px}
+.fsel label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--soft);min-width:0}
+.fsel label i{width:12px;height:12px;border-radius:4px;flex:none}
+.fsel select{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:0 10px;font:inherit;font-weight:600}
+@media(max-width:700px){.fsel{gap:8px}.fsel label{flex-direction:column;align-items:stretch;gap:4px;font-size:13px}.fsel label span{display:flex;align-items:center;gap:6px}.fsel select{font-size:15px;padding:0 6px}}
 .gens{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px;font-size:14px;font-weight:700;color:var(--soft)}
 .gens .seg button{min-width:48px;min-height:44px;font-size:15px}
 @media(max-width:600px){.gens .seg{width:100%}.gens .seg button{flex:1}}
@@ -533,8 +539,9 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
       <button class="ib" type="button" id="fanFull" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
      </div>
     </div>
-    <div class="lig" id="lig"><div><span id="ligT">Lignée affichée</span><div class="seg" role="group" aria-labelledby="ligT" id="ligA"></div></div><div id="ligW"><span id="braT">Branche</span><div class="seg" role="group" aria-labelledby="braT" id="ligB"></div></div></div>
-    <div class="gens" id="gens"><span>Générations affichées</span><div class="seg" role="group" aria-label="Nombre de générations affichées"></div></div>
+    <div class="fsel" id="fsel" role="group" aria-label="Filtres de l'éventail"></div>
+    <div class="lig proxy" id="lig"><div><span id="ligT">Lignée affichée</span><div class="seg" role="group" aria-labelledby="ligT" id="ligA"></div></div><div id="ligW"><span id="braT">Branche</span><div class="seg" role="group" aria-labelledby="braT" id="ligB"></div></div></div>
+    <div class="gens proxy" id="gens"><span>Générations affichées</span><div class="seg" role="group" aria-label="Nombre de générations affichées"></div></div>
     <div class="fanscroll" id="fanscroll"><svg id="fan" viewBox="0 0 1040 540" role="img" aria-label="Éventail des ancêtres"></svg><div class="fanhint" id="fanhint"></div></div>
     <div class="legend" id="legend"></div>
     <p class="fanhelp" id="fanhelp"></p>
@@ -2645,6 +2652,15 @@ qi.addEventListener('keydown',e=>{if(!sug.classList.contains('on'))return;if(e.k
 sug.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)pick(pid(b.dataset.h))});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))sug.classList.remove('on')});
 
+/* filtres compacts : trois listes qui pilotent les boutons d'origine, cachés */
+(()=>{const box=$('fsel');if(!box)return;let raf=0;
+ const groups=()=>[['Lignée',$('ligA'),false],['Branche',$('ligB'),$('ligW').hidden],['Générations',document.querySelector('#gens .seg'),$('gens').hidden]].filter(g=>g[1]&&!g[2]&&g[1].querySelectorAll('button').length>1);
+ function build(){raf=0;const gs=groups();box.style.setProperty('--n',gs.length||1);box.hidden=!gs.length;
+  box.innerHTML=gs.map(([t,el],gi)=>{const bs=[...el.querySelectorAll('button')],on=bs.find(b=>b.getAttribute('aria-pressed')==='true')||bs[0],dot=on.querySelector('i');
+   return`<label><span>${dot?`<i style="${esc(dot.getAttribute('style')||'')}"></i>`:''}${t}</span><select data-g="${gi}" aria-label="${t}">${bs.map((b,i)=>`<option value="${i}"${b===on?' selected':''}>${esc(b.textContent.trim())}</option>`).join('')}</select></label>`}).join('')}
+ const later=()=>{if(!raf)raf=requestAnimationFrame(build)};
+ box.addEventListener('change',e=>{const sel=e.target.closest('select');if(!sel)return;const g=groups()[+sel.dataset.g];if(g){const b=g[1].querySelectorAll('button')[+sel.value];if(b)b.click()}later()});
+ const mo=new MutationObserver(later);['lig','gens'].forEach(id=>mo.observe($(id),{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','hidden']}));build()})();
 /* démarrage */
 if(!M.has(state.root))state.root=1;if(!M.has(state.sel))state.sel=1;if(!M.has(state.ped))state.ped=1;
 state.zoom=1;state.cx=state.cy=null;drawFan();drawPed();drawLanes();select(state.sel,false);show(location.hash.slice(1)||state.view,true);
