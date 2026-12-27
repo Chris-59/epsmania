@@ -222,10 +222,10 @@ button.pc:hover{box-shadow:0 4px 14px rgb(20 35 55/.13)}
 .lane h3 i{width:12px;height:12px;border-radius:4px}
 .lr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px;min-height:28px}
 .lr button{border:0;background:none;text-align:start;padding:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:6px}
-.track{position:relative;height:20px}
+.track{position:relative;align-self:stretch;min-height:28px;overflow:hidden}
 .bars{position:absolute;inset:0}
-.bar{position:absolute;top:3px;bottom:3px;border-radius:99px;cursor:pointer;border:0;padding:0}
-.ev{position:absolute;top:0;bottom:0;background:var(--chip);border-radius:4px}
+.bar{position:absolute;top:calc(50% - 7px);height:14px;border-radius:99px;cursor:pointer;border:0;padding:0}
+.ev{position:absolute;top:0;bottom:0;background:var(--chip)}
 .axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;font-size:13px;color:var(--soft);position:sticky;top:calc(var(--hh,69px) - 1px);background:var(--card);z-index:2;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
 .bar.op{-webkit-mask:linear-gradient(90deg,#000 var(--k),transparent);mask:linear-gradient(90deg,#000 var(--k),transparent)}
 .leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft);margin-bottom:8px}
@@ -520,7 +520,7 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
  </section>
 
  <section class="view wrap" id="v-frise" aria-label="Frise">
-  <div class="intro"><div><h2>Trois siècles de vies</h2><p>Chaque barre va de la naissance au décès, par lignée. Les bandes grises marquent les grandes guerres et la Révolution.</p></div><div class="seg" role="group" aria-label="Lignées affichées" id="laneF"></div></div>
+  <div class="intro"><div><h2 id="friseT">Trois siècles de vies</h2><p>Chaque barre va de la naissance au décès, par lignée. Les bandes grises marquent les grandes guerres et la Révolution.</p></div><div class="seg" role="group" aria-label="Lignées affichées" id="laneF"></div></div>
   <div class="panel"><div class="leg"><span><i></i>Vie connue du début à la fin</span><span><i class="op"></i>Décès encore à trouver</span></div><div class="axis"><span></span><div class="ticks" id="ticks"></div></div><div id="lanes"></div><div class="events" id="events"></div></div>
  </section>
 
@@ -2085,9 +2085,10 @@ $('crumbs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if
 {const h=document.querySelector('header.top'),m=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');m();new ResizeObserver(m).observe(h)}
 
 /* frise */
-const A=1720,Z=2030,X=y=>((y-A)/(Z-A)*100).toFixed(2)+'%';
+const Y0=Math.min(...dead.filter(p=>p.s>3).map(p=>p.by)),A=Math.floor((Y0-5)/50)*50,Z=2030,X=y=>((y-A)/(Z-A)*100).toFixed(2)+'%';
+$('friseT').textContent=(['','Un siècle','Deux siècles','Trois siècles','Quatre siècles','Cinq siècles','Six siècles'][Math.round((new Date().getFullYear()-Y0)/100)]||'Des siècles')+' de vies';
 const EV=[[1789,1799,'Révolution'],[1870,1871,'Guerre de 1870'],[1914,1918,'Grande Guerre'],[1939,1945,'Seconde Guerre mondiale']];
-$('ticks').innerHTML=[1750,1800,1850,1900,1950,2000].map(y=>`<span style="left:${X(y)}">${y}</span>`).join('');
+$('ticks').innerHTML=Array.from({length:Math.floor((2000-A)/50)},(_,i)=>A+50*(i+1)).filter(y=>y<Z).map(y=>`<span style="left:${X(y)}">${y}</span>`).join('');
 $('events').innerHTML=EV.map(([a,b,t])=>`<span>${a}${b>a?'–'+b:''} : ${t}</span>`).join('');
 $('laneF').innerHTML=Object.values(LIN).map(([n,v])=>`<button type="button" data-l="${v}">${n}</button>`).join('');
 /* décès inconnu : plein jusqu'à la dernière trace, puis la barre s'efface */
