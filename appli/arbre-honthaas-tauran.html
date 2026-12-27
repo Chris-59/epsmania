@@ -378,7 +378,7 @@ button.pc:hover{box-shadow:0 4px 14px rgb(20 35 55/.13)}
 .act{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0;overflow:hidden;text-align:start;display:flex;flex-direction:column;width:100%}
 .act:hover{border-color:var(--acc)}
 .act .pic{height:170px;background:var(--chip) center 22%/cover no-repeat;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:0 16px}
-.act .tx{padding:11px 14px 13px}.act b{display:block;line-height:1.25}.act small{color:var(--soft);font-size:13px}
+.act .pic.ph{height:230px;background-position:center 8%}.act .tx{padding:11px 14px 13px}.act b{display:block;line-height:1.25}.act small{color:var(--soft);font-size:13px}
 .acts9.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.actl{display:flex;align-items:center;gap:9px;font-size:18px;margin:22px 0 10px}.actl i{width:14px;height:14px;border-radius:5px}.actrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.actrow .act{flex:1 1 290px;width:auto}.actrow.r3 .act{flex-basis:min(380px,100%)}
 .sheet .act{margin:6px 0 10px}.sheet .act .pic{height:112px}
 dialog.vue{border:0;border-radius:20px;padding:0;background:var(--card);color:var(--ink);width:min(1080px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
@@ -1977,7 +1977,7 @@ const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-a
 const vue=$('vue');
 function openAct(k){const a=ACT[k],x=S[k];vue.innerHTML=`<div class="in${a.i?'':' sans'}">${a.i?`<img src="actes/${a.i}.jpg" alt="${esc(a.t)}, acte manuscrit">`:''}<div class="side"><small class="muted">${esc(a.d)}</small><h3>${esc(a.t)}</h3><p>${esc(a.v)}</p><p style="font-size:14.5px">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></p>${a.i?'<p class="muted" style="font-size:13px">Image : Archives départementales '+(a.o||'de l\'Ardèche')+', Licence Ouverte 2.0, page recadrée.</p>':'<p class="muted" style="font-size:13px">Le lien ouvre la page du registre sur le site des Archives.</p>'}<button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal();vue.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
-const phCard=n=>{const f=PH[n];return`<button type="button" class="act" data-ph="${n}"><span class="pic" style="background-image:url(photos/mini/${f.i}.jpg)"></span><span class="tx"><b>${esc(f.t)}</b><small>${esc(f.d)}</small></span></button>`};
+const phCard=n=>{const f=PH[n];return`<button type="button" class="act" data-ph="${n}"><span class="pic ph" style="background-image:url(photos/mini/${f.i}.jpg)"></span><span class="tx"><b>${esc(f.t)}</b><small>${esc(f.d)}</small></span></button>`};
 function openPh(n){const f=PH[n];vue.innerHTML=`<div class="in"><img src="photos/${f.i}.jpg" alt="${esc(f.t)}, photo de famille"><div class="side"><small class="muted">${esc(f.d)}</small><h3>${esc(f.t)}</h3><p>${esc(f.v)}</p><p class="muted" style="font-size:13px">Photo de famille, collection privée.</p><button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)openPh(+b.dataset.ph)});
 $('phs').innerHTML=PH.map((f,n)=>phCard(n)).join('');
