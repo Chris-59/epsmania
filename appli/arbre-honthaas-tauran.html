@@ -556,6 +556,9 @@ dialog.inst img{width:72px;height:72px;margin:0 auto;display:block;border-radius
   <div class="viv" id="viv"></div>
   <div class="fam" id="fam" hidden></div>
   <div class="tem" id="tem" hidden></div>
+  <h3 id="photos" style="margin:30px 0 4px;font-size:22px">Photos de famille</h3>
+  <p class="muted" style="margin-bottom:12px">Photos transmises par la famille. Les légendes sont celles de la famille : elles restent à vérifier dans les actes.</p>
+  <div class="acts9" id="phs"></div>
  </section>
 
  <section class="view wrap" id="v-pistes" aria-label="Pistes">
@@ -977,6 +980,14 @@ tl43:{t:"Acte de mariage Lagarde et de Pé, Arette, 1743 (Archives des Pyrénée
  b39:{t:"Acte de mariage Haond et Calichon, Burzet, 1839, n° 12 (Archives de l'Ardèche)",u:"https://archives.ardeche.fr/ark:/39673/vta12b65fcff9c1bde5/daogrp/0/13"}
 };
 /* actes originaux : image, ce qu'il prouve */
+const PH=[
+ {i:"jacques-honthaas-marie-bayle",t:"Jacques Honthaas et Marie Bayle",d:"Carte de famille annotée",v:"La carte les dit nés à Aydius, Jacques le 22 novembre 1875, et mariés à Aydius en 1908. Elle nomme sept enfants nés à Asasp : Madeleine, Marie-Louise, Louis, Jean, Pierre, Roger et Alfred. Une note au crayon dit Jacques jumeau du père d'Henri, à Aydius. Son acte de naissance le dit né à Lanne-en-Barétous : c'est l'acte qui fait foi.",p:[8,9]},
+ {i:"jean-pierre-honthaas-gracieuse-grange",t:"Jean-Pierre Honthaas et Gracieuse Grangé",d:"Montory, photo de studio",v:"D'après la famille, Jean-Pierre Honthaas et sa femme Gracieuse Grangé, de Montory. Ce Jean-Pierre n'est pas l'ancêtre marié à Magdelaine Hum en 1869 : sa place dans l'arbre reste à trouver (voir les pistes).",p:[]},
+ {i:"jean-pierre-honthaas-gracieuse-grange-portrait",t:"Jean-Pierre Honthaas et Gracieuse Grangé",d:"Montory, portrait",v:"D'après la famille, le même couple de Montory, en portrait.",p:[]},
+ {i:"gracieuse-grange",t:"Gracieuse Grangé",d:"Montory, portrait",v:"D'après la famille, Gracieuse Grangé, de Montory, femme de Jean-Pierre Honthaas.",p:[]},
+ {i:"jean-pierre-honthaas-pierre-eugene",t:"Jean-Pierre Honthaas et ses fils Pierre et Eugène",d:"Montory",v:"D'après la famille, Jean-Pierre Honthaas, à droite, avec ses fils Pierre, à gauche, et Eugène, au milieu.",p:[]},
+ {i:"pierre-honthaas-moto",t:"Pierre Honthaas sur sa moto",d:"Montory",v:"D'après la famille, Pierre Honthaas, fils de Jean-Pierre et de Gracieuse Grangé, commerçant et hongreur à Montory.",p:[]},
+];
 const ACT={
  m50:{l:"hon",d:"5 août 1950",t:"Mariage d'Alfred Honthaas et de Jeannine Blacher",v:"Alfred, représentant, né à Asasp le 4 avril 1926, est le fils de Jacques Honthaas, décédé, et de Marie Bayle, sans profession à Abos. Jeannine Alphonsine, mécanicienne-fourreuse, est la fille de François Henri Blacher, graveur lithographe, et de Philiberte Émilie Boucher. La table du registre écrit « Montmas » au lieu de Honthaas."},
  a96:{l:"hon",d:"11 octobre 1796",t:"Mariage de Joseph Ichante et de Rose Casaubon",v:"À Aydius, le 20 vendémiaire an V. Joseph, 19 ans, pasteur, est né le 24 mai 1777 de Pierre Ichante et de Marie Casaubon. Rose, 26 ans, est née le 13 mars 1770 de Martin Casaubon et d'Anne Safores, de Bedous. Les deux pères sont présents : ils ont 60 et 70 ans."},
@@ -1393,7 +1404,7 @@ const P=[
  {s:125,n:"Marie Anne, épouse Haond",b:"",c:"Modéré",src:["b39"],note:"L'acte de 1839 ne donne pas son nom de famille. Elle est alors vivante, à Burzet."},
  {s:126,n:"Jean Baptiste Calichon",b:"",c:"Fort",src:["b39"],job:"Propriétaire",note:"Présent au mariage de sa fille en 1839. Il vit à Colombier."},
  {s:127,n:"Rose Bernard",b:"",c:"Fort",src:["b39"],note:"Vit à Colombier en 1839."},
- {s:8,n:"Jacques Honthaas",b:"22 novembre 1875, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1875,d:"Avant août 1950",c:"Fort",src:["h75", "t75", "m50", "cja", "kun"],note:"Jumeau de Thomas, marié à Aydius le 29 avril 1909. Marié le 18 février 1908 à Aydius avec Marie Anne Bayle. La famille s'installe ensuite à Asasp, où naît Alfred."},
+ {s:8,n:"Jacques Honthaas",b:"22 novembre 1875, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1875,d:"Avant août 1950",c:"Fort",src:["h75", "t75", "m50", "cja", "kun"],note:"Jumeau de Thomas, marié à Aydius le 29 avril 1909. Marié le 18 février 1908 à Aydius avec Marie Anne Bayle. La famille s'installe ensuite à Asasp, où naît Alfred. Une carte de famille, avec leur photo, le dit né à Aydius : son acte de naissance dit Lanne, et c'est l'acte qui fait foi. La même carte nomme sept enfants nés à Asasp, dont un Roger (voir les pistes)."},
  {s:9,n:"Marie Anne Bayle",b:"9 mars 1886, Aydius (Pyrénées-Atlantiques), à confirmer",by:1886,c:"Modéré",src:["h75", "m50", "ta83", "m84", "kun"],note:"Son nom et son mariage, le 18 février 1908 à Aydius, sont sûrs. Deux Marie Anne Bayle sont nées à Aydius : le 11 février 1882 et le 9 mars 1886. La seconde est la plus probable. Elle est née seize mois après le mariage de Martin Bayle et de Marie Louise Bergez, seul couple Bayle marié à Aydius entre 1883 et 1892, et une Marie-Louise et un Martin Honthaas portent justement ces deux prénoms. Vivante en 1950, à Abos."},
  {s:16,n:"Jean-Pierre Honthaas",b:"31 janvier 1843, Lanne-en-Barétous (Pyrénées-Atlantiques)",by:1843,job:"Cultivateur",c:"Fort",src:["h43", "h69", "h75", "rm93", "rm95", "rm98", "rm01", "cja"],note:"Marié le 18 septembre 1869 à Lanne. Sept enfants, dont Martin, l'aîné (1873), les jumeaux Thomas et Jacques (1875), Grat (1878), parti en Californie, et Jean (1881), parti en Amérique."},
  {s:17,n:"Magdelaine Hum",b:"2 mai 1845, Arette (Pyrénées-Atlantiques)",by:1845,c:"Fort",src:["w45", "h69", "h75", "rm93", "rm95", "rm98", "rm01", "cja"],note:"Née à onze heures du soir. Mariée à 24 ans, le 18 septembre 1869 à Lanne."},
@@ -1668,6 +1679,8 @@ const P=[
  {s:743,n:"Benoîte Gras",b:"",by:null,d:"Après février 1774",c:"Fort",src:["w74"],note:"Encore vivante au mariage de sa fille Anne, en 1774."}
 ];
 const Q=[
+ ['Le couple Honthaas de Montory','Des photos de famille montrent Jean-Pierre Honthaas et sa femme Gracieuse Grangé, de Montory, puis Jean-Pierre avec ses fils Pierre et Eugène. Ce Jean-Pierre n\'est pas l\'ancêtre marié à Magdelaine Hum en 1869 : c\'est peut-être un de leurs sept enfants, dont deux ne sont pas encore nommés. Son mariage avec Gracieuse Grangé, sans doute à Montory vers 1900–1910, nommera ses parents (registres en ligne aux Archives des Pyrénées-Atlantiques).'],
+ ['Un Roger parmi les enfants de Jacques et Marie','La carte de famille de Jacques Honthaas et Marie Bayle nomme Madeleine, Marie-Louise, Louis, Jean, Pierre, Roger et Alfred. L\'arbre connaît Madeleine (1909), Marie-Louise (1911), Martin (1913), Jean Adrien (1916), Thomas Louis (1920), Pierre (1923) et Alfred (1926). Martin manque sur la carte et Roger dans l\'arbre : Roger est peut-être le prénom d\'usage de Martin, ou un huitième enfant. Les tables décennales d\'Asasp (1913-1932) le diront.'],
  ['Le mariage de Jean Estournez et d\'Anne Mesplou','Il a eu lieu entre octobre 1760 et septembre 1762. Il n\'est ni en novembre et décembre 1760, ni de janvier à septembre 1762. Les baptêmes et mariages d\'Arette de 1761 manquent au registre en ligne (le volume saute de 1760 à 1762). Le contrat de mariage, chez un notaire, pourrait le remplacer : à chercher dans l\'index du CGPA64.'],
  ['Thomas Hum, dit de Lagarde','Le mariage de 1743 (vue 1023) et le baptême de Marie en mars 1744 (vue 1037) disent « Thomas de Lagarde » ; le baptême de Jean en mai 1745 dit « Thomas Hum » : même femme, même paroisse, enfants à quatorze mois d\'écart. Les parents de Thomas et de Jeanne sont donc dans l\'arbre, en « Modéré ». Restent à lire : le nom de la mère de Jeanne (Catherine de L…, de Lanne) et le décès de Thomas, après 1769.'],
  ['Les parents de Marie Anne Bayle','Deux papiers peuvent trancher, à la mairie d\'Aydius : l\'acte de mariage du 18 février 1908, qui nomme ses parents, ou les deux actes de naissance, où le mariage est souvent noté en marge. Si c\'est la Marie Anne du 9 mars 1886, ses parents sont presque sûrement Martin Bayle et Marie Louise Bergez. Si c\'est celle du 11 février 1882, elle serait plutôt la fille de Jean-François Bayle et de Magdelaine Lapoumère, ou de Jean-Baptiste Bayle et de Marie Louise Laplassotte. Aucun de ces papiers n\'est en ligne : l\'état civil d\'Aydius s\'arrête en 1900 aux Archives des Pyrénées-Atlantiques, et les naissances de 1874 à 1900 n\'y sont que dans les tables. Tant que l\'un d\'eux n\'est pas lu, toute la branche Bayle reste en « Modéré ».'],
@@ -1964,6 +1977,10 @@ const actCard=k=>{const a=ACT[k];return`<button type="button" class="act" data-a
 const vue=$('vue');
 function openAct(k){const a=ACT[k],x=S[k];vue.innerHTML=`<div class="in${a.i?'':' sans'}">${a.i?`<img src="actes/${a.i}.jpg" alt="${esc(a.t)}, acte manuscrit">`:''}<div class="side"><small class="muted">${esc(a.d)}</small><h3>${esc(a.t)}</h3><p>${esc(a.v)}</p><p style="font-size:14.5px">Source : <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></p>${a.i?'<p class="muted" style="font-size:13px">Image : Archives départementales '+(a.o||'de l\'Ardèche')+', Licence Ouverte 2.0, page recadrée.</p>':'<p class="muted" style="font-size:13px">Le lien ouvre la page du registre sur le site des Archives.</p>'}<button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal();vue.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)openAct(b.dataset.act)});
+const phCard=n=>{const f=PH[n];return`<button type="button" class="act" data-ph="${n}"><span class="pic" style="background-image:url(photos/mini/${f.i}.jpg)"></span><span class="tx"><b>${esc(f.t)}</b><small>${esc(f.d)}</small></span></button>`};
+function openPh(n){const f=PH[n];vue.innerHTML=`<div class="in"><img src="photos/${f.i}.jpg" alt="${esc(f.t)}, photo de famille"><div class="side"><small class="muted">${esc(f.d)}</small><h3>${esc(f.t)}</h3><p>${esc(f.v)}</p><p class="muted" style="font-size:13px">Photo de famille, collection privée.</p><button type="button" class="ib" data-close>Fermer</button></div></div>`;vue.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)openPh(+b.dataset.ph)});
+$('phs').innerHTML=PH.map((f,n)=>phCard(n)).join('');
 vue.addEventListener('click',e=>{if(e.target===vue||e.target.closest('[data-close]'))vue.close()});
 /* parrains, marraines, témoins et déclarants : acte -> [personnes concernées, [nom, rôle, lien, numéro si ancêtre]] */
 const TEM={
@@ -2097,6 +2114,7 @@ function select(s,openSheet=true){const p=M.get(s);if(!p)return;state.sel=s;mark
  <div class="lab">Parents</div><div class="rel">${relBtn(par(s)[0],'Père')}${relBtn(par(s)[1],'Mère')}</div>
  ${kin(s).length?`<div class="lab">Famille proche</div><div class="rel">${kin(s).map(([i,t])=>relBtn(i,t)).join('')}</div>`:''}
  ${BRLAB[s]?`<div class="lab">${BRLAB[s]}</div>${dtree()}`:''}
+ ${PH.some(f=>f.p.includes(s))?`<div class="lab">Photo de famille</div>${PH.map((f,n)=>f.p.includes(s)?phCard(n):'').join('')}`:''}
  ${ac.length?`<div class="lab">${ac.length>1?'Actes qui le prouvent':'Acte qui le prouve'}</div>${ac.map(actCard).join('')}`:p.c==='Vivant'?'':`<p class="muted" style="font-size:14px">Aucun acte original lu pour cette personne : les informations viennent des sources ci-dessous.</p>`}
  ${(q=>q.length?`<div class="lab">Parrains et témoins</div>${q.map(k=>`<p class="muted" style="font-size:14px;margin:8px 0 2px">${esc(ACT[k].t)}, ${yr4(ACT[k].d)[0]}</p>${temL(k)}`).join('')}`:'')(Object.keys(TEM).filter(k=>TEM[k][0].includes(s)))}
  ${sr?`<div class="lab">${ac.length?'Autres sources':'Sources'}</div><ul class="src">${sr}</ul>`:''}
